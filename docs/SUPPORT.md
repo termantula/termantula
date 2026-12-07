@@ -4,8 +4,8 @@ What Termantula supports today. **Supported** means it works as a browser
 would show it in a terminal; **partial** means it is shown, but simplified;
 **ignored** means it is skipped on purpose.
 
-Milestone 1 has no CSS: elements are handled by a fixed set of rules in
-`crates/layout/src/text.rs`.
+CSS is parsed (see below) but not applied yet: elements are still handled by
+a fixed set of rules in `crates/layout/src/text.rs`.
 
 ## HTML elements
 
@@ -46,4 +46,44 @@ Milestone 1 has no CSS: elements are handled by a fixed set of rules in
 
 ## CSS
 
-Not supported yet (milestone 2).
+Milestone 2 is in progress. The `style` crate parses stylesheets and
+`style` attributes; nothing parsed is applied to the page yet, so every row
+below is **parsed only** for now.
+
+### Stylesheets
+
+| Feature | Status | Notes |
+| --- | --- | --- |
+| Style rules | parsed | A rule with an invalid selector is skipped whole, as the spec says. |
+| `!important` | parsed | |
+| `inherit`, `initial`, `unset` | parsed | `revert` and `revert-layer` are treated as `unset`. |
+| At-rules (`@media`, `@import`, `@font-face`, `@supports`...) | ignored | Skipped with their contents. |
+| Nested rules | ignored | |
+| Custom properties (`--x`), `var()` | ignored | |
+
+### Selectors
+
+| Selector | Status | Notes |
+| --- | --- | --- |
+| Type, `*`, `.class`, `#id` | parsed | Type names are case-insensitive. |
+| Attribute: `[a]`, `[a=v]`, `~=`, `\|=`, `^=`, `$=`, `*=`, `i`/`s` flags | parsed | |
+| Combinators: descendant, `>`, `+`, `~` | parsed | |
+| Selector lists (`a, b`) | parsed | |
+| `:root`, `:empty`, `:first-child`, `:last-child`, `:only-child`, `:*-of-type`, `:nth-child()`, `:nth-last-child()`, `:nth-of-type()`, `:nth-last-of-type()` | parsed | |
+| `:link`, `:visited`, `:any-link`, `:hover`, `:active`, `:focus`, `:focus-visible`, `:focus-within`, `:target`, `:checked`, `:disabled`, `:enabled` | parsed | |
+| `:not()`, `:is()`, `:where()` | parsed | `:is()` and `:where()` are forgiving: invalid selectors inside them are dropped. |
+| Pseudo-elements (`::before`, `::after`, `::marker`, `:before`...) | parsed | Generated content is not shown yet. |
+| `:has()`, namespaces (`ns\|p`), other pseudo-classes | ignored | The rule is skipped. |
+
+### Properties
+
+| Property | Status | Notes |
+| --- | --- | --- |
+| `display` | parsed | All single keywords: `none`, `block`, `inline`, `list-item`, `flex`, `grid`, table values... Two-keyword syntax is not parsed. |
+| `white-space` | parsed | `normal`, `pre`, `nowrap`, `pre-wrap`, `pre-line`, `break-spaces`. |
+| `color`, `background-color` | parsed | Hex, named colours, `transparent`, `currentColor`, `rgb()`/`rgba()`. Not yet `hsl()` and newer colour functions. |
+| `background` | partial | Only its colour is kept. |
+| `font-weight` | parsed | `normal`, `bold`, `bolder`, `lighter`, 1–1000. |
+| `font-style` | parsed | `oblique` is treated as `italic`. |
+| `text-decoration-line`, `text-decoration` | partial | Only the line (`underline`, `overline`, `line-through`) is kept. |
+| Everything else | ignored | |

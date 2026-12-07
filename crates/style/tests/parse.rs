@@ -1,0 +1,300 @@
+//! Tests for parsing stylesheets and `style` attributes.
+
+use termantula_style::{
+    Color, CssWideKeyword, Declaration, Display, FontStyle, FontWeight, Property, Rgba, Stylesheet,
+    TRANSPARENT, TextDecorationLine, Value, WhiteSpace, parse_declarations,
+};
+
+/// Parses `css` as a `style` attribute and returns just the values.
+fn values(css: &str) -> Vec<Value> {
+    parse_declarations(css)
+        .into_iter()
+        .map(|declaration| declaration.value)
+        .collect()
+}
+
+/// Parses a single declaration's value, or `None` if it was rejected.
+fn value(css: &str) -> Option<Value> {
+    let mut values = values(css);
+    assert!(values.len() <= 1, "expected at most one value: {values:?}");
+    values.pop()
+}
+
+fn rgb(red: u8, green: u8, blue: u8) -> Color {
+    Color::Rgba(Rgba {
+        red,
+        green,
+        blue,
+        alpha: 255,
+    })
+}
+
+#[test]
+fn parses_rules_in_order() {
+    let sheet = Stylesheet::parse("h1, h2 { color: navy } p { display: none; }");
+    assert_eq!(sheet.rules.len(), 2);
+    assert_eq!(sheet.rules[0].selectors.len(), 2);
+    assert_eq!(
+        sheet.rules[0].declarations,
+        vec![Declaration {
+            value: Value::Color(rgb(0, 0, 128)),
+            important: false,
+        }]
+    );
+    assert_eq!(
+        sheet.rules[1].declarations[0].value,
+        Value::Display(Display::None)
+    );
+}
+
+#[test]
+fn skips_rules_with_invalid_selectors() {
+    let sheet =
+        Stylesheet::parse("p:unknown { color: red } a { color: blue } ]] {} em { color: lime }");
+    let colours: Vec<_> = sheet
+        .rules
+        .iter()
+        .map(|rule| rule.declarations[0].value.clone())
+        .collect();
+    assert_eq!(
+        colours,
+        vec![Value::Color(rgb(0, 0, 255)), Value::Color(rgb(0, 255, 0))]
+    );
+}
+
+#[test]
+fn skips_at_rules() {
+    let sheet = Stylesheet::parse(
+        "@import url(x.css); @media print { p { color: red } } \
+         @font-face { font-family: x } b { color: blue }",
+    );
+    assert_eq!(sheet.rules.len(), 1);
+    assert_eq!(
+        sheet.rules[0].declarations[0].value,
+        Value::Color(rgb(0, 0, 255))
+    );
+}
+
+#[test]
+fn survives_broken_css() {
+    for css in [
+        "",
+        "{",
+        "}",
+        "p {",
+        "p { color: ",
+        "p { color: red",
+        "/* x",
+        "a { b { c } }",
+    ] {
+        // Must not panic.
+        let _ = Stylesheet::parse(css);
+    }
+    let sheet = Stylesheet::parse("p { color: red");
+    assert_eq!(
+        sheet.rules.len(),
+        1,
+        "an unclosed block ends at the end of the sheet"
+    );
+}
+
+#[test]
+fn skips_unsupported_and_invalid_declarations() {
+    assert_eq!(
+        values("float: left; color: nonsense; --x: 1; font-weight: bold; color: 12px"),
+        vec![Value::FontWeight(FontWeight::Weight(700))]
+    );
+}
+
+#[test]
+fn property_names_and_keywords_ignore_case() {
+    assert_eq!(
+        value("DISPLAY: Block"),
+        Some(Value::Display(Display::Block))
+    );
+}
+
+#[test]
+fn parses_important() {
+    let declarations =
+        parse_declarations("color: red !important; display: block ! IMPORTANT; color: blue");
+    let important: Vec<_> = declarations.iter().map(|d| d.important).collect();
+    assert_eq!(important, vec![true, true, false]);
+    assert!(parse_declarations("color: red !importantish").is_empty());
+}
+
+#[test]
+fn parses_css_wide_keywords() {
+    assert_eq!(
+        value("color: inherit"),
+        Some(Value::Keyword(Property::Color, CssWideKeyword::Inherit))
+    );
+    assert_eq!(
+        value("display: initial"),
+        Some(Value::Keyword(Property::Display, CssWideKeyword::Initial))
+    );
+    assert_eq!(
+        value("white-space: revert"),
+        Some(Value::Keyword(Property::WhiteSpace, CssWideKeyword::Unset))
+    );
+    assert_eq!(
+        value("background: unset"),
+        Some(Value::Keyword(
+            Property::BackgroundColor,
+            CssWideKeyword::Unset
+        ))
+    );
+    assert_eq!(value("color: inherit red"), None);
+}
+
+#[test]
+fn parses_display_and_white_space() {
+    assert_eq!(
+        value("display: list-item"),
+        Some(Value::Display(Display::ListItem))
+    );
+    assert_eq!(
+        value("display: inline-block"),
+        Some(Value::Display(Display::InlineBlock))
+    );
+    assert_eq!(value("display: blocky"), None);
+    assert_eq!(
+        value("white-space: pre-wrap"),
+        Some(Value::WhiteSpace(WhiteSpace::PreWrap))
+    );
+    assert_eq!(
+        value("white-space: nowrap"),
+        Some(Value::WhiteSpace(WhiteSpace::Nowrap))
+    );
+}
+
+#[test]
+fn parses_colours() {
+    let colour = |css: &str| match value(&format!("color: {css}")) {
+        Some(Value::Color(colour)) => Some(colour),
+        _ => None,
+    };
+    assert_eq!(colour("#f00"), Some(rgb(255, 0, 0)));
+    assert_eq!(colour("#00FF7f"), Some(rgb(0, 255, 127)));
+    assert_eq!(
+        colour("#0a0b"),
+        Some(Color::Rgba(Rgba {
+            red: 0,
+            green: 170,
+            blue: 0,
+            alpha: 187
+        }))
+    );
+    assert_eq!(colour("ReBeccaPurple"), Some(rgb(102, 51, 153)));
+    assert_eq!(colour("transparent"), Some(Color::Rgba(TRANSPARENT)));
+    assert_eq!(colour("currentColor"), Some(Color::CurrentColor));
+    assert_eq!(colour("rgb(1, 2, 3)"), Some(rgb(1, 2, 3)));
+    assert_eq!(colour("rgb(100% 0% 50%)"), Some(rgb(255, 0, 128)));
+    assert_eq!(
+        colour("rgba(1, 2, 3, 0.5)"),
+        Some(Color::Rgba(Rgba {
+            red: 1,
+            green: 2,
+            blue: 3,
+            alpha: 128
+        }))
+    );
+    assert_eq!(
+        colour("rgb(1 2 3 / 25%)"),
+        Some(Color::Rgba(Rgba {
+            red: 1,
+            green: 2,
+            blue: 3,
+            alpha: 64
+        }))
+    );
+    assert_eq!(colour("rgb(300, -5, 0)"), Some(rgb(255, 0, 0)));
+    for invalid in [
+        "#ff",
+        "#ggg",
+        "notacolour",
+        "rgb(1, 2)",
+        "rgb(1 2, 3)",
+        "hsl(0 0% 0%)",
+        "12px",
+    ] {
+        assert_eq!(colour(invalid), None, "{invalid}");
+    }
+}
+
+#[test]
+fn parses_background() {
+    assert_eq!(
+        value("background-color: white"),
+        Some(Value::BackgroundColor(rgb(255, 255, 255)))
+    );
+    assert_eq!(
+        value("background: url(x.png) no-repeat #123456"),
+        Some(Value::BackgroundColor(rgb(0x12, 0x34, 0x56)))
+    );
+    assert_eq!(
+        value("background: url(x.png)"),
+        Some(Value::BackgroundColor(Color::Rgba(TRANSPARENT)))
+    );
+}
+
+#[test]
+fn parses_fonts() {
+    assert_eq!(
+        value("font-weight: normal"),
+        Some(Value::FontWeight(FontWeight::Weight(400)))
+    );
+    assert_eq!(
+        value("font-weight: 600"),
+        Some(Value::FontWeight(FontWeight::Weight(600)))
+    );
+    assert_eq!(
+        value("font-weight: bolder"),
+        Some(Value::FontWeight(FontWeight::Bolder))
+    );
+    assert_eq!(value("font-weight: 0"), None);
+    assert_eq!(
+        value("font-style: italic"),
+        Some(Value::FontStyle(FontStyle::Italic))
+    );
+    assert_eq!(
+        value("font-style: oblique 10deg"),
+        Some(Value::FontStyle(FontStyle::Italic))
+    );
+    assert_eq!(value("font-style: normal 10deg"), None);
+}
+
+#[test]
+fn parses_text_decoration() {
+    let underline = TextDecorationLine {
+        underline: true,
+        ..TextDecorationLine::default()
+    };
+    assert_eq!(
+        value("text-decoration-line: underline"),
+        Some(Value::TextDecorationLine(underline))
+    );
+    assert_eq!(
+        value("text-decoration: underline dotted red 2px"),
+        Some(Value::TextDecorationLine(underline))
+    );
+    assert_eq!(
+        value("text-decoration: none"),
+        Some(Value::TextDecorationLine(TextDecorationLine::default()))
+    );
+    assert_eq!(
+        value("text-decoration-line: overline line-through"),
+        Some(Value::TextDecorationLine(TextDecorationLine {
+            overline: true,
+            line_through: true,
+            ..TextDecorationLine::default()
+        }))
+    );
+    assert_eq!(value("text-decoration-line: underline red"), None);
+    assert_eq!(value("text-decoration-line: underline underline"), None);
+    assert_eq!(value("text-decoration-line: none underline"), None);
+    assert_eq!(
+        value("text-decoration: dotted none"),
+        Some(Value::TextDecorationLine(TextDecorationLine::default()))
+    );
+}

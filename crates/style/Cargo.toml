@@ -1,0 +1,15 @@
+[package]
+name = "termantula-style"
+description = "Termantula's styling: CSS parsing, selector matching and the cascade"
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+license.workspace = true
+repository.workspace = true
+publish = false
+
+[dependencies]
+cssparser = "0.38.0"
+
+[lints]
+workspace = true

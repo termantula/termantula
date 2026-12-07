@@ -1,0 +1,464 @@
+//! CSS properties and their values: the ones we support so far, and how to
+//! parse them. Unsupported properties and invalid values are skipped.
+
+use cssparser::{Parser, Token};
+
+use crate::selector::Error;
+
+/// One `property: value` pair from a rule or a `style` attribute.
+#[derive(Debug, Clone, PartialEq)]
+pub struct Declaration {
+    /// The property and its value.
+    pub value: Value,
+    /// Whether it was marked `!important`.
+    pub important: bool,
+}
+
+/// A supported property with its value.
+#[derive(Debug, Clone, PartialEq)]
+pub enum Value {
+    /// `display`.
+    Display(Display),
+    /// `white-space`.
+    WhiteSpace(WhiteSpace),
+    /// `color`: the text colour.
+    Color(Color),
+    /// `background-color`.
+    BackgroundColor(Color),
+    /// `font-weight`.
+    FontWeight(FontWeight),
+    /// `font-style`.
+    FontStyle(FontStyle),
+    /// `text-decoration-line`, or the lines part of `text-decoration`.
+    TextDecorationLine(TextDecorationLine),
+    /// `inherit`, `initial` or `unset`, which any property can take.
+    Keyword(Property, CssWideKeyword),
+}
+
+/// The properties we support.
+#[derive(Debug, Clone, Copy, PartialEq, Eq, Hash)]
+pub enum Property {
+    /// `display`.
+    Display,
+    /// `white-space`.
+    WhiteSpace,
+    /// `color`.
+    Color,
+    /// `background-color`.
+    BackgroundColor,
+    /// `font-weight`.
+    FontWeight,
+    /// `font-style`.
+    FontStyle,
+    /// `text-decoration-line`.
+    TextDecorationLine,
+}
+
+/// The keywords any property can take.
+/// See https://www.w3.org/TR/css-cascade-4/#defaulting-keywords
+#[derive(Debug, Clone, Copy, PartialEq, Eq)]
+pub enum CssWideKeyword {
+    /// Take the parent's value.
+    Inherit,
+    /// Use the property's initial value.
+    Initial,
+    /// `inherit` for properties that inherit by default, else `initial`.
+    Unset,
+}
+
+/// Values of `display`. See https://www.w3.org/TR/css-display-3/
+#[derive(Debug, Clone, Copy, PartialEq, Eq)]
+#[allow(missing_docs)] // The names say what they are.
+pub enum Display {
+    None,
+    Contents,
+    Inline,
+    Block,
+    InlineBlock,
+    FlowRoot,
+    ListItem,
+    Flex,
+    InlineFlex,
+    Grid,
+    InlineGrid,
+    Table,
+    InlineTable,
+    TableRowGroup,
+    TableHeaderGroup,
+    TableFooterGroup,
+    TableRow,
+    TableCell,
+    TableColumnGroup,
+    TableColumn,
+    TableCaption,
+}
+
+/// Values of `white-space`. See https://www.w3.org/TR/css-text-3/#white-space-property
+#[derive(Debug, Clone, Copy, PartialEq, Eq)]
+pub enum WhiteSpace {
+    /// Collapse spaces and wrap lines.
+    Normal,
+    /// Keep spaces and line breaks; do not wrap.
+    Pre,
+    /// Collapse spaces; do not wrap.
+    Nowrap,
+    /// Keep spaces and line breaks; wrap.
+    PreWrap,
+    /// Collapse spaces but keep line breaks; wrap.
+    PreLine,
+    /// Like `pre-wrap`, but spaces at the end of a line take up room.
+    BreakSpaces,
+}
+
+/// A colour, as red, green, blue and alpha (opacity) from 0 to 255.
+#[derive(Debug, Clone, Copy, PartialEq, Eq)]
+pub struct Rgba {
+    /// Red.
+    pub red: u8,
+    /// Green.
+    pub green: u8,
+    /// Blue.
+    pub blue: u8,
+    /// Alpha: 0 is fully transparent, 255 fully opaque.
+    pub alpha: u8,
+}
+
+/// A colour value.
+#[derive(Debug, Clone, Copy, PartialEq, Eq)]
+pub enum Color {
+    /// A fixed colour.
+    Rgba(Rgba),
+    /// `currentcolor`: the element's `color`.
+    CurrentColor,
+}
+
+/// Values of `font-weight`. See https://www.w3.org/TR/css-fonts-4/#font-weight-prop
+#[derive(Debug, Clone, Copy, PartialEq, Eq)]
+pub enum FontWeight {
+    /// A weight from 1 to 1000. `normal` is 400 and `bold` is 700.
+    Weight(u16),
+    /// Bolder than the parent.
+    Bolder,
+    /// Lighter than the parent.
+    Lighter,
+}
+
+/// Values of `font-style`.
+#[derive(Debug, Clone, Copy, PartialEq, Eq)]
+pub enum FontStyle {
+    /// Upright.
+    Normal,
+    /// `italic` or `oblique`.
+    Italic,
+}
+
+/// Values of `text-decoration-line`: which lines to draw.
+#[derive(Debug, Clone, Copy, Default, PartialEq, Eq)]
+pub struct TextDecorationLine {
+    /// A line under the text.
+    pub underline: bool,
+    /// A line over the text.
+    pub overline: bool,
+    /// A line through the text.
+    pub line_through: bool,
+}
+
+/// Parses the value of the property called `name` (in lower case).
+///
+/// Fails for unsupported properties and invalid values, so the declaration
+/// is skipped.
+pub(crate) fn parse_value(name: &str, input: &mut Parser) -> Result<Value, Error> {
+    let property = match name {
+        "display" => Property::Display,
+        "white-space" => Property::WhiteSpace,
+        "color" => Property::Color,
+        "background-color" | "background" => Property::BackgroundColor,
+        "font-weight" => Property::FontWeight,
+        "font-style" => Property::FontStyle,
+        "text-decoration-line" | "text-decoration" => Property::TextDecorationLine,
+        _ => return Err(input.new_error_for_next_token()),
+    };
+
+    // `inherit`, `initial` and `unset` work for every property.
+    if let Ok(keyword) = input.try_parse(parse_css_wide_keyword) {
+        input.expect_exhausted()?;
+        return Ok(Value::Keyword(property, keyword));
+    }
+
+    let value = match name {
+        "display" => Value::Display(parse_display(input)?),
+        "white-space" => Value::WhiteSpace(parse_white_space(input)?),
+        "color" => Value::Color(parse_color(input)?),
+        "background-color" => Value::BackgroundColor(parse_color(input)?),
+        "background" => Value::BackgroundColor(parse_background_shorthand(input)?),
+        "font-weight" => Value::FontWeight(parse_font_weight(input)?),
+        "font-style" => Value::FontStyle(parse_font_style(input)?),
+        "text-decoration-line" => Value::TextDecorationLine(parse_decoration_line(input, false)?),
+        "text-decoration" => Value::TextDecorationLine(parse_decoration_line(input, true)?),
+        _ => return Err(input.new_error_for_next_token()),
+    };
+    input.expect_exhausted()?;
+    Ok(value)
+}
+
+fn parse_css_wide_keyword(input: &mut Parser) -> Result<CssWideKeyword, Error> {
+    let ident = input.expect_ident_cloned()?;
+    match ident.to_ascii_lowercase().as_str() {
+        "inherit" => Ok(CssWideKeyword::Inherit),
+        "initial" => Ok(CssWideKeyword::Initial),
+        "unset" | "revert" | "revert-layer" => Ok(CssWideKeyword::Unset),
+        _ => Err(input.new_error_for_next_token()),
+    }
+}
+
+fn parse_display(input: &mut Parser) -> Result<Display, Error> {
+    let ident = input.expect_ident_cloned()?;
+    Ok(match ident.to_ascii_lowercase().as_str() {
+        "none" => Display::None,
+        "contents" => Display::Contents,
+        "inline" => Display::Inline,
+        "block" => Display::Block,
+        "inline-block" => Display::InlineBlock,
+        "flow-root" => Display::FlowRoot,
+        "list-item" => Display::ListItem,
+        "flex" => Display::Flex,
+        "inline-flex" => Display::InlineFlex,
+        "grid" => Display::Grid,
+        "inline-grid" => Display::InlineGrid,
+        "table" => Display::Table,
+        "inline-table" => Display::InlineTable,
+        "table-row-group" => Display::TableRowGroup,
+        "table-header-group" => Display::TableHeaderGroup,
+        "table-footer-group" => Display::TableFooterGroup,
+        "table-row" => Display::TableRow,
+        "table-cell" => Display::TableCell,
+        "table-column-group" => Display::TableColumnGroup,
+        "table-column" => Display::TableColumn,
+        "table-caption" => Display::TableCaption,
+        _ => return Err(input.new_error_for_next_token()),
+    })
+}
+
+fn parse_white_space(input: &mut Parser) -> Result<WhiteSpace, Error> {
+    let ident = input.expect_ident_cloned()?;
+    Ok(match ident.to_ascii_lowercase().as_str() {
+        "normal" => WhiteSpace::Normal,
+        "pre" => WhiteSpace::Pre,
+        "nowrap" => WhiteSpace::Nowrap,
+        "pre-wrap" => WhiteSpace::PreWrap,
+        "pre-line" => WhiteSpace::PreLine,
+        "break-spaces" => WhiteSpace::BreakSpaces,
+        _ => return Err(input.new_error_for_next_token()),
+    })
+}
+
+fn parse_font_weight(input: &mut Parser) -> Result<FontWeight, Error> {
+    let token = input.next()?.clone();
+    Ok(match token {
+        Token::Ident(ident) => match ident.to_ascii_lowercase().as_str() {
+            "normal" => FontWeight::Weight(400),
+            "bold" => FontWeight::Weight(700),
+            "bolder" => FontWeight::Bolder,
+            "lighter" => FontWeight::Lighter,
+            _ => return Err(input.new_error_for_next_token()),
+        },
+        Token::Number { value, .. } if (1.0..=1000.0).contains(&value) => {
+            FontWeight::Weight(value.round() as u16)
+        }
+        _ => return Err(input.new_error_for_next_token()),
+    })
+}
+
+fn parse_font_style(input: &mut Parser) -> Result<FontStyle, Error> {
+    let ident = input.expect_ident_cloned()?;
+    let style = match ident.to_ascii_lowercase().as_str() {
+        "normal" => FontStyle::Normal,
+        "italic" | "oblique" => FontStyle::Italic,
+        _ => return Err(input.new_error_for_next_token()),
+    };
+    // `oblique` may be followed by an angle, which we ignore.
+    if style == FontStyle::Italic {
+        let _ = input.try_parse(|input| match input.next()? {
+            Token::Dimension { .. } => Ok(()),
+            _ => Err(input.new_error_for_next_token::<()>()),
+        });
+    }
+    Ok(style)
+}
+
+/// Parses `text-decoration-line`, or with `shorthand`, `text-decoration`,
+/// which may also contain a style (`dotted`), colour and thickness that we
+/// do not use yet.
+fn parse_decoration_line(input: &mut Parser, shorthand: bool) -> Result<TextDecorationLine, Error> {
+    let mut line = TextDecorationLine::default();
+    let mut any = false;
+    let mut seen = Vec::new();
+    while !input.is_exhausted() {
+        // `try_parse` rewinds if the parse fails, so we can try each kind
+        // of part in turn.
+        if let Ok(keyword) = input.try_parse(|input| parse_line_keyword(input, shorthand)) {
+            // Each keyword may appear once, and `none` only on its own.
+            let is_line = |keyword: &str| {
+                matches!(keyword, "underline" | "overline" | "line-through" | "blink")
+            };
+            let clashes = seen.contains(&keyword)
+                || (keyword == "none" && seen.iter().any(|seen| is_line(seen)))
+                || (is_line(keyword) && seen.contains(&"none"));
+            if clashes {
+                return Err(input.new_error_for_next_token());
+            }
+            seen.push(keyword);
+            match keyword {
+                "underline" => line.underline = true,
+                "overline" => line.overline = true,
+                "line-through" => line.line_through = true,
+                _ => {}
+            }
+        } else if shorthand
+            && (input.try_parse(parse_color).is_ok() || input.try_parse(skip_length).is_ok())
+        {
+            // A colour or thickness, in the shorthand: not used yet.
+        } else {
+            return Err(input.new_error_for_next_token());
+        }
+        any = true;
+    }
+    if any {
+        Ok(line)
+    } else {
+        Err(input.new_error_for_next_token())
+    }
+}
+
+/// Parses one keyword of `text-decoration`: a line, or with `shorthand`, a
+/// line style. Returns it in lower case.
+fn parse_line_keyword(input: &mut Parser, shorthand: bool) -> Result<&'static str, Error> {
+    let ident = input.expect_ident_cloned()?;
+    let keyword = match ident.to_ascii_lowercase().as_str() {
+        "none" => "none",
+        "underline" => "underline",
+        "overline" => "overline",
+        "line-through" => "line-through",
+        "blink" => "blink",
+        "solid" | "double" | "dotted" | "dashed" | "wavy" | "auto" | "from-font" if shorthand => {
+            "style"
+        }
+        _ => return Err(input.new_error_for_next_token()),
+    };
+    Ok(keyword)
+}
+
+/// Skips one length or number token, such as `2px` or `0`.
+fn skip_length(input: &mut Parser) -> Result<(), Error> {
+    match input.next()? {
+        Token::Dimension { .. } | Token::Number { .. } | Token::Percentage { .. } => Ok(()),
+        _ => Err(input.new_error_for_next_token()),
+    }
+}
+
+/// Parses the `background` shorthand, keeping only its colour. Images,
+/// positions and the rest are skipped for now.
+fn parse_background_shorthand(input: &mut Parser) -> Result<Color, Error> {
+    let mut color = None;
+    while !input.is_exhausted() {
+        if let Ok(found) = input.try_parse(parse_color) {
+            color = Some(found);
+            continue;
+        }
+        // Skip anything else, including whole functions like `url(...)`.
+        let token = input.next()?.clone();
+        if matches!(
+            token,
+            Token::Function(_) | Token::ParenthesisBlock | Token::SquareBracketBlock
+        ) {
+            input.parse_nested_block(|input| {
+                while input.next().is_ok() {}
+                Ok::<(), Error>(())
+            })?;
+        }
+    }
+    // `background: url(x.png)` with no colour resets the colour to
+    // transparent.
+    Ok(color.unwrap_or(Color::Rgba(TRANSPARENT)))
+}
+
+/// Fully transparent black, the initial `background-color`.
+pub const TRANSPARENT: Rgba = Rgba {
+    red: 0,
+    green: 0,
+    blue: 0,
+    alpha: 0,
+};
+
+/// Parses a colour: a name (`red`), `#rgb`, `#rrggbb` (with optional alpha),
+/// `rgb()`/`rgba()`, `transparent` or `currentcolor`.
+/// See https://www.w3.org/TR/css-color-4/
+pub(crate) fn parse_color(input: &mut Parser) -> Result<Color, Error> {
+    let token = input.next()?.clone();
+    match token {
+        Token::Hash(hex) | Token::IDHash(hex) => cssparser::color::parse_hash_color(hex.as_bytes())
+            .map(|(red, green, blue, alpha)| rgba(red, green, blue, alpha))
+            .map_err(|()| input.new_error_for_next_token()),
+        Token::Ident(name) => match name.to_ascii_lowercase().as_str() {
+            "transparent" => Ok(Color::Rgba(TRANSPARENT)),
+            "currentcolor" => Ok(Color::CurrentColor),
+            name => cssparser::color::parse_named_color(name)
+                .map(|(red, green, blue)| rgba(red, green, blue, 1.0))
+                .map_err(|()| input.new_error_for_next_token()),
+        },
+        Token::Function(name) if matches!(name.to_ascii_lowercase().as_str(), "rgb" | "rgba") => {
+            input.parse_nested_block(parse_rgb_arguments)
+        }
+        _ => Err(input.new_error_for_next_token()),
+    }
+}
+
+/// Parses the inside of `rgb(...)`, in either the old comma syntax
+/// (`255, 0, 0, 0.5`) or the new space syntax (`255 0 0 / 50%`).
+fn parse_rgb_arguments(input: &mut Parser) -> Result<Color, Error> {
+    let red = parse_channel(input)?;
+    let commas = input.try_parse(|input| input.expect_comma()).is_ok();
+    let green = parse_channel(input)?;
+    if commas {
+        input.expect_comma()?;
+    }
+    let blue = parse_channel(input)?;
+
+    let has_alpha = if commas {
+        input.try_parse(|input| input.expect_comma()).is_ok()
+    } else {
+        input.try_parse(|input| input.expect_delim('/')).is_ok()
+    };
+    let alpha = if has_alpha {
+        match input.next()?.clone() {
+            Token::Number { value, .. } => value,
+            Token::Percentage { unit_value, .. } => unit_value,
+            _ => return Err(input.new_error_for_next_token()),
+        }
+    } else {
+        1.0
+    };
+    input.expect_exhausted()?;
+    Ok(rgba(red, green, blue, alpha))
+}
+
+/// Parses one of `rgb()`'s colour channels: a number from 0 to 255 or a
+/// percentage.
+fn parse_channel(input: &mut Parser) -> Result<u8, Error> {
+    let value = match input.next()?.clone() {
+        Token::Number { value, .. } => value,
+        Token::Percentage { unit_value, .. } => unit_value * 255.0,
+        _ => return Err(input.new_error_for_next_token()),
+    };
+    Ok(value.round().clamp(0.0, 255.0) as u8)
+}
+
+/// Builds a colour from 0–255 channels and an alpha from 0.0 to 1.0.
+fn rgba(red: u8, green: u8, blue: u8, alpha: f32) -> Color {
+    Color::Rgba(Rgba {
+        red,
+        green,
+        blue,
+        alpha: (alpha.clamp(0.0, 1.0) * 255.0).round() as u8,
+    })
+}
