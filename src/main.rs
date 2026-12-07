@@ -1,6 +1,6 @@
 //! The `termantula` command-line program.
 
-use std::io::Write;
+use std::io::{IsTerminal, Write};
 
 use anyhow::Context;
 use clap::Parser;
@@ -13,7 +13,7 @@ struct Args {
     /// The page to open: a URL, or a path to a local HTML file.
     address: String,
 
-    /// Print the page as plain text and exit.
+    /// Print the page as plain text instead of opening the viewer.
     #[arg(long)]
     dump: bool,
 
@@ -21,7 +21,8 @@ struct Args {
     #[arg(long, conflicts_with = "dump")]
     dump_dom: bool,
 
-    /// The width to wrap text to, in columns.
+    /// The width to wrap text to with --dump, in columns. (The viewer uses
+    /// the terminal's width.)
     #[arg(long, default_value_t = 80)]
     width: usize,
 }
@@ -33,14 +34,18 @@ fn main() -> anyhow::Result<()> {
         .with_context(|| format!("could not load {}", args.address))?;
     let document = termantula_dom::Document::parse(&fetched.body);
 
-    let output = if args.dump_dom {
-        document.dump()
-    } else {
-        // Until the TUI exists, `termantula <url>` without `--dump` also
-        // prints the text.
-        termantula_layout::render_text(&document, &fetched.url, args.width).dump()
-    };
-    print_output(&output)
+    if args.dump_dom {
+        return print_output(&document.dump());
+    }
+
+    // Open the full-screen viewer, unless the output is going to a file or
+    // another program (`termantula <url> | less`): then print the text.
+    if !args.dump && std::io::stdout().is_terminal() {
+        return termantula_tui::run(&document, &fetched.url).context("terminal error");
+    }
+
+    let page = termantula_layout::render_text(&document, &fetched.url, args.width);
+    print_output(&page.dump())
 }
 
 /// Writes `text` to standard output.

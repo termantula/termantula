@@ -9,6 +9,12 @@ repository.workspace = true
 publish = false
 
 [dependencies]
+# `crossterm` (terminal input and output) is used through ratatui's re-export,
+# `ratatui::crossterm`, so the two versions always match.
+ratatui = { version = "0.30.2", default-features = false, features = ["crossterm"] }
+termantula-dom = { path = "../dom" }
+termantula-layout = { path = "../layout" }
+url = "2.5.9"
 
 [lints]
 workspace = true
