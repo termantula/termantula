@@ -13,6 +13,7 @@ repository.workspace = true
 publish = false
 
 [dependencies]
+anyhow = "1.0.105"
 termantula-net = { path = "crates/net" }
 termantula-dom = { path = "crates/dom" }
 termantula-layout = { path = "crates/layout" }

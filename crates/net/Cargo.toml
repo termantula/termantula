@@ -9,6 +9,9 @@ repository.workspace = true
 publish = false
 
 [dependencies]
+reqwest = { version = "0.13.5", features = ["blocking"] }
+thiserror = "2.0.21"
+url = "2.5.9"
 
 [lints]
 workspace = true

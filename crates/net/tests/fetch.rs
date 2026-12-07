@@ -1,0 +1,163 @@
+//! Tests for `termantula_net::fetch`. None of these use the internet: HTTP
+//! tests talk to a tiny server on 127.0.0.1 that runs inside the test.
+
+use std::io::{BufRead, BufReader, Write};
+use std::net::TcpListener;
+use std::path::PathBuf;
+use std::thread;
+
+use termantula_net::{FetchError, fetch};
+
+/// A file in this crate's `tests/data` folder.
+fn data_file(name: &str) -> PathBuf {
+    PathBuf::from(env!("CARGO_MANIFEST_DIR"))
+        .join("tests/data")
+        .join(name)
+}
+
+/// Starts a tiny HTTP server on a free local port and returns its base URL,
+/// such as `http://127.0.0.1:41234`.
+///
+/// `routes` maps a request path to a full HTTP response. Unknown paths get
+/// a 404. The server answers `requests` requests and then stops.
+fn serve(routes: Vec<(&'static str, Vec<u8>)>, requests: usize) -> String {
+    let listener = TcpListener::bind("127.0.0.1:0").expect("bind test server");
+    let base = format!("http://{}", listener.local_addr().expect("local addr"));
+
+    thread::spawn(move || {
+        for stream in listener.incoming().take(requests) {
+            let mut stream = stream.expect("accept connection");
+
+            // The first line of a request looks like `GET /path HTTP/1.1`.
+            let mut reader = BufReader::new(&stream);
+            let mut request_line = String::new();
+            reader.read_line(&mut request_line).expect("read request");
+            // Skip the headers, which end with an empty line.
+            let mut line = String::new();
+            while reader.read_line(&mut line).expect("read header") > 2 {
+                line.clear();
+            }
+
+            let path = request_line.split(' ').nth(1).unwrap_or("/");
+            let response = routes
+                .iter()
+                .find(|(route, _)| *route == path)
+                .map(|(_, response)| response.clone())
+                .unwrap_or_else(|| response(404, "", b"not found"));
+            stream.write_all(&response).expect("write response");
+        }
+    });
+
+    base
+}
+
+/// Builds an HTTP response with a status, extra header lines and a body.
+/// The body is bytes, not a string, so tests can send text that is not UTF-8.
+fn response(status: u16, headers: &str, body: &[u8]) -> Vec<u8> {
+    let head = format!(
+        "HTTP/1.1 {status} X\r\nContent-Length: {}\r\nConnection: close\r\n{headers}\r\n",
+        body.len()
+    );
+    [head.as_bytes(), body].concat()
+}
+
+#[test]
+fn reads_a_local_file_by_path() {
+    let path = data_file("hello.html");
+    let doc = fetch(path.to_str().expect("UTF-8 path")).expect("fetch file");
+
+    assert!(doc.body.contains("<h1>Hello</h1>"));
+    assert_eq!(doc.url.scheme(), "file");
+    assert!(doc.url.path().ends_with("/tests/data/hello.html"));
+}
+
+#[test]
+fn reads_a_local_file_by_file_url() {
+    let path = std::fs::canonicalize(data_file("hello.html")).expect("canonicalize");
+    let url = url::Url::from_file_path(&path).expect("file URL");
+    let doc = fetch(url.as_str()).expect("fetch file URL");
+
+    assert!(doc.body.contains("<h1>Hello</h1>"));
+}
+
+#[test]
+fn replaces_invalid_utf8_instead_of_failing() {
+    let path = data_file("latin1.html");
+    let doc = fetch(path.to_str().expect("UTF-8 path")).expect("fetch file");
+
+    // The file holds the byte 0xE9 ("é" in Latin-1), which is not UTF-8.
+    assert!(doc.body.contains("caf\u{FFFD}"));
+}
+
+#[test]
+fn missing_file_is_an_error() {
+    let result = fetch("no/such/file.html");
+    assert!(matches!(result, Err(FetchError::File { .. })));
+}
+
+#[test]
+fn unsupported_scheme_is_an_error() {
+    let result = fetch("mailto:someone@example.com");
+    assert!(matches!(result, Err(FetchError::UnsupportedScheme(s)) if s == "mailto"));
+}
+
+#[test]
+fn fetches_over_http() {
+    let base = serve(
+        vec![(
+            "/page",
+            response(200, "Content-Type: text/html\r\n", b"<p>hi</p>"),
+        )],
+        1,
+    );
+    let doc = fetch(&format!("{base}/page")).expect("fetch page");
+
+    assert_eq!(doc.body, "<p>hi</p>");
+    assert_eq!(doc.url.as_str(), format!("{base}/page"));
+}
+
+#[test]
+fn follows_redirects_and_reports_the_final_url() {
+    let base = serve(
+        vec![
+            ("/old", response(301, "Location: /middle\r\n", b"")),
+            ("/middle", response(302, "Location: /new\r\n", b"")),
+            ("/new", response(200, "", b"arrived")),
+        ],
+        3,
+    );
+    let doc = fetch(&format!("{base}/old")).expect("fetch with redirects");
+
+    assert_eq!(doc.body, "arrived");
+    assert_eq!(doc.url.as_str(), format!("{base}/new"));
+}
+
+#[test]
+fn decodes_the_charset_from_the_content_type_header() {
+    // "café" in Latin-1: the "é" is the single byte 0xE9, which is not UTF-8.
+    let base = serve(
+        vec![(
+            "/",
+            response(
+                200,
+                "Content-Type: text/html; charset=iso-8859-1\r\n",
+                b"caf\xE9",
+            ),
+        )],
+        1,
+    );
+    let doc = fetch(&format!("{base}/")).expect("fetch Latin-1 page");
+
+    assert_eq!(doc.body, "café");
+}
+
+#[test]
+fn http_error_status_is_an_error() {
+    let base = serve(vec![], 1);
+    let result = fetch(&format!("{base}/missing"));
+
+    assert!(matches!(
+        result,
+        Err(FetchError::Status { status: 404, .. })
+    ));
+}
