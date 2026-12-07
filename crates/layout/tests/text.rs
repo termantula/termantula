@@ -242,3 +242,114 @@ fn wide_characters_wrap_by_display_width() {
     let page = render("<p>日本語のテキストです</p>", 10);
     assert_eq!(page.lines, ["日本語のテ", "キストです"]);
 }
+
+/// The text a link covers on screen: each of its spans, cut out of its line.
+fn link_text(page: &TextPage, link: usize) -> Vec<String> {
+    page.links[link]
+        .spans
+        .iter()
+        .map(|span| {
+            // Columns are terminal cells, so walk the line counting widths.
+            let mut column = 0;
+            let mut out = String::new();
+            for ch in page.lines[span.line].chars() {
+                if column >= span.start && column < span.end {
+                    out.push(ch);
+                }
+                column += termantula_layout::display_width(ch.encode_utf8(&mut [0; 4]));
+            }
+            out
+        })
+        .collect()
+}
+
+#[test]
+fn link_positions_cover_the_marker_and_text() {
+    let page = render(r#"<p>See <a href="/a">the about page</a> now.</p>"#, 80);
+    assert_eq!(link_text(&page, 0), ["[1]the about page"]);
+    assert_eq!(page.links[0].spans[0].line, 0);
+    assert_eq!(page.links[0].spans[0].start, 4);
+}
+
+#[test]
+fn a_wrapped_link_has_one_span_per_line() {
+    let page = render(
+        r#"<p>Some text <a href="/a">a long link text</a> after</p>"#,
+        18,
+    );
+    assert_eq!(page.lines, ["Some text [1]a", "long link text", "after"]);
+    assert_eq!(link_text(&page, 0), ["[1]a", "long link text"]);
+}
+
+#[test]
+fn link_positions_count_indents_and_wide_characters() {
+    let page = render(r#"<ul><li>日本 <a href="/a">link</a></li></ul>"#, 80);
+    assert_eq!(page.lines, ["  * 日本 [1]link"]);
+    // "  * " is 4 columns and "日本 " is 5, so the link starts at column 9.
+    assert_eq!(page.links[0].spans[0].start, 9);
+    assert_eq!(link_text(&page, 0), ["[1]link"]);
+}
+
+#[test]
+fn links_containing_blocks_cover_every_block() {
+    let page = render(
+        r#"<a href="/story"><h3>Headline</h3><p>Summary text</p></a>"#,
+        80,
+    );
+    assert_eq!(link_text(&page, 0), ["[1]", "Headline", "Summary text"]);
+}
+
+#[test]
+fn several_links_on_one_line() {
+    let page = render(r#"<a href="/1">one</a> | <a href="/2">two</a>"#, 80);
+    assert_eq!(link_text(&page, 0), ["[1]one"]);
+    assert_eq!(link_text(&page, 1), ["[2]two"]);
+}
+
+#[test]
+fn links_in_preformatted_text() {
+    let page = render("<pre>\tx <a href=\"/a\">y</a></pre>", 80);
+    assert_eq!(page.lines, ["        x [1]y"]);
+    assert_eq!(page.links[0].spans[0].start, 10);
+}
+
+#[test]
+fn anchors_record_the_line_of_each_id() {
+    let page = render(
+        r#"<p id="intro">Intro</p><h2 id="history">History</h2>
+           <p>Text with <span id="inline">an inline</span> id.</p>
+           <a name="old-style"></a><p>Old</p>"#,
+        80,
+    );
+    assert_eq!(
+        page.lines,
+        [
+            "Intro",
+            "",
+            "History",
+            "-------",
+            "",
+            "Text with an inline id.",
+            "",
+            "Old"
+        ]
+    );
+    assert_eq!(page.anchors.get("intro"), Some(&0));
+    assert_eq!(page.anchors.get("history"), Some(&2));
+    assert_eq!(page.anchors.get("inline"), Some(&5));
+    assert_eq!(page.anchors.get("old-style"), Some(&7));
+    assert_eq!(page.anchors.get("missing"), None);
+}
+
+#[test]
+fn an_id_in_the_middle_of_a_wrapped_paragraph_is_on_its_line() {
+    let page = render(r#"<p>one two three four <b id="here">five</b> six</p>"#, 10);
+    assert_eq!(page.lines, ["one two", "three four", "five six"]);
+    assert_eq!(page.anchors.get("here"), Some(&2));
+}
+
+#[test]
+fn the_first_element_with_an_id_wins() {
+    let page = render(r#"<p id="x">one</p><p id="x">two</p>"#, 80);
+    assert_eq!(page.anchors.get("x"), Some(&0));
+}

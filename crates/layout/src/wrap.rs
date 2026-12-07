@@ -1,5 +1,7 @@
 //! Word wrapping that knows how wide each character is in a terminal.
 
+use std::ops::Range;
+
 use unicode_segmentation::UnicodeSegmentation;
 use unicode_width::UnicodeWidthStr;
 
@@ -19,56 +21,118 @@ pub fn display_width(text: &str) -> usize {
 /// points (a "grapheme cluster", such as an emoji with a skin tone).
 /// Non-breaking spaces (U+00A0) are kept as part of their word.
 pub fn wrap(text: &str, width: usize) -> Vec<String> {
-    let width = width.max(1);
-    let mut lines = Vec::new();
-    let mut line = String::new();
-    let mut line_width = 0;
+    wrap_ranges(text, width)
+        .into_iter()
+        .map(|range| text[range].to_string())
+        .collect()
+}
 
-    for word in text.split(' ').filter(|word| !word.is_empty()) {
+/// Like [`wrap`], but says where each line is in `text`, as a range of byte
+/// positions. The renderer uses this to work out where links end up.
+///
+/// Each line is one unbroken slice of `text`: lines only break at a space
+/// (which is dropped) or between two characters. `text` must not have runs
+/// of spaces or leading or trailing spaces.
+pub(crate) fn wrap_ranges(text: &str, width: usize) -> Vec<Range<usize>> {
+    let mut lines = LineBuilder::new(width.max(1));
+    let mut word_start = 0;
+
+    for word in text.split(' ') {
+        let this_word = word_start..word_start + word.len();
+        // The next word starts after this one and the space after it.
+        word_start = this_word.end + 1;
+        if word.is_empty() {
+            continue;
+        }
+
         for (index, piece) in break_pieces(word).into_iter().enumerate() {
-            let piece_width = display_width(piece);
+            // `piece` is a range within `word`; make it a range within `text`.
+            let piece = this_word.start + piece.start..this_word.start + piece.end;
+            let piece_width = display_width(&text[piece.clone()]);
             // The first piece of a word follows a space; the others are
             // joined straight on to the piece before.
             let gap = if index == 0 { 1 } else { 0 };
 
             // Add the piece to the current line if it fits.
-            if line_width > 0 && line_width + gap + piece_width <= width {
-                if gap == 1 {
-                    line.push(' ');
-                }
-                line.push_str(piece);
-                line_width += gap + piece_width;
+            if lines.fits(gap + piece_width) {
+                lines.extend(piece.end, gap + piece_width);
                 continue;
             }
 
             // Otherwise the piece starts a new line.
-            if line_width > 0 {
-                lines.push(std::mem::take(&mut line));
-                line_width = 0;
-            }
-            if piece_width <= width {
-                line.push_str(piece);
-                line_width = piece_width;
+            lines.finish_line();
+            if piece_width <= lines.max_width {
+                lines.start(piece, piece_width);
                 continue;
             }
 
             // The piece is wider than a whole line, so split it anywhere.
-            for grapheme in piece.graphemes(true) {
-                let grapheme_width = display_width(grapheme);
-                if line_width > 0 && line_width + grapheme_width > width {
-                    lines.push(std::mem::take(&mut line));
-                    line_width = 0;
+            for (offset, grapheme) in text[piece.clone()].grapheme_indices(true) {
+                let grapheme_start = piece.start + offset;
+                let grapheme = grapheme_start..grapheme_start + grapheme.len();
+                let grapheme_width = display_width(&text[grapheme.clone()]);
+                if lines.fits(grapheme_width) {
+                    lines.extend(grapheme.end, grapheme_width);
+                } else {
+                    lines.finish_line();
+                    lines.start(grapheme, grapheme_width);
                 }
-                line.push_str(grapheme);
-                line_width += grapheme_width;
             }
         }
     }
 
-    if !line.is_empty() {
-        lines.push(line);
+    lines.finish_line();
+    lines.lines
+}
+
+/// Collects the lines for [`wrap_ranges`].
+struct LineBuilder {
+    max_width: usize,
+    /// The finished lines.
+    lines: Vec<Range<usize>>,
+    /// The line being built, if it has anything in it yet.
+    current: Option<Range<usize>>,
+    /// How wide the line being built is, in columns.
+    current_width: usize,
+}
+
+impl LineBuilder {
+    fn new(max_width: usize) -> LineBuilder {
+        LineBuilder {
+            max_width,
+            lines: Vec::new(),
+            current: None,
+            current_width: 0,
+        }
     }
-    lines
+
+    /// Whether `width` more columns fit on the line being built. (They never
+    /// "fit" on an empty line: an empty line is started with `start`.)
+    fn fits(&self, width: usize) -> bool {
+        self.current.is_some() && self.current_width + width <= self.max_width
+    }
+
+    /// Starts a new line holding `range`.
+    fn start(&mut self, range: Range<usize>, width: usize) {
+        self.current = Some(range);
+        self.current_width = width;
+    }
+
+    /// Extends the line being built to `end`, adding `width` columns.
+    fn extend(&mut self, end: usize, width: usize) {
+        if let Some(current) = &mut self.current {
+            current.end = end;
+            self.current_width += width;
+        }
+    }
+
+    /// Ends the line being built, if there is one.
+    fn finish_line(&mut self) {
+        if let Some(line) = self.current.take() {
+            self.lines.push(line);
+        }
+        self.current_width = 0;
+    }
 }
 
 /// Characters that should not start a line: closing brackets and
@@ -79,13 +143,13 @@ const NO_LINE_START: &str = "、。，．・：；？！ー）」』】〕〉》
 const NO_LINE_END: &str = "（「『【〔〈《｛［〘〖〝‘“([{";
 
 /// Splits a word (text with no spaces) into the pieces a line may break
-/// between.
+/// between, as ranges of byte positions within `word`.
 ///
 /// This is a simple version of the Unicode line breaking rules
 /// (https://www.unicode.org/reports/tr14/): a break is allowed next to a
 /// wide character (CJK text, which has no spaces between words), except
 /// before closing punctuation or after opening punctuation.
-fn break_pieces(word: &str) -> Vec<&str> {
+fn break_pieces(word: &str) -> Vec<Range<usize>> {
     let mut pieces = Vec::new();
     let mut start = 0;
     let mut previous: Option<&str> = None;
@@ -93,13 +157,13 @@ fn break_pieces(word: &str) -> Vec<&str> {
     for (index, grapheme) in word.grapheme_indices(true) {
         if let Some(previous) = previous {
             if can_break_between(previous, grapheme) {
-                pieces.push(&word[start..index]);
+                pieces.push(start..index);
                 start = index;
             }
         }
         previous = Some(grapheme);
     }
-    pieces.push(&word[start..]);
+    pieces.push(start..word.len());
     pieces
 }
 
@@ -190,6 +254,14 @@ mod tests {
         let word = "e\u{301}e\u{301}e\u{301}";
         assert_eq!(display_width(word), 3);
         assert_eq!(wrap(word, 2), ["e\u{301}e\u{301}", "e\u{301}"]);
+    }
+
+    #[test]
+    fn ranges_point_at_each_line_in_the_text() {
+        let text = "the quick brown fox";
+        let ranges = wrap_ranges(text, 10);
+        assert_eq!(ranges, [0..9, 10..19]);
+        assert_eq!(&text[ranges[0].clone()], "the quick");
     }
 
     #[test]

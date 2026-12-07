@@ -4,12 +4,14 @@
 //! elements and a few special cases (lists, headings, `<pre>`, links); there
 //! is no CSS yet.
 
+use std::collections::HashMap;
 use std::fmt::Write;
+use std::ops::Range;
 
 use termantula_dom::{Document, Element, NodeData, NodeId};
 use url::Url;
 
-use crate::wrap::{display_width, wrap};
+use crate::wrap::{display_width, wrap_ranges};
 
 /// How many columns a `<blockquote>` or `<dd>` is indented by.
 const BLOCK_INDENT: usize = 4;
@@ -26,6 +28,9 @@ pub struct TextPage {
     /// The page's links, in order. A link is shown in the text as `[n]`,
     /// where `n` is its position in this list plus one.
     pub links: Vec<Link>,
+    /// The line each element `id` (and `<a name>`) is on, for links to a
+    /// place in the page such as `#history`.
+    pub anchors: HashMap<String, usize>,
 }
 
 /// A link (`<a href="...">`) on a [`TextPage`].
@@ -34,6 +39,21 @@ pub struct Link {
     /// Where the link goes: an absolute URL if the `href` could be resolved
     /// against the page's address, otherwise the `href` exactly as written.
     pub url: String,
+    /// Where the link's text (including its `[n]`) is on the page. Usually
+    /// one span, but a link that wraps onto the next line has one per line.
+    pub spans: Vec<Span>,
+}
+
+/// A stretch of one line of a [`TextPage`].
+#[derive(Debug, Clone, Copy, PartialEq, Eq)]
+pub struct Span {
+    /// The line's index in [`TextPage::lines`].
+    pub line: usize,
+    /// The first column of the span, counting from 0. Columns are terminal
+    /// cells, so a wide character takes two.
+    pub start: usize,
+    /// The column just after the span.
+    pub end: usize,
 }
 
 impl TextPage {
@@ -125,6 +145,16 @@ struct Renderer {
     pre_depth: usize,
     /// The lists we are inside, innermost last.
     lists: Vec<List>,
+    /// Links that have started but not ended yet: their index in `links`,
+    /// and where in `inline` their text starts.
+    open_links: Vec<(usize, usize)>,
+    /// Links that ended in the current block: their index in `links`, and
+    /// the part of `inline` that holds their text.
+    link_ranges: Vec<(usize, Range<usize>)>,
+    /// Element ids seen but not yet placed on a line, and where in `inline`
+    /// the element started.
+    pending_anchors: Vec<(String, usize)>,
+    anchors: HashMap<String, usize>,
 }
 
 impl Renderer {
@@ -141,6 +171,10 @@ impl Renderer {
             blank_line_wanted: false,
             pre_depth: 0,
             lists: Vec::new(),
+            open_links: Vec::new(),
+            link_ranges: Vec::new(),
+            pending_anchors: Vec::new(),
+            anchors: HashMap::new(),
         }
     }
 
@@ -149,9 +183,15 @@ impl Renderer {
         while self.lines.last().is_some_and(|line| line.is_empty()) {
             self.lines.pop();
         }
+        // Ids at the very end of the page, with no text after them.
+        let last_line = self.lines.len().saturating_sub(1);
+        for (id, _) in std::mem::take(&mut self.pending_anchors) {
+            self.anchors.entry(id).or_insert(last_line);
+        }
         TextPage {
             lines: self.lines,
             links: self.links,
+            anchors: self.anchors,
         }
     }
 
@@ -183,6 +223,18 @@ impl Renderer {
         if is_hidden(element) {
             return;
         }
+        // Remember where elements with an id are, for `#id` links.
+        // See https://html.spec.whatwg.org/multipage/browsing-the-web.html#find-a-potential-indicated-element
+        let old_style_name = if name == "a" {
+            element.attribute("name")
+        } else {
+            None
+        };
+        let anchor = element.attribute("id").or(old_style_name);
+        if let Some(anchor) = anchor.filter(|anchor| !anchor.is_empty()) {
+            self.pending_anchors
+                .push((anchor.to_string(), self.inline.len()));
+        }
 
         match name {
             "br" => self.line_break(),
@@ -198,10 +250,11 @@ impl Renderer {
                 }
             }
             "a" => {
-                if let Some(href) = element.attribute("href") {
-                    self.add_link(href);
-                }
+                let link = element.attribute("href").map(|href| self.add_link(href));
                 self.walk_children(document, id);
+                if let Some(link) = link {
+                    self.end_link(link);
+                }
             }
             "td" | "th" => {
                 // Tables come in milestone 3. For now, cells in a row are
@@ -275,8 +328,9 @@ impl Renderer {
         }
     }
 
-    /// Records a link and shows its number, like `[3]`, in the text.
-    fn add_link(&mut self, href: &str) {
+    /// Records a link, shows its number (like `[3]`) in the text, and
+    /// returns the link's index in `links`.
+    fn add_link(&mut self, href: &str) -> usize {
         // `href` values often have stray spaces around them, which browsers
         // ignore.
         let href = href.trim();
@@ -284,8 +338,29 @@ impl Renderer {
             Ok(url) => url.to_string(),
             Err(_) => href.to_string(),
         };
-        self.links.push(Link { url });
-        self.add_text(&format!("[{}]", self.links.len()));
+        self.links.push(Link {
+            url,
+            spans: Vec::new(),
+        });
+        let index = self.links.len() - 1;
+
+        let marker = format!("[{}]", index + 1);
+        self.add_text(&marker);
+        // The link starts at its marker (after any space `add_text` added).
+        let start = self.inline.len() - marker.len();
+        self.open_links.push((index, start));
+        index
+    }
+
+    /// Marks the end of link `index`'s text.
+    fn end_link(&mut self, index: usize) {
+        let position = self.open_links.iter().position(|(open, _)| *open == index);
+        if let Some(position) = position {
+            let (_, start) = self.open_links.remove(position);
+            if start < self.inline.len() {
+                self.link_ranges.push((index, start..self.inline.len()));
+            }
+        }
     }
 
     /// Handles `<br>`: ends the current line without starting a new block.
@@ -424,31 +499,93 @@ impl Renderer {
         self.width.saturating_sub(self.indent).max(MIN_TEXT_WIDTH)
     }
 
-    /// Turns the collected text of the current block into lines.
+    /// Turns the collected text of the current block into lines, and works
+    /// out where its links and anchors ended up.
     fn flush_inline(&mut self) {
         let text = std::mem::take(&mut self.inline);
         self.pending_space = false;
-        if text.is_empty() {
-            return;
-        }
 
-        if self.pre_depth > 0 {
-            // Keep preformatted text exactly, one line per line, unwrapped.
-            let text = text.strip_suffix('\n').unwrap_or(&text);
-            for line in text.split('\n') {
-                self.emit_line(&expand_tabs(line));
+        // A link still open (one containing a block, say) carries on in the
+        // next block: end its range here and restart it at the next text.
+        for (index, start) in &mut self.open_links {
+            if *start < text.len() {
+                self.link_ranges.push((*index, *start..text.len()));
+            }
+            *start = 0;
+        }
+        let link_ranges = std::mem::take(&mut self.link_ranges);
+        if text.is_empty() {
+            // Anchors wait for the next line of text.
+            for (_, offset) in &mut self.pending_anchors {
+                *offset = 0;
             }
             return;
         }
 
-        for line in wrap(&text, self.text_width()) {
-            // Non-breaking spaces did their job in `wrap`; show them as spaces.
-            self.emit_line(&line.replace('\u{a0}', " "));
+        // Where each line is in `text`.
+        let pre = self.pre_depth > 0;
+        let line_ranges = if pre {
+            pre_line_ranges(&text)
+        } else {
+            wrap_ranges(&text, self.text_width())
+        };
+
+        let mut emitted = Vec::new();
+        for range in line_ranges {
+            let slice = &text[range.clone()];
+            let line_text = if pre {
+                expand_tabs(slice)
+            } else {
+                // Non-breaking spaces did their job in `wrap`; show them as
+                // spaces.
+                slice.replace('\u{a0}', " ")
+            };
+            let (line, prefix_width) = self.emit_line(&line_text);
+            emitted.push((line, range.clone()));
+
+            // The parts of links on this line.
+            for (index, link_range) in &link_ranges {
+                let start = link_range.start.max(range.start);
+                let end = link_range.end.min(range.end);
+                if start >= end {
+                    continue;
+                }
+                let columns = |to: usize| {
+                    let before = &text[range.start..to];
+                    let width = if pre {
+                        display_width(&expand_tabs(before))
+                    } else {
+                        display_width(before)
+                    };
+                    prefix_width + width
+                };
+                let span = Span {
+                    line,
+                    start: columns(start),
+                    end: columns(end),
+                };
+                if let Some(link) = self.links.get_mut(*index) {
+                    link.spans.push(span);
+                }
+            }
+        }
+
+        // Each anchor is on the line holding the text that followed it.
+        for (id, offset) in std::mem::take(&mut self.pending_anchors) {
+            let line = emitted
+                .iter()
+                .find(|(_, range)| offset < range.end)
+                .or(emitted.last())
+                .map(|(line, _)| *line);
+            if let Some(line) = line {
+                self.anchors.entry(id).or_insert(line);
+            }
         }
     }
 
     /// Adds one finished line, with the current indent and list marker.
-    fn emit_line(&mut self, text: &str) {
+    /// Returns the line's index, and how many columns come before `text`.
+    fn emit_line(&mut self, text: &str) -> (usize, usize) {
         if self.blank_line_wanted && self.lines.last().is_some_and(|line| !line.is_empty()) {
             self.lines.push(String::new());
         }
@@ -464,10 +601,25 @@ impl Renderer {
             }
             None => line.push_str(&" ".repeat(self.indent)),
         }
+        let prefix_width = display_width(&line);
         line.push_str(text);
         line.truncate(line.trim_end().len());
         self.lines.push(line);
+        (self.lines.len() - 1, prefix_width)
     }
+}
+
+/// Where each line of preformatted `text` is: split at newlines, ignoring
+/// one newline at the very end.
+fn pre_line_ranges(text: &str) -> Vec<Range<usize>> {
+    let text = text.strip_suffix('\n').unwrap_or(text);
+    let mut ranges = Vec::new();
+    let mut start = 0;
+    for line in text.split('\n') {
+        ranges.push(start..start + line.len());
+        start += line.len() + 1;
+    }
+    ranges
 }
 
 /// Replaces tabs with spaces, to the next multiple of 8 columns.
