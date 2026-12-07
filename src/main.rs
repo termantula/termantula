@@ -41,7 +41,7 @@ fn main() -> anyhow::Result<()> {
     // Open the full-screen viewer, unless the output is going to a file or
     // another program (`termantula <url> | less`): then print the text.
     if !args.dump && std::io::stdout().is_terminal() {
-        return termantula_tui::run(&document, &fetched.url).context("terminal error");
+        return termantula_tui::run(document, fetched.url).context("terminal error");
     }
 
     let page = termantula_layout::render_text(&document, &fetched.url, args.width);

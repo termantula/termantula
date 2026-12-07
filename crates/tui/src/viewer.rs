@@ -1,57 +1,123 @@
-//! The page viewer: what is on screen, and how keys move it.
+//! The page viewer: what is on screen, and how keys move around it.
 
 use ratatui::Frame;
 use ratatui::crossterm::event::{KeyCode, KeyEvent, KeyModifiers};
 use ratatui::layout::{Alignment, Constraint, Layout};
-use ratatui::style::{Modifier, Style};
-use ratatui::text::Line;
+use ratatui::style::{Color, Modifier, Style};
+use ratatui::text::{Line, Span};
 use ratatui::widgets::Paragraph;
 use termantula_dom::Document;
-use termantula_layout::{TextPage, render_text};
+use termantula_layout::{TextPage, display_width, render_text};
+use unicode_segmentation::UnicodeSegmentation;
 use url::Url;
 
 /// The keys, as shown in the status bar.
-const KEY_HELP: &str = "j/k scroll  space/b page  q quit";
+const KEY_HELP: &str = "tab/enter links  bksp back  q quit";
+
+/// How links look.
+const LINK_STYLE: Style = Style::new()
+    .fg(Color::Cyan)
+    .add_modifier(Modifier::UNDERLINED);
+/// How the selected link looks.
+const SELECTED_STYLE: Style = Style::new().add_modifier(Modifier::REVERSED);
 
 /// What the event loop should do after a key press.
-#[derive(Debug, Clone, Copy, PartialEq, Eq)]
+#[derive(Debug, Clone, PartialEq, Eq)]
 pub(crate) enum Action {
     Continue,
     Quit,
+    /// Load this page and show it with [`Viewer::open_page`].
+    Open(Url),
 }
 
-/// A page on screen, and how far down it is scrolled.
-///
-/// The `'a` is a lifetime: a `Viewer` borrows the document and URL (to
-/// re-render the page when the window is resized), so it must not outlive
-/// them. Rust checks this at compile time.
-pub(crate) struct Viewer<'a> {
-    document: &'a Document,
-    url: &'a Url,
+/// A page we can go back to.
+struct PageState {
+    document: Document,
+    url: Url,
+    scroll: usize,
+    selected: Option<usize>,
+}
+
+/// One step back in the history.
+enum HistoryEntry {
+    /// A different page.
+    Page(PageState),
+    /// Another place on the current page, before following a `#id` link.
+    Position {
+        scroll: usize,
+        selected: Option<usize>,
+    },
+}
+
+/// A page on screen: where it is scrolled to, which link is selected, and
+/// the history of pages before it.
+pub(crate) struct Viewer {
+    document: Document,
+    url: Url,
     /// The page rendered at the current terminal width.
     page: TextPage,
+    /// For each line of `page`, the links on it: start column, end column
+    /// and the link's index in `page.links`.
+    links_by_line: Vec<Vec<(usize, usize, usize)>>,
     /// The index of the first line on screen.
     scroll: usize,
+    /// The link that Enter follows, as an index in `page.links`.
+    selected: Option<usize>,
+    /// A message for the status bar, such as an error. Cleared by the next key.
+    message: Option<String>,
+    /// Where Backspace goes, most recent last.
+    history: Vec<HistoryEntry>,
     /// The terminal's size, in cells.
     width: u16,
     height: u16,
 }
 
-impl<'a> Viewer<'a> {
-    /// Creates a viewer for `document`, for a terminal of the given size.
-    pub(crate) fn new(document: &'a Document, url: &'a Url, width: u16, height: u16) -> Self {
-        Viewer {
+impl Viewer {
+    /// Creates a viewer showing `document`, for a terminal of the given size.
+    pub(crate) fn new(document: Document, url: Url, width: u16, height: u16) -> Viewer {
+        let mut viewer = Viewer {
+            page: render_text(&document, &url, usize::from(width)),
+            links_by_line: Vec::new(),
             document,
             url,
-            page: render_text(document, url, usize::from(width)),
             scroll: 0,
+            selected: None,
+            message: None,
+            history: Vec::new(),
             width,
             height,
-        }
+        };
+        viewer.index_links();
+        viewer.jump_to_fragment();
+        viewer
+    }
+
+    /// Shows a newly loaded page. The current page goes into the history.
+    pub(crate) fn open_page(&mut self, document: Document, url: Url) {
+        // `mem::replace` swaps the new document in and hands back the old
+        // one, so it can move into the history without being copied.
+        let old = PageState {
+            document: std::mem::replace(&mut self.document, document),
+            url: std::mem::replace(&mut self.url, url),
+            scroll: self.scroll,
+            selected: self.selected,
+        };
+        self.history.push(HistoryEntry::Page(old));
+        self.scroll = 0;
+        self.selected = None;
+        self.message = None;
+        self.rerender();
+        self.jump_to_fragment();
+    }
+
+    /// Sets the status bar message, until the next key press.
+    pub(crate) fn set_message(&mut self, message: String) {
+        self.message = Some(message);
     }
 
     /// Handles one key press.
     pub(crate) fn handle_key(&mut self, key: KeyEvent) -> Action {
+        self.message = None;
         let control = key.modifiers.contains(KeyModifiers::CONTROL);
         match key.code {
             // Raw mode turns off the usual Ctrl-C, so handle it ourselves.
@@ -64,6 +130,11 @@ impl<'a> Viewer<'a> {
             KeyCode::Char('b') | KeyCode::PageUp => self.scroll_up(self.page_step()),
             KeyCode::Home => self.scroll = 0,
             KeyCode::Char('G') | KeyCode::End => self.scroll = self.max_scroll(),
+
+            KeyCode::Tab => self.select_next(),
+            KeyCode::BackTab => self.select_previous(),
+            KeyCode::Enter => return self.follow_selected(),
+            KeyCode::Backspace => self.back(),
             _ => {}
         }
         Action::Continue
@@ -74,12 +145,12 @@ impl<'a> Viewer<'a> {
     pub(crate) fn resize(&mut self, width: u16, height: u16) {
         let old_len = self.page.lines.len().max(1);
         let was_at_bottom = self.scroll > 0 && self.scroll >= self.max_scroll();
-        if width != self.width {
-            self.page = render_text(self.document, self.url, usize::from(width));
-        }
+        let width_changed = width != self.width;
         self.width = width;
         self.height = height;
-        // The same fraction of the way down the page as before.
+        if width_changed {
+            self.rerender();
+        }
         self.scroll = if was_at_bottom {
             self.max_scroll()
         } else {
@@ -92,27 +163,53 @@ impl<'a> Viewer<'a> {
         let [text_area, status_area] =
             Layout::vertical([Constraint::Min(0), Constraint::Length(1)]).areas(frame.area());
 
-        let visible: Vec<Line> = self
-            .page
-            .lines
-            .iter()
-            .skip(self.scroll)
+        let visible: Vec<Line> = (self.scroll..self.page.lines.len())
             .take(usize::from(text_area.height))
-            .map(|line| Line::raw(line.as_str()))
+            .map(|index| self.styled_line(index))
             .collect();
         frame.render_widget(Paragraph::new(visible), text_area);
 
-        let status_style = Style::new().add_modifier(Modifier::REVERSED);
+        // The left of the status bar: a message, or else the selected link's
+        // address, or else the page's.
+        let left = match (&self.message, self.selected) {
+            (Some(message), _) => message.clone(),
+            (None, Some(selected)) => self.page.links[selected].url.clone(),
+            (None, None) => self.url.to_string(),
+        };
         let right = format!(" {}  {} ", self.position(), KEY_HELP);
-        let left = format!(" {}", self.url);
-        frame.render_widget(Paragraph::new(left).style(status_style), status_area);
-        // Drawn second, so if the URL is long the right-hand side wins.
+        let status_style = Style::new().add_modifier(Modifier::REVERSED);
+        frame.render_widget(
+            Paragraph::new(format!(" {left}")).style(status_style),
+            status_area,
+        );
+        // Drawn second, so if the left part is long the right-hand side wins.
         frame.render_widget(
             Paragraph::new(right)
                 .style(status_style)
                 .alignment(Alignment::Right),
             status_area,
         );
+    }
+
+    /// Line `index` of the page, with its links highlighted.
+    fn styled_line(&self, index: usize) -> Line<'_> {
+        let text = self.page.lines[index].as_str();
+        let mut spans = Vec::new();
+        let mut done = 0; // How much of `text` (in bytes) is in `spans` so far.
+        for &(start, end, link) in &self.links_by_line[index] {
+            let start = byte_at_column(text, start).max(done);
+            let end = byte_at_column(text, end).max(start);
+            let style = if self.selected == Some(link) {
+                SELECTED_STYLE
+            } else {
+                LINK_STYLE
+            };
+            spans.push(Span::raw(&text[done..start]));
+            spans.push(Span::styled(&text[start..end], style));
+            done = end;
+        }
+        spans.push(Span::raw(&text[done..]));
+        Line::from(spans)
     }
 
     /// Where we are in the page, like `Top`, `Bot`, `All` or `42%`.
@@ -125,6 +222,155 @@ impl<'a> Viewer<'a> {
             "Bot".to_string()
         } else {
             format!("{}%", self.scroll * 100 / self.max_scroll())
+        }
+    }
+
+    /// Renders the current document at the current width.
+    fn rerender(&mut self) {
+        self.page = render_text(&self.document, &self.url, usize::from(self.width));
+        self.index_links();
+        self.scroll = self.scroll.min(self.max_scroll());
+    }
+
+    /// Fills in `links_by_line` from the page's links.
+    fn index_links(&mut self) {
+        self.links_by_line = vec![Vec::new(); self.page.lines.len()];
+        for (index, link) in self.page.links.iter().enumerate() {
+            for span in &link.spans {
+                if let Some(line) = self.links_by_line.get_mut(span.line) {
+                    line.push((span.start, span.end, index));
+                }
+            }
+        }
+        for line in &mut self.links_by_line {
+            line.sort();
+        }
+    }
+
+    /// The first line a link is on, if it is shown at all.
+    fn link_line(&self, link: usize) -> Option<usize> {
+        self.page.links[link].spans.first().map(|span| span.line)
+    }
+
+    /// Whether any of a link is on screen.
+    fn link_is_visible(&self, link: usize) -> bool {
+        let screen = self.scroll..self.scroll + self.text_height();
+        self.page.links[link]
+            .spans
+            .iter()
+            .any(|span| screen.contains(&span.line))
+    }
+
+    /// Tab: selects the next link. If the selected link is off screen,
+    /// starts from the first link on screen instead.
+    fn select_next(&mut self) {
+        let count = self.page.links.len();
+        let next = match self.selected {
+            Some(selected) if self.link_is_visible(selected) => Some((selected + 1) % count),
+            _ => (0..count)
+                .find(|&link| self.link_line(link).is_some_and(|line| line >= self.scroll))
+                .or(if count > 0 { Some(0) } else { None }),
+        };
+        self.select(next);
+    }
+
+    /// Shift-Tab: selects the previous link, or the last link on screen.
+    fn select_previous(&mut self) {
+        let count = self.page.links.len();
+        let bottom = self.scroll + self.text_height();
+        let previous = match self.selected {
+            Some(selected) if self.link_is_visible(selected) => {
+                Some((selected + count - 1) % count)
+            }
+            _ => (0..count)
+                .rev()
+                .find(|&link| self.link_line(link).is_some_and(|line| line < bottom))
+                .or(count.checked_sub(1)),
+        };
+        self.select(previous);
+    }
+
+    /// Selects a link and scrolls it into view.
+    fn select(&mut self, link: Option<usize>) {
+        let Some(link) = link else {
+            self.message = Some("No links on this page".to_string());
+            return;
+        };
+        self.selected = Some(link);
+        if let Some(line) = self.link_line(link) {
+            if line < self.scroll {
+                self.scroll = line;
+            } else if line >= self.scroll + self.text_height() {
+                self.scroll = line + 1 - self.text_height();
+            }
+            self.scroll = self.scroll.min(self.max_scroll());
+        }
+    }
+
+    /// Enter: follows the selected link.
+    fn follow_selected(&mut self) -> Action {
+        let Some(selected) = self.selected else {
+            self.message = Some("Press Tab to select a link".to_string());
+            return Action::Continue;
+        };
+        let address = &self.page.links[selected].url;
+        let Ok(target) = Url::parse(address) else {
+            self.message = Some(format!("Not a valid address: {address}"));
+            return Action::Continue;
+        };
+
+        // A link to another place on this page (`#history`) just scrolls.
+        if target.fragment().is_some() && same_document(&target, &self.url) {
+            self.history.push(HistoryEntry::Position {
+                scroll: self.scroll,
+                selected: self.selected,
+            });
+            self.url = target;
+            self.selected = None;
+            self.jump_to_fragment();
+            return Action::Continue;
+        }
+        Action::Open(target)
+    }
+
+    /// Backspace: goes back to the previous page or position.
+    fn back(&mut self) {
+        match self.history.pop() {
+            Some(HistoryEntry::Page(state)) => {
+                self.document = state.document;
+                self.url = state.url;
+                self.rerender();
+                self.scroll = state.scroll.min(self.max_scroll());
+                self.selected = state.selected;
+            }
+            Some(HistoryEntry::Position { scroll, selected }) => {
+                self.scroll = scroll.min(self.max_scroll());
+                self.selected = selected;
+            }
+            None => self.message = Some("Nothing to go back to".to_string()),
+        }
+    }
+
+    /// Scrolls to the element named by the URL's `#fragment`, if it has one.
+    /// See https://html.spec.whatwg.org/multipage/browsing-the-web.html#scroll-to-the-fragment-identifier
+    fn jump_to_fragment(&mut self) {
+        let Some(fragment) = self.url.fragment() else {
+            return;
+        };
+        // Look the id up as written, then percent-decoded (`%E2%80%93` is "–").
+        let decoded = percent_decode(fragment);
+        let line = self
+            .page
+            .anchors
+            .get(fragment)
+            .or_else(|| self.page.anchors.get(&decoded));
+
+        if let Some(&line) = line {
+            self.scroll = line.min(self.max_scroll());
+        } else if fragment.is_empty() || fragment.eq_ignore_ascii_case("top") {
+            self.scroll = 0;
+        } else {
+            self.message = Some(format!("No #{decoded} on this page"));
         }
     }
 
@@ -152,11 +398,61 @@ impl<'a> Viewer<'a> {
     }
 }
 
+/// Whether two URLs are the same document, ignoring their `#fragment`s.
+fn same_document(a: &Url, b: &Url) -> bool {
+    let mut a = a.clone();
+    let mut b = b.clone();
+    a.set_fragment(None);
+    b.set_fragment(None);
+    a == b
+}
+
+/// Decodes `%XX` escapes in a URL fragment, such as `%E2%80%93` for "–".
+/// Anything that is not a valid escape is kept as it is.
+fn percent_decode(text: &str) -> String {
+    let bytes = text.as_bytes();
+    let mut decoded = Vec::with_capacity(bytes.len());
+    let mut index = 0;
+    while index < bytes.len() {
+        // The two characters after a `%`, if they are both hex digits.
+        let escape = bytes
+            .get(index + 1..index + 3)
+            .filter(|hex| hex.iter().all(u8::is_ascii_hexdigit))
+            .and_then(|hex| std::str::from_utf8(hex).ok())
+            .and_then(|hex| u8::from_str_radix(hex, 16).ok());
+        match (bytes[index], escape) {
+            (b'%', Some(byte)) => {
+                decoded.push(byte);
+                index += 3;
+            }
+            (byte, _) => {
+                decoded.push(byte);
+                index += 1;
+            }
+        }
+    }
+    String::from_utf8_lossy(&decoded).into_owned()
+}
+
+/// The byte position in `text` where display column `column` starts. Past
+/// the end of the line, the end of the line.
+fn byte_at_column(text: &str, column: usize) -> usize {
+    let mut width = 0;
+    for (index, grapheme) in text.grapheme_indices(true) {
+        if width >= column {
+            return index;
+        }
+        width += display_width(grapheme);
+    }
+    text.len()
+}
+
 #[cfg(test)]
 mod tests {
     use super::*;
     use ratatui::Terminal;
     use ratatui::backend::TestBackend;
+    use ratatui::buffer::Buffer;
 
     /// A page with `count` paragraphs, "Line 1" to "Line <count>", one per line.
     fn lines_page(count: usize) -> Document {
@@ -167,19 +463,29 @@ mod tests {
     }
 
     fn url() -> Url {
-        Url::parse("https://example.com/").expect("valid URL")
+        Url::parse("https://example.com/page").expect("valid URL")
+    }
+
+    /// A viewer on `html`, in a 100x5 terminal (4 rows of text).
+    fn viewer(html: &str) -> Viewer {
+        Viewer::new(Document::parse(html), url(), 100, 5)
     }
 
     fn press(viewer: &mut Viewer, code: KeyCode) -> Action {
         viewer.handle_key(KeyEvent::new(code, KeyModifiers::NONE))
     }
 
-    /// Draws the viewer on a fake terminal and returns the screen as text.
-    fn screen(viewer: &Viewer) -> Vec<String> {
+    /// Draws the viewer on a fake terminal and returns what is on it.
+    fn draw(viewer: &Viewer) -> Buffer {
         let backend = TestBackend::new(viewer.width, viewer.height);
         let mut terminal = Terminal::new(backend).expect("test terminal");
         terminal.draw(|frame| viewer.draw(frame)).expect("draw");
-        let buffer = terminal.backend().buffer();
+        terminal.backend().buffer().clone()
+    }
+
+    /// The screen as text, one string per row.
+    fn screen(viewer: &Viewer) -> Vec<String> {
+        let buffer = draw(viewer);
         (0..buffer.area.height)
             .map(|y| {
                 (0..buffer.area.width)
@@ -191,22 +497,25 @@ mod tests {
             .collect()
     }
 
+    // Scrolling.
+
     #[test]
     fn shows_the_top_of_the_page_and_a_status_bar() {
-        let (document, url) = (lines_page(10), url());
-        // 5 rows: 4 for text and 1 for the status bar.
-        let viewer = Viewer::new(&document, &url, 60, 5);
+        let viewer = Viewer::new(lines_page(10), url(), 100, 5);
         let screen = screen(&viewer);
 
         assert_eq!(screen[..4], ["Line 1", "Line 2", "Line 3", "Line 4"]);
-        assert!(screen[4].contains("https://example.com/"), "{}", screen[4]);
+        assert!(
+            screen[4].contains("https://example.com/page"),
+            "{}",
+            screen[4]
+        );
         assert!(screen[4].contains("Top"), "{}", screen[4]);
     }
 
     #[test]
     fn j_and_k_scroll_by_one_line() {
-        let (document, url) = (lines_page(10), url());
-        let mut viewer = Viewer::new(&document, &url, 60, 5);
+        let mut viewer = Viewer::new(lines_page(10), url(), 100, 5);
 
         press(&mut viewer, KeyCode::Char('j'));
         press(&mut viewer, KeyCode::Down);
@@ -218,8 +527,7 @@ mod tests {
 
     #[test]
     fn scrolling_stops_at_the_ends() {
-        let (document, url) = (lines_page(10), url());
-        let mut viewer = Viewer::new(&document, &url, 60, 5);
+        let mut viewer = Viewer::new(lines_page(10), url(), 100, 5);
 
         press(&mut viewer, KeyCode::Up);
         assert_eq!(viewer.scroll, 0);
@@ -235,8 +543,7 @@ mod tests {
 
     #[test]
     fn space_and_b_move_by_a_page() {
-        let (document, url) = (lines_page(20), url());
-        let mut viewer = Viewer::new(&document, &url, 60, 5);
+        let mut viewer = Viewer::new(lines_page(20), url(), 100, 5);
 
         // A page is 4 rows less 1 line of overlap.
         press(&mut viewer, KeyCode::Char(' '));
@@ -249,8 +556,7 @@ mod tests {
 
     #[test]
     fn home_and_end_jump_to_the_ends() {
-        let (document, url) = (lines_page(20), url());
-        let mut viewer = Viewer::new(&document, &url, 60, 5);
+        let mut viewer = Viewer::new(lines_page(20), url(), 100, 5);
 
         press(&mut viewer, KeyCode::End);
         assert_eq!(screen(&viewer)[3], "Line 20");
@@ -262,8 +568,7 @@ mod tests {
 
     #[test]
     fn short_pages_do_not_scroll() {
-        let (document, url) = (lines_page(2), url());
-        let mut viewer = Viewer::new(&document, &url, 60, 5);
+        let mut viewer = Viewer::new(lines_page(2), url(), 100, 5);
         press(&mut viewer, KeyCode::Char(' '));
         assert_eq!(viewer.scroll, 0);
         assert!(screen(&viewer)[4].contains("All"));
@@ -271,8 +576,7 @@ mod tests {
 
     #[test]
     fn q_escape_and_ctrl_c_quit() {
-        let (document, url) = (lines_page(2), url());
-        let mut viewer = Viewer::new(&document, &url, 60, 5);
+        let mut viewer = Viewer::new(lines_page(2), url(), 100, 5);
         assert_eq!(press(&mut viewer, KeyCode::Char('j')), Action::Continue);
         assert_eq!(press(&mut viewer, KeyCode::Char('q')), Action::Quit);
         assert_eq!(press(&mut viewer, KeyCode::Esc), Action::Quit);
@@ -283,8 +587,7 @@ mod tests {
     #[test]
     fn resizing_rewraps_the_text() {
         let document = Document::parse("<p>one two three four five six seven eight</p>");
-        let url = url();
-        let mut viewer = Viewer::new(&document, &url, 40, 5);
+        let mut viewer = Viewer::new(document, url(), 40, 5);
         assert_eq!(
             screen(&viewer)[0],
             "one two three four five six seven eight"
@@ -299,23 +602,208 @@ mod tests {
 
     #[test]
     fn resizing_at_the_bottom_stays_at_the_bottom() {
-        let (document, url) = (lines_page(20), url());
-        let mut viewer = Viewer::new(&document, &url, 60, 5);
+        let mut viewer = Viewer::new(lines_page(20), url(), 100, 5);
         press(&mut viewer, KeyCode::End);
 
-        viewer.resize(60, 8);
+        viewer.resize(100, 8);
         assert_eq!(screen(&viewer)[6], "Line 20");
-        viewer.resize(60, 4);
+        viewer.resize(100, 4);
         assert_eq!(screen(&viewer)[2], "Line 20");
     }
 
     #[test]
     fn wide_characters_are_drawn_in_two_cells() {
         let document = Document::parse("<p>日本語 text</p>");
-        let url = url();
-        let viewer = Viewer::new(&document, &url, 20, 3);
+        let viewer = Viewer::new(document, url(), 20, 3);
         // Each character takes two cells; the second shows as a blank here.
         // So "語" is followed by its blank cell and then the real space.
         assert_eq!(screen(&viewer)[0], "日 本 語  text");
+    }
+
+    // Links.
+
+    const LINKS: &str = r#"<p>Go <a href="/one">one</a> or <a href="two">two</a>.</p>"#;
+
+    #[test]
+    fn links_are_highlighted() {
+        let viewer = viewer(LINKS);
+        let buffer = draw(&viewer);
+        // "Go [1]one or [2]two.": the link starts at column 3.
+        let cyan = |x: u16| buffer[(x, 0)].style().fg == Some(Color::Cyan);
+        assert!(!cyan(2));
+        assert!(cyan(3) && cyan(8));
+        assert!(!cyan(9));
+    }
+
+    #[test]
+    fn tab_selects_links_in_turn_and_wraps_around() {
+        let mut viewer = viewer(LINKS);
+        assert_eq!(viewer.selected, None);
+
+        press(&mut viewer, KeyCode::Tab);
+        assert_eq!(viewer.selected, Some(0));
+        press(&mut viewer, KeyCode::Tab);
+        assert_eq!(viewer.selected, Some(1));
+        press(&mut viewer, KeyCode::Tab);
+        assert_eq!(viewer.selected, Some(0));
+        press(&mut viewer, KeyCode::BackTab);
+        assert_eq!(viewer.selected, Some(1));
+    }
+
+    #[test]
+    fn the_selected_link_is_shown_reversed_with_its_address() {
+        let mut viewer = viewer(LINKS);
+        press(&mut viewer, KeyCode::Tab);
+        press(&mut viewer, KeyCode::Tab);
+
+        let buffer = draw(&viewer);
+        // "[2]two" starts at column 13.
+        assert!(
+            buffer[(13, 0)]
+                .style()
+                .add_modifier
+                .contains(Modifier::REVERSED)
+        );
+        assert!(
+            !buffer[(3, 0)]
+                .style()
+                .add_modifier
+                .contains(Modifier::REVERSED)
+        );
+        assert!(screen(&viewer)[4].contains("https://example.com/two"));
+    }
+
+    #[test]
+    fn tab_starts_from_the_first_link_on_screen_and_scrolls_to_links() {
+        let html: String = (1..=20)
+            .map(|n| format!(r#"<div><a href="/{n}">Link {n}</a></div>"#))
+            .collect();
+        let mut viewer = viewer(&html);
+
+        press(&mut viewer, KeyCode::End);
+        press(&mut viewer, KeyCode::Tab);
+        // Lines 17 to 20 are on screen, so Tab picks link 17.
+        assert_eq!(viewer.selected, Some(16));
+
+        // Going past the last link wraps to the first and scrolls up to it.
+        for _ in 0..4 {
+            press(&mut viewer, KeyCode::Tab);
+        }
+        assert_eq!(viewer.selected, Some(0));
+        assert_eq!(viewer.scroll, 0);
+    }
+
+    #[test]
+    fn enter_follows_the_selected_link() {
+        let mut viewer = viewer(LINKS);
+        assert_eq!(press(&mut viewer, KeyCode::Enter), Action::Continue);
+        assert!(viewer.message.is_some(), "explains how to select a link");
+
+        press(&mut viewer, KeyCode::Tab);
+        let expected = Url::parse("https://example.com/one").expect("valid URL");
+        assert_eq!(press(&mut viewer, KeyCode::Enter), Action::Open(expected));
+    }
+
+    #[test]
+    fn backspace_goes_back_to_the_previous_page_and_place() {
+        let mut viewer = Viewer::new(lines_page(20), url(), 100, 5);
+        press(&mut viewer, KeyCode::Char(' '));
+        let other = Url::parse("https://example.com/other").expect("valid URL");
+        viewer.open_page(Document::parse("<p>Other page</p>"), other);
+        assert_eq!(screen(&viewer)[0], "Other page");
+
+        press(&mut viewer, KeyCode::Backspace);
+        assert_eq!(screen(&viewer)[0], "Line 4");
+        assert_eq!(viewer.url, url());
+
+        press(&mut viewer, KeyCode::Backspace);
+        assert!(viewer.message.is_some(), "nothing more to go back to");
+    }
+
+    #[test]
+    fn links_within_the_page_scroll_without_loading() {
+        let mut html = r##"<p><a href="#end">Skip to the end</a></p>"##.to_string();
+        html += &(1..=20)
+            .map(|n| format!("<div>Line {n}</div>"))
+            .collect::<String>();
+        html += r#"<p id="end">The end</p>"#;
+        let mut viewer = viewer(&html);
+
+        press(&mut viewer, KeyCode::Tab);
+        assert_eq!(press(&mut viewer, KeyCode::Enter), Action::Continue);
+        assert!(screen(&viewer).iter().any(|row| row == "The end"));
+
+        // Backspace returns to the link.
+        press(&mut viewer, KeyCode::Backspace);
+        assert_eq!(viewer.scroll, 0);
+        assert_eq!(viewer.selected, Some(0));
+    }
+
+    #[test]
+    fn opening_a_page_clears_the_loading_message() {
+        let mut viewer = Viewer::new(lines_page(2), url(), 100, 5);
+        viewer.set_message("Loading ...".to_string());
+        let other = Url::parse("https://example.com/other").expect("valid URL");
+        viewer.open_page(Document::parse("<p>Other</p>"), other);
+        assert!(
+            !screen(&viewer)[4].contains("Loading"),
+            "{}",
+            screen(&viewer)[4]
+        );
+    }
+
+    #[test]
+    fn opening_a_url_with_a_fragment_scrolls_to_it() {
+        let mut viewer = Viewer::new(lines_page(2), url(), 100, 5);
+        let mut html: String = (1..=20).map(|n| format!("<div>Line {n}</div>")).collect();
+        html += r#"<h2 id="notes">Notes</h2>"#;
+        let target = Url::parse("https://example.com/other#notes").expect("valid URL");
+        viewer.open_page(Document::parse(&html), target);
+        assert!(screen(&viewer).iter().any(|row| row == "Notes"));
+    }
+
+    #[test]
+    fn fragments_with_non_ascii_ids_are_found() {
+        // Wikipedia section ids can contain characters like "–", which the
+        // URL holds percent-encoded.
+        let mut html: String = (1..=20).map(|n| format!("<div>Line {n}</div>")).collect();
+        html += r#"<h3 id="2006–2009:_Early_years">Early years</h3>"#;
+        let target = Url::parse("https://example.com/page#2006–2009:_Early_years").expect("URL");
+        assert_eq!(target.fragment(), Some("2006%E2%80%932009:_Early_years"));
+
+        let viewer = Viewer::new(Document::parse(&html), target, 100, 5);
+        assert!(screen(&viewer).iter().any(|row| row == "Early years"));
+    }
+
+    #[test]
+    fn percent_decoding() {
+        assert_eq!(percent_decode("a%20b%E2%80%93c"), "a b–c");
+        // Bad escapes are left as they are.
+        assert_eq!(percent_decode("100%"), "100%");
+        assert_eq!(percent_decode("%zz%4"), "%zz%4");
+        assert_eq!(percent_decode("%+4"), "%+4");
+    }
+
+    #[test]
+    fn a_missing_fragment_shows_a_message() {
+        let target = Url::parse("https://example.com/page#nowhere").expect("valid URL");
+        let viewer = Viewer::new(lines_page(2), target, 100, 5);
+        assert!(screen(&viewer)[4].contains("No #nowhere on this page"));
+    }
+
+    #[test]
+    fn tab_on_a_page_without_links_says_so() {
+        let mut viewer = Viewer::new(lines_page(2), url(), 100, 5);
+        press(&mut viewer, KeyCode::Tab);
+        assert!(screen(&viewer)[4].contains("No links"));
+    }
+
+    #[test]
+    fn byte_at_column_counts_display_width() {
+        assert_eq!(byte_at_column("abc", 1), 1);
+        // "日" is 3 bytes and 2 columns wide.
+        assert_eq!(byte_at_column("日本x", 2), 3);
+        assert_eq!(byte_at_column("日本x", 4), 6);
+        assert_eq!(byte_at_column("ab", 10), 2);
     }
 }

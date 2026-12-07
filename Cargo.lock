@@ -2006,6 +2006,8 @@ dependencies = [
  "ratatui",
  "termantula-dom",
  "termantula-layout",
+ "termantula-net",
+ "unicode-segmentation",
  "url",
 ]
 

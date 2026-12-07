@@ -13,7 +13,8 @@ Milestone 1 has no CSS: elements are handled by a fixed set of rules in
 | --- | --- | --- |
 | `p`, `div`, `section`, `article`, `main`, `nav`, `header`, `footer`, `aside`, `address`, `center`, `form`, `fieldset`, `legend`, `figure`, `figcaption`, `hgroup`, `search`, `dl`, `dt` | partial | Start on a new line. `p`, `dl` and `figure` get a blank line around them. |
 | `h1`–`h6` | partial | Blank line around them. `h1` is underlined with `=`, `h2` with `-`. No bold yet. |
-| `a` | partial | Links with `href` are numbered `[1]`, `[2]`... and listed under "References" in `--dump`. Not followable yet. |
+| `a` | supported | Links with `href` are numbered `[1]`, `[2]`..., highlighted in the viewer and followed with Tab and Enter. `--dump` lists them under "References". `#id` links scroll within the page. |
+| `id` attribute, `<a name>` | supported | Targets for `#id` links, including percent-encoded ids. |
 | `ul`, `ol`, `menu`, `dir`, `li` | partial | `*` bullets or `1.` numbers, with `<ol start>`. Nested lists are indented. `type`, `reversed` and `<li value>` are ignored. |
 | `pre`, `listing`, `xmp`, `plaintext` | supported | Whitespace kept, not wrapped, tabs expanded to 8 columns. |
 | `br` | supported | |
