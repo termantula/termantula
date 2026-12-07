@@ -87,7 +87,17 @@ impl Document {
     /// (unclosed tags, misnested tags, stray text) following the
     /// [WHATWG parsing rules](https://html.spec.whatwg.org/multipage/parsing.html).
     pub fn parse(html: &str) -> Document {
-        html5ever::parse_document(sink::Sink::new(), Default::default()).one(html)
+        let options = html5ever::ParseOpts {
+            tree_builder: html5ever::tree_builder::TreeBuilderOpts {
+                // We do not run JavaScript (yet), so parse the page the way a
+                // browser with scripting turned off would. The visible effect:
+                // `<noscript>` content is parsed as normal HTML, not as text.
+                scripting_enabled: false,
+                ..Default::default()
+            },
+            ..Default::default()
+        };
+        html5ever::parse_document(sink::Sink::new(), options).one(html)
     }
 
     /// The root `#document` node.

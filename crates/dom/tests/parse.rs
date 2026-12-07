@@ -191,6 +191,22 @@ fn svg_elements_are_not_html() {
 }
 
 #[test]
+fn noscript_content_is_parsed_as_html() {
+    // We parse with scripting off, so this is a <p>, not a string of text.
+    assert_tree(
+        "<noscript><p>Please enable JavaScript</p></noscript>",
+        r#"#document
+  <html>
+    <head>
+      <noscript>
+    <body>
+      <p>
+        "Please enable JavaScript"
+"#,
+    );
+}
+
+#[test]
 fn comments_are_kept() {
     assert!(parse("<!-- hi --><p>x").dump().contains("<!-- hi -->"));
 }
