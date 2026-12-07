@@ -47,8 +47,9 @@ a fixed set of rules in `crates/layout/src/text.rs`.
 ## CSS
 
 Milestone 2 is in progress. The `style` crate parses stylesheets and
-`style` attributes; nothing parsed is applied to the page yet, so every row
-below is **parsed only** for now.
+`style` attributes, and matches selectors against elements, but nothing is
+applied to the page yet. **Parsed** means the CSS is read; **matched** means
+selectors are also tested against elements, with specificity.
 
 ### Stylesheets
 
@@ -65,14 +66,14 @@ below is **parsed only** for now.
 
 | Selector | Status | Notes |
 | --- | --- | --- |
-| Type, `*`, `.class`, `#id` | parsed | Type names are case-insensitive. |
-| Attribute: `[a]`, `[a=v]`, `~=`, `\|=`, `^=`, `$=`, `*=`, `i`/`s` flags | parsed | |
-| Combinators: descendant, `>`, `+`, `~` | parsed | |
-| Selector lists (`a, b`) | parsed | |
-| `:root`, `:empty`, `:first-child`, `:last-child`, `:only-child`, `:*-of-type`, `:nth-child()`, `:nth-last-child()`, `:nth-of-type()`, `:nth-last-of-type()` | parsed | |
-| `:link`, `:visited`, `:any-link`, `:hover`, `:active`, `:focus`, `:focus-visible`, `:focus-within`, `:target`, `:checked`, `:disabled`, `:enabled` | parsed | |
-| `:not()`, `:is()`, `:where()` | parsed | `:is()` and `:where()` are forgiving: invalid selectors inside them are dropped. |
-| Pseudo-elements (`::before`, `::after`, `::marker`, `:before`...) | parsed | Generated content is not shown yet. |
+| Type, `*`, `.class`, `#id` | matched | Type names are case-insensitive; ids and classes are case-sensitive. Quirks mode (case-insensitive classes) is not supported. |
+| Attribute: `[a]`, `[a=v]`, `~=`, `\|=`, `^=`, `$=`, `*=`, `i`/`s` flags | matched | Values are case-sensitive unless the `i` flag is given, including for attributes like `type` that HTML compares without case. |
+| Combinators: descendant, `>`, `+`, `~` | matched | |
+| Selector lists (`a, b`) | matched | |
+| `:root`, `:empty`, `:first-child`, `:last-child`, `:only-child`, `:*-of-type`, `:nth-child()`, `:nth-last-child()`, `:nth-of-type()`, `:nth-last-of-type()` | matched | |
+| `:link`, `:visited`, `:any-link`, `:hover`, `:active`, `:focus`, `:focus-visible`, `:focus-within`, `:target`, `:checked`, `:disabled`, `:enabled` | matched | `:visited`, `:hover`, `:active`, `:focus*` and `:target` never match yet. `:checked` uses the `checked`/`selected` attributes. |
+| `:not()`, `:is()`, `:where()` | matched | Specificity follows Selectors 4: the most specific argument, or zero for `:where()`. `:is()` and `:where()` are forgiving: invalid selectors inside them are dropped. |
+| Pseudo-elements (`::before`, `::after`, `::marker`, `:before`...) | parsed | They count towards specificity, but generated content is not shown yet. |
 | `:has()`, namespaces (`ns\|p`), other pseudo-classes | ignored | The rule is skipped. |
 
 ### Properties

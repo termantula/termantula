@@ -1,5 +1,5 @@
 //! CSS selectors, such as `nav > ul li.active a[href^="https:"]`, and how to
-//! parse them. (Matching them against elements comes in the next step.)
+//! parse them. Matching them against elements is in `matching.rs`.
 //!
 //! See https://www.w3.org/TR/selectors-4/
 

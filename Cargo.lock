@@ -2056,6 +2056,7 @@ name = "termantula-style"
 version = "0.1.0"
 dependencies = [
  "cssparser",
+ "termantula-dom",
 ]
 
 [[package]]

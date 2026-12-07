@@ -1,15 +1,18 @@
-//! Styling for Termantula: parsing CSS into rules, and (in later steps)
-//! matching selectors and running the cascade to give every element its
-//! computed style.
+//! Styling for Termantula: parsing CSS into rules, matching selectors
+//! against elements, and (in a later step) running the cascade to give every
+//! element its computed style.
 //!
 //! Parsing is built on `cssparser`, Servo's CSS tokenizer. It splits the
 //! text into tokens and rules and recovers from errors the way the CSS spec
 //! says; we turn the pieces into our own selectors and values.
 //!
-//! It depends on no other Termantula crate.
+//! It depends only on the `dom` crate.
 
+mod matching;
 mod selector;
 mod values;
+
+pub use matching::Specificity;
 
 pub use selector::{
     AttributeOperator, AttributeSelector, Combinator, Compound, PseudoClass, Selector, Step,
@@ -54,6 +57,15 @@ impl Stylesheet {
             .filter_map(|result| result.ok())
             .collect();
         Stylesheet { rules }
+    }
+}
+
+impl Selector {
+    /// Parses a comma-separated selector list, such as `h1, nav > a`.
+    /// Returns `None` if any selector in it is invalid or unsupported.
+    pub fn parse_list(css: &str) -> Option<Vec<Selector>> {
+        let mut parser = Parser::new(css);
+        parser.parse_entirely(selector::parse_selector_list).ok()
     }
 }
 
