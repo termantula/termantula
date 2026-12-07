@@ -1,0 +1,39 @@
+# The root package is the `termantula` binary (src/main.rs).
+# The [workspace] section makes this directory the root of a Cargo workspace:
+# every crate under crates/ is built, tested and locked together with it.
+
+[package]
+name = "termantula"
+description = "A terminal web browser with its own engine"
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+license.workspace = true
+repository.workspace = true
+publish = false
+
+[dependencies]
+termantula-net = { path = "crates/net" }
+termantula-dom = { path = "crates/dom" }
+termantula-layout = { path = "crates/layout" }
+termantula-tui = { path = "crates/tui" }
+
+[lints]
+workspace = true
+
+[workspace]
+members = ["crates/*"]
+resolver = "3"
+
+# Shared settings that each crate opts into with `<key>.workspace = true`.
+[workspace.package]
+version = "0.1.0"
+edition = "2024"
+rust-version = "1.85"
+license = "MIT OR Apache-2.0"
+repository = "https://github.com/termantula/termantula"
+
+# Shared lint rules that each crate opts into with `[lints] workspace = true`.
+[workspace.lints.rust]
+unsafe_code = "forbid"
+missing_docs = "warn"

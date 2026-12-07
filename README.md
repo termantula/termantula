@@ -1,2 +1,39 @@
-# termantula
-A terminal web browser with its own engine
+# Termantula
+
+A terminal web browser with its own engine, written in Rust.
+
+Termantula parses HTML and CSS, lays out the page and draws it in the terminal
+itself. It does not embed Chromium, Firefox or WebKit. The aim is to render the
+document web well: articles, docs, Wikipedia, forums, blogs and search results.
+
+**Status:** early days. Milestone 1 ("it's a pager") is in progress, and there
+is nothing usable yet.
+
+## Building
+
+You need a stable Rust toolchain (1.85 or newer).
+
+```sh
+cargo build
+cargo test
+cargo run -- https://example.com   # once milestone 1 lands
+```
+
+## Layout of the repository
+
+| Path            | What it is                                          |
+| --------------- | --------------------------------------------------- |
+| `src/main.rs`   | the `termantula` binary                             |
+| `crates/net`    | fetching pages (HTTP(S) and local files)            |
+| `crates/dom`    | the document tree, parsed with `html5ever`          |
+| `crates/layout` | turning the tree into positioned boxes and text     |
+| `crates/tui`    | the terminal user interface (`ratatui`)             |
+
+## Licence
+
+Licensed under either of
+
+- Apache License, Version 2.0 ([LICENSE-APACHE](LICENSE-APACHE))
+- MIT license ([LICENSE-MIT](LICENSE-MIT))
+
+at your option.
