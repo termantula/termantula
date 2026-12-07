@@ -133,6 +133,37 @@ fn follows_redirects_and_reports_the_final_url() {
 }
 
 #[test]
+fn keeps_the_fragment_of_the_requested_url() {
+    let base = serve(vec![("/page", response(200, "", b"hi"))], 1);
+    let doc = fetch(&format!("{base}/page#section")).expect("fetch page");
+    assert_eq!(doc.url.fragment(), Some("section"));
+}
+
+#[test]
+fn keeps_the_fragment_across_redirects() {
+    // https://fetch.spec.whatwg.org/#concept-response-location-url: a
+    // redirect without a fragment keeps the original one.
+    let base = serve(
+        vec![
+            ("/old", response(301, "Location: /new\r\n", b"")),
+            ("/new", response(200, "", b"arrived")),
+        ],
+        2,
+    );
+    let doc = fetch(&format!("{base}/old#section")).expect("fetch with redirect");
+    assert_eq!(doc.url.as_str(), format!("{base}/new#section"));
+}
+
+#[test]
+fn keeps_the_fragment_of_a_file_url() {
+    let path = std::fs::canonicalize(data_file("hello.html")).expect("canonicalize");
+    let mut url = url::Url::from_file_path(&path).expect("file URL");
+    url.set_fragment(Some("top"));
+    let doc = fetch(url.as_str()).expect("fetch file URL");
+    assert_eq!(doc.url.fragment(), Some("top"));
+}
+
+#[test]
 fn decodes_the_charset_from_the_content_type_header() {
     // "café" in Latin-1: the "é" is the single byte 0xE9, which is not UTF-8.
     let base = serve(

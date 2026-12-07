@@ -82,6 +82,21 @@ pub fn fetch(address: &str) -> Result<Document, FetchError> {
 
 /// Fetches a document from a parsed URL, choosing how by its scheme.
 fn fetch_url(url: Url) -> Result<Document, FetchError> {
+    let fragment = url.fragment().map(str::to_string);
+    let mut document = fetch_by_scheme(url)?;
+
+    // The `#fragment` is never sent to the server, so the final URL does not
+    // have it. Keep the one we were asked for, as browsers do, so the page
+    // can scroll to it. A redirect to a URL with its own fragment wins.
+    // See https://fetch.spec.whatwg.org/#concept-response-location-url
+    if document.url.fragment().is_none() {
+        document.url.set_fragment(fragment.as_deref());
+    }
+    Ok(document)
+}
+
+/// Fetches a document from a parsed URL, choosing how by its scheme.
+fn fetch_by_scheme(url: Url) -> Result<Document, FetchError> {
     match url.scheme() {
         "http" | "https" => fetch_http(url),
         "file" => match url.to_file_path() {
