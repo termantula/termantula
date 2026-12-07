@@ -8,9 +8,9 @@ mod viewer;
 use std::error::Error;
 use std::io;
 
+use dom::Document;
+use net::FetchError;
 use ratatui::crossterm::event::{self, Event, KeyEventKind};
-use termantula_dom::Document;
-use termantula_net::FetchError;
 use url::Url;
 
 use viewer::{Action, Viewer};
@@ -69,7 +69,7 @@ fn event_loop(
 /// Fetches and parses a page. Returns the document and the address it came
 /// from after any redirects.
 fn load(url: &Url) -> Result<(Document, Url), FetchError> {
-    let fetched = termantula_net::fetch(url.as_str())?;
+    let fetched = net::fetch(url.as_str())?;
     let document = Document::parse(&fetched.body);
     Ok((document, fetched.url))
 }

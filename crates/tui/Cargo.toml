@@ -6,15 +6,14 @@ edition.workspace = true
 rust-version.workspace = true
 license.workspace = true
 repository.workspace = true
-publish = false
 
 [dependencies]
 # `crossterm` (terminal input and output) is used through ratatui's re-export,
 # `ratatui::crossterm`, so the two versions always match.
 ratatui = { version = "0.30.2", default-features = false, features = ["crossterm"] }
-termantula-dom = { path = "../dom" }
-termantula-layout = { path = "../layout" }
-termantula-net = { path = "../net" }
+dom = { package = "termantula-dom", path = "../dom", version = "0.1.0" }
+layout = { package = "termantula-layout", path = "../layout", version = "0.1.0" }
+net = { package = "termantula-net", path = "../net", version = "0.1.0" }
 unicode-segmentation = "1.13.3"
 url = "2.5.9"
 

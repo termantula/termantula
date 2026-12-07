@@ -1,6 +1,6 @@
 //! Tests for `render_text`: HTML in, plain text out.
 
-use termantula_dom::Document;
+use dom::Document;
 use termantula_layout::{TextPage, render_text};
 use url::Url;
 

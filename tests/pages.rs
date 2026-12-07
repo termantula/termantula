@@ -8,8 +8,8 @@
 
 use std::path::{Path, PathBuf};
 
-use termantula_dom::Document;
-use termantula_layout::render_text;
+use dom::Document;
+use layout::render_text;
 use url::Url;
 
 /// The width every page is rendered at.

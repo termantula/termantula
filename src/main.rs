@@ -30,9 +30,9 @@ struct Args {
 fn main() -> anyhow::Result<()> {
     let args = Args::parse();
 
-    let fetched = termantula_net::fetch(&args.address)
-        .with_context(|| format!("could not load {}", args.address))?;
-    let document = termantula_dom::Document::parse(&fetched.body);
+    let fetched =
+        net::fetch(&args.address).with_context(|| format!("could not load {}", args.address))?;
+    let document = dom::Document::parse(&fetched.body);
 
     if args.dump_dom {
         return print_output(&document.dump());
@@ -41,10 +41,10 @@ fn main() -> anyhow::Result<()> {
     // Open the full-screen viewer, unless the output is going to a file or
     // another program (`termantula <url> | less`): then print the text.
     if !args.dump && std::io::stdout().is_terminal() {
-        return termantula_tui::run(document, fetched.url).context("terminal error");
+        return tui::run(document, fetched.url).context("terminal error");
     }
 
-    let page = termantula_layout::render_text(&document, &fetched.url, args.width);
+    let page = layout::render_text(&document, &fetched.url, args.width);
     print_output(&page.dump())
 }
 

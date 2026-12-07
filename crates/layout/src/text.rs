@@ -8,7 +8,7 @@ use std::collections::HashMap;
 use std::fmt::Write;
 use std::ops::Range;
 
-use termantula_dom::{Document, Element, NodeData, NodeId};
+use dom::{Document, Element, NodeData, NodeId};
 use url::Url;
 
 use crate::wrap::{display_width, wrap_ranges};

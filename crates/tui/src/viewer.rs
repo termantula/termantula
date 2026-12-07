@@ -1,13 +1,13 @@
 //! The page viewer: what is on screen, and how keys move around it.
 
+use dom::Document;
+use layout::{TextPage, display_width, render_text};
 use ratatui::Frame;
 use ratatui::crossterm::event::{KeyCode, KeyEvent, KeyModifiers};
 use ratatui::layout::{Alignment, Constraint, Layout};
 use ratatui::style::{Color, Modifier, Style};
 use ratatui::text::{Line, Span};
 use ratatui::widgets::Paragraph;
-use termantula_dom::Document;
-use termantula_layout::{TextPage, display_width, render_text};
 use unicode_segmentation::UnicodeSegmentation;
 use url::Url;
 
