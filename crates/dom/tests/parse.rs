@@ -247,10 +247,10 @@ fn find_element(document: &Document, name: &str) -> Option<NodeId> {
     let mut stack = vec![document.root()];
     while let Some(id) = stack.pop() {
         let node = document.node(id);
-        if let NodeData::Element(element) = node.data() {
-            if element.name() == name {
-                return Some(id);
-            }
+        if let NodeData::Element(element) = node.data()
+            && element.name() == name
+        {
+            return Some(id);
         }
         // Push children in reverse so they are visited in document order.
         stack.extend(node.children().iter().rev());

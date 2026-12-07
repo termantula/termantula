@@ -98,14 +98,13 @@ fn document_base_url(document: &Document, page_url: &Url) -> Url {
     let mut stack = vec![document.root()];
     while let Some(id) = stack.pop() {
         let node = document.node(id);
-        if let Some(element) = node.as_element() {
-            if element.is_html() && element.name() == "base" {
-                if let Some(href) = element.attribute("href") {
-                    if let Ok(url) = page_url.join(href) {
-                        return url;
-                    }
-                }
-            }
+        if let Some(element) = node.as_element()
+            && element.is_html()
+            && element.name() == "base"
+            && let Some(href) = element.attribute("href")
+            && let Ok(url) = page_url.join(href)
+        {
+            return url;
         }
         stack.extend(node.children().iter().rev());
     }

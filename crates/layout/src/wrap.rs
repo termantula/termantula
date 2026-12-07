@@ -155,11 +155,11 @@ fn break_pieces(word: &str) -> Vec<Range<usize>> {
     let mut previous: Option<&str> = None;
 
     for (index, grapheme) in word.grapheme_indices(true) {
-        if let Some(previous) = previous {
-            if can_break_between(previous, grapheme) {
-                pieces.push(start..index);
-                start = index;
-            }
+        if let Some(previous) = previous
+            && can_break_between(previous, grapheme)
+        {
+            pieces.push(start..index);
+            start = index;
         }
         previous = Some(grapheme);
     }
