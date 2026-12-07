@@ -141,6 +141,7 @@ Because the output is a grid of characters, our "screenshots" are plain text we 
 - Write doc comments (`///`) on public types and functions, saying what they do, not how.
 - Follow the specs (WHATWG HTML, CSS 2.1, CSS Flexbox) where practical, and link the spec section in comments for non-obvious behaviour.
 - Commit in small, logical steps with clear messages. Keep `main` always runnable.
+- **Until the first stable release, push finished work straight to `main`.** When a step is done and `cargo build`, `cargo test`, `cargo clippy` and `cargo fmt --check` all pass, push it to `main` without asking and without a pull request. Do the work on the session's branch first if one is assigned, then push the same commits to `main`. If `main` has commits you don't have, merge them in and re-run the checks before pushing. Never force-push `main`. I will remove this rule when the first stable release is out.
 - Licence: dual `MIT OR Apache-2.0`, with `LICENSE-MIT` and `LICENSE-APACHE` files.
 - Don't publish to crates.io until I ask; the name will be claimed once milestone 1 works.
 - If something in this brief seems wrong or blocks progress, say so and propose a change rather than silently working around it.
