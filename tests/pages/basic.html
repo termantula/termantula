@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <title>A basic page</title>
+  <style>body { font-family: serif; }</style>
+  <script>console.log("this should not appear");</script>
+</head>
+<body>
+  <!-- A comment, which should not appear. -->
+  <header>
+    <nav><a href="/">Home</a> | <a href="/blog/">Blog</a> | <a href="about.html">About</a></nav>
+  </header>
+
+  <main>
+    <h1>Termantula test page</h1>
+
+    <p>This page is the first <em>snapshot test</em> fixture. It has a little of
+       everything the milestone 1 renderer knows about, so that any change to
+       the output shows up as a diff. Here is a <a href="https://www.rust-lang.org/">link
+       to the Rust website</a>, a <a href="#section-two">link within the page</a>
+       and some <code>inline code</code>.</p>
+
+    <p>Entities: fish &amp; chips, 3&nbsp;km, &lt;tags&gt;, &copy; 2026.<br>
+       This line follows a line break.</p>
+
+    <h2 id="section-two">Lists</h2>
+
+    <ul>
+      <li>An item in a bulleted list.</li>
+      <li>An item long enough to wrap onto a second line, to check that the
+          wrapped text lines up under the first word and not under the bullet.</li>
+      <li>An item with a nested list:
+        <ol>
+          <li>First</li>
+          <li>Second</li>
+        </ol>
+      </li>
+    </ul>
+
+    <ol start="8">
+      <li>Eight</li>
+      <li>Nine</li>
+      <li>Ten</li>
+    </ol>
+
+    <h3>Code</h3>
+
+    <pre>fn main() {
+    println!("Hello, world!");
+}</pre>
+
+    <h3>Quotes and rules</h3>
+
+    <blockquote>
+      <p>A quotation, indented from the text around it, which is long enough
+         to wrap.</p>
+    </blockquote>
+
+    <hr>
+
+    <p><img src="cat.png" alt="A picture of a cat"> and an image without alt
+       text: <img src="decoration.png"> (nothing shown).</p>
+
+    <h3>A table</h3>
+
+    <table>
+      <tr><th>Name</th><th>Legs</th></tr>
+      <tr><td>Spider</td><td>8</td></tr>
+      <tr><td>Cat</td><td>4</td></tr>
+    </table>
+
+    <h3>Other scripts</h3>
+
+    <p lang="ja">日本語のテキストは、単語の間にスペースがなくても、正しい位置で折り返す必要があります。「かぎ括弧」や句読点の扱いも確認します。</p>
+
+    <p hidden>This paragraph is hidden and should not appear.</p>
+    <noscript><p>JavaScript is off, so this is shown.</p></noscript>
+
+    <details>
+      <summary>A closed details element: only this summary is shown</summary>
+      <p>This should not appear.</p>
+    </details>
+  </main>
+
+  <footer>
+    <p>Footer text with an <a href="mailto:someone@example.com">email link</a>.</p>
+  </footer>
+  <script>document.write("nor should this");</script>
+</body>
+</html>

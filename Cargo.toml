@@ -20,6 +20,10 @@ termantula-dom = { path = "crates/dom" }
 termantula-layout = { path = "crates/layout" }
 termantula-tui = { path = "crates/tui" }
 
+[dev-dependencies]
+insta = "1.49.0"
+url = "2.5.9"
+
 [lints]
 workspace = true
 

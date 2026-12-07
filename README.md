@@ -22,6 +22,16 @@ cargo run -- --dump --width 60 page.html         # a local file, 60 columns wide
 cargo run -- --dump-dom https://example.com      # print the parsed tree
 ```
 
+## Tests
+
+`cargo test` runs the unit tests and the snapshot tests. Each page in
+`tests/pages/` is rendered as text at 80 columns and compared with its saved
+snapshot in `tests/pages/snapshots/`. When you change the output on purpose,
+update the snapshots and review the diff with
+[`cargo insta review`](https://insta.rs/docs/cli/) (or run
+`INSTA_UPDATE=always cargo test` and check `git diff`). Tests never use the
+network.
+
 ## Layout of the repository
 
 | Path            | What it is                                          |
@@ -31,6 +41,7 @@ cargo run -- --dump-dom https://example.com      # print the parsed tree
 | `crates/dom`    | the document tree, parsed with `html5ever`          |
 | `crates/layout` | turning the tree into positioned boxes and text     |
 | `crates/tui`    | the terminal user interface (`ratatui`)             |
+| `tests/pages`   | HTML test pages and their snapshots                 |
 
 ## Licence
 
