@@ -1,0 +1,564 @@
+//! The cascade: deciding which declarations apply to each element, and
+//! working out every element's computed style.
+//!
+//! See https://www.w3.org/TR/css-cascade-4/
+
+use dom::{Document, NodeData, NodeId};
+
+use crate::{
+    Color, CssWideKeyword, Declaration, Display, FontStyle, FontWeight, Property, Rgba,
+    Specificity, Stylesheet, TRANSPARENT, TextDecorationLine, Value, WhiteSpace,
+    parse_declarations,
+};
+
+/// The built-in stylesheet every page starts with.
+const USER_AGENT_CSS: &str = include_str!("ua.css");
+
+/// The style of one element after the cascade: a value for every property
+/// we support.
+#[derive(Debug, Clone, Copy, PartialEq, Eq)]
+pub struct ComputedStyle {
+    /// How the element is laid out. Not inherited.
+    pub display: Display,
+    /// How spaces and line breaks in its text are handled. Inherited.
+    pub white_space: WhiteSpace,
+    /// The text colour, or `None` for the default text colour: the
+    /// terminal's own foreground, unless the page sets one. Inherited.
+    pub color: Option<Rgba>,
+    /// The background colour. Not inherited (but transparent, by default,
+    /// so the parent's background shows through).
+    pub background_color: Rgba,
+    /// The font weight, from 1 to 1000; 400 is normal and 700 is bold.
+    /// Inherited.
+    pub font_weight: u16,
+    /// Italic or not. Inherited.
+    pub font_style: FontStyle,
+    /// Lines to draw on the text. Not inherited, but a line drawn by an
+    /// element also goes through its descendants' text; that is up to
+    /// whoever draws the text.
+    pub text_decoration_line: TextDecorationLine,
+}
+
+impl ComputedStyle {
+    /// The style an element has when no rule applies to it, and that of the
+    /// root element's (nonexistent) parent: every property's initial value.
+    pub const INITIAL: ComputedStyle = ComputedStyle {
+        display: Display::Inline,
+        white_space: WhiteSpace::Normal,
+        color: None,
+        background_color: TRANSPARENT,
+        font_weight: 400,
+        font_style: FontStyle::Normal,
+        text_decoration_line: TextDecorationLine {
+            underline: false,
+            overline: false,
+            line_through: false,
+        },
+    };
+}
+
+/// The computed style of every element in a document.
+///
+/// It is a side table to the document: a `Vec` with one slot per node,
+/// indexed by [`NodeId::index`], like the document's own list of nodes.
+#[derive(Debug, Clone)]
+pub struct Styles {
+    /// `None` for nodes that are not elements, and for elements outside the
+    /// tree (such as the contents of a `<template>`).
+    styles: Vec<Option<ComputedStyle>>,
+}
+
+impl Styles {
+    /// The computed style of `node`, if it is an element in the tree.
+    pub fn get(&self, node: NodeId) -> Option<&ComputedStyle> {
+        self.styles.get(node.index()).and_then(Option::as_ref)
+    }
+
+    /// A readable, indented list of the document's elements and their
+    /// styles, for debugging and tests. Each element shows its `display`,
+    /// and any other property that is not at its initial value.
+    pub fn dump(&self, document: &Document) -> String {
+        let mut out = String::new();
+        let mut stack = vec![(document.root(), 0)];
+        while let Some((id, depth)) = stack.pop() {
+            let node = document.node(id);
+            let mut child_depth = depth;
+            if let (Some(element), Some(style)) = (node.as_element(), self.get(id)) {
+                out.push_str(&"  ".repeat(depth));
+                out.push_str(element.name());
+                if let Some(element_id) = element.attribute("id") {
+                    out.push('#');
+                    out.push_str(element_id);
+                }
+                out.push_str("  ");
+                out.push_str(&describe(style));
+                out.push('\n');
+                child_depth = depth + 1;
+            }
+            for &child in node.children().iter().rev() {
+                stack.push((child, child_depth));
+            }
+        }
+        out
+    }
+}
+
+/// A style as CSS-like text, leaving out properties at their initial value
+/// (except `display`).
+fn describe(style: &ComputedStyle) -> String {
+    let initial = ComputedStyle::INITIAL;
+    let mut parts = vec![format!("display: {}", style.display.as_css())];
+    if style.white_space != initial.white_space {
+        parts.push(format!("white-space: {}", style.white_space.as_css()));
+    }
+    if let Some(color) = style.color {
+        parts.push(format!("color: {}", hex(color)));
+    }
+    if style.background_color != initial.background_color {
+        parts.push(format!("background-color: {}", hex(style.background_color)));
+    }
+    if style.font_weight != initial.font_weight {
+        parts.push(format!("font-weight: {}", style.font_weight));
+    }
+    if style.font_style == FontStyle::Italic {
+        parts.push("font-style: italic".to_string());
+    }
+    let line = style.text_decoration_line;
+    if line != initial.text_decoration_line {
+        let mut lines = Vec::new();
+        if line.underline {
+            lines.push("underline");
+        }
+        if line.overline {
+            lines.push("overline");
+        }
+        if line.line_through {
+            lines.push("line-through");
+        }
+        parts.push(format!("text-decoration-line: {}", lines.join(" ")));
+    }
+    parts.join("; ")
+}
+
+/// A colour as `#rrggbb`, or `#rrggbbaa` if it is not opaque.
+fn hex(color: Rgba) -> String {
+    let Rgba {
+        red,
+        green,
+        blue,
+        alpha,
+    } = color;
+    if alpha == 255 {
+        format!("#{red:02x}{green:02x}{blue:02x}")
+    } else {
+        format!("#{red:02x}{green:02x}{blue:02x}{alpha:02x}")
+    }
+}
+
+/// Where a page's stylesheet comes from.
+#[derive(Debug, Clone, PartialEq, Eq)]
+pub enum StyleSource {
+    /// The text of a `<style>` element.
+    Inline(String),
+    /// The `href` of a `<link rel=stylesheet>`, as written in the page. The
+    /// caller resolves it against the page's URL and fetches it.
+    Link(String),
+}
+
+/// The page's stylesheets, in document order (which is the order they
+/// apply in): `<style>` elements and `<link rel=stylesheet>` elements.
+///
+/// Stylesheets for other media, such as `<style media=print>`, are left out.
+pub fn style_sources(document: &Document) -> Vec<StyleSource> {
+    let mut sources = Vec::new();
+    for id in elements_in_order(document) {
+        let Some(element) = document.node(id).as_element() else {
+            continue;
+        };
+        if !element.is_html() || !media_applies(element.attribute("media")) {
+            continue;
+        }
+        match element.name() {
+            "style" => {
+                // The CSS is the element's text.
+                let css: String = document
+                    .node(id)
+                    .children()
+                    .iter()
+                    .filter_map(|&child| document.node(child).as_text())
+                    .collect();
+                sources.push(StyleSource::Inline(css));
+            }
+            "link" => {
+                // `rel` is a list of words, such as `rel="stylesheet preload"`.
+                // An alternate stylesheet is off unless the user picks it.
+                let rel = element.attribute("rel").unwrap_or("").to_ascii_lowercase();
+                let words: Vec<&str> = rel.split_ascii_whitespace().collect();
+                if words.contains(&"stylesheet")
+                    && !words.contains(&"alternate")
+                    && let Some(href) = element.attribute("href")
+                    && !href.trim().is_empty()
+                {
+                    sources.push(StyleSource::Link(href.trim().to_string()));
+                }
+            }
+            _ => {}
+        }
+    }
+    sources
+}
+
+/// Whether a `media` attribute (such as `screen and (min-width: 600px)` or
+/// `print`) includes us. We do not evaluate media queries yet, so only the
+/// media type at the start of each query counts.
+fn media_applies(media: Option<&str>) -> bool {
+    let Some(media) = media else {
+        return true;
+    };
+    if media.trim().is_empty() {
+        return true;
+    }
+    media.split(',').any(|query| {
+        let first = query.split_whitespace().next().unwrap_or("");
+        first.eq_ignore_ascii_case("all")
+            || first.eq_ignore_ascii_case("screen")
+            // A query with no type, like `(min-width: 600px)`, means `all`.
+            || first.starts_with('(')
+    })
+}
+
+/// Works out the computed style of every element.
+///
+/// `author` is the page's own stylesheets in document order (see
+/// [`style_sources`]); the built-in user-agent stylesheet comes before them,
+/// and each element's `style` attribute after.
+pub fn compute_styles(document: &Document, author: &[Stylesheet]) -> Styles {
+    let user_agent = Stylesheet::parse(USER_AGENT_CSS);
+    let mut styles = vec![None; document.len()];
+
+    // Parents come before their children, so each parent's style is ready
+    // when its children need to inherit from it.
+    for id in elements_in_order(document) {
+        let parent = document
+            .node(id)
+            .parent()
+            .and_then(|parent| styles.get(parent.index()).copied().flatten());
+        let is_root = parent.is_none();
+        let parent = parent.unwrap_or(ComputedStyle::INITIAL);
+
+        let style_attribute = document
+            .node(id)
+            .as_element()
+            .and_then(|element| element.attribute("style"))
+            .map(parse_declarations)
+            .unwrap_or_default();
+        let declarations = cascade(document, id, &user_agent, author, &style_attribute);
+        let mut style = compute(&declarations, &parent);
+        if is_root {
+            // The root element is always a block box.
+            // See https://www.w3.org/TR/css-display-3/#transformations
+            style.display = blockify(style.display);
+        }
+        if let Some(slot) = styles.get_mut(id.index()) {
+            *slot = Some(style);
+        }
+    }
+    Styles { styles }
+}
+
+/// Where a declaration comes from, in increasing order of priority.
+/// See https://www.w3.org/TR/css-cascade-4/#cascade-origin
+#[derive(Debug, Clone, Copy, PartialEq, Eq, PartialOrd, Ord)]
+enum Origin {
+    /// Normal declarations of the browser's own stylesheet.
+    UserAgent,
+    /// Normal declarations of the page.
+    Author,
+    /// `!important` declarations of the page.
+    AuthorImportant,
+    /// `!important` declarations of the browser's stylesheet (none yet).
+    UserAgentImportant,
+}
+
+/// The order of precedence of one declaration: whichever is greater wins.
+/// The fields are compared in order, as `derive(Ord)` does.
+#[derive(Debug, Clone, Copy, PartialEq, Eq, PartialOrd, Ord)]
+struct Precedence {
+    origin: Origin,
+    /// Whether it comes from a `style` attribute, which beats any selector.
+    style_attribute: bool,
+    specificity: Specificity,
+    /// The position in the stylesheets: later wins.
+    order: usize,
+}
+
+/// The declarations that apply to `element`, sorted from lowest to highest
+/// precedence, so that applying them in order leaves the winner in place.
+/// `style_attribute` holds the declarations from its `style` attribute.
+///
+/// The `'a` says that the declarations returned are borrowed from the
+/// stylesheets and the attribute's declarations passed in.
+fn cascade<'a>(
+    document: &Document,
+    element: NodeId,
+    user_agent: &'a Stylesheet,
+    author: &'a [Stylesheet],
+    style_attribute: &'a [Declaration],
+) -> Vec<&'a Declaration> {
+    let mut found: Vec<(Precedence, &Declaration)> = Vec::new();
+    let mut order = 0;
+
+    let sheets =
+        std::iter::once((user_agent, false)).chain(author.iter().map(|sheet| (sheet, true)));
+    for (sheet, is_author) in sheets {
+        for rule in &sheet.rules {
+            order += 1;
+            // If several selectors in the list match, the most specific
+            // one counts.
+            let Some(specificity) = rule
+                .selectors
+                .iter()
+                .filter(|selector| selector.matches(document, element))
+                .map(|selector| selector.specificity())
+                .max()
+            else {
+                continue;
+            };
+            for declaration in &rule.declarations {
+                let precedence = Precedence {
+                    origin: origin(is_author, declaration.important),
+                    style_attribute: false,
+                    specificity,
+                    order,
+                };
+                found.push((precedence, declaration));
+            }
+        }
+    }
+    for declaration in style_attribute {
+        let precedence = Precedence {
+            origin: origin(true, declaration.important),
+            style_attribute: true,
+            specificity: Specificity::default(),
+            order,
+        };
+        found.push((precedence, declaration));
+    }
+
+    // A stable sort: declarations with equal precedence (from the same
+    // rule) keep their order, so the later one still wins.
+    found.sort_by_key(|(precedence, _)| *precedence);
+    found
+        .into_iter()
+        .map(|(_, declaration)| declaration)
+        .collect()
+}
+
+/// The origin of a declaration.
+fn origin(is_author: bool, important: bool) -> Origin {
+    match (is_author, important) {
+        (false, false) => Origin::UserAgent,
+        (true, false) => Origin::Author,
+        (true, true) => Origin::AuthorImportant,
+        (false, true) => Origin::UserAgentImportant,
+    }
+}
+
+/// Works out the computed style from the declarations that apply, sorted
+/// from lowest to highest precedence, and the parent's style.
+fn compute(declarations: &[&Declaration], parent: &ComputedStyle) -> ComputedStyle {
+    // Start from the defaults: inherited properties take the parent's
+    // value, the others their initial value.
+    let initial = ComputedStyle::INITIAL;
+    let mut style = ComputedStyle {
+        white_space: parent.white_space,
+        color: parent.color,
+        font_weight: parent.font_weight,
+        font_style: parent.font_style,
+        ..initial
+    };
+
+    // Each declaration overrides the ones before it. `color` goes first, as
+    // `currentcolor` in other properties refers to it.
+    let colours = declarations
+        .iter()
+        .filter(|declaration| affects(declaration, Property::Color));
+    let others = declarations
+        .iter()
+        .filter(|declaration| !affects(declaration, Property::Color));
+    for declaration in colours.chain(others) {
+        match &declaration.value {
+            Value::Display(display) => style.display = *display,
+            Value::WhiteSpace(white_space) => style.white_space = *white_space,
+            Value::Color(Color::Rgba(rgba)) => style.color = Some(*rgba),
+            // `color: currentcolor` means the inherited colour.
+            Value::Color(Color::CurrentColor) => style.color = parent.color,
+            Value::BackgroundColor(Color::Rgba(rgba)) => style.background_color = *rgba,
+            Value::BackgroundColor(Color::CurrentColor) => {
+                // With the default text colour, we cannot know the
+                // terminal's actual colour: leave the background clear.
+                style.background_color = style.color.unwrap_or(TRANSPARENT);
+            }
+            Value::FontWeight(weight) => {
+                style.font_weight = resolve_weight(*weight, parent.font_weight);
+            }
+            Value::FontStyle(font_style) => style.font_style = *font_style,
+            Value::TextDecorationLine(line) => style.text_decoration_line = *line,
+            Value::Keyword(property, keyword) => {
+                apply_keyword(&mut style, *property, *keyword, parent);
+            }
+        }
+    }
+    style
+}
+
+/// Whether a declaration sets `property`.
+fn affects(declaration: &Declaration, property: Property) -> bool {
+    match &declaration.value {
+        Value::Color(_) => property == Property::Color,
+        Value::Keyword(keyword_property, _) => *keyword_property == property,
+        _ => false,
+    }
+}
+
+/// Applies `inherit`, `initial` or `unset` to one property.
+fn apply_keyword(
+    style: &mut ComputedStyle,
+    property: Property,
+    keyword: CssWideKeyword,
+    parent: &ComputedStyle,
+) {
+    let inherited_by_default = matches!(
+        property,
+        Property::WhiteSpace | Property::Color | Property::FontWeight | Property::FontStyle
+    );
+    let inherit = match keyword {
+        CssWideKeyword::Inherit => true,
+        CssWideKeyword::Initial => false,
+        CssWideKeyword::Unset => inherited_by_default,
+    };
+    let from = if inherit {
+        parent
+    } else {
+        &ComputedStyle::INITIAL
+    };
+    match property {
+        Property::Display => style.display = from.display,
+        Property::WhiteSpace => style.white_space = from.white_space,
+        Property::Color => style.color = from.color,
+        Property::BackgroundColor => style.background_color = from.background_color,
+        Property::FontWeight => style.font_weight = from.font_weight,
+        Property::FontStyle => style.font_style = from.font_style,
+        Property::TextDecorationLine => style.text_decoration_line = from.text_decoration_line,
+    }
+}
+
+/// The numeric weight for a `font-weight` value, given the parent's weight.
+/// See https://www.w3.org/TR/css-fonts-4/#relative-weights
+fn resolve_weight(weight: FontWeight, parent: u16) -> u16 {
+    match weight {
+        FontWeight::Weight(weight) => weight,
+        FontWeight::Bolder => match parent {
+            0..350 => 400,
+            350..550 => 700,
+            550..750 => 900,
+            _ => parent.max(900),
+        },
+        FontWeight::Lighter => match parent {
+            0..100 => parent,
+            100..550 => 100,
+            550..750 => 400,
+            _ => 700,
+        },
+    }
+}
+
+/// The block-level version of a `display` value, for the root element.
+fn blockify(display: Display) -> Display {
+    match display {
+        Display::Inline | Display::InlineBlock => Display::Block,
+        Display::InlineFlex => Display::Flex,
+        Display::InlineGrid => Display::Grid,
+        Display::InlineTable => Display::Table,
+        // Table parts and `contents` become plain blocks at the root.
+        Display::TableRowGroup
+        | Display::TableHeaderGroup
+        | Display::TableFooterGroup
+        | Display::TableRow
+        | Display::TableCell
+        | Display::TableColumnGroup
+        | Display::TableColumn
+        | Display::TableCaption
+        | Display::Contents => Display::Block,
+        other => other,
+    }
+}
+
+/// The document's elements, each before its children (document order).
+/// Skips `<template>` contents, which are not part of the page.
+fn elements_in_order(document: &Document) -> Vec<NodeId> {
+    let mut found = Vec::new();
+    let mut stack = vec![document.root()];
+    while let Some(id) = stack.pop() {
+        let node = document.node(id);
+        if matches!(node.data(), NodeData::Element(_)) {
+            found.push(id);
+        }
+        // Children are pushed in reverse so the first is visited first.
+        stack.extend(node.children().iter().rev());
+    }
+    found
+}
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+
+    /// A typo in ua.css would silently drop a rule or a declaration.
+    #[test]
+    fn user_agent_stylesheet_parses_completely() {
+        let sheet = Stylesheet::parse(USER_AGENT_CSS);
+        // Count `{` and `;` outside comments.
+        let mut css = String::new();
+        let mut rest = USER_AGENT_CSS;
+        while let Some(start) = rest.find("/*") {
+            css.push_str(&rest[..start]);
+            rest = rest[start..]
+                .split_once("*/")
+                .map_or("", |(_, after)| after);
+        }
+        css.push_str(rest);
+        let blocks = css.matches('{').count();
+        assert_eq!(sheet.rules.len(), blocks, "a rule failed to parse");
+        let declarations: usize = sheet.rules.iter().map(|rule| rule.declarations.len()).sum();
+        assert_eq!(
+            declarations,
+            css.matches(';').count(),
+            "a declaration failed to parse"
+        );
+    }
+
+    #[test]
+    fn bolder_and_lighter_follow_the_spec_table() {
+        assert_eq!(resolve_weight(FontWeight::Bolder, 100), 400);
+        assert_eq!(resolve_weight(FontWeight::Bolder, 400), 700);
+        assert_eq!(resolve_weight(FontWeight::Bolder, 700), 900);
+        assert_eq!(resolve_weight(FontWeight::Bolder, 950), 950);
+        assert_eq!(resolve_weight(FontWeight::Lighter, 50), 50);
+        assert_eq!(resolve_weight(FontWeight::Lighter, 400), 100);
+        assert_eq!(resolve_weight(FontWeight::Lighter, 700), 400);
+        assert_eq!(resolve_weight(FontWeight::Lighter, 900), 700);
+    }
+
+    #[test]
+    fn media_attribute() {
+        assert!(media_applies(None));
+        assert!(media_applies(Some("")));
+        assert!(media_applies(Some("screen")));
+        assert!(media_applies(Some("ALL")));
+        assert!(media_applies(Some("print, screen and (min-width: 600px)")));
+        assert!(media_applies(Some("(prefers-color-scheme: dark)")));
+        assert!(!media_applies(Some("print")));
+        assert!(!media_applies(Some("speech")));
+    }
+}

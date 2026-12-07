@@ -22,6 +22,7 @@ cargo run -- https://example.com                 # open a page in the viewer
 cargo run -- --dump https://example.com          # print a page as text
 cargo run -- --dump --width 60 page.html         # a local file, 60 columns wide
 cargo run -- --dump-dom https://example.com      # print the parsed tree
+cargo run -- --dump-styles https://example.com   # print each element's computed style
 ```
 
 In the viewer:
@@ -53,7 +54,7 @@ network.
 | `src/main.rs`   | the `termantula` binary                             |
 | `crates/net`    | fetching pages (HTTP(S) and local files)            |
 | `crates/dom`    | the document tree, parsed with `html5ever`          |
-| `crates/style`  | CSS parsing (selector matching and cascade to come) |
+| `crates/style`  | CSS: parsing, selector matching and the cascade     |
 | `crates/layout` | turning the tree into positioned boxes and text     |
 | `crates/tui`    | the terminal user interface (`ratatui`)             |
 | `tests/pages`   | HTML test pages and their snapshots                 |

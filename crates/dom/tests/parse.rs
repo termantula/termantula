@@ -257,3 +257,18 @@ fn find_element(document: &Document, name: &str) -> Option<NodeId> {
     }
     None
 }
+
+#[test]
+fn node_indexes_are_below_len() {
+    let document = parse("<p>a<b>b</b></p>");
+    assert!(!document.is_empty());
+    assert_eq!(document.root().index(), 0);
+    let mut seen = vec![false; document.len()];
+    let mut stack = vec![document.root()];
+    while let Some(id) = stack.pop() {
+        assert!(id.index() < document.len());
+        assert!(!seen[id.index()], "each node has its own index");
+        seen[id.index()] = true;
+        stack.extend(document.node(id).children());
+    }
+}

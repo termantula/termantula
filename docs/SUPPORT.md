@@ -4,8 +4,9 @@ What Termantula supports today. **Supported** means it works as a browser
 would show it in a terminal; **partial** means it is shown, but simplified;
 **ignored** means it is skipped on purpose.
 
-CSS is parsed (see below) but not applied yet: elements are still handled by
-a fixed set of rules in `crates/layout/src/text.rs`.
+CSS is computed (see below) but not used for display yet: elements are
+still handled by a fixed set of rules in `crates/layout/src/text.rs`.
+`termantula --dump-styles <page>` shows every element's computed style.
 
 ## HTML elements
 
@@ -46,21 +47,28 @@ a fixed set of rules in `crates/layout/src/text.rs`.
 
 ## CSS
 
-Milestone 2 is in progress. The `style` crate parses stylesheets and
-`style` attributes, and matches selectors against elements, but nothing is
-applied to the page yet. **Parsed** means the CSS is read; **matched** means
-selectors are also tested against elements, with specificity.
+Milestone 2 is in progress. The `style` crate runs the cascade and gives
+every element a computed style, but the text renderer does not use it yet.
+**Computed** means a property gets its final value per element (see
+`--dump-styles`); **matched** means a selector is tested against elements,
+with specificity; **parsed** means it is read but has no effect yet.
 
 ### Stylesheets
 
 | Feature | Status | Notes |
 | --- | --- | --- |
-| Style rules | parsed | A rule with an invalid selector is skipped whole, as the spec says. |
-| `!important` | parsed | |
-| `inherit`, `initial`, `unset` | parsed | `revert` and `revert-layer` are treated as `unset`. |
-| At-rules (`@media`, `@import`, `@font-face`, `@supports`...) | ignored | Skipped with their contents. |
+| `<style>` | computed | Skipped if its `media` attribute excludes screens (e.g. `media=print`). |
+| `<link rel=stylesheet>` | partial | Loaded by `--dump-styles` only, so far. Resolved against the page's URL, not yet its `<base href>`. Alternate stylesheets and other media are skipped. A web page cannot load `file://` stylesheets. |
+| `style=""` attribute | computed | |
+| User-agent stylesheet | computed | Built in (`crates/style/src/ua.css`), from the HTML standard's rendering section. Link colours are left to the viewer. Presentational attributes (`<font color>`, `bgcolor`, `align`) are ignored. |
+| Style rules | computed | A rule with an invalid selector is skipped whole, as the spec says. |
+| Cascade order | computed | Origin and `!important`, then the `style` attribute, then specificity, then order. |
+| `!important` | computed | |
+| Inheritance | computed | `color`, `white-space`, `font-weight` and `font-style` inherit; the others do not. |
+| `inherit`, `initial`, `unset` | computed | `revert` and `revert-layer` are treated as `unset`. |
+| At-rules (`@media`, `@import`, `@font-face`, `@supports`...) | ignored | Skipped with their contents. Many sites (Wikipedia, for one) put most rules inside `@media screen`, so this is a priority. |
 | Nested rules | ignored | |
-| Custom properties (`--x`), `var()` | ignored | |
+| Custom properties (`--x`), `var()` | ignored | A declaration using `var()` is dropped, even with a fallback. Common on modern sites, so also a priority. |
 
 ### Selectors
 
@@ -80,11 +88,11 @@ selectors are also tested against elements, with specificity.
 
 | Property | Status | Notes |
 | --- | --- | --- |
-| `display` | parsed | All single keywords: `none`, `block`, `inline`, `list-item`, `flex`, `grid`, table values... Two-keyword syntax is not parsed. |
-| `white-space` | parsed | `normal`, `pre`, `nowrap`, `pre-wrap`, `pre-line`, `break-spaces`. |
-| `color`, `background-color` | parsed | Hex, named colours, `transparent`, `currentColor`, `rgb()`/`rgba()`. Not yet `hsl()` and newer colour functions. |
+| `display` | computed | All single keywords: `none`, `block`, `inline`, `list-item`, `flex`, `grid`, table values... Two-keyword syntax is not parsed. The root element is always a block. |
+| `white-space` | computed | `normal`, `pre`, `nowrap`, `pre-wrap`, `pre-line`, `break-spaces`. |
+| `color`, `background-color` | computed | Hex, named colours, `transparent`, `currentColor`, `rgb()`/`rgba()`. Not yet `hsl()` and newer colour functions. The default text colour is the terminal's own. |
 | `background` | partial | Only its colour is kept. |
-| `font-weight` | parsed | `normal`, `bold`, `bolder`, `lighter`, 1–1000. |
-| `font-style` | parsed | `oblique` is treated as `italic`. |
-| `text-decoration-line`, `text-decoration` | partial | Only the line (`underline`, `overline`, `line-through`) is kept. |
+| `font-weight` | computed | `normal`, `bold`, `bolder`, `lighter` (relative to the parent, per CSS Fonts 4), 1–1000. |
+| `font-style` | computed | `oblique` is treated as `italic`. |
+| `text-decoration-line`, `text-decoration` | partial | Only the line (`underline`, `overline`, `line-through`) is kept. Drawing the line through descendants' text is up to the renderer. |
 | Everything else | ignored | |

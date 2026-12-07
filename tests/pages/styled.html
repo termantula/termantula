@@ -1,0 +1,27 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <title>A styled page</title>
+  <link rel="stylesheet" href="/not-loaded-in-tests.css">
+  <style>
+    body { color: #333 }
+    .intro { font-style: italic }
+    nav a { text-decoration: none }
+    #warning, .danger { color: rgb(200, 0, 0); font-weight: bold }
+    p.plain { font-style: normal !important }
+    code { background: #eee; white-space: nowrap }
+    .gone { display: none }
+    @media print { body { color: black } }
+  </style>
+</head>
+<body>
+  <nav><a href="/">Home</a> <a href="/about">About</a></nav>
+  <h1>Styled <em>page</em></h1>
+  <p class="intro plain">An intro that the <code>!important</code> rule keeps upright.</p>
+  <p class="intro">This one is italic, with <strong>bold</strong> and <a href="#x">a link</a>.</p>
+  <p id="warning" style="color: orange">The style attribute wins over the id.</p>
+  <div class="danger">Danger, <span style="color: inherit">inherited</span>.</div>
+  <p class="gone">You cannot see me.</p>
+  <ul><li>One</li><li>Two <b>bolder</b></li></ul>
+</body>
+</html>

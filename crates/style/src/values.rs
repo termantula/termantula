@@ -93,6 +93,35 @@ pub enum Display {
     TableCaption,
 }
 
+impl Display {
+    /// The value as written in CSS, such as `inline-block`.
+    pub fn as_css(self) -> &'static str {
+        match self {
+            Display::None => "none",
+            Display::Contents => "contents",
+            Display::Inline => "inline",
+            Display::Block => "block",
+            Display::InlineBlock => "inline-block",
+            Display::FlowRoot => "flow-root",
+            Display::ListItem => "list-item",
+            Display::Flex => "flex",
+            Display::InlineFlex => "inline-flex",
+            Display::Grid => "grid",
+            Display::InlineGrid => "inline-grid",
+            Display::Table => "table",
+            Display::InlineTable => "inline-table",
+            Display::TableRowGroup => "table-row-group",
+            Display::TableHeaderGroup => "table-header-group",
+            Display::TableFooterGroup => "table-footer-group",
+            Display::TableRow => "table-row",
+            Display::TableCell => "table-cell",
+            Display::TableColumnGroup => "table-column-group",
+            Display::TableColumn => "table-column",
+            Display::TableCaption => "table-caption",
+        }
+    }
+}
+
 /// Values of `white-space`. See https://www.w3.org/TR/css-text-3/#white-space-property
 #[derive(Debug, Clone, Copy, PartialEq, Eq)]
 pub enum WhiteSpace {
@@ -108,6 +137,20 @@ pub enum WhiteSpace {
     PreLine,
     /// Like `pre-wrap`, but spaces at the end of a line take up room.
     BreakSpaces,
+}
+
+impl WhiteSpace {
+    /// The value as written in CSS, such as `pre-wrap`.
+    pub fn as_css(self) -> &'static str {
+        match self {
+            WhiteSpace::Normal => "normal",
+            WhiteSpace::Pre => "pre",
+            WhiteSpace::Nowrap => "nowrap",
+            WhiteSpace::PreWrap => "pre-wrap",
+            WhiteSpace::PreLine => "pre-line",
+            WhiteSpace::BreakSpaces => "break-spaces",
+        }
+    }
 }
 
 /// A colour, as red, green, blue and alpha (opacity) from 0 to 255.

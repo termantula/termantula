@@ -1,0 +1,102 @@
+/*
+ * Termantula's user-agent stylesheet: the styles every page starts with,
+ * before its own. Based on the "Rendering" section of the HTML standard,
+ * https://html.spec.whatwg.org/multipage/rendering.html
+ * keeping only the properties Termantula supports so far.
+ *
+ * Link colours are left to the terminal frontend, which knows the
+ * terminal's colour scheme; links are only underlined here.
+ */
+
+/* Hidden elements (15.3.1) */
+area, base, basefont, datalist, head, link, meta, noembed, noframes,
+param, rp, script, style, template, title {
+  display: none;
+}
+[hidden], dialog:not([open]) {
+  display: none;
+}
+
+/* The page (15.3.2) and flow content (15.3.3) */
+html, body {
+  display: block;
+}
+address, blockquote, center, dialog, div, figure, figcaption, footer, form,
+header, hr, legend, listing, main, p, plaintext, pre, search, xmp {
+  display: block;
+}
+pre, listing, xmp, plaintext, textarea {
+  white-space: pre;
+}
+
+/* Phrasing content (15.3.4) */
+cite, dfn, em, i, var {
+  font-style: italic;
+}
+address {
+  font-style: italic;
+}
+b, strong {
+  font-weight: bolder;
+}
+u, ins {
+  text-decoration: underline;
+}
+s, strike, del {
+  text-decoration: line-through;
+}
+:link {
+  text-decoration: underline;
+}
+nobr {
+  white-space: nowrap;
+}
+
+/* Sections and headings (15.3.6) */
+article, aside, h1, h2, h3, h4, h5, h6, hgroup, nav, section {
+  display: block;
+}
+h1, h2, h3, h4, h5, h6 {
+  font-weight: bold;
+}
+
+/* Lists (15.3.7) */
+dir, dd, dl, dt, menu, ol, ul {
+  display: block;
+}
+li {
+  display: list-item;
+}
+
+/* Tables (15.3.8) */
+table { display: table; }
+caption { display: table-caption; }
+colgroup, colgroup[hidden] { display: table-column-group; }
+col, col[hidden] { display: table-column; }
+thead { display: table-header-group; }
+tbody { display: table-row-group; }
+tfoot { display: table-footer-group; }
+tr { display: table-row; }
+td, th { display: table-cell; }
+th {
+  font-weight: bold;
+}
+td[nowrap], th[nowrap] {
+  white-space: nowrap;
+}
+
+/* Form controls (15.3.10) */
+fieldset {
+  display: block;
+}
+input, select, button, textarea {
+  display: inline-block;
+}
+
+/* The details element (15.5.4) */
+details, summary {
+  display: block;
+}
+details > summary:first-of-type {
+  display: list-item;
+}

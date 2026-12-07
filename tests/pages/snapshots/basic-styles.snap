@@ -1,0 +1,71 @@
+---
+source: tests/pages.rs
+expression: styles
+input_file: tests/pages/basic.html
+---
+html  display: block
+  head  display: none
+    meta  display: none
+    title  display: none
+    style  display: none
+    script  display: none
+  body  display: block
+    header  display: block
+      nav  display: block
+        a  display: inline; text-decoration-line: underline
+        a  display: inline; text-decoration-line: underline
+        a  display: inline; text-decoration-line: underline
+    main  display: block
+      h1  display: block; font-weight: 700
+      p  display: block
+        em  display: inline; font-style: italic
+        a  display: inline; text-decoration-line: underline
+        a  display: inline; text-decoration-line: underline
+        code  display: inline
+      p  display: block
+        br  display: inline
+      h2#section-two  display: block; font-weight: 700
+      ul  display: block
+        li  display: list-item
+        li  display: list-item
+        li  display: list-item
+          ol  display: block
+            li  display: list-item
+            li  display: list-item
+      ol  display: block
+        li  display: list-item
+        li  display: list-item
+        li  display: list-item
+      h3  display: block; font-weight: 700
+      pre  display: block; white-space: pre
+      h3  display: block; font-weight: 700
+      blockquote  display: block
+        p  display: block
+      hr  display: block
+      p  display: block
+        img  display: inline
+        img  display: inline
+      h3  display: block; font-weight: 700
+      table  display: table
+        tbody  display: table-row-group
+          tr  display: table-row
+            th  display: table-cell; font-weight: 700
+            th  display: table-cell; font-weight: 700
+          tr  display: table-row
+            td  display: table-cell
+            td  display: table-cell
+          tr  display: table-row
+            td  display: table-cell
+            td  display: table-cell
+      h3  display: block; font-weight: 700
+      p  display: block
+      p  display: none
+      noscript  display: inline
+        p  display: block
+      details  display: block
+        summary  display: list-item
+        p  display: block
+    footer  display: block
+      p  display: block
+        a  display: inline; text-decoration-line: underline
+    script  display: none

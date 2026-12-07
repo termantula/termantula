@@ -1,0 +1,290 @@
+//! Tests for the cascade: which declarations win, and inheritance.
+
+use dom::{Document, NodeId};
+use termantula_style::{
+    ComputedStyle, Display, FontStyle, Rgba, StyleSource, Styles, Stylesheet, WhiteSpace,
+    compute_styles, style_sources,
+};
+
+/// A parsed page and its computed styles, using its `<style>` elements.
+struct Page {
+    document: Document,
+    styles: Styles,
+}
+
+impl Page {
+    fn new(html: &str) -> Page {
+        let document = Document::parse(html);
+        let sheets: Vec<Stylesheet> = style_sources(&document)
+            .into_iter()
+            .filter_map(|source| match source {
+                StyleSource::Inline(css) => Some(Stylesheet::parse(&css)),
+                StyleSource::Link(_) => None,
+            })
+            .collect();
+        let styles = compute_styles(&document, &sheets);
+        Page { document, styles }
+    }
+
+    /// The first element with this `id` attribute, or else this tag name.
+    fn find(&self, wanted: &str) -> NodeId {
+        let mut stack = vec![self.document.root()];
+        while let Some(id) = stack.pop() {
+            let node = self.document.node(id);
+            if let Some(element) = node.as_element()
+                && (element.attribute("id") == Some(wanted) || element.name() == wanted)
+            {
+                return id;
+            }
+            stack.extend(node.children().iter().rev());
+        }
+        panic!("no element {wanted:?}");
+    }
+
+    fn style(&self, wanted: &str) -> ComputedStyle {
+        *self
+            .styles
+            .get(self.find(wanted))
+            .unwrap_or_else(|| panic!("{wanted:?} has no style"))
+    }
+}
+
+fn rgb(red: u8, green: u8, blue: u8) -> Option<Rgba> {
+    Some(Rgba {
+        red,
+        green,
+        blue,
+        alpha: 255,
+    })
+}
+
+const RED: Option<Rgba> = Some(Rgba {
+    red: 255,
+    green: 0,
+    blue: 0,
+    alpha: 255,
+});
+
+#[test]
+fn user_agent_styles() {
+    let page = Page::new(
+        "<h1 id=h>T<b id=hb>b</b></h1><p id=p><span id=s>x</span><em id=e>e</em>\
+         <a id=link href=x>l</a><a id=anchor>a</a></p>\
+         <ul><li id=li>i</li></ul><pre id=pre><span id=in-pre>p</span></pre>\
+         <div id=hid hidden>h</div><table><tr><td id=td>c</td></tr></table>\
+         <strong id=strong>s</strong>",
+    );
+    assert_eq!(page.style("html").display, Display::Block);
+    assert_eq!(page.style("head").display, Display::None);
+    assert_eq!(page.style("body").display, Display::Block);
+    assert_eq!(page.style("p").display, Display::Block);
+    assert_eq!(page.style("s").display, Display::Inline);
+    assert_eq!(page.style("li").display, Display::ListItem);
+    assert_eq!(page.style("td").display, Display::TableCell);
+    assert_eq!(page.style("hid").display, Display::None);
+    assert_eq!(page.style("h").font_weight, 700);
+    assert_eq!(page.style("hb").font_weight, 900, "bolder than bold");
+    assert_eq!(page.style("strong").font_weight, 700);
+    assert_eq!(page.style("e").font_style, FontStyle::Italic);
+    assert!(page.style("link").text_decoration_line.underline);
+    assert!(!page.style("anchor").text_decoration_line.underline);
+    assert_eq!(page.style("pre").white_space, WhiteSpace::Pre);
+    assert_eq!(
+        page.style("in-pre").white_space,
+        WhiteSpace::Pre,
+        "inherited"
+    );
+    assert_eq!(page.style("p").color, None, "the terminal's own colour");
+}
+
+#[test]
+fn author_rules_beat_user_agent_rules() {
+    let page = Page::new(
+        "<style>p { display: inline } em { font-style: normal }</style><p><em>x</em></p>",
+    );
+    assert_eq!(page.style("p").display, Display::Inline);
+    assert_eq!(page.style("em").font_style, FontStyle::Normal);
+}
+
+#[test]
+fn more_specific_selectors_win() {
+    let page = Page::new(
+        "<style>#x { color: red } p.c { color: blue } p { color: lime }</style>\
+         <p id=x class=c>a</p><p id=y class=c>b</p><p id=z>c</p>",
+    );
+    assert_eq!(page.style("x").color, RED);
+    assert_eq!(page.style("y").color, rgb(0, 0, 255));
+    assert_eq!(page.style("z").color, rgb(0, 255, 0));
+}
+
+#[test]
+fn later_rules_win_at_equal_specificity() {
+    let page = Page::new(
+        "<style>p { color: red }</style><style>p { color: blue } p { color: lime; color: navy }</style><p>x</p>",
+    );
+    assert_eq!(page.style("p").color, rgb(0, 0, 128));
+}
+
+#[test]
+fn the_most_specific_matching_selector_in_a_list_counts() {
+    // `#x` (1,0,0) is in the list, so the rule beats `p.c` (0,1,1).
+    let page =
+        Page::new("<style>#x, div { color: red } p.c { color: blue }</style><p id=x class=c>a</p>");
+    assert_eq!(page.style("x").color, RED);
+}
+
+#[test]
+fn important_and_style_attributes() {
+    let page = Page::new(
+        "<style>\
+           #a { color: blue } p { color: red !important }\
+           #c { color: blue !important }\
+         </style>\
+         <p id=a>a</p>\
+         <p id=b style='color: blue'>b</p>\
+         <div id=c style='color: red'>c</div>\
+         <div id=d style='color: red !important'>d</div>\
+         <style>#d { color: blue !important }</style>",
+    );
+    assert_eq!(page.style("a").color, RED, "!important beats specificity");
+    assert_eq!(
+        page.style("b").color,
+        RED,
+        "!important beats the style attribute"
+    );
+    assert_eq!(
+        page.style("c").color,
+        rgb(0, 0, 255),
+        "!important beats the style attribute"
+    );
+    assert_eq!(
+        page.style("d").color,
+        RED,
+        "an important style attribute beats everything"
+    );
+
+    let page =
+        Page::new("<style>#e.f { color: red }</style><p id=e class=f style='color: navy'>e</p>");
+    assert_eq!(
+        page.style("e").color,
+        rgb(0, 0, 128),
+        "the style attribute beats ids"
+    );
+}
+
+#[test]
+fn inherited_and_non_inherited_properties() {
+    let page = Page::new(
+        "<style>div { color: red; background-color: blue; white-space: nowrap; font-style: italic; text-decoration: underline }</style>\
+         <div><span id=s>x</span></div>",
+    );
+    let span = page.style("s");
+    assert_eq!(span.color, RED);
+    assert_eq!(span.white_space, WhiteSpace::Nowrap);
+    assert_eq!(span.font_style, FontStyle::Italic);
+    assert_eq!(
+        span.background_color.alpha, 0,
+        "background is not inherited"
+    );
+    assert!(
+        !span.text_decoration_line.underline,
+        "text-decoration is not inherited"
+    );
+    assert_eq!(span.display, Display::Inline);
+}
+
+#[test]
+fn css_wide_keywords() {
+    let page = Page::new(
+        "<style>div { color: red; background-color: blue; display: inline }\
+           #i { background-color: inherit } #n { color: initial } #u { display: unset; color: unset }</style>\
+         <div><p id=i>i</p><p id=n>n</p><p id=u>u</p></div>",
+    );
+    assert_eq!(page.style("i").background_color.blue, 255);
+    assert_eq!(page.style("n").color, None);
+    assert_eq!(
+        page.style("u").display,
+        Display::Inline,
+        "unset: display is not inherited"
+    );
+    assert_eq!(page.style("u").color, RED, "unset: color is inherited");
+}
+
+#[test]
+fn current_color() {
+    let page = Page::new(
+        "<style>div { color: red } p { background-color: currentcolor; color: blue }\
+           span { color: currentColor }</style>\
+         <div><p>p</p><span>s</span></div>",
+    );
+    assert_eq!(
+        page.style("p").background_color.blue,
+        255,
+        "uses the element's own colour"
+    );
+    assert_eq!(
+        page.style("span").color,
+        RED,
+        "color: currentcolor inherits"
+    );
+}
+
+#[test]
+fn relative_font_weights() {
+    let page = Page::new(
+        "<style>p { font-weight: 300 } b { font-weight: lighter }</style><p><b>x</b></p>",
+    );
+    assert_eq!(page.style("b").font_weight, 100);
+}
+
+#[test]
+fn the_root_element_is_always_a_block() {
+    let page = Page::new("<style>html { display: inline }</style>");
+    assert_eq!(page.style("html").display, Display::Block);
+}
+
+#[test]
+fn media_and_alternate_stylesheets_are_skipped() {
+    let page = Page::new(
+        "<style media=print>p { color: red }</style>\
+         <style media='screen'>p { font-style: italic }</style><p>x</p>",
+    );
+    assert_eq!(page.style("p").color, None);
+    assert_eq!(page.style("p").font_style, FontStyle::Italic);
+}
+
+#[test]
+fn lists_style_sources_in_document_order() {
+    let document = Document::parse(
+        "<head><link rel=stylesheet href=a.css><style>p{}</style>\
+         <link rel='alternate stylesheet' href=alt.css><link rel=icon href=i.png>\
+         <link rel=StyleSheet href=' b.css '><link rel=stylesheet media=print href=print.css>\
+         <link rel=stylesheet></head><body><style>q{}</style><svg><style>svg{}</style></svg>",
+    );
+    assert_eq!(
+        style_sources(&document),
+        vec![
+            StyleSource::Link("a.css".into()),
+            StyleSource::Inline("p{}".into()),
+            StyleSource::Link("b.css".into()),
+            StyleSource::Inline("q{}".into()),
+        ]
+    );
+}
+
+#[test]
+fn only_elements_in_the_tree_have_styles() {
+    let page = Page::new("<p id=p>text</p><template><div id=t></div></template>");
+    let paragraph = page.find("p");
+    let text = page.document.node(paragraph).children()[0];
+    assert!(page.styles.get(text).is_none());
+    // The template's contents are not in the tree, so `find` cannot see
+    // them; the template itself is in the tree, hidden.
+    assert_eq!(page.style("template").display, Display::None);
+}
+
+#[test]
+fn broken_css_does_not_stop_styling() {
+    let page = Page::new("<style>p { color: red; } }}} {{ ;; @media { </style><p>x</p>");
+    assert_eq!(page.style("p").color, RED);
+}

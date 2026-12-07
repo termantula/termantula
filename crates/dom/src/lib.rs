@@ -20,6 +20,15 @@ use html5ever::tendril::TendrilSink;
 #[derive(Debug, Clone, Copy, PartialEq, Eq, Hash)]
 pub struct NodeId(usize);
 
+impl NodeId {
+    /// The node's position in its document's list of nodes, from 0 up to
+    /// [`Document::len`]. Lets other crates keep their own data about each
+    /// node in a `Vec` (an arena) that parallels the document.
+    pub fn index(self) -> usize {
+        self.0
+    }
+}
+
 /// A parsed HTML document: a tree of [`Node`]s.
 #[derive(Debug, Clone)]
 pub struct Document {
@@ -103,6 +112,18 @@ impl Document {
     /// The root `#document` node.
     pub fn root(&self) -> NodeId {
         NodeId(0)
+    }
+
+    /// The number of nodes in the document, including any that were removed
+    /// from the tree while parsing. Every [`NodeId::index`] is below this.
+    pub fn len(&self) -> usize {
+        self.nodes.len()
+    }
+
+    /// Whether the document has no nodes. Never true: there is always the
+    /// root node. (Clippy expects `is_empty` next to `len`.)
+    pub fn is_empty(&self) -> bool {
+        self.nodes.is_empty()
     }
 
     /// The node with the given id.

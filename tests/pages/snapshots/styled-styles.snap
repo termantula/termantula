@@ -1,0 +1,29 @@
+---
+source: tests/pages.rs
+expression: styles
+input_file: tests/pages/styled.html
+---
+html  display: block
+  head  display: none
+    title  display: none
+    link  display: none
+    style  display: none
+  body  display: block; color: #333333
+    nav  display: block; color: #333333
+      a  display: inline; color: #333333
+      a  display: inline; color: #333333
+    h1  display: block; color: #333333; font-weight: 700
+      em  display: inline; color: #333333; font-weight: 700; font-style: italic
+    p  display: block; color: #333333
+      code  display: inline; white-space: nowrap; color: #333333; background-color: #eeeeee
+    p  display: block; color: #333333; font-style: italic
+      strong  display: inline; color: #333333; font-weight: 700; font-style: italic
+      a  display: inline; color: #333333; font-style: italic; text-decoration-line: underline
+    p#warning  display: block; color: #ffa500; font-weight: 700
+    div  display: block; color: #c80000; font-weight: 700
+      span  display: inline; color: #c80000; font-weight: 700
+    p  display: none; color: #333333
+    ul  display: block; color: #333333
+      li  display: list-item; color: #333333
+      li  display: list-item; color: #333333
+        b  display: inline; color: #333333; font-weight: 700

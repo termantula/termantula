@@ -2021,6 +2021,7 @@ dependencies = [
  "termantula-dom",
  "termantula-layout",
  "termantula-net",
+ "termantula-style",
  "termantula-tui",
  "url",
 ]

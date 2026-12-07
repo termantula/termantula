@@ -1,6 +1,11 @@
 //! Styling for Termantula: parsing CSS into rules, matching selectors
-//! against elements, and (in a later step) running the cascade to give every
-//! element its computed style.
+//! against elements, and running the cascade to give every element its
+//! computed style.
+//!
+//! The usual order: [`style_sources`] lists a page's stylesheets, the caller
+//! fetches any linked ones, [`Stylesheet::parse`] reads each, and
+//! [`compute_styles`] gives a [`Styles`] table with every element's
+//! [`ComputedStyle`].
 //!
 //! Parsing is built on `cssparser`, Servo's CSS tokenizer. It splits the
 //! text into tokens and rules and recovers from errors the way the CSS spec
@@ -8,10 +13,12 @@
 //!
 //! It depends only on the `dom` crate.
 
+mod cascade;
 mod matching;
 mod selector;
 mod values;
 
+pub use cascade::{ComputedStyle, StyleSource, Styles, compute_styles, style_sources};
 pub use matching::Specificity;
 
 pub use selector::{
