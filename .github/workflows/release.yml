@@ -1,0 +1,99 @@
+# Publishes every crate in the workspace to crates.io.
+#
+# Runs when a tag like `v0.1.0` is pushed, or by hand from the Actions tab
+# ("Run workflow"). It is safe to run again: crates whose version is already
+# on crates.io are skipped, so a run that failed halfway can simply be re-run.
+name: Release
+
+on:
+  push:
+    tags: ["v*"]
+  workflow_dispatch:
+
+# Never run two releases at the same time.
+concurrency:
+  group: release
+  cancel-in-progress: false
+
+permissions:
+  contents: read
+
+env:
+  CARGO_TERM_COLOR: always
+
+jobs:
+  publish:
+    name: test and publish
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Install Rust (stable)
+        run: |
+          rustup toolchain install stable --profile minimal
+          rustup default stable
+
+      - name: Check the tag matches the version
+        if: github.ref_type == 'tag'
+        run: |
+          version=$(cargo metadata --no-deps --format-version 1 \
+            | jq -r '.packages[] | select(.name == "termantula") | .version')
+          if [ "$GITHUB_REF_NAME" != "v$version" ]; then
+            echo "::error::Tag $GITHUB_REF_NAME does not match the version in Cargo.toml (v$version)"
+            exit 1
+          fi
+
+      - name: Test
+        run: cargo test --workspace --locked
+
+      - name: Publish
+        env:
+          CARGO_REGISTRY_TOKEN: ${{ secrets.CARGO_REGISTRY_TOKEN }}
+        run: |
+          set -euo pipefail
+
+          # Dependencies first: a crate can only be published once the
+          # crates it depends on are on crates.io. Add new crates here.
+          crates="termantula-dom termantula-net termantula-style termantula-layout termantula-tui termantula"
+
+          # Stop if a workspace crate is missing from the list above.
+          all=$(cargo metadata --no-deps --format-version 1 \
+            | jq -r '.packages[] | select(.publish != []) | .name' | sort)
+          listed=$(printf '%s\n' $crates | sort)
+          if [ "$all" != "$listed" ]; then
+            echo "::error::The crate list in release.yml does not match the workspace."
+            diff <(echo "$listed") <(echo "$all") || true
+            exit 1
+          fi
+
+          # Is this version of this crate already on crates.io? Reads the
+          # sparse index, which needs no token and has no rate limit.
+          published() {
+            local name=$1 version=$2
+            local path="${name:0:2}/${name:2:2}/$name"   # names of 4+ characters
+            curl -sf "https://index.crates.io/$path" \
+              | jq -e --arg v "$version" 'select(.vers == $v)' > /dev/null
+          }
+
+          for name in $crates; do
+            version=$(cargo metadata --no-deps --format-version 1 \
+              | jq -r --arg n "$name" '.packages[] | select(.name == $n) | .version')
+            if published "$name" "$version"; then
+              echo "::notice::$name $version is already on crates.io, skipping"
+              continue
+            fi
+            echo "Publishing $name $version"
+            # `cargo publish` waits until the crate is in the index, so the
+            # next crate can depend on it straight away.
+            if ! output=$(cargo publish -p "$name" --locked 2>&1); then
+              echo "$output"
+              # The index can lag behind just after an upload: treat
+              # "already exists" as published rather than as a failure.
+              if grep -q "already exists" <<< "$output"; then
+                echo "::notice::$name $version is already on crates.io, skipping"
+                continue
+              fi
+              exit 1
+            fi
+            echo "$output"
+          done
