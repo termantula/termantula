@@ -10,6 +10,9 @@ publish = false
 
 [dependencies]
 termantula-dom = { path = "../dom" }
+unicode-segmentation = "1.13.3"
+unicode-width = "0.2.3"
+url = "2.5.9"
 
 [lints]
 workspace = true

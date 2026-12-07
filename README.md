@@ -6,8 +6,9 @@ Termantula parses HTML and CSS, lays out the page and draws it in the terminal
 itself. It does not embed Chromium, Firefox or WebKit. The aim is to render the
 document web well: articles, docs, Wikipedia, forums, blogs and search results.
 
-**Status:** early days. Milestone 1 ("it's a pager") is in progress, and there
-is nothing usable yet.
+**Status:** early days. Milestone 1 ("it's a pager") is in progress: pages can
+be printed as plain text, but there is no interactive browser yet. See
+[docs/SUPPORT.md](docs/SUPPORT.md) for what is supported.
 
 ## Building
 
@@ -16,7 +17,9 @@ You need a stable Rust toolchain (1.85 or newer).
 ```sh
 cargo build
 cargo test
-cargo run -- https://example.com   # once milestone 1 lands
+cargo run -- --dump https://example.com          # print a page as text
+cargo run -- --dump --width 60 page.html         # a local file, 60 columns wide
+cargo run -- --dump-dom https://example.com      # print the parsed tree
 ```
 
 ## Layout of the repository

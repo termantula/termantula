@@ -1,19 +1,56 @@
 //! The `termantula` command-line program.
 
-use anyhow::{Context, bail};
+use std::io::Write;
+
+use anyhow::Context;
+use clap::Parser;
+
+/// The command-line arguments. `clap` reads them into this struct, and
+/// generates `--help` from the doc comments.
+#[derive(Parser)]
+#[command(version, about = "A terminal web browser with its own engine")]
+struct Args {
+    /// The page to open: a URL, or a path to a local HTML file.
+    address: String,
+
+    /// Print the page as plain text and exit.
+    #[arg(long)]
+    dump: bool,
+
+    /// Print the parsed document tree and exit (for debugging).
+    #[arg(long, conflicts_with = "dump")]
+    dump_dom: bool,
+
+    /// The width to wrap text to, in columns.
+    #[arg(long, default_value_t = 80)]
+    width: usize,
+}
 
 fn main() -> anyhow::Result<()> {
-    // For now: `termantula <url-or-file>` prints the page's parsed tree.
-    // Proper argument parsing (with `clap`) comes with `--dump`.
-    let Some(address) = std::env::args().nth(1) else {
-        bail!("usage: termantula <url-or-file>");
+    let args = Args::parse();
+
+    let fetched = termantula_net::fetch(&args.address)
+        .with_context(|| format!("could not load {}", args.address))?;
+    let document = termantula_dom::Document::parse(&fetched.body);
+
+    let output = if args.dump_dom {
+        document.dump()
+    } else {
+        // Until the TUI exists, `termantula <url>` without `--dump` also
+        // prints the text.
+        termantula_layout::render_text(&document, &fetched.url, args.width).dump()
     };
+    print_output(&output)
+}
 
-    let document =
-        termantula_net::fetch(&address).with_context(|| format!("could not load {address}"))?;
-
-    eprintln!("Fetched {}", document.url);
-    let tree = termantula_dom::Document::parse(&document.body);
-    print!("{}", tree.dump());
-    Ok(())
+/// Writes `text` to standard output.
+///
+/// If the reader goes away early, as in `termantula --dump ... | head`,
+/// writing fails with a "broken pipe" error. That is not a problem, so stop
+/// quietly. (`print!` would panic instead.)
+fn print_output(text: &str) -> anyhow::Result<()> {
+    match std::io::stdout().lock().write_all(text.as_bytes()) {
+        Err(error) if error.kind() == std::io::ErrorKind::BrokenPipe => Ok(()),
+        result => result.context("could not write to standard output"),
+    }
 }

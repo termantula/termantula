@@ -153,7 +153,7 @@ The repo `github.com/termantula/termantula` exists. Start milestone 1 with the s
 - [x] **Set up the workspace.** Convert the repo to a Cargo workspace with the `net`, `dom`, `layout` and `tui` crates (the others come later). Add a `.gitignore`, the licence files, a short `README.md` and the CI workflow. Explain what a workspace is and how the crates depend on each other.
 - [x] **Fetch.** In `net`, a function that fetches a URL and returns the body as a string, following redirects. Also accept a local file path, for tests.
 - [x] **Parse.** In `dom`, parse the HTML with `html5ever` into our own arena-based tree (`Vec<Node>` plus `NodeId`). Explain the arena pattern and why we use it.
-- [ ] **Dump text.** Walk the tree and produce wrapped plain text at a given width, treating block elements as line breaks, skipping `script`/`style`/`head` and numbering links like `[1]`. Wire it to `termantula --dump <url>`.
+- [x] **Dump text.** Walk the tree and produce wrapped plain text at a given width, treating block elements as line breaks, skipping `script`/`style`/`head` and numbering links like `[1]`. Wire it to `termantula --dump <url>`.
 - [ ] **First snapshot test.** Add `tests/pages/basic.html` and an `insta` snapshot of its dump.
 - [ ] **Minimal TUI.** In `tui`, show the dumped text in a scrollable ratatui view (j/k, arrows, q to quit). Following links comes next.
 
