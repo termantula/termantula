@@ -1,4 +1,4 @@
-//! Layout for Termantula: turns the document tree from `termantula_dom` into
+//! Layout for Termantula: turns the document tree from the `dom` crate into
 //! lines of text.
 //!
 //! For milestone 1 this is a simple text renderer ([`render_text`]): block

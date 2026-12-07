@@ -53,9 +53,32 @@ network.
 | `src/main.rs`   | the `termantula` binary                             |
 | `crates/net`    | fetching pages (HTTP(S) and local files)            |
 | `crates/dom`    | the document tree, parsed with `html5ever`          |
+| `crates/style`  | CSS parsing (selector matching and cascade to come) |
 | `crates/layout` | turning the tree into positioned boxes and text     |
 | `crates/tui`    | the terminal user interface (`ratatui`)             |
 | `tests/pages`   | HTML test pages and their snapshots                 |
+
+Each crate is published to crates.io as `termantula-<name>`
+(`termantula-net`, ...), but the code calls it by its short name (`net`).
+
+## Releasing
+
+All crates share one version, set in `[workspace.package]` in the root
+`Cargo.toml`. To release:
+
+1. Bump `version` in `[workspace.package]`, and the matching `version` on
+   every internal dependency (search for `version = "0.1.0"` in the
+   `Cargo.toml` files). Run `cargo build` to update `Cargo.lock`.
+2. Check that it packages: `cargo publish --workspace --dry-run`.
+3. Merge the change into `main`.
+4. Either push a tag (`git tag v0.2.0 && git push origin v0.2.0`), or open
+   **Actions → Release → Run workflow** on `main`.
+
+The [Release workflow](.github/workflows/release.yml) runs the tests, then
+publishes the crates in dependency order using the `CARGO_REGISTRY_TOKEN`
+secret. A tag must match the version, e.g. `v0.2.0` for `0.2.0`. Crates whose
+version is already on crates.io are skipped, so a failed release can simply
+be re-run.
 
 ## Licence
 

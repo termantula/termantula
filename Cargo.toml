@@ -10,15 +10,24 @@ edition.workspace = true
 rust-version.workspace = true
 license.workspace = true
 repository.workspace = true
-publish = false
+readme = "README.md"
+keywords = ["browser", "terminal", "tui", "html", "css"]
+categories = ["command-line-utilities", "web-programming"]
+# Only these files go into the published crate. Without this list the
+# fixtures in tests/, the docs and CLAUDE.md would be uploaded too.
+include = ["/src", "/Cargo.toml", "/README.md", "/LICENSE-MIT", "/LICENSE-APACHE"]
 
 [dependencies]
 anyhow = "1.0.105"
 clap = { version = "4.6.10", features = ["derive"] }
-termantula-net = { path = "crates/net" }
-termantula-dom = { path = "crates/dom" }
-termantula-layout = { path = "crates/layout" }
-termantula-tui = { path = "crates/tui" }
+# Each internal crate is published as `termantula-<name>` (crates.io names are
+# global), but `package = ...` lets the code call it by its short name. The
+# `version` is what crates.io uses; `path` is used when building from git.
+# Keep the versions in step with [workspace.package] below.
+dom = { package = "termantula-dom", path = "crates/dom", version = "0.1.0" }
+layout = { package = "termantula-layout", path = "crates/layout", version = "0.1.0" }
+net = { package = "termantula-net", path = "crates/net", version = "0.1.0" }
+tui = { package = "termantula-tui", path = "crates/tui", version = "0.1.0" }
 
 [dev-dependencies]
 insta = "1.49.0"
