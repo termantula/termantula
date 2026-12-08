@@ -2089,6 +2089,7 @@ dependencies = [
  "termantula-layout",
  "termantula-net",
  "termantula-paint",
+ "unicode-width",
  "url",
 ]
 

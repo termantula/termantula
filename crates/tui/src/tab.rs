@@ -30,7 +30,8 @@ pub(crate) enum Outcome {
 /// A page to load for a tab.
 #[derive(Debug, Clone, PartialEq, Eq)]
 pub(crate) struct Request {
-    pub(crate) url: Url,
+    /// A URL, or a local file's path, as `engine::load` takes.
+    pub(crate) address: String,
     pub(crate) kind: LoadKind,
 }
 
@@ -173,7 +174,7 @@ impl Tab {
         match self.history.take_page(target) {
             Some(content) => self.show_page(content, place, target),
             None => Outcome::Load(Request {
-                url: place.url,
+                address: place.url.to_string(),
                 kind: LoadKind::History(target),
             }),
         }
@@ -366,7 +367,7 @@ impl Tab {
             return self.jump_to_fragment();
         }
         Outcome::Load(Request {
-            url: target,
+            address: target.to_string(),
             kind: LoadKind::New,
         })
     }

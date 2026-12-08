@@ -19,6 +19,7 @@ You need a stable Rust toolchain (1.88 or newer).
 cargo build
 cargo test
 cargo run -- https://example.com                 # open a page in the viewer
+cargo run -- example.com                         # the same: https:// is added
 cargo run -- --dump https://example.com          # print a page as text
 cargo run -- --dump --width 60 page.html         # a local file, 60 columns wide
 cargo run -- --dump-dom https://example.com      # print the parsed tree
@@ -42,6 +43,7 @@ In the viewer:
 | Tab / Shift-Tab | Select the next or previous link |
 | Enter | Follow the selected link |
 | `H` or Backspace / `L` | Go back / forward (the last 10 pages stay in memory; older ones are loaded again) |
+| `o` / `O` | Open the URL bar, empty or holding the page's address. Type an address (`example.com`, a URL or a file path) and press Enter, or Esc to cancel. ←/→, Home/End (or Ctrl-A/Ctrl-E), Backspace, Delete and Ctrl-U edit it. |
 | `q`, Esc or Ctrl-C | Quit |
 
 ## Tests

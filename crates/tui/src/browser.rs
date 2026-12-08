@@ -6,13 +6,18 @@ use ratatui::crossterm::event::{KeyCode, KeyEvent, KeyModifiers};
 use ratatui::layout::{Alignment, Constraint, Layout};
 use ratatui::style::{Modifier, Style};
 use ratatui::widgets::Paragraph;
+use unicode_width::UnicodeWidthStr;
 
 use crate::colors::Background;
 use crate::history::Direction;
+use crate::prompt::{Prompt, PromptResult};
 use crate::tab::{LoadKind, Outcome, Request, Tab};
 
 /// The keys, as shown in the status bar.
-const KEY_HELP: &str = "tab/enter links  H/L back/fwd  q quit";
+const KEY_HELP: &str = "tab/enter links  o open  H/L back/fwd  q quit";
+
+/// The URL bar's label.
+const OPEN_LABEL: &str = "Open: ";
 
 /// What the event loop should do after a key press.
 #[derive(Debug, Clone, PartialEq, Eq)]
@@ -23,10 +28,13 @@ pub(crate) enum Action {
     Load(Request),
 }
 
-/// The whole screen: a tab, and a status bar on the bottom row.
+/// The whole screen: a tab, and a status bar on the bottom row (or the URL
+/// bar, while it is open).
 pub(crate) struct Browser {
     /// The tab on screen.
     tab: Tab,
+    /// The URL bar, while it is open. It takes the status bar's place.
+    prompt: Option<Prompt>,
     /// Whether the terminal is dark or light, which page colours are
     /// adjusted for.
     background: Background,
@@ -44,6 +52,7 @@ impl Browser {
         let (tab, outcome) = Tab::new(content, width, page_height(height), viewport(width, height));
         let mut browser = Browser {
             tab,
+            prompt: None,
             background,
             message: None,
             width,
@@ -68,6 +77,25 @@ impl Browser {
     /// Handles one key press.
     pub(crate) fn handle_key(&mut self, key: KeyEvent) -> Action {
         self.message = None;
+        if let Some(prompt) = &mut self.prompt {
+            return match prompt.handle_key(key) {
+                PromptResult::Editing => Action::Continue,
+                PromptResult::Cancelled => {
+                    self.prompt = None;
+                    Action::Continue
+                }
+                PromptResult::Submitted(text) => {
+                    self.prompt = None;
+                    if text.trim().is_empty() {
+                        return Action::Continue;
+                    }
+                    Action::Load(Request {
+                        address: engine::address_from_input(&text),
+                        kind: LoadKind::New,
+                    })
+                }
+            };
+        }
         let control = key.modifiers.contains(KeyModifiers::CONTROL);
         let tab = &mut self.tab;
         let outcome = match key.code {
@@ -105,6 +133,16 @@ impl Browser {
             KeyCode::Enter => tab.follow_selected(),
             KeyCode::Char('H') | KeyCode::Backspace => tab.go(Direction::Back),
             KeyCode::Char('L') => tab.go(Direction::Forward),
+
+            // The URL bar: empty, or holding this page's address to edit.
+            KeyCode::Char('o') => {
+                self.prompt = Some(Prompt::new(OPEN_LABEL, String::new()));
+                Outcome::Done
+            }
+            KeyCode::Char('O') => {
+                self.prompt = Some(Prompt::new(OPEN_LABEL, tab.url.to_string()));
+                Outcome::Done
+            }
             _ => Outcome::Done,
         };
         self.apply(outcome)
@@ -130,11 +168,15 @@ impl Browser {
             .resize(width, page_height(height), viewport(width, height));
     }
 
-    /// Draws the tab and, on the bottom row, the status bar.
+    /// Draws the tab and, on the bottom row, the URL bar or the status bar.
     pub(crate) fn draw(&self, frame: &mut Frame) {
         let [page_area, status_area] =
             Layout::vertical([Constraint::Min(0), Constraint::Length(1)]).areas(frame.area());
         self.tab.draw(frame, page_area, self.background);
+        if let Some(prompt) = &self.prompt {
+            prompt.draw(frame, status_area);
+            return;
+        }
 
         // The left of the status bar: a message, or else the selected link's
         // address, or else the page's.
@@ -142,7 +184,11 @@ impl Browser {
             Some(message) => message.clone(),
             None => self.tab.status_address(),
         };
-        let right = format!(" {}  {} ", self.tab.position(), KEY_HELP);
+        // The key help goes when there isn't room for it and the address.
+        let mut right = format!(" {}  {} ", self.tab.position(), KEY_HELP);
+        if left.width() + 1 + right.width() > usize::from(status_area.width) {
+            right = format!(" {} ", self.tab.position());
+        }
         let status_style = Style::new().add_modifier(Modifier::REVERSED);
         frame.render_widget(
             Paragraph::new(format!(" {left}")).style(status_style),
@@ -528,11 +574,10 @@ mod tests {
         assert!(viewer.message.is_some(), "explains how to select a link");
 
         press(&mut viewer, KeyCode::Tab);
-        let expected = Url::parse("https://example.com/one").expect("valid URL");
         assert_eq!(
             press(&mut viewer, KeyCode::Enter),
             Action::Load(Request {
-                url: expected,
+                address: "https://example.com/one".to_string(),
                 kind: LoadKind::New
             })
         );
@@ -612,13 +657,80 @@ mod tests {
         let Action::Load(request) = press(&mut viewer, KeyCode::Char('H')) else {
             panic!("the first page should be loaded again");
         };
-        assert_eq!(request.url, url());
+        assert_eq!(request.address, url().to_string());
         assert_eq!(screen(&viewer)[0], "Page 1", "nothing moves until it loads");
 
         viewer.loaded(request.kind, lines_page(20));
         assert_eq!(screen(&viewer)[0], "Line 4", "back where we were");
         press(&mut viewer, KeyCode::Char('L'));
         assert_eq!(screen(&viewer)[0], "Page 1");
+    }
+
+    fn type_text(viewer: &mut Browser, text: &str) {
+        for c in text.chars() {
+            press(viewer, KeyCode::Char(c));
+        }
+    }
+
+    #[test]
+    fn o_opens_the_url_bar_and_enter_loads_the_address() {
+        let mut viewer = Browser::new(lines_page(20), 100, 5, Background::Dark);
+        press(&mut viewer, KeyCode::Char('o'));
+        // Keys now type into the URL bar instead of scrolling.
+        type_text(&mut viewer, "jk example.com/a");
+        for _ in 0..3 {
+            press(&mut viewer, KeyCode::Home);
+            press(&mut viewer, KeyCode::Delete);
+        }
+        assert_eq!(screen(&viewer)[0], "Line 1");
+        assert_eq!(screen(&viewer)[4], "Open: example.com/a");
+
+        assert_eq!(
+            press(&mut viewer, KeyCode::Enter),
+            Action::Load(Request {
+                address: "https://example.com/a".to_string(),
+                kind: LoadKind::New
+            })
+        );
+        assert!(screen(&viewer)[4].contains("tab/enter links"), "closed");
+    }
+
+    #[test]
+    fn shift_o_edits_the_current_address() {
+        let mut viewer = Browser::new(lines_page(2), 100, 5, Background::Dark);
+        press(&mut viewer, KeyCode::Char('O'));
+        assert_eq!(screen(&viewer)[4], "Open: https://example.com/page");
+        press(&mut viewer, KeyCode::Backspace);
+        type_text(&mut viewer, "s");
+        assert_eq!(
+            press(&mut viewer, KeyCode::Enter),
+            Action::Load(Request {
+                address: "https://example.com/pags".to_string(),
+                kind: LoadKind::New
+            })
+        );
+    }
+
+    #[test]
+    fn esc_closes_the_url_bar_without_quitting() {
+        let mut viewer = Browser::new(lines_page(2), 100, 5, Background::Dark);
+        press(&mut viewer, KeyCode::Char('o'));
+        type_text(&mut viewer, "example.com");
+        assert_eq!(press(&mut viewer, KeyCode::Esc), Action::Continue);
+        assert!(screen(&viewer)[4].contains("https://example.com/page"));
+        // An empty address does nothing either.
+        press(&mut viewer, KeyCode::Char('o'));
+        assert_eq!(press(&mut viewer, KeyCode::Enter), Action::Continue);
+        assert_eq!(press(&mut viewer, KeyCode::Char('q')), Action::Quit);
+    }
+
+    #[test]
+    fn a_narrow_status_bar_shows_the_address_instead_of_the_keys() {
+        let viewer = Browser::new(lines_page(2), 40, 5, Background::Dark);
+        assert_eq!(
+            screen(&viewer)[4],
+            " https://example.com/page           All"
+        );
     }
 
     #[test]

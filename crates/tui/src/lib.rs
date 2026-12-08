@@ -6,6 +6,7 @@
 mod browser;
 mod colors;
 mod history;
+mod prompt;
 mod tab;
 
 pub use colors::Background;
@@ -53,15 +54,15 @@ fn event_loop(
                 Action::Quit => return Ok(()),
                 Action::Load(request) => {
                     // Show that something is happening while we fetch.
-                    let url = &request.url;
-                    browser.set_message(format!("Loading {url} ..."));
+                    let address = &request.address;
+                    browser.set_message(format!("Loading {address} ..."));
                     terminal.draw(|frame| browser.draw(frame))?;
                     let size = terminal.size()?;
                     let viewport = engine::viewport_for_cells(
                         usize::from(size.width),
                         usize::from(size.height),
                     );
-                    match engine::load(url.as_str(), viewport) {
+                    match engine::load(address, viewport) {
                         Ok(page) => browser.loaded(request.kind, page),
                         Err(error) => browser.set_message(error_message(&error)),
                     }

@@ -40,7 +40,7 @@ $D/driver.sh stop
 
 | command | what it does |
 |---|---|
-| `start <url-or-file> [columns] [rows] [flags...]` | Opens the viewer in a `columns`×`rows` pane (default 100×36) and waits until the page is on screen (the status bar's `tab/enter links`). Extra flags go to termantula, e.g. `--light-background`. If termantula exits, prints its error and fails at once. |
+| `start <url-or-file> [columns] [rows] [flags...]` | Opens the viewer in a `columns`×`rows` pane (default 100×36) and waits until the page is on screen (the status bar ends with `Top`, `Bot`, `All` or a percentage). Extra flags go to termantula, e.g. `--light-background`. If termantula exits, prints its error and fails at once. |
 | `keys <keys...>` | tmux key names: `j`, `k`, `Space`, `b`, `G`, `Home`, `End`, `Tab`, `BTab` (Shift-Tab), `Enter`, `BSpace` or `H` (back), `L` (forward), `q`. |
 | `wait <text> [seconds]` | Waits until `text` is on screen (default 30 s). Use after `Enter` on a link to another page. |
 | `page-to <text> [max]` | Presses Space until `text` is on screen (default up to 100 pages). |
@@ -48,7 +48,7 @@ $D/driver.sh stop
 | `shot <out.png> [light]` | The screen with its colours as a PNG (2× scale). Add `light` if you started with `--light-background`. |
 | `stop` | Quits and closes the tmux session. |
 
-Viewer keys: `j`/`k` or arrows scroll, `Space`/`b` page, `Home`/`End`/`G`,
+Viewer keys: `o`/`O` open the URL bar (empty, or with the address), `j`/`k` or arrows scroll, `Space`/`b` page, `Home`/`End`/`G`,
 `Tab`/`Shift-Tab` select links, `Enter` follows, `H`/`Backspace` goes back, `L` forward,
 `q`/`Esc`/`Ctrl-C` quit.
 
@@ -89,6 +89,11 @@ Page snapshots are in `tests/pages/snapshots`. After an intended change:
 - **Piped output is a dump, not the viewer.** termantula opens the viewer
   only when stdout is a terminal, so `termantula <page> | head` prints the
   `--dump` text. To see the viewer you need the tmux driver.
+- **Send `Escape` on its own.** `keys Escape H` arrives as one write, which
+  the terminal library reads as Alt-H, so Esc seems to do nothing. Use
+  `keys Escape`, then `keys H`.
+- **Type text with `keys -l`.** In the URL bar (`o`), `keys -l "example.com"`
+  sends the text literally; without `-l`, tmux may read words as key names.
 - **`--width` only affects dumps.** The viewer lays out at the pane's width:
   choose it with `start`'s `columns`.
 - **Screenshots are re-drawn, not photographed.** `shot` captures tmux's

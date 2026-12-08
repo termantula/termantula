@@ -5,19 +5,30 @@ set -u
 SESSION=termantula
 HERE=$(cd "$(dirname "$0")" && pwd)
 BIN=./target/debug/termantula
-READY="tab/enter links"   # the status bar's key help: the page is on screen
+# The page is on screen once the bottom row (the status bar) ends with the
+# scroll position: Top, Bot, All or NN%. (The key help after it is dropped
+# when the address is long, so it can't be relied on.)
+READY='(Top|Bot|All|[0-9]+%)( |$)'
 
 die() { echo "driver: $*" >&2; exit 1; }
 
-wait_for() { # wait_for <text> [seconds]: until <text> is on screen
+on_screen() { # on_screen <text>: whether <text> is on screen
+  tmux capture-pane -t $SESSION -p 2>/dev/null | grep -qF -- "$1"
+}
+
+ready() { # whether the status bar shows the scroll position
+  tmux capture-pane -t $SESSION -p 2>/dev/null | sed '/^ *$/d' | tail -1 | grep -qE -- "$READY"
+}
+
+wait_for() { # wait_for <text> [seconds]: until <text> is on screen ("" for ready)
   local text=$1 limit=${2:-60} waited=0
-  while ! tmux capture-pane -t $SESSION -p 2>/dev/null | grep -qF -- "$text"; do
+  while if [ -n "$text" ]; then ! on_screen "$text"; else ! ready; fi; do
     # termantula exited (a bad address, say): show why, instead of waiting.
     if [ "$(tmux display-message -t $SESSION -p '#{pane_dead}' 2>/dev/null)" = 1 ]; then
       tmux capture-pane -t $SESSION -p -S - | sed '/^$/d' >&2
       die "termantula exited"
     fi
-    [ "$waited" -ge $((limit * 5)) ] && die "timed out after ${limit}s waiting for: $text"
+    [ "$waited" -ge $((limit * 5)) ] && die "timed out after ${limit}s waiting for: ${text:-the status bar}"
     sleep 0.2; waited=$((waited + 1))
   done
 }
@@ -33,7 +44,7 @@ case "${1:-}" in
     tmux -f /dev/null new-session -d -s $SESSION -x "$columns" -y "$rows" \
       env COLORTERM=truecolor TERM=tmux-256color RUST_LIB_BACKTRACE=0 "$BIN" "$address" "$@" \
       \; set -g status off \; set -g remain-on-exit on \; set -ga terminal-overrides ",*:RGB"
-    wait_for "$READY" 60
+    wait_for "" 60
     ;;
   keys) # keys <tmux key names...>   e.g. keys Space j Tab Enter
     shift; tmux send-keys -t $SESSION "$@"; sleep 0.3 ;;
