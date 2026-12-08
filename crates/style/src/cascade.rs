@@ -8,9 +8,9 @@ use dom::{Document, NodeData, NodeId};
 use crate::custom::{self, CustomProperties};
 
 use crate::{
-    Color, CssWideKeyword, Declaration, Display, FontStyle, FontWeight, Property, Rgba, Rule,
-    Specificity, Stylesheet, TRANSPARENT, TextDecorationLine, Value, Viewport, WhiteSpace,
-    parse_declarations,
+    Color, CssWideKeyword, Declaration, Display, FontStyle, FontWeight, LengthPercentage,
+    LengthPercentageAuto, Property, Rgba, Rule, Specificity, Stylesheet, TRANSPARENT, TextAlign,
+    TextDecorationLine, Value, Viewport, WhiteSpace, parse_declarations,
 };
 
 /// The built-in stylesheet every page starts with.
@@ -18,7 +18,10 @@ const USER_AGENT_CSS: &str = include_str!("ua.css");
 
 /// The style of one element after the cascade: a value for every property
 /// we support.
-#[derive(Debug, Clone, Copy, PartialEq, Eq)]
+///
+/// It is `PartialEq` but not `Eq`, as lengths are `f32`s, and a
+/// floating-point NaN is not equal to itself.
+#[derive(Debug, Clone, Copy, PartialEq)]
 pub struct ComputedStyle {
     /// How the element is laid out. Not inherited.
     pub display: Display,
@@ -39,6 +42,18 @@ pub struct ComputedStyle {
     /// element also goes through its descendants' text; that is up to
     /// whoever draws the text.
     pub text_decoration_line: TextDecorationLine,
+    /// The margins, in [`Side::ALL`](crate::Side::ALL) order: top, right, bottom, left. Not
+    /// inherited.
+    pub margin: [LengthPercentageAuto; 4],
+    /// The paddings, in [`Side::ALL`](crate::Side::ALL) order. Not inherited.
+    pub padding: [LengthPercentage; 4],
+    /// The width of the content box. Not inherited.
+    pub width: LengthPercentageAuto,
+    /// The largest the content box's width may be (`None`: no limit). Not
+    /// inherited.
+    pub max_width: Option<LengthPercentage>,
+    /// How lines of text line up. Inherited.
+    pub text_align: TextAlign,
 }
 
 impl ComputedStyle {
@@ -56,6 +71,11 @@ impl ComputedStyle {
             overline: false,
             line_through: false,
         },
+        margin: [LengthPercentageAuto::Px(0.0); 4],
+        padding: [LengthPercentage::Px(0.0); 4],
+        width: LengthPercentageAuto::Auto,
+        max_width: None,
+        text_align: TextAlign::Start,
     };
 }
 
@@ -139,7 +159,41 @@ fn describe(style: &ComputedStyle) -> String {
         }
         parts.push(format!("text-decoration-line: {}", lines.join(" ")));
     }
+    if style.margin != initial.margin {
+        let sides: Vec<String> = style.margin.iter().map(|&side| auto_css(side)).collect();
+        parts.push(format!("margin: {}", sides.join(" ")));
+    }
+    if style.padding != initial.padding {
+        let sides: Vec<String> = style.padding.iter().map(|&side| length_css(side)).collect();
+        parts.push(format!("padding: {}", sides.join(" ")));
+    }
+    if style.width != initial.width {
+        parts.push(format!("width: {}", auto_css(style.width)));
+    }
+    if let Some(max_width) = style.max_width {
+        parts.push(format!("max-width: {}", length_css(max_width)));
+    }
+    if style.text_align != initial.text_align {
+        parts.push(format!("text-align: {}", style.text_align.as_css()));
+    }
     parts.join("; ")
+}
+
+/// A length or percentage as CSS, like `16px` or `50%`.
+fn length_css(value: LengthPercentage) -> String {
+    match value {
+        LengthPercentage::Px(px) => format!("{px}px"),
+        LengthPercentage::Percent(percent) => format!("{percent}%"),
+    }
+}
+
+/// A length, percentage or `auto` as CSS.
+fn auto_css(value: LengthPercentageAuto) -> String {
+    match value {
+        LengthPercentageAuto::Auto => "auto".to_string(),
+        LengthPercentageAuto::Px(px) => length_css(LengthPercentage::Px(px)),
+        LengthPercentageAuto::Percent(percent) => length_css(LengthPercentage::Percent(percent)),
+    }
 }
 
 /// A colour as `#rrggbb`, or `#rrggbbaa` if it is not opaque.
@@ -412,6 +466,7 @@ fn compute(
         color: parent.color,
         font_weight: parent.font_weight,
         font_style: parent.font_style,
+        text_align: parent.text_align,
         ..initial
     };
 
@@ -460,6 +515,13 @@ fn apply(style: &mut ComputedStyle, value: &Value, parent: &ComputedStyle) {
         }
         Value::FontStyle(font_style) => style.font_style = *font_style,
         Value::TextDecorationLine(line) => style.text_decoration_line = *line,
+        Value::Margin(side, value) => style.margin[side.index()] = *value,
+        Value::Margins(values) => style.margin = *values,
+        Value::Padding(side, value) => style.padding[side.index()] = *value,
+        Value::Paddings(values) => style.padding = *values,
+        Value::Width(width) => style.width = *width,
+        Value::MaxWidth(max_width) => style.max_width = *max_width,
+        Value::TextAlign(text_align) => style.text_align = *text_align,
         Value::Keyword(property, keyword) => {
             apply_keyword(style, *property, *keyword, parent);
         }
@@ -491,7 +553,11 @@ fn apply_keyword(
 ) {
     let inherited_by_default = matches!(
         property,
-        Property::WhiteSpace | Property::Color | Property::FontWeight | Property::FontStyle
+        Property::WhiteSpace
+            | Property::Color
+            | Property::FontWeight
+            | Property::FontStyle
+            | Property::TextAlign
     );
     let inherit = match keyword {
         CssWideKeyword::Inherit => true,
@@ -511,6 +577,13 @@ fn apply_keyword(
         Property::FontWeight => style.font_weight = from.font_weight,
         Property::FontStyle => style.font_style = from.font_style,
         Property::TextDecorationLine => style.text_decoration_line = from.text_decoration_line,
+        Property::Margin(side) => style.margin[side.index()] = from.margin[side.index()],
+        Property::Margins => style.margin = from.margin,
+        Property::Padding(side) => style.padding[side.index()] = from.padding[side.index()],
+        Property::Paddings => style.padding = from.padding,
+        Property::Width => style.width = from.width,
+        Property::MaxWidth => style.max_width = from.max_width,
+        Property::TextAlign => style.text_align = from.text_align,
     }
 }
 

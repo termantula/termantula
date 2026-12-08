@@ -31,6 +31,22 @@ pub enum Value {
     FontStyle(FontStyle),
     /// `text-decoration-line`, or the lines part of `text-decoration`.
     TextDecorationLine(TextDecorationLine),
+    /// One of `margin-top`, `margin-right`, `margin-bottom` or
+    /// `margin-left`.
+    Margin(Side, LengthPercentageAuto),
+    /// The `margin` shorthand: top, right, bottom and left.
+    Margins([LengthPercentageAuto; 4]),
+    /// One of `padding-top`, `padding-right`, `padding-bottom` or
+    /// `padding-left`.
+    Padding(Side, LengthPercentage),
+    /// The `padding` shorthand: top, right, bottom and left.
+    Paddings([LengthPercentage; 4]),
+    /// `width`.
+    Width(LengthPercentageAuto),
+    /// `max-width`: `None` is `none`.
+    MaxWidth(Option<LengthPercentage>),
+    /// `text-align`.
+    TextAlign(TextAlign),
     /// `inherit`, `initial` or `unset`, which any property can take.
     Keyword(Property, CssWideKeyword),
     /// A custom property, such as `--accent: #36c`, which `var()` can use
@@ -71,6 +87,92 @@ pub enum Property {
     FontStyle,
     /// `text-decoration-line`.
     TextDecorationLine,
+    /// One side's margin.
+    Margin(Side),
+    /// All four margins, as in the `margin` shorthand.
+    Margins,
+    /// One side's padding.
+    Padding(Side),
+    /// All four paddings, as in the `padding` shorthand.
+    Paddings,
+    /// `width`.
+    Width,
+    /// `max-width`.
+    MaxWidth,
+    /// `text-align`.
+    TextAlign,
+}
+
+/// A side of a box.
+#[derive(Debug, Clone, Copy, PartialEq, Eq, Hash)]
+#[allow(missing_docs)] // The names say what they are.
+pub enum Side {
+    Top,
+    Right,
+    Bottom,
+    Left,
+}
+
+impl Side {
+    /// The sides in the order CSS shorthands list them.
+    pub const ALL: [Side; 4] = [Side::Top, Side::Right, Side::Bottom, Side::Left];
+
+    /// The side's position in [`Side::ALL`], and in the arrays of
+    /// [`Value::Margins`] and [`Value::Paddings`].
+    pub fn index(self) -> usize {
+        match self {
+            Side::Top => 0,
+            Side::Right => 1,
+            Side::Bottom => 2,
+            Side::Left => 3,
+        }
+    }
+}
+
+/// A length in CSS pixels, or a percentage of the containing block's
+/// width (as for padding).
+#[derive(Debug, Clone, Copy, PartialEq)]
+pub enum LengthPercentage {
+    /// CSS pixels.
+    Px(f32),
+    /// A percentage, such as 50.0 for `50%`.
+    Percent(f32),
+}
+
+/// A length, a percentage or `auto` (as for margins and `width`).
+#[derive(Debug, Clone, Copy, PartialEq)]
+pub enum LengthPercentageAuto {
+    /// Worked out by layout.
+    Auto,
+    /// CSS pixels.
+    Px(f32),
+    /// A percentage, such as 50.0 for `50%`.
+    Percent(f32),
+}
+
+/// Values of `text-align`. See https://www.w3.org/TR/css-text-3/#text-align-property
+#[derive(Debug, Clone, Copy, PartialEq, Eq)]
+pub enum TextAlign {
+    /// `start` or `left`: lines start at the left (for left-to-right text).
+    Start,
+    /// `end` or `right`.
+    End,
+    /// `center`.
+    Center,
+    /// `justify`: spread lines to fill the width, except the last.
+    Justify,
+}
+
+impl TextAlign {
+    /// The value as written in CSS, such as `center`.
+    pub fn as_css(self) -> &'static str {
+        match self {
+            TextAlign::Start => "start",
+            TextAlign::End => "end",
+            TextAlign::Center => "center",
+            TextAlign::Justify => "justify",
+        }
+    }
 }
 
 /// The keywords any property can take.
@@ -237,6 +339,19 @@ pub(crate) fn property_for_name(name: &str) -> Option<Property> {
         "font-weight" => Property::FontWeight,
         "font-style" => Property::FontStyle,
         "text-decoration-line" | "text-decoration" => Property::TextDecorationLine,
+        "margin" => Property::Margins,
+        "margin-top" => Property::Margin(Side::Top),
+        "margin-right" => Property::Margin(Side::Right),
+        "margin-bottom" => Property::Margin(Side::Bottom),
+        "margin-left" => Property::Margin(Side::Left),
+        "padding" => Property::Paddings,
+        "padding-top" => Property::Padding(Side::Top),
+        "padding-right" => Property::Padding(Side::Right),
+        "padding-bottom" => Property::Padding(Side::Bottom),
+        "padding-left" => Property::Padding(Side::Left),
+        "width" => Property::Width,
+        "max-width" => Property::MaxWidth,
+        "text-align" => Property::TextAlign,
         _ => return None,
     })
 }
@@ -266,10 +381,121 @@ pub(crate) fn parse_value(name: &str, input: &mut Parser) -> Result<Value, Error
         "font-style" => Value::FontStyle(parse_font_style(input)?),
         "text-decoration-line" => Value::TextDecorationLine(parse_decoration_line(input, false)?),
         "text-decoration" => Value::TextDecorationLine(parse_decoration_line(input, true)?),
-        _ => return Err(input.new_error_for_next_token()),
+        _ => match property {
+            Property::Margin(side) => Value::Margin(side, parse_length_percentage_auto(input)?),
+            Property::Margins => Value::Margins(parse_four(input, parse_length_percentage_auto)?),
+            Property::Padding(side) => Value::Padding(side, parse_padding(input)?),
+            Property::Paddings => Value::Paddings(parse_four(input, parse_padding)?),
+            Property::Width => Value::Width(parse_size(input)?),
+            Property::MaxWidth => Value::MaxWidth(parse_max_width(input)?),
+            Property::TextAlign => Value::TextAlign(parse_text_align(input)?),
+            _ => return Err(input.new_error_for_next_token()),
+        },
     };
     input.expect_exhausted()?;
     Ok(value)
+}
+
+/// Parses a length (`12px`, `1.5em`, a plain `0`) or a percentage. Negative
+/// values are allowed here; callers that forbid them check.
+fn parse_length_percentage(input: &mut Parser) -> Result<LengthPercentage, Error> {
+    let token = input.next()?.clone();
+    match token {
+        Token::Dimension { value, unit, .. } => {
+            crate::media::length_in_pixels(value, &unit.to_ascii_lowercase())
+                .map(LengthPercentage::Px)
+                .ok_or_else(|| input.new_error_for_next_token())
+        }
+        Token::Percentage { unit_value, .. } => Ok(LengthPercentage::Percent(unit_value * 100.0)),
+        // A unitless length is allowed only for zero.
+        Token::Number { value: 0.0, .. } => Ok(LengthPercentage::Px(0.0)),
+        _ => Err(input.new_error_for_next_token()),
+    }
+}
+
+/// Parses a length, a percentage or `auto`.
+fn parse_length_percentage_auto(input: &mut Parser) -> Result<LengthPercentageAuto, Error> {
+    if input
+        .try_parse(|input| input.expect_ident_matching("auto"))
+        .is_ok()
+    {
+        return Ok(LengthPercentageAuto::Auto);
+    }
+    Ok(match parse_length_percentage(input)? {
+        LengthPercentage::Px(px) => LengthPercentageAuto::Px(px),
+        LengthPercentage::Percent(percent) => LengthPercentageAuto::Percent(percent),
+    })
+}
+
+/// Parses a padding: a length or percentage that is not negative.
+fn parse_padding(input: &mut Parser) -> Result<LengthPercentage, Error> {
+    let value = parse_length_percentage(input)?;
+    match value {
+        LengthPercentage::Px(amount) | LengthPercentage::Percent(amount) if amount < 0.0 => {
+            Err(input.new_error_for_next_token())
+        }
+        _ => Ok(value),
+    }
+}
+
+/// Parses `width`: `auto`, or a length or percentage that is not negative.
+fn parse_size(input: &mut Parser) -> Result<LengthPercentageAuto, Error> {
+    let value = parse_length_percentage_auto(input)?;
+    match value {
+        LengthPercentageAuto::Px(amount) | LengthPercentageAuto::Percent(amount)
+            if amount < 0.0 =>
+        {
+            Err(input.new_error_for_next_token())
+        }
+        _ => Ok(value),
+    }
+}
+
+/// Parses `max-width`: `none`, or a length or percentage that is not
+/// negative.
+fn parse_max_width(input: &mut Parser) -> Result<Option<LengthPercentage>, Error> {
+    if input
+        .try_parse(|input| input.expect_ident_matching("none"))
+        .is_ok()
+    {
+        return Ok(None);
+    }
+    parse_padding(input).map(Some)
+}
+
+/// Parses a shorthand of one to four values, such as `margin: 1em auto`, as
+/// top, right, bottom and left.
+/// See https://www.w3.org/TR/css-box-4/#margin-shorthand
+fn parse_four<T: Copy>(
+    input: &mut Parser,
+    parse_one: fn(&mut Parser) -> Result<T, Error>,
+) -> Result<[T; 4], Error> {
+    let mut values = vec![parse_one(input)?];
+    while values.len() < 4 && !input.is_exhausted() {
+        values.push(parse_one(input)?);
+    }
+    // One value is for all sides; two are vertical and horizontal; three
+    // are top, horizontal and bottom.
+    Ok(match values[..] {
+        [all] => [all; 4],
+        [vertical, horizontal] => [vertical, horizontal, vertical, horizontal],
+        [top, horizontal, bottom] => [top, horizontal, bottom, horizontal],
+        [top, right, bottom, left] => [top, right, bottom, left],
+        _ => return Err(input.new_error_for_next_token()),
+    })
+}
+
+fn parse_text_align(input: &mut Parser) -> Result<TextAlign, Error> {
+    let ident = input.expect_ident_cloned()?;
+    Ok(match ident.to_ascii_lowercase().as_str() {
+        "start" | "left" | "match-parent" => TextAlign::Start,
+        "end" | "right" => TextAlign::End,
+        "center" => TextAlign::Center,
+        "justify" => TextAlign::Justify,
+        // `-webkit-center` and the like, which some sites use.
+        "-webkit-center" | "-moz-center" => TextAlign::Center,
+        _ => return Err(input.new_error_for_next_token()),
+    })
 }
 
 fn parse_css_wide_keyword(input: &mut Parser) -> Result<CssWideKeyword, Error> {

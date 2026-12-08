@@ -464,6 +464,7 @@ fn anonymous_style(parent: &ComputedStyle) -> ComputedStyle {
         color: parent.color,
         font_weight: parent.font_weight,
         font_style: parent.font_style,
+        text_align: parent.text_align,
         ..ComputedStyle::INITIAL
     }
 }

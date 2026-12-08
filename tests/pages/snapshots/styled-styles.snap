@@ -12,20 +12,20 @@ html  display: block
     nav  display: block; color: #333333
       a  display: inline; color: #3366cc
       a  display: inline; color: #3366cc
-    h1  display: block; color: #333333; font-weight: 700
+    h1  display: block; color: #333333; font-weight: 700; margin: 16px 0px 16px 0px
       em  display: inline; color: #333333; font-weight: 700; font-style: italic
-    p  display: block; color: #333333
+    p  display: block; color: #333333; margin: 16px 0px 16px 0px
       code  display: inline; white-space: nowrap; color: #333333; background-color: #eeeeee
-    p  display: block; color: #333333; font-style: italic
+    p  display: block; color: #333333; font-style: italic; margin: 16px 0px 16px 0px
       strong  display: inline; color: #333333; font-weight: 700; font-style: italic
       a  display: inline; color: #3366cc; font-style: italic; text-decoration-line: underline
-    p#warning  display: block; color: #ffa500; font-weight: 700
+    p#warning  display: block; color: #ffa500; font-weight: 700; margin: 16px 0px 16px 0px
     div  display: block; color: #c80000; font-weight: 700
       span  display: inline; color: #c80000; font-weight: 700
-    p  display: none; color: #333333
+    p  display: none; color: #333333; margin: 16px 0px 16px 0px
     div  display: block; color: #333333
       a  display: inline; color: #007800; text-decoration-line: underline
-    ul  display: block; color: #333333
+    ul  display: block; color: #333333; margin: 16px 0px 16px 0px; padding: 0px 0px 0px 40px
       li  display: list-item; color: #333333
       li  display: list-item; color: #333333
         b  display: inline; color: #333333; font-weight: 700

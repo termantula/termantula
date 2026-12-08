@@ -28,8 +28,9 @@ pub use selector::{
     AttributeOperator, AttributeSelector, Combinator, Compound, PseudoClass, Selector, Step,
 };
 pub use values::{
-    Color, CssWideKeyword, Declaration, Display, FontStyle, FontWeight, Property, Rgba,
-    TRANSPARENT, TextDecorationLine, Value, WhiteSpace,
+    Color, CssWideKeyword, Declaration, Display, FontStyle, FontWeight, LengthPercentage,
+    LengthPercentageAuto, Property, Rgba, Side, TRANSPARENT, TextAlign, TextDecorationLine, Value,
+    WhiteSpace,
 };
 
 use cssparser::{

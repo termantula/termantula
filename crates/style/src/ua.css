@@ -6,6 +6,12 @@
  *
  * Colours are the standard's, which assume a white page. The terminal
  * frontend adjusts any colour that would be hard to read on its background.
+ *
+ * Margins are the standard's, adapted to a terminal, where every line is
+ * 16px high and a character 8px wide: the page has no margin of its own (the
+ * terminal's edge is enough), and headings all have 1em, as there is only
+ * one size of text. Logical properties (`margin-block`) are written as
+ * their left-to-right, top-to-bottom physical ones.
  */
 
 /* Hidden elements (15.3.1) */
@@ -27,6 +33,18 @@ header, hr, legend, listing, main, p, plaintext, pre, search, xmp {
 }
 pre, listing, xmp, plaintext, textarea {
   white-space: pre;
+}
+blockquote, figure, listing, p, plaintext, pre, xmp {
+  margin-top: 1em;
+  margin-bottom: 1em;
+}
+blockquote, figure {
+  margin-left: 40px;
+  margin-right: 40px;
+}
+hr {
+  margin-top: 1em;
+  margin-bottom: 1em;
 }
 
 /* Phrasing content (15.3.4) */
@@ -62,6 +80,8 @@ article, aside, h1, h2, h3, h4, h5, h6, hgroup, nav, section {
 }
 h1, h2, h3, h4, h5, h6 {
   font-weight: bold;
+  margin-top: 1em;
+  margin-bottom: 1em;
 }
 
 /* Lists (15.3.7) */
@@ -70,6 +90,32 @@ dir, dd, dl, dt, menu, ol, ul {
 }
 li {
   display: list-item;
+}
+dir, dl, menu, ol, ul {
+  margin-top: 1em;
+  margin-bottom: 1em;
+}
+dir dir, dir dl, dir menu, dir ol, dir ul,
+dl dir, dl dl, dl menu, dl ol, dl ul,
+menu dir, menu dl, menu menu, menu ol, menu ul,
+ol dir, ol dl, ol menu, ol ol, ol ul,
+ul dir, ul dl, ul menu, ul ol, ul ul {
+  margin-top: 0;
+  margin-bottom: 0;
+}
+dd {
+  margin-left: 40px;
+}
+dir, menu, ol, ul {
+  padding-left: 40px;
+}
+
+/* Text alignment (15.3.5) */
+center, caption {
+  text-align: center;
+}
+th {
+  text-align: center;
 }
 
 /* Tables (15.3.8) */

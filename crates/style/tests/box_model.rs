@@ -1,0 +1,141 @@
+//! Tests for the box model properties: margin, padding, width, max-width,
+//! and text-align.
+
+use dom::Document;
+use termantula_style::{
+    LengthPercentage as Lp, LengthPercentageAuto as Lpa, Side, StyleSource, Stylesheet, TextAlign,
+    Value, Viewport, compute_styles, parse_declarations, style_sources,
+};
+
+/// Parses a single declaration's value, or `None` if it was rejected.
+fn value(css: &str) -> Option<Value> {
+    let mut values = parse_declarations(css);
+    assert!(values.len() <= 1);
+    values.pop().map(|declaration| declaration.value)
+}
+
+#[test]
+fn lengths_and_percentages() {
+    use Lpa::{Auto, Percent, Px};
+    let margin = |css: &str| value(&format!("margin-top: {css}"));
+    assert_eq!(margin("12px"), Some(Value::Margin(Side::Top, Px(12.0))));
+    assert_eq!(margin("1.5em"), Some(Value::Margin(Side::Top, Px(24.0))));
+    assert_eq!(margin("2REM"), Some(Value::Margin(Side::Top, Px(32.0))));
+    assert_eq!(margin("3ch"), Some(Value::Margin(Side::Top, Px(24.0))));
+    assert_eq!(margin("1in"), Some(Value::Margin(Side::Top, Px(96.0))));
+    assert_eq!(margin("50%"), Some(Value::Margin(Side::Top, Percent(50.0))));
+    assert_eq!(margin("0"), Some(Value::Margin(Side::Top, Px(0.0))));
+    assert_eq!(margin("auto"), Some(Value::Margin(Side::Top, Auto)));
+    assert_eq!(
+        margin("-8px"),
+        Some(Value::Margin(Side::Top, Px(-8.0))),
+        "margins may be negative"
+    );
+    for bad in ["12", "12zz", "red", "1px 2px", "calc(1px + 1em)", ""] {
+        assert_eq!(margin(bad), None, "{bad:?}");
+    }
+}
+
+#[test]
+fn shorthands_expand_to_four_sides() {
+    use Lpa::{Auto, Px};
+    assert_eq!(value("margin: 1px"), Some(Value::Margins([Px(1.0); 4])));
+    assert_eq!(
+        value("margin: 1px auto"),
+        Some(Value::Margins([Px(1.0), Auto, Px(1.0), Auto]))
+    );
+    assert_eq!(
+        value("margin: 1px 2px 3px"),
+        Some(Value::Margins([Px(1.0), Px(2.0), Px(3.0), Px(2.0)]))
+    );
+    assert_eq!(
+        value("margin: 1px 2px 3px 4px"),
+        Some(Value::Margins([Px(1.0), Px(2.0), Px(3.0), Px(4.0)]))
+    );
+    assert_eq!(value("margin: 1px 2px 3px 4px 5px"), None);
+    assert_eq!(
+        value("padding: 0 10%"),
+        Some(Value::Paddings([
+            Lp::Px(0.0),
+            Lp::Percent(10.0),
+            Lp::Px(0.0),
+            Lp::Percent(10.0)
+        ]))
+    );
+}
+
+#[test]
+fn padding_and_widths_cannot_be_negative_or_auto() {
+    assert_eq!(value("padding-left: -1px"), None);
+    assert_eq!(value("padding: 1px -1px"), None);
+    assert_eq!(value("padding-left: auto"), None);
+    assert_eq!(value("width: -10%"), None);
+    assert_eq!(value("width: auto"), Some(Value::Width(Lpa::Auto)));
+    assert_eq!(value("width: 50%"), Some(Value::Width(Lpa::Percent(50.0))));
+    assert_eq!(value("max-width: none"), Some(Value::MaxWidth(None)));
+    assert_eq!(
+        value("max-width: 60em"),
+        Some(Value::MaxWidth(Some(Lp::Px(960.0))))
+    );
+    assert_eq!(value("max-width: auto"), None);
+}
+
+#[test]
+fn text_align() {
+    for (css, expected) in [
+        ("left", TextAlign::Start),
+        ("start", TextAlign::Start),
+        ("right", TextAlign::End),
+        ("END", TextAlign::End),
+        ("center", TextAlign::Center),
+        ("-webkit-center", TextAlign::Center),
+        ("justify", TextAlign::Justify),
+    ] {
+        assert_eq!(
+            value(&format!("text-align: {css}")),
+            Some(Value::TextAlign(expected)),
+            "{css}"
+        );
+    }
+    assert_eq!(value("text-align: middle"), None);
+}
+
+#[test]
+fn cascade_inheritance_and_variables() {
+    let document = Document::parse(
+        "<style>
+           :root { --gap: 2em }
+           div { margin: 10px auto; padding: 5px; text-align: center; width: 50% }
+           p { margin-top: var(--gap); margin-left: inherit }
+           span { margin: var(--missing) }
+         </style>
+         <div><p>x</p><span>y</span></div>",
+    );
+    let sheets: Vec<Stylesheet> = style_sources(&document)
+        .into_iter()
+        .filter_map(|source| match source {
+            StyleSource::Inline { css, media } => Some(Stylesheet::parse_for_media(&css, &media)),
+            StyleSource::Link { .. } => None,
+        })
+        .collect();
+    let styles = compute_styles(&document, &sheets, &Viewport::default());
+    let dump = styles.dump(&document);
+    assert!(
+        dump.contains(
+            "div  display: block; margin: 10px auto 10px auto; padding: 5px 5px 5px 5px; \
+             width: 50%; text-align: center"
+        ),
+        "{dump}"
+    );
+    // text-align inherits; padding and width do not. The `p` has the
+    // built-in 1em bottom margin, `--gap` on top, and inherits the left.
+    assert!(
+        dump.contains("p  display: block; margin: 32px 0px 16px auto; text-align: center"),
+        "{dump}"
+    );
+    // An invalid `var()` makes the shorthand `unset`: margins go back to 0.
+    assert!(
+        dump.contains("span  display: inline; text-align: center"),
+        "{dump}"
+    );
+}

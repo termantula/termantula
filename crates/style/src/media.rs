@@ -502,7 +502,7 @@ fn parse_value(input: &mut Parser) -> Result<Value, Error> {
 /// A length in CSS pixels. In media queries, `em` and `rem` are the
 /// browser's default font size, 16px.
 /// See https://www.w3.org/TR/css-values-4/#absolute-lengths
-fn length_in_pixels(value: f32, unit: &str) -> Option<f32> {
+pub(crate) fn length_in_pixels(value: f32, unit: &str) -> Option<f32> {
     let pixels_per_unit = match unit {
         "px" => 1.0,
         "em" | "rem" => 16.0,
