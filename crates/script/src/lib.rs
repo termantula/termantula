@@ -9,7 +9,12 @@
 //! on how deep calls go, and on time, so an endless loop is stopped
 //! rather than freezing the browser.
 
+mod dom;
+
+use std::sync::atomic::Ordering;
 use std::sync::{Arc, Mutex, PoisonError};
+
+use ::dom::Document;
 use std::time::{Duration, Instant};
 
 use rquickjs::{CatchResultExt, CaughtError, Context, Function, Runtime, context::EvalOptions};
@@ -112,6 +117,8 @@ pub struct Scripts {
     /// Promises rejected with nothing yet to handle them: a number each is
     /// marked with, and what to log for it.
     rejections: Arc<Mutex<Vec<(u64, String)>>>,
+    /// The document while it is lent to scripts, for the DOM functions.
+    shared: Arc<dom::Shared>,
 }
 
 impl Scripts {
@@ -161,6 +168,7 @@ impl Scripts {
         )));
         let context = Context::full(&runtime).map_err(setup)?;
         let console_messages = Arc::clone(&messages);
+        let shared = Arc::new(dom::Shared::default());
         context
             .with(|ctx| {
                 let send = Function::new(ctx.clone(), move |level: i32, text: String| {
@@ -172,7 +180,9 @@ impl Scripts {
                     push(&console_messages, Message { level, text });
                 })?;
                 ctx.globals().set("__termantula_console", send)?;
-                ctx.eval::<(), _>(PRELUDE)
+                ctx.eval::<(), _>(PRELUDE)?;
+                dom::install(&ctx, &shared)?;
+                ctx.eval::<(), _>(dom::DOM_JS)
             })
             .map_err(setup)?;
         Ok(Scripts {
@@ -181,13 +191,40 @@ impl Scripts {
             deadline,
             messages,
             rejections,
+            shared,
         })
     }
 
-    /// Runs a script, `name` being where it came from (for error
-    /// messages), such as the page's address. An error it doesn't catch
-    /// is returned, and also written to the console, as browsers do.
-    pub fn run(&mut self, source: &str, name: &str) -> Result<(), ScriptError> {
+    /// Runs a script on `document`, `name` being where it came from (for
+    /// error messages), such as the page's address. An error it doesn't
+    /// catch is returned, and also written to the console, as browsers do.
+    /// Whether it changed the document is told by
+    /// [`Scripts::take_changed`].
+    ///
+    /// The scripts' `document` is the same from one run to the next (they
+    /// keep their objects for its nodes), so pass the same document each
+    /// time.
+    pub fn run(
+        &mut self,
+        source: &str,
+        name: &str,
+        document: &mut Document,
+    ) -> Result<(), ScriptError> {
+        // Lent to the DOM functions for the run, then taken back.
+        *lock(&self.shared.document) = std::mem::take(document);
+        let result = self.run_lent(source, name);
+        *document = std::mem::take(&mut *lock(&self.shared.document));
+        result
+    }
+
+    /// Whether scripts have changed the document since the last time this
+    /// was asked.
+    pub fn take_changed(&mut self) -> bool {
+        self.shared.changed.swap(false, Ordering::Relaxed)
+    }
+
+    /// Runs a script on the document lent to it.
+    fn run_lent(&mut self, source: &str, name: &str) -> Result<(), ScriptError> {
         *lock(&self.deadline) = Instant::now() + TIME_LIMIT;
         let deadline = Arc::clone(&self.deadline);
         let messages = Arc::clone(&self.messages);
@@ -302,7 +339,7 @@ mod tests {
 
     fn run(source: &str) -> (Result<(), ScriptError>, Vec<Message>) {
         let mut scripts = Scripts::new().expect("engine");
-        let result = scripts.run(source, "test.js");
+        let result = scripts.run(source, "test.js", &mut Document::default());
         (result, scripts.take_messages())
     }
 
@@ -339,18 +376,22 @@ mod tests {
     #[test]
     fn scripts_share_their_globals() {
         let mut scripts = Scripts::new().expect("engine");
-        scripts
-            .run("var count = 1; function more() { count++ }", "a.js")
-            .expect("first");
-        scripts
-            .run("more(); console.log(count, window.count)", "b.js")
-            .expect("second");
-        assert_eq!(scripts.take_messages(), [log("2 2")]);
-        // The console's own plumbing is out of sight.
-        scripts
-            .run("console.log(typeof __termantula_console)", "c.js")
-            .expect("third");
-        assert_eq!(scripts.take_messages(), [log("undefined")]);
+        let mut document = Document::default();
+        for (source, name) in [
+            ("var count = 1; function more() { count++ }", "a.js"),
+            ("more(); console.log(count, window.count)", "b.js"),
+            // The plumbing is out of sight.
+            (
+                "console.log(typeof __termantula_console, typeof __termantula_dom)",
+                "c.js",
+            ),
+        ] {
+            scripts.run(source, name, &mut document).expect(name);
+        }
+        assert_eq!(
+            scripts.take_messages(),
+            [log("2 2"), log("undefined undefined")]
+        );
     }
 
     #[test]
@@ -433,12 +474,14 @@ mod tests {
         let start = Instant::now();
         let mut scripts = Scripts::new().expect("engine");
         assert_eq!(
-            scripts.run("while (true) {}", "loop.js"),
+            scripts.run("while (true) {}", "loop.js", &mut Document::default()),
             Err(ScriptError::TooSlow)
         );
         assert!(start.elapsed() < TIME_LIMIT * 3);
         // The next script gets its own time.
-        scripts.run("console.log('next')", "next.js").expect("runs");
+        scripts
+            .run("console.log('next')", "next.js", &mut Document::default())
+            .expect("runs");
         assert_eq!(scripts.take_messages().last(), Some(&log("next")));
     }
 

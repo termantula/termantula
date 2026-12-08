@@ -8,6 +8,8 @@ license.workspace = true
 repository.workspace = true
 
 [dependencies]
+dom = { package = "termantula-dom", path = "../dom", version = "0.2.0" }
+style = { package = "termantula-style", path = "../style", version = "0.2.0" }
 rquickjs = { version = "0.15.0", features = ["parallel"] }
 thiserror = "2.0.21"
 

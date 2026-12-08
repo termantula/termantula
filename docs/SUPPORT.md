@@ -33,7 +33,7 @@ deep are flattened into text.
 | `img` | partial | `--dump` shows its `alt` text. The viewer draws images with the terminal's graphics protocol (Kitty, Sixel or iTerm2, found by asking the terminal), or with coloured half blocks (`▀`) where there is none; `--images blocks` always uses half blocks and `--images off` shows `alt` text. The page appears at once: images are fetched (at most 16 MiB each) and decoded on four background threads, and each is drawn as it arrives. An image whose size is known (from `width`/`height` attributes or CSS, or from the image once it has loaded) is laid out as a box of that size: a block of its own, beside the text if floated, or in the line if it is inline and no taller than a line and a half. Its size is rounded to whole cells. Until its size is known an image shows its `alt` text, and the page is laid out again when it loads; if that is above the screen, what is on screen stays there. An image that can't be loaded or decoded shows its `alt` text. PNG, JPEG, GIF (its first frame), WebP, BMP and ICO are decoded; SVG and AVIF are not. A web page can't show local (`file:`) images, and `data:` URLs aren't supported yet. An image smaller than half a cell (a tracking pixel) is left out. `srcset`, `sizes`, `<picture>` and `loading=lazy` are ignored. |
 | `table`, `thead`, `tbody`, `tfoot`, `tr`, `td`, `th`, `caption` | partial | Laid out as a grid (see `display` below), with `colspan` and `rowspan`. The header group comes first and the footer group last. A caption's unwrapped width counts toward the table's (browsers count only its longest word), as figures laid out as tables would otherwise squeeze their captions. Cells are separated by a line where the page's CSS gives them a border (see `border` below), otherwise by one blank column. `border` (non-zero) draws lines around the table and every cell; `border="0"` none. `align`, `valign`, `width` (pixels or a percentage), `bgcolor` and `cellpadding` work (see presentational attributes below), and `<table align=center>` centres the table. A column whose cells have a percentage width gets that share of the table, if its content fits, and no spare room. Cells are in the middle of their row by default (`vertical-align: middle` on rows, as in the HTML standard). Cell and row backgrounds are drawn. `col` and `colgroup` are ignored, as are the `height`, `frame`, `rules` and `cellspacing` attributes. |
 | `noscript` | supported | Shown, as JavaScript is off in the viewer and `--dump`. |
-| `script` | partial | Not shown, and not run, except by `--dump-console`, which runs the page's inline scripts in order (with QuickJS) and prints what they write to the console (`console.log`, `info`, `debug`, `warn`, `error`) and the errors they don't catch, including rejected promises nothing handles. An error in one script doesn't stop the next. Each script may run for 2 seconds, use 256 MiB in all, and recurse so far; past that it is stopped. Scripts with a `src`, modules and data blocks (`type="application/ld+json"`) are not run. Scripts can't see the page yet: `window` is there, `document` is not. |
+| `script` | partial | Not shown, and not run, except by `--dump-console`, which runs the page's inline scripts in order (with QuickJS) and prints what they write to the console (`console.log`, `info`, `debug`, `warn`, `error`) and the errors they don't catch, including rejected promises nothing handles. An error in one script doesn't stop the next. Each script may run for 2 seconds, use 256 MiB in all, and recurse so far; past that it is stopped. Scripts with a `src`, modules and data blocks (`type="application/ld+json"`) are not run. Scripts see the page through the DOM (see [JavaScript](#javascript) below), and the page is styled and laid out again after they change it. |
 | `base` | supported | `<base href>` changes how relative links resolve. |
 | `math` (MathML) | partial | Its text is shown. |
 | `svg` | ignored | |
@@ -174,6 +174,24 @@ Grid containers are laid out by `taffy` too, in the same way as flex containers:
 | `grid-auto-columns`, `grid-auto-rows`, `grid-auto-flow` | supported | |
 | `grid-column`, `grid-row`, `grid-area`, `grid-column-start`... | supported | Line numbers (negative from the end), `span`, area names, and named lines from areas (`main-start`). |
 | `justify-items`, `justify-self`, `place-items`, `place-self` | supported | `legacy` is taken as `normal`. |
+
+## JavaScript
+
+Scripts run with QuickJS, only with `--dump-console` for now (see `script`
+above). What they can use of the DOM:
+
+| Feature | Status | Notes |
+| --- | --- | --- |
+| `window`, `console` | partial | `window` is the global object. `console.log`, `info`, `debug`, `warn` and `error` are kept. |
+| `document` | partial | `documentElement`, `head`, `body`, `title` (read and set), `readyState` (always `"complete"`), `defaultView`, `getElementById`, `createElement`, `createTextNode`. |
+| Finding nodes | supported | `querySelector`, `querySelectorAll` (the same selectors as stylesheets; an invalid one throws a `SyntaxError`), `getElementsByTagName`, `getElementsByClassName`, `matches`, `closest`. Lists are arrays, not live. |
+| The tree | supported | `parentNode`, `parentElement`, `childNodes`, `children`, first/last child and element child, siblings, `childElementCount`, `isConnected`, `contains`, `hasChildNodes`, `nodeType`, `nodeName`, `nodeValue`, `ownerDocument`. Each node has one object, so `===` works and properties set on it stay. |
+| Changing the tree | supported | `appendChild`, `insertBefore`, `removeChild`, `replaceChild`, `remove`, `append`, `prepend`, `before`, `after`, `replaceWith`. Moves that would put a node inside itself throw a `HierarchyRequestError`. |
+| Text | supported | `textContent` (read and set), `innerText` (as `textContent`), `data` on text and comments. |
+| Attributes | supported | `getAttribute`, `setAttribute`, `removeAttribute`, `hasAttribute`, `toggleAttribute`, `getAttributeNames`, `id`, `className`, `hidden`, `classList` (`add`, `remove`, `toggle`, `replace`, `contains`, `item`, `length`, `value`). |
+| `element.style` | partial | Reads and writes declarations in the `style` attribute (`style.color`, `style.backgroundColor`, `style.setProperty`...), not the computed style. |
+| Events | ignored | `addEventListener` is there but listeners never run. |
+| `innerHTML`, `setTimeout`, `fetch`, `location`, `document.cookie` | ignored | Not yet. |
 
 ## Networking
 

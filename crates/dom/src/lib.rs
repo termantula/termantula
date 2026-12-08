@@ -6,9 +6,11 @@
 //!
 //! It depends on no other Termantula crate.
 
+mod edit;
 mod form;
 mod sink;
 
+pub use edit::InsertError;
 pub use form::{ButtonKind, Control, FormEntry, SelectOption};
 
 use std::fmt::Write;

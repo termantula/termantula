@@ -2,7 +2,7 @@
 //! type=checkbox>`, `<select>`...), and the values it starts with.
 //! See https://html.spec.whatwg.org/multipage/forms.html
 
-use crate::{Document, NodeData, NodeId};
+use crate::{Document, NodeId};
 
 /// A kind of form control.
 #[derive(Debug, Clone, Copy, PartialEq, Eq)]
@@ -223,19 +223,6 @@ impl Document {
                 .unwrap_or_else(|| attribute("selected").is_some()),
             disabled: group_disabled || attribute("disabled").is_some(),
         }
-    }
-
-    /// All the text inside node `id`, in order.
-    pub fn text_content(&self, id: NodeId) -> String {
-        let mut text = String::new();
-        let mut stack = vec![id];
-        while let Some(node) = stack.pop() {
-            match self.node(node).data() {
-                NodeData::Text(content) => text.push_str(content),
-                _ => stack.extend(self.node(node).children().iter().rev()),
-            }
-        }
-        text
     }
 
     /// The current value of text field or textarea `id`: what the user

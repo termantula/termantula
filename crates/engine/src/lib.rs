@@ -262,8 +262,9 @@ impl Page {
 
     /// Runs the page's scripts, in document order, keeping what they write
     /// to the console in [`Page::console`]. For now, only scripts in the
-    /// page itself run (not those with a `src`), and they can't yet see the
-    /// document. An error in one script doesn't stop the next.
+    /// page itself run (not those with a `src`). Scripts see the document
+    /// through the DOM, and if they change it the page is styled again. An
+    /// error in one script doesn't stop the next.
     pub fn run_scripts(&mut self) {
         let scripts = inline_scripts(&self.document);
         if scripts.is_empty() {
@@ -279,9 +280,13 @@ impl Page {
         let name = self.url.to_string();
         for source in scripts {
             // An error is on the console already.
-            let _ = engine.run(&source, &name);
+            let _ = engine.run(&source, &name, &mut self.document);
         }
         self.console.extend(engine.take_messages());
+        // A script that changed the document changed what the page shows.
+        if engine.take_changed() {
+            self.restyle();
+        }
     }
 
     /// Shows the page's images (`shown`), or their `alt` text. They are
@@ -910,6 +915,32 @@ mod tests {
                 (Level::Log, "head body"),
             ]
         );
+    }
+
+    #[test]
+    fn a_script_changes_what_the_page_shows() {
+        let mut page = Page::from_html(
+            "<style>.gone { display: none }</style>\
+             <p id=old>Old text</p><p id=hide>Hidden soon</p>\
+             <script>\
+               document.getElementById('old').textContent = 'New text';\
+               document.getElementById('hide').classList.add('gone');\
+               const added = document.createElement('h1');\
+               added.append('Added by a script');\
+               document.body.prepend(added);\
+             </script>",
+            url("https://example.com/"),
+            Viewport::default(),
+        );
+        page.run_scripts();
+        assert!(page.console.is_empty(), "{:?}", page.console);
+        let text = page.paint(80).dump();
+        assert!(text.contains("New text"), "{text}");
+        assert!(!text.contains("Old text"), "{text}");
+        assert!(!text.contains("Hidden soon"), "{text}");
+        // A new element is styled too: a heading, above the rest.
+        let added = text.find("Added by a script").expect("the new heading");
+        assert!(added < text.find("New text").expect("the changed text"));
     }
 
     #[test]

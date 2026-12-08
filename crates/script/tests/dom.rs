@@ -1,0 +1,191 @@
+//! Scripts using the DOM: reading the document, and changing it.
+
+use dom::Document;
+use termantula_script::{Level, Scripts};
+
+/// Runs `script` on `html`, returning the document afterwards, what the
+/// console was told (errors marked `!`), and whether the document changed.
+fn run(html: &str, script: &str) -> (Document, Vec<String>, bool) {
+    let mut document = Document::parse(html);
+    let mut scripts = Scripts::new().expect("engine");
+    let _ = scripts.run(script, "test.js", &mut document);
+    let console = scripts
+        .take_messages()
+        .into_iter()
+        .map(|message| match message.level {
+            Level::Error => format!("!{}", message.text),
+            _ => message.text,
+        })
+        .collect();
+    let changed = scripts.take_changed();
+    (document, console, changed)
+}
+
+/// What the console was told.
+fn console(html: &str, script: &str) -> Vec<String> {
+    run(html, script).1
+}
+
+/// The `<body>`'s contents afterwards, as a compact tree dump.
+fn body_after(html: &str, script: &str) -> String {
+    let (document, console, _) = run(html, script);
+    let errors: Vec<&String> = console
+        .iter()
+        .filter(|line| line.starts_with('!'))
+        .collect();
+    assert!(errors.is_empty(), "{errors:?}");
+    let dump = document.dump();
+    let lines: Vec<&str> = dump.lines().collect();
+    let start = lines
+        .iter()
+        .position(|line| line.trim() == "<body>")
+        .expect("a body");
+    lines[start + 1..]
+        .iter()
+        .map(|line| line.trim())
+        .collect::<Vec<_>>()
+        .join(" ")
+}
+
+#[test]
+fn the_document_can_be_read() {
+    let html = "<title> A  page </title><div id=main class='a b'><p>One</p><p class=b>Two <b>2</b></p></div>";
+    assert_eq!(
+        console(
+            html,
+            "console.log(document.title);
+             const main = document.getElementById('main');
+             console.log(main.tagName, main.id, main.className, main.children.length);
+             console.log(document.querySelectorAll('p').length, document.querySelector('.b').tagName);
+             console.log(main.querySelector('p.b').textContent);
+             console.log(document.body.firstElementChild === main, main.parentNode === document.body);
+             console.log(document.documentElement.tagName, document.head.childElementCount);
+             console.log(main.classList.contains('b'), main.getAttribute('ID'), main.getAttribute('x'));
+             console.log(document.getElementsByClassName('b').length, document.getElementsByTagName('P').length);
+             console.log(document.querySelector('b').closest('div') === main, main.matches('#main.a'));
+             console.log(main.firstChild.nextSibling.previousSibling === main.firstChild);",
+        ),
+        [
+            "A page",
+            "DIV main a b 2",
+            "2 DIV",
+            "Two 2",
+            "true true",
+            "HTML 1",
+            "true main null",
+            "2 2",
+            "true true",
+            "true",
+        ]
+    );
+}
+
+#[test]
+fn nodes_are_made_and_moved() {
+    assert_eq!(
+        body_after(
+            "<ul><li>one</li></ul><p id=p>old</p>",
+            "const list = document.querySelector('ul');
+             const item = document.createElement('li');
+             item.textContent = 'two';
+             list.appendChild(item);
+             list.prepend('zero');
+             document.getElementById('p').remove();
+             document.body.append(document.createTextNode('end'));",
+        ),
+        r#"<ul> "zero" <li> "one" <li> "two" "end""#
+    );
+}
+
+#[test]
+fn attributes_classes_and_styles_are_set() {
+    assert_eq!(
+        body_after(
+            "<p class=a style='color: red'>x</p>",
+            "const p = document.querySelector('p');
+             p.classList.add('b', 'c');
+             p.classList.remove('a');
+             p.classList.toggle('c');
+             p.id = 'main';
+             p.style.display = 'none';
+             p.style.color = '';
+             p.setAttribute('data-x', 1);
+             p.hidden = true;",
+        ),
+        r#"<p class="b" style="display: none" id="main" data-x="1" hidden=""> "x""#
+    );
+}
+
+#[test]
+fn changes_are_noted() {
+    let (_, _, changed) = run("<p>x</p>", "document.querySelector('p').textContent");
+    assert!(!changed);
+    let (_, _, changed) = run("<p>x</p>", "document.querySelector('p').textContent = 'y'");
+    assert!(changed);
+}
+
+#[test]
+fn mistakes_are_errors_not_crashes() {
+    let lines = console(
+        "<div><p>x</p></div>",
+        "const div = document.querySelector('div');
+         const p = div.firstChild;
+         try { p.appendChild(div) } catch (e) { console.log(e.name) }
+         try { document.body.removeChild(p) } catch (e) { console.log(e.name) }
+         try { document.querySelector('###') } catch (e) { console.log(e.name) }
+         try { div.appendChild('text') } catch (e) { console.log(e.constructor.name) }
+         p.textContent = 'x';
+         p.firstChild.appendChild;
+         try { p.firstChild.appendChild(div) } catch (e) { console.log(e.name) }",
+    );
+    assert_eq!(
+        lines,
+        [
+            "HierarchyRequestError",
+            "NotFoundError",
+            "SyntaxError",
+            "TypeError",
+            "HierarchyRequestError"
+        ]
+    );
+}
+
+#[test]
+fn each_node_has_one_object() {
+    assert_eq!(
+        console(
+            "<p>x</p>",
+            "const a = document.querySelector('p'); const b = document.body.firstChild;
+             a.expando = 5; console.log(a === b, b.expando, a instanceof Element, a instanceof Node)",
+        ),
+        ["true 5 true true"]
+    );
+}
+
+#[test]
+fn the_document_is_the_same_between_runs() {
+    let mut document = Document::parse("<p>x</p>");
+    let mut scripts = Scripts::new().expect("engine");
+    scripts
+        .run(
+            "window.saved = document.querySelector('p'); saved.textContent = 'y'",
+            "a.js",
+            &mut document,
+        )
+        .expect("a");
+    // Back with the page between runs.
+    assert!(document.dump().contains("\"y\""));
+    scripts
+        .run(
+            "console.log(saved.textContent, saved.isConnected)",
+            "b.js",
+            &mut document,
+        )
+        .expect("b");
+    let messages: Vec<String> = scripts
+        .take_messages()
+        .into_iter()
+        .map(|m| m.text)
+        .collect();
+    assert_eq!(messages, ["y true"]);
+}

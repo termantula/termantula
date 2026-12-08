@@ -1,0 +1,358 @@
+//! The document as scripts see it: native functions over node ids, which
+//! `dom.js` builds the DOM's classes (`Node`, `Element`, `document`...) on.
+//!
+//! Keeping the classes in JavaScript keeps the part tied to the engine
+//! small: only these functions would change with another engine.
+//!
+//! While scripts run, the page's [`Document`] is lent to them, in a
+//! [`Shared`] that these functions reach it through.
+
+use std::sync::atomic::{AtomicBool, Ordering};
+use std::sync::{Arc, Mutex};
+
+use dom::{Document, InsertError, NodeData, NodeId};
+use rquickjs::{Ctx, Function, Object};
+use style::Selector;
+
+use crate::lock;
+
+/// What the DOM functions share: the document while it is lent to scripts,
+/// and whether they have changed it.
+#[derive(Default)]
+pub(crate) struct Shared {
+    /// The page's document, while scripts run; an empty one otherwise.
+    pub(crate) document: Mutex<Document>,
+    /// Whether a script changed the document since this was last cleared.
+    pub(crate) changed: AtomicBool,
+}
+
+/// The JavaScript that builds the DOM's classes and `document` on the
+/// functions [`install`] provides.
+pub(crate) const DOM_JS: &str = include_str!("dom.js");
+
+/// Makes the DOM functions, as the global object `__termantula_dom`, which
+/// `dom.js` takes and removes.
+pub(crate) fn install<'js>(ctx: &Ctx<'js>, shared: &Arc<Shared>) -> rquickjs::Result<()> {
+    let functions = Object::new(ctx.clone())?;
+
+    // Each function gets its own handle on what is shared. Ids from
+    // scripts that name no node are ignored, as if the node were empty.
+    let reader = |shared: &Arc<Shared>| Arc::clone(shared);
+
+    let s = reader(shared);
+    functions.set(
+        "root",
+        Function::new(ctx.clone(), move || -> u32 {
+            index(lock(&s.document).root())
+        })?,
+    )?;
+
+    let s = reader(shared);
+    functions.set(
+        "nodeType",
+        Function::new(ctx.clone(), move |id: u32| -> i32 {
+            let document = lock(&s.document);
+            let Some(id) = node(&document, id) else {
+                return 0;
+            };
+            // See https://dom.spec.whatwg.org/#dom-node-nodetype
+            match document.node(id).data() {
+                NodeData::Element(_) => 1,
+                NodeData::Text(_) => 3,
+                NodeData::Comment(_) => 8,
+                NodeData::Document => 9,
+                NodeData::Doctype { .. } => 10,
+                NodeData::Fragment => 11,
+            }
+        })?,
+    )?;
+
+    let s = reader(shared);
+    functions.set(
+        "parent",
+        Function::new(ctx.clone(), move |id: u32| -> Option<u32> {
+            let document = lock(&s.document);
+            node(&document, id)
+                .and_then(|id| document.node(id).parent())
+                .map(index)
+        })?,
+    )?;
+
+    let s = reader(shared);
+    functions.set(
+        "children",
+        Function::new(ctx.clone(), move |id: u32| -> Vec<u32> {
+            let document = lock(&s.document);
+            node(&document, id)
+                .map(|id| {
+                    document
+                        .node(id)
+                        .children()
+                        .iter()
+                        .map(|&child| index(child))
+                        .collect()
+                })
+                .unwrap_or_default()
+        })?,
+    )?;
+
+    let s = reader(shared);
+    functions.set(
+        "name",
+        Function::new(ctx.clone(), move |id: u32| -> Option<String> {
+            let document = lock(&s.document);
+            let element = document.node(node(&document, id)?).as_element()?;
+            Some(element.name().to_string())
+        })?,
+    )?;
+
+    let s = reader(shared);
+    functions.set(
+        "isHtml",
+        Function::new(ctx.clone(), move |id: u32| -> bool {
+            let document = lock(&s.document);
+            node(&document, id)
+                .and_then(|id| document.node(id).as_element())
+                .is_some_and(|element| element.is_html())
+        })?,
+    )?;
+
+    let s = reader(shared);
+    functions.set(
+        "getAttribute",
+        Function::new(
+            ctx.clone(),
+            move |id: u32, name: String| -> Option<String> {
+                let document = lock(&s.document);
+                let element = document.node(node(&document, id)?).as_element()?;
+                let name = if element.is_html() {
+                    name.to_ascii_lowercase()
+                } else {
+                    name
+                };
+                element.attribute(&name).map(str::to_string)
+            },
+        )?,
+    )?;
+
+    let s = reader(shared);
+    functions.set(
+        "attributeNames",
+        Function::new(ctx.clone(), move |id: u32| -> Vec<String> {
+            let document = lock(&s.document);
+            node(&document, id)
+                .and_then(|id| document.node(id).as_element())
+                .map(|element| {
+                    element
+                        .attributes()
+                        .iter()
+                        .map(|attribute| attribute.name.clone())
+                        .collect()
+                })
+                .unwrap_or_default()
+        })?,
+    )?;
+
+    let s = reader(shared);
+    functions.set(
+        "setAttribute",
+        Function::new(ctx.clone(), move |id: u32, name: String, value: String| {
+            let mut document = lock(&s.document);
+            if let Some(id) = node(&document, id) {
+                document.set_attribute(id, &name, &value);
+                s.changed.store(true, Ordering::Relaxed);
+            }
+        })?,
+    )?;
+
+    let s = reader(shared);
+    functions.set(
+        "removeAttribute",
+        Function::new(ctx.clone(), move |id: u32, name: String| {
+            let mut document = lock(&s.document);
+            if let Some(id) = node(&document, id) {
+                document.remove_attribute(id, &name);
+                s.changed.store(true, Ordering::Relaxed);
+            }
+        })?,
+    )?;
+
+    let s = reader(shared);
+    functions.set(
+        "textContent",
+        Function::new(ctx.clone(), move |id: u32| -> String {
+            let document = lock(&s.document);
+            node(&document, id)
+                .map(|id| document.text_content(id))
+                .unwrap_or_default()
+        })?,
+    )?;
+
+    let s = reader(shared);
+    functions.set(
+        "setTextContent",
+        Function::new(ctx.clone(), move |id: u32, text: String| {
+            let mut document = lock(&s.document);
+            if let Some(id) = node(&document, id) {
+                document.set_text_content(id, &text);
+                s.changed.store(true, Ordering::Relaxed);
+            }
+        })?,
+    )?;
+
+    let s = reader(shared);
+    functions.set(
+        "query",
+        Function::new(
+            ctx.clone(),
+            move |scope: u32, selectors: String, all: bool| -> Option<Vec<u32>> {
+                let document = lock(&s.document);
+                // `None` for a selector we can't parse: `dom.js` throws.
+                let selectors = Selector::parse_list(&selectors)?;
+                let Some(scope) = node(&document, scope) else {
+                    return Some(Vec::new());
+                };
+                Some(query(&document, scope, &selectors, all))
+            },
+        )?,
+    )?;
+
+    let s = reader(shared);
+    functions.set(
+        "matches",
+        Function::new(
+            ctx.clone(),
+            move |id: u32, selectors: String| -> Option<bool> {
+                let document = lock(&s.document);
+                let selectors = Selector::parse_list(&selectors)?;
+                let id = node(&document, id)?;
+                Some(
+                    selectors
+                        .iter()
+                        .any(|selector| selector.matches(&document, id)),
+                )
+            },
+        )?,
+    )?;
+
+    let s = reader(shared);
+    functions.set(
+        "elementById",
+        Function::new(ctx.clone(), move |wanted: String| -> Option<u32> {
+            let document = lock(&s.document);
+            let mut stack = vec![document.root()];
+            while let Some(id) = stack.pop() {
+                let node = document.node(id);
+                if node
+                    .as_element()
+                    .is_some_and(|element| element.attribute("id") == Some(wanted.as_str()))
+                {
+                    return Some(index(id));
+                }
+                stack.extend(node.children().iter().rev());
+            }
+            None
+        })?,
+    )?;
+
+    let s = reader(shared);
+    functions.set(
+        "createElement",
+        Function::new(ctx.clone(), move |name: String| -> u32 {
+            index(lock(&s.document).create_element(&name))
+        })?,
+    )?;
+
+    let s = reader(shared);
+    functions.set(
+        "createText",
+        Function::new(ctx.clone(), move |text: String| -> u32 {
+            index(lock(&s.document).create_text(&text))
+        })?,
+    )?;
+
+    let s = reader(shared);
+    functions.set(
+        "insertBefore",
+        Function::new(
+            ctx.clone(),
+            // 0 if done, 1 if not allowed there, 2 if `before` is not a
+            // child of `parent`: `dom.js` throws for those.
+            move |parent: u32, child: u32, before: Option<u32>| -> i32 {
+                let mut document = lock(&s.document);
+                let (Some(parent), Some(child)) = (node(&document, parent), node(&document, child))
+                else {
+                    return 1;
+                };
+                let before = match before {
+                    Some(before) => match node(&document, before) {
+                        Some(before) => Some(before),
+                        None => return 2,
+                    },
+                    None => None,
+                };
+                match document.insert_before(parent, child, before) {
+                    Ok(()) => {
+                        s.changed.store(true, Ordering::Relaxed);
+                        0
+                    }
+                    Err(InsertError::Hierarchy) => 1,
+                    Err(InsertError::NotFound) => 2,
+                }
+            },
+        )?,
+    )?;
+
+    let s = reader(shared);
+    functions.set(
+        "detach",
+        Function::new(ctx.clone(), move |id: u32| {
+            let mut document = lock(&s.document);
+            if let Some(id) = node(&document, id) {
+                document.detach(id);
+                s.changed.store(true, Ordering::Relaxed);
+            }
+        })?,
+    )?;
+
+    ctx.globals().set("__termantula_dom", functions)
+}
+
+/// The node a script's id names, if it names one.
+fn node(document: &Document, id: u32) -> Option<NodeId> {
+    document.node_id(usize::try_from(id).ok()?)
+}
+
+/// A node's id, as scripts see it. A document has fewer than 2^32 nodes:
+/// it would need more memory than scripts may use.
+fn index(id: NodeId) -> u32 {
+    u32::try_from(id.index()).unwrap_or(u32::MAX)
+}
+
+/// The elements inside `scope` (not `scope` itself) that match any of
+/// `selectors`, in document order: all of them, or only the first.
+fn query(document: &Document, scope: NodeId, selectors: &[Selector], all: bool) -> Vec<u32> {
+    let mut found = Vec::new();
+    let mut stack: Vec<NodeId> = document
+        .node(scope)
+        .children()
+        .iter()
+        .rev()
+        .copied()
+        .collect();
+    while let Some(id) = stack.pop() {
+        let node = document.node(id);
+        if node.as_element().is_some()
+            && selectors
+                .iter()
+                .any(|selector| selector.matches(document, id))
+        {
+            found.push(index(id));
+            if !all {
+                break;
+            }
+        }
+        stack.extend(node.children().iter().rev());
+    }
+    found
+}

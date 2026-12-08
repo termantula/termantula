@@ -2551,6 +2551,8 @@ name = "termantula-script"
 version = "0.2.0"
 dependencies = [
  "rquickjs",
+ "termantula-dom",
+ "termantula-style",
  "thiserror 2.0.21",
 ]
 
