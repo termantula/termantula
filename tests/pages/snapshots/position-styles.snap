@@ -1,0 +1,28 @@
+---
+source: tests/pages.rs
+expression: styles
+input_file: tests/pages/position.html
+---
+html  display: block
+  head  display: none
+    title  display: none
+    style  display: none
+  body  display: block
+    a  display: block; color: #0000ee; text-decoration-line: underline; position: absolute; inset: auto auto auto -9999px
+    div  display: block; color: #ffffff; background-color: #222222; position: sticky; inset: 16px auto auto auto
+    p  display: block; margin: 16px 0px 16px 0px; position: relative
+      input  display: block; position: absolute; opacity: 0
+      a  display: inline; color: #0000ee; text-decoration-line: underline
+        span  display: inline; color: #0000ee; width: 1px
+    div#main  display: block; margin: 16px 0px 16px 0px; padding: 0px 8px 0px 8px; width: 320px; position: relative; border-top: 1px solid currentcolor; border-right: 1px solid currentcolor; border-bottom: 1px solid currentcolor; border-left: 1px solid currentcolor
+      h3  display: block; font-weight: 700; margin: 16px 0px 16px 0px
+      p  display: block; margin: 16px 0px 16px 0px
+      span  display: block; color: #ffffff; background-color: #cc0000; position: absolute; inset: 0px 0px auto auto
+    div  display: block; background-color: #dddddd; padding: 16px 0px 48px 0px; position: relative
+      span  display: block; position: absolute; inset: auto auto 0px 16px
+    p  display: block; margin: 16px 0px 16px 0px; position: relative; inset: auto auto auto 16px
+    div  display: block; margin: 16px 0px 0px 0px; position: relative
+      span  display: block; position: absolute; inset: auto auto auto 0px
+      span  display: block; position: absolute; inset: auto auto auto 16px
+      span  display: block; position: absolute; inset: auto auto auto 96px
+    p  display: block; margin: 32px 0px 16px 0px

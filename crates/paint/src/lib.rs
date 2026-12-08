@@ -11,7 +11,7 @@ mod grid;
 use std::collections::HashMap;
 
 use dom::{Document, NodeId};
-use layout::{BoxId, BoxKind, CELL_WIDTH, LINE_HEIGHT, PageLayout, Rect, TextStyle};
+use layout::{BoxId, BoxKind, CELL_WIDTH, LINE_HEIGHT, LineBox, PageLayout, Rect, TextStyle};
 use unicode_segmentation::UnicodeSegmentation;
 use url::Url;
 
@@ -133,9 +133,20 @@ pub struct Span {
 /// and `page_url` the address it was loaded from, which relative links are
 /// resolved against (or its `<base href>`, if it has one).
 pub fn paint(layout: &PageLayout, document: &Document, page_url: &Url) -> DisplayList {
-    let mut items = Vec::new();
     let tree = &layout.tree;
     let top = Top::of(layout);
+    // The items of each layer: the normal flow first, then each positioned
+    // box (with what is in it) in turn, drawn over what came before.
+    // See https://www.w3.org/TR/CSS2/zindex.html (step 8)
+    let ordered = boxes_in_order(layout);
+    let mut layer_of = vec![0; tree.len()];
+    let mut layers = 1;
+    for &(id, layer) in &ordered {
+        layer_of[id.index()] = layer;
+        layers = layers.max(layer + 1);
+    }
+    // Each layer's items, in groups: a line's text goes together.
+    let mut items: Vec<Vec<Vec<Item>>> = vec![Vec::new(); layers];
 
     // Backgrounds come first, so text is drawn on top of them. Parents come
     // before children, so a child's background covers its parent's.
@@ -145,7 +156,7 @@ pub fn paint(layout: &PageLayout, document: &Document, page_url: &Url) -> Displa
         .iter()
         .map(|&id| tree.get(id).style.background_color)
         .find(|color| color.alpha > 0);
-    for id in boxes_in_order(layout) {
+    for &(id, layer) in &ordered {
         let layout_box = tree.get(id);
         let color = layout_box.style.background_color;
         if !layout_box.kind.is_block_level() || color.alpha == 0 || canvas.contains(&id) {
@@ -155,20 +166,20 @@ pub fn paint(layout: &PageLayout, document: &Document, page_url: &Url) -> Displa
             && area.width > 0
             && area.height > 0
         {
-            items.push(Item::Fill { area, color });
+            items[layer].push(vec![Item::Fill { area, color }]);
         }
     }
 
     // Horizontal rules: a line of `─` across the box.
-    for id in boxes_in_order(layout) {
+    for &(id, layer) in &ordered {
         let layout_box = tree.get(id);
         if layout_box.kind != BoxKind::Rule {
             continue;
         }
         if let Some(rect) = layout.rect(id) {
             let width = snap_rect(rect).width;
-            if width > 0 {
-                items.push(Item::Text {
+            if width > 0 && top.row(rect.y) < MAX_ROWS {
+                items[layer].push(vec![Item::Text {
                     row: top.row(rect.y),
                     column: snap_column(rect.x),
                     text: "─".repeat(width),
@@ -177,24 +188,35 @@ pub fn paint(layout: &PageLayout, document: &Document, page_url: &Url) -> Displa
                         ..TextStyle::default()
                     },
                     link: None,
-                });
+                }]);
             }
         }
     }
 
     // Tables' lines.
-    items.extend(border_items(layout, top));
+    items[0].extend(border_items(layout, top).into_iter().map(|item| vec![item]));
 
     // The text.
-    for line in &layout.lines {
+    let columns = (layout.width / CELL_WIDTH).floor().max(0.0) as usize;
+    for line in layout
+        .lines
+        .iter()
+        .filter(|line| on_page(line, layout.width))
+    {
         let row = top.row(line.rect.y);
+        if row >= MAX_ROWS {
+            continue;
+        }
+        let layer = layer_of.get(line.container.index()).copied().unwrap_or(0);
+        let mut group = Vec::new();
         for run in &line.runs {
             // Text left of the page (a list marker with no room) is cut off.
             let (column, text) = clip_left((run.x / CELL_WIDTH).round(), &run.text);
-            if text.is_empty() {
+            // So is text that starts right of it (placed there to hide it).
+            if text.is_empty() || (layer > 0 && column >= columns.max(1)) {
                 continue;
             }
-            items.push(Item::Text {
+            group.push(Item::Text {
                 row,
                 column,
                 text,
@@ -202,7 +224,9 @@ pub fn paint(layout: &PageLayout, document: &Document, page_url: &Url) -> Displa
                 link: run.link,
             });
         }
+        items[layer].push(group);
     }
+    let items = without_collisions(items);
 
     let base = document_base_url(document, page_url);
     let mut links: Vec<Link> = tree
@@ -249,12 +273,17 @@ pub fn paint(layout: &PageLayout, document: &Document, page_url: &Url) -> Displa
     DisplayList {
         items,
         rows: top.rows(layout),
-        columns: (layout.width / CELL_WIDTH).floor().max(0.0) as usize,
+        columns,
         links,
         anchors: anchors(layout, document, top),
         canvas: canvas_color,
     }
 }
+
+/// The most rows a page is painted with. Anything below is left out: a
+/// page's own offsets (`top: 999999999px`) would otherwise make millions of
+/// blank rows. A long Wikipedia article is about 1,200.
+pub const MAX_ROWS: usize = 50_000;
 
 /// Which ways a line goes from the middle of a cell.
 const UP: u8 = 1;
@@ -283,6 +312,14 @@ fn border_items(layout: &PageLayout, top: Top) -> Vec<Item> {
             top.row(border.y + border.length - LINE_HEIGHT) + 1 - row
         } else {
             snap_column(border.x + border.length - CELL_WIDTH) + 1 - column
+        };
+        if row >= MAX_ROWS {
+            continue;
+        }
+        let length = if border.vertical {
+            length.min(MAX_ROWS - row)
+        } else {
+            length
         };
         let length = length.max(1);
         for step in 0..length {
@@ -354,7 +391,7 @@ fn anchors(layout: &PageLayout, document: &Document, top: Top) -> HashMap<String
     let tree = &layout.tree;
     // In document order: the name (if any) and row (if placed) of each box.
     let mut found: Vec<(Option<&str>, Option<usize>)> = Vec::new();
-    for id in boxes_in_order(layout) {
+    for &(id, _) in &boxes_in_order(layout) {
         let layout_box = tree.get(id);
         let name = layout_box
             .node
@@ -412,17 +449,109 @@ fn canvas_boxes(layout: &PageLayout, document: &Document) -> Vec<BoxId> {
     canvas
 }
 
-/// Every box of the page, in document order (parents before children).
-fn boxes_in_order(layout: &PageLayout) -> Vec<BoxId> {
+/// Every box of the page, in document order (parents before children),
+/// each with the layer it is drawn in: 0 for the normal flow, and a new one
+/// for each absolutely positioned box, with what is in it. (A box's
+/// positioned boxes come after its children.)
+fn boxes_in_order(layout: &PageLayout) -> Vec<(BoxId, usize)> {
+    /// Marks a positioned box, to get a new layer.
+    const NEW: usize = usize::MAX;
     let tree = &layout.tree;
     let mut order = Vec::with_capacity(tree.len());
+    let mut layers = 0;
     // A stack rather than recursion, so deep trees cannot overflow it.
-    let mut stack: Vec<BoxId> = tree.root().into_iter().collect();
-    while let Some(id) = stack.pop() {
-        order.push(id);
-        stack.extend(tree.get(id).children.iter().rev());
+    let mut stack: Vec<(BoxId, usize)> = tree.root().into_iter().map(|id| (id, 0)).collect();
+    while let Some((id, layer)) = stack.pop() {
+        let layer = if layer == NEW {
+            layers += 1;
+            layers
+        } else {
+            layer
+        };
+        order.push((id, layer));
+        // Pushed in reverse, positioned boxes first, so they come off the
+        // stack in order, the children first.
+        let layout_box = tree.get(id);
+        let positioned = layout_box.positioned.iter().rev();
+        stack.extend(positioned.map(|&(_, positioned)| (positioned, NEW)));
+        stack.extend(
+            layout_box
+                .children
+                .iter()
+                .rev()
+                .map(|&child| (child, layer)),
+        );
     }
     order
+}
+
+/// The items of every layer, in order, but for what a positioned box would
+/// draw over letters already there: each of its backgrounds and lines of
+/// text is left out if it would cover one. Letters mixed together can't be
+/// read, and in a terminal they mix far more than in a browser: labels
+/// squeezed side by side, each wider than its place, say. And a box over
+/// the page's text hides what it is there to show.
+fn without_collisions(layers: Vec<Vec<Vec<Item>>>) -> Vec<Item> {
+    let mut written: HashMap<usize, Vec<bool>> = HashMap::new();
+    let mut kept = Vec::new();
+    for (layer, groups) in layers.into_iter().enumerate() {
+        for group in groups {
+            // The cells the group covers, and those it puts letters in
+            // (spaces don't count).
+            let mut covered: Vec<(usize, usize)> = Vec::new();
+            let mut letters: Vec<(usize, usize)> = Vec::new();
+            for item in &group {
+                match item {
+                    Item::Fill { area, .. } => {
+                        for row in area.row..area.row + area.height {
+                            covered
+                                .extend((area.column..area.column + area.width).map(|c| (row, c)));
+                        }
+                    }
+                    Item::Text {
+                        row, column, text, ..
+                    } => {
+                        let mut at = *column;
+                        for grapheme in text.graphemes(true) {
+                            let width = layout::display_width(grapheme);
+                            if !grapheme.trim().is_empty() {
+                                letters.extend((at..at + width).map(|cell| (*row, cell)));
+                            }
+                            at += width;
+                        }
+                    }
+                }
+            }
+            let is_written = |&(row, cell): &(usize, usize)| {
+                written
+                    .get(&row)
+                    .is_some_and(|cells| cells.get(cell).copied().unwrap_or(false))
+            };
+            if layer > 0 && covered.iter().chain(&letters).any(is_written) {
+                continue;
+            }
+            for (row, cell) in letters {
+                let cells = written.entry(row).or_default();
+                if cells.len() <= cell {
+                    cells.resize(cell + 1, false);
+                }
+                cells[cell] = true;
+            }
+            kept.extend(group);
+        }
+    }
+    kept
+}
+
+/// Whether a line has text on the page, rather than all above it or left
+/// or right of it: text placed there (`left: -9999px`) is meant to be
+/// hidden.
+fn on_page(line: &LineBox, width: f32) -> bool {
+    line.rect.y + LINE_HEIGHT / 2.0 >= 0.0
+        && line.runs.iter().any(|run| {
+            let end = run.x + layout::display_width(&run.text) as f32 * CELL_WIDTH;
+            end > 0.0 && run.x < width
+        })
 }
 
 /// Where the painted page starts: at its first row of text. Blank rows
@@ -439,10 +568,15 @@ impl Top {
     fn of(layout: &PageLayout) -> Top {
         let rules = boxes_in_order(layout)
             .into_iter()
+            .map(|(id, _)| id)
             .filter(|&id| layout.tree.get(id).kind == BoxKind::Rule)
             .filter_map(|id| layout.rect(id))
             .map(|rect| snap_row(rect.y));
-        let lines = layout.lines.iter().map(|line| snap_row(line.rect.y));
+        let lines = layout
+            .lines
+            .iter()
+            .filter(|line| on_page(line, layout.width))
+            .map(|line| snap_row(line.rect.y));
         let borders = layout.borders.iter().map(|border| snap_row(border.y));
         Top {
             skipped: rules.chain(lines).chain(borders).min().unwrap_or(0),
@@ -463,6 +597,10 @@ impl Top {
             return None;
         }
         let row = area.row.max(self.skipped);
+        let bottom = bottom.min(self.skipped + MAX_ROWS);
+        if bottom <= row {
+            return None;
+        }
         Some(CellRect {
             row: row - self.skipped,
             height: bottom - row,
@@ -473,7 +611,7 @@ impl Top {
     /// How many rows the page is.
     fn rows(self, layout: &PageLayout) -> usize {
         let all = (layout.height / LINE_HEIGHT).ceil().max(0.0) as usize;
-        all.saturating_sub(self.skipped)
+        all.saturating_sub(self.skipped).min(MAX_ROWS)
     }
 }
 

@@ -40,8 +40,8 @@ pub use selector::{
 pub use values::{
     BorderProperty, BorderStyle, BorderValue, BoxSizing, CaptionSide, Color, CssWideKeyword,
     Declaration, Display, FontStyle, FontWeight, LengthPercentage, LengthPercentageAuto,
-    MEDIUM_BORDER, Property, Rgba, Side, TRANSPARENT, TextAlign, TextDecorationLine, Value,
-    VerticalAlign, Visibility, WhiteSpace,
+    MEDIUM_BORDER, Position, Property, Rgba, Side, TRANSPARENT, TextAlign, TextDecorationLine,
+    Value, VerticalAlign, Visibility, WhiteSpace,
 };
 
 use cssparser::{

@@ -1,0 +1,15 @@
+---
+source: tests/pages.rs
+expression: text_styles
+input_file: tests/pages/position.html
+---
+1:1 "Termantula news"  #ffffff on #222222
+1:16 "                                                                 "  on #222222
+2:6 "[2]Search"  #0000ee underline
+4:2 "New release"  bold
+4:40 "NEW"  #ffffff on #cc0000
+8:1 "                                                                                "  on #dddddd
+9:1 "A picture of a spider                                                           "  on #dddddd
+10:1 "                                                                                "  on #dddddd
+11:1 "                                                                                "  on #dddddd
+12:1 "  Caption on the bottom edge                                                    "  on #dddddd

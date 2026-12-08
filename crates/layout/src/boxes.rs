@@ -82,6 +82,11 @@ pub struct LayoutBox {
     pub rowspan: usize,
     /// The boxes inside it, in order.
     pub children: Vec<BoxId>,
+    /// The absolutely positioned (and fixed) boxes inside it, which are not
+    /// among its children as they are out of the normal flow: each with
+    /// the child it came after, if any, for where it would have been.
+    /// (Those inside an inline box are kept by the block around it.)
+    pub positioned: Vec<(Option<BoxId>, BoxId)>,
 }
 
 /// The kinds of box.
@@ -292,6 +297,7 @@ impl Builder<'_> {
             colspan: 1,
             rowspan: 1,
             children: Vec::new(),
+            positioned: Vec::new(),
         })
     }
 
@@ -384,6 +390,11 @@ impl Builder<'_> {
         if style.visibility != Visibility::Visible {
             return Start::Done(Vec::new());
         }
+        // So is an invisible one. Sites lay invisible checkboxes over
+        // their menu buttons, to open the menus without JavaScript.
+        if style.opacity == 0.0 {
+            return Start::Done(Vec::new());
+        }
         if !element.is_html() {
             // SVG drawings are skipped. MathML is shown as its text.
             if name == "svg" {
@@ -440,6 +451,9 @@ impl Builder<'_> {
 
         if matches!(name, "td" | "th") {
             self.set_spans(new, element);
+        }
+        if name == "label" {
+            self.add_label(new, id, element);
         }
 
         // A `<summary>` is a list item only to show a disclosure triangle,
@@ -532,6 +546,7 @@ impl Builder<'_> {
     /// Gives box `new` its `children`, in anonymous boxes where needed.
     fn finish(&mut self, new: BoxId, children: Vec<BoxId>) {
         let style = self.boxes[new.0].style.clone();
+        let children = self.take_positioned(new, children);
         let children = self.wrap_table_parts(children, &style);
 
         // An inline box that holds blocks is treated as a block. (CSS
@@ -552,6 +567,31 @@ impl Builder<'_> {
             self.wrap_inline_runs(children, &style)
         };
         self.boxes[new.0].children = children;
+    }
+
+    /// Takes the absolutely positioned boxes out of `children`, the
+    /// children of box `new`, into its [`LayoutBox::positioned`], with
+    /// those that its inline children hold. Returns the rest.
+    fn take_positioned(&mut self, new: BoxId, children: Vec<BoxId>) -> Vec<BoxId> {
+        let mut in_flow: Vec<BoxId> = Vec::with_capacity(children.len());
+        let mut positioned = std::mem::take(&mut self.boxes[new.0].positioned);
+        for child in children {
+            let child_box = &mut self.boxes[child.0];
+            let is_element = matches!(child_box.kind, BoxKind::Block | BoxKind::Inline)
+                && child_box.node.is_some();
+            if is_element && child_box.style.position.is_out_of_flow() {
+                positioned.push((in_flow.last().copied(), child));
+                continue;
+            }
+            if !child_box.kind.is_block_level() {
+                let held = std::mem::take(&mut child_box.positioned);
+                let after = in_flow.last().copied();
+                positioned.extend(held.into_iter().map(|(_, id)| (after, id)));
+            }
+            in_flow.push(child);
+        }
+        self.boxes[new.0].positioned = positioned;
+        in_flow
     }
 
     /// The boxes for an element's children. A closed `<details>` shows only

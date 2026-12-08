@@ -611,6 +611,30 @@ mod tests {
     }
 
     #[test]
+    fn a_label_stands_in_for_its_invisible_checkbox() {
+        // As Wikipedia's menus: the checkbox is invisible, laid over its
+        // label, so the label is what is selected to open the menu.
+        let mut page = Page::from_html(
+            "<style>#toggle { position: absolute; opacity: 0 } .menu { display: none } \
+             :checked ~ .menu { display: block }</style>\
+             <div><input type=checkbox id=toggle><label for=toggle>Languages</label>\
+             <ul class=menu><li>English</ul></div><label>Shown <input type=checkbox></label>",
+            url("https://example.com/"),
+            Viewport::default(),
+        );
+        assert_eq!(lines(&page, 40), ["Languages", "Shown [ ]"]);
+        // The label for the hidden checkbox is selectable, and stands for
+        // it; the one with a checkbox on show is not.
+        let checkbox = control(&page, 0);
+        assert_eq!(page.paint(40).links.len(), 2);
+        page.set_checked(checkbox, true);
+        assert_eq!(
+            lines(&page, 40),
+            ["Languages", "", "   * English", "", "Shown [ ]"]
+        );
+    }
+
+    #[test]
     fn controls_show_their_values() {
         let mut page = Page::from_html(
             "<input value=old size=5><select><option>a<option>bb</select>\

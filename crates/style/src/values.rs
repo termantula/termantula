@@ -57,6 +57,14 @@ pub enum Value {
     CaptionSide(CaptionSide),
     /// `visibility`.
     Visibility(Visibility),
+    /// `position`.
+    Position(Position),
+    /// `opacity`, from 0 to 1.
+    Opacity(f32),
+    /// One of `top`, `right`, `bottom` or `left`.
+    Inset(Side, LengthPercentageAuto),
+    /// The `inset` shorthand: top, right, bottom and left.
+    Insets([LengthPercentageAuto; 4]),
     /// `vertical-align`.
     VerticalAlign(VerticalAlign),
     /// Any of the `border` properties: the parts of each side it sets.
@@ -128,6 +136,14 @@ pub enum Property {
     CaptionSide,
     /// `visibility`.
     Visibility,
+    /// `position`.
+    Position,
+    /// `opacity`.
+    Opacity,
+    /// One of `top`, `right`, `bottom` or `left`.
+    Inset(Side),
+    /// All four, as in the `inset` shorthand.
+    Insets,
     /// `vertical-align`.
     VerticalAlign,
     /// One of the `border` properties, such as `border-top-color`.
@@ -366,6 +382,43 @@ impl Visibility {
     }
 }
 
+/// Values of `position`: how a box is placed.
+/// See https://www.w3.org/TR/css-position-3/#position-property
+#[derive(Debug, Clone, Copy, PartialEq, Eq)]
+pub enum Position {
+    /// `static`: where the normal flow puts it.
+    Static,
+    /// `relative`: where the normal flow puts it, then moved by `top`,
+    /// `left` and so on.
+    Relative,
+    /// `absolute`: out of the normal flow, placed in its nearest
+    /// positioned ancestor.
+    Absolute,
+    /// `fixed`: out of the normal flow, placed in the page.
+    Fixed,
+    /// `sticky`: where the normal flow puts it (it would stick to the edge
+    /// of the screen as the page scrolls, which a terminal page can't).
+    Sticky,
+}
+
+impl Position {
+    /// The value as written in CSS.
+    pub fn as_css(self) -> &'static str {
+        match self {
+            Position::Static => "static",
+            Position::Relative => "relative",
+            Position::Absolute => "absolute",
+            Position::Fixed => "fixed",
+            Position::Sticky => "sticky",
+        }
+    }
+
+    /// Whether it takes the box out of the normal flow.
+    pub fn is_out_of_flow(self) -> bool {
+        matches!(self, Position::Absolute | Position::Fixed)
+    }
+}
+
 /// Values of `caption-side`: which side of its table a caption goes on.
 /// See https://www.w3.org/TR/css-tables-3/#caption-side
 #[derive(Debug, Clone, Copy, PartialEq, Eq)]
@@ -597,6 +650,13 @@ pub(crate) fn property_for_name(name: &str) -> Option<Property> {
         "text-align" => Property::TextAlign,
         "caption-side" => Property::CaptionSide,
         "visibility" => Property::Visibility,
+        "position" => Property::Position,
+        "opacity" => Property::Opacity,
+        "top" => Property::Inset(Side::Top),
+        "right" => Property::Inset(Side::Right),
+        "bottom" => Property::Inset(Side::Bottom),
+        "left" => Property::Inset(Side::Left),
+        "inset" => Property::Insets,
         "vertical-align" => Property::VerticalAlign,
         _ => {
             return BorderProperty::from_name(name)
@@ -644,6 +704,10 @@ pub(crate) fn parse_value(name: &str, input: &mut Parser) -> Result<Value, Error
             Property::TextAlign => Value::TextAlign(parse_text_align(input)?),
             Property::CaptionSide => Value::CaptionSide(parse_caption_side(input)?),
             Property::Visibility => Value::Visibility(parse_visibility(input)?),
+            Property::Position => Value::Position(parse_position(input)?),
+            Property::Opacity => Value::Opacity(parse_opacity(input)?),
+            Property::Inset(side) => Value::Inset(side, parse_length_percentage_auto(input)?),
+            Property::Insets => Value::Insets(parse_four(input, parse_length_percentage_auto)?),
             Property::VerticalAlign => Value::VerticalAlign(parse_vertical_align(input)?),
             Property::Border(property) => Value::Border(parse_border(property, input)?),
             Property::Flex(property) => Value::Flex(crate::flex::parse(property, input)?),
@@ -920,6 +984,28 @@ fn parse_visibility(input: &mut Parser) -> Result<Visibility, Error> {
         "visible" => Visibility::Visible,
         "hidden" => Visibility::Hidden,
         "collapse" => Visibility::Collapse,
+        _ => return Err(input.new_error_for_next_token()),
+    })
+}
+
+/// Parses `opacity`: a number or percentage, kept between 0 and 1.
+fn parse_opacity(input: &mut Parser) -> Result<f32, Error> {
+    let opacity = match *input.next()? {
+        Token::Number { value, .. } => value,
+        Token::Percentage { unit_value, .. } => unit_value,
+        _ => return Err(input.new_error_for_next_token()),
+    };
+    Ok(opacity.clamp(0.0, 1.0))
+}
+
+fn parse_position(input: &mut Parser) -> Result<Position, Error> {
+    let ident = input.expect_ident_cloned()?;
+    Ok(match ident.to_ascii_lowercase().as_str() {
+        "static" => Position::Static,
+        "relative" => Position::Relative,
+        "absolute" => Position::Absolute,
+        "fixed" => Position::Fixed,
+        "sticky" | "-webkit-sticky" => Position::Sticky,
         _ => return Err(input.new_error_for_next_token()),
     })
 }

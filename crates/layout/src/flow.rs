@@ -36,7 +36,10 @@ const MIN_TEXT_COLUMNS: usize = 10;
 
 mod flex;
 mod grid;
+mod position;
 mod table;
+
+use position::{Pending, Placed, Starts};
 
 /// A straight line of a table's border, a cell thick. It runs along a row
 /// of cells (if horizontal) or a column (if vertical), from the cell at
@@ -165,6 +168,10 @@ impl PageLayout {
                     line_text(line)
                 );
             }
+            // Positioned boxes after the children.
+            for &(_, positioned) in layout_box.positioned.iter().rev() {
+                stack.push((positioned, depth + 1));
+            }
             for &child in layout_box.children.iter().rev() {
                 stack.push((child, depth + 1));
             }
@@ -219,12 +226,19 @@ pub fn layout(tree: BoxTree, width: f32) -> PageLayout {
         independent: vec![false; tree.len()],
         heights: HashMap::new(),
         flex_depth: 0,
+        absolute: Vec::new(),
+        page_width: width,
     };
     let height = match tree.root() {
         Some(root) => {
             let top = flow.collapsed_top(root, width).value();
             let height = flow.block(root, 0.0, width, top, TextStyle::default(), None);
-            top + height + flow.collapsed_bottom(root, width).value()
+            let height = top + height + flow.collapsed_bottom(root, width).value();
+            // Positioned boxes can hang below the rest.
+            flow.lines
+                .iter()
+                .map(|line| line.rect.y + line.rect.height)
+                .fold(height, f32::max)
         }
         None => 0.0,
     };
@@ -310,6 +324,11 @@ struct Flow<'a> {
     heights: HashMap<(usize, u32), f32>,
     /// How many flex containers deep we are.
     flex_depth: usize,
+    /// The width of the page.
+    page_width: f32,
+    /// Absolutely positioned boxes waiting for their containing block to
+    /// be laid out: see [`Flow::positioned`].
+    absolute: Vec<Pending>,
 }
 
 /// The used size of a length or percentage, given the containing block's
@@ -452,6 +471,11 @@ impl Flow<'_> {
         let padding_right = resolve(style.padding[1], containing);
         let content_y = y + padding_top;
         let text = text_style(&style, &parent_text);
+        let starts = Starts {
+            lines: self.lines.len(),
+            borders: self.borders.len(),
+            absolute: self.absolute.len(),
+        };
 
         let markers_before = self.markers.len();
         if let Some(marker) = &layout_box.marker {
@@ -483,12 +507,20 @@ impl Flow<'_> {
         }
 
         let height = padding_top + content_height + padding_bottom;
-        self.rects[id.index()] = Some(Rect {
+        let rect = Rect {
             x: border_x,
             y,
             width: widths.padding_left + widths.content + padding_right,
             height,
-        });
+        };
+        self.rects[id.index()] = Some(rect);
+        let content = Placed {
+            x: content_x,
+            y: content_y,
+            text,
+            link,
+        };
+        self.positioned(id, &style, rect, content, starts);
         height
     }
 

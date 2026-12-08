@@ -63,7 +63,14 @@ pub fn rect(html: &str, width: f32, id: &str) -> Rect {
                 .rect(box_id)
                 .unwrap_or_else(|| panic!("#{id} was not placed"));
         }
-        stack.extend(layout.tree.get(box_id).children.iter().copied());
+        let layout_box = layout.tree.get(box_id);
+        stack.extend(layout_box.children.iter().copied());
+        stack.extend(
+            layout_box
+                .positioned
+                .iter()
+                .map(|&(_, positioned)| positioned),
+        );
     }
     panic!("no box for #{id}")
 }

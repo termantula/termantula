@@ -3,8 +3,8 @@
 //! for a chosen radio button, `[Search]` for a button and `[Two ▾]` for a
 //! select.
 
-use dom::{ButtonKind, Control, NodeId};
-use style::{ComputedStyle, FontStyle, LengthPercentageAuto};
+use dom::{ButtonKind, Control, Element, NodeId};
+use style::{ComputedStyle, Display, FontStyle, LengthPercentageAuto, Visibility};
 
 use super::{BoxId, BoxKind, Builder, Target};
 use crate::wrap::display_width;
@@ -142,6 +142,62 @@ impl Builder<'_> {
             self.links.push(Target::Control(id));
             self.boxes[control_box.0].link = Some(self.links.len() - 1);
         }
+    }
+
+    /// For `<label>` element `id`, whose box is `label_box`: if the control
+    /// it labels isn't shown, makes the label something that can be
+    /// selected in its place, as clicking a label uses its control. Sites
+    /// hide checkboxes and show their labels as buttons, to open menus
+    /// without JavaScript.
+    /// See https://html.spec.whatwg.org/multipage/forms.html#the-label-element
+    pub(super) fn add_label(&mut self, label_box: BoxId, id: NodeId, element: &Element) {
+        let control = match element.attribute("for") {
+            Some(target) => self.element_with_id(target),
+            None => self.first_control_in(id),
+        };
+        let Some(control) = control else { return };
+        let labelable = self
+            .document
+            .control(control)
+            .is_some_and(|kind| kind != Control::Hidden);
+        let shown = self.styles.get(control).is_some_and(|style| {
+            style.display != Display::None
+                && style.visibility == Visibility::Visible
+                && style.opacity > 0.0
+        });
+        if labelable && !shown {
+            self.add_control(label_box, control);
+        }
+    }
+
+    /// The element whose `id` is `wanted`, if there is one.
+    fn element_with_id(&self, wanted: &str) -> Option<NodeId> {
+        let document = self.document;
+        let mut stack = vec![document.root()];
+        while let Some(id) = stack.pop() {
+            let node = document.node(id);
+            if node
+                .as_element()
+                .is_some_and(|element| element.attribute("id") == Some(wanted))
+            {
+                return Some(id);
+            }
+            stack.extend(node.children().iter().rev());
+        }
+        None
+    }
+
+    /// The first form control inside node `id`.
+    fn first_control_in(&self, id: NodeId) -> Option<NodeId> {
+        let document = self.document;
+        let mut stack: Vec<NodeId> = document.node(id).children().iter().rev().copied().collect();
+        while let Some(id) = stack.pop() {
+            if document.control(id).is_some() {
+                return Some(id);
+            }
+            stack.extend(document.node(id).children().iter().rev());
+        }
+        None
     }
 
     /// A box of generated text, in `style`.

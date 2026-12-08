@@ -1,0 +1,35 @@
+---
+source: tests/pages.rs
+expression: layout
+input_file: tests/pages/position.html
+---
+block <html> at 0,0 size 640x288
+  block <body> at 0,0 size 640x288
+    block <div> at 0,16 size 640x16
+      line at y 16: "Termantula news"
+    block <p> at 0,32 size 640x16
+      line at y 32: "Menu [2]Search"
+    block <div#main> at 0,64 size 336x48
+      block <h3> at 8,64 size 320x16
+        line at y 64: " New release"
+      block <p> at 8,96 size 320x16
+        line at y 96: " Faster pages."
+      block <span> at 312,64 size 24x16
+        line at y 64: "                                       NEW"
+    block <div> at 0,128 size 640x80
+      line at y 144: "A picture of a spider"
+      block <span> at 16,192 size 208x16
+        line at y 192: "  Caption on the bottom edge"
+    block <p> at 16,224 size 640x16
+      line at y 224: "  Moved a little to the right."
+    block <div> at 0,256 size 640x0
+      block <span> at 0,256 size 40x16
+        line at y 256: "First"
+      block <span> at 16,256 size 64x16
+        line at y 256: "  Overlaps"
+      block <span> at 96,256 size 32x16
+        line at y 256: "            Fits"
+    block <p> at 0,272 size 640x16
+      line at y 272: "The end."
+    block <a> link 1 "#main" at -9999,0 size 144x16
+      line at y 0: "[1]Skip to content"

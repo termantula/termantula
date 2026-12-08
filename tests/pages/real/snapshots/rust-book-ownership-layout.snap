@@ -6,13 +6,12 @@ input_file: tests/pages/real/rust-book-ownership.html
 block <html> at 0,0 size 640x10354
   block <body> at 0,0 size 640x10354
     block <div#mdbook-body-container> at 0,0 size 640x10354
-      block <nav#mdbook-sidebar> at 0,0 size 640x0
       block <div#mdbook-page-wrapper> at 0,0 size 640x10354
         block <div> at 0,0 size 640x10354
           block <div#mdbook-menu-bar-hover-placeholder> at 15,0 size 610x0
           block <div#mdbook-menu-bar> at 15,0 size 610x16
             block <div> at 20,0 size 16x16
-              block <label#mdbook-sidebar-toggle> at 20,0 size 16x0
+              block <label#mdbook-sidebar-toggle> control at 20,0 size 16x0
             block <h1> at 41,0 size 498x16
               line at y 0: "                     The Rust Programming Language"
             block <div> at 554,0 size 56x16
@@ -669,3 +668,5 @@ block <html> at 0,0 size 640x10354
               anonymous block at 20,10288 size 600x16
                 line at y 10288: "   [26] [27]"
               block <div> at 20,10304 size 600x0
+      block <nav#mdbook-sidebar> at 0,0 size 0x0
+        block <mdbook-sidebar-scrollbox> at 0,0 size 20x20

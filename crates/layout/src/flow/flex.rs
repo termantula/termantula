@@ -243,10 +243,12 @@ impl Flow<'_> {
             return height;
         }
         let (lines, borders) = (self.lines.len(), self.borders.len());
+        let absolute = self.absolute.len();
         let markers = std::mem::take(&mut self.markers);
         let height = self.content(id, 0.0, width, 0.0, TextStyle::default(), None);
         self.lines.truncate(lines);
         self.borders.truncate(borders);
+        self.absolute.truncate(absolute);
         self.markers = markers;
         self.heights.insert(key, height);
         height

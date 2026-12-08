@@ -59,7 +59,7 @@ html  display: block; box-sizing: border-box
         li  display: list-item; color: #222222; padding: 8px 32px 8px 32px; box-sizing: border-box; text-align: center
           a  display: inline; color: #2a3439; text-decoration-line: underline; box-sizing: border-box; text-align: center
         button  display: none; white-space: nowrap; color: #000000; font-weight: 600; padding: 0px 5px 0px 5px; box-sizing: border-box; text-align: center; border-top: 2px solid #43484d; border-right: 2px solid #43484d; border-bottom: 2px solid #43484d; border-left: 2px solid #43484d
-          ul#theme-choice  display: none; white-space: nowrap; color: #000000; background-color: #ffffff; margin: 3.2px -8px 3.2px -8px; box-sizing: border-box; text-align: center; border-top: 2px solid #43484d; border-right: 2px solid #43484d; border-bottom: 2px solid #43484d; border-left: 2px solid #43484d
+          ul#theme-choice  display: none; white-space: nowrap; color: #000000; background-color: #ffffff; margin: 3.2px -8px 3.2px -8px; box-sizing: border-box; text-align: center; position: absolute; border-top: 2px solid #43484d; border-right: 2px solid #43484d; border-bottom: 2px solid #43484d; border-left: 2px solid #43484d
             li  display: list-item; white-space: nowrap; color: #000000; padding: 0px 5px 0px 5px; box-sizing: border-box; text-align: center
             li  display: list-item; white-space: nowrap; color: #000000; padding: 0px 5px 0px 5px; box-sizing: border-box; text-align: center
             li  display: list-item; white-space: nowrap; color: #000000; padding: 0px 5px 0px 5px; box-sizing: border-box; text-align: center
@@ -67,8 +67,8 @@ html  display: block; box-sizing: border-box
     section#Announcing Rust 1.100.0  display: block; color: #000000; padding: 30px 0px 60px 0px; box-sizing: border-box
       div  display: block; color: #000000; margin: 0px auto 0px auto; padding: 0px 16px 0px 16px; width: 100%; max-width: 1024px; box-sizing: border-box
         header  display: inline-block; color: #000000; padding: 30px 0px 60px 0px; box-sizing: border-box
-          h2  display: inline-block; color: #000000; font-weight: 800; text-decoration-line: underline; box-sizing: border-box
-          div  display: block; color: #000000; background-color: #ffc832; margin: 8px 0px 16px 0px; width: 120.00001%; box-sizing: border-box
+          h2  display: inline-block; color: #000000; font-weight: 800; text-decoration-line: underline; box-sizing: border-box; position: relative
+          div  display: block; color: #000000; background-color: #ffc832; margin: 8px 0px 16px 0px; width: 120.00001%; box-sizing: border-box; position: relative; inset: 0px auto auto -10px
         div  display: block; color: #2a3439; margin: -60px 0px 60px 0px; box-sizing: border-box
         div  display: block; color: #000000; box-sizing: border-box
           p  display: block; color: #000000; margin: 0px 0px 40px 0px; box-sizing: border-box
@@ -87,7 +87,7 @@ html  display: block; box-sizing: border-box
             code  display: inline; white-space: nowrap; color: #000000; background-color: #2a34390d; margin: 0px 3.2px 0px 3.2px; padding: 3.2px 8px 3.2px 8px; box-sizing: border-box; border-top: 1px solid #2a343940; border-right: 1px solid #2a343940; border-bottom: 1px solid #2a343940; border-left: 1px solid #2a343940
             code  display: inline; white-space: nowrap; color: #000000; background-color: #2a34390d; margin: 0px 3.2px 0px 3.2px; padding: 3.2px 8px 3.2px 8px; box-sizing: border-box; border-top: 1px solid #2a343940; border-right: 1px solid #2a343940; border-bottom: 1px solid #2a343940; border-left: 1px solid #2a343940
             a  display: inline; color: #000000; text-decoration-line: underline; box-sizing: border-box
-          h2#what-s-in-1-100-0-stable  display: inline-block; color: #000000; font-weight: 800; text-decoration-line: underline; margin: 0px 0px 32px 0px; box-sizing: border-box
+          h2#what-s-in-1-100-0-stable  display: inline-block; color: #000000; font-weight: 800; text-decoration-line: underline; margin: 0px 0px 32px 0px; box-sizing: border-box; position: relative
             a  display: inline; color: #000000; font-weight: 800; text-decoration-line: underline; box-sizing: border-box
           ul  display: block; color: #000000; margin: 0px 0px 40px 0px; padding: 0px 0px 0px 19.2px; box-sizing: border-box
             li  display: list-item; color: #000000; margin: 0px 0px 16px 0px; box-sizing: border-box
@@ -260,7 +260,7 @@ html  display: block; box-sizing: border-box
           p  display: block; color: #000000; margin: 0px 0px 40px 0px; box-sizing: border-box
             code  display: inline; white-space: nowrap; color: #000000; background-color: #2a34390d; margin: 0px 3.2px 0px 3.2px; padding: 3.2px 8px 3.2px 8px; box-sizing: border-box; border-top: 1px solid #2a343940; border-right: 1px solid #2a343940; border-bottom: 1px solid #2a343940; border-left: 1px solid #2a343940
             code  display: inline; white-space: nowrap; color: #000000; background-color: #2a34390d; margin: 0px 3.2px 0px 3.2px; padding: 3.2px 8px 3.2px 8px; box-sizing: border-box; border-top: 1px solid #2a343940; border-right: 1px solid #2a343940; border-bottom: 1px solid #2a343940; border-left: 1px solid #2a343940
-            sup#fr-not_a_method-1  display: inline; color: #000000
+            sup#fr-not_a_method-1  display: inline; color: #000000; position: relative; inset: -8px auto auto auto
               a  display: inline; color: #000000; text-decoration-line: underline; box-sizing: border-box
           pre  display: block; white-space: pre; color: #403f53; background-color: #fbfbfb; margin: 16px 0px 40px 0px; box-sizing: border-box
             code  display: block; white-space: pre; color: #000000; background-color: #2a34390d; margin: 0px 3.2px 0px 3.2px; padding: 16px 24px 16px 24px; box-sizing: border-box; border-top: 1px solid #2a343940; border-right: 1px solid #2a343940; border-bottom: 1px solid #2a343940; border-left: 1px solid #2a343940
@@ -684,7 +684,7 @@ html  display: block; box-sizing: border-box
             a  display: inline; color: #000000; text-decoration-line: underline; box-sizing: border-box
             a  display: inline; color: #000000; text-decoration-line: underline; box-sizing: border-box
             a  display: inline; color: #000000; text-decoration-line: underline; box-sizing: border-box
-          h2#contributors-to-1-100-0  display: inline-block; color: #000000; font-weight: 800; text-decoration-line: underline; margin: 0px 0px 32px 0px; box-sizing: border-box
+          h2#contributors-to-1-100-0  display: inline-block; color: #000000; font-weight: 800; text-decoration-line: underline; margin: 0px 0px 32px 0px; box-sizing: border-box; position: relative
             a  display: inline; color: #000000; font-weight: 800; text-decoration-line: underline; box-sizing: border-box
           p  display: block; color: #000000; margin: 0px 0px 40px 0px; box-sizing: border-box
             a  display: inline; color: #000000; text-decoration-line: underline; box-sizing: border-box

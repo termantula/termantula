@@ -5,7 +5,7 @@ input_file: tests/pages/real/wikipedia-tarantula.html
 ---
 [1]Jump to
 content
-   [ ]
+
    Main menu   [2] Wikipedia The Free Encyclopedia
 
    [3]
@@ -14,9 +14,8 @@ content
 
 
 
-   Tarantula                                                 [ ] 80 languages
-   [7]Article  [8]Talk        [9]Read  [10]View source  [11]View history [ ]
-                                                                         Tools
+   Tarantula                                                     80 languages
+   [7]Article  [8]Talk        [9]Read  [10]View source  [11]View history Tools
    [12]Page semi-protected
 
    From Wikipedia, the free encyclopedia
@@ -29,20 +28,7 @@ content
      │                               Tarantula                                │
      │                            Temporal range:                             │
      │                           Cretaceous–present                           │
-     │                     [16]PreꞒ                                           │
-     │                     [17]Ꞓ                                              │
-     │                     [18]O                                              │
-     │                     [19]S                                              │
-     │                     [20]D                                              │
-     │                     [21]C                                              │
-     │                     [22]P                                              │
-     │                     [23]T                                              │
-     │                     [24]J                                              │
-     │                     [25]K                                              │
-     │                     [26]Pg                                             │
-     │                     [27]N                                              │
-     │                                                                        │
-     │                                  [28]                                  │
+     │                     [16]PreꞒ[18]O[28][22]P  [25]K [27]N                │
      │                         [29]Tliltocatl vagans                          │
      │       [30]Scientific classification [31]Edit this classification       │
      │Kingdom:                        [32]Animalia                            │

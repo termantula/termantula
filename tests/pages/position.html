@@ -1,0 +1,28 @@
+<!DOCTYPE html>
+<title>Position</title>
+<!-- Positioned boxes: a badge in a card's corner, a caption on a picture's
+     bottom edge, a skip link hidden off the page, an invisible checkbox
+     over a menu button, screen-reader text that is kept, a relative nudge,
+     a sticky bar, and labels that would land on each other. -->
+<style>
+.skip { position: absolute; left: -9999px }
+.bar { position: sticky; top: 16px; background: #222; color: white }
+.card { position: relative; border: 1px solid; padding: 0 8px; margin: 16px 0; width: 320px }
+.badge { position: absolute; top: 0; right: 0; background: #c00; color: white }
+.picture { position: relative; padding: 16px 0 48px; background: #ddd }
+.caption { position: absolute; bottom: 0; left: 16px }
+.menu { position: relative }
+.menu input { position: absolute; opacity: 0 }
+.sr-only { position: absolute; width: 1px; height: 1px; overflow: hidden }
+.nudge { position: relative; left: 16px }
+.labels { position: relative; margin-top: 16px }
+.labels span { position: absolute }
+</style>
+<a class=skip href=#main>Skip to content</a>
+<div class=bar>Termantula news</div>
+<p class=menu><input type=checkbox>Menu <a href=/search><span class=sr-only>Search</span></a></p>
+<div class=card id=main><h3>New release</h3><p>Faster pages.</p><span class=badge>NEW</span></div>
+<div class=picture>A picture of a spider<span class=caption>Caption on the bottom edge</span></div>
+<p class=nudge>Moved a little to the right.</p>
+<div class=labels><span style="left: 0">First</span><span style="left: 16px">Overlaps</span><span style="left: 96px">Fits</span></div>
+<p style="margin-top: 32px">The end.</p>

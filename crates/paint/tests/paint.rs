@@ -4,7 +4,7 @@
 use dom::Document;
 use layout::layout_page;
 use style::{StyleSource, Stylesheet, Viewport, compute_styles, style_sources};
-use termantula_paint::{DisplayList, Grid, Item, Span, paint};
+use termantula_paint::{DisplayList, Grid, Item, MAX_ROWS, Span, paint};
 use url::Url;
 
 /// `html` painted `columns` wide, as if loaded from
@@ -376,4 +376,72 @@ fn table_cells_and_rows_fill_their_background() {
         fills,
         [(area(0, 4), (255, 255, 0)), (area(3, 1), (255, 0, 0))]
     );
+}
+
+#[test]
+fn positioned_boxes_are_drawn_over_the_normal_flow_where_it_has_no_letters() {
+    // The box is laid out before `After`, but drawn after it, over it.
+    let html = "<div style='position: relative'><p style='margin: 0'>Underneath</p>\
+                <div style='position: absolute; top: 16px; left: 96px; background: #000'>\
+                Over</div></div><p style='margin: 0'>After text</p>";
+    assert_eq!(lines(html), ["Underneath", "After text  Over"]);
+    let list = paint_at(html, 40);
+    assert!(
+        list.items
+            .iter()
+            .any(|item| matches!(item, Item::Fill { .. }))
+    );
+    // Over letters, its background and text are left out.
+    let html = html.replace("left: 96px", "left: 32px");
+    assert_eq!(lines(&html), ["Underneath", "After text"]);
+    let list = paint_at(&html, 40);
+    assert!(
+        !list
+            .items
+            .iter()
+            .any(|item| matches!(item, Item::Fill { .. }))
+    );
+}
+
+#[test]
+fn text_placed_off_the_page_is_not_drawn() {
+    let html = "<p style='position: absolute; top: -9999px'>Up</p>\
+                <p style='position: absolute; left: 9999px'>Right</p><p>Here</p>";
+    assert_eq!(lines(html), ["Here"]);
+}
+
+#[test]
+fn a_page_is_painted_with_at_most_max_rows() {
+    // Far-off offsets would make millions of blank rows.
+    for html in [
+        "<p>Near</p><p style='position: absolute; top: 999999999px; \
+         background: red'>Far</p>",
+        "<p>Near</p><p style='margin-top: 999999999px'>Far</p>",
+    ] {
+        let list = paint_at(html, 80);
+        assert_eq!(list.rows, MAX_ROWS);
+        for item in &list.items {
+            match item {
+                Item::Text { row, .. } => assert!(*row < MAX_ROWS),
+                Item::Fill { area, .. } => assert!(area.row + area.height <= MAX_ROWS),
+            }
+        }
+    }
+}
+
+#[test]
+fn positioned_text_is_not_drawn_over_other_text() {
+    // Labels squeezed side by side: those that would land on letters
+    // already drawn are left out, rather than mixed in. Spaces don't count.
+    let html = "<div style='position: relative'>\
+                <span style='position: absolute; left: 0'>First</span>\
+                <span style='position: absolute; left: 16px'>Second</span>\
+                <span style='position: absolute; left: 64px'>Third</span>\
+                <p style='margin: 0'>Line of normal text</p></div>";
+    assert_eq!(lines(html), ["Line of normal text"]);
+    let html = "<div style='position: relative'>\
+                <span style='position: absolute; left: 0'>First</span>\
+                <span style='position: absolute; left: 16px'>Second</span>\
+                <span style='position: absolute; left: 64px'>Third</span></div>";
+    assert_eq!(lines(html), ["First   Third"]);
 }

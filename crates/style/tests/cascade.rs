@@ -316,3 +316,33 @@ fn visibility_is_inherited() {
     assert_eq!(page.style("c").visibility, Visibility::Collapse);
     assert_eq!(page.style("bad").visibility, Visibility::Visible);
 }
+
+#[test]
+fn position_and_offsets() {
+    use termantula_style::{LengthPercentageAuto as Lpa, Position};
+    let page = Page::new(
+        "<style>#a { position: absolute; top: 0; right: 10% } #r { position: relative }\
+         #f { position: fixed; inset: 1px 2px } #s { position: -webkit-sticky }\
+         #bad { position: floating; top: auto }</style>\
+         <div id=r><span id=a>a</span></div><span id=f>f</span><p id=s>s</p>\
+         <p id=bad>b</p>",
+    );
+    let a = page.style("a");
+    assert_eq!(a.position, Position::Absolute);
+    assert_eq!(
+        a.inset,
+        [Lpa::Px(0.0), Lpa::Percent(10.0), Lpa::Auto, Lpa::Auto]
+    );
+    // Absolutely positioned and fixed boxes are block-level.
+    assert_eq!(a.display, Display::Block);
+    assert_eq!(page.style("f").display, Display::Block);
+    assert_eq!(
+        page.style("f").inset,
+        [Lpa::Px(1.0), Lpa::Px(2.0), Lpa::Px(1.0), Lpa::Px(2.0)]
+    );
+    assert_eq!(page.style("r").position, Position::Relative);
+    assert_eq!(page.style("s").position, Position::Sticky);
+    assert_eq!(page.style("bad").position, Position::Static);
+    // Not inherited.
+    assert_eq!(page.style("r").inset, [Lpa::Auto; 4]);
+}

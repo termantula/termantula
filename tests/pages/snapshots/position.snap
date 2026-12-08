@@ -1,0 +1,27 @@
+---
+source: tests/pages.rs
+expression: text
+input_file: tests/pages/position.html
+---
+Termantula news
+Menu [2]Search
+
+ New release                           NEW
+
+ Faster pages.
+
+
+A picture of a spider
+
+
+  Caption on the bottom edge
+
+  Moved a little to the right.
+
+First       Fits
+The end.
+
+References
+
+  1. https://example.com/pages/position.html#main
+  2. https://example.com/search

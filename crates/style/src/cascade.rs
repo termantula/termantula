@@ -11,9 +11,9 @@ use crate::grid::GridStyle;
 
 use crate::{
     BorderStyle, BoxSizing, CaptionSide, Color, CssWideKeyword, Declaration, Display, FontStyle,
-    FontWeight, LengthPercentage, LengthPercentageAuto, MEDIUM_BORDER, Property, Rgba, Rule,
-    Specificity, Stylesheet, TRANSPARENT, TextAlign, TextDecorationLine, Value, VerticalAlign,
-    Viewport, Visibility, WhiteSpace, parse_declarations,
+    FontWeight, LengthPercentage, LengthPercentageAuto, MEDIUM_BORDER, Position, Property, Rgba,
+    Rule, Specificity, Stylesheet, TRANSPARENT, TextAlign, TextDecorationLine, Value,
+    VerticalAlign, Viewport, Visibility, WhiteSpace, parse_declarations,
 };
 
 /// The built-in stylesheet every page starts with.
@@ -66,6 +66,14 @@ pub struct ComputedStyle {
     pub caption_side: CaptionSide,
     /// Whether the element is shown. Inherited.
     pub visibility: Visibility,
+    /// How the box is placed. Not inherited.
+    pub position: Position,
+    /// How opaque the element is, from 0 (invisible) to 1. Not inherited
+    /// (but an invisible element's children are invisible too).
+    pub opacity: f32,
+    /// `top`, `right`, `bottom` and `left`, in [`Side::ALL`](crate::Side::ALL)
+    /// order: where a positioned box goes. Not inherited.
+    pub inset: [LengthPercentageAuto; 4],
     /// Where a table cell's content goes in its row. Not inherited.
     pub vertical_align: VerticalAlign,
     /// Each border's style: top, right, bottom and left. Not inherited.
@@ -138,6 +146,9 @@ impl ComputedStyle {
         text_align: TextAlign::Start,
         caption_side: CaptionSide::Top,
         visibility: Visibility::Visible,
+        position: Position::Static,
+        opacity: 1.0,
+        inset: [LengthPercentageAuto::Auto; 4],
         vertical_align: VerticalAlign::Baseline,
         border_style: [BorderStyle::None; 4],
         border_width: [MEDIUM_BORDER; 4],
@@ -255,6 +266,16 @@ fn describe(style: &ComputedStyle) -> String {
     }
     if style.visibility != initial.visibility {
         parts.push(format!("visibility: {}", style.visibility.as_css()));
+    }
+    if style.position != initial.position {
+        parts.push(format!("position: {}", style.position.as_css()));
+    }
+    if style.opacity != initial.opacity {
+        parts.push(format!("opacity: {}", style.opacity));
+    }
+    if style.inset != initial.inset {
+        let sides: Vec<String> = style.inset.iter().map(|&side| auto_css(side)).collect();
+        parts.push(format!("inset: {}", sides.join(" ")));
     }
     if style.vertical_align != initial.vertical_align {
         parts.push(format!("vertical-align: {}", style.vertical_align.as_css()));
@@ -616,6 +637,21 @@ fn compute(
             value => apply(&mut style, value, parent),
         }
     }
+    // An absolutely positioned element a pixel wide is "visually hidden":
+    // there for screen readers, cut down to nothing with `height`,
+    // `overflow` and `clip`. Its text often says what an icon means, which
+    // we can't draw, so it is kept, in the normal flow.
+    if style.position.is_out_of_flow()
+        && matches!(style.width, LengthPercentageAuto::Px(width) if width <= 1.0)
+    {
+        style.position = Position::Static;
+    }
+    // An absolutely positioned box is block-level, whatever its
+    // `display`.
+    // See https://www.w3.org/TR/CSS2/visuren.html#dis-pos-flo
+    if style.position.is_out_of_flow() && style.display != Display::Contents {
+        style.display = blockify(style.display);
+    }
     style
 }
 
@@ -649,6 +685,10 @@ fn apply(style: &mut ComputedStyle, value: &Value, parent: &ComputedStyle) {
         Value::TextAlign(text_align) => style.text_align = *text_align,
         Value::CaptionSide(side) => style.caption_side = *side,
         Value::Visibility(visibility) => style.visibility = *visibility,
+        Value::Position(position) => style.position = *position,
+        Value::Opacity(opacity) => style.opacity = *opacity,
+        Value::Inset(side, value) => style.inset[side.index()] = *value,
+        Value::Insets(values) => style.inset = *values,
         Value::VerticalAlign(align) => style.vertical_align = *align,
         Value::Border(border) => {
             for side in 0..4 {
@@ -733,6 +773,10 @@ fn apply_keyword(
         Property::TextAlign => style.text_align = from.text_align,
         Property::CaptionSide => style.caption_side = from.caption_side,
         Property::Visibility => style.visibility = from.visibility,
+        Property::Position => style.position = from.position,
+        Property::Opacity => style.opacity = from.opacity,
+        Property::Inset(side) => style.inset[side.index()] = from.inset[side.index()],
+        Property::Insets => style.inset = from.inset,
         Property::VerticalAlign => style.vertical_align = from.vertical_align,
         Property::Flex(property) => property.copy_from(&from.flex).apply_to(&mut style.flex),
         Property::Grid(property) => property.copy_from(from.grid()).apply_to(style.grid_mut()),

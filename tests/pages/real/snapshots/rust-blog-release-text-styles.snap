@@ -11,7 +11,7 @@ input_file: tests/pages/real/rust-blog-release.html
 5:24 "[6]Governance"  #2a3439 underline
 5:45 "[7]Community"  #2a3439 underline
 11:3 "Announcing Rust 1.100.0"  #000000 bold underline
-12:3 "                                                                                            "  on #ffc832
+12:1 "                                                                                            "  on #ffc832
 13:3 "Nov. 12, 2026 · The Rust Release Team"  #2a3439
 18:3 "The Rust team is happy to announce a new version of Rust, 1.100.0. Rust is a"  #000000
 19:3 "programming language empowering everyone to build reliable and efficient"  #000000
