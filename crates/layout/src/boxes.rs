@@ -221,6 +221,17 @@ pub fn build_box_tree(document: &Document, styles: &Styles) -> BoxTree {
     }
 }
 
+/// What [`Builder::start_element`] made of an element.
+enum Start {
+    /// Its boxes, complete.
+    Done(Vec<BoxId>),
+    /// Nothing: its children's boxes go in its parent (`display: contents`).
+    Contents,
+    /// A box, `new`, whose children are still to come; and whether a list
+    /// was started for them, to be ended after.
+    Fill { new: BoxId, is_list: bool },
+}
+
 /// The kind of list we are inside, and for numbered lists the next number.
 enum List {
     Unordered,
@@ -305,12 +316,33 @@ impl Builder<'_> {
     }
 
     /// The boxes for an element that is not nested too deeply.
+    ///
+    /// This, [`Builder::fill`] and [`Builder::children_boxes`] call each
+    /// other for every level of nesting, so they hand their work to
+    /// functions that return before the recursion: the less these hold
+    /// on the stack, the deeper a page can nest.
     fn element_boxes(&mut self, id: NodeId) -> Vec<BoxId> {
-        let Some(element) = self.document.node(id).as_element() else {
+        let document = self.document;
+        let Some(element) = document.node(id).as_element() else {
             return Vec::new();
         };
+        match self.start_element(id, element) {
+            Start::Done(boxes) => boxes,
+            Start::Contents => self.children_boxes(id, element),
+            Start::Fill { new, is_list } => {
+                self.fill(new, id, element);
+                if is_list {
+                    self.lists.pop();
+                }
+                vec![new]
+            }
+        }
+    }
+
+    /// Makes the box for an element, if it has one, but not its children.
+    fn start_element(&mut self, id: NodeId, element: &Element) -> Start {
         let Some(style) = self.styles.get(id).copied() else {
-            return Vec::new();
+            return Start::Done(Vec::new());
         };
         let name = element.name();
         // Columns (`<col>`) are not boxes; their widths and backgrounds
@@ -319,34 +351,36 @@ impl Builder<'_> {
             style.display,
             Display::None | Display::TableColumn | Display::TableColumnGroup
         ) {
-            return Vec::new();
+            return Start::Done(Vec::new());
         }
         if !element.is_html() {
             // SVG drawings are skipped. MathML is shown as its text.
             if name == "svg" {
-                return Vec::new();
+                return Start::Done(Vec::new());
             }
             let inline = self.new_box(BoxKind::Inline, Some(id), style);
-            self.fill(inline, id, element);
-            return vec![inline];
+            return Start::Fill {
+                new: inline,
+                is_list: false,
+            };
         }
         if not_rendered_yet(name) {
-            return Vec::new();
+            return Start::Done(Vec::new());
         }
 
         // Elements that are drawn specially, whatever their `display`.
         match name {
-            "br" => return vec![self.new_box(BoxKind::LineBreak, Some(id), style)],
-            "hr" => return vec![self.new_box(BoxKind::Rule, Some(id), style)],
+            "br" => return Start::Done(vec![self.new_box(BoxKind::LineBreak, Some(id), style)]),
+            "hr" => return Start::Done(vec![self.new_box(BoxKind::Rule, Some(id), style)]),
             "img" => {
                 // Its `alt` text, until images are supported.
                 let Some(alt) = element.attribute("alt").filter(|alt| !alt.is_empty()) else {
-                    return Vec::new();
+                    return Start::Done(Vec::new());
                 };
                 let inline = self.new_box(BoxKind::Inline, Some(id), style);
                 let text = self.new_box(BoxKind::Text(alt.to_string()), None, style);
                 self.boxes[inline.0].children.push(text);
-                return vec![inline];
+                return Start::Done(vec![inline]);
             }
             _ => {}
         }
@@ -354,7 +388,7 @@ impl Builder<'_> {
         if style.display == Display::Contents {
             // No box of its own: its children go in its parent.
             // See https://www.w3.org/TR/css-display-3/#box-generation
-            return self.children_boxes(id, element, &style);
+            return Start::Contents;
         }
 
         let kind = if is_block_level(style.display) {
@@ -365,16 +399,8 @@ impl Builder<'_> {
         };
         let new = self.new_box(kind, Some(id), style);
 
-        // How many columns and rows a `<td>` or `<th>` spans.
-        // See https://html.spec.whatwg.org/multipage/tables.html#attributes-common-to-td-and-th-elements
         if matches!(name, "td" | "th") {
-            let span = |name: &str| {
-                element
-                    .attribute(name)
-                    .and_then(|value| value.trim().parse::<usize>().ok())
-            };
-            self.boxes[new.0].colspan = span("colspan").unwrap_or(1).clamp(1, 1000);
-            self.boxes[new.0].rowspan = span("rowspan").unwrap_or(1).min(65534);
+            self.set_spans(new, element);
         }
 
         // A `<summary>` is a list item only to show a disclosure triangle,
@@ -391,6 +417,7 @@ impl Builder<'_> {
             self.boxes[new.0].marker = Some(marker);
         }
 
+        // The list its children are in, until it is popped.
         let list = match name {
             "ol" => Some(List::Ordered {
                 // `<ol start="5">` starts counting at 5. A bad value means 1.
@@ -406,19 +433,33 @@ impl Builder<'_> {
         if let Some(list) = list {
             self.lists.push(list);
         }
-        self.fill(new, id, element);
-        if is_list {
-            self.lists.pop();
-        }
-        vec![new]
+        Start::Fill { new, is_list }
+    }
+
+    /// Sets how many columns and rows the box `new` of a `<td>` or `<th>`
+    /// spans. (A function of its own, as `element_boxes` is on the path of
+    /// recursion: the less it holds, the deeper the page can nest.)
+    /// See https://html.spec.whatwg.org/multipage/tables.html#attributes-common-to-td-and-th-elements
+    fn set_spans(&mut self, new: BoxId, element: &Element) {
+        let span = |name: &str| {
+            element
+                .attribute(name)
+                .and_then(|value| value.trim().parse::<usize>().ok())
+        };
+        self.boxes[new.0].colspan = span("colspan").unwrap_or(1).clamp(1, 1000);
+        self.boxes[new.0].rowspan = span("rowspan").unwrap_or(1).min(65534);
     }
 
     /// Fills in the children of box `new`, made for `element`.
     fn fill(&mut self, new: BoxId, id: NodeId, element: &Element) {
-        let style = self.boxes[new.0].style;
-        let mut children = Vec::new();
+        let mut children = self.link_number(new, element);
+        children.extend(self.children_boxes(id, element));
+        self.finish(new, children);
+    }
 
-        // A link shows its number first.
+    /// For a link, notes it, and returns the box of its number (`[n]`),
+    /// which goes before its text.
+    fn link_number(&mut self, new: BoxId, element: &Element) -> Vec<BoxId> {
         if element.name() == "a"
             && let Some(href) = element.attribute("href")
         {
@@ -426,10 +467,15 @@ impl Builder<'_> {
             let link = self.links.len() - 1;
             self.boxes[new.0].link = Some(link);
             let number = format!("[{}]", link + 1);
-            children.push(self.new_box(BoxKind::Generated(number), None, style));
+            let style = self.boxes[new.0].style;
+            return vec![self.new_box(BoxKind::Generated(number), None, style)];
         }
+        Vec::new()
+    }
 
-        children.extend(self.children_boxes(id, element, &style));
+    /// Gives box `new` its `children`, in anonymous boxes where needed.
+    fn finish(&mut self, new: BoxId, children: Vec<BoxId>) {
+        let style = self.boxes[new.0].style;
         let children = self.wrap_table_parts(children, &style);
 
         // An inline box that holds blocks is treated as a block. (CSS
@@ -452,19 +498,14 @@ impl Builder<'_> {
 
     /// The boxes for an element's children. A closed `<details>` shows only
     /// its `<summary>`.
-    fn children_boxes(
-        &mut self,
-        id: NodeId,
-        element: &Element,
-        style: &ComputedStyle,
-    ) -> Vec<BoxId> {
+    fn children_boxes(&mut self, id: NodeId, element: &Element) -> Vec<BoxId> {
         let closed_details = element.name() == "details" && element.attribute("open").is_none();
+        let document = self.document;
         let mut boxes = Vec::new();
-        for &child in self.document.node(id).children() {
-            match self.document.node(child).data() {
+        for &child in document.node(id).children() {
+            match document.node(child).data() {
                 NodeData::Text(text) if !closed_details => {
-                    let text = self.new_box(BoxKind::Text(text.clone()), Some(child), *style);
-                    boxes.push(text);
+                    boxes.extend(self.text_box(text, child, id));
                 }
                 NodeData::Element(child_element) => {
                     // See https://html.spec.whatwg.org/multipage/interactive-elements.html#the-details-element
@@ -478,6 +519,12 @@ impl Builder<'_> {
             }
         }
         boxes
+    }
+
+    /// The box for text node `node`, in element `parent`.
+    fn text_box(&mut self, text: &str, node: NodeId, parent: NodeId) -> Option<BoxId> {
+        let style = *self.styles.get(parent)?;
+        Some(self.new_box(BoxKind::Text(text.to_string()), Some(node), style))
     }
 
     /// Wraps each run of table parts (rows, cells, row groups) that are

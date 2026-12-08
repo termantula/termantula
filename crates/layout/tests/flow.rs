@@ -681,3 +681,18 @@ fn table_lines_take_a_column_or_a_line() {
     assert_eq!(layout.borders.len(), 4 + 4 * 4);
     assert!(layout.borders.iter().all(|line| line.length >= 16.0));
 }
+
+#[test]
+fn very_deep_nesting_lays_out() {
+    // Layout works through the tree recursively; the box tree's depth is
+    // capped so this fits on a test thread's stack.
+    let html = format!(
+        "{}deep{}",
+        "<div><table><tr><td>".repeat(200),
+        "</table></div>".repeat(200)
+    );
+    assert_eq!(
+        text_at(&html, 640.0).last().map(String::as_str),
+        Some("deep")
+    );
+}
