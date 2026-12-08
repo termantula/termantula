@@ -57,7 +57,7 @@ deep are flattened into text.
 
 Milestone 2 is in progress. The `style` crate runs the cascade and gives
 every element a computed style, which layout uses to build and place the
-boxes. Block backgrounds come next.
+boxes.
 **Supported** properties are used when drawing the page; **computed** means a property gets its final value per element (see
 `--dump-styles`) but is not used yet; **matched** means a selector is tested against elements,
 with specificity; **parsed** means it is read but has no effect yet.
@@ -121,7 +121,7 @@ The viewport is the terminal size in CSS pixels: 8 per column and 16 per row, so
 | `display` | partial | Used: `none` hides; `block`, `flow-root`, `list-item`, `flex`, `grid`, `table` and table rows and groups start a new line; `list-item` gets a marker; `table-cell` is separated by spaces; `inline-block`, `inline-flex`, `inline-grid`, `inline-table` and `contents` flow like `inline`. Two-keyword syntax is not parsed. The root element is always a block. |
 | `white-space` | supported | `normal`, `pre`, `nowrap`, `pre-wrap`, `pre-line`; `break-spaces` acts like `pre-wrap`. Within one block, line wrapping follows the block's own `white-space`. |
 | `color` | supported | Hex, named colours, `transparent`, `currentColor`, `rgb()`/`rgba()`. Not yet `hsl()` and newer colour functions. The default text colour is the terminal's own. In the viewer, a colour that would be hard to read on the terminal's background (WCAG contrast below 4.5) is lightened, or darkened on a light terminal, keeping its hue; a grey becomes the terminal's own text colour. The terminal is assumed dark unless `COLORFGBG` says otherwise or `--light-background` is given. Drawn in 24-bit colour; a 256-colour fallback comes in milestone 4. |
-| `background-color` | partial | Drawn behind the text of inline elements (`<code>`, `<mark>`), toned down to sit near the terminal's background. Backgrounds of blocks are not drawn yet. |
+| `background-color` | partial | Drawn behind block boxes (their content and padding) and behind the text of inline elements (`<code>`, `<mark>`), toned down to sit near the terminal's background. The page's own background (on `<html>`, or on `<body>` if `<html>` has none) is left to the terminal's. Table cells' backgrounds are not drawn until tables come in milestone 3. |
 | `background` | partial | Only its colour is kept. |
 | `font-weight` | supported | `normal`, `bold`, `bolder`, `lighter` (relative to the parent, per CSS Fonts 4), 1–1000. 600 and over is drawn bold; there are no lighter weights in a terminal. |
 | `font-style` | supported | `oblique` is treated as `italic`. Drawn in italics, where the terminal can. |

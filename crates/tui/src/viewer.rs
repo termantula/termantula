@@ -702,6 +702,27 @@ mod tests {
     }
 
     #[test]
+    fn block_backgrounds_fill_the_row() {
+        let viewer = viewer(
+            "<div style='background: #003366; color: #001122; width: 80px'>Box</div>\
+             <div>Plain</div>",
+        );
+        let buffer = draw(&viewer);
+        // The box is 10 columns wide: every cell of it has the background,
+        // the text too, and nothing past it does.
+        let background = buffer[(0, 0)].style().bg;
+        assert!(background.is_some());
+        assert_eq!(buffer[(9, 0)].style().bg, background);
+        assert_ne!(buffer[(10, 0)].style().bg, background);
+        assert_ne!(buffer[(0, 1)].style().bg, background);
+        // The dark text is made readable on it.
+        assert_ne!(
+            buffer[(0, 0)].style().fg,
+            Some(ratatui::style::Color::Rgb(0x00, 0x11, 0x22))
+        );
+    }
+
+    #[test]
     fn the_selected_link_keeps_its_own_style_too() {
         let mut viewer = viewer(LINKS);
         press(&mut viewer, KeyCode::Tab);

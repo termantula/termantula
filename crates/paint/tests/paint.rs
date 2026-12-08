@@ -196,3 +196,87 @@ fn markers_with_no_room_are_cut_off_at_the_left_edge() {
         ["9. a", "0. b"]
     );
 }
+
+/// The fills in a display list: area as (column, row, width, height), and
+/// colour as `#rrggbb`.
+fn fills(list: &DisplayList) -> Vec<((usize, usize, usize, usize), String)> {
+    list.items
+        .iter()
+        .filter_map(|item| match item {
+            Item::Fill { area, color } => Some((
+                (area.column, area.row, area.width, area.height),
+                format!("#{:02x}{:02x}{:02x}", color.red, color.green, color.blue),
+            )),
+            Item::Text { .. } => None,
+        })
+        .collect()
+}
+
+#[test]
+fn block_backgrounds_fill_the_border_box() {
+    // The padding is inside the background; the margin is not.
+    let list = paint_at(
+        "<p>Before</p>\
+         <div style='background: #123456; padding: 16px 8px; margin: 0 24px'>Boxed</div>",
+        40,
+    );
+    assert_eq!(fills(&list), [((3, 2, 34, 3), "#123456".to_string())]);
+    let grid = Grid::new(&list);
+    assert_eq!(grid.row_text(3), "    Boxed");
+    let cell = &grid.row(3)[4];
+    assert_eq!(cell.symbol, "B");
+    assert!(cell.style.background.is_some(), "the text is on the fill");
+}
+
+#[test]
+fn backgrounds_come_before_text_and_children_cover_parents() {
+    let list = paint_at(
+        "<style>div { background: #000011 } p { background: #000022; margin: 0 }</style>\
+         <div><p>inner</p>outer</div>",
+        20,
+    );
+    assert_eq!(
+        fills(&list),
+        [
+            ((0, 0, 20, 2), "#000011".to_string()),
+            ((0, 0, 20, 1), "#000022".to_string()),
+        ]
+    );
+    let first_text = list
+        .items
+        .iter()
+        .position(|item| matches!(item, Item::Text { .. }));
+    assert_eq!(first_text, Some(2));
+}
+
+#[test]
+fn the_page_background_is_left_to_the_terminal() {
+    // The <body>'s background is the canvas's when <html> has none.
+    let body = paint_at("<body style='background: white'><p>x</p>", 20);
+    assert_eq!(fills(&body), []);
+    // When <html> has one, that is the canvas's, and the body is a box.
+    let both = paint_at(
+        "<html style='background: grey'><body style='background: white; margin: 0'><div>x</div>",
+        20,
+    );
+    assert_eq!(fills(&both), [((0, 0, 20, 1), "#ffffff".to_string())]);
+}
+
+#[test]
+fn transparent_and_inline_backgrounds_are_not_fills() {
+    let list = paint_at(
+        "<div style='background: transparent'>a <code style='background: #eee'>b</code></div>",
+        20,
+    );
+    assert_eq!(fills(&list), [], "inline backgrounds go with the text");
+}
+
+#[test]
+fn backgrounds_above_the_first_text_are_cut_with_the_rows() {
+    // The section's padding is above the first text, and left out with it.
+    let list = paint_at(
+        "<section style='background: #333; padding-top: 32px'>x</section>",
+        10,
+    );
+    assert_eq!(fills(&list), [((0, 0, 10, 1), "#333333".to_string())]);
+}

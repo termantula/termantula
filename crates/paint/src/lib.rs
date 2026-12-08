@@ -106,6 +106,24 @@ pub fn paint(layout: &PageLayout, document: &Document, page_url: &Url) -> Displa
     let tree = &layout.tree;
     let top = Top::of(layout);
 
+    // Backgrounds come first, so text is drawn on top of them. Parents come
+    // before children, so a child's background covers its parent's.
+    // See https://www.w3.org/TR/CSS2/zindex.html (steps 1 to 4)
+    let canvas = canvas_boxes(layout, document);
+    for id in boxes_in_order(layout) {
+        let layout_box = tree.get(id);
+        let color = layout_box.style.background_color;
+        if !layout_box.kind.is_block_level() || color.alpha == 0 || canvas.contains(&id) {
+            continue;
+        }
+        if let Some(area) = layout.rect(id).and_then(|rect| top.area(rect))
+            && area.width > 0
+            && area.height > 0
+        {
+            items.push(Item::Fill { area, color });
+        }
+    }
+
     // Horizontal rules: a line of `─` across the box.
     for id in boxes_in_order(layout) {
         let layout_box = tree.get(id);
@@ -257,6 +275,29 @@ fn anchors(layout: &PageLayout, document: &Document, top: Top) -> HashMap<String
     anchors
 }
 
+/// The boxes whose background is the page's own, which CSS paints across the
+/// whole canvas: the root element's, or if it has none, the `<body>`'s.
+/// Here the terminal's background stands in for the canvas (the viewer
+/// adjusts colours to be readable on it), so these are not painted.
+/// See https://www.w3.org/TR/CSS2/colors.html#background
+fn canvas_boxes(layout: &PageLayout, document: &Document) -> Vec<BoxId> {
+    let tree = &layout.tree;
+    let Some(root) = tree.root() else {
+        return Vec::new();
+    };
+    let mut canvas = vec![root];
+    if tree.get(root).style.background_color.alpha == 0 {
+        let body = tree.get(root).children.iter().copied().find(|&child| {
+            tree.get(child)
+                .node
+                .and_then(|node| document.node(node).as_element())
+                .is_some_and(|element| element.is_html() && element.name() == "body")
+        });
+        canvas.extend(body);
+    }
+    canvas
+}
+
 /// Every box of the page, in document order (parents before children).
 fn boxes_in_order(layout: &PageLayout) -> Vec<BoxId> {
     let tree = &layout.tree;
@@ -296,6 +337,22 @@ impl Top {
     /// The row at `y` CSS pixels.
     fn row(self, y: f32) -> usize {
         snap_row(y).saturating_sub(self.skipped)
+    }
+
+    /// The cells a rectangle covers, at least partly, or `None` if it is all
+    /// in the rows left out.
+    fn area(self, rect: Rect) -> Option<CellRect> {
+        let area = snap_rect(rect);
+        let bottom = area.row + area.height;
+        if bottom <= self.skipped {
+            return None;
+        }
+        let row = area.row.max(self.skipped);
+        Some(CellRect {
+            row: row - self.skipped,
+            height: bottom - row,
+            ..area
+        })
     }
 
     /// How many rows the page is.

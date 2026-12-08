@@ -96,14 +96,19 @@ fn colours_come_from_css() {
 }
 
 #[test]
-fn inline_backgrounds_are_kept_and_block_backgrounds_are_not_yet() {
+fn inline_backgrounds_are_drawn_over_block_backgrounds() {
+    // The <div>'s background fills its whole width, behind its text.
+    let page = render(
+        "<style>div { background: navy } code { background: #eee } mark { background: yellow }</style>\
+         <div>Run <code>cargo <mark>test</mark></code> now</div>",
+        20,
+    );
     assert_eq!(
-        styles(
-            "<style>div { background: navy } code { background: #eee } mark { background: yellow }</style>\
-             <div>Run <code>cargo <mark>test</mark></code> now</div>"
-        ),
-        "1:5 \"cargo \"  on #eeeeee\n\
-         1:11 \"test\"  on #ffff00\n"
+        page.dump_styles(),
+        "1:1 \"Run \"  on #000080\n\
+         1:5 \"cargo \"  on #eeeeee\n\
+         1:11 \"test\"  on #ffff00\n\
+         1:15 \" now  \"  on #000080\n"
     );
 }
 
