@@ -1,6 +1,5 @@
 ---
 source: tests/pages.rs
-assertion_line: 45
 expression: text
 input_file: tests/pages/styled.html
 ---
@@ -16,6 +15,7 @@ This one is italic, with bold and [3]a link.
 The style attribute wins over the id.
 
 Danger, inherited.
+A [4]themed link.
 
   * One
   * Two bolder
@@ -25,3 +25,4 @@ References
   1. https://example.com/
   2. https://example.com/about
   3. https://example.com/pages/styled.html#x
+  4. https://example.com/green

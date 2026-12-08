@@ -33,6 +33,25 @@ pub enum Value {
     TextDecorationLine(TextDecorationLine),
     /// `inherit`, `initial` or `unset`, which any property can take.
     Keyword(Property, CssWideKeyword),
+    /// A custom property, such as `--accent: #36c`, which `var()` can use
+    /// in other declarations.
+    Custom {
+        /// The name, with its `--`. Unlike other property names, it is
+        /// case-sensitive.
+        name: String,
+        /// The value as written, without spaces around it.
+        css: String,
+    },
+    /// A supported property whose value uses `var()`. Its value is parsed
+    /// for each element, once the variables have been substituted.
+    Unparsed {
+        /// The name as written (in lower case), such as `background`.
+        name: String,
+        /// The property it sets.
+        property: Property,
+        /// The value as written.
+        css: String,
+    },
 }
 
 /// The properties we support.
@@ -206,12 +225,11 @@ pub struct TextDecorationLine {
     pub line_through: bool,
 }
 
-/// Parses the value of the property called `name` (in lower case).
-///
-/// Fails for unsupported properties and invalid values, so the declaration
-/// is skipped.
-pub(crate) fn parse_value(name: &str, input: &mut Parser) -> Result<Value, Error> {
-    let property = match name {
+/// The property that a declaration called `name` (in lower case) sets, if
+/// we support it. Shorthands such as `background` count as the one part of
+/// them we support.
+pub(crate) fn property_for_name(name: &str) -> Option<Property> {
+    Some(match name {
         "display" => Property::Display,
         "white-space" => Property::WhiteSpace,
         "color" => Property::Color,
@@ -219,7 +237,17 @@ pub(crate) fn parse_value(name: &str, input: &mut Parser) -> Result<Value, Error
         "font-weight" => Property::FontWeight,
         "font-style" => Property::FontStyle,
         "text-decoration-line" | "text-decoration" => Property::TextDecorationLine,
-        _ => return Err(input.new_error_for_next_token()),
+        _ => return None,
+    })
+}
+
+/// Parses the value of the property called `name` (in lower case).
+///
+/// Fails for unsupported properties and invalid values, so the declaration
+/// is skipped.
+pub(crate) fn parse_value(name: &str, input: &mut Parser) -> Result<Value, Error> {
+    let Some(property) = property_for_name(name) else {
+        return Err(input.new_error_for_next_token());
     };
 
     // `inherit`, `initial` and `unset` work for every property.

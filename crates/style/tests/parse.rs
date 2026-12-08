@@ -101,7 +101,7 @@ fn survives_broken_css() {
 #[test]
 fn skips_unsupported_and_invalid_declarations() {
     assert_eq!(
-        values("float: left; color: nonsense; --x: 1; font-weight: bold; color: 12px"),
+        values("float: left; color: nonsense; font-weight: bold; color: 12px"),
         vec![Value::FontWeight(FontWeight::Weight(700))]
     );
 }

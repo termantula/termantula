@@ -74,7 +74,8 @@ with specificity; **parsed** means it is read but has no effect yet.
 | `@media` | computed | Nested `@media` works. Rules are re-checked when the terminal is resized. See *Media queries* below. |
 | Other at-rules (`@import`, `@font-face`, `@supports`, `@layer`...) | ignored | Skipped with their contents. |
 | Nested rules | ignored | |
-| Custom properties (`--x`), `var()` | ignored | A declaration using `var()` is dropped, even with a fallback. Common on modern sites, so also a priority. |
+| Custom properties (`--x`) | computed | Inherited, and follow the cascade like other properties. `initial` removes the value; `inherit`, `unset` and `revert` take the parent's. Cycles make every property in them invalid. `@property` (typed properties) is ignored. |
+| `var()` | computed | With fallbacks, nested `var()`, and inside functions such as `rgb()`. A declaration that is invalid once the variables are in acts as `unset`. Values longer than 64 KiB after substitution are invalid. |
 
 ### Media queries
 

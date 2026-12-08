@@ -5,6 +5,8 @@
 
 use dom::{Document, NodeData, NodeId};
 
+use crate::custom::{self, CustomProperties};
+
 use crate::{
     Color, CssWideKeyword, Declaration, Display, FontStyle, FontWeight, Property, Rgba, Rule,
     Specificity, Stylesheet, TRANSPARENT, TextDecorationLine, Value, Viewport, WhiteSpace,
@@ -231,6 +233,13 @@ pub fn compute_styles(document: &Document, author: &[Stylesheet], viewport: &Vie
     let user_agent = Stylesheet::parse(USER_AGENT_CSS);
     let mut styles = vec![None; document.len()];
 
+    // Custom properties, kept like an arena: a list of sets, and for each
+    // node the index of its set in the list. Most elements declare none, so
+    // they share their parent's set instead of copying it. Index 0 is the
+    // empty set, for the root element's parent.
+    let mut custom_sets: Vec<CustomProperties> = vec![CustomProperties::new()];
+    let mut custom_set_of: Vec<usize> = vec![0; document.len()];
+
     // The rules that apply at this viewport, with whether each is the
     // page's, in order. Worked out once, not for every element.
     let sheets =
@@ -243,10 +252,11 @@ pub fn compute_styles(document: &Document, author: &[Stylesheet], viewport: &Vie
     // Parents come before their children, so each parent's style is ready
     // when its children need to inherit from it.
     for id in elements_in_order(document) {
-        let parent = document
-            .node(id)
-            .parent()
-            .and_then(|parent| styles.get(parent.index()).copied().flatten());
+        let parent_id = document.node(id).parent();
+        let parent = parent_id.and_then(|parent| styles.get(parent.index()).copied().flatten());
+        let parent_set = parent_id
+            .and_then(|parent| custom_set_of.get(parent.index()).copied())
+            .unwrap_or(0);
         let is_root = parent.is_none();
         let parent = parent.unwrap_or(ComputedStyle::INITIAL);
 
@@ -257,7 +267,28 @@ pub fn compute_styles(document: &Document, author: &[Stylesheet], viewport: &Vie
             .map(parse_declarations)
             .unwrap_or_default();
         let declarations = cascade(document, id, &rules, &style_attribute);
-        let mut style = compute(&declarations, &parent);
+
+        let declared: Vec<(&str, &str)> = declarations
+            .iter()
+            .filter_map(|declaration| match &declaration.value {
+                Value::Custom { name, css } => Some((name.as_str(), css.as_str())),
+                _ => None,
+            })
+            .collect();
+        let set = if declared.is_empty() {
+            parent_set
+        } else {
+            let inherited = custom_sets.get(parent_set).cloned().unwrap_or_default();
+            custom_sets.push(custom::resolve(&declared, &inherited));
+            custom_sets.len() - 1
+        };
+        if let Some(slot) = custom_set_of.get_mut(id.index()) {
+            *slot = set;
+        }
+        let empty = CustomProperties::new();
+        let custom = custom_sets.get(set).unwrap_or(&empty);
+
+        let mut style = compute(&declarations, &parent, custom);
         if is_root {
             // The root element is always a block box.
             // See https://www.w3.org/TR/css-display-3/#transformations
@@ -366,8 +397,13 @@ fn origin(is_author: bool, important: bool) -> Origin {
 }
 
 /// Works out the computed style from the declarations that apply, sorted
-/// from lowest to highest precedence, and the parent's style.
-fn compute(declarations: &[&Declaration], parent: &ComputedStyle) -> ComputedStyle {
+/// from lowest to highest precedence, the parent's style, and the element's
+/// custom properties (for `var()`).
+fn compute(
+    declarations: &[&Declaration],
+    parent: &ComputedStyle,
+    custom: &CustomProperties,
+) -> ComputedStyle {
     // Start from the defaults: inherited properties take the parent's
     // value, the others their initial value.
     let initial = ComputedStyle::INITIAL;
@@ -389,28 +425,48 @@ fn compute(declarations: &[&Declaration], parent: &ComputedStyle) -> ComputedSty
         .filter(|declaration| !affects(declaration, Property::Color));
     for declaration in colours.chain(others) {
         match &declaration.value {
-            Value::Display(display) => style.display = *display,
-            Value::WhiteSpace(white_space) => style.white_space = *white_space,
-            Value::Color(Color::Rgba(rgba)) => style.color = Some(*rgba),
-            // `color: currentcolor` means the inherited colour.
-            Value::Color(Color::CurrentColor) => style.color = parent.color,
-            Value::BackgroundColor(Color::Rgba(rgba)) => style.background_color = *rgba,
-            Value::BackgroundColor(Color::CurrentColor) => {
-                // With the default text colour, we cannot know the
-                // terminal's actual colour: leave the background clear.
-                style.background_color = style.color.unwrap_or(TRANSPARENT);
-            }
-            Value::FontWeight(weight) => {
-                style.font_weight = resolve_weight(*weight, parent.font_weight);
-            }
-            Value::FontStyle(font_style) => style.font_style = *font_style,
-            Value::TextDecorationLine(line) => style.text_decoration_line = *line,
-            Value::Keyword(property, keyword) => {
-                apply_keyword(&mut style, *property, *keyword, parent);
-            }
+            Value::Unparsed {
+                name,
+                property,
+                css,
+            } => match custom::parse_unparsed(name, css, custom) {
+                Some(value) => apply(&mut style, &value, parent),
+                // Invalid once the variables are in: as if `unset`.
+                // See https://www.w3.org/TR/css-variables-1/#invalid-at-computed-value-time
+                None => apply_keyword(&mut style, *property, CssWideKeyword::Unset, parent),
+            },
+            value => apply(&mut style, value, parent),
         }
     }
     style
+}
+
+/// Applies one parsed value to `style`.
+fn apply(style: &mut ComputedStyle, value: &Value, parent: &ComputedStyle) {
+    match value {
+        Value::Display(display) => style.display = *display,
+        Value::WhiteSpace(white_space) => style.white_space = *white_space,
+        Value::Color(Color::Rgba(rgba)) => style.color = Some(*rgba),
+        // `color: currentcolor` means the inherited colour.
+        Value::Color(Color::CurrentColor) => style.color = parent.color,
+        Value::BackgroundColor(Color::Rgba(rgba)) => style.background_color = *rgba,
+        Value::BackgroundColor(Color::CurrentColor) => {
+            // With the default text colour, we cannot know the
+            // terminal's actual colour: leave the background clear.
+            style.background_color = style.color.unwrap_or(TRANSPARENT);
+        }
+        Value::FontWeight(weight) => {
+            style.font_weight = resolve_weight(*weight, parent.font_weight);
+        }
+        Value::FontStyle(font_style) => style.font_style = *font_style,
+        Value::TextDecorationLine(line) => style.text_decoration_line = *line,
+        Value::Keyword(property, keyword) => {
+            apply_keyword(style, *property, *keyword, parent);
+        }
+        // Custom properties were dealt with before, and `Unparsed` values
+        // are parsed before they get here.
+        Value::Custom { .. } | Value::Unparsed { .. } => {}
+    }
 }
 
 /// Whether a declaration sets `property`.
@@ -418,6 +474,10 @@ fn affects(declaration: &Declaration, property: Property) -> bool {
     match &declaration.value {
         Value::Color(_) => property == Property::Color,
         Value::Keyword(keyword_property, _) => *keyword_property == property,
+        Value::Unparsed {
+            property: unparsed_property,
+            ..
+        } => *unparsed_property == property,
         _ => false,
     }
 }

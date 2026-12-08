@@ -14,6 +14,7 @@
 //! It depends only on the `dom` crate.
 
 mod cascade;
+mod custom;
 mod matching;
 mod media;
 mod selector;
@@ -221,10 +222,9 @@ impl<'i> DeclarationParser<'i> for DeclarationListParser {
         input: &mut Parser<'i>,
         _start: &ParserState,
     ) -> Result<Declaration, Error> {
-        let name = name.to_ascii_lowercase();
         // The value is everything before `!important`, if that is there.
         let value = input.parse_until_before(cssparser::Delimiter::Bang, |input| {
-            values::parse_value(&name, input)
+            custom::parse_declaration_value(&name, input)
         })?;
         let important = input.try_parse(cssparser::parse_important).is_ok();
         input.expect_exhausted()?;

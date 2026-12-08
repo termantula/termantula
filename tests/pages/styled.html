@@ -4,7 +4,10 @@
   <title>A styled page</title>
   <link rel="stylesheet" href="/not-loaded-in-tests.css">
   <style>
+    :root { --link: #36c }
     body { color: #333 }
+    a { color: var(--link, blue) }
+    .theme { --link: rgb(0, 120, 0) }
     .intro { font-style: italic }
     nav a { text-decoration: none }
     #warning, .danger { color: rgb(200, 0, 0); font-weight: bold }
@@ -22,6 +25,7 @@
   <p id="warning" style="color: orange">The style attribute wins over the id.</p>
   <div class="danger">Danger, <span style="color: inherit">inherited</span>.</div>
   <p class="gone">You cannot see me.</p>
+  <div class="theme">A <a href="/green">themed link</a>.</div>
   <ul><li>One</li><li>Two <b>bolder</b></li></ul>
 </body>
 </html>
