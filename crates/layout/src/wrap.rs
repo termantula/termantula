@@ -39,7 +39,38 @@ pub fn wrap(text: &str, width: usize) -> Vec<String> {
 /// the start of `text` stay as indentation; spaces where a line breaks are
 /// dropped.
 pub(crate) fn wrap_ranges(text: &str, width: usize, keep_spaces: bool) -> Vec<Range<usize>> {
-    let mut lines = LineBuilder::new(width.max(1));
+    let room = LineRoom {
+        columns: width.max(1),
+        narrowed: false,
+    };
+    wrap_ranges_with(text, keep_spaces, &mut |_| room)
+}
+
+/// The room for one line of text, for [`wrap_ranges_with`].
+#[derive(Debug, Clone, Copy, PartialEq, Eq)]
+pub(crate) struct LineRoom {
+    /// How many columns wide it is.
+    pub(crate) columns: usize,
+    /// Whether floats beside it make it narrower than the lines will be
+    /// once they are past them. A word too wide for a narrowed line moves
+    /// down to a later line, rather than being split.
+    pub(crate) narrowed: bool,
+}
+
+/// How many narrowed lines in a row may be left empty, for words too wide
+/// for them, before a word is split instead.
+const MAX_EMPTY_LINES: usize = 500;
+
+/// Like [`wrap_ranges`], but lines can differ in width: `room` gives the
+/// room for each line, in order, from where in `text` it starts. It is
+/// called once for each line returned. A line left empty, as a word was
+/// too wide for it, is an empty range.
+pub(crate) fn wrap_ranges_with(
+    text: &str,
+    keep_spaces: bool,
+    room: &mut dyn FnMut(usize) -> LineRoom,
+) -> Vec<Range<usize>> {
+    let mut lines = LineBuilder::new(room);
     let mut word_start = 0;
     // Spaces seen since the last word.
     let mut spaces = 0;
@@ -79,6 +110,7 @@ pub(crate) fn wrap_ranges(text: &str, width: usize, keep_spaces: bool) -> Vec<Ra
 
             // Otherwise the piece starts a new line.
             lines.finish_line();
+            lines.open(piece.start, piece_width);
             if index == 0 && leading > 0 && leading + piece_width <= lines.max_width {
                 lines.start(piece.start - leading..piece.end, leading + piece_width);
                 continue;
@@ -97,6 +129,7 @@ pub(crate) fn wrap_ranges(text: &str, width: usize, keep_spaces: bool) -> Vec<Ra
                     lines.extend(grapheme.end, grapheme_width);
                 } else {
                     lines.finish_line();
+                    lines.open(grapheme.start, grapheme_width);
                     lines.start(grapheme, grapheme_width);
                 }
             }
@@ -107,9 +140,17 @@ pub(crate) fn wrap_ranges(text: &str, width: usize, keep_spaces: bool) -> Vec<Ra
     lines.lines
 }
 
-/// Collects the lines for [`wrap_ranges`].
-struct LineBuilder {
+/// Collects the lines for [`wrap_ranges_with`]. The `'a` is the lifetime
+/// of the borrowed `room` function.
+struct LineBuilder<'a> {
+    /// Gives the room for each new line.
+    room: &'a mut dyn FnMut(usize) -> LineRoom,
+    /// Whether the room for the next line has been asked for.
+    opened: bool,
+    /// How wide the line being built (or the next one) may be.
     max_width: usize,
+    /// Whether it is narrowed by floats.
+    narrowed: bool,
     /// The finished lines.
     lines: Vec<Range<usize>>,
     /// The line being built, if it has anything in it yet.
@@ -118,10 +159,13 @@ struct LineBuilder {
     current_width: usize,
 }
 
-impl LineBuilder {
-    fn new(max_width: usize) -> LineBuilder {
+impl<'a> LineBuilder<'a> {
+    fn new(room: &'a mut dyn FnMut(usize) -> LineRoom) -> LineBuilder<'a> {
         LineBuilder {
-            max_width,
+            room,
+            opened: false,
+            max_width: 1,
+            narrowed: false,
             lines: Vec::new(),
             current: None,
             current_width: 0,
@@ -132,6 +176,31 @@ impl LineBuilder {
     /// "fit" on an empty line: an empty line is started with `start`.)
     fn fits(&self, width: usize) -> bool {
         self.current.is_some() && self.current_width + width <= self.max_width
+    }
+
+    /// Gets the room for the next line, which starts at `at` with
+    /// something `width` columns wide, if it hasn't been got yet. Narrowed
+    /// lines too narrow for it are left empty.
+    fn open(&mut self, at: usize, width: usize) {
+        let mut empty = 0;
+        loop {
+            if !self.opened {
+                let room = (self.room)(at);
+                self.max_width = room.columns;
+                self.narrowed = room.narrowed;
+                self.opened = true;
+            }
+            if !self.narrowed || width <= self.max_width {
+                return;
+            }
+            if empty == MAX_EMPTY_LINES {
+                self.max_width = self.max_width.max(1);
+                return;
+            }
+            self.lines.push(at..at);
+            self.opened = false;
+            empty += 1;
+        }
     }
 
     /// Starts a new line holding `range`.
@@ -152,6 +221,7 @@ impl LineBuilder {
     fn finish_line(&mut self) {
         if let Some(line) = self.current.take() {
             self.lines.push(line);
+            self.opened = false;
         }
         self.current_width = 0;
     }
@@ -338,5 +408,39 @@ mod tests {
     fn keeping_spaces_drops_spaces_at_the_end() {
         assert_eq!(wrap_keeping_spaces("end   ", 10), ["end"]);
         assert!(wrap_keeping_spaces("   ", 10).is_empty());
+    }
+
+    /// `text` wrapped to lines with the room in `rooms`, one for each line
+    /// in turn (the last for all after it), and where each line started
+    /// when its room was asked for.
+    fn wrap_with_rooms<'a>(text: &'a str, rooms: &[(usize, bool)]) -> (Vec<&'a str>, Vec<usize>) {
+        let mut asked = Vec::new();
+        let ranges = wrap_ranges_with(text, false, &mut |at| {
+            let (columns, narrowed) = rooms[asked.len().min(rooms.len() - 1)];
+            asked.push(at);
+            LineRoom { columns, narrowed }
+        });
+        let lines = ranges.into_iter().map(|range| &text[range]).collect();
+        (lines, asked)
+    }
+
+    #[test]
+    fn lines_can_differ_in_width() {
+        let (lines, asked) =
+            wrap_with_rooms("aa bb cc dd ee ff", &[(5, true), (2, true), (8, false)]);
+        assert_eq!(lines, ["aa bb", "cc", "dd ee ff"]);
+        // Asked once for each line, as it started.
+        assert_eq!(asked, [0, 6, 9]);
+    }
+
+    #[test]
+    fn a_word_too_wide_for_a_narrowed_line_waits_for_a_wider_one() {
+        let (lines, asked) = wrap_with_rooms("tiny enormous", &[(4, true), (4, true), (10, false)]);
+        // The second line is left empty.
+        assert_eq!(lines, ["tiny", "", "enormous"]);
+        assert_eq!(asked, [0, 5, 5]);
+        // A line that isn't narrowed splits the word instead.
+        let (lines, _) = wrap_with_rooms("enormous", &[(4, false)]);
+        assert_eq!(lines, ["enor", "mous"]);
     }
 }

@@ -212,16 +212,7 @@ impl Flow<'_> {
         let y = top.map_or(pending.y, |top| block.y + top) + margin_top;
 
         style.padding = padding.map(LengthPercentage::Px);
-        style.margin = [
-            LengthPercentageAuto::Px(0.0),
-            LengthPercentageAuto::Px(margin_right),
-            LengthPercentageAuto::Px(0.0),
-            LengthPercentageAuto::Px(margin_left),
-        ];
-        style.width = LengthPercentageAuto::Px(width);
-        style.box_sizing = BoxSizing::BorderBox;
-        style.max_width = None;
-        style.min_width = LengthPercentage::Px(0.0);
+        let style = sized(style, width, margin_left, margin_right);
         // Its margins don't collapse with its children's.
         self.independent[id.index()] = true;
 
@@ -231,7 +222,7 @@ impl Flow<'_> {
             absolute: self.absolute.len(),
         };
         let containing = width + horizontal;
-        let height = self.block_styled(id, style, x, containing, y, pending.text, pending.link);
+        let height = self.block_styled(id, &style, x, containing, y, pending.text, pending.link);
         // Placed from the bottom: moved up once its height is known.
         if top.is_none()
             && let Some(bottom) = bottom
@@ -244,7 +235,7 @@ impl Flow<'_> {
     /// Moves box `id` and everything in it by `dx` and `dy`: the lines and
     /// border lines laid out since `starts`, and the rectangles of the box
     /// and the boxes in it.
-    fn shift(&mut self, id: BoxId, starts: Starts, dx: f32, dy: f32) {
+    pub(super) fn shift(&mut self, id: BoxId, starts: Starts, dx: f32, dy: f32) {
         for line in &mut self.lines[starts.lines..] {
             line.rect.x += dx;
             line.rect.y += dy;
@@ -255,6 +246,11 @@ impl Flow<'_> {
         for border in &mut self.borders[starts.borders..] {
             border.x += dx;
             border.y += dy;
+        }
+        // Where the positioned boxes in it, still waiting, would have been.
+        for pending in self.absolute.iter_mut().skip(starts.absolute) {
+            pending.x += dx;
+            pending.y += dy;
         }
         let tree = self.tree;
         let mut stack = vec![id];
@@ -273,6 +269,28 @@ impl Flow<'_> {
             );
         }
     }
+}
+
+/// `style` with its border box `width` pixels wide and its margins set:
+/// `margin_left` and `margin_right`, and none above or below (the caller
+/// places the box below its top margin). Its padding must be in pixels.
+pub(super) fn sized(
+    mut style: ComputedStyle,
+    width: f32,
+    margin_left: f32,
+    margin_right: f32,
+) -> ComputedStyle {
+    style.margin = [
+        LengthPercentageAuto::Px(0.0),
+        LengthPercentageAuto::Px(margin_right),
+        LengthPercentageAuto::Px(0.0),
+        LengthPercentageAuto::Px(margin_left),
+    ];
+    style.width = LengthPercentageAuto::Px(width);
+    style.box_sizing = BoxSizing::BorderBox;
+    style.max_width = None;
+    style.min_width = LengthPercentage::Px(0.0);
+    style
 }
 
 /// A `top` or `bottom` offset of a relatively positioned box, if it has

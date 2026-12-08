@@ -1,0 +1,62 @@
+---
+source: tests/pages.rs
+expression: layout
+input_file: tests/pages/floats.html
+---
+block <html> at 0,16 size 640x448
+  block <body> at 0,16 size 640x448
+    block <h1> at 0,16 size 640x16
+      line at y 16: "Tarantulas"
+    anonymous block at 0,48 size 640x0
+      float <figure> at 480,48 size 160x32
+        block <table> at 480,48 size 160x32
+          block <tbody> at 480,48 size 160x32
+            block <tr> at 480,48 size 160x32
+              block <td> at 480,48 size 160x32
+                line at y 48: "                                                            Picture of a"
+                line at y 64: "                                                            tarantula"
+    block <p> at 0,48 size 640x64
+      line at y 48: "Tarantulas are a group of large and often hairy spiders."
+      line at y 64: "More than a thousand species have been identified. They"
+      line at y 80: "are found in the tropics and deserts around the world,"
+      line at y 96: "where they live in burrows, and hunt at night."
+    block <p> at 0,128 size 640x32
+      line at y 128: "              Most species are brown, but some are blue, black or striped. They"
+      line at y 144: "              grow slowly, and females can live for decades."
+      float <span> at 0,128 size 96x48
+        line at y 128: "Note: some"
+        line at y 144: "are kept as"
+        line at y 160: "pets."
+    block <h2> at 0,176 size 640x16
+      line at y 176: "Columns"
+    block <div> at 0,208 size 640x32
+      float <div> at 0,208 size 192.00x32
+        line at y 208: "Get help: documentation,"
+        line at y 224: "forums and chat."
+      float <div> at 224.00,208 size 192.00x32
+        line at y 208: "                            Policies: code of"
+        line at y 224: "                            conduct and licences."
+      float <div> at 448.00,208 size 192.00x16
+        line at y 208: "                                                        Social: news and videos."
+    block <p> at 0,256 size 640x16
+      line at y 256: "After the row."
+    block <div> at 0,288 size 640x32
+      line at y 288: "    A media object: an icon on the left, text beside it, and a box that holds"
+      line at y 304: "them both."
+      float <span> at 0,288 size 24x16
+        line at y 288: "[*]"
+    anonymous block at 0,320 size 640x16
+      float <div> at 0,320 size 384.00x16
+        line at y 320: "A sidebar too wide to float beside the text."
+    block <p> at 0,352 size 640x16
+      line at y 352: "The text comes below it."
+    block <p> at 0,384 size 640x0
+      float <span> at 0,384 size 120x16
+        line at y 384: "Left side"
+    block <table> at 120,384 size 192x48
+      block <tbody> at 120,400 size 192x16
+        block <tr> at 120,400 size 192x16
+          block <td> at 128,400 size 176x16
+            line at y 400: "                A table beside a float"
+    block <p> at 0,448 size 640x16
+      line at y 448: "The end."

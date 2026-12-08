@@ -664,9 +664,12 @@ block <html> at 0,0 size 640x10354
                 line at y 10224: "   But this is too much ceremony and a lot of work for a concept that should"
                 line at y 10240: "   be common. Luckily for us, Rust has a feature for using a value without"
                 line at y 10256: "   transferring ownership: references."
-            block <nav> at 20,10288 size 600x16
-              anonymous block at 20,10288 size 600x16
-                line at y 10288: "   [26] [27]"
+            block <nav> at 20,10288 size 600x0
+              anonymous block at 20,10288 size 600x0
+                float <a> link 26 "ch04-00-understanding-ownership.html" at 20,10288 size 90x16
+                  line at y 10288: "      [26]"
+                float <a> link 27 "ch04-02-references-and-borrowing.html" at 530,10288 size 90x16
+                  line at y 10288: "                                                                     [27]"
               block <div> at 20,10304 size 600x0
       block <nav#mdbook-sidebar> at 0,0 size 0x0
         block <mdbook-sidebar-scrollbox> at 0,0 size 20x20

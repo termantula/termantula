@@ -1,0 +1,33 @@
+---
+source: tests/pages.rs
+expression: text
+input_file: tests/pages/floats.html
+---
+Tarantulas
+
+Tarantulas are a group of large and often hairy spiders.    Picture of a
+More than a thousand species have been identified. They     tarantula
+are found in the tropics and deserts around the world,
+where they live in burrows, and hunt at night.
+
+Note: some    Most species are brown, but some are blue, black or striped. They
+are kept as   grow slowly, and females can live for decades.
+pets.
+Columns
+
+Get help: documentation,    Policies: code of           Social: news and videos.
+forums and chat.            conduct and licences.
+
+After the row.
+
+[*] A media object: an icon on the left, text beside it, and a box that holds
+them both.
+A sidebar too wide to float beside the text.
+
+The text comes below it.
+
+Left side      ┌──────────────────────┐
+               │A table beside a float│
+               └──────────────────────┘
+
+The end.

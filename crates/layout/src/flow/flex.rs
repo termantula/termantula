@@ -196,7 +196,7 @@ impl Flow<'_> {
         style.margin = [LengthPercentageAuto::Px(0.0); 4];
         style.max_width = None;
         style.min_width = LengthPercentage::Px(0.0);
-        let height = self.block_styled(id, style, x, size.width, y, text, link);
+        let height = self.block_styled(id, &style, x, size.width, y, text, link);
         // An item stretched taller than its content (to match the others
         // in its row, say) has its background drawn all the way down.
         if size.height > height
@@ -245,7 +245,10 @@ impl Flow<'_> {
         let (lines, borders) = (self.lines.len(), self.borders.len());
         let absolute = self.absolute.len();
         let markers = std::mem::take(&mut self.markers);
+        // (A flex item holds the floats in it.)
+        let outer = self.start_context();
         let height = self.content(id, 0.0, width, 0.0, TextStyle::default(), None);
+        let height = self.end_context(outer, 0.0, height);
         self.lines.truncate(lines);
         self.borders.truncate(borders);
         self.absolute.truncate(absolute);

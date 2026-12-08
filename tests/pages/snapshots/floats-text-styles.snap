@@ -1,0 +1,16 @@
+---
+source: tests/pages.rs
+expression: text_styles
+input_file: tests/pages/floats.html
+---
+1:1 "Tarantulas"  bold underline
+3:61 "Picture of a        "  on #eeeeee
+4:61 "tarantula           "  on #eeeeee
+8:1 "Note: some  "  on #ffffdd
+9:1 "are kept as "  on #ffffdd
+10:1 "pets.       "  on #ffffdd
+11:1 "Columns"  bold underline
+24:16 "┌──────────────────────┐"  #808080
+25:16 "│"  #808080
+25:39 "│"  #808080
+26:16 "└──────────────────────┘"  #808080

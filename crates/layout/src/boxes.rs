@@ -21,7 +21,7 @@ use dom::{Document, Element, NodeData, NodeId};
 /// thousands of elements could otherwise run out of stack. Chrome caps the
 /// depth of its tree at 512 too.
 const MAX_DEPTH: usize = 512;
-use style::{ComputedStyle, Display, Styles, Visibility, WhiteSpace};
+use style::{ComputedStyle, Display, Float, Styles, Visibility, WhiteSpace};
 
 mod controls;
 
@@ -109,6 +109,11 @@ pub enum BoxKind {
     LineBreak,
     /// A horizontal rule: `<hr>`.
     Rule,
+    /// A floated box (`float: left` or `right`): a block box moved to one
+    /// side of its container, with the text after it wrapping around it.
+    /// It is not block-level, as it doesn't end the line it is in: it sits
+    /// in inline content, where it was in the text.
+    Float,
 }
 
 impl BoxKind {
@@ -187,6 +192,7 @@ impl BoxTree {
             BoxKind::Generated(text) => format!("generated {}", quoted(text)),
             BoxKind::LineBreak => "line break".to_string(),
             BoxKind::Rule => "rule".to_string(),
+            BoxKind::Float => format!("float {}", element.unwrap_or_default()),
         };
         if let Some(marker) = &layout_box.marker {
             let _ = write!(line, " marker {marker:?}");
@@ -427,7 +433,12 @@ impl Builder<'_> {
                 let Some(alt) = element.attribute("alt").filter(|alt| !alt.is_empty()) else {
                     return Start::Done(Vec::new());
                 };
-                let inline = self.new_box(BoxKind::Inline, Some(id), style.clone());
+                let kind = if style.float == Float::None {
+                    BoxKind::Inline
+                } else {
+                    BoxKind::Float
+                };
+                let inline = self.new_box(kind, Some(id), style.clone());
                 let text = self.new_box(BoxKind::Text(alt.to_string()), None, style);
                 self.boxes[inline.0].children.push(text);
                 return Start::Done(vec![inline]);
@@ -441,7 +452,9 @@ impl Builder<'_> {
             return Start::Contents;
         }
 
-        let kind = if is_block_level(style.display) {
+        let kind = if style.float != Float::None {
+            BoxKind::Float
+        } else if is_block_level(style.display) {
             BoxKind::Block
         } else {
             // Inline, and for now the atomic inlines (`inline-block`...).
@@ -559,7 +572,7 @@ impl Builder<'_> {
             self.boxes[new.0].kind = BoxKind::Block;
         }
 
-        let children = if !self.boxes[new.0].kind.is_block_level() {
+        let children = if self.boxes[new.0].kind == BoxKind::Inline {
             children
         } else if matches!(style.display, Display::Flex | Display::Grid) {
             self.flex_items(children, &style)
@@ -577,13 +590,15 @@ impl Builder<'_> {
         let mut positioned = std::mem::take(&mut self.boxes[new.0].positioned);
         for child in children {
             let child_box = &mut self.boxes[child.0];
-            let is_element = matches!(child_box.kind, BoxKind::Block | BoxKind::Inline)
-                && child_box.node.is_some();
+            let is_element = matches!(
+                child_box.kind,
+                BoxKind::Block | BoxKind::Inline | BoxKind::Float
+            ) && child_box.node.is_some();
             if is_element && child_box.style.position.is_out_of_flow() {
                 positioned.push((in_flow.last().copied(), child));
                 continue;
             }
-            if !child_box.kind.is_block_level() {
+            if child_box.kind == BoxKind::Inline {
                 let held = std::mem::take(&mut child_box.positioned);
                 let after = in_flow.last().copied();
                 positioned.extend(held.into_iter().map(|(_, id)| (after, id)));
@@ -753,7 +768,9 @@ impl Builder<'_> {
         let mut run: Vec<BoxId> = Vec::new();
         for child in children {
             let layout_box = &mut self.boxes[child.0];
-            let element = layout_box.node.is_some() && layout_box.kind == BoxKind::Inline;
+            // (A floated item doesn't float.)
+            let element = layout_box.node.is_some()
+                && matches!(layout_box.kind, BoxKind::Inline | BoxKind::Float);
             if element {
                 // "Blockified": an inline element is laid out as a block.
                 layout_box.kind = BoxKind::Block;

@@ -3,8 +3,8 @@ source: tests/pages.rs
 expression: layout
 input_file: tests/pages/real/rust-blog-release.html
 ---
-block <html> at 0,0 size 640x9011
-  block <body> at 0,0 size 640x9011
+block <html> at 0,0 size 640x8595
+  block <body> at 0,0 size 640x8595
     block <nav> at 0,0 size 640x99
       block <div> at 16,3 size 592x16
         line at y 3: "                                [1] Rust Blog"
@@ -433,10 +433,10 @@ block <html> at 0,0 size 640x9011
                   line at y 8001: " 1. it has deliberately been chosen not to be a method to avoid name"
                   line at y 8017: "    collisions with the DerefMut-enabled method resolution on the inner type."
                   line at y 8033: "    [103]↩"
-    block <footer> at 0,8209 size 640x802
-      block <div> at 0,8255 size 640x726
-        block <div> at 16,8255 size 608x640
-          block <div#get-help> at 16,8255 size 186.45x112
+    block <footer> at 0,8209 size 640x386
+      block <div> at 0,8239 size 640x326
+        block <div> at 16,8239 size 608x280
+          float <div#get-help> at 16,8255 size 186.45x152
             block <h4> at 16,8255 size 186.45x16
               line at y 8255: "  Get help!"
             block <ul> at 16,8303 size 186.45x64
@@ -445,42 +445,42 @@ block <html> at 0,0 size 640x9011
               block <li> marker "* " at 16,8335 size 186.45x32
                 line at y 8335: "* [105]Contact the Rust"
                 line at y 8351: "  Team"
-          block <div> at 40.32,8407 size 186.45x224
-            block <h4> at 40.32,8407 size 186.45x16
-              line at y 8407: "     Terms and policies"
-            block <ul> at 40.32,8455 size 186.45x176
-              block <li> marker "* " at 40.32,8455 size 186.45x16
-                line at y 8455: "   * [106]Code of Conduct"
-              block <li> marker "* " at 40.32,8487 size 186.45x16
-                line at y 8487: "   * [107]Licenses"
-              block <li> marker "* " at 40.32,8519 size 186.45x32
-                line at y 8519: "   * [108]Logo Policy and"
-                line at y 8535: "     Media Guide"
-              block <li> marker "* " at 40.32,8567 size 186.45x32
-                line at y 8567: "   * [109]Security"
-                line at y 8583: "     Disclosures"
-              block <li> marker "* " at 40.32,8615 size 186.45x16
-                line at y 8615: "   * [110]All Policies"
-          block <div> at 40.32,8671 size 186.45x224
-            block <h4> at 40.32,8671 size 186.45x16
-              line at y 8671: "     Social"
-            block <div> at 40.32,8719 size 186.45x64
-              block <a> link 111 "https://social.rust-lang.org/@rust" at 40.32,8719 size 104x16
-                line at y 8719: "     [111]Mastodon"
-              block <a> link 112 "https://bsky.app/profile/rust-lang.org" at 40.32,8735 size 96x16
-                line at y 8735: "     [112]Bluesky"
-              block <a> link 113 "https://www.youtube.com/channel/UCaYhcUwRBNscFNUKTjgPFiA" at 40.32,8751 size 96x16
-                line at y 8751: "     [113]YouTube"
-              block <a> link 114 "https://discord.gg/rust-lang" at 40.32,8767 size 96x16
-                line at y 8767: "     [114]Discord"
-              block <a> link 115 "https://github.com/rust-lang" at 136.32,8767 size 88x16
-                line at y 8767: "                 [115]GitHub"
-            block <h4> at 40.32,8815 size 186.45x16
-              line at y 8815: "     RSS"
-            block <ul> at 40.32,8847 size 186.45x48
-              block <li> marker "* " at 40.32,8847 size 186.45x16
-                line at y 8847: "   * [116]Main Blog"
-              block <li> marker "* " at 40.32,8879 size 186.45x16
-                line at y 8879: "   * [117]\"Inside Rust\" Blog"
-        block <div> at 16,8935 size 608x46
-          line at y 8965: "         Maintained by the Rust Team. See a typo? [118]Send a fix here!"
+          float <div> at 226.77,8255 size 186.45x264
+            block <h4> at 226.77,8255 size 186.45x16
+              line at y 8255: "                            Terms and policies"
+            block <ul> at 226.77,8303 size 186.45x176
+              block <li> marker "* " at 226.77,8303 size 186.45x16
+                line at y 8303: "                          * [106]Code of Conduct"
+              block <li> marker "* " at 226.77,8335 size 186.45x16
+                line at y 8335: "                          * [107]Licenses"
+              block <li> marker "* " at 226.77,8367 size 186.45x32
+                line at y 8367: "                          * [108]Logo Policy and"
+                line at y 8383: "                            Media Guide"
+              block <li> marker "* " at 226.77,8415 size 186.45x32
+                line at y 8415: "                          * [109]Security"
+                line at y 8431: "                            Disclosures"
+              block <li> marker "* " at 226.77,8463 size 186.45x16
+                line at y 8463: "                          * [110]All Policies"
+          float <div> at 437.55,8255 size 186.45x264
+            block <h4> at 437.55,8255 size 186.45x16
+              line at y 8255: "                                                       Social"
+            block <div> at 437.55,8303 size 186.45x64
+              block <a> link 111 "https://social.rust-lang.org/@rust" at 437.55,8303 size 104x16
+                line at y 8303: "                                                       [111]Mastodon"
+              block <a> link 112 "https://bsky.app/profile/rust-lang.org" at 437.55,8319 size 96x16
+                line at y 8319: "                                                       [112]Bluesky"
+              block <a> link 113 "https://www.youtube.com/channel/UCaYhcUwRBNscFNUKTjgPFiA" at 437.55,8335 size 96x16
+                line at y 8335: "                                                       [113]YouTube"
+              block <a> link 114 "https://discord.gg/rust-lang" at 437.55,8351 size 96x16
+                line at y 8351: "                                                       [114]Discord"
+              block <a> link 115 "https://github.com/rust-lang" at 533.55,8351 size 88x16
+                line at y 8351: "                                                                   [115]GitHub"
+            block <h4> at 437.55,8399 size 186.45x16
+              line at y 8399: "                                                       RSS"
+            block <ul> at 437.55,8431 size 186.45x48
+              block <li> marker "* " at 437.55,8431 size 186.45x16
+                line at y 8431: "                                                     * [116]Main Blog"
+              block <li> marker "* " at 437.55,8463 size 186.45x16
+                line at y 8463: "                                                     * [117]\"Inside Rust\" Blog"
+        block <div> at 16,8519 size 608x46
+          line at y 8549: "         Maintained by the Rust Team. See a typo? [118]Send a fix here!"

@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<title>Floats</title>
+<!-- Floats: a figure on the right with the text wrapping around it, a
+     note on the left, a heading that clears them, three columns in a row
+     held by a "clearfix", a box that holds its floats with `overflow`, a
+     sidebar too wide to float, and a table beside a float. -->
+<style>
+figure { float: right; width: 160px; margin: 0 0 16px 16px; border: 1px solid; background: #eee }
+.note { float: left; width: 96px; margin-right: 16px; background: #ffd }
+h2 { clear: both }
+.row::after { content: ""; display: table; clear: both }
+.column { float: left; width: 30%; margin-left: 5% }
+.column:first-child { margin-left: 0 }
+.media { overflow: hidden; border-top: 1px solid; border-bottom: 1px solid }
+.media .icon { float: left; margin-right: 8px }
+.sidebar { float: right; width: 60% }
+</style>
+<h1>Tarantulas</h1>
+<figure><table><tr><td>Picture of a tarantula</td></tr></table></figure>
+<p>Tarantulas are a group of large and often hairy spiders. More than a
+thousand species have been identified. They are found in the tropics and
+deserts around the world, where they live in burrows, and hunt at night.</p>
+<p><span class=note>Note: some are kept as pets.</span>Most species are
+brown, but some are blue, black or striped. They grow slowly, and females
+can live for decades.</p>
+<h2>Columns</h2>
+<div class=row>
+<div class=column>Get help: documentation, forums and chat.</div>
+<div class=column>Policies: code of conduct and licences.</div>
+<div class=column>Social: news and videos.</div>
+</div>
+<p>After the row.</p>
+<div class=media><span class=icon>[*]</span>A media object: an icon on the
+left, text beside it, and a box that holds them both.</div>
+<div class=sidebar>A sidebar too wide to float beside the text.</div>
+<p>The text comes below it.</p>
+<p><span style="float: left; width: 120px">Left side</span></p>
+<table border=1><tr><td>A table beside a float</td></tr></table>
+<p style="clear: left">The end.</p>

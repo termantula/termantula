@@ -430,6 +430,25 @@ fn a_page_is_painted_with_at_most_max_rows() {
 }
 
 #[test]
+fn a_float_is_drawn_over_the_block_it_is_in() {
+    // Its lines, and its background, over the block's background.
+    let html = "<div style='background: #eeeeee'>\
+                <table style='float: left; border: 1px solid; background: #ffffff'>\
+                <tr><td>Cell</td></tr></table>Text beside it</div>";
+    assert_eq!(lines(html), ["┌────┐Text beside it", "│Cell│", "└────┘"]);
+    let list = paint_at(html, 40);
+    let fills: Vec<u8> = list
+        .items
+        .iter()
+        .filter_map(|item| match item {
+            Item::Fill { color, .. } => Some(color.red),
+            Item::Text { .. } => None,
+        })
+        .collect();
+    assert_eq!(fills, [0xee, 0xff]);
+}
+
+#[test]
 fn positioned_text_is_not_drawn_over_other_text() {
     // Labels squeezed side by side: those that would land on letters
     // already drawn are left out, rather than mixed in. Spaces don't count.

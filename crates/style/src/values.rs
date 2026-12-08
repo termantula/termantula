@@ -61,6 +61,16 @@ pub enum Value {
     Position(Position),
     /// `opacity`, from 0 to 1.
     Opacity(f32),
+    /// `float`.
+    Float(Float),
+    /// `clear`.
+    Clear(Clear),
+    /// `overflow-x`.
+    OverflowX(Overflow),
+    /// `overflow-y`.
+    OverflowY(Overflow),
+    /// The `overflow` shorthand: across, then down.
+    Overflows([Overflow; 2]),
     /// One of `top`, `right`, `bottom` or `left`.
     Inset(Side, LengthPercentageAuto),
     /// The `inset` shorthand: top, right, bottom and left.
@@ -140,6 +150,16 @@ pub enum Property {
     Position,
     /// `opacity`.
     Opacity,
+    /// `float`.
+    Float,
+    /// `clear`.
+    Clear,
+    /// `overflow-x`.
+    OverflowX,
+    /// `overflow-y`.
+    OverflowY,
+    /// Both, as in the `overflow` shorthand.
+    Overflows,
     /// One of `top`, `right`, `bottom` or `left`.
     Inset(Side),
     /// All four, as in the `inset` shorthand.
@@ -419,6 +439,105 @@ impl Position {
     }
 }
 
+/// Values of `float`: which side of its container a box is moved to, with
+/// text wrapping around it. (`inline-start` and `inline-end` are `left` and
+/// `right`, as text runs left to right.)
+/// See https://www.w3.org/TR/CSS2/visuren.html#float-position
+#[derive(Debug, Clone, Copy, PartialEq, Eq)]
+pub enum Float {
+    /// `none`: not floated.
+    None,
+    /// `left`.
+    Left,
+    /// `right`.
+    Right,
+}
+
+impl Float {
+    /// The value as written in CSS.
+    pub fn as_css(self) -> &'static str {
+        match self {
+            Float::None => "none",
+            Float::Left => "left",
+            Float::Right => "right",
+        }
+    }
+}
+
+/// Values of `clear`: which floats before a box it must go below.
+/// See https://www.w3.org/TR/CSS2/visuren.html#flow-control
+#[derive(Debug, Clone, Copy, PartialEq, Eq)]
+pub enum Clear {
+    /// `none`: it may sit beside floats.
+    None,
+    /// `left`: below left floats.
+    Left,
+    /// `right`: below right floats.
+    Right,
+    /// `both`: below all floats.
+    Both,
+}
+
+impl Clear {
+    /// The value as written in CSS.
+    pub fn as_css(self) -> &'static str {
+        match self {
+            Clear::None => "none",
+            Clear::Left => "left",
+            Clear::Right => "right",
+            Clear::Both => "both",
+        }
+    }
+
+    /// Whether it clears floats on that side: left if `left`, otherwise
+    /// right.
+    pub fn clears(self, left: bool) -> bool {
+        match self {
+            Clear::None => false,
+            Clear::Left => left,
+            Clear::Right => !left,
+            Clear::Both => true,
+        }
+    }
+}
+
+/// Values of `overflow-x` and `overflow-y`: what happens to content too
+/// big for its box. Nothing is cut off or scrolled yet; a value other
+/// than `visible` or `clip` only makes the box contain its floats.
+/// See https://www.w3.org/TR/css-overflow-3/#overflow-properties
+#[derive(Debug, Clone, Copy, PartialEq, Eq)]
+pub enum Overflow {
+    /// `visible`.
+    Visible,
+    /// `hidden`.
+    Hidden,
+    /// `clip`.
+    Clip,
+    /// `scroll`.
+    Scroll,
+    /// `auto`.
+    Auto,
+}
+
+impl Overflow {
+    /// The value as written in CSS.
+    pub fn as_css(self) -> &'static str {
+        match self {
+            Overflow::Visible => "visible",
+            Overflow::Hidden => "hidden",
+            Overflow::Clip => "clip",
+            Overflow::Scroll => "scroll",
+            Overflow::Auto => "auto",
+        }
+    }
+
+    /// Whether a box with it is a scroll container, which lays out its
+    /// content on its own and contains the floats in it.
+    pub fn is_scroll_container(self) -> bool {
+        matches!(self, Overflow::Hidden | Overflow::Scroll | Overflow::Auto)
+    }
+}
+
 /// Values of `caption-side`: which side of its table a caption goes on.
 /// See https://www.w3.org/TR/css-tables-3/#caption-side
 #[derive(Debug, Clone, Copy, PartialEq, Eq)]
@@ -652,6 +771,11 @@ pub(crate) fn property_for_name(name: &str) -> Option<Property> {
         "visibility" => Property::Visibility,
         "position" => Property::Position,
         "opacity" => Property::Opacity,
+        "float" => Property::Float,
+        "clear" => Property::Clear,
+        "overflow-x" => Property::OverflowX,
+        "overflow-y" => Property::OverflowY,
+        "overflow" => Property::Overflows,
         "top" => Property::Inset(Side::Top),
         "right" => Property::Inset(Side::Right),
         "bottom" => Property::Inset(Side::Bottom),
@@ -706,6 +830,16 @@ pub(crate) fn parse_value(name: &str, input: &mut Parser) -> Result<Value, Error
             Property::Visibility => Value::Visibility(parse_visibility(input)?),
             Property::Position => Value::Position(parse_position(input)?),
             Property::Opacity => Value::Opacity(parse_opacity(input)?),
+            Property::Float => Value::Float(parse_float(input)?),
+            Property::Clear => Value::Clear(parse_clear(input)?),
+            Property::OverflowX => Value::OverflowX(parse_overflow(input)?),
+            Property::OverflowY => Value::OverflowY(parse_overflow(input)?),
+            Property::Overflows => {
+                // One value is for both.
+                let x = parse_overflow(input)?;
+                let y = input.try_parse(parse_overflow).unwrap_or(x);
+                Value::Overflows([x, y])
+            }
             Property::Inset(side) => Value::Inset(side, parse_length_percentage_auto(input)?),
             Property::Insets => Value::Insets(parse_four(input, parse_length_percentage_auto)?),
             Property::VerticalAlign => Value::VerticalAlign(parse_vertical_align(input)?),
@@ -1006,6 +1140,39 @@ fn parse_position(input: &mut Parser) -> Result<Position, Error> {
         "absolute" => Position::Absolute,
         "fixed" => Position::Fixed,
         "sticky" | "-webkit-sticky" => Position::Sticky,
+        _ => return Err(input.new_error_for_next_token()),
+    })
+}
+
+fn parse_float(input: &mut Parser) -> Result<Float, Error> {
+    let ident = input.expect_ident_cloned()?;
+    Ok(match ident.to_ascii_lowercase().as_str() {
+        "none" => Float::None,
+        "left" | "inline-start" => Float::Left,
+        "right" | "inline-end" => Float::Right,
+        _ => return Err(input.new_error_for_next_token()),
+    })
+}
+
+fn parse_clear(input: &mut Parser) -> Result<Clear, Error> {
+    let ident = input.expect_ident_cloned()?;
+    Ok(match ident.to_ascii_lowercase().as_str() {
+        "none" => Clear::None,
+        "left" | "inline-start" => Clear::Left,
+        "right" | "inline-end" => Clear::Right,
+        "both" => Clear::Both,
+        _ => return Err(input.new_error_for_next_token()),
+    })
+}
+
+fn parse_overflow(input: &mut Parser) -> Result<Overflow, Error> {
+    let ident = input.expect_ident_cloned()?;
+    Ok(match ident.to_ascii_lowercase().as_str() {
+        "visible" => Overflow::Visible,
+        "hidden" => Overflow::Hidden,
+        "clip" => Overflow::Clip,
+        "scroll" => Overflow::Scroll,
+        "auto" | "overlay" => Overflow::Auto,
         _ => return Err(input.new_error_for_next_token()),
     })
 }

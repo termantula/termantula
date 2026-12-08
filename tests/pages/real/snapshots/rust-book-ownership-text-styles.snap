@@ -1805,9 +1805,15 @@ input_file: tests/pages/real/rust-book-ownership.html
 642:4 "transferring ownership: references."  #000000 on #ffffff
 642:39 "                                          "  on #ffffff
 643:1 "                                                                                "  on #ffffff
-644:1 "   "  on #ffffff
-644:4 "[26] [27]"  #20609f on #fafafa
-644:13 "                                                                    "  on #ffffff
+644:1 "  "  on #ffffff
+644:3 "    "  on #fafafa
+644:7 "[26]"  #20609f on #fafafa
+644:11 "    "  on #fafafa
+644:15 "                                                    "  on #ffffff
+644:67 "   "  on #fafafa
+644:70 "[27]"  #20609f on #fafafa
+644:74 "     "  on #fafafa
+644:79 "  "  on #ffffff
 645:1 "                                                                                "  on #ffffff
 646:1 "                                                                                "  on #ffffff
 647:1 "                                                                                "  on #ffffff

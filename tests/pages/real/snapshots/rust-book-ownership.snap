@@ -646,7 +646,7 @@ input_file: tests/pages/real/rust-book-ownership.html
    be common. Luckily for us, Rust has a feature for using a value without
    transferring ownership: references.
 
-   [26] [27]
+      [26]                                                           [27]
 
 References
 

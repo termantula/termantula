@@ -346,3 +346,45 @@ fn position_and_offsets() {
     // Not inherited.
     assert_eq!(page.style("r").inset, [Lpa::Auto; 4]);
 }
+
+#[test]
+fn float_clear_and_overflow() {
+    use termantula_style::{Clear, Float, Overflow, Position};
+    let page = Page::new(
+        "<style>#l { float: left } #r { float: inline-end; clear: both }\
+         #abs { float: right; position: absolute } #o { overflow: hidden auto }\
+         #ox { overflow-x: scroll } #bad { float: middle; clear: up; overflow: wavy }\
+         .cf::after { content: ''; display: table; clear: both }\
+         .gone::after { clear: left; display: none }</style>\
+         <span id=l>l</span><p id=r>r</p><span id=abs>a</span><div id=o>o</div>\
+         <div id=ox>x</div><p id=bad>b</p><div id=cf class=cf>c</div>\
+         <div id=gone class=gone>g</div>",
+    );
+    let left = page.style("l");
+    assert_eq!(left.float, Float::Left);
+    // A float is block-level.
+    assert_eq!(left.display, Display::Block);
+    assert_eq!(page.style("r").float, Float::Right);
+    assert_eq!(page.style("r").clear, Clear::Both);
+    // An absolutely positioned box doesn't float.
+    let absolute = page.style("abs");
+    assert_eq!(absolute.position, Position::Absolute);
+    assert_eq!(absolute.float, Float::None);
+    assert_eq!(page.style("o").overflow, [Overflow::Hidden, Overflow::Auto]);
+    assert_eq!(
+        page.style("ox").overflow,
+        [Overflow::Scroll, Overflow::Visible]
+    );
+    let bad = page.style("bad");
+    assert_eq!(
+        (bad.float, bad.clear, bad.overflow),
+        (Float::None, Clear::None, [Overflow::Visible; 2])
+    );
+    // The `clear` of an element's `::after` box, which a "clearfix" adds.
+    assert_eq!(page.style("cf").clear_after, Clear::Both);
+    assert_eq!(page.style("cf").clear, Clear::None);
+    // None, if it has no box.
+    assert_eq!(page.style("gone").clear_after, Clear::None);
+    // Not inherited.
+    assert_eq!(page.style("o").float, Float::None);
+}

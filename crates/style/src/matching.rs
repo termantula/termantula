@@ -54,6 +54,18 @@ impl Selector {
         }
     }
 
+    /// Whether this selector matches pseudo-element `name` (such as
+    /// `after`) of `element`, which must be an element in `document`.
+    pub fn matches_pseudo_element(&self, document: &Document, element: NodeId, name: &str) -> bool {
+        if self.pseudo_element.as_deref() != Some(name) {
+            return false;
+        }
+        match self.steps.len() {
+            0 => false,
+            len => matches_up_to(&self.steps, len - 1, document, element),
+        }
+    }
+
     /// This selector's specificity.
     pub fn specificity(&self) -> Specificity {
         let mut specificity = Specificity::default();

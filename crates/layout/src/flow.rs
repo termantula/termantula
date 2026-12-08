@@ -23,7 +23,7 @@ use style::{
 
 use crate::boxes::{BoxId, BoxKind, BoxTree, build_box_tree, is_block_level};
 use crate::text_style::TextStyle;
-use crate::wrap::{display_width, wrap_ranges};
+use crate::wrap::{LineRoom, display_width, wrap_ranges_with};
 
 /// The width of a character cell, in CSS pixels.
 pub const CELL_WIDTH: f32 = 8.0;
@@ -35,10 +35,12 @@ pub const LINE_HEIGHT: f32 = 16.0;
 const MIN_TEXT_COLUMNS: usize = 10;
 
 mod flex;
+mod float;
 mod grid;
 mod position;
 mod table;
 
+use float::{FloatArea, Room};
 use position::{Pending, Placed, Starts};
 
 /// A straight line of a table's border, a cell thick. It runs along a row
@@ -57,6 +59,8 @@ pub struct BorderLine {
     pub vertical: bool,
     /// Its colour, or `None` for the default text colour.
     pub color: Option<Rgba>,
+    /// The box whose border it is: a table, or its caption.
+    pub owner: BoxId,
 }
 
 /// A rectangle, in CSS pixels from the top left of the page.
@@ -140,7 +144,11 @@ impl PageLayout {
         let mut stack = vec![(root, 0)];
         while let Some((id, depth)) = stack.pop() {
             let layout_box = self.tree.get(id);
-            if !layout_box.kind.is_block_level() {
+            if !layout_box.kind.is_block_level() && layout_box.kind != BoxKind::Float {
+                // Floats can be inside inline boxes.
+                for &child in layout_box.children.iter().rev() {
+                    stack.push((child, depth));
+                }
                 continue;
             }
             let indent = "  ".repeat(depth);
@@ -228,6 +236,7 @@ pub fn layout(tree: BoxTree, width: f32) -> PageLayout {
         flex_depth: 0,
         absolute: Vec::new(),
         page_width: width,
+        floats: Vec::new(),
     };
     let height = match tree.root() {
         Some(root) => {
@@ -329,6 +338,9 @@ struct Flow<'a> {
     /// Absolutely positioned boxes waiting for their containing block to
     /// be laid out: see [`Flow::positioned`].
     absolute: Vec<Pending>,
+    /// The floats placed so far in the block formatting context being laid
+    /// out, which the lines after them wrap around.
+    floats: Vec<FloatArea>,
 }
 
 /// The used size of a length or percentage, given the containing block's
@@ -439,12 +451,36 @@ impl Flow<'_> {
         parent_text: TextStyle,
         parent_link: Option<usize>,
     ) -> f32 {
-        let mut style = self.tree.get(id).style.clone();
-        // A table is as wide as its columns need, if it can be.
         if self.is_table(id) {
-            style = self.table_style(id, style, containing);
+            return self.table_block(id, x, containing, y, parent_text, parent_link);
         }
-        self.block_styled(id, style, x, containing, y, parent_text, parent_link)
+        let tree = self.tree;
+        self.block_styled(
+            id,
+            &tree.get(id).style,
+            x,
+            containing,
+            y,
+            parent_text,
+            parent_link,
+        )
+    }
+
+    /// As [`Flow::block`], for a table: it is as wide as its columns need,
+    /// if it can be. (A function of its own, as it copies the style, which
+    /// is big: `block` is called for every level of nesting, and a copy
+    /// there would take room on the stack at each level.)
+    fn table_block(
+        &mut self,
+        id: BoxId,
+        x: f32,
+        containing: f32,
+        y: f32,
+        parent_text: TextStyle,
+        parent_link: Option<usize>,
+    ) -> f32 {
+        let style = self.table_style(id, self.tree.get(id).style.clone(), containing);
+        self.block_styled(id, &style, x, containing, y, parent_text, parent_link)
     }
 
     /// As [`Flow::block`], but with `style` in place of the box's own,
@@ -453,7 +489,7 @@ impl Flow<'_> {
     fn block_styled(
         &mut self,
         id: BoxId,
-        style: ComputedStyle,
+        style: &ComputedStyle,
         x: f32,
         containing: f32,
         y: f32,
@@ -463,14 +499,14 @@ impl Flow<'_> {
         let layout_box = self.tree.get(id);
         // A link that is a block (or holds blocks) covers all the text in it.
         let link = layout_box.link.or(parent_link);
-        let widths = block_widths(&style, containing);
+        let widths = block_widths(style, containing);
         let border_x = x + widths.margin_left;
         let content_x = border_x + widths.padding_left;
         let padding_top = resolve(style.padding[0], containing);
         let padding_bottom = resolve(style.padding[2], containing);
         let padding_right = resolve(style.padding[1], containing);
         let content_y = y + padding_top;
-        let text = text_style(&style, &parent_text);
+        let text = text_style(style, &parent_text);
         let starts = Starts {
             lines: self.lines.len(),
             borders: self.borders.len(),
@@ -492,7 +528,20 @@ impl Flow<'_> {
             });
         }
 
+        // A box that lays out its content on its own holds its floats.
+        let outer_floats = self
+            .is_formatting_root(id, style)
+            .then(|| self.start_context());
         let mut content_height = self.content(id, content_x, widths.content, content_y, text, link);
+        if let Some(outer) = outer_floats {
+            content_height = self.end_context(outer, content_y, content_height);
+        }
+
+        // An empty box at its end that clears floats (`::after`, in a
+        // "clearfix") makes it as tall as the floats in it.
+        if let Some(clear) = self.clearance(style.clear_after) {
+            content_height = content_height.max(clear - content_y);
+        }
 
         // A list item whose marker found no line: if it is empty, the
         // marker gets a line of its own; otherwise (an item holding only a
@@ -520,7 +569,7 @@ impl Flow<'_> {
             text,
             link,
         };
-        self.positioned(id, &style, rect, content, starts);
+        self.positioned(id, style, rect, content, starts);
         height
     }
 
@@ -576,8 +625,14 @@ impl Flow<'_> {
             if !(index == 0 && top_through) {
                 pending = pending.join(self.collapsed_top(child, width));
             }
-            let child_y = cursor + pending.value();
-            let height = self.block(child, x, width, child_y, text, link);
+            let mut child_y = cursor + pending.value();
+            // Below the floats it clears.
+            // See https://www.w3.org/TR/CSS2/visuren.html#flow-control
+            if let Some(clear) = self.clearance(tree.get(child).style.clear) {
+                child_y = child_y.max(clear);
+            }
+            let (child_x, child_width, child_y) = self.beside_floats(child, x, width, child_y);
+            let height = self.block(child, child_x, child_width, child_y, text, link);
             if height == 0.0 && self.is_collapse_through(child) {
                 // An empty box: its margins collapse with those after it.
                 pending = pending.join(self.collapsed_bottom(child, width));
@@ -676,23 +731,44 @@ impl Flow<'_> {
             text: content,
             runs,
             inline_starts,
+            floats,
             ..
         } = collector;
 
-        let columns = ((width / CELL_WIDTH).floor() as usize).max(self.min_columns);
-        let ranges = line_ranges(&content, layout_box.style.white_space, columns);
-        if ranges.is_empty() {
-            return 0.0;
+        // Each line asks for its room, beside the floats there. The floats
+        // in the text are placed first, as the line they are in starts
+        // (or the line after, if they are in the middle of one).
+        let mut floats = floats.into_iter().peekable();
+        // The bottom of floats too wide to float, laid out as blocks.
+        let mut bottom = y;
+        let mut rooms: Vec<Room> = Vec::new();
+        let mut line_y = y;
+        let ranges = line_ranges(&content, layout_box.style.white_space, &mut |at| {
+            while let Some(float) = floats.next_if(|float| float.at <= at) {
+                if let Some(float_bottom) = self.float(float, x, width, line_y) {
+                    bottom = bottom.max(float_bottom);
+                }
+            }
+            let room = self.room(x, width, line_y);
+            rooms.push(room);
+            line_y += LINE_HEIGHT;
+            room.line_room()
+        });
+        // Those after the last line.
+        for float in floats {
+            if let Some(float_bottom) = self.float(float, x, width, line_y) {
+                bottom = bottom.max(float_bottom);
+            }
         }
 
         let mut line_y = y;
         let mut placed = Vec::new();
-        for (range, wraps) in ranges {
+        for ((range, wraps), room) in ranges.into_iter().zip(rooms) {
             let mut line_runs = runs_on_line(&content, &runs, range.clone());
             let used: usize = line_runs
                 .last()
                 .map_or(0, |(column, run)| column + display_width(&run.text));
-            let room = columns.saturating_sub(used);
+            let left_over = room.columns.saturating_sub(used);
             // `text-align` moves the line along by the room left over, or
             // (for `justify`) spreads it between the words. The last line
             // of a paragraph, and one before a forced break, is not
@@ -702,25 +778,25 @@ impl Flow<'_> {
                 TextAlign::Start => 0,
                 TextAlign::Justify => {
                     if wraps {
-                        spread = Spread::new(room, count_gaps(&content[range.clone()]));
+                        spread = Spread::new(left_over, count_gaps(&content[range.clone()]));
                         line_runs = spread.apply(line_runs);
                     }
                     0
                 }
-                TextAlign::End => room,
-                TextAlign::Center => room / 2,
+                TextAlign::End => left_over,
+                TextAlign::Center => left_over / 2,
             };
             let offset = offset as f32 * CELL_WIDTH;
             let text_runs: Vec<TextRun> = line_runs
                 .into_iter()
                 .map(|(column, run)| TextRun {
-                    x: x + offset + column as f32 * CELL_WIDTH,
+                    x: room.x + offset + column as f32 * CELL_WIDTH,
                     text: run.text.replace('\u{a0}', " "),
                     ..run
                 })
                 .collect();
-            self.line(id, x, width, line_y, text_runs);
-            placed.push((range, line_y, offset, spread));
+            self.line(id, room.x, room.width, line_y, text_runs);
+            placed.push((range, line_y, room.x + offset, spread));
             line_y += LINE_HEIGHT;
         }
 
@@ -735,14 +811,14 @@ impl Flow<'_> {
                 let column =
                     display_width(&expand_tabs(before)) + spread.extra_before(count_gaps(before));
                 self.rects[inline.index()] = Some(Rect {
-                    x: x + align + column as f32 * CELL_WIDTH,
+                    x: align + column as f32 * CELL_WIDTH,
                     y: *line_y,
                     width: 0.0,
                     height: LINE_HEIGHT,
                 });
             }
         }
-        line_y - y
+        (line_y - y).max(bottom - y)
     }
 
     /// Adds a line, with any list markers waiting for one.
@@ -830,6 +906,20 @@ struct InlineCollector {
     pending_space_style: (TextStyle, Option<usize>),
     /// Where each inline box's content starts in `text`.
     inline_starts: Vec<(BoxId, usize)>,
+    /// The floats in it, in order.
+    floats: Vec<InlineFloat>,
+}
+
+/// A float in inline content.
+#[derive(Debug, Clone, Copy)]
+struct InlineFloat {
+    /// Its box.
+    id: BoxId,
+    /// Where it is in the collected text.
+    at: usize,
+    /// The style of the text around it, and the link it is in.
+    text: TextStyle,
+    link: Option<usize>,
 }
 
 impl InlineCollector {
@@ -844,6 +934,7 @@ impl InlineCollector {
             pending_space: false,
             pending_space_style: (style, None),
             inline_starts: Vec::new(),
+            floats: Vec::new(),
         }
     }
 
@@ -873,6 +964,13 @@ impl InlineCollector {
                     self.add_box(tree, child, style, link);
                 }
             }
+            // Floats are laid out on their own, where they are in the text.
+            BoxKind::Float => self.floats.push(InlineFloat {
+                id,
+                at: self.text.len(),
+                text,
+                link,
+            }),
             // Block-level boxes are never inside inline content.
             BoxKind::Block | BoxKind::AnonymousBlock | BoxKind::Rule => {}
         }
@@ -955,9 +1053,14 @@ impl InlineCollector {
 }
 
 /// Where each line of a block's collected `text` is: it is split at line
-/// breaks (ignoring one at the very end), and each part is wrapped to
-/// `columns` unless `white-space` says not to.
-fn line_ranges(text: &str, white_space: WhiteSpace, columns: usize) -> Vec<(Range<usize>, bool)> {
+/// breaks (ignoring one at the very end), and each part is wrapped to the
+/// room `room` gives each line, unless `white-space` says not to. `room`
+/// is called once for each line, in order, with where the line starts.
+fn line_ranges(
+    text: &str,
+    white_space: WhiteSpace,
+    room: &mut dyn FnMut(usize) -> LineRoom,
+) -> Vec<(Range<usize>, bool)> {
     if text.is_empty() {
         return Vec::new();
     }
@@ -969,14 +1072,16 @@ fn line_ranges(text: &str, white_space: WhiteSpace, columns: usize) -> Vec<(Rang
         let part_range = start..start + part.len();
         start = part_range.end + 1;
         if !wraps {
+            room(part_range.start);
             ranges.push((part_range, false));
             continue;
         }
         // Collapsed text has single spaces only, which `keep_spaces`
         // treats just the same, so it can always be on.
-        let wrapped = wrap_ranges(part, columns, true);
+        let wrapped = wrap_ranges_with(part, true, &mut |at| room(part_range.start + at));
         if wrapped.is_empty() {
             // An empty line, or one with only spaces.
+            room(part_range.start);
             ranges.push((part_range.start..part_range.start, false));
         }
         let count = wrapped.len();

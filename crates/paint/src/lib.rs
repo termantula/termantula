@@ -11,7 +11,9 @@ mod grid;
 use std::collections::HashMap;
 
 use dom::{Document, NodeId};
-use layout::{BoxId, BoxKind, CELL_WIDTH, LINE_HEIGHT, LineBox, PageLayout, Rect, TextStyle};
+use layout::{
+    BorderLine, BoxId, BoxKind, CELL_WIDTH, LINE_HEIGHT, LineBox, PageLayout, Rect, TextStyle,
+};
 use unicode_segmentation::UnicodeSegmentation;
 use url::Url;
 
@@ -159,7 +161,8 @@ pub fn paint(layout: &PageLayout, document: &Document, page_url: &Url) -> Displa
     for &(id, layer) in &ordered {
         let layout_box = tree.get(id);
         let color = layout_box.style.background_color;
-        if !layout_box.kind.is_block_level() || color.alpha == 0 || canvas.contains(&id) {
+        let is_block = layout_box.kind.is_block_level() || layout_box.kind == BoxKind::Float;
+        if !is_block || color.alpha == 0 || canvas.contains(&id) {
             continue;
         }
         if let Some(area) = layout.rect(id).and_then(|rect| top.area(rect))
@@ -193,8 +196,18 @@ pub fn paint(layout: &PageLayout, document: &Document, page_url: &Url) -> Displa
         }
     }
 
-    // Tables' lines.
-    items[0].extend(border_items(layout, top).into_iter().map(|item| vec![item]));
+    // Tables' lines, each in its table's layer.
+    for (layer, layer_items) in items.iter_mut().enumerate() {
+        let borders = layout
+            .borders
+            .iter()
+            .filter(|border| layer_of.get(border.owner.index()).copied().unwrap_or(0) == layer);
+        layer_items.extend(
+            border_items(borders, top)
+                .into_iter()
+                .map(|item| vec![item]),
+        );
+    }
 
     // The text.
     let columns = (layout.width / CELL_WIDTH).floor().max(0.0) as usize;
@@ -301,10 +314,10 @@ const BOX_CHARS: [char; 16] = [
 /// The text items that draw tables' lines. Each cell a line passes
 /// through gets the character for the ways lines go from it, so lines
 /// that meet make a corner or a junction.
-fn border_items(layout: &PageLayout, top: Top) -> Vec<Item> {
+fn border_items<'a>(borders: impl Iterator<Item = &'a BorderLine>, top: Top) -> Vec<Item> {
     // For each cell: the ways lines go, and the colour of the last line.
     let mut cells: HashMap<(usize, usize), (u8, Option<Rgba>)> = HashMap::new();
-    for border in &layout.borders {
+    for border in borders {
         let row = top.row(border.y);
         let column = snap_column(border.x);
         // Where its last cell is, snapped as its first is.
@@ -449,22 +462,31 @@ fn canvas_boxes(layout: &PageLayout, document: &Document) -> Vec<BoxId> {
     canvas
 }
 
+/// The layer the floats in the normal flow are drawn in, with what is in
+/// them: after the normal flow, as their backgrounds cover those of the
+/// blocks they are over.
+/// See https://www.w3.org/TR/CSS2/zindex.html (step 5)
+const FLOAT_LAYER: usize = 1;
+
 /// Every box of the page, in document order (parents before children),
-/// each with the layer it is drawn in: 0 for the normal flow, and a new one
-/// for each absolutely positioned box, with what is in it. (A box's
-/// positioned boxes come after its children.)
+/// each with the layer it is drawn in: 0 for the normal flow,
+/// [`FLOAT_LAYER`] for floats, and a new one for each absolutely
+/// positioned box, with what is in it. (A box's positioned boxes come after
+/// its children.)
 fn boxes_in_order(layout: &PageLayout) -> Vec<(BoxId, usize)> {
     /// Marks a positioned box, to get a new layer.
     const NEW: usize = usize::MAX;
     let tree = &layout.tree;
     let mut order = Vec::with_capacity(tree.len());
-    let mut layers = 0;
+    let mut layers = FLOAT_LAYER;
     // A stack rather than recursion, so deep trees cannot overflow it.
     let mut stack: Vec<(BoxId, usize)> = tree.root().into_iter().map(|id| (id, 0)).collect();
     while let Some((id, layer)) = stack.pop() {
         let layer = if layer == NEW {
             layers += 1;
             layers
+        } else if layer == 0 && tree.get(id).kind == BoxKind::Float {
+            FLOAT_LAYER
         } else {
             layer
         };
@@ -527,7 +549,7 @@ fn without_collisions(layers: Vec<Vec<Vec<Item>>>) -> Vec<Item> {
                     .get(&row)
                     .is_some_and(|cells| cells.get(cell).copied().unwrap_or(false))
             };
-            if layer > 0 && covered.iter().chain(&letters).any(is_written) {
+            if layer > FLOAT_LAYER && covered.iter().chain(&letters).any(is_written) {
                 continue;
             }
             for (row, cell) in letters {

@@ -3,34 +3,32 @@ source: tests/pages.rs
 expression: text
 input_file: tests/pages/real/wikipedia-tarantula.html
 ---
-[1]Jump to
-content
+[1]Jump to content
 
    Main menu   [2] Wikipedia The Free Encyclopedia
 
-   [3]
-   Search                               [4]Donate [5]Create account [6]Log in
+                             [3] Search [4]Donate [5]Create account [6]Log in
 
 
 
 
    Tarantula                                                     80 languages
    [7]Article  [8]Talk        [9]Read  [10]View source  [11]View history Tools
-   [12]Page semi-protected
-
-   From Wikipedia, the free encyclopedia
+   From Wikipedia, the free encyclopedia              [12]Page semi-protected
 
       This article is about the spider family, Theraphosidae. For the
       European tarantula wolf spider, see [13]Lycosa tarantula. For other
       uses, see [14]Tarantula (disambiguation).
       Not to be confused with [15]tarantella.
+
      ┌────────────────────────────────────────────────────────────────────────┐
      │                               Tarantula                                │
      │                            Temporal range:                             │
      │                           Cretaceous–present                           │
      │                     [16]PreꞒ[18]O[28][22]P  [25]K [27]N                │
      │                         [29]Tliltocatl vagans                          │
-     │       [30]Scientific classification [31]Edit this classification       │
+     │                     [30]Scientific classification                      │
+     │                                        [31]Edit this classification    │
      │Kingdom:                        [32]Animalia                            │
      │Phylum:                         [33]Arthropoda                          │
      │Subphylum:                      [34]Chelicerata                         │
@@ -58,8 +56,8 @@ content
    can cause irritation to the skin, and in extreme cases, cause damage to
    the [57]eyes.[58][4]
 
-   Overview
 
+   Overview
    Like all [59]arthropods, the tarantula is an [60]invertebrate that relies
    on an [61]exoskeleton for muscular support.[62][5] Like other
    [63]Arachnida, a tarantula's body comprises two main parts, the
@@ -80,23 +78,23 @@ content
    females greater in girth. The fang size of this tarantula reaches a
    maximum of 4 cm (1+1⁄2 in).[72][7]
 
-   ┌───────────────────────────────┐
-   │             [73]              │
-   │ Opening to a tarantula burrow │
-   └───────────────────────────────┘
+                                       [74]Theraphosa apophysis (the pinkfoot
+   ┌───────────────────────────────┐   goliath) was described 187 years after
+   │             [73]              │   the goliath birdeater, so its
+   │ Opening to a tarantula burrow │   characteristics are not as well
+   └───────────────────────────────┘   attested. [75]T. blondi is generally
+                                       thought to be the heaviest tarantula,
+                                       and [76]T. apophysis has the greatest
+   leg span. Two other species, [77]Lasiodora parahybana (the Brazilian
+   salmon birdeater) and [78]Lasiodora klugi, rival the size of the two
+   goliath spiders.
 
-
-   [74]Theraphosa apophysis (the pinkfoot goliath) was described 187 years
-   after the goliath birdeater, so its characteristics are not as well
-   attested. [75]T. blondi is generally thought to be the heaviest tarantula,
-   and [76]T. apophysis has the greatest leg span. Two other species,
-   [77]Lasiodora parahybana (the Brazilian salmon birdeater) and
-   [78]Lasiodora klugi, rival the size of the two goliath spiders.
 
    ┌──────────────────────────────────────┐
    │                 [79]                 │
    │ Tarantula at the mouth of its burrow │
    └──────────────────────────────────────┘
+
 
    Most species of North American tarantulas are brown. Elsewhere, species
    have been found that variously display cobalt blue ([80]Cyriopagopus
@@ -113,7 +111,6 @@ content
 
 
    Identification
-
    Tarantulas can be confused with other members of the order
    [91]Mygalomorphae, such as [92]trapdoor spiders, [93]funnel-web spiders
    and [94]purseweb spiders. They can also be confused with some members of
@@ -133,13 +130,14 @@ content
    Their lifespan is also longer than most spiders.[103][8]
 
          Comparison of the fangs between a tarantula and a 'true' spider
-                                     [104]
 
+                                     [104]
                              Fangs of the tarantula
                             [105]Lasiodora parahybana
                                    from below
 
                                      [106]
+
                               Fangs of the jumping
                               spider [107]Phidippus
                              johnsoni, frontal view
@@ -171,6 +169,7 @@ content
       │ [120]Aphonopelma mojave, a tarantula native to the Mojave Desert,   │
       │ searches for a burrow.                                              │
       └─────────────────────────────────────────────────────────────────────┘
+
 
    The name tarantula is also incorrectly applied to other large-bodied
    spiders, including the [121]purseweb spiders or [122]atypical tarantulas,
@@ -224,7 +223,6 @@ content
       meaning 'theraphosid without sound'
     * [161]Cardiopelma – Greek cardía ([162]καρδία) 'heart'; overall meaning
       'heart theraphosid' (referring to the heart-shaped female genitalia)
-
     * [163]Clavopelma – Latin [164]clavis 'club'; overall meaning
       'theraphosid with club-shaped hairs'
     * [165]Delopelma – Greek delós ([166]δηλόϛ) 'clear, obvious, visible,
@@ -232,14 +230,15 @@ content
       hair'
     * [167]Gosipelma – the element gosi- means 'desert', relating to the
       [168]Gosiute people; overall meaning 'desert theraphosid'
+
     * [169]Spelopelma – Greek spélaion ([170]σπήλαιον) 'cave'; overall
       meaning 'cave theraphosid'
-
    Distribution
+
       ┌─────────────────────────────────┐
       │ Tarantula striking at a cricket │
-      │                                 │
       └─────────────────────────────────┘
+
 
    Tarantulas of various species occur throughout the United States, Mexico,
    Central America, and throughout South America. Other species occur
@@ -247,8 +246,8 @@ content
    Islands in southern Japan), and all of Australia. In Europe, some species
    occur in Spain, Portugal, Turkey, southern Italy, and Cyprus.
 
-   Habits
 
+   Habits
    Some [172]genera of tarantulas hunt prey primarily in trees; others hunt
    on or near the ground. All tarantulas can produce [173]silk; while
    arboreal species typically reside in a silken "tube tent",
@@ -264,11 +263,12 @@ content
 
 
    Appendages
+
       ┌────────────────────────────────────────────┐
       │                   [183]                    │
       │ Subadult female [184]Poecilotheria regalis │
-      │                                            │
       └────────────────────────────────────────────┘
+
 
    The eight legs, the two chelicerae with their fangs, and the
    [185]pedipalps are attached to the [186]prosoma. The [187]chelicerae are
@@ -299,16 +299,18 @@ content
    genital opening. Silk for the sperm web of the tarantula is exuded from
    these special spinnerets.
 
+
       ┌──────────────────────────────────────────────────────────┐
       │                          [196]                           │
       │ Claws at the end of the leg of [197]Lasiodora parahybana │
       └──────────────────────────────────────────────────────────┘
 
+
       ┌───────────────────────────────────────────────────────────┐
       │                           [198]                           │
       │ A Brazilian tarantula in defensively threatening position │
-      │                                                           │
       └───────────────────────────────────────────────────────────┘
+
 
    A tarantula has four pairs of legs and two additional pairs of appendages.
    Each leg has seven segments, which from the prosoma out are: coxa,
@@ -340,16 +342,17 @@ content
    Internal anatomy
 
    Digestive system
-      ┌──────────────────────────┐
-      │          [201]           │
-      │ Tarantula food leftovers │
-      └──────────────────────────┘
+                                                 ┌──────────────────────────┐
+                                                 │          [201]           │
+                                                 │ Tarantula food leftovers │
+                                                 └──────────────────────────┘
 
 
       ┌────────────────────────────────────────────────┐
       │                     [202]                      │
       │ Eye ports seen in an [203]exuvia (molted skin) │
       └────────────────────────────────────────────────┘
+
 
    The tarantula's mouth is located under its [204]chelicerae on the lower
    front part of its [205]prosoma. The mouth is a short, straw-shaped opening
@@ -382,17 +385,14 @@ content
    wind direction, and possibly even sound. Tarantulas are also very
    responsive to the presence of certain chemicals such as [211]pheromones.
 
-      ┌────────────────────────────────┐
-      │             [212]              │
-      │ Close-up of a tarantula's eyes │
-      │                                │
-      └────────────────────────────────┘
-
-   The eyes are located above the chelicerae on the forward part of the
-   prosoma. They are small and are usually set in two rows of four. Most
-   tarantulas are not able to see much more than light, darkness, and motion.
-   Arboreal tarantulas generally have better vision compared to terrestrial
-   tarantulas.
+   The eyes are located above the
+   chelicerae on the forward part of the   ┌────────────────────────────────┐
+   prosoma. They are small and are         │             [212]              │
+   usually set in two rows of four. Most   │ Close-up of a tarantula's eyes │
+   tarantulas are not able to see much     └────────────────────────────────┘
+   more than light, darkness, and
+   motion. Arboreal tarantulas generally
+   have better vision compared to terrestrial tarantulas.
 
 
    Respiratory system
@@ -431,8 +431,8 @@ content
    [220]exoskeleton is breached, loss of hemolymph will kill the spider
    unless the wound is small enough that the hemolymph can dry and close it.
 
-   Predators
 
+   Predators
    Despite their large size, fearsome appearance, and reputation, tarantulas
    themselves are prey for many other animals. The most specialized of these
    predators are large members of the wasp family [221]Pompilidae such as the
@@ -461,6 +461,7 @@ content
    considered a delicacy in certain cultures (e.g. Venezuela[236][19] and
    Cambodia). They can be roasted over an open fire to remove the bristles
    (described further below) and then eaten.
+
 
       ┌───────────────────────────────────────────┐
       │                   [237]                   │
@@ -500,12 +501,14 @@ content
    bristles are usually found on the chelicerae. Stridulation seems to be
    more common in Old World species.
 
+
    Bites and urticating bristles
 
       ┌───────────────────────────────────────────────────┐
       │                       [246]                       │
       │ L. parahybana, [247]chelicerae of an adult female │
       └───────────────────────────────────────────────────┘
+
 
    All tarantulas are venomous. Although their [248]venom is not deadly to
    humans, some bites cause serious discomfort that might persist for several
@@ -582,7 +585,6 @@ content
 
 
    Sexual dimorphism
-
    Some tarantula species exhibit pronounced [287]sexual dimorphism. Males
    tend to be smaller (especially their abdomens, which can appear quite
    narrow) and may be dull in color when compared to their female
@@ -591,11 +593,13 @@ content
    to restrain the female's fangs during copulation. Males typically have
    longer legs than the females.
 
+
       ┌─────────────────────────────────────────────────────────────────────┐
       │                                [289]                                │
       │ Male California ebony tarantula ([290]Aphonopelma eutylenum)        │
       │ wandering near Exeter, CA                                           │
       └─────────────────────────────────────────────────────────────────────┘
+
 
    A juvenile male's sex can be determined by looking at a cast [291]exuvia
    for [292]epiandrous fusillae or [293]spermathecae. Females possess
@@ -613,21 +617,18 @@ content
 
 
    Life cycle
-      ┌─────────────────────┐
-      │        [303]        │
-      │ The molting process │
-      │                     │
-      └─────────────────────┘
-
-   Like other spiders, tarantulas have to shed their [304]exoskeleton
-   periodically as they grow, a process called [305]molting. A young
-   tarantula may do this several times a year as a part of the maturation
-   process, while full-grown specimens only molt once a year or less, or
-   sooner, to replace lost limbs or lost [306]urticating hairs. It is visibly
-   apparent that molting is imminent when the [307]exoskeleton takes on a
-   darker shade. If a tarantula previously used its urticating hairs, the
-   bald patch turns from a peach color to deep blue. The tarantula also stops
-   feeding and becomes more lethargic during this time.
+   Like other spiders, tarantulas have to shed
+   their [304]exoskeleton periodically as they        ┌─────────────────────┐
+   grow, a process called [305]molting. A young       │        [303]        │
+   tarantula may do this several times a year as a    │ The molting process │
+   part of the maturation process, while full-grown   └─────────────────────┘
+   specimens only molt once a year or less, or
+   sooner, to replace lost limbs or lost
+   [306]urticating hairs. It is visibly apparent that molting is imminent
+   when the [307]exoskeleton takes on a darker shade. If a tarantula
+   previously used its urticating hairs, the bald patch turns from a peach
+   color to deep blue. The tarantula also stops feeding and becomes more
+   lethargic during this time.
 
    While most Tarantulas species take between two and five years to reach
    sexual maturity, some species can take up to 10 years. Upon reaching
@@ -644,12 +645,13 @@ content
 
 
    Reproduction
+
       ┌─────────────────────────────────────────────────────────────────────┐
       │                                [312]                                │
       │ The molted skin of a juvenile [313]Phormictopus cancerides          │
       │ cancerides (second molting)                                         │
-      │                                                                     │
       └─────────────────────────────────────────────────────────────────────┘
+
 
    After reaching sexual maturity, a female tarantula normally mates and lays
    eggs once per year,[314][28][315][29] although they do not always do
@@ -681,8 +683,8 @@ content
    after hatching, where they live off the remains of their yolk sacs before
    dispersing.[[324]citation needed ][325][31]
 
-   Taxonomy
 
+   Taxonomy
    [326]Linnaeus placed all spiders in a single genus, Aranea. In 1802,
    [327]Charles Athanase Walckenaer separated mygalomorph spiders into a
    separate genus, Mygale, leaving all other spiders in [328]Aranea. However,
@@ -694,18 +696,18 @@ content
    later split the family into a number of genera, including
    Theraphosa.[335][32][336][33]
 
-   Subfamilies
 
+   Subfamilies
    A 2019 [337]phylogenomic study recognized 12 subfamilies, one
    (Ischnocolinae) known not to be [338]monophyletic.[339][34]
 
     * [340]Aviculariinae
     * [341]Eumenophorinae
+
     * [342]Harpactirinae
     * [343]Ischnocolinae
     * [344]Ornithoctoninae
     * [345]Poecilotheriinae
-
     * [346]Psalmopoeinae
     * [347]Schismatothelinae
     * [348]Selenocosmiinae
@@ -757,6 +759,7 @@ content
                                                       ┌────[368]Theraphosinae
 
 
+
    All the species that possess [369]urticating hairs and have been seen to
    use them in bombardment behavior are placed in the "bombardier clade",
    although not all species in the included subfamilies possess such hairs
@@ -768,13 +771,13 @@ content
 
    Other subfamilies that have been recognized include:[[374]citation
    needed ]
-
     * [375]Acanthopelminae – may be treated as synonymous with Ischnocolinae
     * [376]Selenogyrinae
     * [377]Spelopelminae – typically not accepted, Hemirrhagus being treated
       as Theraphosinae
 
    Genera
+
    As of January 2026, this family includes 187 genera and 1,193
    species:[378][1]
 
@@ -783,18 +786,17 @@ content
     * [381]Acanthopelma [382]F. O. Pickard-Cambridge, 1897 – Guyana
     * [383]Acanthoscurria [384]Ausserer, 1871 – South America, Lesser
       Antilles
-
     * [385]Acentropelma [386]Pocock, 1901 – Belize, Guatemala
     * [387]Aenigmarachne Schmidt, 2005 – Costa Rica, Colombia
     * [388]Agnostopelma Pérez-Miles & Weinmann, 2010 – Colombia
     * [389]Aguapanela Perafán & Cifuentes, 2015 – Colombia
     * [390]Amazonius Cifuentes & Bertani, 2022 – South America
     * [391]Annandaliella Hirst, 1909 – India
+
     * [392]Anoploscelus Pocock, 1897 – Eastern Africa
     * [393]Anqasha Sherwood & Gabriel, 2022 – Peru
     * [394]Antikuna Kaderka, Ferretti, West, Lüddecke & Hüsser, 2021 – Peru
     * [395]Antillena Bertani, Huff & Fukushima, 2017 – [396]Dominican Rep
-
     * [397]Aphonopelma Pocock, 1901 – North America
     * [398]Arboriticus Borges & Bertani, 2025 – Brazil
     * [399]Aspinochilus Müller, Fardiansah, Schneider, Wanke, von Wirth &
@@ -804,11 +806,11 @@ content
     * [402]Avicularia Lamarck, 1818 – Trinidad and Tobago, Panama, South
       America
     * [403]Bacillochilus Gallon, 2010 – Angola
+
     * [404]Batesiella Pocock, 1903 – Cameroon
     * [405]Bermejoa Gabriel, Sherwood & Pérez-Miles, 2023 – Bolivia, Peru
     * [406]Birupes Gabriel & Sherwood, 2019 – Malaysia
     * [407]Bistriopelma Kaderka, 2015 – Peru
-
     * [408]Bonnetina Vol, 2000 – Mexico, Mexicoa
     * [409]Brachionopus Pocock, 1897 – South Africa
     * [410]Brachypelma [411]Simon, 1891 – Mexico
@@ -816,12 +818,12 @@ content
     * [413]Cardiopelma Vol, 1999 – Unknown
     * [414]Caribena Fukushima & Bertani, 2017 – Cuba, [415]Martinique,
       Puerto Rico, US Virgin Islands
+
     * [416]Caribothele Sherwood, Gabriel, Peñaherrera-R., Rollard, Leguin &
       Privet, 2025 – Caribbean, US Virgin Islands
     * [417]Catanduba Yamamoto, Lucas & Brescovit, 2012 – Brazil
     * [418]Catumiri Guadanucci, 2004 – South America
     * [419]Ceratogyrus Pocock, 1897 – Africa
-
     * [420]Chaetopelma Ausserer, 1871 – Cameroon, Egypt, Sudan, Western
       Asia, Cyprus, Greece
     * [421]Chilobrachys [422]Karsch, 1892 – Asia
@@ -829,6 +831,7 @@ content
     * [424]Chinchaysuyu Ferretti, Chaparro, Ochoa & West, 2023 – Peru
     * [425]Chromatopelma Schmidt, 1995 – Venezuela
     * [426]Cilantica Mirza, 2024 – India
+
     * [427]Citharacanthus Pocock, 1901 – Cuba, [428]Hispaniola, Belize,
       Guatemala, Mexico
     * [429]Citharognathus Pocock, 1895 – Malaysia
@@ -836,7 +839,6 @@ content
     * [432]Colombiarachne Sherwood, Gabriel, Peñaherrera-R.,
       Guerrero-Campoverde, León-E., Mora-Bolaños, Ríos-Tamayo &
       Cisneros-Heredia, 2025 – Colombia
-
     * [433]Coremiocnemis Simon, 1892 – Indonesia, Malaysia, Australia
     * [434]Cotztetlana Mendoza, 2012 – Mexico
     * [435]Crassicrus Reichling & West, 1996 – Belize, Guatemala, Mexico
@@ -844,12 +846,12 @@ content
     * [437]Crypticarachne Peñaherrera-R., Sherwood, Gabriel, León-E.,
       Rollard, Leguin, Brescovit & Lucas, 2025 – Ecuador
     * [438]Cubanana Ortiz, 2008 – Cuba
+
     * [439]Cyclosternum Ausserer, 1871 – Costa Rica, Panama, Mexico, South
       America
     * [440]Cymbiapophysa Gabriel & Sherwood, 2020 – Colombia, Ecuador, Peru
     * [441]Cyriocosmus Simon, 1903 – Trinidad and Tobago, South America
     * [442]Cyriopagopus Simon, 1887 – Asia
-
     * [443]Cyrtogrammomma Pocock, 1895 – Brazil, Guyana
     * [444]Cyrtopholis Simon, 1892 – North America, Antigua, Barthelemy, St,
       Thomas
@@ -858,37 +860,37 @@ content
       Leguin, Brescovit & Lucas, 2025 – Brazil
     * [447]Dolichothele [448]Mello-Leitão, 1923 – Bolivia, Brazil
     * [449]Dugesiella Pocock, 1901 – Mexico
+
     * [450]Encantarana Sherwood, Gabriel, Peñaherrera-R., Rollard, Leguin &
       Privet, 2025 – Puerto Rico
     * [451]Encyocratella [452]Strand, 1907 – Tanzania
     * [453]Encyocrates Simon, 1892 – Madagascar
     * [454]Ephebopus Simon, 1892 – South America
-
     * [455]Euathlus Ausserer, 1875 – Argentina, Chile, Peru
     * [456]Eucratoscelus Pocock, 1898 – Kenya, Tanzania
     * [457]Eumenophorus Pocock, 1897 – Sierra Leone
     * [458]Eupalaestrus Pocock, 1901 – South America
     * [459]Euphrictus Hirst, 1908 – Cameroon, DR Congo
     * [460]Euthycaelus Simon, 1889 – Panama, Colombia, Peru, Venezuela
+
     * [461]Ewok Peñaherrera-R., Sherwood, Gabriel, León-E., Rollard, Leguin,
       Brescovit & Lucas, 2025 – Peru
     * [462]Grammostola Simon, 1892 – South America
     * [463]Guyruita Guadanucci, Lucas, Indicatti & Yamamoto, 2007 – Brazil,
       [464]French Guiana
     * [465]Hapalopus Ausserer, 1875 – Panama, Colombia, Ecuador, Venezuela
-
     * [466]Hapalotremus Simon, 1903 – Argentina, Bolivia, Peru
     * [467]Haploclastus Simon, 1892 – India
     * [468]Haplocosmia Schmidt & von Wirth, 1996 – China, Nepal, Himalayas
     * [469]Harpactira Ausserer, 1871 – Namibia, South Africa
     * [470]Harpactirella [471]Purcell, 1902 – South Africa
     * [472]Hemirrhagus Simon, 1903 – Mexico
+
     * [473]Heterophrictus Pocock, 1900 – India
     * [474]Heteroscodra Pocock, 1900 – Cameroon, Congo, Gabon, West
     * [475]Heterothele Karsch, 1879 – Central Africa, Tanzania, Nigeria
     * [476]Holothele Karsch, 1879 – Trinidad and Tobago, Panama, South
       America
-
     * [477]Homoeomma Ausserer, 1871 – South America
     * [478]Hysterocrates Simon, 1892 – Africa, Rep
     * [479]Idiothele [480]Hewitt, 1919 – Mozambique, Southern Africa
@@ -896,11 +898,11 @@ content
     * [482]Ischnocolus Ausserer, 1871 – Africa, Western Asia, Italy, Spain,
       Brazil, Saudia Arabia, Tunesia
     * [483]Isiboroa Gabriel, Sherwood & Pérez-Miles, 2023 – Bolivia, Peru
+
     * [484]Jambu Miglio, Perafán & Pérez-Miles, 2024 – Brazil, Guyana
     * [485]Kankuamo Perafán, Galvis & Pérez-Miles, 2016 – Colombia
     * [486]Kochiana Fukushima, Nagahama & Bertani, 2008 – Brazil
     * [487]Lampropelma Simon, 1892 – Indonesia, Malaysia
-
     * [488]Lasiocyano Galleti-Lima, Hamilton, Borges & Guadanucci, 2023 –
       Brazil
     * [489]Lasiodora [490]C. L. Koch, 1850 – Brazil
@@ -908,24 +910,24 @@ content
     * [492]Longilyra Gabriel, 2014 – El Salvador
     * [493]Loxomphalia Simon, 1889 – Tanzania
     * [494]Loxoptygus Simon, 1903 – Ethiopia
+
     * [495]Luphocemus Denis, 1960- Morocco
     * [496]Lyrognathus Pocock, 1895 – Indonesia, Malaysia, India, Borneo
     * [497]Magnacarina Mendoza, Locht, Kaderka, Medina & Pérez-Miles, 2016 –
       Mexico
     * [498]Magnacrus Hoang, Yu, Wendt, West & von Wirth, 2025 – China?
       Vietnam
-
     * [499]Mascaraneus Gallon, 2005 – Mauritius
     * [500]Megaphobema Pocock, 1901 – South America
     * [501]Melognathus Chamberlin, 1917 – Philippines
     * [502]Metriopelma Becker, 1878 – Mexico
     * [503]Miaschistopus Pocock, 1897 – Venezuela
     * [504]Monocentropus Pocock, 1897 – Madagascar, Yemen
+
     * [505]Munduruku Miglio, Bonaldo & Pérez-MIles, 2013 – Brazil
     * [506]Murphyarachne Sherwood & Gabriel, 2022 – Peru
     * [507]Mygalarachne Ausserer, 1871 – Honduras
     * [508]Myostola Simon, 1903 – Cameroon, Gabon
-
     * [509]Neischnocolus Petrunkevitch, 1925 – Costa Rica, Panama, South
       America
     * [510]Neoheterophrictus Siliwal & [511]Raven, 2012 – India
@@ -934,13 +936,13 @@ content
     * [513]Neostenotarsus Pribik & Weinmann, 2004 – French Guiana, Guyana
     * [514]Nesiergus Simon, 1903 – Seychelles
     * [515]Nesipelma Schmidt & Kovařík, 1996 – [516]Nevis, [517]St. Kitts
+
     * [518]Nhandu Lucas, 1983 – Brazil, Paraguay
     * [519]Notahapalopus Sherwood, Gabriel, Peñaherrera-R., Osorio,
       Benavides, Hörweg, Brescovit & Lucas, 2024 – Bolivia, Brazil, French
       Guiana
     * [520]Omothymus [521]Thorell, 1891 – Southeast Asia
     * [522]Ornithoctonus Pocock, 1892 – Myanmar, Thailand
-
     * [523]Orphnaecus Simon, 1892 – Philippines
     * [524]Ozopactus Simon, 1889 – Venezuela
     * [525]Pachistopelma Pocock, 1901 – Brazil
@@ -948,6 +950,7 @@ content
     * [527]Parvicarina Galleti-Lima, Hamilton, Borges & Guadanucci, 2023 –
       Brazil
     * [528]Pelinobius Karsch, 1885 – Kenya, Tanzania
+
     * [529]Phlogiellus Pocock, 1897 – Asia, Papua New Guinea, Solomon
       Islands, Borneo
     * [530]Phlogiodes Pocock, 1899 – India
@@ -955,18 +958,17 @@ content
       Guinea-Bissau, Central African Rep, West Africa, West
     * [532]Phormictopus Pocock, 1901 – Cuba, Hispaniola, United States,
       Argentina, Brazil, Caribbean to Brazil, probably Hispaniola
-
     * [533]Phormingochilus Pocock, 1895 – Indonesia, Malaysia, Borneo
     * [534]Phrixotrichus Simon, 1889 – Argentina, Chile
     * [535]Plesiopelma Pocock, 1901 – South America
     * [536]Plesiophrictus Pocock, 1899 – India, Sri Lanka
     * [537]Poecilotheria Simon, 1885 – India, Sri Lanka
     * [538]Psalistops Simon, 1889 – Colombia, Venezuela
+
     * [539]Psalmopoeus Pocock, 1895 – North America, South America
     * [540]Psednocnemis West, Nunn & Hogg, 2012 – Indonesia, Malaysia
     * [541]Pseudhapalopus Strand, 1907 – Bolivia
     * [542]Pseudoschizopelma Smith, 1995 – Mexico
-
     * [543]Pterinochilus Pocock, 1897 – Africa
     * [544]Pterinopelma Pocock, 1901 – Argentina, Brazil
     * [545]Pululahua Dupérré & Tapia, 2025 – Ecuador
@@ -974,12 +976,12 @@ content
     * [547]Reversopelma Schmidt, 2001 – Ecuador, Peru
     * [548]Romopelma Peñaherrera-R., Pinos-Sanchez, Guerrero-Campoverde,
       León-E. & Cisneros-Heredia, 2024 – Ecuador
+
     * [549]Sahydroaraneus Mirza & Sanap, 2014 – India
     * [550]Sandinista Longhorn & Gabriel, 2019 – Costa Rica, Nicaragua
     * [551]Satyrex Zamani & von Wirth, 2025 – Somalia, Oman, Saudi Arabia,
       Yemen
     * [552]Schismatothele Karsch, 1879 – Trinidad and Tobago, South America
-
     * [553]Schizopelma F. O. Pickard-Cambridge, 1897 – Mexico
     * [554]Scopelobates Simon, 1903 – Dominican Republic
     * [555]Selenobrachys Schmidt, 1999 – Philippines
@@ -987,11 +989,11 @@ content
       Papua New Guinea
     * [558]Selenogyrus Pocock, 1897 – Guinea, Ivory Coast, Sierra Leone
     * [559]Selenotholus Hogg, 1902 – Australia
+
     * [560]Selenotypus Pocock, 1895 – Australia
     * [561]Sericopelma Ausserer, 1875 – Costa Rica, Panama, Mexico, Brazil
     * [562]Sickius Soares & Camargo, 1948 – Brazil
     * [563]Sphaerobothria Karsch, 1879 – Costa Rica, Panama
-
     * [564]Spinosatibiapalpus Gabriel & Sherwood, 2020 – [565]Trinidad,
       Trinidad and Tobago, Panama, Colombia, Peru
     * [566]Stichoplastoris Rudloff, 1997 – Central America
@@ -1002,13 +1004,13 @@ content
       Ecuador
     * [570]Tapinauchenius Ausserer, 1871 – St. Vincent, Trinidad and Tobago,
       Panama, South America, Lesser Antilles
+
     * [571]Tekoapora Galleti-Lima, Hamilton, Borges & Guadanucci, 2023 –
       Brazil
     * [572]Thalerommata Ausserer, 1875 – Bahamas, Cuba, Jamaica, South
       America
     * [573]Theraphosa [574]Walckenaer, 1805 – South America
     * [575]Thrigmopoeus Pocock, 1899 – India
-
     * [576]Thrixopelma Schmidt, 1994 – Ecuador, Peru
     * [577]Tliltocatl Mendoza & Francke, 2020 – Belize, Costa Rica,
       Guatemala, Mexico
@@ -1017,26 +1019,26 @@ content
     * [580]Trichopelma Simon, 1888 – North America, Brazil, Venezuela, St.
       Vincent and the Grenadines, US Virgin Is
     * [581]Typhochlaena C. L. Koch, 1850 – Brazil
+
     * [582]Umbyquyra Gargiulo, Brescovit & Lucas, 2018 – Bolivia, Brazil
     * [583]Urupelma Kaderka, Lüddecke, Řezáč, Řezáčová & Hüsser, 2023 – Peru
     * [584]Vitalius Lucas, Silva & Bertani, 1993 – Argentina, Brazil
     * [585]Vitriemboli Peñaherrera-R., Ríos-Tamayo, Sherwood, Gabriel,
       Guerrero-Campoverde, León-E., Mora-Bolaños & Cisneros-Heredia, 2025 –
       Argentina, Bolivia
-
     * [586]Warmiru Peñaherrera-R., Sherwood, Gabriel, León-E., Rollard,
       Leguin, Brescovit & Lucas, 2025 – Ecuador, Peru
     * [587]Xenesthis Simon, 1891 – Colombia? Venezuela
     * [588]Yanomamius Bertani & Almeida, 2021 – Brazil, Venezuela
     * [589]Ybyrapora Fukushima & Bertani, 2017 – Brazil
-   Former genera:
 
+   Former genera:
     * Ami Pérez-Miles, 2008 → [590]Neischnocolus
     * Barropelma Chamberlin, 1940 → [591]Neischnocolus
     * [592]Eurypelmella Strand, 1907, [593]nomen dubium
+
     * Magulla Simon, 1892 → [594]Tmesiphantes
     * Melloleitaoina Gerschman & Schiapelli, 1960 → [595]Tmesiphantes
-
    Fossil record
 
    Fossils of [596]mygalomorph infraorder date back to the [597]Triassic
@@ -1044,8 +1046,8 @@ content
    [599]Protertheraphosa spinipes, found in [600]Burmese amber, which is
    dated to the mid and late [601]Cretaceous period.[602][36]
 
-   See also
 
+   See also
     * [603]Cultural depictions of spiders
     * [604]Guangxitoxin
     * [605]Spider bite
@@ -1053,6 +1055,7 @@ content
     * [607]Tarantula Fest
 
    References
+
       1. [608] [609] [610]"Family Theraphosidae Thorell, 1869". World Spider
          Catalog. [611]doi:[612]10.24436/2. Retrieved 22 January 2026.
       2. [613] Shultz, Stanley; Shultz, Marguerite (2009). The Tarantula
@@ -1060,7 +1063,6 @@ content
          [614]ISBN [615]978-0-7641-3885-0.
       3. [616] [617]"Families", World Spider Catalog, Natural History Museum
          Bern, retrieved 23 January 2026
-
       4. [618] [619] Blaikie, Andrew J; John Ellis; Roshini Sanders;
          Caroline J. MacEwen (24 May 1997). [620]"Eye disease associated
          with handling pet tarantulas: three case reports". [621]BMJ. 314
@@ -1083,6 +1085,7 @@ content
          Fauna Facts". Retrieved 15 July 2022.
       9. [641] [642] Fabre, Jean-Henri; Translated by Alexander Teixeira de
          Mattos (1916) [643]The Life of the spider, Dodd, Mead, New York.
+
      10. [644] [645]"Taranto". lifeinitaly. [646]Archived from the original
          on 4 September 2015. Retrieved 29 August 2015.
      11. [647] [648] [649] [650] [651] Estrada-Alvarez, Julio C. & Cameron,
@@ -1094,7 +1097,6 @@ content
          [655]doi:[656]10.5962/bhl.title.39561.
      13. [657] Foelix, Rainer F. (1992). Biologie der Spinnen (in German).
          Stuttgart: Georg Thieme. p. 17. [658]ISBN [659]3-13-575802-8.
-
      14. [660] Schmerler, Johann Adam (1794). [661]Lateinisch-deutsches und
          deutsch lateinisches Wörterbuch 3. Aufl, Volume 2 (in German and
          Latin). Erlangen: J.J. Palm. p. 2402. [662]OCLC [663]669374426.
@@ -1114,6 +1116,7 @@ content
      19. [677] Murton, Willow. [678]"Tarantula kebab anyone?". BBC Food
          Blog, with video from [679]Human Planet. BBC. [680]Archived from
          the original on 6 December 2011. Retrieved 7 December 2011.
+
      20. [681] Cooke, J.A.L.; Roth, V.D.; Miller, F.H. (1972). "The
          urticating hairs of theraphosid spiders". American Museum
          Novitates: 2498. [682]hdl:[683]2246/2705.
@@ -1125,7 +1128,6 @@ content
          eye[[691]dead link] NBC News/LiveScience
      23. [692] [693]Huntsman Spiders [694]Archived 12 July 2009 at the
          [695]Wayback Machine at The Australian Wonder Book of Knowledge
-
      24. [696] [697]Bertani, R.; Fukushima, C.S.; Júnior, P.I.S. (2008).
          [698]"Mating behavior of Sickius longibulbi (Araneae,
          Theraphosidae, Ischnocolinae), a spider that lacks spermathecae"
@@ -1153,6 +1155,7 @@ content
      29. [721] Punzo, Fred (2007). Spiders: Biology, Ecology, Natural
          History, and Behaviour. Brill. p. 182.
          [722]ISBN [723]978-90-04-15664-7.
+
      30. [724] Punzo, Fred (1999). "Aspects of the natural history and
          behavioural ecology of the tarantula spider Aphonopelma hentzi
          (Girard, 1854) (Orthognatha, Theraphosidae)". Bulletin of the
@@ -1165,7 +1168,6 @@ content
          Upsaliensis, Series 3, 7: 1–108
      33. [729] Thorell, T. (1870), "On European spiders", Nova Acta Regiae
          Societatis Scientiarum Upsaliensis, Series 3, 7: 109–242
-
      34. [730] [731] [732] Foley, Saoirse; Lüddecke, Tim; Cheng, Dong-Qiang;
          Krehenwinkel, Henrik; Künzel, Sven; Longhorn, Stuart J.; Wendt,
          Ingo; von Wirth, Volker; Tänzler, Rene; Vences, Miguel & Piel,
@@ -1187,13 +1189,13 @@ content
          Retrieved 28 March 2024. pp. 43–45.
 
    Further reading
+
     * S. B. Reichling & R. C. West (1996). [746]"A new genus and species of
       theraphosid spider from Belize (Araneae, Theraphosidae)" (PDF).
       Journal of Arachnology. 24: 254–261.
     * [747]Raven R. R. (2005). [748]"A new tarantula species from northern
       Australia (Araneae, Theraphosidae)" (PDF). [749]Zootaxa. 1004: 15–28.
       [750]doi:[751]10.11646/zootaxa.1004.1.2.
-
    External links
 
     * [752]Citizen science observations for Tarantula at [753]iNaturalist
@@ -1201,17 +1203,16 @@ content
     * [755]Listing of all currently named Theraphosidae
     * NMSU Entomology Plant Pathology & Weed Science. [756]"The Spiders of
       the Arid Southwest". Retrieved 15 July 2013.
-                        English
-                        [758]Wikisource
-                        has original
-       [757]Wikisourc   text related to
-           e logo       this article:
-                         [759]The Life
-                         of the Spider
 
+                                                                  English
+                                                                  [758]Wikisource
+                                                 [757]Wikisourc   has original
+                                                     e logo       text related to
+                                                                  this article:
+                                                                   [759]The Life
+                                                                   of the Spider
 
-     [760]v[761]t[762]e
-                         Extant [763]Araneae families
+     [760]v[761]t[762]e        Extant [763]Araneae families
    ─────────────────────────────────────────────────────────────────────────
            Kingdom: [764]Animalia Phylum: [765]Arthropoda Subphylum:
                     [766]Chelicerata Class: [767]Arachnida
@@ -1413,14 +1414,14 @@ content
               [956]Authority control databases [957]Edit this at
                                    Wikidata
    ─────────────────┬───────────────────────────────────────────────────────
-     International  │
-                    │ [958]GND
+     International  │ [958]GND
+                    │
    ─────────────────┼───────────────────────────────────────────────────────
-          National  │
-                    │ [959]Czech Republic[960]Latvia[961]Israel
+          National  │ [959]Czech Republic[960]Latvia[961]Israel
+                    │
    ─────────────────┼───────────────────────────────────────────────────────
-             Other  │
-                    │ [962]Yale LUX
+             Other  │ [962]Yale LUX
+                    │
 
 
     [963]Categories: [964]Extant Miocene first appearances[965]Tarantulas
@@ -1430,36 +1431,21 @@ content
 
    This page was last edited on 20 November 2026, at 15:51 (UTC). Page was
    rendered with [966]Parsoid.
-
    Text is available under the [967]Creative Commons Attribution-ShareAlike
    4.0 License; additional terms may apply. By using this site, you agree to
    the [968]Terms of Use and [969]Privacy Policy. Wikipedia® is a registered
    trademark of the [970]Wikimedia Foundation, Inc., a non-profit
    organization.
 
- * [971]Privacy policy
+ * [971]Privacy policy* [972]About Wikipedia* [973]Disclaimers
 
- * [972]About Wikipedia
+ * [974]Contact Wikipedia* [975]Legal & safety contacts
 
- * [973]Disclaimers
+ * [976]Code of Conduct* [977]Developers* [978]Statistics
 
- * [974]Contact Wikipedia
+ * [979]Cookie statement* [980]Mobile view
 
- * [975]Legal & safety contacts
-
- * [976]Code of Conduct
-
- * [977]Developers
-
- * [978]Statistics
-
- * [979]Cookie statement
-
- * [980]Mobile view
-
-  *                                                 [981]Wikimedia Foundation
-
-  *                                                 [982]Powered by MediaWiki
+  * [981]Wikimedia Foundatio* [982]Powered by MediaWiki
 
 References
 

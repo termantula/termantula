@@ -449,7 +449,14 @@ impl Flow<'_> {
             }
             sizes
         } else {
-            inline_sizes(tree, id)
+            let (mut sizes, floats) = inline_sizes(tree, id);
+            // Floats go beside the text, if there is room.
+            for float in floats {
+                let float_sizes = self.outer_sizes(float);
+                sizes.min = sizes.min.max(float_sizes.min);
+                sizes.max += float_sizes.max;
+            }
+            sizes
         };
         self.sizes[id.index()] = Some(sizes);
         sizes
@@ -558,6 +565,11 @@ impl Flow<'_> {
     ) -> f32 {
         let tree = self.tree;
         let grid = Grid::new(tree, id);
+        // Its lines are drawn in whole rows, and its text is rounded to the
+        // nearest row: from a whole row, they line up wherever the table
+        // is.
+        let start = y;
+        let y = (y / LINE_HEIGHT).round() * LINE_HEIGHT;
         let mut cursor = y;
         let (top_captions, bottom_captions): (Vec<BoxId>, Vec<BoxId>) = grid
             .captions
@@ -785,6 +797,7 @@ impl Flow<'_> {
                             length: (last + 1).saturating_sub(first) as f32 * CELL_WIDTH,
                             vertical: false,
                             color,
+                            owner: id,
                         })
                     } else {
                         let column = if side == 3 { left } else { right };
@@ -794,6 +807,7 @@ impl Flow<'_> {
                             length: last - first + LINE_HEIGHT,
                             vertical: true,
                             color,
+                            owner: id,
                         })
                     };
                     borders.extend(line);
@@ -816,7 +830,7 @@ impl Flow<'_> {
             }
             self.borders = borders;
         }
-        cursor - y
+        cursor - start
     }
 
     /// Moves what is inside box `id` down by `down` pixels: the boxes in
@@ -868,6 +882,7 @@ impl Flow<'_> {
             length: width,
             vertical: false,
             color: style.border_color(side),
+            owner: id,
         };
         let down = |x: f32, side: usize| BorderLine {
             x,
@@ -875,6 +890,7 @@ impl Flow<'_> {
             length: height,
             vertical: true,
             color: style.border_color(side),
+            owner: id,
         };
         if top {
             self.borders.push(across(y, 0));
@@ -914,15 +930,35 @@ impl Flow<'_> {
             [top, bottom].map(|padding| (padding / LINE_HEIGHT).round() * LINE_HEIGHT);
         let content_width = (width - left - right).max(0.0);
         let text = text_style(style, &parent_text);
-        let content_height = if layout_box
+        let has_blocks = layout_box
             .children
             .iter()
-            .any(|&child| tree.get(child).kind.is_block_level())
-        {
+            .any(|&child| tree.get(child).kind.is_block_level());
+        let (first_line, first_border) = (self.lines.len(), self.borders.len());
+        // A cell holds the floats in it.
+        let outer = self.start_context();
+        let content_height = if has_blocks {
             self.block_children(id, x + left, content_width, y + top, text, link)
         } else {
             self.inline_content(id, x + left, content_width, y + top, text, link)
         };
+        let content_height = self.end_context(outer, y + top, content_height);
+        // Its text goes on whole rows from its top, as the table's lines
+        // do, so they line up: halfway (as below a paragraph's margin) goes
+        // up.
+        if let Some(line) = self.lines.get(first_line) {
+            let below = line.rect.y - (y + top);
+            let off = below - (below / LINE_HEIGHT).floor() * LINE_HEIGHT;
+            let shift = if off <= LINE_HEIGHT / 2.0 {
+                -off
+            } else {
+                LINE_HEIGHT - off
+            };
+            if shift != 0.0 {
+                let (lines, borders) = (self.lines.len(), self.borders.len());
+                self.move_down(id, first_line..lines, first_border..borders, shift);
+            }
+        }
         let height = top + content_height + bottom;
         self.rects[id.index()] = Some(Rect {
             x,
@@ -934,8 +970,9 @@ impl Flow<'_> {
     }
 }
 
-/// The narrowest and widest the inline content (text) of box `id` can be.
-fn inline_sizes(tree: &BoxTree, id: BoxId) -> Sizes {
+/// The narrowest and widest the inline content (text) of box `id` can be,
+/// and the floats in it, which are not counted.
+fn inline_sizes(tree: &BoxTree, id: BoxId) -> (Sizes, Vec<BoxId>) {
     let layout_box = tree.get(id);
     let mut collector = InlineCollector::new(TextStyle::default());
     for &child in &layout_box.children {
@@ -952,7 +989,8 @@ fn inline_sizes(tree: &BoxTree, id: BoxId) -> Sizes {
     } else {
         max
     };
-    Sizes { min, max }
+    let floats = collector.floats.iter().map(|float| float.id).collect();
+    (Sizes { min, max }, floats)
 }
 
 #[cfg(test)]

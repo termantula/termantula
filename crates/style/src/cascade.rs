@@ -10,10 +10,10 @@ use crate::flex::FlexStyle;
 use crate::grid::GridStyle;
 
 use crate::{
-    BorderStyle, BoxSizing, CaptionSide, Color, CssWideKeyword, Declaration, Display, FontStyle,
-    FontWeight, LengthPercentage, LengthPercentageAuto, MEDIUM_BORDER, Position, Property, Rgba,
-    Rule, Specificity, Stylesheet, TRANSPARENT, TextAlign, TextDecorationLine, Value,
-    VerticalAlign, Viewport, Visibility, WhiteSpace, parse_declarations,
+    BorderStyle, BoxSizing, CaptionSide, Clear, Color, CssWideKeyword, Declaration, Display, Float,
+    FontStyle, FontWeight, LengthPercentage, LengthPercentageAuto, MEDIUM_BORDER, Overflow,
+    Position, Property, Rgba, Rule, Specificity, Stylesheet, TRANSPARENT, TextAlign,
+    TextDecorationLine, Value, VerticalAlign, Viewport, Visibility, WhiteSpace, parse_declarations,
 };
 
 /// The built-in stylesheet every page starts with.
@@ -74,6 +74,17 @@ pub struct ComputedStyle {
     /// `top`, `right`, `bottom` and `left`, in [`Side::ALL`](crate::Side::ALL)
     /// order: where a positioned box goes. Not inherited.
     pub inset: [LengthPercentageAuto; 4],
+    /// Which side the box floats to, if any. Not inherited.
+    pub float: Float,
+    /// Which floats the box goes below. Not inherited.
+    pub clear: Clear,
+    /// `overflow-x` and `overflow-y`. Not inherited.
+    pub overflow: [Overflow; 2],
+    /// The `clear` of the element's `::after` box, if it has one. Pages
+    /// put an empty box there that clears floats (a "clearfix"), so the
+    /// element grows to hold the floats in it. (`::after` boxes aren't
+    /// made yet, but this is what that one does.)
+    pub clear_after: Clear,
     /// Where a table cell's content goes in its row. Not inherited.
     pub vertical_align: VerticalAlign,
     /// Each border's style: top, right, bottom and left. Not inherited.
@@ -149,6 +160,10 @@ impl ComputedStyle {
         position: Position::Static,
         opacity: 1.0,
         inset: [LengthPercentageAuto::Auto; 4],
+        float: Float::None,
+        clear: Clear::None,
+        overflow: [Overflow::Visible; 2],
+        clear_after: Clear::None,
         vertical_align: VerticalAlign::Baseline,
         border_style: [BorderStyle::None; 4],
         border_width: [MEDIUM_BORDER; 4],
@@ -269,6 +284,19 @@ fn describe(style: &ComputedStyle) -> String {
     }
     if style.position != initial.position {
         parts.push(format!("position: {}", style.position.as_css()));
+    }
+    if style.float != initial.float {
+        parts.push(format!("float: {}", style.float.as_css()));
+    }
+    if style.clear != initial.clear {
+        parts.push(format!("clear: {}", style.clear.as_css()));
+    }
+    if style.clear_after != initial.clear_after {
+        parts.push(format!("::after clear: {}", style.clear_after.as_css()));
+    }
+    if style.overflow != initial.overflow {
+        let [x, y] = style.overflow;
+        parts.push(format!("overflow: {} {}", x.as_css(), y.as_css()));
     }
     if style.opacity != initial.opacity {
         parts.push(format!("opacity: {}", style.opacity));
@@ -422,6 +450,16 @@ pub fn compute_styles(document: &Document, author: &[Stylesheet], viewport: &Vie
         .flat_map(|(sheet, is_author)| sheet.rules.iter().map(move |rule| (rule, is_author)))
         .filter(|(rule, _)| rule.media_matches(viewport))
         .collect();
+    // Those for `::after` boxes.
+    let after_rules: Vec<(&Rule, bool)> = rules
+        .iter()
+        .copied()
+        .filter(|(rule, _)| {
+            rule.selectors
+                .iter()
+                .any(|selector| selector.pseudo_element.as_deref() == Some("after"))
+        })
+        .collect();
 
     // The root element's parent's style.
     let initial = ComputedStyle::INITIAL;
@@ -445,7 +483,7 @@ pub fn compute_styles(document: &Document, author: &[Stylesheet], viewport: &Vie
             .map(parse_declarations)
             .unwrap_or_default();
         let hints = crate::hints::hints(document, id);
-        let declarations = cascade(document, id, &rules, &hints, &style_attribute);
+        let declarations = cascade(document, id, &rules, &hints, &style_attribute, None);
 
         let declared: Vec<(&str, &str)> = declarations
             .iter()
@@ -472,6 +510,15 @@ pub fn compute_styles(document: &Document, author: &[Stylesheet], viewport: &Vie
             // The root element is always a block box.
             // See https://www.w3.org/TR/css-display-3/#transformations
             style.display = blockify(style.display);
+        }
+        if !after_rules.is_empty() {
+            let after = cascade(document, id, &after_rules, &[], &[], Some("after"));
+            if !after.is_empty() {
+                let after = compute(&after, &style, custom);
+                if after.display != Display::None {
+                    style.clear_after = after.clear;
+                }
+            }
         }
         if let Some(slot) = styles.get_mut(id.index()) {
             *slot = Some(style);
@@ -515,7 +562,8 @@ struct Precedence {
 /// `rules` are the rules that apply at this viewport, in order, each with
 /// whether it is the page's; `hints` holds the declarations its HTML
 /// attributes stand for, and `style_attribute` those of its `style`
-/// attribute.
+/// attribute. With `pseudo_element`, they are those for that
+/// pseudo-element of the element instead (`after` for `::after`).
 ///
 /// The `'a` says that the declarations returned are borrowed from the
 /// rules and the attribute's declarations passed in.
@@ -525,6 +573,7 @@ fn cascade<'a>(
     rules: &[(&'a Rule, bool)],
     hints: &'a [Declaration],
     style_attribute: &'a [Declaration],
+    pseudo_element: Option<&str>,
 ) -> Vec<&'a Declaration> {
     let mut found: Vec<(Precedence, &Declaration)> = hints
         .iter()
@@ -547,7 +596,10 @@ fn cascade<'a>(
         let Some(specificity) = rule
             .selectors
             .iter()
-            .filter(|selector| selector.matches(document, element))
+            .filter(|selector| match pseudo_element {
+                None => selector.matches(document, element),
+                Some(name) => selector.matches_pseudo_element(document, element, name),
+            })
             .map(|selector| selector.specificity())
             .max()
         else {
@@ -640,16 +692,25 @@ fn compute(
     // An absolutely positioned element a pixel wide is "visually hidden":
     // there for screen readers, cut down to nothing with `height`,
     // `overflow` and `clip`. Its text often says what an icon means, which
-    // we can't draw, so it is kept, in the normal flow.
+    // we can't draw, so it is kept, in the normal flow, as wide as it
+    // needs.
     if style.position.is_out_of_flow()
         && matches!(style.width, LengthPercentageAuto::Px(width) if width <= 1.0)
     {
         style.position = Position::Static;
+        style.width = LengthPercentageAuto::Auto;
     }
     // An absolutely positioned box is block-level, whatever its
     // `display`.
     // See https://www.w3.org/TR/CSS2/visuren.html#dis-pos-flo
-    if style.position.is_out_of_flow() && style.display != Display::Contents {
+    // An absolutely positioned box doesn't float, and a floated one is
+    // block-level too.
+    if style.position.is_out_of_flow() {
+        style.float = Float::None;
+    }
+    if (style.position.is_out_of_flow() || style.float != Float::None)
+        && style.display != Display::Contents
+    {
         style.display = blockify(style.display);
     }
     style
@@ -686,6 +747,11 @@ fn apply(style: &mut ComputedStyle, value: &Value, parent: &ComputedStyle) {
         Value::CaptionSide(side) => style.caption_side = *side,
         Value::Visibility(visibility) => style.visibility = *visibility,
         Value::Position(position) => style.position = *position,
+        Value::Float(float) => style.float = *float,
+        Value::Clear(clear) => style.clear = *clear,
+        Value::OverflowX(overflow) => style.overflow[0] = *overflow,
+        Value::OverflowY(overflow) => style.overflow[1] = *overflow,
+        Value::Overflows(overflow) => style.overflow = *overflow,
         Value::Opacity(opacity) => style.opacity = *opacity,
         Value::Inset(side, value) => style.inset[side.index()] = *value,
         Value::Insets(values) => style.inset = *values,
@@ -774,6 +840,11 @@ fn apply_keyword(
         Property::CaptionSide => style.caption_side = from.caption_side,
         Property::Visibility => style.visibility = from.visibility,
         Property::Position => style.position = from.position,
+        Property::Float => style.float = from.float,
+        Property::Clear => style.clear = from.clear,
+        Property::OverflowX => style.overflow[0] = from.overflow[0],
+        Property::OverflowY => style.overflow[1] = from.overflow[1],
+        Property::Overflows => style.overflow = from.overflow,
         Property::Opacity => style.opacity = from.opacity,
         Property::Inset(side) => style.inset[side.index()] = from.inset[side.index()],
         Property::Insets => style.inset = from.inset,
