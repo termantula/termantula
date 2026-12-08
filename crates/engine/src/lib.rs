@@ -15,7 +15,7 @@ use style::{StyleSource, Styles, Stylesheet};
 pub use dom::{ButtonKind, Control, NodeId};
 pub use form::{Submission, SubmitError};
 pub use net::{Client, Post};
-pub use net::{address_from_input, default_cookie_file};
+pub use net::{DEFAULT_SEARCH_URL, address_from_input, default_cookie_file};
 pub use style::Viewport;
 use url::Url;
 

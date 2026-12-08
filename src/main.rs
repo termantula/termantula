@@ -37,6 +37,13 @@ struct Args {
     #[arg(long, default_value_t = 80)]
     width: usize,
 
+    /// The search engine for text that isn't an address, here or in the
+    /// URL bar: a URL with `%s` where the query goes. Also read from the
+    /// TERMANTULA_SEARCH_URL variable. [default:
+    /// https://lite.duckduckgo.com/lite/?q=%s]
+    #[arg(long, value_name = "URL")]
+    search_url: Option<String>,
+
     /// Adjust page colours for a terminal with a light background. (By
     /// default it is assumed dark, unless the COLORFGBG variable says
     /// otherwise.)
@@ -50,9 +57,21 @@ fn main() -> anyhow::Result<()> {
     // Style the page for a standard 80x24 terminal, or as wide as --width
     // asks. (The viewer restyles it for the real terminal size.)
     let viewport = engine::viewport_for_cells(args.width, 24);
+    // Search with --search-url, else $TERMANTULA_SEARCH_URL, else
+    // DuckDuckGo.
+    let search_url = match args
+        .search_url
+        .or_else(|| std::env::var("TERMANTULA_SEARCH_URL").ok())
+    {
+        Some(url) if !url.contains("%s") => {
+            anyhow::bail!("the search URL must have %s where the query goes: {url}")
+        }
+        Some(url) => url,
+        None => engine::DEFAULT_SEARCH_URL.to_string(),
+    };
     // Like a browser's address bar, accept `example.com` for
-    // `https://example.com`.
-    let address = engine::address_from_input(&args.address);
+    // `https://example.com`, and search for anything that isn't an address.
+    let address = engine::address_from_input(&args.address, &search_url);
 
     // Open the full-screen viewer, unless asked for a dump, or the output is
     // going to a file or another program (`termantula <url> | less`): then
@@ -74,7 +93,11 @@ fn main() -> anyhow::Result<()> {
         } else {
             tui::Background::from_environment()
         };
-        return tui::run(page, client, warning, background).context("terminal error");
+        let settings = tui::Settings {
+            background,
+            search_url,
+        };
+        return tui::run(page, client, warning, settings).context("terminal error");
     }
 
     // A dump keeps cookies only while the page loads.

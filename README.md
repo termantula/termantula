@@ -20,6 +20,7 @@ cargo build
 cargo test
 cargo run -- https://example.com                 # open a page in the viewer
 cargo run -- example.com                         # the same: https:// is added
+cargo run -- "tarantula moulting"                # search DuckDuckGo Lite
 cargo run -- --dump https://example.com          # print a page as text
 cargo run -- --dump --width 60 page.html         # a local file, 60 columns wide
 cargo run -- --dump-dom https://example.com      # print the parsed tree
@@ -40,6 +41,12 @@ which only you can read; cookies that end when the browser closes are not
 saved. Delete the file to forget them all. `--dump` keeps cookies only while
 it loads the page, and never reads or writes the file.
 
+Searches use [DuckDuckGo Lite](https://lite.duckduckgo.com/lite/). To
+use another search engine, give its search URL with `%s` where the query
+goes, with `--search-url` or in the `TERMANTULA_SEARCH_URL` variable (for
+example `export TERMANTULA_SEARCH_URL='https://html.duckduckgo.com/html/?q=%s'`
+in your shell's startup file).
+
 In the viewer:
 
 | Keys | Action |
@@ -54,7 +61,7 @@ In the viewer:
 | `f` / `F` | Link hints: label the links on screen with letters (`s`, `a`, `d`, …, or two letters when there are many); type a label to follow its link (with `F`, in a new tab). Backspace takes back a letter, Esc cancels. |
 | `T` (or Shift-Enter, in terminals that report it) | Open the selected link in a new tab |
 | `H` or Backspace / `L` | Go back / forward (the last 10 pages stay in memory; older ones are loaded again) |
-| `o` / `O` | Open the URL bar, empty or holding the page's address. Type an address (`example.com`, a URL or a file path) and press Enter, or Esc to cancel. ←/→, Home/End (or Ctrl-A/Ctrl-E), Backspace, Delete and Ctrl-U edit it. |
+| `o` / `O` | Open the URL bar, empty or holding the page's address. Type an address (`example.com`, a URL or a file path) or something to search for and press Enter, or Esc to cancel. Text that isn't an address is searched for, as is anything after a `?` (`? example.com`). ←/→, Home/End (or Ctrl-A/Ctrl-E), Backspace, Delete and Ctrl-U edit it. |
 | `t` | Open the URL bar to load an address in a new tab |
 | `gt` / `gT` | Go to the next / previous tab. With two tabs or more, a tab bar on the top row shows each tab's title. |
 | `x` | Close the tab (not the last one) |

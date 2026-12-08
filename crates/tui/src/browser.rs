@@ -90,6 +90,9 @@ pub(crate) struct Browser {
     /// The terminal's size, in cells.
     width: u16,
     height: u16,
+    /// What text typed in the URL bar that isn't an address is searched
+    /// with: a URL with `%s` for the query.
+    search_url: String,
 }
 
 impl Browser {
@@ -113,6 +116,7 @@ impl Browser {
             message: None,
             width,
             height,
+            search_url: engine::DEFAULT_SEARCH_URL.to_string(),
         };
         browser.apply(outcome);
         browser
@@ -144,6 +148,12 @@ impl Browser {
             self.tab().loaded(kind, content)
         };
         self.apply(outcome);
+    }
+
+    /// Sets what text typed in the URL bar that isn't an address is
+    /// searched with: a URL with `%s` for the query.
+    pub(crate) fn set_search_url(&mut self, search_url: String) {
+        self.search_url = search_url;
     }
 
     /// Sets the status bar message, until the next key press.
@@ -276,7 +286,7 @@ impl Browser {
                     }
                     Purpose::Open { .. } if text.trim().is_empty() => Action::Continue,
                     Purpose::Open { new_tab } => Action::Load(Request {
-                        address: engine::address_from_input(&text),
+                        address: engine::address_from_input(&text, &self.search_url),
                         post: None,
                         kind: if new_tab {
                             LoadKind::NewTab
@@ -1051,6 +1061,33 @@ mod tests {
             })
         );
         assert!(screen(&viewer)[4].contains("tab/enter links"), "closed");
+    }
+
+    #[test]
+    fn text_in_the_url_bar_that_is_not_an_address_is_searched_for() {
+        let mut viewer = Browser::new(lines_page(2), 100, 5, Background::Dark);
+        press(&mut viewer, KeyCode::Char('o'));
+        type_text(&mut viewer, "tarantula moulting");
+        assert_eq!(
+            press(&mut viewer, KeyCode::Enter),
+            Action::Load(Request {
+                address: "https://lite.duckduckgo.com/lite/?q=tarantula+moulting".to_string(),
+                post: None,
+                kind: LoadKind::New
+            })
+        );
+
+        viewer.set_search_url("https://search.example/?q=%s".to_string());
+        press(&mut viewer, KeyCode::Char('t'));
+        type_text(&mut viewer, "spiders");
+        assert_eq!(
+            press(&mut viewer, KeyCode::Enter),
+            Action::Load(Request {
+                address: "https://search.example/?q=spiders".to_string(),
+                post: None,
+                kind: LoadKind::NewTab
+            })
+        );
     }
 
     #[test]

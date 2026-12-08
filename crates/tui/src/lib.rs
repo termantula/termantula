@@ -22,22 +22,33 @@ use ratatui::crossterm::event::{self, Event, KeyEventKind};
 
 use browser::{Action, Browser};
 
+/// How the viewer is set up.
+#[derive(Debug, Clone, PartialEq, Eq)]
+pub struct Settings {
+    /// The terminal's background, which page colours are adjusted to be
+    /// readable on.
+    pub background: Background,
+    /// What text typed in the URL bar that isn't an address is searched
+    /// with: a URL with `%s` where the query goes, such as
+    /// [`engine::DEFAULT_SEARCH_URL`].
+    pub search_url: String,
+}
+
 /// Shows `page` in a full-screen browser until the user quits. Links the
 /// user follows are loaded with `client`, which saves its cookies after
 /// each page, and shown in the same view. `message`, if any, is shown in
-/// the status bar to start with. Page colours are adjusted to be readable
-/// on `background`, the terminal's.
+/// the status bar to start with.
 pub fn run(
     page: Page,
     client: Client,
     message: Option<String>,
-    background: Background,
+    settings: Settings,
 ) -> io::Result<()> {
     // Switch the terminal to "raw mode" (keys arrive one at a time, not a
     // line at a time) and to the alternate screen (a blank screen that
     // disappears on exit, leaving the shell as it was).
     let mut terminal = ratatui::try_init()?;
-    let result = event_loop(&mut terminal, page, &client, message, background);
+    let result = event_loop(&mut terminal, page, &client, message, settings);
     // Put the terminal back the way it was, even if the loop failed.
     let restored = ratatui::try_restore();
     // Report the loop's error first, if there was one.
@@ -50,10 +61,11 @@ fn event_loop(
     page: Page,
     client: &Client,
     message: Option<String>,
-    background: Background,
+    settings: Settings,
 ) -> io::Result<()> {
     let size = terminal.size()?;
-    let mut browser = Browser::new(page, size.width, size.height, background);
+    let mut browser = Browser::new(page, size.width, size.height, settings.background);
+    browser.set_search_url(settings.search_url);
     if let Some(message) = message {
         browser.set_message(message);
     }

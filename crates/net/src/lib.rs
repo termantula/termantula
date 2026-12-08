@@ -230,19 +230,31 @@ pub fn fetch(address: &str) -> Result<Document, FetchError> {
     Client::new()?.fetch(address)
 }
 
-/// Turns an address as a person types it into one [`fetch`] understands,
-/// as a browser's address bar does:
+/// The search engine used for text typed in the address bar that is not
+/// an address: DuckDuckGo's light HTML version. `%s` stands for the query.
+pub const DEFAULT_SEARCH_URL: &str = "https://lite.duckduckgo.com/lite/?q=%s";
+
+/// Turns what a person types in a browser's address bar into an address
+/// [`fetch`] understands, or else a search:
 ///
 /// - a URL is kept as it is (`https://example.com`, `file:///tmp/a.html`),
 /// - so is the path of a file that exists (`tests/pages/basic.html`),
 /// - something that looks like a host name gets `https://` in front
 ///   (`example.com/page` becomes `https://example.com/page`), or `http://`
-///   for `localhost`, which rarely has a certificate.
+///   for `localhost`, which rarely has a certificate,
+/// - anything else, such as `tarantula moulting`, is searched for with
+///   `search_url` (see [`search_url`]). So is anything after a `?`, as in
+///   `? example.com`.
 ///
-/// Anything else is returned trimmed but otherwise unchanged, and fetching
-/// it reports why it failed.
-pub fn address_from_input(input: &str) -> String {
+/// Blank input gives an empty string.
+pub fn address_from_input(input: &str, search_url: &str) -> String {
     let input = input.trim();
+    if input.is_empty() {
+        return String::new();
+    }
+    if let Some(query) = input.strip_prefix('?') {
+        return self::search_url(search_url, query.trim());
+    }
     if let Ok(url) = Url::parse(input)
         && url.scheme().len() > 1
         && !is_host_and_port(input)
@@ -259,7 +271,15 @@ pub fn address_from_input(input: &str) -> String {
     if !input.contains(char::is_whitespace) && host.contains('.') {
         return format!("https://{input}");
     }
-    input.to_string()
+    self::search_url(search_url, input)
+}
+
+/// The address of a search for `query`: `template` with its `%s` replaced
+/// by the query, encoded as in a form (`tarantula moulting` becomes
+/// `tarantula+moulting`).
+pub fn search_url(template: &str, query: &str) -> String {
+    let query: String = url::form_urlencoded::byte_serialize(query.as_bytes()).collect();
+    template.replacen("%s", &query, 1)
 }
 
 /// Whether `input` starts with a host and a port, like `localhost:8080` or

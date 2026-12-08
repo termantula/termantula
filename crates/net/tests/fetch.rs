@@ -6,7 +6,7 @@ use std::net::TcpListener;
 use std::path::PathBuf;
 use std::thread;
 
-use termantula_net::{Client, FetchError, Post, fetch};
+use termantula_net::{Client, DEFAULT_SEARCH_URL, FetchError, Post, address_from_input, fetch};
 
 /// A file in this crate's `tests/data` folder.
 fn data_file(name: &str) -> PathBuf {
@@ -195,7 +195,7 @@ fn http_error_status_is_an_error() {
 
 #[test]
 fn typed_addresses_are_made_into_urls() {
-    use termantula_net::address_from_input as address;
+    let address = |input: &str| address_from_input(input, DEFAULT_SEARCH_URL);
     assert_eq!(address("https://example.com/a"), "https://example.com/a");
     assert_eq!(address("  example.com "), "https://example.com");
     assert_eq!(
@@ -214,9 +214,33 @@ fn typed_addresses_are_made_into_urls() {
     let file = data_file("hello.html");
     let path = file.to_str().expect("UTF-8 path");
     assert_eq!(address(path), path);
-    // Anything else is left for `fetch` to report.
-    assert_eq!(address("no such thing"), "no such thing");
-    assert_eq!(address("nosuchfile"), "nosuchfile");
+    assert_eq!(address("   "), "");
+}
+
+#[test]
+fn other_typed_text_is_searched_for() {
+    let address = |input: &str| address_from_input(input, DEFAULT_SEARCH_URL);
+    assert_eq!(
+        address("tarantula moulting"),
+        "https://lite.duckduckgo.com/lite/?q=tarantula+moulting"
+    );
+    assert_eq!(
+        address("tarantula"),
+        "https://lite.duckduckgo.com/lite/?q=tarantula"
+    );
+    assert_eq!(
+        address("what is 2+2? & why"),
+        "https://lite.duckduckgo.com/lite/?q=what+is+2%2B2%3F+%26+why"
+    );
+    assert_eq!(
+        address("? example.com"),
+        "https://lite.duckduckgo.com/lite/?q=example.com",
+        "? forces a search"
+    );
+    assert_eq!(
+        address_from_input("spiders", "https://search.example/?lang=en&query=%s"),
+        "https://search.example/?lang=en&query=spiders"
+    );
 }
 
 /// Starts a server that answers each of `requests` requests with what it
