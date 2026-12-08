@@ -147,6 +147,7 @@ impl Tab {
             Ok(Submission { url, post }) => Outcome::Load(Request {
                 address: url.to_string(),
                 post,
+                initiator: engine::Initiator::Page(self.url.clone()),
                 kind: LoadKind::New,
             }),
             Err(SubmitError::Required(node)) => {

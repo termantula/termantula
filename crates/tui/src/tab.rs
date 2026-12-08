@@ -71,6 +71,9 @@ pub(crate) struct Request {
     pub(crate) address: String,
     /// For a form sent with POST, what to send.
     pub(crate) post: Option<engine::Post>,
+    /// Who asked for it: you, or the page with the link or form. This
+    /// decides which `SameSite` cookies are sent.
+    pub(crate) initiator: engine::Initiator,
     pub(crate) kind: LoadKind,
 }
 
@@ -225,6 +228,7 @@ impl Tab {
             None => Outcome::Load(Request {
                 address: place.url.to_string(),
                 post: None,
+                initiator: engine::Initiator::User,
                 kind: LoadKind::History(target),
             }),
         }
@@ -527,6 +531,7 @@ impl Tab {
         Outcome::Load(Request {
             address: target.to_string(),
             post: None,
+            initiator: engine::Initiator::Page(self.url.clone()),
             kind: LoadKind::New,
         })
     }

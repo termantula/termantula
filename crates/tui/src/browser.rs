@@ -288,6 +288,7 @@ impl Browser {
                     Purpose::Open { new_tab } => Action::Load(Request {
                         address: engine::address_from_input(&text, &self.search_url),
                         post: None,
+                        initiator: engine::Initiator::User,
                         kind: if new_tab {
                             LoadKind::NewTab
                         } else {
@@ -365,10 +366,12 @@ impl Browser {
 
     /// `T`: opens the selected link in a new tab.
     fn open_link_in_new_tab(&mut self) -> Outcome {
+        let page = self.tab().url.clone();
         match self.tab().selected_link() {
             Ok(url) => Outcome::Load(Request {
                 address: url.to_string(),
                 post: None,
+                initiator: engine::Initiator::Page(page),
                 kind: LoadKind::NewTab,
             }),
             Err(message) => Outcome::Message(message),
@@ -945,6 +948,7 @@ mod tests {
             Action::Load(Request {
                 address: "https://example.com/one".to_string(),
                 post: None,
+                initiator: engine::Initiator::Page(url()),
                 kind: LoadKind::New
             })
         );
@@ -1057,6 +1061,7 @@ mod tests {
             Action::Load(Request {
                 address: "https://example.com/a".to_string(),
                 post: None,
+                initiator: engine::Initiator::User,
                 kind: LoadKind::New
             })
         );
@@ -1073,6 +1078,7 @@ mod tests {
             Action::Load(Request {
                 address: "https://lite.duckduckgo.com/lite/?q=tarantula+moulting".to_string(),
                 post: None,
+                initiator: engine::Initiator::User,
                 kind: LoadKind::New
             })
         );
@@ -1085,6 +1091,7 @@ mod tests {
             Action::Load(Request {
                 address: "https://search.example/?q=spiders".to_string(),
                 post: None,
+                initiator: engine::Initiator::User,
                 kind: LoadKind::NewTab
             })
         );
@@ -1102,6 +1109,7 @@ mod tests {
             Action::Load(Request {
                 address: "https://example.com/pags".to_string(),
                 post: None,
+                initiator: engine::Initiator::User,
                 kind: LoadKind::New
             })
         );
@@ -1153,6 +1161,7 @@ mod tests {
             Action::Load(Request {
                 address: "https://example.com".to_string(),
                 post: None,
+                initiator: engine::Initiator::User,
                 kind: LoadKind::NewTab
             })
         );
@@ -1244,6 +1253,7 @@ mod tests {
         let new_tab = Action::Load(Request {
             address: "https://example.com/one".to_string(),
             post: None,
+            initiator: engine::Initiator::Page(url()),
             kind: LoadKind::NewTab,
         });
         assert_eq!(press(&mut viewer, KeyCode::Char('T')), new_tab);
@@ -1295,6 +1305,7 @@ mod tests {
             Action::Load(Request {
                 address: "https://example.com/two".to_string(),
                 post: None,
+                initiator: engine::Initiator::Page(url()),
                 kind: LoadKind::New
             })
         );
@@ -1313,6 +1324,7 @@ mod tests {
             Action::Load(Request {
                 address: "https://example.com/one".to_string(),
                 post: None,
+                initiator: engine::Initiator::Page(url()),
                 kind: LoadKind::NewTab
             })
         );
@@ -1344,6 +1356,7 @@ mod tests {
             Action::Load(Request {
                 address: "https://example.com/19".to_string(),
                 post: None,
+                initiator: engine::Initiator::Page(url()),
                 kind: LoadKind::New
             })
         );
@@ -1654,6 +1667,7 @@ mod tests {
             Action::Load(Request {
                 address: "https://example.com/page?go=Send".to_string(),
                 post: None,
+                initiator: engine::Initiator::Page(url()),
                 kind: LoadKind::New,
             })
         );
@@ -1680,6 +1694,7 @@ mod tests {
                     body: b"user=me".to_vec(),
                     content_type: "application/x-www-form-urlencoded".to_string(),
                 }),
+                initiator: engine::Initiator::Page(url()),
                 kind: LoadKind::New,
             })
         );
@@ -1696,6 +1711,7 @@ mod tests {
             Action::Load(Request {
                 address: "https://example.com/find?q=tarantula".to_string(),
                 post: None,
+                initiator: engine::Initiator::Page(url()),
                 kind: LoadKind::New,
             })
         );

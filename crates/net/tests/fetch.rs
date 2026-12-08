@@ -6,7 +6,9 @@ use std::net::TcpListener;
 use std::path::PathBuf;
 use std::thread;
 
-use termantula_net::{Client, DEFAULT_SEARCH_URL, FetchError, Post, address_from_input, fetch};
+use termantula_net::{
+    Client, DEFAULT_SEARCH_URL, FetchError, Initiator, Post, address_from_input, fetch,
+};
 
 /// A file in this crate's `tests/data` folder.
 fn data_file(name: &str) -> PathBuf {
@@ -246,7 +248,9 @@ fn other_typed_text_is_searched_for() {
 /// Starts a server that answers each of `requests` requests with what it
 /// was sent: `METHOD /path`, the Content-Type and the body, one per line,
 /// then `Cookie: ...` if cookies were sent.
-/// A POST to `/redirect` is answered with a 303 redirect to `/after`.
+/// A POST to `/redirect` is answered with a 303 redirect to `/after`, and
+/// anything to `/redirect307` with a 307 to `/after`. `/login` sets a
+/// cookie, `session=abc`.
 fn serve_echo(requests: usize) -> String {
     let listener = TcpListener::bind("127.0.0.1:0").expect("bind test server");
     let base = format!("http://{}", listener.local_addr().expect("local addr"));
@@ -278,6 +282,10 @@ fn serve_echo(requests: usize) -> String {
             let path = words.next().unwrap_or_default().to_string();
             let reply = if method == "POST" && path == "/redirect" {
                 response(303, "Location: /after\r\n", b"")
+            } else if path == "/redirect307" {
+                response(307, "Location: /after\r\n", b"")
+            } else if path == "/login" {
+                response(200, "Set-Cookie: session=abc; Path=/\r\n", b"welcome")
             } else {
                 let mut echo = format!(
                     "{method} {path}\n{content_type}\n{}",
@@ -306,6 +314,7 @@ fn posts_a_body() {
                 body: b"q=spiders&n=8".to_vec(),
                 content_type: "application/x-www-form-urlencoded".to_string(),
             },
+            &Initiator::User,
         )
         .expect("post");
     assert_eq!(
@@ -327,6 +336,7 @@ fn a_redirect_after_a_post_is_fetched_with_get() {
                 body: b"a=1".to_vec(),
                 content_type: "application/x-www-form-urlencoded".to_string(),
             },
+            &Initiator::User,
         )
         .expect("post");
     assert!(
@@ -349,11 +359,89 @@ fn a_client_sends_back_the_cookies_it_was_given() {
     // Another server on the same host: cookies are per host, not per port.
     let echo = serve_echo(2);
     let client = Client::new().expect("client");
-    client.fetch(&format!("{login}/login")).expect("login");
-    let body = client.fetch(&format!("{echo}/page")).expect("echo").body;
+    client
+        .fetch(&format!("{login}/login"), &Initiator::User)
+        .expect("login");
+    let body = client
+        .fetch(&format!("{echo}/page"), &Initiator::User)
+        .expect("echo")
+        .body;
     assert!(body.contains("Cookie: session=abc"), "{body}");
 
     // A client of its own has no cookies.
     let body = fetch(&format!("{echo}/page")).expect("echo").body;
     assert!(!body.contains("Cookie"), "{body}");
+}
+
+/// Posts `a=1` to `url` with `client`, for `initiator`.
+fn post_form(client: &Client, url: &str, initiator: &Initiator) -> String {
+    let url = url::Url::parse(url).expect("URL");
+    let post = Post {
+        body: b"a=1".to_vec(),
+        content_type: "application/x-www-form-urlencoded".to_string(),
+    };
+    client.post(&url, &post, initiator).expect("post").body
+}
+
+#[test]
+fn another_site_s_form_does_not_get_your_cookies() {
+    let server = serve_echo(6);
+    let client = Client::new().expect("client");
+    client
+        .fetch(&format!("{server}/login"), &Initiator::User)
+        .expect("login");
+
+    let own_page = Initiator::Page(url::Url::parse(&format!("{server}/form")).expect("URL"));
+    let body = post_form(&client, &format!("{server}/buy"), &own_page);
+    assert!(body.contains("Cookie: session=abc"), "{body}");
+
+    // The cookie has no SameSite, so it is Lax: not sent with another
+    // site's POST (nor when a 307 sends the POST on), but sent with its
+    // links.
+    let other = Initiator::Page(url::Url::parse("https://evil.example/").expect("URL"));
+    let body = post_form(&client, &format!("{server}/buy"), &other);
+    assert!(body.starts_with("POST /buy"), "{body}");
+    assert!(!body.contains("Cookie"), "{body}");
+    let body = post_form(&client, &format!("{server}/redirect307"), &other);
+    assert!(!body.contains("Cookie"), "{body}");
+    let body = client
+        .fetch(&format!("{server}/page"), &other)
+        .expect("link")
+        .body;
+    assert!(body.contains("Cookie: session=abc"), "{body}");
+}
+
+#[test]
+fn a_307_redirect_sends_the_post_again() {
+    let server = serve_echo(2);
+    let client = Client::new().expect("client");
+    let body = post_form(&client, &format!("{server}/redirect307"), &Initiator::User);
+    assert!(body.starts_with("POST /after"), "{body}");
+    assert!(body.ends_with("a=1"), "{body}");
+}
+
+#[test]
+fn redirect_loops_are_an_error() {
+    let base = serve(
+        vec![("/loop", response(302, "Location: /loop\r\n", b""))],
+        21,
+    );
+    let result = fetch(&format!("{base}/loop"));
+    assert!(
+        matches!(result, Err(FetchError::TooManyRedirects { .. })),
+        "{result:?}"
+    );
+}
+
+#[test]
+fn redirects_to_other_schemes_are_an_error() {
+    let base = serve(
+        vec![("/x", response(302, "Location: file:///etc/passwd\r\n", b""))],
+        1,
+    );
+    let result = fetch(&format!("{base}/x"));
+    assert!(
+        matches!(result, Err(FetchError::BadRedirect { .. })),
+        "{result:?}"
+    );
 }

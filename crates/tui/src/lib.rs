@@ -100,9 +100,10 @@ fn event_loop(
                                 url,
                                 post: Some(post.clone()),
                             },
+                            &request.initiator,
                             viewport,
                         ),
-                        _ => engine::load(client, address, viewport),
+                        _ => engine::load(client, address, &request.initiator, viewport),
                     };
                     match loaded {
                         Ok(page) => browser.loaded(request.kind, page),
@@ -148,13 +149,23 @@ mod tests {
     fn errors_are_explained_on_one_line() {
         let client = Client::new().expect("client");
         let url = Url::parse("mailto:someone@example.com").expect("valid URL");
-        let error = engine::load(&client, url.as_str(), engine::Viewport::default())
-            .expect_err("mailto: cannot be loaded");
+        let error = engine::load(
+            &client,
+            url.as_str(),
+            &engine::Initiator::User,
+            engine::Viewport::default(),
+        )
+        .expect_err("mailto: cannot be loaded");
         assert_eq!(error_message(&error), "unsupported URL scheme `mailto:`");
 
         let url = Url::parse("file:///no/such/file.html").expect("valid URL");
-        let error = engine::load(&client, url.as_str(), engine::Viewport::default())
-            .expect_err("missing file");
+        let error = engine::load(
+            &client,
+            url.as_str(),
+            &engine::Initiator::User,
+            engine::Viewport::default(),
+        )
+        .expect_err("missing file");
         let message = error_message(&error);
         assert!(
             message.starts_with("could not read /no/such/file.html: "),

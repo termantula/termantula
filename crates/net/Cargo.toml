@@ -9,7 +9,7 @@ repository.workspace = true
 
 [dependencies]
 cookie_store = { version = "0.22.1", default-features = false, features = ["serde_json"] }
-reqwest = { version = "0.13.5", features = ["blocking", "cookies"] }
+reqwest = { version = "0.13.5", features = ["blocking"] }
 thiserror = "2.0.21"
 url = "2.5.9"
 

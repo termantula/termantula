@@ -91,32 +91,80 @@ impl Jar {
     }
 }
 
-/// reqwest asks the jar which cookies to send with each request, and hands
-/// it the `Set-Cookie` headers of each response, redirects included.
-impl reqwest::cookie::CookieStore for Jar {
-    fn set_cookies(&self, cookie_headers: &mut dyn Iterator<Item = &HeaderValue>, url: &Url) {
+/// Who asked for a request. This decides which `SameSite` cookies are sent
+/// with it, so that another site can't make you do something on a site
+/// you're logged in to.
+/// See https://datatracker.ietf.org/doc/html/draft-ietf-httpbis-rfc6265bis#section-5.2
+#[derive(Debug, Clone, PartialEq, Eq)]
+pub enum Initiator {
+    /// You: an address typed in the URL bar or on the command line, or
+    /// Back and Forward. Requests you make are never cross-site.
+    User,
+    /// The page at this URL: one of its links, forms or stylesheets.
+    Page(Url),
+}
+
+/// What a request is, as far as cookies go.
+pub(crate) struct Context<'a> {
+    pub(crate) initiator: &'a Initiator,
+    /// Whether it loads a page to show (rather than, say, a stylesheet).
+    pub(crate) navigation: bool,
+    /// Whether it is a GET, which shouldn't change anything on the server
+    /// (rather than a POST).
+    pub(crate) safe_method: bool,
+}
+
+impl Context<'_> {
+    /// Whether a request to `url` is from the same site that started it.
+    fn same_site(&self, url: &Url) -> bool {
+        match self.initiator {
+            Initiator::User => true,
+            Initiator::Page(page) => site(page) == site(url),
+        }
+    }
+}
+
+impl Jar {
+    /// Stores the cookies in the `Set-Cookie` headers of a response from
+    /// `url`. Cookies the store rejects (for another domain, say) are
+    /// skipped, as browsers do.
+    pub(crate) fn receive<'h>(&self, headers: impl Iterator<Item = &'h HeaderValue>, url: &Url) {
         let mut store = self.lock();
-        for header in cookie_headers {
+        for header in headers {
             let Ok(text) = header.to_str() else {
                 continue;
             };
-            if !allowed_domain(text, url) {
+            if !allowed_domain(text, url) || !allowed_same_site(text) {
                 continue;
             }
-            // Cookies the store rejects (for another domain, say) are
-            // skipped, as browsers do.
             if store.parse(text, url).is_ok() {
                 self.changed.store(true, Ordering::SeqCst);
             }
         }
     }
 
-    fn cookies(&self, url: &Url) -> Option<HeaderValue> {
+    /// The `Cookie` header to send with a request to `url`: the cookies for
+    /// it whose `SameSite` allows them in `context`. `None` if there are
+    /// none.
+    pub(crate) fn header(&self, url: &Url, context: &Context) -> Option<String> {
         let store = self.lock();
+        let same_site = context.same_site(url);
+        let mut cookies: Vec<_> = store
+            .matches(url)
+            .into_iter()
+            .filter(|cookie| match cookie.same_site() {
+                Some(mode) if mode.is_none() => true,
+                Some(mode) if mode.is_strict() => same_site,
+                // `Lax`, and a cookie that doesn't say, which is treated as
+                // `Lax` as Chrome does: it goes with links from other
+                // sites, but not with their forms that POST, or with their
+                // stylesheets.
+                _ => same_site || (context.navigation && context.safe_method),
+            })
+            .collect();
         // Cookies for longer paths go first, as RFC 6265 says; then by
         // name, so the order is always the same.
         // See https://datatracker.ietf.org/doc/html/rfc6265#section-5.4
-        let mut cookies = store.matches(url);
         cookies.sort_by(|a, b| {
             let path = |cookie: &cookie_store::Cookie| String::from(&cookie.path).len();
             path(b).cmp(&path(a)).then_with(|| a.name().cmp(b.name()))
@@ -127,9 +175,57 @@ impl reqwest::cookie::CookieStore for Jar {
             .collect::<Vec<_>>()
             .join("; ");
         if header.is_empty() {
-            return None;
+            None
+        } else {
+            Some(header)
         }
-        HeaderValue::from_str(&header).ok()
+    }
+}
+
+/// The site a URL belongs to, for `SameSite` cookies: its scheme and its
+/// registrable domain, the part of its host that a person or company
+/// registers (`example.com` for `www.example.com`, `bbc.co.uk` for
+/// `www.bbc.co.uk`).
+///
+/// Browsers find the registrable domain with the public suffix list, which
+/// is not used here. Instead, it is the host's last two labels, or its
+/// last three when the top-level domain is a country's (two letters) and
+/// the label before it is short (`co`, `com`, `org`, `ac`...). This is
+/// wrong for a few hosts: `user.github.io` counts as the same site as
+/// `other.github.io`, and `a.xy.de` not the same as `b.xy.de`.
+/// See https://html.spec.whatwg.org/multipage/browsers.html#sites
+pub(crate) fn site(url: &Url) -> (String, String) {
+    let scheme = url.scheme().to_string();
+    let domain = match url.host() {
+        Some(url::Host::Domain(host)) => {
+            let host = host.trim_end_matches('.').to_ascii_lowercase();
+            let labels: Vec<&str> = host.split('.').collect();
+            let count = labels.len();
+            let keep = if count >= 3 && labels[count - 1].len() == 2 && labels[count - 2].len() <= 3
+            {
+                3
+            } else {
+                2
+            };
+            labels[count.saturating_sub(keep)..].join(".")
+        }
+        // An IP address is a site of its own.
+        Some(host) => host.to_string(),
+        None => String::new(),
+    };
+    (scheme, domain)
+}
+
+/// Whether a `Set-Cookie` header may be stored, as far as `SameSite` goes:
+/// a `SameSite=None` cookie, sent to other sites' requests too, must be
+/// `Secure`.
+/// See https://datatracker.ietf.org/doc/html/draft-ietf-httpbis-rfc6265bis#section-5.7
+fn allowed_same_site(header: &str) -> bool {
+    match RawCookie::parse(header) {
+        Ok(cookie) => {
+            !cookie.same_site().is_some_and(|mode| mode.is_none()) || cookie.secure() == Some(true)
+        }
+        Err(_) => true,
     }
 }
 
@@ -209,7 +305,6 @@ pub fn default_cookie_file() -> Option<PathBuf> {
 #[cfg(test)]
 mod tests {
     use super::*;
-    use reqwest::cookie::CookieStore as _;
 
     fn url(address: &str) -> Url {
         Url::parse(address).expect("valid URL")
@@ -221,14 +316,29 @@ mod tests {
             .iter()
             .map(|header| HeaderValue::from_str(header).expect("valid header"))
             .collect();
-        jar.set_cookies(&mut values.iter(), &url(from));
+        jar.receive(values.iter(), &url(from));
     }
 
-    /// The Cookie header `jar` sends to `to`.
+    /// The Cookie header `jar` sends with a page you load from `to`.
     fn sent(jar: &Jar, to: &str) -> String {
-        jar.cookies(&url(to))
-            .and_then(|value| value.to_str().map(str::to_string).ok())
-            .unwrap_or_default()
+        sent_from(jar, to, &Initiator::User, true, true)
+    }
+
+    /// The Cookie header `jar` sends with a request to `to` started by
+    /// `initiator`: a page load or not, a GET or a POST.
+    fn sent_from(
+        jar: &Jar,
+        to: &str,
+        initiator: &Initiator,
+        navigation: bool,
+        safe_method: bool,
+    ) -> String {
+        let context = Context {
+            initiator,
+            navigation,
+            safe_method,
+        };
+        jar.header(&url(to), &context).unwrap_or_default()
     }
 
     #[test]
@@ -289,6 +399,75 @@ mod tests {
             &["id=gone; Expires=Thu, 01 Jan 1970 00:00:00 GMT"],
         );
         assert_eq!(sent(&jar, "https://example.com/"), "");
+    }
+
+    #[test]
+    fn same_site_decides_what_other_sites_can_send() {
+        let jar = Jar::new();
+        receive(
+            &jar,
+            "https://bank.example/",
+            &[
+                "strict=1; SameSite=Strict",
+                "lax=2; SameSite=Lax",
+                "unsaid=3",
+                "none=4; SameSite=None; Secure",
+            ],
+        );
+        let bank = "https://bank.example/pay";
+        let own = Initiator::Page(url("https://www.bank.example/"));
+        let other = Initiator::Page(url("https://evil.example/"));
+        let all = "lax=2; none=4; strict=1; unsaid=3";
+
+        assert_eq!(sent(&jar, bank), all, "typed by you");
+        assert_eq!(
+            sent_from(&jar, bank, &own, true, false),
+            all,
+            "its own form"
+        );
+        assert_eq!(
+            sent_from(&jar, bank, &other, true, true),
+            "lax=2; none=4; unsaid=3",
+            "a link from another site"
+        );
+        assert_eq!(
+            sent_from(&jar, bank, &other, true, false),
+            "none=4",
+            "another site's form that POSTs"
+        );
+        assert_eq!(
+            sent_from(&jar, bank, &other, false, true),
+            "none=4",
+            "another site's stylesheet"
+        );
+    }
+
+    #[test]
+    fn same_site_none_cookies_must_be_secure() {
+        let jar = Jar::new();
+        receive(&jar, "https://example.com/", &["a=1; SameSite=None"]);
+        assert_eq!(sent(&jar, "https://example.com/"), "");
+    }
+
+    #[test]
+    fn sites() {
+        let site = |address: &str| site(&url(address));
+        let same = |a: &str, b: &str| site(a) == site(b);
+        assert!(same(
+            "https://www.example.com/",
+            "https://login.example.com/x"
+        ));
+        assert!(same("https://www.bbc.co.uk/", "https://news.bbc.co.uk/"));
+        assert!(!same("https://bbc.co.uk/", "https://itv.co.uk/"));
+        assert!(
+            !same("https://example.com/", "http://example.com/"),
+            "scheme"
+        );
+        assert!(!same("https://example.com/", "https://example.org/"));
+        assert!(same("http://127.0.0.1:1/", "http://127.0.0.1:2/"), "ports");
+        assert!(!same("http://127.0.0.1/", "http://127.0.0.2/"));
+        assert_eq!(site("https://WWW.Example.COM./").1, "example.com");
+        assert_eq!(site("https://localhost/").1, "localhost");
     }
 
     /// A new, empty folder for one test.

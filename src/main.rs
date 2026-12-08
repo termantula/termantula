@@ -86,7 +86,7 @@ fn main() -> anyhow::Result<()> {
                 Some("cookies will not be kept: no folder for them (set HOME)".to_string()),
             ),
         };
-        let page = engine::load(&client, &address, viewport)
+        let page = engine::load(&client, &address, &engine::Initiator::User, viewport)
             .with_context(|| format!("could not load {address}"))?;
         let background = if args.light_background {
             tui::Background::Light
@@ -102,7 +102,7 @@ fn main() -> anyhow::Result<()> {
 
     // A dump keeps cookies only while the page loads.
     let client = engine::Client::new()?;
-    let page = engine::load(&client, &address, viewport)
+    let page = engine::load(&client, &address, &engine::Initiator::User, viewport)
         .with_context(|| format!("could not load {address}"))?;
 
     for warning in &page.warnings {

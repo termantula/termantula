@@ -12,7 +12,11 @@ use std::time::Duration;
 
 use url::Url;
 
-pub use cookies::default_cookie_file;
+pub use cookies::{Initiator, default_cookie_file};
+
+/// How many redirects in a row are followed, as in Firefox and Chrome
+/// (which follow 20).
+pub const MAX_REDIRECTS: usize = 20;
 
 /// How long to wait for a server before giving up.
 const TIMEOUT: Duration = Duration::from_secs(30);
@@ -58,8 +62,7 @@ pub enum FetchError {
         source: std::io::Error,
     },
 
-    /// The HTTP request failed: no connection, a TLS error, a timeout, or
-    /// too many redirects.
+    /// The HTTP request failed: no connection, a TLS error or a timeout.
     #[error("could not fetch {url}")]
     Http {
         /// The URL we tried to fetch.
@@ -67,6 +70,24 @@ pub enum FetchError {
         /// The underlying error from the HTTP client.
         #[source]
         source: reqwest::Error,
+    },
+
+    /// A server redirected more than [`MAX_REDIRECTS`] times in a row,
+    /// perhaps in a loop.
+    #[error("{url} redirected too many times")]
+    TooManyRedirects {
+        /// The URL first asked for.
+        url: String,
+    },
+
+    /// A server redirected to an address that is not valid, or not
+    /// `http:` or `https:`.
+    #[error("{url} redirected to {location}, which can't be loaded")]
+    BadRedirect {
+        /// The URL that redirected.
+        url: String,
+        /// Where it redirected to, as the server wrote it.
+        location: String,
     },
 
     /// The HTTP client could not be set up.
@@ -107,46 +128,83 @@ impl Client {
     }
 
     fn with_jar(jar: cookies::Jar, cookie_file: Option<PathBuf>) -> Result<Client, FetchError> {
-        let cookies = Arc::new(jar);
-        // The blocking client follows up to 10 redirects by default.
+        // Redirects are followed here rather than by reqwest, so that each
+        // one gets the cookies its `SameSite` allows.
         let http = reqwest::blocking::Client::builder()
             .user_agent(concat!("termantula/", env!("CARGO_PKG_VERSION")))
             .timeout(TIMEOUT)
-            .cookie_provider(Arc::clone(&cookies))
+            .redirect(reqwest::redirect::Policy::none())
             .build()
             .map_err(FetchError::Setup)?;
         Ok(Client {
             http,
-            cookies,
+            cookies: Arc::new(jar),
             cookie_file,
         })
     }
 
-    /// Fetches a document from a URL or a local file.
+    /// Fetches a page to show, from a URL or a local file. `initiator` is
+    /// who asked for it: you, or a page with a link to it.
     ///
     /// `address` can be:
     /// - an `http://` or `https://` URL; redirects are followed,
     /// - a `file://` URL,
     /// - a path to a local file, such as `tests/pages/basic.html`.
-    pub fn fetch(&self, address: &str) -> Result<Document, FetchError> {
+    pub fn fetch(&self, address: &str, initiator: &Initiator) -> Result<Document, FetchError> {
         match Url::parse(address) {
-            // A Windows path such as `C:\page.html` also parses as a URL,
+            // A Windows path such as `C:\\page.html` also parses as a URL,
             // with the one-letter scheme `c`. No real URL scheme is one
             // letter long.
-            Ok(url) if url.scheme().len() > 1 => self.fetch_url(url, None),
+            Ok(url) if url.scheme().len() > 1 => self.fetch_url(
+                url,
+                None,
+                &cookies::Context {
+                    initiator,
+                    navigation: true,
+                    safe_method: true,
+                },
+            ),
             // Not a URL, so treat it as a path to a local file.
             _ => fetch_file(Path::new(address)),
         }
     }
 
-    /// Sends `post` to `url` and fetches the document the server answers
-    /// with, following redirects. (A redirect after a POST is fetched with
-    /// GET, as browsers do.)
+    /// Fetches something the page at `page` uses, such as a stylesheet.
+    pub fn fetch_resource(&self, url: &Url, page: &Url) -> Result<Document, FetchError> {
+        let initiator = Initiator::Page(page.clone());
+        self.fetch_url(
+            url.clone(),
+            None,
+            &cookies::Context {
+                initiator: &initiator,
+                navigation: false,
+                safe_method: true,
+            },
+        )
+    }
+
+    /// Sends `post` to `url`, for a form on the page `initiator` names (or
+    /// for you), and fetches the page the server answers with, following
+    /// redirects. A redirect after a POST is fetched with GET, as browsers
+    /// do, except a 307 or 308, which sends the POST again.
     ///
     /// A `file:` URL can't take a POST: the file is read as with
     /// [`Client::fetch`].
-    pub fn post(&self, url: &Url, post: &Post) -> Result<Document, FetchError> {
-        self.fetch_url(url.clone(), Some(post))
+    pub fn post(
+        &self,
+        url: &Url,
+        post: &Post,
+        initiator: &Initiator,
+    ) -> Result<Document, FetchError> {
+        self.fetch_url(
+            url.clone(),
+            Some(post),
+            &cookies::Context {
+                initiator,
+                navigation: true,
+                safe_method: false,
+            },
+        )
     }
 
     /// Saves the cookies that last beyond this run to the client's cookie
@@ -161,10 +219,15 @@ impl Client {
 
     /// Fetches a document from a parsed URL, choosing how by its scheme,
     /// and sending `post` if there is one.
-    fn fetch_url(&self, url: Url, post: Option<&Post>) -> Result<Document, FetchError> {
+    fn fetch_url(
+        &self,
+        url: Url,
+        post: Option<&Post>,
+        context: &cookies::Context,
+    ) -> Result<Document, FetchError> {
         let fragment = url.fragment().map(str::to_string);
         let mut document = match url.scheme() {
-            "http" | "https" => self.fetch_http(url, post)?,
+            "http" | "https" => self.fetch_http(url, post, context)?,
             "file" => match url.to_file_path() {
                 Ok(path) => fetch_file(&path)?,
                 Err(()) => return Err(FetchError::InvalidAddress(url.to_string())),
@@ -185,49 +248,98 @@ impl Client {
 
     /// Fetches a document over HTTP(S), following redirects, with a GET
     /// request, or a POST if there is a `post` to send.
-    fn fetch_http(&self, url: Url, post: Option<&Post>) -> Result<Document, FetchError> {
-        // Turns a `reqwest::Error` into our own error type, remembering the
-        // URL.
-        let http_error = |source| FetchError::Http {
-            url: url.to_string(),
-            source,
-        };
+    /// See https://fetch.spec.whatwg.org/#http-redirect-fetch
+    fn fetch_http(
+        &self,
+        first: Url,
+        mut post: Option<&Post>,
+        context: &cookies::Context,
+    ) -> Result<Document, FetchError> {
+        let mut url = first.clone();
+        let mut redirects = 0;
+        let response = loop {
+            // Turns a `reqwest::Error` into our own error type, remembering
+            // the URL.
+            let http_error = |source| FetchError::Http {
+                url: url.to_string(),
+                source,
+            };
+            let hop = cookies::Context {
+                safe_method: post.is_none(),
+                ..*context
+            };
+            let mut request = match post {
+                Some(post) => self
+                    .http
+                    .post(url.clone())
+                    .header(reqwest::header::CONTENT_TYPE, &post.content_type)
+                    .body(post.body.clone()),
+                None => self.http.get(url.clone()),
+            };
+            if let Some(cookies) = self.cookies.header(&url, &hop) {
+                request = request.header(reqwest::header::COOKIE, cookies);
+            }
+            let response = request.send().map_err(http_error)?;
+            self.cookies.receive(
+                response
+                    .headers()
+                    .get_all(reqwest::header::SET_COOKIE)
+                    .iter(),
+                &url,
+            );
 
-        let request = match post {
-            Some(post) => self
-                .http
-                .post(url.clone())
-                .header(reqwest::header::CONTENT_TYPE, &post.content_type)
-                .body(post.body.clone()),
-            None => self.http.get(url.clone()),
+            let status = response.status().as_u16();
+            let location = response
+                .headers()
+                .get(reqwest::header::LOCATION)
+                .and_then(|location| location.to_str().ok());
+            let (true, Some(location)) = (matches!(status, 301 | 302 | 303 | 307 | 308), location)
+            else {
+                break response;
+            };
+            let next = match url.join(location) {
+                Ok(next) if matches!(next.scheme(), "http" | "https") => next,
+                _ => {
+                    return Err(FetchError::BadRedirect {
+                        url: url.to_string(),
+                        location: location.to_string(),
+                    });
+                }
+            };
+            redirects += 1;
+            if redirects > MAX_REDIRECTS {
+                return Err(FetchError::TooManyRedirects {
+                    url: first.to_string(),
+                });
+            }
+            // A POST becomes a GET after a redirect, except a 307 or 308.
+            if !matches!(status, 307 | 308) {
+                post = None;
+            }
+            url = next;
         };
-        let response = request.send().map_err(http_error)?;
 
         let status = response.status();
         if !status.is_success() {
             return Err(FetchError::Status {
-                url: response.url().to_string(),
+                url: url.to_string(),
                 status: status.as_u16(),
             });
         }
-
-        // Remember the final URL before `text()` uses up the response.
-        let final_url = response.url().clone();
         // `text()` decodes the body using the charset in the Content-Type
         // header, falling back to UTF-8. Invalid bytes become U+FFFD (�).
-        let body = response.text().map_err(http_error)?;
-
-        Ok(Document {
-            url: final_url,
-            body,
-        })
+        let body = response.text().map_err(|source| FetchError::Http {
+            url: url.to_string(),
+            source,
+        })?;
+        Ok(Document { url, body })
     }
 }
 
 /// Fetches a document from a URL or a local file, with a client of its
 /// own (see [`Client::fetch`]).
 pub fn fetch(address: &str) -> Result<Document, FetchError> {
-    Client::new()?.fetch(address)
+    Client::new()?.fetch(address, &Initiator::User)
 }
 
 /// The search engine used for text typed in the address bar that is not
