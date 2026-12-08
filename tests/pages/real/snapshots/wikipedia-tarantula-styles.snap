@@ -1030,7 +1030,7 @@ html  display: block
                     figure#mwTA  display: table; color: #202122; background-color: #f8f9fa; margin: 8px 22.4px 20.8px 0px; min-width: 100px; text-align: center
                       a#mwTQ  display: block; color: #3366cc; text-align: center
                         img#mwTg  display: inline; color: #202122; background-color: #ffffff; margin: 3px 3px 3px 3px; max-width: 100%; text-align: center
-                      figcaption#mwTw  display: table-caption; color: #202122; background-color: #f8f9fa; padding: 0px 6px 6px 6px
+                      figcaption#mwTw  display: table-caption; color: #202122; background-color: #f8f9fa; padding: 0px 6px 6px 6px; caption-side: bottom
                     p#mwUA  display: block; color: #202122; margin: 8px 0px 16px 0px
                       i#mwUQ  display: inline; color: #202122; font-style: italic
                         a#mwUg  display: inline; color: #3366cc; font-style: italic
@@ -1045,7 +1045,7 @@ html  display: block
                     figure#mwWw  display: table; color: #202122; background-color: #f8f9fa; margin: 8px 22.4px 20.8px 0px; min-width: 100px; text-align: center
                       a#mwXA  display: block; color: #3366cc; text-align: center
                         img#mwXQ  display: inline; color: #202122; background-color: #ffffff; margin: 3px 3px 3px 3px; max-width: 100%; text-align: center
-                      figcaption#mwXg  display: table-caption; color: #202122; background-color: #f8f9fa; padding: 0px 6px 6px 6px
+                      figcaption#mwXg  display: table-caption; color: #202122; background-color: #f8f9fa; padding: 0px 6px 6px 6px; caption-side: bottom
                     p#mwXw  display: block; color: #202122; margin: 8px 0px 16px 0px
                       i#mwYA  display: inline; color: #202122; font-style: italic
                         a#mwYQ  display: inline; color: #3366cc; font-style: italic
@@ -1136,13 +1136,13 @@ html  display: block
                     figure#mwrg  display: table; color: #202122; background-color: #f8f9fa; margin: 8px 0px 20.8px 22.4px; min-width: 100px; text-align: center
                       a#mwrw  display: block; color: #3366cc; text-align: center
                         img#mwsA  display: inline; color: #202122; background-color: #ffffff; margin: 3px 3px 3px 3px; max-width: 100%; text-align: center
-                      figcaption#mwsQ  display: table-caption; color: #202122; background-color: #f8f9fa; padding: 0px 6px 6px 6px
+                      figcaption#mwsQ  display: table-caption; color: #202122; background-color: #f8f9fa; padding: 0px 6px 6px 6px; caption-side: bottom
                     figure#mwsg  display: table; color: #202122; background-color: #f8f9fa; margin: 8px 0px 20.8px 22.4px; min-width: 100px; text-align: center
                       a#mwsw  display: block; color: #3366cc; text-align: center
                         img#mwtA  display: inline; color: #202122; background-color: #ffffff; margin: 3px 3px 3px 3px; max-width: 100%; text-align: center
-                      figcaption#mwtQ  display: table-caption; color: #202122; background-color: #f8f9fa; padding: 0px 6px 6px 6px
-                        i#mwtg  display: inline; color: #202122; font-style: italic
-                          a#mwtw  display: inline; color: #3366cc; font-style: italic
+                      figcaption#mwtQ  display: table-caption; color: #202122; background-color: #f8f9fa; padding: 0px 6px 6px 6px; caption-side: bottom
+                        i#mwtg  display: inline; color: #202122; font-style: italic; caption-side: bottom
+                          a#mwtw  display: inline; color: #3366cc; font-style: italic; caption-side: bottom
                     p#mwuA  display: block; color: #202122; margin: 8px 0px 16px 0px
                       i#mwuQ  display: inline; color: #202122; font-style: italic
                       a#mwug  display: inline; color: #3366cc
@@ -1346,7 +1346,7 @@ html  display: block
                           source#mwAU0  display: inline; color: #202122; text-align: center
                           source#mwAU4  display: inline; color: #202122; text-align: center
                           source#mwAU8  display: inline; color: #202122; text-align: center
-                      figcaption#mwAVA  display: table-caption; color: #202122; background-color: #f8f9fa; padding: 0px 6px 6px 6px
+                      figcaption#mwAVA  display: table-caption; color: #202122; background-color: #f8f9fa; padding: 0px 6px 6px 6px; caption-side: bottom
                     p#mwAVE  display: block; color: #202122; margin: 8px 0px 16px 0px
                       a#mwAVI  display: inline; color: #3366cc
                   section#mwAVM  display: block; color: #202122
@@ -1370,9 +1370,9 @@ html  display: block
                       figure#mwAWE  display: table; color: #202122; background-color: #f8f9fa; margin: 8px 0px 20.8px 22.4px; min-width: 100px; text-align: center
                         a#mwAWI  display: block; color: #3366cc; text-align: center
                           img#mwAWM  display: inline; color: #202122; background-color: #ffffff; margin: 3px 3px 3px 3px; max-width: 100%; text-align: center
-                        figcaption#mwAWQ  display: table-caption; color: #202122; background-color: #f8f9fa; padding: 0px 6px 6px 6px
-                          i#mwAWU  display: inline; color: #202122; font-style: italic
-                            a#mwAWY  display: inline; color: #3366cc; font-style: italic
+                        figcaption#mwAWQ  display: table-caption; color: #202122; background-color: #f8f9fa; padding: 0px 6px 6px 6px; caption-side: bottom
+                          i#mwAWU  display: inline; color: #202122; font-style: italic; caption-side: bottom
+                            a#mwAWY  display: inline; color: #3366cc; font-style: italic; caption-side: bottom
                       p#mwAWc  display: block; color: #202122; margin: 8px 0px 16px 0px
                         a#mwAWg  display: inline; color: #3366cc
                         a#mwAWk  display: inline; color: #3366cc
@@ -1389,13 +1389,13 @@ html  display: block
                       figure#mwAXQ  display: table; color: #202122; background-color: #f8f9fa; margin: 8px 0px 20.8px 22.4px; min-width: 100px; text-align: center
                         a#mwAXU  display: block; color: #3366cc; text-align: center
                           img#mwAXY  display: inline; color: #202122; background-color: #ffffff; margin: 3px 3px 3px 3px; max-width: 100%; text-align: center
-                        figcaption#mwAXc  display: table-caption; color: #202122; background-color: #f8f9fa; padding: 0px 6px 6px 6px
-                          i#mwAXg  display: inline; color: #202122; font-style: italic
-                            a#mwAXk  display: inline; color: #3366cc; font-style: italic
+                        figcaption#mwAXc  display: table-caption; color: #202122; background-color: #f8f9fa; padding: 0px 6px 6px 6px; caption-side: bottom
+                          i#mwAXg  display: inline; color: #202122; font-style: italic; caption-side: bottom
+                            a#mwAXk  display: inline; color: #3366cc; font-style: italic; caption-side: bottom
                       figure#mwAXo  display: table; color: #202122; background-color: #f8f9fa; margin: 8px 0px 20.8px 22.4px; min-width: 100px; text-align: center
                         a#mwAXs  display: block; color: #3366cc; text-align: center
                           img#mwAXw  display: inline; color: #202122; background-color: #ffffff; margin: 3px 3px 3px 3px; max-width: 100%; text-align: center
-                        figcaption#mwAX0  display: table-caption; color: #202122; background-color: #f8f9fa; padding: 0px 6px 6px 6px
+                        figcaption#mwAX0  display: table-caption; color: #202122; background-color: #f8f9fa; padding: 0px 6px 6px 6px; caption-side: bottom
                       p#mwAX4  display: block; color: #202122; margin: 8px 0px 16px 0px
                         a#mwAX8  display: inline; color: #3366cc
                       p#mwAYA  display: block; color: #202122; margin: 8px 0px 16px 0px
@@ -1409,12 +1409,12 @@ html  display: block
                       figure#mwAYQ  display: table; color: #202122; background-color: #f8f9fa; margin: 8px 0px 20.8px 22.4px; min-width: 100px; text-align: center
                         a#mwAYU  display: block; color: #3366cc; text-align: center
                           img#mwAYY  display: inline; color: #202122; background-color: #ffffff; margin: 3px 3px 3px 3px; max-width: 100%; text-align: center
-                        figcaption#mwAYc  display: table-caption; color: #202122; background-color: #f8f9fa; padding: 0px 6px 6px 6px
+                        figcaption#mwAYc  display: table-caption; color: #202122; background-color: #f8f9fa; padding: 0px 6px 6px 6px; caption-side: bottom
                       figure#mwAYg  display: table; color: #202122; background-color: #f8f9fa; margin: 8px 0px 20.8px 22.4px; min-width: 100px; text-align: center
                         a#mwAYk  display: block; color: #3366cc; text-align: center
                           img#mwAYo  display: inline; color: #202122; background-color: #ffffff; margin: 3px 3px 3px 3px; max-width: 100%; text-align: center
-                        figcaption#mwAYs  display: table-caption; color: #202122; background-color: #f8f9fa; padding: 0px 6px 6px 6px
-                          a#mwAYw  display: inline; color: #3366cc
+                        figcaption#mwAYs  display: table-caption; color: #202122; background-color: #f8f9fa; padding: 0px 6px 6px 6px; caption-side: bottom
+                          a#mwAYw  display: inline; color: #3366cc; caption-side: bottom
                       p#mwAY0  display: block; color: #202122; margin: 8px 0px 16px 0px
                         a#mwAY4  display: inline; color: #3366cc
                         a#mwAY8  display: inline; color: #3366cc
@@ -1436,7 +1436,7 @@ html  display: block
                       figure#mwAZw  display: table; color: #202122; background-color: #f8f9fa; margin: 8px 0px 20.8px 22.4px; min-width: 100px; text-align: center
                         a#mwAZ0  display: block; color: #3366cc; text-align: center
                           img#mwAZ4  display: inline; color: #202122; background-color: #ffffff; margin: 3px 3px 3px 3px; max-width: 100%; text-align: center
-                        figcaption#mwAZ8  display: table-caption; color: #202122; background-color: #f8f9fa; padding: 0px 6px 6px 6px
+                        figcaption#mwAZ8  display: table-caption; color: #202122; background-color: #f8f9fa; padding: 0px 6px 6px 6px; caption-side: bottom
                       p#mwAaA  display: block; color: #202122; margin: 8px 0px 16px 0px
                     section#mwAaE  display: block; color: #202122
                       div  display: flow-root; color: #101418; font-weight: 700; margin: 4px 0px 4px 0px; padding: 8px 0px 0px 0px
@@ -1450,7 +1450,7 @@ html  display: block
                       figure#mwAaY  display: table; color: #202122; background-color: #f8f9fa; margin: 8px 0px 20.8px 22.4px; min-width: 100px; text-align: center
                         a#mwAac  display: block; color: #3366cc; text-align: center
                           img#mwAag  display: inline; color: #202122; background-color: #ffffff; margin: 3px 3px 3px 3px; max-width: 100%; text-align: center
-                        figcaption#mwAak  display: table-caption; color: #202122; background-color: #f8f9fa; padding: 0px 6px 6px 6px
+                        figcaption#mwAak  display: table-caption; color: #202122; background-color: #f8f9fa; padding: 0px 6px 6px 6px; caption-side: bottom
                       p#mwAao  display: block; color: #202122; margin: 8px 0px 16px 0px
                         a#mwAas  display: inline; color: #3366cc
                         a#mwAaw  display: inline; color: #3366cc
@@ -1497,7 +1497,7 @@ html  display: block
                     figure#mwAdA  display: table; color: #202122; background-color: #f8f9fa; margin: 8px 0px 20.8px 22.4px; min-width: 100px; text-align: center
                       a#mwAdE  display: block; color: #3366cc; text-align: center
                         img#mwAdI  display: inline; color: #202122; background-color: #ffffff; margin: 3px 3px 3px 3px; max-width: 100%; text-align: center
-                      figcaption#mwAdM  display: table-caption; color: #202122; background-color: #f8f9fa; padding: 0px 6px 6px 6px
+                      figcaption#mwAdM  display: table-caption; color: #202122; background-color: #f8f9fa; padding: 0px 6px 6px 6px; caption-side: bottom
                     p#mwAdQ  display: block; color: #202122; margin: 8px 0px 16px 0px
                       a#mwAdU  display: inline; color: #3366cc
                       a#mwAdY  display: inline; color: #3366cc
@@ -1524,9 +1524,9 @@ html  display: block
                     figure#mwAec  display: table; color: #202122; background-color: #f8f9fa; margin: 8px 0px 20.8px 22.4px; min-width: 100px; text-align: center
                       a#mwAeg  display: block; color: #3366cc; text-align: center
                         img#mwAek  display: inline; color: #202122; background-color: #ffffff; margin: 3px 3px 3px 3px; max-width: 100%; text-align: center
-                      figcaption#mwAeo  display: table-caption; color: #202122; background-color: #f8f9fa; padding: 0px 6px 6px 6px
-                        i#mwAes  display: inline; color: #202122; font-style: italic
-                        a#mwAew  display: inline; color: #3366cc
+                      figcaption#mwAeo  display: table-caption; color: #202122; background-color: #f8f9fa; padding: 0px 6px 6px 6px; caption-side: bottom
+                        i#mwAes  display: inline; color: #202122; font-style: italic; caption-side: bottom
+                        a#mwAew  display: inline; color: #3366cc; caption-side: bottom
                     p#mwAe0  display: block; color: #202122; margin: 8px 0px 16px 0px
                       a#mwAe4  display: inline; color: #3366cc
                       a#mwAe8  display: inline; color: #3366cc
@@ -1618,9 +1618,9 @@ html  display: block
                     figure#mwAi0  display: table; color: #202122; background-color: #f8f9fa; margin: 8px 0px 20.8px 22.4px; min-width: 100px; text-align: center
                       a#mwAi4  display: block; color: #3366cc; text-align: center
                         img#mwAi8  display: inline; color: #202122; background-color: #ffffff; margin: 3px 3px 3px 3px; max-width: 100%; text-align: center
-                      figcaption#mwAjA  display: table-caption; color: #202122; background-color: #f8f9fa; padding: 0px 6px 6px 6px
-                        i#mwAjE  display: inline; color: #202122; font-style: italic
-                          a#mwAjI  display: inline; color: #3366cc; font-style: italic
+                      figcaption#mwAjA  display: table-caption; color: #202122; background-color: #f8f9fa; padding: 0px 6px 6px 6px; caption-side: bottom
+                        i#mwAjE  display: inline; color: #202122; font-style: italic; caption-side: bottom
+                          a#mwAjI  display: inline; color: #3366cc; font-style: italic; caption-side: bottom
                     p#mwAjM  display: block; color: #202122; margin: 8px 0px 16px 0px
                       a#mwAjQ  display: inline; color: #3366cc
                       a#mwAjU  display: inline; color: #bf3c2c
@@ -1650,7 +1650,7 @@ html  display: block
                     figure#mwAkk  display: table; color: #202122; background-color: #f8f9fa; margin: 8px 0px 20.8px 22.4px; min-width: 100px; text-align: center
                       a#mwAko  display: block; color: #3366cc; text-align: center
                         img#mwAks  display: inline; color: #202122; background-color: #ffffff; margin: 3px 3px 3px 3px; max-width: 100%; text-align: center
-                      figcaption#mwAkw  display: table-caption; color: #202122; background-color: #f8f9fa; padding: 0px 6px 6px 6px
+                      figcaption#mwAkw  display: table-caption; color: #202122; background-color: #f8f9fa; padding: 0px 6px 6px 6px; caption-side: bottom
                     p#mwAk0  display: block; color: #202122; margin: 8px 0px 16px 0px
                       a#mwAk4  display: inline; color: #3366cc
                       a#mwAk8  display: inline; color: #3366cc
@@ -1681,9 +1681,9 @@ html  display: block
                       figure#mwAmM  display: table; color: #202122; background-color: #f8f9fa; margin: 8px 0px 20.8px 22.4px; min-width: 100px; text-align: center
                         a#mwAmQ  display: block; color: #3366cc; text-align: center
                           img#mwAmU  display: inline; color: #202122; background-color: #ffffff; margin: 3px 3px 3px 3px; max-width: 100%; text-align: center
-                        figcaption#mwAmY  display: table-caption; color: #202122; background-color: #f8f9fa; padding: 0px 6px 6px 6px
-                          i#mwAmc  display: inline; color: #202122; font-style: italic
-                            a#mwAmg  display: inline; color: #3366cc; font-style: italic
+                        figcaption#mwAmY  display: table-caption; color: #202122; background-color: #f8f9fa; padding: 0px 6px 6px 6px; caption-side: bottom
+                          i#mwAmc  display: inline; color: #202122; font-style: italic; caption-side: bottom
+                            a#mwAmg  display: inline; color: #3366cc; font-style: italic; caption-side: bottom
                       p#mwAmk  display: block; color: #202122; margin: 8px 0px 16px 0px
                         sup#cite_ref-Ferretti_28-0  display: inline; white-space: nowrap; color: #202122
                           a#mwAmo  display: inline; white-space: nowrap; color: #3366cc

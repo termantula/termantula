@@ -189,6 +189,21 @@ fn break_pieces(word: &str) -> Vec<Range<usize>> {
     pieces
 }
 
+/// The narrowest `text` can be wrapped, in columns: its widest piece that
+/// cannot be broken (a word, or one CJK character). `text` is collapsed
+/// text as the renderer makes it, with forced line breaks as `\n`.
+/// See https://www.w3.org/TR/css-sizing-3/#min-content
+pub(crate) fn min_content_width(text: &str) -> usize {
+    text.split(['\n', ' '])
+        .flat_map(|word| {
+            break_pieces(word)
+                .into_iter()
+                .map(move |piece| display_width(&word[piece]))
+        })
+        .max()
+        .unwrap_or(0)
+}
+
 /// Whether a line may break between two grapheme clusters inside a word.
 fn can_break_between(before: &str, after: &str) -> bool {
     let next_to_wide = display_width(before) == 2 || display_width(after) == 2;

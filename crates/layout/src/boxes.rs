@@ -58,6 +58,11 @@ pub struct LayoutBox {
     pub marker: Option<String>,
     /// For a link (`<a href>`): its index in [`BoxTree::links`].
     pub link: Option<usize>,
+    /// For a table cell: how many columns it spans (`colspan`), at least 1.
+    pub colspan: usize,
+    /// For a table cell: how many rows it spans (`rowspan`). 0 means to the
+    /// end of the table.
+    pub rowspan: usize,
     /// The boxes inside it, in order.
     pub children: Vec<BoxId>,
 }
@@ -151,6 +156,9 @@ impl BoxTree {
             });
         let mut line = match &layout_box.kind {
             BoxKind::Block => format!("block {}", element.unwrap_or_default()),
+            BoxKind::AnonymousBlock if layout_box.style.display == Display::Table => {
+                "anonymous table".to_string()
+            }
             BoxKind::AnonymousBlock => "anonymous block".to_string(),
             BoxKind::Inline => format!("inline {}", element.unwrap_or_default()),
             BoxKind::Text(text) => format!("text {}", quoted(text)),
@@ -164,6 +172,12 @@ impl BoxTree {
         if let Some(link) = layout_box.link {
             let href = self.links.get(link).map_or("", String::as_str);
             let _ = write!(line, " link {} {href:?}", link + 1);
+        }
+        if layout_box.colspan != 1 {
+            let _ = write!(line, " colspan {}", layout_box.colspan);
+        }
+        if layout_box.rowspan != 1 {
+            let _ = write!(line, " rowspan {}", layout_box.rowspan);
         }
         line
     }
@@ -241,6 +255,8 @@ impl Builder<'_> {
             style,
             marker: None,
             link: None,
+            colspan: 1,
+            rowspan: 1,
             children: Vec::new(),
         })
     }
@@ -297,7 +313,12 @@ impl Builder<'_> {
             return Vec::new();
         };
         let name = element.name();
-        if style.display == Display::None {
+        // Columns (`<col>`) are not boxes; their widths and backgrounds
+        // aren't used yet.
+        if matches!(
+            style.display,
+            Display::None | Display::TableColumn | Display::TableColumnGroup
+        ) {
             return Vec::new();
         }
         if !element.is_html() {
@@ -339,12 +360,22 @@ impl Builder<'_> {
         let kind = if is_block_level(style.display) {
             BoxKind::Block
         } else {
-            // Inline, and for now the atomic inlines (`inline-block`...)
-            // and table cells, which flow like text until tables come in
-            // milestone 3.
+            // Inline, and for now the atomic inlines (`inline-block`...).
             BoxKind::Inline
         };
         let new = self.new_box(kind, Some(id), style);
+
+        // How many columns and rows a `<td>` or `<th>` spans.
+        // See https://html.spec.whatwg.org/multipage/tables.html#attributes-common-to-td-and-th-elements
+        if matches!(name, "td" | "th") {
+            let span = |name: &str| {
+                element
+                    .attribute(name)
+                    .and_then(|value| value.trim().parse::<usize>().ok())
+            };
+            self.boxes[new.0].colspan = span("colspan").unwrap_or(1).clamp(1, 1000);
+            self.boxes[new.0].rowspan = span("rowspan").unwrap_or(1).min(65534);
+        }
 
         // A `<summary>` is a list item only to show a disclosure triangle,
         // which we do not draw yet.
@@ -399,6 +430,7 @@ impl Builder<'_> {
         }
 
         children.extend(self.children_boxes(id, element, &style));
+        let children = self.wrap_table_parts(children, &style);
 
         // An inline box that holds blocks is treated as a block. (CSS
         // splits it around the blocks instead; that comes later.)
@@ -446,6 +478,70 @@ impl Builder<'_> {
             }
         }
         boxes
+    }
+
+    /// Wraps each run of table parts (rows, cells, row groups) that are
+    /// not inside a table, such as `<div style="display: table-cell">`s,
+    /// in an anonymous table, as CSS does. (Parts that are inside a table
+    /// but missing a row, say, are dealt with by table layout.)
+    /// See https://www.w3.org/TR/CSS2/tables.html#anonymous-boxes
+    fn wrap_table_parts(&mut self, children: Vec<BoxId>, parent: &ComputedStyle) -> Vec<BoxId> {
+        if is_table_part(parent.display) || parent.display == Display::Table {
+            return children;
+        }
+        if !children
+            .iter()
+            .any(|&child| is_table_part(self.boxes[child.0].style.display))
+        {
+            return children;
+        }
+        let mut result = Vec::new();
+        let mut run: Vec<BoxId> = Vec::new();
+        for child in children {
+            // (Text boxes have their parent's style, so look only at
+            // element boxes.)
+            let in_run = !matches!(
+                self.boxes[child.0].kind,
+                BoxKind::Text(_) | BoxKind::Generated(_)
+            ) && is_table_part(self.boxes[child.0].style.display);
+            if in_run || (!run.is_empty() && self.is_collapsible_space(child)) {
+                run.push(child);
+                continue;
+            }
+            self.end_table_run(&mut run, &mut result, parent);
+            result.push(child);
+        }
+        self.end_table_run(&mut run, &mut result, parent);
+        result
+    }
+
+    /// Wraps `run` in an anonymous table, added to `result`. Spaces at the
+    /// end of the run are left outside it.
+    fn end_table_run(
+        &mut self,
+        run: &mut Vec<BoxId>,
+        result: &mut Vec<BoxId>,
+        parent: &ComputedStyle,
+    ) {
+        let mut run = std::mem::take(run);
+        let mut after = Vec::new();
+        while run
+            .last()
+            .is_some_and(|&last| self.is_collapsible_space(last))
+        {
+            after.extend(run.pop());
+        }
+        if !run.is_empty() {
+            let style = ComputedStyle {
+                display: Display::Table,
+                ..anonymous_style(parent)
+            };
+            let table = self.new_box(BoxKind::AnonymousBlock, None, style);
+            let children = self.wrap_inline_runs(run, &style);
+            self.boxes[table.0].children = children;
+            result.push(table);
+        }
+        result.extend(after.into_iter().rev());
     }
 
     /// If `children` mixes block-level and inline-level boxes, wraps each
@@ -537,10 +633,27 @@ pub(crate) fn is_block_level(display: Display) -> bool {
             | Display::Flex
             | Display::Grid
             | Display::Table
+            // An inline table should sit in a line of text; for now it is
+            // a block.
+            | Display::InlineTable
+            | Display::TableCell
             | Display::TableRowGroup
             | Display::TableHeaderGroup
             | Display::TableFooterGroup
             | Display::TableRow
+            | Display::TableCaption
+    )
+}
+
+/// Whether a `display` value is part of a table (but not a table itself).
+pub(crate) fn is_table_part(display: Display) -> bool {
+    matches!(
+        display,
+        Display::TableRowGroup
+            | Display::TableHeaderGroup
+            | Display::TableFooterGroup
+            | Display::TableRow
+            | Display::TableCell
             | Display::TableCaption
     )
 }

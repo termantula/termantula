@@ -51,6 +51,8 @@ pub enum Value {
     BoxSizing(BoxSizing),
     /// `text-align`.
     TextAlign(TextAlign),
+    /// `caption-side`.
+    CaptionSide(CaptionSide),
     /// `inherit`, `initial` or `unset`, which any property can take.
     Keyword(Property, CssWideKeyword),
     /// A custom property, such as `--accent: #36c`, which `var()` can use
@@ -109,6 +111,8 @@ pub enum Property {
     BoxSizing,
     /// `text-align`.
     TextAlign,
+    /// `caption-side`.
+    CaptionSide,
 }
 
 /// A side of a box.
@@ -199,6 +203,26 @@ impl TextAlign {
             TextAlign::End => "end",
             TextAlign::Center => "center",
             TextAlign::Justify => "justify",
+        }
+    }
+}
+
+/// Values of `caption-side`: which side of its table a caption goes on.
+/// See https://www.w3.org/TR/css-tables-3/#caption-side
+#[derive(Debug, Clone, Copy, PartialEq, Eq)]
+pub enum CaptionSide {
+    /// `top`: above the table.
+    Top,
+    /// `bottom`: below it.
+    Bottom,
+}
+
+impl CaptionSide {
+    /// The value as written in CSS, such as `bottom`.
+    pub fn as_css(self) -> &'static str {
+        match self {
+            CaptionSide::Top => "top",
+            CaptionSide::Bottom => "bottom",
         }
     }
 }
@@ -382,6 +406,7 @@ pub(crate) fn property_for_name(name: &str) -> Option<Property> {
         "min-width" => Property::MinWidth,
         "box-sizing" => Property::BoxSizing,
         "text-align" => Property::TextAlign,
+        "caption-side" => Property::CaptionSide,
         _ => return None,
     })
 }
@@ -421,6 +446,7 @@ pub(crate) fn parse_value(name: &str, input: &mut Parser) -> Result<Value, Error
             Property::MinWidth => Value::MinWidth(parse_min_width(input)?),
             Property::BoxSizing => Value::BoxSizing(parse_box_sizing(input)?),
             Property::TextAlign => Value::TextAlign(parse_text_align(input)?),
+            Property::CaptionSide => Value::CaptionSide(parse_caption_side(input)?),
             _ => return Err(input.new_error_for_next_token()),
         },
     };
@@ -539,6 +565,16 @@ fn parse_text_align(input: &mut Parser) -> Result<TextAlign, Error> {
         "justify" => TextAlign::Justify,
         // `-webkit-center` and the like, which some sites use.
         "-webkit-center" | "-moz-center" => TextAlign::Center,
+        _ => return Err(input.new_error_for_next_token()),
+    })
+}
+
+fn parse_caption_side(input: &mut Parser) -> Result<CaptionSide, Error> {
+    let ident = input.expect_ident_cloned()?;
+    Ok(match ident.to_ascii_lowercase().as_str() {
+        // (`block-start` and `block-end` are the same for horizontal text.)
+        "top" | "block-start" => CaptionSide::Top,
+        "bottom" | "block-end" => CaptionSide::Bottom,
         _ => return Err(input.new_error_for_next_token()),
     })
 }

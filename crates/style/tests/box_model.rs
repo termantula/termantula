@@ -3,8 +3,8 @@
 
 use dom::Document;
 use termantula_style::{
-    BoxSizing, LengthPercentage as Lp, LengthPercentageAuto as Lpa, Side, StyleSource, Stylesheet,
-    TextAlign, Value, Viewport, compute_styles, parse_declarations, style_sources,
+    BoxSizing, CaptionSide, LengthPercentage as Lp, LengthPercentageAuto as Lpa, Side, StyleSource,
+    Stylesheet, TextAlign, Value, Viewport, compute_styles, parse_declarations, style_sources,
 };
 
 /// Parses a single declaration's value, or `None` if it was rejected.
@@ -122,6 +122,19 @@ fn text_align() {
         );
     }
     assert_eq!(value("text-align: middle"), None);
+}
+
+#[test]
+fn caption_side() {
+    assert_eq!(
+        value("caption-side: Bottom"),
+        Some(Value::CaptionSide(CaptionSide::Bottom))
+    );
+    assert_eq!(
+        value("caption-side: block-start"),
+        Some(Value::CaptionSide(CaptionSide::Top))
+    );
+    assert_eq!(value("caption-side: left"), None);
 }
 
 #[test]

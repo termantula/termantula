@@ -1,0 +1,689 @@
+//! Table layout: places the rows and cells of a table in a grid, with each
+//! column as wide as its content needs, as far as the width allows.
+//!
+//! This is a simplified form of CSS 2.1's automatic table layout. Each
+//! column has a narrowest width (its longest word) and a widest (its
+//! content unwrapped), and the table shares its width out between them.
+//! Columns are a whole number of character cells wide, with one blank
+//! column between them. Each row is as tall as its tallest cell.
+//! See https://www.w3.org/TR/CSS2/tables.html#auto-table-layout
+
+use style::{
+    BoxSizing, CaptionSide, ComputedStyle, Display, LengthPercentage, LengthPercentageAuto,
+};
+
+use super::{
+    CELL_WIDTH, Flow, InlineCollector, LINE_HEIGHT, Rect, TextStyle, block_widths, expand_tabs,
+    resolve, resolve_auto, text_style,
+};
+use crate::boxes::{BoxId, BoxKind, BoxTree};
+use crate::wrap::{display_width, min_content_width};
+
+/// The number of blank columns between two table columns.
+const GAP: usize = 1;
+
+/// The most columns a table can have. Cells beyond them are not shown.
+/// (Browsers allow more, but no table needs them in a terminal, and this
+/// keeps a page from making a huge grid.)
+const MAX_COLUMNS: usize = 1000;
+
+/// The narrowest and widest a box can usefully be, in columns: its
+/// min-content and max-content widths.
+/// See https://www.w3.org/TR/css-sizing-3/#intrinsic-sizes
+#[derive(Debug, Clone, Copy, Default, PartialEq)]
+pub(super) struct Sizes {
+    min: usize,
+    max: usize,
+}
+
+/// A table's captions, and its cells placed in rows and columns.
+#[derive(Debug, Default)]
+struct Grid {
+    captions: Vec<BoxId>,
+    rows: Vec<Row>,
+    /// In order of their first row, then of column.
+    cells: Vec<Cell>,
+    columns: usize,
+}
+
+/// A row of a table.
+#[derive(Debug)]
+struct Row {
+    /// The row's box, or `None` for cells that were not in a row.
+    id: Option<BoxId>,
+    /// The row group (`<tbody>`, say) it is in, if any.
+    group: Option<BoxId>,
+}
+
+/// A cell of a table, and the slots of the grid it covers.
+#[derive(Debug)]
+struct Cell {
+    id: BoxId,
+    row: usize,
+    column: usize,
+    rows: usize,
+    columns: usize,
+}
+
+impl Grid {
+    /// The grid of the table `table`. Header rows come first and footer
+    /// rows last; cells not in a row get a row of their own.
+    /// See https://www.w3.org/TR/CSS2/tables.html#table-display
+    fn new(tree: &BoxTree, table: BoxId) -> Grid {
+        let mut grid = Grid::default();
+        let mut header = None;
+        let mut footer = None;
+        let mut body = Vec::new();
+        for &child in &tree.get(table).children {
+            if !tree.get(child).kind.is_block_level() {
+                continue;
+            }
+            match tree.get(child).style.display {
+                Display::TableCaption => grid.captions.push(child),
+                Display::TableHeaderGroup if header.is_none() => header = Some(child),
+                Display::TableFooterGroup if footer.is_none() => footer = Some(child),
+                _ => body.push(child),
+            }
+        }
+
+        // Each row's box, group and cells.
+        let mut rows: Vec<(Option<BoxId>, Option<BoxId>, Vec<BoxId>)> = Vec::new();
+        let mut loose = Vec::new();
+        for part in header.into_iter().chain(body).chain(footer) {
+            match tree.get(part).style.display {
+                Display::TableRowGroup | Display::TableHeaderGroup | Display::TableFooterGroup => {
+                    end_loose(&mut loose, None, &mut rows);
+                    for &child in &tree.get(part).children {
+                        if !tree.get(child).kind.is_block_level() {
+                            continue;
+                        }
+                        if tree.get(child).style.display == Display::TableRow {
+                            end_loose(&mut loose, Some(part), &mut rows);
+                            rows.push((Some(child), Some(part), row_cells(tree, child)));
+                        } else {
+                            loose.push(child);
+                        }
+                    }
+                    end_loose(&mut loose, Some(part), &mut rows);
+                }
+                Display::TableRow => {
+                    end_loose(&mut loose, None, &mut rows);
+                    rows.push((Some(part), None, row_cells(tree, part)));
+                }
+                _ => loose.push(part),
+            }
+        }
+        end_loose(&mut loose, None, &mut rows);
+
+        // Place the cells. A cell takes the first free slot in its row;
+        // slots can be taken by cells from rows above that span down.
+        // A row span stops at the end of the row's group, and 0 means "to
+        // the end of the group".
+        // See https://html.spec.whatwg.org/multipage/tables.html#forming-a-table
+        let mut group_ends = vec![rows.len(); rows.len()];
+        for index in (0..rows.len().saturating_sub(1)).rev() {
+            group_ends[index] = if rows[index].1 == rows[index + 1].1 {
+                group_ends[index + 1]
+            } else {
+                index + 1
+            };
+        }
+        let mut taken: Vec<Vec<bool>> = vec![Vec::new(); rows.len()];
+        for (index, (_, _, cells)) in rows.iter().enumerate() {
+            let group_end = group_ends[index];
+            let mut column = 0;
+            for &cell in cells {
+                while taken[index].get(column) == Some(&true) {
+                    column += 1;
+                }
+                if column >= MAX_COLUMNS {
+                    break;
+                }
+                let layout_box = tree.get(cell);
+                let columns = layout_box.colspan.clamp(1, MAX_COLUMNS - column);
+                let rows_left = group_end - index;
+                let span_rows = match layout_box.rowspan {
+                    0 => rows_left,
+                    rowspan => rowspan.min(rows_left),
+                };
+                for row in &mut taken[index..index + span_rows] {
+                    if row.len() < column + columns {
+                        row.resize(column + columns, false);
+                    }
+                    row[column..column + columns].fill(true);
+                }
+                grid.cells.push(Cell {
+                    id: cell,
+                    row: index,
+                    column,
+                    rows: span_rows,
+                    columns,
+                });
+                column += columns;
+            }
+        }
+
+        // Drop columns that no cell starts in, such as those made only by
+        // a `colspan="100"` meaning "all the columns". (Browsers do too:
+        // otherwise each would add a gap.)
+        let used = taken.iter().map(Vec::len).max().unwrap_or(0);
+        let mut starts = vec![false; used];
+        for cell in &grid.cells {
+            starts[cell.column] = true;
+        }
+        // The new number of each old column, and of the end.
+        let mut renumber = Vec::with_capacity(used + 1);
+        let mut count = 0;
+        for starts in starts {
+            renumber.push(count);
+            count += usize::from(starts);
+        }
+        renumber.push(count);
+        for cell in &mut grid.cells {
+            let end = renumber[cell.column + cell.columns];
+            cell.column = renumber[cell.column];
+            cell.columns = end - cell.column;
+        }
+        grid.columns = count;
+        grid.rows = rows
+            .into_iter()
+            .map(|(id, group, _)| Row { id, group })
+            .collect();
+        grid
+    }
+}
+
+/// Puts cells that were not in a row into a row of their own.
+fn end_loose(
+    loose: &mut Vec<BoxId>,
+    group: Option<BoxId>,
+    rows: &mut Vec<(Option<BoxId>, Option<BoxId>, Vec<BoxId>)>,
+) {
+    if !loose.is_empty() {
+        rows.push((None, group, std::mem::take(loose)));
+    }
+}
+
+/// The cells of a row: its block-level children. A row holding only text
+/// is one cell itself.
+fn row_cells(tree: &BoxTree, row: BoxId) -> Vec<BoxId> {
+    let children = &tree.get(row).children;
+    let blocks: Vec<BoxId> = children
+        .iter()
+        .copied()
+        .filter(|&child| tree.get(child).kind.is_block_level())
+        .collect();
+    if blocks.is_empty() && !children.is_empty() {
+        vec![row]
+    } else {
+        blocks
+    }
+}
+
+/// The number of whole columns `px` pixels need.
+fn columns_for(px: f32) -> usize {
+    if px > 0.0 {
+        (px / CELL_WIDTH).ceil() as usize
+    } else {
+        0
+    }
+}
+
+/// A fixed size in pixels, ignoring percentages, which can't be known
+/// before the width is.
+fn fixed(value: LengthPercentage) -> f32 {
+    match value {
+        LengthPercentage::Px(px) => px,
+        LengthPercentage::Percent(_) => 0.0,
+    }
+}
+
+/// Shares `amount` out in proportion to `weights`, in whole numbers. What
+/// is left after rounding down goes to those that lost the most to it.
+fn share(amount: usize, weights: &[usize]) -> Vec<usize> {
+    let total: usize = weights.iter().sum();
+    if total == 0 {
+        return vec![0; weights.len()];
+    }
+    let mut shares: Vec<usize> = weights.iter().map(|w| amount * w / total).collect();
+    let mut left = amount - shares.iter().sum::<usize>();
+    let mut by_remainder: Vec<usize> = (0..weights.len()).collect();
+    by_remainder.sort_by_key(|&index| std::cmp::Reverse(amount * weights[index] % total));
+    for index in by_remainder {
+        if left == 0 {
+            break;
+        }
+        shares[index] += 1;
+        left -= 1;
+    }
+    shares
+}
+
+/// The widths of columns whose narrowest and widest widths are `min` and
+/// `max`, sharing `room` columns. Each column gets at least its narrowest
+/// width; room beyond that goes to the columns that can use it, in
+/// proportion to how much more they could use.
+fn distribute(min: &[usize], max: &[usize], room: usize) -> Vec<usize> {
+    let total_min: usize = min.iter().sum();
+    let total_max: usize = max.iter().sum();
+    if room <= total_min {
+        return min.to_vec();
+    }
+    let (base, weights, amount) = if room >= total_max {
+        // Everything fits unwrapped; wider columns get more of the rest.
+        let weights = if total_max == 0 {
+            vec![1; max.len()]
+        } else {
+            max.to_vec()
+        };
+        (max, weights, room - total_max)
+    } else {
+        let wants: Vec<usize> = min.iter().zip(max).map(|(min, max)| max - min).collect();
+        (min, wants, room - total_min)
+    };
+    base.iter()
+        .zip(share(amount, &weights))
+        .map(|(base, extra)| base + extra)
+        .collect()
+}
+
+/// Widens `columns` (and the gaps between them) evenly, if need be, to
+/// make `need` columns in all.
+fn widen(columns: &mut [usize], need: usize) {
+    let have = columns.iter().sum::<usize>() + columns.len().saturating_sub(1) * GAP;
+    if need <= have || columns.is_empty() {
+        return;
+    }
+    let extra = need - have;
+    let count = columns.len();
+    for (index, column) in columns.iter_mut().enumerate() {
+        *column += extra / count + usize::from(index < extra % count);
+    }
+}
+
+impl Flow<'_> {
+    /// Whether box `id` is laid out as a table: it is one, and has rows,
+    /// cells or captions in it. (One with only text in it is laid out like
+    /// a block.)
+    pub(super) fn is_table(&self, id: BoxId) -> bool {
+        let layout_box = self.tree.get(id);
+        matches!(
+            layout_box.style.display,
+            Display::Table | Display::InlineTable
+        ) && layout_box
+            .children
+            .iter()
+            .any(|&child| self.tree.get(child).kind.is_block_level())
+    }
+
+    /// The style table `id` is laid out with: with an `auto` width, it is
+    /// as wide as its columns want, if there is room; and it is never
+    /// narrower than its columns need.
+    pub(super) fn table_style(
+        &mut self,
+        id: BoxId,
+        mut style: ComputedStyle,
+        containing: f32,
+    ) -> ComputedStyle {
+        let sizes = self.content_sizes(id);
+        if matches!(style.width, LengthPercentageAuto::Auto) {
+            let room = block_widths(&style, containing).content;
+            let columns = sizes.max.min((room / CELL_WIDTH).floor() as usize);
+            style.width = LengthPercentageAuto::Px(columns as f32 * CELL_WIDTH);
+            style.box_sizing = BoxSizing::ContentBox;
+        }
+        let min = sizes.min as f32 * CELL_WIDTH;
+        if block_widths(&style, containing).content < min {
+            style.width = LengthPercentageAuto::Px(min);
+            style.box_sizing = BoxSizing::ContentBox;
+            style.max_width = None;
+        }
+        style
+    }
+
+    /// The narrowest and widest the content of box `id` can be, without
+    /// its own padding.
+    pub(super) fn content_sizes(&mut self, id: BoxId) -> Sizes {
+        if let Some(sizes) = self.sizes[id.index()] {
+            return sizes;
+        }
+        let tree = self.tree;
+        let layout_box = tree.get(id);
+        let sizes = if layout_box.kind == BoxKind::Rule {
+            Sizes { min: 1, max: 1 }
+        } else if self.is_table(id) {
+            self.table_sizes(id)
+        } else if layout_box
+            .children
+            .iter()
+            .any(|&child| tree.get(child).kind.is_block_level())
+        {
+            let mut sizes = Sizes::default();
+            for &child in &layout_box.children {
+                let child_sizes = self.outer_sizes(child);
+                sizes.min = sizes.min.max(child_sizes.min);
+                sizes.max = sizes.max.max(child_sizes.max);
+            }
+            sizes
+        } else {
+            inline_sizes(tree, id)
+        };
+        self.sizes[id.index()] = Some(sizes);
+        sizes
+    }
+
+    /// The narrowest and widest block-level box `id` can be, with its
+    /// padding and margins, and with any fixed width it is given.
+    fn outer_sizes(&mut self, id: BoxId) -> Sizes {
+        let mut sizes = self.content_sizes(id);
+        let style = self.tree.get(id).style;
+        let padding = columns_for(fixed(style.padding[1]) + fixed(style.padding[3]));
+        let content = |px: f32| match style.box_sizing {
+            BoxSizing::ContentBox => columns_for(px),
+            BoxSizing::BorderBox => columns_for(px).saturating_sub(padding),
+        };
+        // A fixed width is the width it wants, if its content fits.
+        if let LengthPercentageAuto::Px(width) = style.width {
+            sizes.max = content(width).max(sizes.min);
+        }
+        if let Some(LengthPercentage::Px(max_width)) = style.max_width {
+            sizes.max = sizes.max.min(content(max_width)).max(sizes.min);
+        }
+        if let LengthPercentage::Px(min_width) = style.min_width {
+            sizes.min = sizes.min.max(content(min_width));
+            sizes.max = sizes.max.max(sizes.min);
+        }
+        let margins = [style.margin[1], style.margin[3]]
+            .into_iter()
+            .filter_map(|margin| resolve_auto(margin, 0.0))
+            .map(|margin| margin.max(0.0))
+            .sum::<f32>();
+        let extra = padding + columns_for(margins);
+        Sizes {
+            min: sizes.min + extra,
+            max: sizes.max + extra,
+        }
+    }
+
+    /// The narrowest and widest table `id`'s content can be: its columns
+    /// and the gaps between them, and its captions.
+    fn table_sizes(&mut self, id: BoxId) -> Sizes {
+        let grid = Grid::new(self.tree, id);
+        let (min, max) = self.column_sizes(&grid);
+        let gaps = grid.columns.saturating_sub(1) * GAP;
+        let mut sizes = Sizes {
+            min: min.iter().sum::<usize>() + gaps,
+            max: max.iter().sum::<usize>() + gaps,
+        };
+        // Browsers let only a caption's narrowest width widen the table.
+        // We use its widest too: images are not drawn yet, so a figure
+        // laid out as a table (as on Wikipedia) would otherwise squeeze
+        // its caption into a narrow column.
+        for &caption in &grid.captions {
+            let caption_sizes = self.outer_sizes(caption);
+            sizes.min = sizes.min.max(caption_sizes.min);
+            sizes.max = sizes.max.max(caption_sizes.max);
+        }
+        sizes.max = sizes.max.max(sizes.min);
+        sizes
+    }
+
+    /// The narrowest and widest each column of `grid` can be.
+    fn column_sizes(&mut self, grid: &Grid) -> (Vec<usize>, Vec<usize>) {
+        let mut min = vec![0; grid.columns];
+        let mut max = vec![0; grid.columns];
+        let mut spanning = Vec::new();
+        for cell in &grid.cells {
+            let sizes = self.outer_sizes(cell.id);
+            if cell.columns == 1 {
+                min[cell.column] = min[cell.column].max(sizes.min);
+                max[cell.column] = max[cell.column].max(sizes.max);
+            } else {
+                spanning.push((cell, sizes));
+            }
+        }
+        // Cells that span columns widen them if they need more room than
+        // the columns give, narrowest spans first.
+        spanning.sort_by_key(|(cell, _)| cell.columns);
+        for (cell, sizes) in spanning {
+            let span = cell.column..cell.column + cell.columns;
+            widen(&mut min[span.clone()], sizes.min);
+            widen(&mut max[span], sizes.max);
+        }
+        for (max, min) in max.iter_mut().zip(&min) {
+            *max = (*max).max(*min);
+        }
+        (min, max)
+    }
+
+    /// Lays out the captions and cells of table `id`, whose content box
+    /// starts at `x` and `y` and is `width` pixels wide, and returns the
+    /// height they take.
+    pub(super) fn table(
+        &mut self,
+        id: BoxId,
+        x: f32,
+        width: f32,
+        y: f32,
+        text: TextStyle,
+        link: Option<usize>,
+    ) -> f32 {
+        let tree = self.tree;
+        let grid = Grid::new(tree, id);
+        let mut cursor = y;
+        let (top_captions, bottom_captions): (Vec<BoxId>, Vec<BoxId>) = grid
+            .captions
+            .iter()
+            .partition(|&&caption| tree.get(caption).style.caption_side == CaptionSide::Top);
+        for caption in top_captions {
+            cursor += self.block(caption, x, width, cursor, text, link);
+        }
+
+        let (min, max) = self.column_sizes(&grid);
+        let gaps = grid.columns.saturating_sub(1) * GAP;
+        let room = ((width / CELL_WIDTH).floor() as usize).saturating_sub(gaps);
+        let widths = distribute(&min, &max, room);
+        // Where each column starts, in columns from `x`, and where the
+        // next would.
+        let mut starts = Vec::with_capacity(grid.columns + 1);
+        let mut start = 0;
+        for column_width in &widths {
+            starts.push(start);
+            start += column_width + GAP;
+        }
+        starts.push(start);
+        let column_x = |column: usize| x + starts[column] as f32 * CELL_WIDTH;
+        let span_width = |cell: &Cell| {
+            (starts[cell.column + cell.columns] - starts[cell.column] - GAP) as f32 * CELL_WIDTH
+        };
+
+        // The text style of each row's cells.
+        let row_text = |row: &Row| {
+            let group = row
+                .group
+                .map_or(text, |group| text_style(&tree.get(group).style, &text));
+            row.id
+                .map_or(group, |row| text_style(&tree.get(row).style, &group))
+        };
+
+        // Lay the rows out from top to bottom. A row is as tall as its
+        // tallest cell; a cell spanning rows makes its last row taller if
+        // the rows are not tall enough for it.
+        let outer_min_columns = std::mem::replace(&mut self.min_columns, 1);
+        let mut tops = Vec::with_capacity(grid.rows.len() + 1);
+        // The cells spanning more than one row, and their heights, by the
+        // row they end in.
+        let mut spans_ending: Vec<Vec<(usize, f32)>> = vec![Vec::new(); grid.rows.len()];
+        let mut next = 0;
+        for (index, row) in grid.rows.iter().enumerate() {
+            tops.push(cursor);
+            let cell_text = row_text(row);
+            let mut height: f32 = 0.0;
+            while let Some(cell) = grid.cells.get(next)
+                && cell.row == index
+            {
+                let cell_height = self.cell(
+                    cell.id,
+                    column_x(cell.column),
+                    span_width(cell),
+                    cursor,
+                    cell_text,
+                    link,
+                );
+                if cell.rows == 1 {
+                    height = height.max(cell_height);
+                } else {
+                    spans_ending[index + cell.rows - 1].push((cell.row, cell_height));
+                }
+                next += 1;
+            }
+            for &(first_row, cell_height) in &spans_ending[index] {
+                height = height.max(tops[first_row] + cell_height - cursor);
+            }
+            cursor += height;
+        }
+        tops.push(cursor);
+        self.min_columns = outer_min_columns;
+        for caption in bottom_captions {
+            cursor += self.block(caption, x, width, cursor, text, link);
+        }
+
+        // Where the rows, row groups and cells are.
+        let mut groups: Vec<(BoxId, f32, f32)> = Vec::new();
+        for (index, row) in grid.rows.iter().enumerate() {
+            let (top, bottom) = (tops[index], tops[index + 1]);
+            if let Some(row) = row.id {
+                self.rects[row.index()] = Some(Rect {
+                    x,
+                    y: top,
+                    width,
+                    height: bottom - top,
+                });
+            }
+            match (row.group, groups.last_mut()) {
+                (Some(group), Some(last)) if last.0 == group => last.2 = bottom,
+                (Some(group), _) => groups.push((group, top, bottom)),
+                (None, _) => {}
+            }
+        }
+        for (group, top, bottom) in groups {
+            self.rects[group.index()] = Some(Rect {
+                x,
+                y: top,
+                width,
+                height: bottom - top,
+            });
+        }
+        for cell in &grid.cells {
+            let top = tops[cell.row];
+            self.rects[cell.id.index()] = Some(Rect {
+                x: column_x(cell.column),
+                y: top,
+                width: span_width(cell),
+                height: tops[cell.row + cell.rows] - top,
+            });
+        }
+        cursor - y
+    }
+
+    /// Lays out the content of table cell `id`, at `x` and `y`, `width`
+    /// pixels wide, and returns the height it takes, with its padding.
+    fn cell(
+        &mut self,
+        id: BoxId,
+        x: f32,
+        width: f32,
+        y: f32,
+        parent_text: TextStyle,
+        parent_link: Option<usize>,
+    ) -> f32 {
+        let tree = self.tree;
+        let layout_box = tree.get(id);
+        let style = &layout_box.style;
+        let link = layout_box.link.or(parent_link);
+        let [top, right, bottom, left] = style.padding.map(|padding| resolve(padding, width));
+        // Padding above and below is rounded to whole lines, so that the
+        // text of cells in a row starts on the same line even if their
+        // padding differs by less than a line.
+        let [top, bottom] =
+            [top, bottom].map(|padding| (padding / LINE_HEIGHT).round() * LINE_HEIGHT);
+        let content_width = (width - left - right).max(0.0);
+        let text = text_style(style, &parent_text);
+        let content_height = if layout_box
+            .children
+            .iter()
+            .any(|&child| tree.get(child).kind.is_block_level())
+        {
+            self.block_children(id, x + left, content_width, y + top, text, link)
+        } else {
+            self.inline_content(id, x + left, content_width, y + top, text, link)
+        };
+        let height = top + content_height + bottom;
+        self.rects[id.index()] = Some(Rect {
+            x,
+            y,
+            width,
+            height,
+        });
+        height
+    }
+}
+
+/// The narrowest and widest the inline content (text) of box `id` can be.
+fn inline_sizes(tree: &BoxTree, id: BoxId) -> Sizes {
+    let layout_box = tree.get(id);
+    let mut collector = InlineCollector::new(TextStyle::default());
+    for &child in &layout_box.children {
+        collector.add_box(tree, child, TextStyle::default(), None);
+    }
+    let text = collector.text;
+    let max = text
+        .split('\n')
+        .map(|line| display_width(&expand_tabs(line)))
+        .max()
+        .unwrap_or(0);
+    let min = if super::wraps(layout_box.style.white_space) {
+        min_content_width(&text)
+    } else {
+        max
+    };
+    Sizes { min, max }
+}
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+
+    #[test]
+    fn share_rounds_fairly() {
+        assert_eq!(share(10, &[1, 1, 1]), [4, 3, 3]);
+        assert_eq!(share(5, &[3, 1]), [4, 1]);
+        assert_eq!(share(3, &[0, 0]), [0, 0]);
+    }
+
+    #[test]
+    fn columns_get_what_they_want_when_it_fits() {
+        assert_eq!(distribute(&[3, 4], &[10, 20], 30), [10, 20]);
+        // More room: wider columns get more of it.
+        assert_eq!(distribute(&[3, 4], &[10, 20], 33), [11, 22]);
+    }
+
+    #[test]
+    fn columns_share_what_room_there_is() {
+        // Each gets its narrowest, plus room in proportion to what more it
+        // could use (7 and 16 here).
+        assert_eq!(distribute(&[3, 4], &[10, 20], 14), [5, 9]);
+        // Too little room: the narrowest widths, which overflow.
+        assert_eq!(distribute(&[3, 4], &[10, 20], 5), [3, 4]);
+    }
+
+    #[test]
+    fn spanning_cells_widen_their_columns_evenly() {
+        let mut columns = [2, 2];
+        widen(&mut columns, 10);
+        assert_eq!(columns, [5, 4]);
+        let mut columns = [5, 5];
+        widen(&mut columns, 8);
+        assert_eq!(columns, [5, 5]);
+    }
+}

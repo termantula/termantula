@@ -29,8 +29,11 @@ pub const CELL_WIDTH: f32 = 8.0;
 /// The height of a line of text (a row of cells), in CSS pixels.
 pub const LINE_HEIGHT: f32 = 16.0;
 /// Text is never wrapped narrower than this many columns, however narrow
-/// its box, so that deeply nested text stays readable.
+/// its box, so that deeply nested text stays readable. (Table cells are
+/// exempt: table layout has already made them wide enough.)
 const MIN_TEXT_COLUMNS: usize = 10;
+
+mod table;
 
 /// A rectangle, in CSS pixels from the top left of the page.
 #[derive(Debug, Clone, Copy, Default, PartialEq)]
@@ -187,6 +190,8 @@ pub fn layout(tree: BoxTree, width: f32) -> PageLayout {
         rects: vec![None; tree.len()],
         lines: Vec::new(),
         markers: Vec::new(),
+        sizes: vec![None; tree.len()],
+        min_columns: MIN_TEXT_COLUMNS,
     };
     let height = match tree.root() {
         Some(root) => {
@@ -255,6 +260,11 @@ struct Flow<'a> {
     lines: Vec<LineBox>,
     /// List markers for the next line, outermost first.
     markers: Vec<Marker>,
+    /// The narrowest and widest each box's content can be, worked out
+    /// when first needed. See [`Flow::content_sizes`].
+    sizes: Vec<Option<table::Sizes>>,
+    /// Text is not wrapped narrower than this many columns.
+    min_columns: usize,
 }
 
 /// The used size of a length or percentage, given the containing block's
@@ -369,7 +379,12 @@ impl Flow<'_> {
         let layout_box = tree.get(id);
         // A link that is a block (or holds blocks) covers all the text in it.
         let link = layout_box.link.or(parent_link);
-        let style = layout_box.style;
+        let mut style = layout_box.style;
+        // A table is as wide as its columns need, if it can be.
+        let table = self.is_table(id);
+        if table {
+            style = self.table_style(id, style, containing);
+        }
         let widths = block_widths(&style, containing);
         let border_x = x + widths.margin_left;
         let content_x = border_x + widths.padding_left;
@@ -396,6 +411,7 @@ impl Flow<'_> {
 
         let mut content_height = match layout_box.kind {
             BoxKind::Rule => LINE_HEIGHT,
+            _ if table => self.table(id, content_x, widths.content, content_y, text, link),
             _ if layout_box
                 .children
                 .iter()
@@ -472,7 +488,8 @@ impl Flow<'_> {
     /// padding, and its content is blocks.
     fn top_collapses_through(&self, id: BoxId) -> bool {
         let layout_box = self.tree.get(id);
-        is_zero(layout_box.style.padding[0])
+        margins_collapse_into(layout_box.style.display)
+            && is_zero(layout_box.style.padding[0])
             && layout_box
                 .children
                 .first()
@@ -482,7 +499,8 @@ impl Flow<'_> {
     /// Whether a box's bottom margin adjoins its last child's.
     fn bottom_collapses_through(&self, id: BoxId) -> bool {
         let layout_box = self.tree.get(id);
-        is_zero(layout_box.style.padding[2])
+        margins_collapse_into(layout_box.style.display)
+            && is_zero(layout_box.style.padding[2])
             && layout_box
                 .children
                 .last()
@@ -550,7 +568,7 @@ impl Flow<'_> {
             ..
         } = collector;
 
-        let columns = ((width / CELL_WIDTH).floor() as usize).max(MIN_TEXT_COLUMNS);
+        let columns = ((width / CELL_WIDTH).floor() as usize).max(self.min_columns);
         let ranges = line_ranges(&content, layout_box.style.white_space, columns);
         if ranges.is_empty() {
             return 0.0;
@@ -652,6 +670,24 @@ impl Flow<'_> {
     }
 }
 
+/// Whether the margins of a box with this `display` can collapse with those
+/// of its children. Tables and their parts lay out their content on their
+/// own (they are "block formatting contexts"), so they can't.
+/// See https://www.w3.org/TR/CSS2/box.html#collapsing-margins
+fn margins_collapse_into(display: Display) -> bool {
+    !matches!(
+        display,
+        Display::Table
+            | Display::InlineTable
+            | Display::TableRowGroup
+            | Display::TableHeaderGroup
+            | Display::TableFooterGroup
+            | Display::TableRow
+            | Display::TableCell
+            | Display::TableCaption
+    )
+}
+
 /// Whether a padding is zero.
 fn is_zero(value: LengthPercentage) -> bool {
     match value {
@@ -716,21 +752,12 @@ impl InlineCollector {
             BoxKind::Inline => {
                 let style = text_style(&layout_box.style, &text);
                 let link = layout_box.link.or(link);
-                // Table cells are spaced apart, until tables come in
-                // milestone 3.
-                let cell = layout_box.style.display == Display::TableCell;
-                if cell {
-                    self.collapsible_space(style, link);
-                }
                 // If a collapsed space is waiting, it will go before the
                 // box's content, so the content starts after it.
                 let space = usize::from(self.pending_space && !self.text.is_empty());
                 self.inline_starts.push((id, self.text.len() + space));
                 for &child in &layout_box.children {
                     self.add_box(tree, child, style, link);
-                }
-                if cell {
-                    self.collapsible_space(style, link);
                 }
             }
             // Block-level boxes are never inside inline content.
@@ -821,7 +848,7 @@ fn line_ranges(text: &str, white_space: WhiteSpace, columns: usize) -> Vec<(Rang
     if text.is_empty() {
         return Vec::new();
     }
-    let wraps = !matches!(white_space, WhiteSpace::Pre | WhiteSpace::Nowrap);
+    let wraps = wraps(white_space);
     let text = text.strip_suffix('\n').unwrap_or(text);
     let mut ranges = Vec::new();
     let mut start = 0;
@@ -979,7 +1006,7 @@ fn text_style(style: &ComputedStyle, parent: &TextStyle) -> TextStyle {
     let visible = |color: Rgba| color.alpha > 0;
     // A background is drawn behind an inline element's text, and the text
     // of the inline elements in it. Block backgrounds are drawn as boxes.
-    let background = if is_block_level(style.display) || style.display == Display::TableCell {
+    let background = if is_block_level(style.display) {
         None
     } else {
         Some(style.background_color)
@@ -997,6 +1024,11 @@ fn text_style(style: &ComputedStyle, parent: &TextStyle) -> TextStyle {
         underline: parent.underline || line.underline,
         line_through: parent.line_through || line.line_through,
     }
+}
+
+/// Whether text with this `white-space` is wrapped to fit.
+fn wraps(white_space: WhiteSpace) -> bool {
+    !matches!(white_space, WhiteSpace::Pre | WhiteSpace::Nowrap)
 }
 
 /// Replaces tabs with spaces, to the next multiple of 8 columns.

@@ -8,7 +8,7 @@ use dom::{Document, NodeData, NodeId};
 use crate::custom::{self, CustomProperties};
 
 use crate::{
-    BoxSizing, Color, CssWideKeyword, Declaration, Display, FontStyle, FontWeight,
+    BoxSizing, CaptionSide, Color, CssWideKeyword, Declaration, Display, FontStyle, FontWeight,
     LengthPercentage, LengthPercentageAuto, Property, Rgba, Rule, Specificity, Stylesheet,
     TRANSPARENT, TextAlign, TextDecorationLine, Value, Viewport, WhiteSpace, parse_declarations,
 };
@@ -59,6 +59,8 @@ pub struct ComputedStyle {
     pub box_sizing: BoxSizing,
     /// How lines of text line up. Inherited.
     pub text_align: TextAlign,
+    /// Which side of its table a caption goes on. Inherited.
+    pub caption_side: CaptionSide,
 }
 
 impl ComputedStyle {
@@ -83,6 +85,7 @@ impl ComputedStyle {
         min_width: LengthPercentage::Px(0.0),
         box_sizing: BoxSizing::ContentBox,
         text_align: TextAlign::Start,
+        caption_side: CaptionSide::Top,
     };
 }
 
@@ -188,6 +191,9 @@ fn describe(style: &ComputedStyle) -> String {
     }
     if style.text_align != initial.text_align {
         parts.push(format!("text-align: {}", style.text_align.as_css()));
+    }
+    if style.caption_side != initial.caption_side {
+        parts.push(format!("caption-side: {}", style.caption_side.as_css()));
     }
     parts.join("; ")
 }
@@ -480,6 +486,7 @@ fn compute(
         font_weight: parent.font_weight,
         font_style: parent.font_style,
         text_align: parent.text_align,
+        caption_side: parent.caption_side,
         ..initial
     };
 
@@ -537,6 +544,7 @@ fn apply(style: &mut ComputedStyle, value: &Value, parent: &ComputedStyle) {
         Value::MinWidth(min_width) => style.min_width = *min_width,
         Value::BoxSizing(box_sizing) => style.box_sizing = *box_sizing,
         Value::TextAlign(text_align) => style.text_align = *text_align,
+        Value::CaptionSide(side) => style.caption_side = *side,
         Value::Keyword(property, keyword) => {
             apply_keyword(style, *property, *keyword, parent);
         }
@@ -573,6 +581,7 @@ fn apply_keyword(
             | Property::FontWeight
             | Property::FontStyle
             | Property::TextAlign
+            | Property::CaptionSide
     );
     let inherit = match keyword {
         CssWideKeyword::Inherit => true,
@@ -601,6 +610,7 @@ fn apply_keyword(
         Property::MinWidth => style.min_width = from.min_width,
         Property::BoxSizing => style.box_sizing = from.box_sizing,
         Property::TextAlign => style.text_align = from.text_align,
+        Property::CaptionSide => style.caption_side = from.caption_side,
     }
 }
 

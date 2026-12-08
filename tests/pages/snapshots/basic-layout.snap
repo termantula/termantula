@@ -59,14 +59,23 @@ block <html> at 0,0 size 640x896
         line at y 608: "A picture of a cat and an image without alt text: (nothing shown)."
       block <h3> at 0,640 size 640x16
         line at y 640: "A table"
-      block <table> at 0,672 size 640x48
-        block <tbody> at 0,672 size 640x48
-          block <tr> at 0,672 size 640x16
-            line at y 672: "Name Legs"
-          block <tr> at 0,688 size 640x16
-            line at y 688: "Spider 8"
-          block <tr> at 0,704 size 640x16
-            line at y 704: "Cat 4"
+      block <table> at 0,672 size 88x48
+        block <tbody> at 0,672 size 88x48
+          block <tr> at 0,672 size 88x16
+            block <th> at 0,672 size 48x16
+              line at y 672: " Name"
+            block <th> at 56,672 size 32x16
+              line at y 672: "       Legs"
+          block <tr> at 0,688 size 88x16
+            block <td> at 0,688 size 48x16
+              line at y 688: "Spider"
+            block <td> at 56,688 size 32x16
+              line at y 688: "       8"
+          block <tr> at 0,704 size 88x16
+            block <td> at 0,704 size 48x16
+              line at y 704: "Cat"
+            block <td> at 56,704 size 32x16
+              line at y 704: "       4"
       block <h3> at 0,736 size 640x16
         line at y 736: "Other scripts"
       block <p> at 0,768 size 640x32

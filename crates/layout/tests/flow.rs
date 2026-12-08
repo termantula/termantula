@@ -517,3 +517,151 @@ fn wide_characters_take_two_columns() {
     let bold = &layout.lines[0].runs[1];
     assert_eq!((bold.x, bold.text.as_str()), (40.0, "語"));
 }
+
+/// The lines of `html`, laid out `width` pixels wide, as text.
+fn text_at(html: &str, width: f32) -> Vec<String> {
+    lines_at(html, width)
+        .into_iter()
+        .map(|(_, text)| text)
+        .collect()
+}
+
+#[test]
+fn table_columns_are_as_wide_as_their_content() {
+    let html = "<table><tr><td>Spider<td>8<td>legs\
+                <tr><td>Cat<td>4<td>legs, and whiskers</table>";
+    // (Each cell's text is a line of its own.)
+    assert_eq!(
+        text_at(html, 640.0),
+        [
+            "Spider",
+            "       8",
+            "         legs",
+            "Cat",
+            "       4",
+            "         legs, and whiskers",
+        ]
+    );
+    // The table is as wide as its columns and the gaps between them.
+    assert_eq!(
+        rect(&format!("<table id=t>{}", &html[7..]), "t"),
+        (0.0, 0.0, 27.0 * 8.0, 32.0)
+    );
+}
+
+#[test]
+fn table_columns_share_the_width_when_text_must_wrap() {
+    // 20 columns: "Name" needs 4, and the long cell gets the rest.
+    let html = "<table><tr><td>Name<td>a long description of the thing</table>";
+    assert_eq!(
+        text_at(html, 160.0),
+        [
+            "Name",
+            "     a long",
+            "     description of",
+            "     the thing"
+        ]
+    );
+}
+
+#[test]
+fn table_cells_wrap_narrower_than_other_text() {
+    // Text outside tables keeps at least 10 columns; in a 5-column cell,
+    // it wraps to 5.
+    let html = "<table><tr><td>xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx\
+                <td>aa bb cc</table>";
+    let lines = text_at(html, 360.0);
+    assert_eq!(
+        lines[1..],
+        [
+            "                                        aa bb",
+            "                                        cc"
+        ]
+    );
+}
+
+#[test]
+fn table_cells_span_rows_and_columns() {
+    let html = "<table>\
+                <tr><td rowspan=2 id=tall>A<br>B<br>C<td>one<td>two\
+                <tr><td colspan=2 id=wide>one and two</table>";
+    // The tall cell makes the second row taller. The wide cell needs 11
+    // columns, so the two it spans grow from 3 to 5.
+    assert_eq!(rect(html, "tall"), (0.0, 0.0, 8.0, 48.0));
+    assert_eq!(rect(html, "wide"), (16.0, 16.0, 88.0, 32.0));
+    assert_eq!(
+        text_at(html, 640.0),
+        ["A", "B", "C", "  one", "        two", "  one and two"]
+    );
+}
+
+#[test]
+fn table_header_rows_go_first_and_footer_rows_last() {
+    let html = "<table><caption>Title</caption>\
+                <tfoot><tr><td>foot</tfoot>\
+                <tbody><tr><td>body</tbody>\
+                <thead><tr><td>head</thead>\
+                <caption style='caption-side: bottom'>Below</caption></table>";
+    let mut lines = lines(html);
+    lines.sort_by(|a, b| a.0.total_cmp(&b.0));
+    let text: Vec<&str> = lines.iter().map(|(_, text)| text.trim()).collect();
+    assert_eq!(text, ["Title", "head", "body", "foot", "Below"]);
+}
+
+#[test]
+fn table_rows_are_as_tall_as_their_tallest_cell() {
+    let html = "<table><tr id=row><td id=short>a<td>b<br>c<br>d</table><p id=after>after";
+    assert_eq!(rect(html, "row"), (0.0, 0.0, 24.0, 48.0));
+    // Cells fill their row.
+    assert_eq!(rect(html, "short"), (0.0, 0.0, 8.0, 48.0));
+    assert_eq!(rect(html, "after").1, 64.0);
+}
+
+#[test]
+fn tables_with_a_width_share_the_room_out() {
+    let html = "<table id=t style='width: 100%'><tr><td id=a>aa<td id=b>bbbbbb</table>";
+    assert_eq!(rect(html, "t").2, 640.0);
+    // 79 columns after the gap: in proportion to 2 and 6.
+    assert_eq!(rect(html, "a").2, 20.0 * 8.0);
+    assert_eq!(rect(html, "b").2, 59.0 * 8.0);
+}
+
+#[test]
+fn table_cell_padding_is_rounded_to_whole_lines() {
+    let html = "<table><tr><td style='padding: 4px 8px'>a<td>b</table>";
+    // The cell is 3 columns wide: "a" between a column of padding each
+    // side.
+    assert_eq!(text_at(html, 640.0), [" a", "    b"]);
+}
+
+#[test]
+fn tables_nest() {
+    let html = "<table><tr><td>outer<td><table><tr><td>in<td>ner</table></table>";
+    assert_eq!(text_at(html, 640.0), ["outer", "      in", "         ner"]);
+}
+
+#[test]
+fn a_table_with_only_text_is_a_block() {
+    let html = "<div style='display: table'>just text</div>";
+    assert_eq!(text_at(html, 640.0), ["just text"]);
+}
+
+#[test]
+fn tables_have_at_most_a_thousand_columns() {
+    let html = format!(
+        "<table><tr>{}<td id=far>far</table>",
+        "<td colspan=1000>a".repeat(3)
+    );
+    // The first cell takes all the columns; the others are not shown.
+    let (document, layout) = lay_out(&html);
+    assert_eq!(layout.rect(box_of(&document, &layout, "far")), None);
+    assert_eq!(text_at(&html, 640.0), ["a"]);
+}
+
+#[test]
+fn table_columns_that_no_cell_starts_in_are_dropped() {
+    // A common way to say "all the columns".
+    let html = "<table id=t><tr><td colspan=100>all<tr><td>a<td>b</table>";
+    assert_eq!(rect(html, "t").2, 3.0 * 8.0);
+    assert_eq!(text_at(html, 640.0), ["all", "a", "  b"]);
+}

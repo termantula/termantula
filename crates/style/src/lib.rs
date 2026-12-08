@@ -28,7 +28,7 @@ pub use selector::{
     AttributeOperator, AttributeSelector, Combinator, Compound, PseudoClass, Selector, Step,
 };
 pub use values::{
-    BoxSizing, Color, CssWideKeyword, Declaration, Display, FontStyle, FontWeight,
+    BoxSizing, CaptionSide, Color, CssWideKeyword, Declaration, Display, FontStyle, FontWeight,
     LengthPercentage, LengthPercentageAuto, Property, Rgba, Side, TRANSPARENT, TextAlign,
     TextDecorationLine, Value, WhiteSpace,
 };

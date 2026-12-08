@@ -194,3 +194,39 @@ fn very_deep_nesting_is_flattened() {
     let dump = tree.dump(&document);
     assert!(dump.contains("text \"deep \"") && dump.contains("text \"text\""));
 }
+
+#[test]
+fn table_cells_know_their_spans() {
+    // `colspan=0` means 1; `rowspan=0` means "to the end of the group".
+    assert_eq!(
+        boxes(
+            "<table><colgroup><col></colgroup>\
+             <tr><td colspan=2 rowspan=0>a<td colspan=0 rowspan=x>b</table>"
+        ),
+        "block <table>\n\
+         \x20 block <tbody>\n\
+         \x20   block <tr>\n\
+         \x20     block <td> colspan 2 rowspan 0\n\
+         \x20       text \"a\"\n\
+         \x20     block <td>\n\
+         \x20       text \"b\"\n"
+    );
+}
+
+#[test]
+fn table_parts_outside_a_table_get_an_anonymous_table() {
+    assert_eq!(
+        boxes(
+            "<div><span style=display:table-cell>a</span> \
+             <span style=display:table-cell>b</span> after</div>"
+        ),
+        "block <div>\n\
+         \x20 anonymous table\n\
+         \x20   block <span>\n\
+         \x20     text \"a\"\n\
+         \x20   block <span>\n\
+         \x20     text \"b\"\n\
+         \x20 anonymous block\n\
+         \x20   text \" after\"\n"
+    );
+}
