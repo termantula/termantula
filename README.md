@@ -65,6 +65,7 @@ In the viewer:
 | `t` | Open the URL bar to load an address in a new tab |
 | `gt` / `gT` | Go to the next / previous tab. With two tabs or more, a tab bar on the top row shows each tab's title. |
 | `x` | Close the tab (not the last one) |
+| Esc | Stop loading, while the tab on screen is loading a page |
 | `q`, Esc or Ctrl-C | Quit |
 
 ## Tests

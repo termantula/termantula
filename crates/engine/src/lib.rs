@@ -6,6 +6,7 @@
 //! putting the stages together themselves. It never touches the terminal.
 
 mod form;
+mod loader;
 
 use dom::Document;
 use net::FetchError;
@@ -14,6 +15,7 @@ use style::{StyleSource, Styles, Stylesheet};
 
 pub use dom::{ButtonKind, Control, NodeId};
 pub use form::{Submission, SubmitError};
+pub use loader::{Load, Loaded, Loader, Ticket};
 pub use net::{Client, Initiator, Post};
 pub use net::{DEFAULT_SEARCH_URL, address_from_input, default_cookie_file};
 pub use style::Viewport;
@@ -69,7 +71,7 @@ pub fn load(
     initiator: &Initiator,
     viewport: Viewport,
 ) -> Result<Page, FetchError> {
-    let fetched = client.fetch(address, initiator)?;
+    let fetched = fetch(client, &Load::Address(address.to_string()), initiator)?;
     Ok(finish_loading(client, fetched, viewport))
 }
 
@@ -82,27 +84,45 @@ pub fn load_submission(
     initiator: &Initiator,
     viewport: Viewport,
 ) -> Result<Page, FetchError> {
-    match &submission.post {
-        None => load(client, submission.url.as_str(), initiator, viewport),
-        Some(post) => {
-            let fetched = client.post(&submission.url, post, initiator)?;
-            let mut page = finish_loading(client, fetched, viewport);
-            page.posted = true;
-            Ok(page)
+    let fetched = fetch(client, &Load::Submission(submission.clone()), initiator)?;
+    Ok(finish_loading(client, fetched, viewport))
+}
+
+/// A page fetched but not yet parsed: the first half of loading.
+struct Fetched {
+    document: net::Document,
+    /// Whether it is the answer to a form sent with POST.
+    posted: bool,
+}
+
+/// Fetches what `load` asks for with `client`: the first half of loading.
+fn fetch(client: &Client, load: &Load, initiator: &Initiator) -> Result<Fetched, FetchError> {
+    let (document, posted) = match load {
+        Load::Address(address) => (client.fetch(address, initiator)?, false),
+        Load::Submission(Submission { url, post: None }) => {
+            (client.fetch(url.as_str(), initiator)?, false)
         }
-    }
+        Load::Submission(Submission {
+            url,
+            post: Some(post),
+        }) => (client.post(url, post, initiator)?, true),
+    };
+    Ok(Fetched { document, posted })
 }
 
 /// Makes a page from a fetched document, loading its stylesheets with
-/// `client`.
-fn finish_loading(client: &Client, fetched: net::Document, viewport: Viewport) -> Page {
-    let page_url = fetched.url.clone();
-    Page::new(&fetched.body, fetched.url, viewport, |url| {
+/// `client`: the second half of loading.
+fn finish_loading(client: &Client, fetched: Fetched, viewport: Viewport) -> Page {
+    let Fetched { document, posted } = fetched;
+    let page_url = document.url.clone();
+    let mut page = Page::new(&document.body, document.url, viewport, |url| {
         client
             .fetch_resource(url, &page_url)
             .map(|stylesheet| stylesheet.body)
             .map_err(|error| error_chain(&error))
-    })
+    });
+    page.posted = posted;
+    page
 }
 
 impl Page {

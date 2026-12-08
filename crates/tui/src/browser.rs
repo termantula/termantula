@@ -38,11 +38,32 @@ const HINT_STYLE: Style = Style::new()
 
 /// What the event loop should do after a key press.
 #[derive(Debug, Clone, PartialEq, Eq)]
-pub(crate) enum Action {
+pub(crate) enum Command {
     Continue,
     Quit,
-    /// Load this page and show it with [`Browser::loaded`].
+    /// Start loading this page, and hand the result to
+    /// [`Browser::finished`] with the ticket.
+    Load(engine::Ticket, Request),
+}
+
+/// What a key press asks for, before a load is given a ticket.
+#[derive(Debug, Clone, PartialEq, Eq)]
+enum Action {
+    Continue,
+    Quit,
     Load(Request),
+}
+
+/// A page being loaded in the background.
+struct Pending {
+    ticket: engine::Ticket,
+    /// The [`Tab::id`] of the tab it is for (for a new tab, the tab it was
+    /// opened from).
+    tab: u64,
+    kind: LoadKind,
+    address: String,
+    /// Whether it is a form being sent.
+    post: bool,
 }
 
 /// The search prompt's label.
@@ -93,6 +114,14 @@ pub(crate) struct Browser {
     /// What text typed in the URL bar that isn't an address is searched
     /// with: a URL with `%s` for the query.
     search_url: String,
+    /// Pages being loaded, oldest first.
+    pending: Vec<Pending>,
+    /// Loads that are no longer wanted, for the event loop to cancel.
+    cancelled: Vec<engine::Ticket>,
+    /// The next load's ticket number.
+    next_ticket: u64,
+    /// The next new tab's [`Tab::id`].
+    next_tab_id: u64,
 }
 
 impl Browser {
@@ -100,6 +129,7 @@ impl Browser {
     /// given size and background.
     pub(crate) fn new(content: Page, width: u16, height: u16, background: Background) -> Browser {
         let (tab, outcome) = Tab::new(
+            0,
             content,
             width,
             page_height(height, 1),
@@ -117,6 +147,10 @@ impl Browser {
             width,
             height,
             search_url: engine::DEFAULT_SEARCH_URL.to_string(),
+            pending: Vec::new(),
+            cancelled: Vec::new(),
+            next_ticket: 0,
+            next_tab_id: 1,
         };
         browser.apply(outcome);
         browser
@@ -127,27 +161,109 @@ impl Browser {
         &mut self.tabs[self.active]
     }
 
-    /// Shows a page loaded for a [`Request`] of the given kind: in a new tab
-    /// after the one on screen, or in the tab on screen.
-    pub(crate) fn loaded(&mut self, kind: LoadKind, content: Page) {
-        self.message = None;
+    /// Shows a page loaded for the [`Command::Load`] with `ticket`, or
+    /// `error` if it failed. A load that is no longer wanted (cancelled, or
+    /// for a tab since closed) is ignored.
+    pub(crate) fn finished(&mut self, ticket: engine::Ticket, result: Result<Page, String>) {
+        let Some(index) = self.pending.iter().position(|load| load.ticket == ticket) else {
+            return;
+        };
+        let load = self.pending.remove(index);
+        let Some(tab) = self.tabs.iter().position(|tab| tab.id == load.tab) else {
+            return;
+        };
+        match result {
+            Ok(content) => self.show_loaded(tab, load.kind, content),
+            // Said even if the tab isn't on screen, so it isn't missed.
+            Err(error) => self.message = Some(error),
+        }
+    }
+
+    /// Shows a loaded page in the tab at `index` in `tabs`, or, for
+    /// [`LoadKind::NewTab`], in a new tab after it.
+    fn show_loaded(&mut self, index: usize, kind: LoadKind, content: Page) {
+        let on_screen = index == self.active;
         let outcome = if kind == LoadKind::NewTab {
             let tab_count = self.tabs.len() + 1;
             let (tab, outcome) = Tab::new(
+                self.next_tab_id,
                 content,
                 self.width,
                 page_height(self.height, tab_count),
                 viewport(self.width, self.height),
             );
-            self.active += 1;
-            self.tabs.insert(self.active, tab);
-            // With a second tab, the tab bar takes a row from the page.
-            self.fit_active_tab();
+            self.next_tab_id += 1;
+            self.tabs.insert(index + 1, tab);
+            // The new tab comes on screen if it was opened from the tab on
+            // screen. Otherwise the tab on screen stays, though its place in
+            // `tabs` moves along if the new tab went before it.
+            if index <= self.active {
+                self.active += 1;
+            }
             outcome
         } else {
-            self.tab().loaded(kind, content)
+            self.tabs[index].loaded(kind, content)
         };
-        self.apply(outcome);
+        // The tab bar may have just come, taking a row from the page.
+        self.fit_active_tab();
+        if on_screen {
+            self.message = None;
+            self.apply(outcome);
+        }
+    }
+
+    /// Shows a page loaded for a [`Request`] of the given kind, for the tab
+    /// on screen, as if it had been loaded in the background.
+    #[cfg(test)]
+    pub(crate) fn loaded(&mut self, kind: LoadKind, content: Page) {
+        self.show_loaded(self.active, kind, content);
+    }
+
+    /// Records a load for the tab on screen and gives it a ticket. A load
+    /// into the tab replaces any it was already waiting for; a load into a
+    /// new tab doesn't, nor is it replaced.
+    fn start_load(&mut self, request: &Request) -> engine::Ticket {
+        let tab = self.tabs[self.active].id;
+        if request.kind != LoadKind::NewTab {
+            self.cancel_loads(|load| load.tab == tab && load.kind != LoadKind::NewTab);
+        }
+        let ticket = engine::Ticket(self.next_ticket);
+        self.next_ticket += 1;
+        self.pending.push(Pending {
+            ticket,
+            tab,
+            kind: request.kind,
+            address: request.address.clone(),
+            post: request.post.is_some(),
+        });
+        ticket
+    }
+
+    /// Forgets the pending loads `which` picks, and hands them to the event
+    /// loop to cancel. Says whether there were any.
+    fn cancel_loads(&mut self, which: impl Fn(&Pending) -> bool) -> bool {
+        let before = self.cancelled.len();
+        let cancelled = &mut self.cancelled;
+        self.pending.retain(|load| {
+            if which(load) {
+                cancelled.push(load.ticket);
+                false
+            } else {
+                true
+            }
+        });
+        self.cancelled.len() > before
+    }
+
+    /// The loads that are no longer wanted, for the event loop to cancel.
+    pub(crate) fn take_cancelled(&mut self) -> Vec<engine::Ticket> {
+        std::mem::take(&mut self.cancelled)
+    }
+
+    /// The newest load the tab on screen is waiting for, if any.
+    fn active_load(&self) -> Option<&Pending> {
+        let tab = self.tabs[self.active].id;
+        self.pending.iter().rev().find(|load| load.tab == tab)
     }
 
     /// Sets what text typed in the URL bar that isn't an address is
@@ -162,7 +278,19 @@ impl Browser {
     }
 
     /// Handles one key press.
-    pub(crate) fn handle_key(&mut self, key: KeyEvent) -> Action {
+    pub(crate) fn handle_key(&mut self, key: KeyEvent) -> Command {
+        match self.key(key) {
+            Action::Continue => Command::Continue,
+            Action::Quit => Command::Quit,
+            Action::Load(request) => {
+                let ticket = self.start_load(&request);
+                Command::Load(ticket, request)
+            }
+        }
+    }
+
+    /// Works out what a key press asks for.
+    fn key(&mut self, key: KeyEvent) -> Action {
         self.message = None;
         if self.prompt.is_some() {
             return self.prompt_key(key);
@@ -194,6 +322,15 @@ impl Browser {
                 _ => {}
             }
             return Action::Continue;
+        }
+
+        // Esc stops the tab on screen loading, if it is; otherwise it quits.
+        if key.code == KeyCode::Esc {
+            let tab = self.tabs[self.active].id;
+            if self.cancel_loads(|load| load.tab == tab) {
+                self.message = Some("Stopped loading".to_string());
+                return Action::Continue;
+            }
         }
 
         let tab = &mut self.tabs[self.active];
@@ -383,7 +520,8 @@ impl Browser {
         if self.tabs.len() == 1 {
             return Outcome::Message("This is the last tab (q quits)".to_string());
         }
-        self.tabs.remove(self.active);
+        let closed = self.tabs.remove(self.active);
+        self.cancel_loads(|load| load.tab == closed.id);
         // The tab after it takes its place, or the one before at the end.
         self.active = self.active.min(self.tabs.len() - 1);
         self.fit_active_tab();
@@ -485,7 +623,13 @@ impl Browser {
                 format!("Open link in new tab: {}", hints.typed)
             }
             (None, Some(hints)) => format!("Follow link: {}", hints.typed),
-            (None, None) => tab.status_address(),
+            (None, None) => match self.active_load() {
+                Some(load) if load.post => {
+                    format!("Sending form to {} ... (Esc to stop)", load.address)
+                }
+                Some(load) => format!("Loading {} ... (Esc to stop)", load.address),
+                None => tab.status_address(),
+            },
         };
         // The key help goes when there isn't room for it and the address.
         let mut right = format!(" {}  {} ", tab.position(), KEY_HELP);
@@ -616,7 +760,7 @@ mod tests {
     }
 
     fn press(viewer: &mut Browser, code: KeyCode) -> Action {
-        viewer.handle_key(KeyEvent::new(code, KeyModifiers::NONE))
+        viewer.key(KeyEvent::new(code, KeyModifiers::NONE))
     }
 
     /// Draws the viewer on a fake terminal and returns what is on it.
@@ -725,7 +869,7 @@ mod tests {
         assert_eq!(press(&mut viewer, KeyCode::Char('q')), Action::Quit);
         assert_eq!(press(&mut viewer, KeyCode::Esc), Action::Quit);
         let ctrl_c = KeyEvent::new(KeyCode::Char('c'), KeyModifiers::CONTROL);
-        assert_eq!(viewer.handle_key(ctrl_c), Action::Quit);
+        assert_eq!(viewer.key(ctrl_c), Action::Quit);
     }
 
     #[test]
@@ -1259,7 +1403,7 @@ mod tests {
         assert_eq!(press(&mut viewer, KeyCode::Char('T')), new_tab);
         // Shift-Enter too, in terminals that report it.
         let shift_enter = KeyEvent::new(KeyCode::Enter, KeyModifiers::SHIFT);
-        assert_eq!(viewer.handle_key(shift_enter), new_tab);
+        assert_eq!(viewer.key(shift_enter), new_tab);
     }
 
     #[test]
@@ -1737,5 +1881,159 @@ mod tests {
         assert_eq!(press(&mut viewer, KeyCode::Enter), Action::Continue);
         assert!(screen(&viewer)[4].contains("Fill in b first"));
         assert_eq!(viewer.tabs[viewer.active].selected, Some(1));
+    }
+
+    /// Presses a key as the event loop does, ticket and all.
+    fn command(viewer: &mut Browser, code: KeyCode) -> Command {
+        viewer.handle_key(KeyEvent::new(code, KeyModifiers::NONE))
+    }
+
+    /// Presses Enter on the page's first link, and returns the load's
+    /// ticket.
+    fn follow_first_link(viewer: &mut Browser) -> engine::Ticket {
+        command(viewer, KeyCode::Tab);
+        let Command::Load(ticket, _) = command(viewer, KeyCode::Enter) else {
+            panic!("expected a load");
+        };
+        ticket
+    }
+
+    /// A page with one paragraph saying `text`, at `path`.
+    fn text_page(path: &str, text: &str) -> Page {
+        let url = Url::parse("https://example.com")
+            .and_then(|base| base.join(path))
+            .expect("valid URL");
+        Page::from_html(&format!("<p>{text}</p>"), url, engine::Viewport::default())
+    }
+
+    const TWO_LINKS: &str = r#"<p><a href="/a">A</a> <a href="/b">B</a></p>"#;
+
+    #[test]
+    fn loads_finish_in_the_background() {
+        let mut viewer = viewer(TWO_LINKS);
+        let ticket = follow_first_link(&mut viewer);
+        let status = screen(&viewer)[4].clone();
+        assert!(
+            status.contains("Loading https://example.com/a ... (Esc to stop)"),
+            "{status}"
+        );
+        // Keys still work while it loads.
+        command(&mut viewer, KeyCode::Char('j'));
+
+        viewer.finished(ticket, Ok(text_page("/a", "Page A")));
+        assert_eq!(screen(&viewer)[0], "Page A");
+        assert!(!screen(&viewer)[4].contains("Loading"));
+    }
+
+    #[test]
+    fn a_newer_load_replaces_an_older_one() {
+        let mut viewer = viewer(TWO_LINKS);
+        let first = follow_first_link(&mut viewer);
+        assert!(viewer.take_cancelled().is_empty());
+        command(&mut viewer, KeyCode::Tab);
+        let Command::Load(second, _) = command(&mut viewer, KeyCode::Enter) else {
+            panic!("expected a load");
+        };
+        assert_ne!(first, second);
+        assert_eq!(
+            viewer.take_cancelled(),
+            vec![first],
+            "the first is cancelled"
+        );
+
+        // If the first finishes anyway, it is ignored.
+        viewer.finished(first, Ok(text_page("/a", "Page A")));
+        assert!(screen(&viewer)[0].contains('A') && screen(&viewer)[0].contains('B'));
+        viewer.finished(second, Ok(text_page("/b", "Page B")));
+        assert_eq!(screen(&viewer)[0], "Page B");
+    }
+
+    #[test]
+    fn esc_stops_loading_and_then_quits() {
+        let mut viewer = viewer(TWO_LINKS);
+        let ticket = follow_first_link(&mut viewer);
+        assert_eq!(command(&mut viewer, KeyCode::Esc), Command::Continue);
+        assert_eq!(viewer.take_cancelled(), vec![ticket]);
+        assert!(screen(&viewer)[4].contains("Stopped loading"));
+        viewer.finished(ticket, Ok(text_page("/a", "Page A")));
+        assert_ne!(screen(&viewer)[0], "Page A", "a stopped load isn't shown");
+
+        assert_eq!(command(&mut viewer, KeyCode::Esc), Command::Quit);
+    }
+
+    #[test]
+    fn failed_loads_are_reported() {
+        let mut viewer = viewer(TWO_LINKS);
+        let ticket = follow_first_link(&mut viewer);
+        viewer.finished(ticket, Err("could not connect".to_string()));
+        assert!(screen(&viewer)[4].contains("could not connect"));
+        assert_eq!(screen(&viewer)[0], "[1]A [2]B", "the page stays");
+    }
+
+    #[test]
+    fn a_load_finishes_in_its_own_tab_even_if_another_is_on_screen() {
+        let mut viewer = viewer(TWO_LINKS);
+        let ticket = follow_first_link(&mut viewer);
+        // Open a second tab and stay on it.
+        let Command::Load(new_tab, _) = command(&mut viewer, KeyCode::Char('T')) else {
+            panic!("expected a load");
+        };
+        assert!(
+            viewer.take_cancelled().is_empty(),
+            "a new tab doesn't cancel"
+        );
+        viewer.finished(new_tab, Ok(text_page("/b", "Page B")));
+        assert_eq!(viewer.active, 1);
+
+        viewer.finished(ticket, Ok(text_page("/a", "Page A")));
+        assert_eq!(viewer.active, 1, "the tab on screen stays");
+        assert_eq!(screen(&viewer)[1], "Page B");
+        assert_eq!(viewer.tabs[0].url.path(), "/a", "the first tab moved on");
+    }
+
+    #[test]
+    fn a_new_tab_from_a_tab_off_screen_opens_after_it_in_the_background() {
+        let mut viewer = viewer(TWO_LINKS);
+        command(&mut viewer, KeyCode::Tab);
+        let Command::Load(first, _) = command(&mut viewer, KeyCode::Char('T')) else {
+            panic!("expected a load");
+        };
+        viewer.finished(first, Ok(text_page("/a", "Page A")));
+        // Back on the first tab, open another link in a new tab, then go
+        // to the last tab before it arrives.
+        command(&mut viewer, KeyCode::Char('g'));
+        command(&mut viewer, KeyCode::Char('T'));
+        assert_eq!(viewer.active, 0);
+        let Command::Load(second, _) = command(&mut viewer, KeyCode::Char('T')) else {
+            panic!("expected a load");
+        };
+        command(&mut viewer, KeyCode::Char('g'));
+        command(&mut viewer, KeyCode::Char('t'));
+        assert_eq!(viewer.active, 1);
+
+        viewer.finished(second, Ok(text_page("/b", "Page B")));
+        let paths: Vec<&str> = viewer.tabs.iter().map(|tab| tab.url.path()).collect();
+        assert_eq!(paths, ["/page", "/b", "/a"], "opened after its tab");
+        assert_eq!(viewer.active, 2, "the tab on screen is still /a");
+    }
+
+    #[test]
+    fn closing_a_tab_cancels_its_loads() {
+        let mut viewer = viewer(TWO_LINKS);
+        command(&mut viewer, KeyCode::Tab);
+        let Command::Load(new_tab, _) = command(&mut viewer, KeyCode::Char('T')) else {
+            panic!("expected a load");
+        };
+        viewer.finished(new_tab, Ok(text_page("/b", "Page B")));
+        // Back to the first tab, follow a link, and close the tab before
+        // the page arrives.
+        command(&mut viewer, KeyCode::Char('g'));
+        command(&mut viewer, KeyCode::Char('T'));
+        let ticket = follow_first_link(&mut viewer);
+        command(&mut viewer, KeyCode::Char('x'));
+        assert_eq!(viewer.take_cancelled(), vec![ticket]);
+        viewer.finished(ticket, Ok(text_page("/a", "Page A")));
+        assert_eq!(viewer.tabs.len(), 1);
+        assert_eq!(viewer.tabs[0].url.path(), "/b");
     }
 }

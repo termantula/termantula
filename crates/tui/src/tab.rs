@@ -90,6 +90,10 @@ pub(crate) enum LoadKind {
 
 /// One page on screen and its history.
 pub(crate) struct Tab {
+    /// Names the tab for as long as it is open, unlike its place in the tab
+    /// bar, which changes as tabs open and close. Loads are matched up with
+    /// their tab by it.
+    pub(crate) id: u64,
     /// The loaded page: its document and styles.
     content: Page,
     /// The page's address. Unlike `content.url`, it changes when a `#id`
@@ -121,10 +125,11 @@ pub(crate) struct Tab {
 }
 
 impl Tab {
-    /// A tab showing `content`, painted `width` cells wide with `height`
-    /// rows on screen, and styled for `viewport`. The [`Outcome`] says if
-    /// the URL's `#fragment` could not be found.
+    /// A tab named `id` showing `content`, painted `width` cells wide with
+    /// `height` rows on screen, and styled for `viewport`. The [`Outcome`]
+    /// says if the URL's `#fragment` could not be found.
     pub(crate) fn new(
+        id: u64,
         mut content: Page,
         width: u16,
         height: usize,
@@ -135,6 +140,7 @@ impl Tab {
         let grid = Grid::new(&page);
         let url = content.url.clone();
         let mut tab = Tab {
+            id,
             rows: grid.lines().len(),
             page,
             grid,
