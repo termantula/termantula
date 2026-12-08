@@ -77,7 +77,8 @@ pub struct LineBox {
 /// A stretch of text on a line, all in one style.
 #[derive(Debug, Clone, PartialEq)]
 pub struct TextRun {
-    /// The left edge, in CSS pixels.
+    /// The left edge, in CSS pixels. A list marker with no room before
+    /// its item can start left of the page (below 0).
     pub x: f32,
     /// The text, with tabs expanded and non-breaking spaces as spaces.
     pub text: String,
@@ -570,10 +571,13 @@ impl Flow<'_> {
         let markers: Vec<TextRun> = std::mem::take(&mut self.markers)
             .into_iter()
             .map(|marker| {
-                // The marker hangs just before the item's content.
+                // The marker hangs just before the item's content. With no
+                // room there, it goes past the left edge of the page, and
+                // whoever draws it cuts it off, as browsers do.
+                // See https://www.w3.org/TR/css-lists-3/#list-style-position-property
                 let marker_width = display_width(&marker.text) as f32 * CELL_WIDTH;
                 TextRun {
-                    x: (marker.content_x - marker_width).max(0.0),
+                    x: marker.content_x - marker_width,
                     text: marker.text,
                     style: marker.style,
                     link: None,

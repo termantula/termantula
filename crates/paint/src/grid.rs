@@ -242,6 +242,14 @@ impl DisplayList {
     }
 }
 
+impl DisplayList {
+    /// The stretches of text not in the default style, as
+    /// [`Grid::dump_styles`] gives them.
+    pub fn dump_styles(&self) -> String {
+        Grid::new(self).dump_styles()
+    }
+}
+
 /// A text style as a short description, like `#3366cc underline`.
 fn describe(style: &TextStyle) -> String {
     let hex = |color: Rgba| {

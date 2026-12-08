@@ -1,10 +1,11 @@
 //! Layout for Termantula: turns the document tree from the `dom` crate, with
-//! the computed styles from the `style` crate, into lines of styled text.
+//! the computed styles from the `style` crate, into positioned boxes and
+//! lines of styled text.
 //!
-//! For now the page is shown by a text renderer ([`render_text`]):
-//! block-level elements start new lines and text is word-wrapped to a width
-//! in columns. Its replacement is being built: [`build_box_tree`] makes the
-//! CSS box tree, which will be laid out in CSS pixels.
+//! [`build_box_tree`] makes the CSS box tree, and [`layout`] places it, in
+//! CSS pixels ([`layout_page`] does both). The `paint` crate snaps the
+//! result to character cells. The old text renderer ([`render_text`]) is
+//! no longer used, and is about to be removed.
 
 mod boxes;
 mod flow;

@@ -2037,6 +2037,7 @@ dependencies = [
  "termantula-dom",
  "termantula-layout",
  "termantula-net",
+ "termantula-paint",
  "termantula-style",
  "url",
 ]
@@ -2088,7 +2089,7 @@ dependencies = [
  "termantula-engine",
  "termantula-layout",
  "termantula-net",
- "unicode-segmentation",
+ "termantula-paint",
  "url",
 ]
 

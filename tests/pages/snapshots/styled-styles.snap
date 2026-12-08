@@ -12,7 +12,7 @@ html  display: block
     nav  display: block; color: #333333
       a  display: inline; color: #3366cc
       a  display: inline; color: #3366cc
-    h1  display: block; color: #333333; font-weight: 700; margin: 16px 0px 16px 0px
+    h1  display: block; color: #333333; font-weight: 700; text-decoration-line: underline; margin: 16px 0px 16px 0px
       em  display: inline; color: #333333; font-weight: 700; font-style: italic
     p  display: block; color: #333333; margin: 16px 0px 16px 0px
       code  display: inline; white-space: nowrap; color: #333333; background-color: #eeeeee

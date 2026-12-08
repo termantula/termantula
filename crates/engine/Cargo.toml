@@ -11,6 +11,7 @@ repository.workspace = true
 dom = { package = "termantula-dom", path = "../dom", version = "0.1.0" }
 layout = { package = "termantula-layout", path = "../layout", version = "0.1.0" }
 net = { package = "termantula-net", path = "../net", version = "0.1.0" }
+paint = { package = "termantula-paint", path = "../paint", version = "0.1.0" }
 style = { package = "termantula-style", path = "../style", version = "0.1.0" }
 url = "2.5.9"
 

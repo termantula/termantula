@@ -1,5 +1,5 @@
-//! Snapshot tests: every `.html` file in `tests/pages/` is rendered as text
-//! at 80 columns, and its computed styles are dumped (using its `<style>`
+//! Snapshot tests: every `.html` file in `tests/pages/` is laid out and
+//! painted at 80 columns, and its computed styles are dumped (using its `<style>`
 //! elements; linked stylesheets are not loaded). These are compared with
 //! saved snapshots in `tests/pages/snapshots/`: `<name>.snap` for the text,
 //! `<name>-text-styles.snap` for how each part of the text looks (colours,
@@ -37,9 +37,9 @@ fn pages_match_their_snapshots() {
         let base =
             Url::parse(&format!("https://example.com/pages/{name}.html")).expect("valid base URL");
         let loaded = Page::from_html(&html, base, engine::viewport_for_cells(WIDTH, 24));
-        let rendered = loaded.render_text(WIDTH);
-        let text = rendered.dump();
-        let text_styles = rendered.dump_styles();
+        let painted = loaded.paint(WIDTH);
+        let text = painted.dump();
+        let text_styles = painted.dump_styles();
         let styles = loaded.styles.dump(&loaded.document);
         let layout = loaded.layout(WIDTH).dump(&loaded.document);
 

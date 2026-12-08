@@ -16,7 +16,7 @@ html  display: block
         a  display: inline; color: #0000ee; text-decoration-line: underline
         a  display: inline; color: #0000ee; text-decoration-line: underline
     main  display: block
-      h1  display: block; font-weight: 700; margin: 16px 0px 16px 0px
+      h1  display: block; font-weight: 700; text-decoration-line: underline; margin: 16px 0px 16px 0px
       p  display: block; margin: 16px 0px 16px 0px
         em  display: inline; font-style: italic
         a  display: inline; color: #0000ee; text-decoration-line: underline
@@ -24,7 +24,7 @@ html  display: block
         code  display: inline
       p  display: block; margin: 16px 0px 16px 0px
         br  display: inline
-      h2#section-two  display: block; font-weight: 700; margin: 16px 0px 16px 0px
+      h2#section-two  display: block; font-weight: 700; text-decoration-line: underline; margin: 16px 0px 16px 0px
       ul  display: block; margin: 16px 0px 16px 0px; padding: 0px 0px 0px 40px
         li  display: list-item
         li  display: list-item

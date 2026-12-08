@@ -6,8 +6,8 @@
 //! putting the stages together themselves. It never touches the terminal.
 
 use dom::Document;
-use layout::TextPage;
 use net::FetchError;
+use paint::DisplayList;
 use style::{StyleSource, Styles, Stylesheet};
 
 pub use style::Viewport;
@@ -140,9 +140,10 @@ impl Page {
         layout::layout_page(&self.document, &self.styles, columns as f32 * CELL_WIDTH)
     }
 
-    /// Renders the page as text wrapped to `width` columns.
-    pub fn render_text(&self, width: usize) -> TextPage {
-        layout::render_text(&self.document, &self.styles, &self.url, width)
+    /// The page laid out `columns` character cells wide and painted: what
+    /// to draw, with its links and `#id` targets.
+    pub fn paint(&self, columns: usize) -> DisplayList {
+        paint::paint(&self.layout(columns), &self.document, &self.url)
     }
 }
 
@@ -180,6 +181,11 @@ fn may_load(page_url: &Url, url: &Url) -> bool {
 #[cfg(test)]
 mod tests {
     use super::*;
+
+    /// The page painted `columns` wide, as rows of text.
+    fn lines(page: &Page, columns: usize) -> Vec<String> {
+        paint::Grid::new(&page.paint(columns)).lines()
+    }
 
     fn url(address: &str) -> Url {
         Url::parse(address).expect("valid test URL")
@@ -233,7 +239,7 @@ mod tests {
     fn linked_stylesheets_apply_in_document_order() {
         let (page, requested) = page_with_sheets(
             "<link rel=stylesheet href=a.css><style>p { display: inline }</style>\
-             <link rel=stylesheet href=/b.css><p>x</p>",
+             <link rel=stylesheet href=/b.css><ul><p>x</p></ul>",
             "https://example.com/dir/page.html",
             &[
                 ("https://example.com/dir/a.css", "p { display: none }"),
@@ -244,11 +250,7 @@ mod tests {
             requested,
             ["https://example.com/dir/a.css", "https://example.com/b.css"]
         );
-        assert_eq!(
-            page.render_text(80).lines,
-            ["* x"],
-            "b.css comes last, so it wins"
-        );
+        assert_eq!(lines(&page, 80), ["   * x"], "b.css comes last, so it wins");
         assert!(page.warnings.is_empty());
     }
 
@@ -275,7 +277,7 @@ mod tests {
             ["https://example.com/missing.css"],
             "file: is never fetched"
         );
-        assert_eq!(page.render_text(80).lines, ["still shown"]);
+        assert_eq!(lines(&page, 80), ["still shown"]);
         assert_eq!(
             page.warnings,
             [
@@ -294,12 +296,12 @@ mod tests {
             "https://example.com/",
             &[("https://example.com/wide.css", ".extra { display: none }")],
         );
-        assert_eq!(page.render_text(80).lines, ["menu"], "640px wide");
+        assert_eq!(lines(&page, 80), ["menu"], "640px wide");
         page.resize(viewport_for_cells(40, 24));
-        assert_eq!(page.render_text(40).lines, ["extra"], "320px wide");
+        assert_eq!(lines(&page, 40), ["extra"], "320px wide");
         page.resize(viewport_for_cells(60, 24));
         assert_eq!(
-            page.render_text(60).lines,
+            lines(&page, 60),
             ["menu", "", "extra"],
             "480px wide: neither query matches"
         );

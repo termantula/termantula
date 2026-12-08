@@ -263,6 +263,17 @@ fn list_markers_hang_before_the_first_line() {
 }
 
 #[test]
+fn markers_with_no_room_start_left_of_the_page() {
+    let (_, layout) = lay_out("<p style='display: list-item'>x</p>");
+    let runs: Vec<(f32, &str)> = layout.lines[0]
+        .runs
+        .iter()
+        .map(|run| (run.x, run.text.as_str()))
+        .collect();
+    assert_eq!(runs, [(-16.0, "* "), (0.0, "x")]);
+}
+
+#[test]
 fn runs_keep_styles_and_links() {
     let (_, layout) = lay_out("<p>a <a href=/x><b>bold</b> link</a></p>");
     let runs: Vec<(f32, &str, bool, Option<usize>)> = layout.lines[0]

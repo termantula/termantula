@@ -7,30 +7,27 @@ would show it in a terminal; **partial** means it is shown, but simplified;
 Which elements are hidden, start a new line, are list items or table cells,
 and how their spaces and line breaks are treated come from CSS: the
 built-in stylesheet (`crates/style/src/ua.css`) and the page's own. So a
-page's CSS can change the "Element" rows below. Blank lines, indents and
-heading underlines are still decided by tag name, until margins and padding
-are supported. `termantula --dump-styles <page>` shows every element's
-computed style, and `--dump-layout` the new layout that will replace the
-text renderer: the CSS box tree laid out in pixels (8 per column, 16 per
-line), with margins, padding, `width`, `max-width` and `text-align`
-applied and vertical margins collapsing. Elements nested more than 512
-deep are flattened into text. The `paint` crate snaps that layout to
-character cells (leaving out blank rows above the first text); the viewer
-and `--dump` are switching over to it.
+page's CSS can change the "Element" rows below. So do blank lines and
+indents, which are margins and padding: the page is laid out in CSS pixels
+(8 per column, 16 per line) and then snapped to character cells, leaving
+out blank rows above the first text. `termantula --dump-styles <page>`
+shows every element's computed style, and `--dump-layout` the CSS box tree
+with each box's position and size in pixels. Elements nested more than 512
+deep are flattened into text.
 
 ## HTML elements
 
 | Element | Status | Notes |
 | --- | --- | --- |
-| `p`, `div`, `section`, `article`, `main`, `nav`, `header`, `footer`, `aside`, `address`, `center`, `form`, `fieldset`, `legend`, `figure`, `figcaption`, `hgroup`, `search`, `dl`, `dt` | partial | `display: block` in the built-in stylesheet: start on a new line. `p`, `dl` and `figure` get a blank line around them. |
-| `h1`–`h6` | partial | Blank line around them. `h1` is underlined with `=`, `h2` with `-`. Bold, from the built-in stylesheet. |
+| `p`, `div`, `section`, `article`, `main`, `nav`, `header`, `footer`, `aside`, `address`, `center`, `form`, `fieldset`, `legend`, `figure`, `figcaption`, `hgroup`, `search`, `dl`, `dt` | partial | `display: block` in the built-in stylesheet: start on a new line. `p`, `dl` and `figure` have 1em margins above and below: a blank line. |
+| `h1`–`h6` | partial | Bold, with a blank line (1em margin) around them. A terminal has one size of text, so `h1` and `h2` are underlined instead (`text-decoration: underline` in the built-in stylesheet). |
 | `a` | supported | Links with `href` are numbered `[1]`, `[2]`..., shown in the page's link colour (`#0000ee` and underlined by default) in the viewer, and followed with Tab and Enter. `--dump` lists them under "References". `#id` links scroll within the page. |
 | `id` attribute, `<a name>` | supported | Targets for `#id` links, including percent-encoded ids. |
-| `ul`, `ol`, `menu`, `dir`, `li` | partial | Any element with `display: list-item` gets a `*` bullet, or a `1.` number inside an `<ol>` (with `<ol start>`). Nested lists are indented. `type`, `reversed`, `<li value>` and `list-style` are ignored. |
+| `ul`, `ol`, `menu`, `dir`, `li` | partial | Any element with `display: list-item` gets a `*` bullet, or a `1.` number inside an `<ol>` (with `<ol start>`). Lists have 40px (5 columns) of left padding, and the marker hangs in it, just before the item's text; a marker with no room is cut off at the left edge of the page, as in browsers. `type`, `reversed`, `<li value>` and `list-style` are ignored. |
 | `pre`, `listing`, `xmp`, `plaintext` | supported | `white-space: pre` in the built-in stylesheet. Tabs expand to 8 columns. |
 | `br` | supported | |
 | `hr` | supported | A line of `─` across the width. |
-| `blockquote`, `dd` | partial | Indented by 4 columns. |
+| `blockquote`, `dd` | partial | Indented by their 40px (5 column) left margin. |
 | `details`, `summary` | partial | Closed: only the summary is shown. `open`: everything. Not toggleable yet, and no disclosure triangle. |
 | `dialog` | partial | Shown only with `open` (`dialog:not([open]) { display: none }`). |
 | `img` | partial | Its `alt` text is shown. No images yet. |
@@ -59,11 +56,10 @@ and `--dump` are switching over to it.
 ## CSS
 
 Milestone 2 is in progress. The `style` crate runs the cascade and gives
-every element a computed style. The text renderer uses `display`,
-`white-space` and the text styles (colours, weight, style and lines); the
-rest of the box model comes with the box tree.
+every element a computed style, which layout uses to build and place the
+boxes. Block backgrounds come next.
 **Supported** properties are used when drawing the page; **computed** means a property gets its final value per element (see
-`--dump-styles`); **matched** means a selector is tested against elements,
+`--dump-styles`) but is not used yet; **matched** means a selector is tested against elements,
 with specificity; **parsed** means it is read but has no effect yet.
 
 ### Stylesheets
@@ -125,13 +121,13 @@ The viewport is the terminal size in CSS pixels: 8 per column and 16 per row, so
 | `display` | partial | Used: `none` hides; `block`, `flow-root`, `list-item`, `flex`, `grid`, `table` and table rows and groups start a new line; `list-item` gets a marker; `table-cell` is separated by spaces; `inline-block`, `inline-flex`, `inline-grid`, `inline-table` and `contents` flow like `inline`. Two-keyword syntax is not parsed. The root element is always a block. |
 | `white-space` | supported | `normal`, `pre`, `nowrap`, `pre-wrap`, `pre-line`; `break-spaces` acts like `pre-wrap`. Within one block, line wrapping follows the block's own `white-space`. |
 | `color` | supported | Hex, named colours, `transparent`, `currentColor`, `rgb()`/`rgba()`. Not yet `hsl()` and newer colour functions. The default text colour is the terminal's own. In the viewer, a colour that would be hard to read on the terminal's background (WCAG contrast below 4.5) is lightened, or darkened on a light terminal, keeping its hue; a grey becomes the terminal's own text colour. The terminal is assumed dark unless `COLORFGBG` says otherwise or `--light-background` is given. Drawn in 24-bit colour; a 256-colour fallback comes in milestone 4. |
-| `background-color` | partial | Drawn behind the text of inline elements (`<code>`, `<mark>`), toned down to sit near the terminal's background. Backgrounds of blocks need the box tree. |
+| `background-color` | partial | Drawn behind the text of inline elements (`<code>`, `<mark>`), toned down to sit near the terminal's background. Backgrounds of blocks are not drawn yet. |
 | `background` | partial | Only its colour is kept. |
 | `font-weight` | supported | `normal`, `bold`, `bolder`, `lighter` (relative to the parent, per CSS Fonts 4), 1–1000. 600 and over is drawn bold; there are no lighter weights in a terminal. |
 | `font-style` | supported | `oblique` is treated as `italic`. Drawn in italics, where the terminal can. |
 | `text-decoration-line`, `text-decoration` | partial | `underline` and `line-through` are drawn, through the text of descendants too. `overline` is computed but cannot be drawn in a terminal. Line style, colour and thickness are ignored. |
-| `margin`, `margin-top`/`-right`/`-bottom`/`-left` | computed | Lengths (`px`, `em` and `rem` as 16px, `ch` and `ex` as 8px, `in`, `cm`, `mm`, `pt`, `pc`), percentages and `auto`. Not yet `vw`/`vh`, `calc()`, or logical properties (`margin-inline`, `margin-block`). Used by `--dump-layout`; the viewer and `--dump` switch to it next. |
-| `padding`, `padding-top`/`-right`/`-bottom`/`-left` | computed | As for `margin`, but not negative or `auto`. |
-| `width`, `max-width` | computed | `auto`/`none`, lengths and percentages. `min-width`, `height` and `box-sizing` are ignored. |
-| `text-align` | computed | `left`/`start`, `right`/`end`, `center`, `justify`. |
+| `margin`, `margin-top`/`-right`/`-bottom`/`-left` | supported | Lengths (`px`, `em` and `rem` as 16px, `ch` and `ex` as 8px, `in`, `cm`, `mm`, `pt`, `pc`), percentages and `auto` (which centres a box with a `width`). Vertical margins collapse. Positions are rounded to whole cells. Not yet `vw`/`vh`, `calc()`, or logical properties (`margin-inline`, `margin-block`). |
+| `padding`, `padding-top`/`-right`/`-bottom`/`-left` | supported | As for `margin`, but not negative or `auto`. |
+| `width`, `max-width` | supported | `auto`/`none`, lengths and percentages. Text is never wrapped narrower than 10 columns. `min-width`, `height` and `box-sizing` are ignored. |
+| `text-align` | partial | `left`/`start`, `right`/`end`, `center`; `justify` acts as `left`. |
 | Everything else | ignored | |

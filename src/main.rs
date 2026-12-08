@@ -78,7 +78,7 @@ fn main() -> anyhow::Result<()> {
     if args.dump_layout {
         return print_output(&page.layout(args.width).dump(&page.document));
     }
-    print_output(&page.render_text(args.width).dump())
+    print_output(&page.paint(args.width).dump())
 }
 
 /// Writes `text` to standard output.

@@ -1,14 +1,13 @@
 //! The page viewer: what is on screen, and how keys move around it.
 
 use engine::Page;
-use layout::{TextPage, display_width};
+use paint::{DisplayList, Grid};
 use ratatui::Frame;
 use ratatui::crossterm::event::{KeyCode, KeyEvent, KeyModifiers};
 use ratatui::layout::{Alignment, Constraint, Layout};
 use ratatui::style::{Modifier, Style};
 use ratatui::text::{Line, Span};
 use ratatui::widgets::Paragraph;
-use unicode_segmentation::UnicodeSegmentation;
 use url::Url;
 
 use crate::colors::{Background, terminal_style};
@@ -57,14 +56,14 @@ pub(crate) struct Viewer {
     /// The page's address. Unlike `content.url`, it changes when a `#id`
     /// link moves within the page.
     url: Url,
-    /// The page rendered at the current terminal width.
-    page: TextPage,
-    /// For each line of `page`, the links on it: start column, end column
-    /// and the link's index in `page.links`.
-    links_by_line: Vec<Vec<(usize, usize, usize)>>,
-    /// For each line of `page`, its styled stretches: start column, end
-    /// column and the terminal style to draw them in.
-    styles_by_line: Vec<Vec<(usize, usize, Style)>>,
+    /// The page painted at the current terminal width: what to draw, and
+    /// its links and `#id` targets.
+    page: DisplayList,
+    /// `page` drawn into cells.
+    grid: Grid,
+    /// How many rows of `grid` there are to scroll through: all but the
+    /// blank ones at the end.
+    rows: usize,
     /// Whether the terminal is dark or light, which page colours are
     /// adjusted for.
     background: Background,
@@ -91,10 +90,12 @@ impl Viewer {
         background: Background,
     ) -> Viewer {
         content.resize(viewport(width, height));
+        let page = content.paint(usize::from(width));
+        let grid = Grid::new(&page);
         let mut viewer = Viewer {
-            page: content.render_text(usize::from(width)),
-            links_by_line: Vec::new(),
-            styles_by_line: Vec::new(),
+            rows: grid.lines().len(),
+            page,
+            grid,
             background,
             url: content.url.clone(),
             content,
@@ -105,7 +106,6 @@ impl Viewer {
             width,
             height,
         };
-        viewer.index_links();
         viewer.jump_to_fragment();
         viewer
     }
@@ -164,7 +164,7 @@ impl Viewer {
     /// roughly the same part of the page on screen. (`@media` rules may
     /// depend on the height as well as the width.)
     pub(crate) fn resize(&mut self, width: u16, height: u16) {
-        let old_len = self.page.lines.len().max(1);
+        let old_len = self.rows.max(1);
         let was_at_bottom = self.scroll > 0 && self.scroll >= self.max_scroll();
         let size_changed = (width, height) != (self.width, self.height);
         self.width = width;
@@ -176,7 +176,7 @@ impl Viewer {
         self.scroll = if was_at_bottom {
             self.max_scroll()
         } else {
-            (self.scroll * self.page.lines.len() / old_len).min(self.max_scroll())
+            (self.scroll * self.rows / old_len).min(self.max_scroll())
         };
     }
 
@@ -185,7 +185,7 @@ impl Viewer {
         let [text_area, status_area] =
             Layout::vertical([Constraint::Min(0), Constraint::Length(1)]).areas(frame.area());
 
-        let visible: Vec<Line> = (self.scroll..self.page.lines.len())
+        let visible: Vec<Line> = (self.scroll..self.rows)
             .take(usize::from(text_area.height))
             .map(|index| self.styled_line(index))
             .collect();
@@ -213,45 +213,39 @@ impl Viewer {
         );
     }
 
-    /// Line `index` of the page, in the page's styles, with the selected
+    /// Row `index` of the page, in the page's styles, with the selected
     /// link highlighted.
     fn styled_line(&self, index: usize) -> Line<'_> {
-        let text = self.page.lines[index].as_str();
-        let styles = &self.styles_by_line[index];
-        let selected: Vec<(usize, usize)> = self.links_by_line[index]
+        let cells = self.grid.row(index);
+        // Trailing blank cells in the default style need not be drawn.
+        let used = cells
             .iter()
-            .filter(|&&(_, _, link)| self.selected == Some(link))
-            .map(|&(start, end, _)| (start, end))
-            .collect();
+            .rposition(|cell| cell.symbol != " " || cell.style != Default::default())
+            .map_or(0, |last| last + 1);
 
-        // The columns where the style may change. Between two of them, the
-        // style is the same all the way.
-        let mut cuts = vec![0, display_width(text)];
-        for &(start, end, _) in styles {
-            cuts.extend([start, end]);
-        }
-        for &(start, end) in &selected {
-            cuts.extend([start, end]);
-        }
-        cuts.sort_unstable();
-        cuts.dedup();
+        let is_selected = |cell: &paint::Cell| cell.link.is_some() && cell.link == self.selected;
 
+        // Runs of cells that look the same become one span.
         let mut spans = Vec::new();
-        for pair in cuts.windows(2) {
-            let (from, to) = (pair[0], pair[1]);
-            let inside = |&(start, end): &(usize, usize)| start <= from && to <= end;
-            let mut style = styles
-                .iter()
-                .find(|&&(start, end, _)| inside(&(start, end)))
-                .map_or(Style::new(), |&(_, _, style)| style);
-            if selected.iter().any(inside) {
+        let mut start = 0;
+        while start < used {
+            let first = &cells[start];
+            let selected = is_selected(first);
+            let mut end = start;
+            let mut text = String::new();
+            while end < used
+                && cells[end].style == first.style
+                && is_selected(&cells[end]) == selected
+            {
+                text.push_str(&cells[end].symbol);
+                end += 1;
+            }
+            let mut style = terminal_style(&first.style, self.background);
+            if selected {
                 style = style.patch(SELECTED_STYLE);
             }
-            let start = byte_at_column(text, from);
-            let end = byte_at_column(text, to).max(start);
-            if start < end {
-                spans.push(Span::styled(&text[start..end], style));
-            }
+            spans.push(Span::styled(text, style));
+            start = end;
         }
         Line::from(spans)
     }
@@ -269,40 +263,17 @@ impl Viewer {
         }
     }
 
-    /// Renders the current document at the current width.
+    /// Lays out and paints the current document at the current width.
     fn rerender(&mut self) {
-        self.page = self.content.render_text(usize::from(self.width));
-        self.index_links();
+        self.page = self.content.paint(usize::from(self.width));
+        self.grid = Grid::new(&self.page);
+        self.rows = self.grid.lines().len();
         self.scroll = self.scroll.min(self.max_scroll());
-    }
-
-    /// Fills in `links_by_line` from the page's links.
-    fn index_links(&mut self) {
-        self.links_by_line = vec![Vec::new(); self.page.lines.len()];
-        for (index, link) in self.page.links.iter().enumerate() {
-            for span in &link.spans {
-                if let Some(line) = self.links_by_line.get_mut(span.line) {
-                    line.push((span.start, span.end, index));
-                }
-            }
-        }
-        for line in &mut self.links_by_line {
-            line.sort();
-        }
-
-        self.styles_by_line = vec![Vec::new(); self.page.lines.len()];
-        for styled in &self.page.styled {
-            let span = styled.span;
-            if let Some(line) = self.styles_by_line.get_mut(span.line) {
-                let style = terminal_style(&styled.style, self.background);
-                line.push((span.start, span.end, style));
-            }
-        }
     }
 
     /// The first line a link is on, if it is shown at all.
     fn link_line(&self, link: usize) -> Option<usize> {
-        self.page.links[link].spans.first().map(|span| span.line)
+        self.page.links[link].spans.first().map(|span| span.row)
     }
 
     /// Whether any of a link is on screen.
@@ -311,7 +282,7 @@ impl Viewer {
         self.page.links[link]
             .spans
             .iter()
-            .any(|span| screen.contains(&span.line))
+            .any(|span| screen.contains(&span.row))
     }
 
     /// Tab: selects the next link. If the selected link is off screen,
@@ -441,7 +412,7 @@ impl Viewer {
 
     /// The furthest we can scroll: until the last line is at the bottom.
     fn max_scroll(&self) -> usize {
-        self.page.lines.len().saturating_sub(self.text_height())
+        self.rows.saturating_sub(self.text_height())
     }
 
     fn scroll_down(&mut self, lines: usize) {
@@ -493,19 +464,6 @@ fn percent_decode(text: &str) -> String {
         }
     }
     String::from_utf8_lossy(&decoded).into_owned()
-}
-
-/// The byte position in `text` where display column `column` starts. Past
-/// the end of the line, the end of the line.
-fn byte_at_column(text: &str, column: usize) -> usize {
-    let mut width = 0;
-    for (index, grapheme) in text.grapheme_indices(true) {
-        if width >= column {
-            return index;
-        }
-        width += display_width(grapheme);
-    }
-    text.len()
 }
 
 #[cfg(test)]
@@ -732,6 +690,18 @@ mod tests {
     }
 
     #[test]
+    fn top_headings_are_underlined_and_bold() {
+        let viewer = viewer("<h1>Title</h1><h3>Small</h3>");
+        let buffer = draw(&viewer);
+        assert_eq!(screen(&viewer)[..3], ["Title", "", "Small"]);
+        let title = buffer[(0, 0)].style().add_modifier;
+        assert!(title.contains(Modifier::BOLD | Modifier::UNDERLINED));
+        let small = buffer[(0, 2)].style().add_modifier;
+        assert!(small.contains(Modifier::BOLD));
+        assert!(!small.contains(Modifier::UNDERLINED));
+    }
+
+    #[test]
     fn the_selected_link_keeps_its_own_style_too() {
         let mut viewer = viewer(LINKS);
         press(&mut viewer, KeyCode::Tab);
@@ -925,14 +895,5 @@ mod tests {
         let mut viewer = Viewer::new(lines_page(2), 100, 5, Background::Dark);
         press(&mut viewer, KeyCode::Tab);
         assert!(screen(&viewer)[4].contains("No links"));
-    }
-
-    #[test]
-    fn byte_at_column_counts_display_width() {
-        assert_eq!(byte_at_column("abc", 1), 1);
-        // "日" is 3 bytes and 2 columns wide.
-        assert_eq!(byte_at_column("日本x", 2), 3);
-        assert_eq!(byte_at_column("日本x", 4), 6);
-        assert_eq!(byte_at_column("ab", 10), 2);
     }
 }

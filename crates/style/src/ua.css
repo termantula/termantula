@@ -83,6 +83,11 @@ h1, h2, h3, h4, h5, h6 {
   margin-top: 1em;
   margin-bottom: 1em;
 }
+/* Not in the standard: browsers set the top headings apart with a larger
+   font, which a terminal does not have. An underline does it instead. */
+h1, h2 {
+  text-decoration: underline;
+}
 
 /* Lists (15.3.7) */
 dir, dd, dl, dt, menu, ol, ul {

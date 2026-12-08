@@ -12,6 +12,7 @@ use std::collections::HashMap;
 
 use dom::Document;
 use layout::{BoxId, BoxKind, CELL_WIDTH, LINE_HEIGHT, PageLayout, Rect, TextStyle};
+use unicode_segmentation::UnicodeSegmentation;
 use url::Url;
 
 pub use grid::{Cell, Grid};
@@ -132,10 +133,15 @@ pub fn paint(layout: &PageLayout, document: &Document, page_url: &Url) -> Displa
     for line in &layout.lines {
         let row = top.row(line.rect.y);
         for run in &line.runs {
+            // Text left of the page (a list marker with no room) is cut off.
+            let (column, text) = clip_left((run.x / CELL_WIDTH).round(), &run.text);
+            if text.is_empty() {
+                continue;
+            }
             items.push(Item::Text {
                 row,
-                column: snap_column(run.x),
-                text: run.text.clone(),
+                column,
+                text,
                 style: run.style,
                 link: run.link,
             });
@@ -283,6 +289,25 @@ fn snap_column(x: f32) -> usize {
     (x / CELL_WIDTH).round().max(0.0) as usize
 }
 
+/// Text that starts at column `column`, which may be left of the page (below
+/// 0), with the part left of the page cut off: where it starts, and what is
+/// left of it. Half a wide character becomes a space.
+fn clip_left(column: f32, text: &str) -> (usize, String) {
+    if column >= 0.0 {
+        return (column as usize, text.to_string());
+    }
+    let cut = (-column) as usize;
+    let mut dropped = 0;
+    for (index, grapheme) in text.grapheme_indices(true) {
+        if dropped >= cut {
+            let spaces = " ".repeat(dropped - cut);
+            return (0, spaces + &text[index..]);
+        }
+        dropped += layout::display_width(grapheme);
+    }
+    (0, " ".repeat(dropped.saturating_sub(cut)))
+}
+
 /// The row at `y` CSS pixels.
 fn snap_row(y: f32) -> usize {
     (y / LINE_HEIGHT).round().max(0.0) as usize
@@ -299,5 +324,20 @@ fn snap_rect(rect: Rect) -> CellRect {
         row: top,
         width: right.saturating_sub(left),
         height: bottom.saturating_sub(top),
+    }
+}
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+
+    #[test]
+    fn text_left_of_the_page_is_cut_off() {
+        assert_eq!(clip_left(3.0, "ab"), (3, "ab".to_string()));
+        assert_eq!(clip_left(-2.0, "10. "), (0, ". ".to_string()));
+        assert_eq!(clip_left(-4.0, "10. "), (0, String::new()));
+        assert_eq!(clip_left(-9.0, "* "), (0, String::new()));
+        // Half of 日 is left of the page: the other half is a space.
+        assert_eq!(clip_left(-1.0, "日x"), (0, " x".to_string()));
     }
 }

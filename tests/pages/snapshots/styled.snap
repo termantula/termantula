@@ -6,7 +6,6 @@ input_file: tests/pages/styled.html
 [1]Home [2]About
 
 Styled page
-===========
 
 An intro that the !important rule keeps upright.
 
@@ -17,8 +16,8 @@ The style attribute wins over the id.
 Danger, inherited.
 A [4]themed link.
 
-  * One
-  * Two bolder
+   * One
+   * Two bolder
 
 References
 

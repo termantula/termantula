@@ -187,3 +187,12 @@ fn blank_rows_above_the_first_text_are_left_out() {
     assert_eq!(list.anchors.get("first"), Some(&0));
     assert_eq!(list.rows, 2, "the bottom margin is still there");
 }
+
+#[test]
+fn markers_with_no_room_are_cut_off_at_the_left_edge() {
+    // Browsers hang the marker outside the item, past the edge of the page.
+    assert_eq!(
+        lines("<ol style='padding-left: 24px' start=9><li>a<li>b</ol>"),
+        ["9. a", "0. b"]
+    );
+}

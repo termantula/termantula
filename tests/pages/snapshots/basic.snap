@@ -1,13 +1,11 @@
 ---
 source: tests/pages.rs
-assertion_line: 41
 expression: text
 input_file: tests/pages/basic.html
 ---
 [1]Home | [2]Blog | [3]About
 
 Termantula test page
-====================
 
 This page is the first snapshot test fixture. It has a little of everything the
 milestone 1 renderer knows about, so that any change to the output shows up as a
@@ -18,18 +16,17 @@ Entities: fish & chips, 3 km, <tags>, © 2026.
 This line follows a line break.
 
 Lists
------
 
-  * An item in a bulleted list.
-  * An item long enough to wrap onto a second line, to check that the wrapped
-    text lines up under the first word and not under the bullet.
-  * An item with a nested list:
-      1. First
-      2. Second
+   * An item in a bulleted list.
+   * An item long enough to wrap onto a second line, to check that the wrapped
+     text lines up under the first word and not under the bullet.
+   * An item with a nested list:
+       1. First
+       2. Second
 
   8. Eight
   9. Nine
-  10. Ten
+ 10. Ten
 
 Code
 
@@ -39,7 +36,8 @@ fn main() {
 
 Quotes and rules
 
-    A quotation, indented from the text around it, which is long enough to wrap.
+     A quotation, indented from the text around it, which is long enough to
+     wrap.
 
 ────────────────────────────────────────────────────────────────────────────────
 

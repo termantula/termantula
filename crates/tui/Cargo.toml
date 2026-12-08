@@ -14,7 +14,7 @@ ratatui = { version = "0.30.2", default-features = false, features = ["crossterm
 engine = { package = "termantula-engine", path = "../engine", version = "0.1.0" }
 layout = { package = "termantula-layout", path = "../layout", version = "0.1.0" }
 net = { package = "termantula-net", path = "../net", version = "0.1.0" }
-unicode-segmentation = "1.13.3"
+paint = { package = "termantula-paint", path = "../paint", version = "0.1.0" }
 url = "2.5.9"
 
 [lints]
