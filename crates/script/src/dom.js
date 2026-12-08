@@ -9,6 +9,9 @@
 
     const ID = Symbol("node id");
     const objects = new Map();
+    // The classes of particular HTML elements, by tag name, such as
+    // HTMLInputElement for "input" (see forms.js). Others are HTMLElement.
+    const elementClasses = new Map();
 
     class DOMException extends Error {
         constructor(message = "", name = "Error") {
@@ -27,7 +30,8 @@
         let node = objects.get(id);
         if (node) return node;
         const type = native.nodeType(id);
-        const prototype = type === 1 ? HTMLElement.prototype
+        const prototype = type === 1
+            ? (native.isHtml(id) && elementClasses.get(native.name(id)) || HTMLElement).prototype
             : type === 3 ? Text.prototype
             : type === 8 ? Comment.prototype
             : type === 9 ? Document.prototype
@@ -659,10 +663,12 @@
     class HTMLElement extends Element {
         click() {
             if (this.hasAttribute("disabled")) return;
-            dispatch(this, new MouseEvent("click", {
+            internals.activate(this, new MouseEvent("click", {
                 bubbles: true, cancelable: true, composed: true, detail: 1,
             }));
         }
+        focus() {}
+        blur() {}
     }
     defineHandlers(HTMLElement.prototype);
 
@@ -726,8 +732,28 @@
     };
 
     // For the browser, not the page: this is the value of the script that
-    // defines the DOM, which only the browser sees.
-    return {
+    // defines the DOM, which only the browser sees. The scripts that come
+    // after it (timers.js, forms.js) are given it, to add to.
+    const internals = {
+        native,
+        wrap,
+        idOf,
+        dispatch,
+        trusted,
+        elementClasses,
+        // Sends a click to `target`, and does what clicking it does around
+        // that, such as checking a checkbox (see forms.js). Returns false
+        // if a listener cancelled it.
+        activate: (target, event) => dispatch(target, event),
+        // Sends the event `type` from the browser to node `id`, such as
+        // `change` when you have chosen an option. Returns false if a
+        // listener cancelled it.
+        fire(id, type) {
+            const target = wrap(id);
+            if (target === null) return true;
+            const cancelable = type === "submit" || type === "reset";
+            return dispatch(target, trusted(new Event(type, { bubbles: true, cancelable })));
+        },
         // The page has loaded: `DOMContentLoaded` at the document, then
         // `load` at the window.
         loaded() {
@@ -739,7 +765,7 @@
         click(id) {
             const target = wrap(id);
             if (target === null) return true;
-            return dispatch(target, trusted(new MouseEvent("click", {
+            return internals.activate(target, trusted(new MouseEvent("click", {
                 bubbles: true, cancelable: true, composed: true, detail: 1,
             })));
         },
@@ -748,4 +774,5 @@
             native.report(error);
         },
     };
+    return internals;
 })();

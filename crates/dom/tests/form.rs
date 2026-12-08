@@ -170,12 +170,27 @@ fn checking_a_radio_button_unchecks_the_rest_of_its_group() {
         [false, true, true, true],
         "other names and forms are other groups"
     );
+    // As a script setting `checked = false` does: the group is left with
+    // none checked. (Clicking one never unchecks it.)
     document.set_checked(radios[1], false);
-    assert_eq!(
-        checked(&document),
-        [false, true, true, true],
-        "a radio button can't be unchecked by itself"
+    assert_eq!(checked(&document), [false, false, true, true]);
+}
+
+#[test]
+fn scripts_choose_options() {
+    let mut document = Document::parse(
+        "<select><option>a<option>b<option>c</select>\
+         <select multiple><option selected>x<option>y</select>",
     );
+    let options = find_all(&document, "option");
+    document.set_option_selected(options[2], true);
+    assert!(document.option_selected(options[2]));
+    assert!(!document.option_selected(options[0]));
+    // In a multiple select, each is chosen or not on its own.
+    document.set_option_selected(options[4], true);
+    assert!(document.option_selected(options[3]) && document.option_selected(options[4]));
+    document.set_option_selected(options[3], false);
+    assert!(!document.option_selected(options[3]));
 }
 
 #[test]

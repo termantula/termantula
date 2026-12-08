@@ -279,10 +279,15 @@ impl Document {
     }
 
     /// Checks or unchecks checkbox `id`, or checks radio button `id` and
-    /// unchecks the others in its group. (A radio button can't be
-    /// unchecked by itself.)
+    /// unchecks the others in its group. Unchecking a radio button, as a
+    /// script can, leaves its group with none checked.
     pub fn set_checked(&mut self, id: NodeId, checked: bool) {
         match self.control(id) {
+            Some(Control::Checkbox | Control::Radio) if !checked => {
+                if let Some(element) = self.element_mut(id) {
+                    element.state.checked = Some(false);
+                }
+            }
             Some(Control::Checkbox) => {
                 if let Some(element) = self.element_mut(id) {
                     element.state.checked = Some(checked);
@@ -319,16 +324,38 @@ impl Document {
         }
     }
 
+    /// Chooses `<option>` `id`, or not, as a script setting its `selected`
+    /// does. In a `<select>` that takes one choice, choosing it unchooses
+    /// the others.
+    pub fn set_option_selected(&mut self, id: NodeId, selected: bool) {
+        let select = self.option_select(id);
+        let multiple = select
+            .and_then(|select| self.node(select).as_element())
+            .is_some_and(|element| element.attribute("multiple").is_some());
+        match select {
+            Some(select) if selected && !multiple => self.choose_option(select, id),
+            _ => {
+                if let Some(element) = self.element_mut(id) {
+                    element.state.checked = Some(selected);
+                }
+            }
+        }
+    }
+
+    /// The `<select>` `<option>` `id` is in, directly or in an
+    /// `<optgroup>`.
+    fn option_select(&self, id: NodeId) -> Option<NodeId> {
+        let mut parent = self.node(id).parent()?;
+        if self.is_html_element(parent, "optgroup") {
+            parent = self.node(parent).parent()?;
+        }
+        self.is_html_element(parent, "select").then_some(parent)
+    }
+
     /// Whether `<option>` `id` is chosen in its `<select>`.
     pub fn option_selected(&self, id: NodeId) -> bool {
-        let mut parent = self.node(id).parent();
-        if let Some(group) = parent
-            && self.is_html_element(group, "optgroup")
-        {
-            parent = self.node(group).parent();
-        }
-        match parent {
-            Some(select) if self.is_html_element(select, "select") => self
+        match self.option_select(id) {
+            Some(select) => self
                 .select_options(select)
                 .iter()
                 .any(|option| option.node == id && option.selected),
@@ -450,7 +477,7 @@ impl Document {
     /// included, in document order: those with the same `name` in the same
     /// form. One without a name is in a group of its own.
     /// See https://html.spec.whatwg.org/multipage/input.html#radio-button-group
-    fn radio_group(&self, id: NodeId) -> Vec<NodeId> {
+    pub fn radio_group(&self, id: NodeId) -> Vec<NodeId> {
         let name = self
             .node(id)
             .as_element()

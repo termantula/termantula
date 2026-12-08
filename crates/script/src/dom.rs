@@ -303,7 +303,127 @@ pub(crate) fn install<'js>(ctx: &Ctx<'js>, shared: &Arc<Shared>) -> rquickjs::Re
         })?,
     )?;
 
+    install_forms(ctx, &functions, shared)?;
     ctx.globals().set("__termantula_dom", functions)
+}
+
+/// Adds the functions for form controls to `functions`: their values,
+/// checkedness and chosen options, which the document keeps apart from
+/// their attributes, and the form they belong to.
+fn install_forms<'js>(
+    ctx: &Ctx<'js>,
+    functions: &Object<'js>,
+    shared: &Arc<Shared>,
+) -> rquickjs::Result<()> {
+    let s = Arc::clone(shared);
+    functions.set(
+        "value",
+        Function::new(ctx.clone(), move |id: u32| -> String {
+            let document = lock(&s.document);
+            node(&document, id).map_or_else(String::new, |id| document.value(id))
+        })?,
+    )?;
+
+    let s = Arc::clone(shared);
+    functions.set(
+        "setValue",
+        Function::new(ctx.clone(), move |id: u32, value: String| {
+            let mut document = lock(&s.document);
+            if let Some(id) = node(&document, id) {
+                document.set_value(id, &value);
+                s.changed.store(true, Ordering::Relaxed);
+            }
+        })?,
+    )?;
+
+    let s = Arc::clone(shared);
+    functions.set(
+        "checked",
+        Function::new(ctx.clone(), move |id: u32| -> bool {
+            let document = lock(&s.document);
+            node(&document, id).is_some_and(|id| document.checked(id))
+        })?,
+    )?;
+
+    let s = Arc::clone(shared);
+    functions.set(
+        "setChecked",
+        Function::new(ctx.clone(), move |id: u32, checked: bool| {
+            let mut document = lock(&s.document);
+            if let Some(id) = node(&document, id) {
+                document.set_checked(id, checked);
+                s.changed.store(true, Ordering::Relaxed);
+            }
+        })?,
+    )?;
+
+    let s = Arc::clone(shared);
+    functions.set(
+        "radioGroup",
+        Function::new(ctx.clone(), move |id: u32| -> Vec<u32> {
+            let document = lock(&s.document);
+            node(&document, id).map_or_else(Vec::new, |id| {
+                document.radio_group(id).into_iter().map(index).collect()
+            })
+        })?,
+    )?;
+
+    let s = Arc::clone(shared);
+    functions.set(
+        "options",
+        Function::new(ctx.clone(), move |id: u32| -> Vec<u32> {
+            let document = lock(&s.document);
+            node(&document, id).map_or_else(Vec::new, |id| {
+                let options = document.select_options(id);
+                options.iter().map(|option| index(option.node)).collect()
+            })
+        })?,
+    )?;
+
+    let s = Arc::clone(shared);
+    functions.set(
+        "optionSelected",
+        Function::new(ctx.clone(), move |id: u32| -> bool {
+            let document = lock(&s.document);
+            node(&document, id).is_some_and(|id| document.option_selected(id))
+        })?,
+    )?;
+
+    let s = Arc::clone(shared);
+    functions.set(
+        "setOptionSelected",
+        Function::new(ctx.clone(), move |id: u32, selected: bool| {
+            let mut document = lock(&s.document);
+            if let Some(id) = node(&document, id) {
+                document.set_option_selected(id, selected);
+                s.changed.store(true, Ordering::Relaxed);
+            }
+        })?,
+    )?;
+
+    let s = Arc::clone(shared);
+    functions.set(
+        "formOwner",
+        Function::new(ctx.clone(), move |id: u32| -> Option<u32> {
+            let document = lock(&s.document);
+            node(&document, id)
+                .and_then(|id| document.form_owner(id))
+                .map(index)
+        })?,
+    )?;
+
+    let s = Arc::clone(shared);
+    functions.set(
+        "formControls",
+        Function::new(ctx.clone(), move |id: u32| -> Vec<u32> {
+            let document = lock(&s.document);
+            node(&document, id).map_or_else(Vec::new, |id| {
+                document.form_controls(id).into_iter().map(index).collect()
+            })
+        })?,
+    )?;
+
+    Ok(())
 }
 
 /// The node a script's id names, if it names one.

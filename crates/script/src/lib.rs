@@ -44,6 +44,10 @@ const REJECTION_MARK: &str = "__termantula_rejection";
 /// The timers: `setTimeout` and the like (see timers.js).
 const TIMERS_JS: &str = include_str!("timers.js");
 
+/// Form controls' classes, and what clicking a checkbox does (see
+/// forms.js).
+const FORMS_JS: &str = include_str!("forms.js");
+
 /// How many messages a page's console keeps; older ones are dropped.
 const MAX_MESSAGES: usize = 1000;
 
@@ -121,6 +125,8 @@ enum Work<'a> {
     Loaded,
     /// The listeners for a click on the node with this id.
     Click(u32),
+    /// `input` and then `change`, at the node with this id.
+    Changed(u32),
     /// The timers and animation frame callbacks that are due.
     Timers,
 }
@@ -249,6 +255,8 @@ impl Scripts {
                 })?;
                 let timers: Function = ctx.eval(TIMERS_JS)?;
                 timers.call::<_, ()>((internals.clone(), now))?;
+                let forms: Function = ctx.eval(FORMS_JS)?;
+                forms.call::<_, ()>((internals.clone(),))?;
                 match ctx.store_userdata(internals) {
                     Ok(_) => Ok(()),
                     Err(_) => Err(rquickjs::Error::Unknown),
@@ -302,6 +310,14 @@ impl Scripts {
     pub fn click(&mut self, node: NodeId, document: &mut Document) -> bool {
         let work = Work::Click(dom::index(node));
         self.lend(document, work, EVENT_TIME_LIMIT).unwrap_or(true)
+    }
+
+    /// Tells the page you changed form field `node`: typed in it, or chose
+    /// one of its options. (Clicking a checkbox is [`Scripts::click`].)
+    /// Its `input` and `change` listeners run, for at most 100 ms.
+    pub fn changed(&mut self, node: NodeId, document: &mut Document) {
+        let work = Work::Changed(dom::index(node));
+        let _ = self.lend(document, work, EVENT_TIME_LIMIT);
     }
 
     /// How long until the next timer (`setTimeout`, `setInterval`) or
@@ -372,6 +388,7 @@ impl Scripts {
                 Work::Loaded => internal::<Value>(&ctx, "loaded", ()).map(|_| true),
                 Work::Click(id) => internal::<bool>(&ctx, "click", (id,)),
                 Work::Timers => internal::<Value>(&ctx, "runDue", ()).map(|_| true),
+                Work::Changed(id) => internal::<Value>(&ctx, "changed", (id,)).map(|_| true),
             };
             let result = match outcome.catch(&ctx) {
                 Ok(go_on) => Ok(go_on),

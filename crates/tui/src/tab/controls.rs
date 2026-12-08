@@ -72,17 +72,8 @@ impl Tab {
                     secret: control == Control::Password,
                 })
             }
-            Control::Checkbox => {
-                let checked = document.checked(node);
-                self.content.set_checked(node, !checked);
-                self.rerender();
-                Outcome::Done
-            }
-            Control::Radio => {
-                self.content.set_checked(node, true);
-                self.rerender();
-                Outcome::Done
-            }
+            // The click checked it (see `Page::click`).
+            Control::Checkbox | Control::Radio => Outcome::Done,
             Control::Select => {
                 let options = document
                     .select_options(node)
