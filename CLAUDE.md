@@ -117,6 +117,9 @@ Build vertically: get the whole pipeline working end to end on a tiny subset fir
    - An embedded JS engine and a minimal DOM API (`document.querySelector`, element properties, `addEventListener`, `setTimeout`, `fetch`).
    - DOM changes trigger re-style and re-layout.
    - A per-site toggle to switch JS off.
+6. **"It's polished"**: rough edges, once the core works.
+   - Form fields edited in place, with a cursor, instead of in a prompt on the bottom row; a `textarea` shows and edits its lines.
+   - Debug tools in the viewer: a key to toggle box outlines, and a panel showing the computed style of the element under the cursor. (Until then, `--dump-styles` and `--dump-layout` cover this.)
 
 ## Testing and development process
 
@@ -127,7 +130,7 @@ Because the output is a grid of characters, our "screenshots" are plain text we 
 - **Unit tests** inside each crate for parsing, selector matching, cascade order and line breaking.
 - **Real-site corpus:** save a few real pages locally (a Wikipedia article, Hacker News, a blog, docs.rs, a news site) and snapshot them. Never hit the network in tests.
 - **Fuzzing (later):** `cargo-fuzz` targets for the HTML-to-layout pipeline. Nothing the web sends may cause a panic.
-- **Debug tooling early:** a key to toggle box outlines, and a panel showing the computed style of the element under the cursor.
+- **Debug tooling early:** `--dump-styles` and `--dump-layout` now; in-viewer box outlines and a computed-style panel in milestone 6.
 - **Feature matrix:** keep `docs/SUPPORT.md` listing CSS properties and HTML elements as supported, partial or ignored. Update it in the same change as the code.
 - **CI from day one:** a GitHub Actions workflow running `cargo fmt --check`, `cargo clippy -- -D warnings` and `cargo test` on every push.
 - **Drive work from real pages:** pick a target site, see what breaks, fix it, add a fixture.

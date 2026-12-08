@@ -149,6 +149,6 @@ The viewport is the terminal size in CSS pixels: 8 per column and 16 per row, so
 
 Planned changes to how something already listed above works.
 
-- **Editing form fields in place.** Text fields will at first be edited in
-  a prompt at the bottom of the screen. Later, typing will happen in the
-  field itself, with a cursor, and a `textarea` will show its lines.
+- **Editing form fields in place** (milestone 6). Text fields are edited in
+  a prompt at the bottom of the screen for now. Later, typing will happen in
+  the field itself, with a cursor, and a `textarea` will show its lines.
