@@ -21,7 +21,7 @@ use dom::{Document, Element, NodeData, NodeId};
 /// thousands of elements could otherwise run out of stack. Chrome caps the
 /// depth of its tree at 512 too.
 const MAX_DEPTH: usize = 512;
-use style::{ComputedStyle, Display, Styles, WhiteSpace};
+use style::{ComputedStyle, Display, Styles, Visibility, WhiteSpace};
 
 mod controls;
 
@@ -324,10 +324,9 @@ impl Builder<'_> {
                     }
                 }
                 NodeData::Element(_) => {
-                    let shown = self
-                        .styles
-                        .get(node)
-                        .is_some_and(|style| style.display != Display::None);
+                    let shown = self.styles.get(node).is_some_and(|style| {
+                        style.display != Display::None && style.visibility == Visibility::Visible
+                    });
                     if shown {
                         stack.extend(self.document.node(node).children().iter().rev());
                     }
@@ -374,6 +373,15 @@ impl Builder<'_> {
             style.display,
             Display::None | Display::TableColumn | Display::TableColumnGroup
         ) {
+            return Start::Done(Vec::new());
+        }
+        // A hidden element is left out, as if it were `display: none`. CSS
+        // keeps its room, but sites hide menus and dropdowns with it, along
+        // with `height: 0` and `overflow: hidden`, which we don't support:
+        // their room would be a big blank gap. (A child that is made
+        // `visible` again is left out too.)
+        // See https://www.w3.org/TR/css-display-3/#visibility
+        if style.visibility != Visibility::Visible {
             return Start::Done(Vec::new());
         }
         if !element.is_html() {

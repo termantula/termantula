@@ -12,7 +12,7 @@ use crate::{
     BorderStyle, BoxSizing, CaptionSide, Color, CssWideKeyword, Declaration, Display, FontStyle,
     FontWeight, LengthPercentage, LengthPercentageAuto, MEDIUM_BORDER, Property, Rgba, Rule,
     Specificity, Stylesheet, TRANSPARENT, TextAlign, TextDecorationLine, Value, VerticalAlign,
-    Viewport, WhiteSpace, parse_declarations,
+    Viewport, Visibility, WhiteSpace, parse_declarations,
 };
 
 /// The built-in stylesheet every page starts with.
@@ -63,6 +63,8 @@ pub struct ComputedStyle {
     pub text_align: TextAlign,
     /// Which side of its table a caption goes on. Inherited.
     pub caption_side: CaptionSide,
+    /// Whether the element is shown. Inherited.
+    pub visibility: Visibility,
     /// Where a table cell's content goes in its row. Not inherited.
     pub vertical_align: VerticalAlign,
     /// Each border's style: top, right, bottom and left. Not inherited.
@@ -115,6 +117,7 @@ impl ComputedStyle {
         box_sizing: BoxSizing::ContentBox,
         text_align: TextAlign::Start,
         caption_side: CaptionSide::Top,
+        visibility: Visibility::Visible,
         vertical_align: VerticalAlign::Baseline,
         border_style: [BorderStyle::None; 4],
         border_width: [MEDIUM_BORDER; 4],
@@ -228,6 +231,9 @@ fn describe(style: &ComputedStyle) -> String {
     }
     if style.caption_side != initial.caption_side {
         parts.push(format!("caption-side: {}", style.caption_side.as_css()));
+    }
+    if style.visibility != initial.visibility {
+        parts.push(format!("visibility: {}", style.visibility.as_css()));
     }
     if style.vertical_align != initial.vertical_align {
         parts.push(format!("vertical-align: {}", style.vertical_align.as_css()));
@@ -557,6 +563,7 @@ fn compute(
         font_style: parent.font_style,
         text_align: parent.text_align,
         caption_side: parent.caption_side,
+        visibility: parent.visibility,
         ..initial
     };
 
@@ -615,6 +622,7 @@ fn apply(style: &mut ComputedStyle, value: &Value, parent: &ComputedStyle) {
         Value::BoxSizing(box_sizing) => style.box_sizing = *box_sizing,
         Value::TextAlign(text_align) => style.text_align = *text_align,
         Value::CaptionSide(side) => style.caption_side = *side,
+        Value::Visibility(visibility) => style.visibility = *visibility,
         Value::VerticalAlign(align) => style.vertical_align = *align,
         Value::Border(border) => {
             for side in 0..4 {
@@ -667,6 +675,7 @@ fn apply_keyword(
             | Property::FontStyle
             | Property::TextAlign
             | Property::CaptionSide
+            | Property::Visibility
     );
     let inherit = match keyword {
         CssWideKeyword::Inherit => true,
@@ -696,6 +705,7 @@ fn apply_keyword(
         Property::BoxSizing => style.box_sizing = from.box_sizing,
         Property::TextAlign => style.text_align = from.text_align,
         Property::CaptionSide => style.caption_side = from.caption_side,
+        Property::Visibility => style.visibility = from.visibility,
         Property::VerticalAlign => style.vertical_align = from.vertical_align,
         Property::Flex(property) => property.copy_from(&from.flex).apply_to(&mut style.flex),
         Property::Border(border) => {

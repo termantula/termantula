@@ -54,6 +54,8 @@ pub enum Value {
     TextAlign(TextAlign),
     /// `caption-side`.
     CaptionSide(CaptionSide),
+    /// `visibility`.
+    Visibility(Visibility),
     /// `vertical-align`.
     VerticalAlign(VerticalAlign),
     /// Any of the `border` properties: the parts of each side it sets.
@@ -120,6 +122,8 @@ pub enum Property {
     TextAlign,
     /// `caption-side`.
     CaptionSide,
+    /// `visibility`.
+    Visibility,
     /// `vertical-align`.
     VerticalAlign,
     /// One of the `border` properties, such as `border-top-color`.
@@ -329,6 +333,29 @@ impl TextAlign {
             TextAlign::End => "end",
             TextAlign::Center => "center",
             TextAlign::Justify => "justify",
+        }
+    }
+}
+
+/// Values of `visibility`.
+/// See https://www.w3.org/TR/css-display-3/#visibility
+#[derive(Debug, Clone, Copy, PartialEq, Eq)]
+pub enum Visibility {
+    /// `visible`.
+    Visible,
+    /// `hidden`: not shown.
+    Hidden,
+    /// `collapse`: like `hidden`, for what we lay out.
+    Collapse,
+}
+
+impl Visibility {
+    /// The value as written in CSS.
+    pub fn as_css(self) -> &'static str {
+        match self {
+            Visibility::Visible => "visible",
+            Visibility::Hidden => "hidden",
+            Visibility::Collapse => "collapse",
         }
     }
 }
@@ -563,6 +590,7 @@ pub(crate) fn property_for_name(name: &str) -> Option<Property> {
         "box-sizing" => Property::BoxSizing,
         "text-align" => Property::TextAlign,
         "caption-side" => Property::CaptionSide,
+        "visibility" => Property::Visibility,
         "vertical-align" => Property::VerticalAlign,
         _ => {
             return BorderProperty::from_name(name)
@@ -608,6 +636,7 @@ pub(crate) fn parse_value(name: &str, input: &mut Parser) -> Result<Value, Error
             Property::BoxSizing => Value::BoxSizing(parse_box_sizing(input)?),
             Property::TextAlign => Value::TextAlign(parse_text_align(input)?),
             Property::CaptionSide => Value::CaptionSide(parse_caption_side(input)?),
+            Property::Visibility => Value::Visibility(parse_visibility(input)?),
             Property::VerticalAlign => Value::VerticalAlign(parse_vertical_align(input)?),
             Property::Border(property) => Value::Border(parse_border(property, input)?),
             Property::Flex(property) => Value::Flex(crate::flex::parse(property, input)?),
@@ -873,6 +902,16 @@ fn parse_caption_side(input: &mut Parser) -> Result<CaptionSide, Error> {
         // (`block-start` and `block-end` are the same for horizontal text.)
         "top" | "block-start" => CaptionSide::Top,
         "bottom" | "block-end" => CaptionSide::Bottom,
+        _ => return Err(input.new_error_for_next_token()),
+    })
+}
+
+fn parse_visibility(input: &mut Parser) -> Result<Visibility, Error> {
+    let ident = input.expect_ident_cloned()?;
+    Ok(match ident.to_ascii_lowercase().as_str() {
+        "visible" => Visibility::Visible,
+        "hidden" => Visibility::Hidden,
+        "collapse" => Visibility::Collapse,
         _ => return Err(input.new_error_for_next_token()),
     })
 }

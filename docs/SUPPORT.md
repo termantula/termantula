@@ -135,6 +135,7 @@ The viewport is the terminal size in CSS pixels: 8 per column and 16 per row, so
 | `text-align` | partial | `left`/`start`, `right`/`end`, `center`, `justify` (extra columns go to the gaps on the left, since a gap can't widen by part of a cell). Ignores direction: `start` is always left. |
 | `caption-side` | supported | `top` and `bottom` (and `block-start`, `block-end`). |
 | `vertical-align` | partial | Used by table cells: `top`, `middle` and `bottom` place the content in its row, in whole lines (rounded towards the top). `baseline` (the initial value) is the top, since every line in a terminal is the same height. `sub`, `super`, `text-top`, `text-bottom` and lengths are accepted and act as `baseline`; inline content is never moved. |
+| `visibility` | partial | `hidden` and `collapse` leave the element out, as if it were `display: none`: browsers keep its room, but sites hide menus and dropdowns with `visibility` along with `height: 0` and `overflow: hidden`, which aren't supported, so its room would be a big gap. Inherited, but a child made `visible` again stays hidden. A dropdown opened by a checkbox (`:checked ~ .menu { visibility: visible }`), as on Wikipedia, opens when the checkbox is checked. |
 | Everything else | ignored | |
 
 ### Flexbox

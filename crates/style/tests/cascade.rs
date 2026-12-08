@@ -301,3 +301,18 @@ fn broken_css_does_not_stop_styling() {
     let page = Page::new("<style>p { color: red; } }}} {{ ;; @media { </style><p>x</p>");
     assert_eq!(page.style("p").color, RED);
 }
+
+#[test]
+fn visibility_is_inherited() {
+    use termantula_style::Visibility;
+    let page = Page::new(
+        "<style>#h { visibility: hidden } #c { visibility: collapse } #v { visibility: visible }\
+         #bad { visibility: none }</style>\
+         <div id=h><p id=child>x</p><p id=v>y</p></div><p id=c>z</p><p id=bad>w</p>",
+    );
+    assert_eq!(page.style("h").visibility, Visibility::Hidden);
+    assert_eq!(page.style("child").visibility, Visibility::Hidden);
+    assert_eq!(page.style("v").visibility, Visibility::Visible);
+    assert_eq!(page.style("c").visibility, Visibility::Collapse);
+    assert_eq!(page.style("bad").visibility, Visibility::Visible);
+}

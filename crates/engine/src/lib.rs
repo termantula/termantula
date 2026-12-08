@@ -584,6 +584,33 @@ mod tests {
     }
 
     #[test]
+    fn a_dropdown_hidden_with_visibility_opens_when_checked() {
+        // As Wikipedia's dropdowns: hidden with `visibility` (and a height
+        // of 0, which we don't read), shown when their checkbox is checked.
+        let mut page = Page::from_html(
+            "<style>.menu { visibility: hidden; height: 0 } \
+             :checked ~ .menu { visibility: visible; height: auto }</style>\
+             <div style='display: flex; align-items: center'><h1>Title</h1>\
+             <div><input type=checkbox> Languages<ul class=menu><li>English<li>Français\
+             </ul></div></div>",
+            url("https://example.com/"),
+            Viewport::default(),
+        );
+        assert_eq!(lines(&page, 40), ["Title[ ] Languages"]);
+        let checkbox = control(&page, 0);
+        page.set_checked(checkbox, true);
+        assert_eq!(
+            lines(&page, 40),
+            [
+                "     [x] Languages",
+                "",
+                "Title   * English",
+                "        * Français"
+            ]
+        );
+    }
+
+    #[test]
     fn controls_show_their_values() {
         let mut page = Page::from_html(
             "<input value=old size=5><select><option>a<option>bb</select>\
