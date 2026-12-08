@@ -15,11 +15,13 @@
 
 mod cascade;
 mod matching;
+mod media;
 mod selector;
 mod values;
 
 pub use cascade::{ComputedStyle, StyleSource, Styles, compute_styles, style_sources};
 pub use matching::Specificity;
+pub use media::{MediaQueryList, Viewport};
 
 pub use selector::{
     AttributeOperator, AttributeSelector, Combinator, Compound, PseudoClass, Selector, Step,
@@ -39,8 +41,9 @@ use selector::Error;
 /// A parsed stylesheet: its style rules, in order.
 #[derive(Debug, Clone, Default, PartialEq)]
 pub struct Stylesheet {
-    /// The rules we could parse. Invalid rules and at-rules (`@media`,
-    /// `@font-face`...) are skipped for now.
+    /// The rules we could parse, including those inside `@media` blocks.
+    /// Invalid rules, and other at-rules (`@supports`, `@font-face`...), are
+    /// skipped for now.
     pub rules: Vec<Rule>,
 }
 
@@ -51,6 +54,17 @@ pub struct Rule {
     pub selectors: Vec<Selector>,
     /// The declarations we support, in order.
     pub declarations: Vec<Declaration>,
+    /// The media query lists of the `@media` blocks the rule is inside (and
+    /// of the stylesheet's `media` attribute): it applies only if they all
+    /// match. Empty for a rule that always applies.
+    pub media: Vec<MediaQueryList>,
+}
+
+impl Rule {
+    /// Whether the rule's media queries all match `viewport`.
+    pub fn media_matches(&self, viewport: &Viewport) -> bool {
+        self.media.iter().all(|list| list.matches(viewport))
+    }
 }
 
 impl Stylesheet {
@@ -59,12 +73,34 @@ impl Stylesheet {
     /// This never fails: like a browser, it skips what it cannot parse.
     pub fn parse(css: &str) -> Stylesheet {
         let mut parser = Parser::new(css);
-        let rules = StyleSheetParser::new(&mut parser, &mut TopLevelParser)
-            // Each item is a rule or an error; keep the rules.
-            .filter_map(|result| result.ok())
-            .collect();
-        Stylesheet { rules }
+        Stylesheet {
+            rules: parse_rule_list(&mut parser),
+        }
     }
+
+    /// Parses a stylesheet that applies only to `media`, the value of its
+    /// `media` attribute (such as `print` or `(min-width: 600px)`).
+    pub fn parse_for_media(css: &str, media: &str) -> Stylesheet {
+        let mut sheet = Stylesheet::parse(css);
+        if !media.trim().is_empty() {
+            let media = MediaQueryList::parse(media);
+            for rule in &mut sheet.rules {
+                rule.media.insert(0, media.clone());
+            }
+        }
+        sheet
+    }
+}
+
+/// Which rules of `sheets` apply at `viewport`, in order. If this is the
+/// same for two viewports, the computed styles are too, so a resize that
+/// does not change it needs no restyle.
+pub fn media_state(sheets: &[Stylesheet], viewport: &Viewport) -> Vec<bool> {
+    sheets
+        .iter()
+        .flat_map(|sheet| &sheet.rules)
+        .map(|rule| rule.media_matches(viewport))
+        .collect()
 }
 
 impl Selector {
@@ -84,6 +120,17 @@ pub fn parse_declarations(css: &str) -> Vec<Declaration> {
     parse_declaration_list(&mut parser)
 }
 
+/// Parses a list of rules (a stylesheet, or the inside of `@media`) up to
+/// the end of `input`.
+fn parse_rule_list(input: &mut Parser) -> Vec<Rule> {
+    StyleSheetParser::new(input, &mut TopLevelParser)
+        // Each item is some rules (one style rule, or the rules inside an
+        // `@media` block) or an error; keep the rules.
+        .filter_map(|result| result.ok())
+        .flatten()
+        .collect()
+}
+
 /// Parses declarations up to the end of `input`.
 fn parse_declaration_list(input: &mut Parser) -> Vec<Declaration> {
     RuleBodyParser::new(input, &mut DeclarationListParser)
@@ -96,13 +143,14 @@ fn parse_declaration_list(input: &mut Parser) -> Vec<Declaration> {
 // below fills in one of its traits: a trait is a set of methods a type
 // promises to have, and `cssparser`'s code calls them.
 
-/// Turns the top-level pieces of a stylesheet into [`Rule`]s.
+/// Turns the top-level pieces of a stylesheet into [`Rule`]s. Each piece
+/// gives a list of rules, because an `@media` block holds many.
 struct TopLevelParser;
 
 impl<'i> QualifiedRuleParser<'i> for TopLevelParser {
     /// The part before the `{`: the selectors.
     type Prelude = Vec<Selector>;
-    type QualifiedRule = Rule;
+    type QualifiedRule = Vec<Rule>;
     type Error = ();
 
     fn parse_prelude(&mut self, input: &mut Parser<'i>) -> Result<Vec<Selector>, Error> {
@@ -114,20 +162,49 @@ impl<'i> QualifiedRuleParser<'i> for TopLevelParser {
         selectors: Vec<Selector>,
         _start: &ParserState,
         input: &mut Parser<'i>,
-    ) -> Result<Rule, Error> {
-        Ok(Rule {
+    ) -> Result<Vec<Rule>, Error> {
+        Ok(vec![Rule {
             selectors,
             declarations: parse_declaration_list(input),
-        })
+            media: Vec::new(),
+        }])
     }
 }
 
-/// At-rules such as `@media` are not supported yet. The trait's default
-/// methods reject them, so they are skipped.
+/// `@media` blocks give the rules inside them, each marked with the block's
+/// media queries. Other at-rules are rejected, so they are skipped.
 impl<'i> AtRuleParser<'i> for TopLevelParser {
-    type Prelude = ();
-    type AtRule = Rule;
+    /// The part before the `{`: the media query list.
+    type Prelude = MediaQueryList;
+    type AtRule = Vec<Rule>;
     type Error = ();
+
+    fn parse_prelude(
+        &mut self,
+        name: CowRcStr<'i>,
+        input: &mut Parser<'i>,
+    ) -> Result<MediaQueryList, Error> {
+        if name.eq_ignore_ascii_case("media") {
+            Ok(media::parse_media_query_list(input))
+        } else {
+            Err(input.new_error_for_next_token())
+        }
+    }
+
+    fn parse_block(
+        &mut self,
+        media: MediaQueryList,
+        _start: &ParserState,
+        input: &mut Parser<'i>,
+    ) -> Result<Vec<Rule>, Error> {
+        // The block holds rules, perhaps with more `@media` blocks inside:
+        // the outer media queries go first.
+        let mut rules = parse_rule_list(input);
+        for rule in &mut rules {
+            rule.media.insert(0, media.clone());
+        }
+        Ok(rules)
+    }
 }
 
 /// Turns each `property: value` inside a rule (or a `style` attribute) into

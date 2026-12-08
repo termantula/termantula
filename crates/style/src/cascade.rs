@@ -6,8 +6,8 @@
 use dom::{Document, NodeData, NodeId};
 
 use crate::{
-    Color, CssWideKeyword, Declaration, Display, FontStyle, FontWeight, Property, Rgba,
-    Specificity, Stylesheet, TRANSPARENT, TextDecorationLine, Value, WhiteSpace,
+    Color, CssWideKeyword, Declaration, Display, FontStyle, FontWeight, Property, Rgba, Rule,
+    Specificity, Stylesheet, TRANSPARENT, TextDecorationLine, Value, Viewport, WhiteSpace,
     parse_declarations,
 };
 
@@ -155,29 +155,39 @@ fn hex(color: Rgba) -> String {
     }
 }
 
-/// Where a page's stylesheet comes from.
+/// Where a page's stylesheet comes from, and the media it is for.
 #[derive(Debug, Clone, PartialEq, Eq)]
 pub enum StyleSource {
-    /// The text of a `<style>` element.
-    Inline(String),
-    /// The `href` of a `<link rel=stylesheet>`, as written in the page. The
-    /// caller resolves it against the page's URL and fetches it.
-    Link(String),
+    /// A `<style>` element.
+    Inline {
+        /// The CSS.
+        css: String,
+        /// Its `media` attribute (empty if there is none): parse the CSS
+        /// with [`Stylesheet::parse_for_media`].
+        media: String,
+    },
+    /// A `<link rel=stylesheet>` element.
+    Link {
+        /// The `href`, as written in the page. The caller resolves it
+        /// against the page's URL and fetches it.
+        href: String,
+        /// Its `media` attribute (empty if there is none).
+        media: String,
+    },
 }
 
 /// The page's stylesheets, in document order (which is the order they
 /// apply in): `<style>` elements and `<link rel=stylesheet>` elements.
-///
-/// Stylesheets for other media, such as `<style media=print>`, are left out.
 pub fn style_sources(document: &Document) -> Vec<StyleSource> {
     let mut sources = Vec::new();
     for id in elements_in_order(document) {
         let Some(element) = document.node(id).as_element() else {
             continue;
         };
-        if !element.is_html() || !media_applies(element.attribute("media")) {
+        if !element.is_html() {
             continue;
         }
+        let media = element.attribute("media").unwrap_or("").to_string();
         match element.name() {
             "style" => {
                 // The CSS is the element's text.
@@ -187,7 +197,7 @@ pub fn style_sources(document: &Document) -> Vec<StyleSource> {
                     .iter()
                     .filter_map(|&child| document.node(child).as_text())
                     .collect();
-                sources.push(StyleSource::Inline(css));
+                sources.push(StyleSource::Inline { css, media });
             }
             "link" => {
                 // `rel` is a list of words, such as `rel="stylesheet preload"`.
@@ -199,7 +209,10 @@ pub fn style_sources(document: &Document) -> Vec<StyleSource> {
                     && let Some(href) = element.attribute("href")
                     && !href.trim().is_empty()
                 {
-                    sources.push(StyleSource::Link(href.trim().to_string()));
+                    sources.push(StyleSource::Link {
+                        href: href.trim().to_string(),
+                        media,
+                    });
                 }
             }
             _ => {}
@@ -208,33 +221,24 @@ pub fn style_sources(document: &Document) -> Vec<StyleSource> {
     sources
 }
 
-/// Whether a `media` attribute (such as `screen and (min-width: 600px)` or
-/// `print`) includes us. We do not evaluate media queries yet, so only the
-/// media type at the start of each query counts.
-fn media_applies(media: Option<&str>) -> bool {
-    let Some(media) = media else {
-        return true;
-    };
-    if media.trim().is_empty() {
-        return true;
-    }
-    media.split(',').any(|query| {
-        let first = query.split_whitespace().next().unwrap_or("");
-        first.eq_ignore_ascii_case("all")
-            || first.eq_ignore_ascii_case("screen")
-            // A query with no type, like `(min-width: 600px)`, means `all`.
-            || first.starts_with('(')
-    })
-}
-
-/// Works out the computed style of every element.
+/// Works out the computed style of every element, for a page shown in
+/// `viewport` (which `@media` rules are tested against).
 ///
 /// `author` is the page's own stylesheets in document order (see
 /// [`style_sources`]); the built-in user-agent stylesheet comes before them,
 /// and each element's `style` attribute after.
-pub fn compute_styles(document: &Document, author: &[Stylesheet]) -> Styles {
+pub fn compute_styles(document: &Document, author: &[Stylesheet], viewport: &Viewport) -> Styles {
     let user_agent = Stylesheet::parse(USER_AGENT_CSS);
     let mut styles = vec![None; document.len()];
+
+    // The rules that apply at this viewport, with whether each is the
+    // page's, in order. Worked out once, not for every element.
+    let sheets =
+        std::iter::once((&user_agent, false)).chain(author.iter().map(|sheet| (sheet, true)));
+    let rules: Vec<(&Rule, bool)> = sheets
+        .flat_map(|(sheet, is_author)| sheet.rules.iter().map(move |rule| (rule, is_author)))
+        .filter(|(rule, _)| rule.media_matches(viewport))
+        .collect();
 
     // Parents come before their children, so each parent's style is ready
     // when its children need to inherit from it.
@@ -252,7 +256,7 @@ pub fn compute_styles(document: &Document, author: &[Stylesheet]) -> Styles {
             .and_then(|element| element.attribute("style"))
             .map(parse_declarations)
             .unwrap_or_default();
-        let declarations = cascade(document, id, &user_agent, author, &style_attribute);
+        let declarations = cascade(document, id, &rules, &style_attribute);
         let mut style = compute(&declarations, &parent);
         if is_root {
             // The root element is always a block box.
@@ -294,45 +298,42 @@ struct Precedence {
 
 /// The declarations that apply to `element`, sorted from lowest to highest
 /// precedence, so that applying them in order leaves the winner in place.
-/// `style_attribute` holds the declarations from its `style` attribute.
+/// `rules` are the rules that apply at this viewport, in order, each with
+/// whether it is the page's; `style_attribute` holds the declarations from
+/// the element's `style` attribute.
 ///
 /// The `'a` says that the declarations returned are borrowed from the
-/// stylesheets and the attribute's declarations passed in.
+/// rules and the attribute's declarations passed in.
 fn cascade<'a>(
     document: &Document,
     element: NodeId,
-    user_agent: &'a Stylesheet,
-    author: &'a [Stylesheet],
+    rules: &[(&'a Rule, bool)],
     style_attribute: &'a [Declaration],
 ) -> Vec<&'a Declaration> {
     let mut found: Vec<(Precedence, &Declaration)> = Vec::new();
     let mut order = 0;
 
-    let sheets =
-        std::iter::once((user_agent, false)).chain(author.iter().map(|sheet| (sheet, true)));
-    for (sheet, is_author) in sheets {
-        for rule in &sheet.rules {
-            order += 1;
-            // If several selectors in the list match, the most specific
-            // one counts.
-            let Some(specificity) = rule
-                .selectors
-                .iter()
-                .filter(|selector| selector.matches(document, element))
-                .map(|selector| selector.specificity())
-                .max()
-            else {
-                continue;
+    for &(rule, is_author) in rules {
+        order += 1;
+        // If several selectors in the list match, the most specific
+        // one counts.
+        let Some(specificity) = rule
+            .selectors
+            .iter()
+            .filter(|selector| selector.matches(document, element))
+            .map(|selector| selector.specificity())
+            .max()
+        else {
+            continue;
+        };
+        for declaration in &rule.declarations {
+            let precedence = Precedence {
+                origin: origin(is_author, declaration.important),
+                style_attribute: false,
+                specificity,
+                order,
             };
-            for declaration in &rule.declarations {
-                let precedence = Precedence {
-                    origin: origin(is_author, declaration.important),
-                    style_attribute: false,
-                    specificity,
-                    order,
-                };
-                found.push((precedence, declaration));
-            }
+            found.push((precedence, declaration));
         }
     }
     for declaration in style_attribute {
@@ -548,17 +549,5 @@ mod tests {
         assert_eq!(resolve_weight(FontWeight::Lighter, 400), 100);
         assert_eq!(resolve_weight(FontWeight::Lighter, 700), 400);
         assert_eq!(resolve_weight(FontWeight::Lighter, 900), 700);
-    }
-
-    #[test]
-    fn media_attribute() {
-        assert!(media_applies(None));
-        assert!(media_applies(Some("")));
-        assert!(media_applies(Some("screen")));
-        assert!(media_applies(Some("ALL")));
-        assert!(media_applies(Some("print, screen and (min-width: 600px)")));
-        assert!(media_applies(Some("(prefers-color-scheme: dark)")));
-        assert!(!media_applies(Some("print")));
-        assert!(!media_applies(Some("speech")));
     }
 }

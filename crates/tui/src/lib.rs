@@ -45,7 +45,12 @@ fn event_loop(terminal: &mut ratatui::DefaultTerminal, page: Page) -> io::Result
                     // Show that something is happening while we fetch.
                     viewer.set_message(format!("Loading {url} ..."));
                     terminal.draw(|frame| viewer.draw(frame))?;
-                    match engine::load(url.as_str()) {
+                    let size = terminal.size()?;
+                    let viewport = engine::viewport_for_cells(
+                        usize::from(size.width),
+                        usize::from(size.height),
+                    );
+                    match engine::load(url.as_str(), viewport) {
                         Ok(page) => viewer.open_page(page),
                         Err(error) => viewer.set_message(error_message(&error)),
                     }
@@ -78,11 +83,13 @@ mod tests {
     #[test]
     fn errors_are_explained_on_one_line() {
         let url = Url::parse("mailto:someone@example.com").expect("valid URL");
-        let error = engine::load(url.as_str()).expect_err("mailto: cannot be loaded");
+        let error = engine::load(url.as_str(), engine::Viewport::default())
+            .expect_err("mailto: cannot be loaded");
         assert_eq!(error_message(&error), "unsupported URL scheme `mailto:`");
 
         let url = Url::parse("file:///no/such/file.html").expect("valid URL");
-        let error = engine::load(url.as_str()).expect_err("missing file");
+        let error =
+            engine::load(url.as_str(), engine::Viewport::default()).expect_err("missing file");
         let message = error_message(&error);
         assert!(
             message.starts_with("could not read /no/such/file.html: "),

@@ -9,7 +9,24 @@ use dom::Document;
 use layout::TextPage;
 use net::FetchError;
 use style::{StyleSource, Styles, Stylesheet};
+
+pub use style::Viewport;
 use url::Url;
+
+/// How wide one terminal cell is, in CSS pixels. Pages are laid out in
+/// CSS pixels, and `@media (min-width: ...)` is tested in them, so a
+/// terminal 80 columns wide is a 640 pixel viewport.
+pub const CELL_WIDTH: f32 = 8.0;
+/// How tall one terminal cell is, in CSS pixels.
+pub const CELL_HEIGHT: f32 = 16.0;
+
+/// The viewport for a terminal area of `columns` × `rows` cells.
+pub fn viewport_for_cells(columns: usize, rows: usize) -> Viewport {
+    Viewport {
+        width: columns as f32 * CELL_WIDTH,
+        height: rows as f32 * CELL_HEIGHT,
+    }
+}
 
 /// A loaded page: its document and the computed styles of its elements.
 #[derive(Debug, Clone)]
@@ -23,31 +40,58 @@ pub struct Page {
     /// Problems that did not stop the page loading, such as a stylesheet
     /// that could not be fetched.
     pub warnings: Vec<String>,
+    /// The page's stylesheets, kept to restyle the page when the viewport
+    /// changes.
+    sheets: Vec<Stylesheet>,
+    /// The viewport `styles` were computed for.
+    viewport: Viewport,
 }
 
 /// Loads the page at `address` (a URL or a local file path), with its
-/// linked stylesheets.
+/// linked stylesheets, and styles it for `viewport`.
 ///
 /// Fails only if the page itself cannot be fetched. A stylesheet that cannot
 /// be loaded is skipped, as browsers do, and noted in [`Page::warnings`].
-pub fn load(address: &str) -> Result<Page, FetchError> {
+pub fn load(address: &str, viewport: Viewport) -> Result<Page, FetchError> {
     let fetched = net::fetch(address)?;
-    Ok(Page::new(&fetched.body, fetched.url, fetch_stylesheet))
+    Ok(Page::new(
+        &fetched.body,
+        fetched.url,
+        viewport,
+        fetch_stylesheet,
+    ))
 }
 
 impl Page {
-    /// Makes a page from HTML that is already at hand, such as a test page.
-    /// Only its `<style>` elements and `style` attributes are used:
-    /// `<link rel=stylesheet>` files are not fetched.
-    pub fn from_html(html: &str, url: Url) -> Page {
-        Page::new(html, url, |_| {
+    /// Makes a page from HTML that is already at hand, such as a test page,
+    /// styled for `viewport`. Only its `<style>` elements and `style`
+    /// attributes are used: `<link rel=stylesheet>` files are not fetched.
+    pub fn from_html(html: &str, url: Url, viewport: Viewport) -> Page {
+        Page::new(html, url, viewport, |_| {
             Err("linked stylesheets are not loaded here".to_string())
         })
     }
 
+    /// Restyles the page for a new viewport, such as after the terminal was
+    /// resized. This is quick when no `@media` rule changes its answer,
+    /// which is the usual case: then the styles stay as they are.
+    pub fn resize(&mut self, viewport: Viewport) {
+        let changed = style::media_state(&self.sheets, &viewport)
+            != style::media_state(&self.sheets, &self.viewport);
+        self.viewport = viewport;
+        if changed {
+            self.styles = style::compute_styles(&self.document, &self.sheets, &viewport);
+        }
+    }
+
     /// Parses `html` and styles it, using `fetch` to get the text of each
     /// linked stylesheet from its URL.
-    fn new(html: &str, url: Url, fetch: impl Fn(&Url) -> Result<String, String>) -> Page {
+    fn new(
+        html: &str,
+        url: Url,
+        viewport: Viewport,
+        fetch: impl Fn(&Url) -> Result<String, String>,
+    ) -> Page {
         let document = Document::parse(html);
         // Relative stylesheet links resolve like other links: against the
         // page's <base href>, if it has one.
@@ -56,9 +100,9 @@ impl Page {
 
         let mut sheets = Vec::new();
         for source in style::style_sources(&document) {
-            let css = match source {
-                StyleSource::Inline(css) => css,
-                StyleSource::Link(href) => {
+            let (css, media) = match source {
+                StyleSource::Inline { css, media } => (css, media),
+                StyleSource::Link { href, media } => {
                     let result = match base.join(&href) {
                         Err(_) => Err("not a valid URL".to_string()),
                         Ok(link) if !may_load(&url, &link) => Err(format!(
@@ -68,7 +112,7 @@ impl Page {
                         Ok(link) => fetch(&link),
                     };
                     match result {
-                        Ok(css) => css,
+                        Ok(css) => (css, media),
                         Err(error) => {
                             warnings.push(format!("skipped stylesheet {href}: {error}"));
                             continue;
@@ -76,15 +120,17 @@ impl Page {
                     }
                 }
             };
-            sheets.push(Stylesheet::parse(&css));
+            sheets.push(Stylesheet::parse_for_media(&css, &media));
         }
 
-        let styles = style::compute_styles(&document, &sheets);
+        let styles = style::compute_styles(&document, &sheets, &viewport);
         Page {
             url,
             document,
             styles,
             warnings,
+            sheets,
+            viewport,
         }
     }
 
@@ -166,7 +212,7 @@ mod tests {
         sheets: &[(&str, &str)],
     ) -> (Page, Vec<String>) {
         let requested = std::cell::RefCell::new(Vec::new());
-        let page = Page::new(html, url(page_url), |link| {
+        let page = Page::new(html, url(page_url), Viewport::default(), |link| {
             requested.borrow_mut().push(link.to_string());
             sheets
                 .iter()
@@ -230,6 +276,26 @@ mod tests {
                 "skipped stylesheet missing.css: not found",
                 "skipped stylesheet file:///etc/passwd: file stylesheets are not allowed on this page",
             ]
+        );
+    }
+
+    #[test]
+    fn resizing_restyles_when_a_media_query_flips() {
+        let (mut page, _) = page_with_sheets(
+            "<link rel=stylesheet href=wide.css media='(min-width: 600px)'>\
+             <style>@media (max-width: 400px) { .menu { display: none } }</style>\
+             <p class=menu>menu</p><p class=extra>extra</p>",
+            "https://example.com/",
+            &[("https://example.com/wide.css", ".extra { display: none }")],
+        );
+        assert_eq!(page.render_text(80).lines, ["menu"], "640px wide");
+        page.resize(viewport_for_cells(40, 24));
+        assert_eq!(page.render_text(40).lines, ["extra"], "320px wide");
+        page.resize(viewport_for_cells(60, 24));
+        assert_eq!(
+            page.render_text(60).lines,
+            ["menu", "", "extra"],
+            "480px wide: neither query matches"
         );
     }
 }

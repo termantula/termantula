@@ -35,8 +35,11 @@ struct Args {
 fn main() -> anyhow::Result<()> {
     let args = Args::parse();
 
-    let page =
-        engine::load(&args.address).with_context(|| format!("could not load {}", args.address))?;
+    // Style the page for a standard 80x24 terminal, or as wide as --width
+    // asks. (The viewer restyles it for the real terminal size.)
+    let viewport = engine::viewport_for_cells(args.width, 24);
+    let page = engine::load(&args.address, viewport)
+        .with_context(|| format!("could not load {}", args.address))?;
 
     // Open the full-screen viewer, unless asked for a dump, or the output is
     // going to a file or another program (`termantula <url> | less`): then

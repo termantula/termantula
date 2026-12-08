@@ -62,8 +62,8 @@ with specificity; **parsed** means it is read but has no effect yet.
 
 | Feature | Status | Notes |
 | --- | --- | --- |
-| `<style>` | computed | Skipped if its `media` attribute excludes screens (e.g. `media=print`). |
-| `<link rel=stylesheet>` | supported | Resolved against the page's `<base href>`. Alternate stylesheets and other media are skipped. A web page cannot load `file://` stylesheets. One that fails to load is skipped (`--dump` prints a warning). |
+| `<style>` | computed | A `media` attribute is a media query list, as for `@media`. |
+| `<link rel=stylesheet>` | supported | Resolved against the page's `<base href>`. Alternate stylesheets are skipped. A `media` attribute works as for `<style>`. A web page cannot load `file://` stylesheets. One that fails to load is skipped (`--dump` prints a warning). |
 | `style=""` attribute | computed | |
 | User-agent stylesheet | computed | Built in (`crates/style/src/ua.css`), from the HTML standard's rendering section. Link colours are left to the viewer. Presentational attributes (`<font color>`, `bgcolor`, `align`) are ignored. |
 | Style rules | computed | A rule with an invalid selector is skipped whole, as the spec says. |
@@ -71,9 +71,29 @@ with specificity; **parsed** means it is read but has no effect yet.
 | `!important` | computed | |
 | Inheritance | computed | `color`, `white-space`, `font-weight` and `font-style` inherit; the others do not. |
 | `inherit`, `initial`, `unset` | computed | `revert` and `revert-layer` are treated as `unset`. |
-| At-rules (`@media`, `@import`, `@font-face`, `@supports`...) | ignored | Skipped with their contents. Many sites (Wikipedia, for one) put most rules inside `@media screen`, so this is a priority. |
+| `@media` | computed | Nested `@media` works. Rules are re-checked when the terminal is resized. See *Media queries* below. |
+| Other at-rules (`@import`, `@font-face`, `@supports`, `@layer`...) | ignored | Skipped with their contents. |
 | Nested rules | ignored | |
 | Custom properties (`--x`), `var()` | ignored | A declaration using `var()` is dropped, even with a fallback. Common on modern sites, so also a priority. |
+
+### Media queries
+
+The viewport is the terminal size in CSS pixels: 8 per column and 16 per row, so 80 columns is 640px wide.
+
+| Feature | Status | Notes |
+| --- | --- | --- |
+| Media types | computed | `all` and `screen` match; `print` and the rest do not. `not` and `only` work. |
+| `and`, `or`, `not`, brackets | computed | A query that cannot be parsed matches nothing, but the rest of its list still counts. |
+| `width`, `height` (and `min-`/`max-`) | computed | Range syntax works too: `(width >= 600px)`, `(400px < width < 900px)`. |
+| Lengths | computed | `px`, `em`/`rem` (16px), `ex`/`ch` (8px), `in`, `cm`, `mm`, `q`, `pt`, `pc`, and `calc()` with `+ - * /`. |
+| `aspect-ratio`, `orientation` | computed | |
+| `color` | computed | Reported as 8 bits per channel. `monochrome`, `color-index` and `grid` are 0. |
+| `resolution` | computed | 1dppx. |
+| `hover`, `any-hover`, `pointer`, `any-pointer` | computed | `hover` and `fine`, since the terminal has a mouse. |
+| `scripting` | computed | `none`, until we run JavaScript. |
+| `prefers-color-scheme` | computed | `light`. |
+| `prefers-reduced-motion`, `prefers-contrast` and similar | computed | `no-preference`. |
+| Other features | ignored | Unknown, so the query does not match. |
 
 ### Selectors
 

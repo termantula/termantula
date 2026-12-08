@@ -1,7 +1,7 @@
 //! Tests for `render_text`: HTML in, plain text out.
 
 use dom::Document;
-use style::{StyleSource, Stylesheet, compute_styles, style_sources};
+use style::{StyleSource, Stylesheet, Viewport, compute_styles, style_sources};
 use termantula_layout::{TextPage, render_text};
 use url::Url;
 
@@ -13,11 +13,11 @@ fn render(html: &str, width: usize) -> TextPage {
     let sheets: Vec<Stylesheet> = style_sources(&document)
         .into_iter()
         .filter_map(|source| match source {
-            StyleSource::Inline(css) => Some(Stylesheet::parse(&css)),
-            StyleSource::Link(_) => None,
+            StyleSource::Inline { css, media } => Some(Stylesheet::parse_for_media(&css, &media)),
+            StyleSource::Link { .. } => None,
         })
         .collect();
-    let styles = compute_styles(&document, &sheets);
+    let styles = compute_styles(&document, &sheets, &Viewport::default());
     render_text(&document, &styles, &base, width)
 }
 

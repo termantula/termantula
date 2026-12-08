@@ -33,7 +33,7 @@ fn pages_match_their_snapshots() {
         // include the path to this checkout.)
         let base =
             Url::parse(&format!("https://example.com/pages/{name}.html")).expect("valid base URL");
-        let loaded = Page::from_html(&html, base);
+        let loaded = Page::from_html(&html, base, engine::viewport_for_cells(WIDTH, 24));
         let text = loaded.render_text(WIDTH).dump();
         let styles = loaded.styles.dump(&loaded.document);
 

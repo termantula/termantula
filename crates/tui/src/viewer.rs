@@ -79,7 +79,8 @@ pub(crate) struct Viewer {
 
 impl Viewer {
     /// Creates a viewer showing `content`, for a terminal of the given size.
-    pub(crate) fn new(content: Page, width: u16, height: u16) -> Viewer {
+    pub(crate) fn new(mut content: Page, width: u16, height: u16) -> Viewer {
+        content.resize(viewport(width, height));
         let mut viewer = Viewer {
             page: content.render_text(usize::from(width)),
             links_by_line: Vec::new(),
@@ -98,7 +99,8 @@ impl Viewer {
     }
 
     /// Shows a newly loaded page. The current page goes into the history.
-    pub(crate) fn open_page(&mut self, content: Page) {
+    pub(crate) fn open_page(&mut self, mut content: Page) {
+        content.resize(viewport(self.width, self.height));
         // `mem::replace` swaps the new page in and hands back the old one,
         // so it can move into the history without being copied.
         let url = content.url.clone();
@@ -146,15 +148,17 @@ impl Viewer {
         Action::Continue
     }
 
-    /// Re-renders the page for a new terminal size, keeping roughly the same
-    /// part of the page on screen.
+    /// Restyles and re-renders the page for a new terminal size, keeping
+    /// roughly the same part of the page on screen. (`@media` rules may
+    /// depend on the height as well as the width.)
     pub(crate) fn resize(&mut self, width: u16, height: u16) {
         let old_len = self.page.lines.len().max(1);
         let was_at_bottom = self.scroll > 0 && self.scroll >= self.max_scroll();
-        let width_changed = width != self.width;
+        let size_changed = (width, height) != (self.width, self.height);
         self.width = width;
         self.height = height;
-        if width_changed {
+        if size_changed {
+            self.content.resize(viewport(width, height));
             self.rerender();
         }
         self.scroll = if was_at_bottom {
@@ -344,6 +348,8 @@ impl Viewer {
         match self.history.pop() {
             Some(HistoryEntry::Page(state)) => {
                 self.content = state.content;
+                // The terminal may have been resized since.
+                self.content.resize(viewport(self.width, self.height));
                 self.url = state.url;
                 self.rerender();
                 self.scroll = state.scroll.min(self.max_scroll());
@@ -402,6 +408,12 @@ impl Viewer {
     fn scroll_up(&mut self, lines: usize) {
         self.scroll = self.scroll.saturating_sub(lines);
     }
+}
+
+/// The viewport for a terminal of this size, which `@media` rules are
+/// tested against.
+fn viewport(width: u16, height: u16) -> engine::Viewport {
+    engine::viewport_for_cells(usize::from(width), usize::from(height))
 }
 
 /// Whether two URLs are the same document, ignoring their `#fragment`s.
@@ -465,7 +477,7 @@ mod tests {
         let html: String = (1..=count)
             .map(|n| format!("<div>Line {n}</div>"))
             .collect();
-        Page::from_html(&html, url())
+        Page::from_html(&html, url(), engine::Viewport::default())
     }
 
     fn url() -> Url {
@@ -474,7 +486,11 @@ mod tests {
 
     /// A viewer on `html`, in a 100x5 terminal (4 rows of text).
     fn viewer(html: &str) -> Viewer {
-        Viewer::new(Page::from_html(html, url()), 100, 5)
+        Viewer::new(
+            Page::from_html(html, url(), engine::Viewport::default()),
+            100,
+            5,
+        )
     }
 
     fn press(viewer: &mut Viewer, code: KeyCode) -> Action {
@@ -592,7 +608,11 @@ mod tests {
 
     #[test]
     fn resizing_rewraps_the_text() {
-        let document = Page::from_html("<p>one two three four five six seven eight</p>", url());
+        let document = Page::from_html(
+            "<p>one two three four five six seven eight</p>",
+            url(),
+            engine::Viewport::default(),
+        );
         let mut viewer = Viewer::new(document, 40, 5);
         assert_eq!(
             screen(&viewer)[0],
@@ -619,7 +639,7 @@ mod tests {
 
     #[test]
     fn wide_characters_are_drawn_in_two_cells() {
-        let document = Page::from_html("<p>日本語 text</p>", url());
+        let document = Page::from_html("<p>日本語 text</p>", url(), engine::Viewport::default());
         let viewer = Viewer::new(document, 20, 3);
         // Each character takes two cells; the second shows as a blank here.
         // So "語" is followed by its blank cell and then the real space.
@@ -715,7 +735,11 @@ mod tests {
         let mut viewer = Viewer::new(lines_page(20), 100, 5);
         press(&mut viewer, KeyCode::Char(' '));
         let other = Url::parse("https://example.com/other").expect("valid URL");
-        viewer.open_page(Page::from_html("<p>Other page</p>", other));
+        viewer.open_page(Page::from_html(
+            "<p>Other page</p>",
+            other,
+            engine::Viewport::default(),
+        ));
         assert_eq!(screen(&viewer)[0], "Other page");
 
         press(&mut viewer, KeyCode::Backspace);
@@ -750,7 +774,11 @@ mod tests {
         let mut viewer = Viewer::new(lines_page(2), 100, 5);
         viewer.set_message("Loading ...".to_string());
         let other = Url::parse("https://example.com/other").expect("valid URL");
-        viewer.open_page(Page::from_html("<p>Other</p>", other));
+        viewer.open_page(Page::from_html(
+            "<p>Other</p>",
+            other,
+            engine::Viewport::default(),
+        ));
         assert!(
             !screen(&viewer)[4].contains("Loading"),
             "{}",
@@ -764,7 +792,7 @@ mod tests {
         let mut html: String = (1..=20).map(|n| format!("<div>Line {n}</div>")).collect();
         html += r#"<h2 id="notes">Notes</h2>"#;
         let target = Url::parse("https://example.com/other#notes").expect("valid URL");
-        viewer.open_page(Page::from_html(&html, target));
+        viewer.open_page(Page::from_html(&html, target, engine::Viewport::default()));
         assert!(screen(&viewer).iter().any(|row| row == "Notes"));
     }
 
@@ -777,7 +805,11 @@ mod tests {
         let target = Url::parse("https://example.com/page#2006–2009:_Early_years").expect("URL");
         assert_eq!(target.fragment(), Some("2006%E2%80%932009:_Early_years"));
 
-        let viewer = Viewer::new(Page::from_html(&html, target), 100, 5);
+        let viewer = Viewer::new(
+            Page::from_html(&html, target, engine::Viewport::default()),
+            100,
+            5,
+        );
         assert!(screen(&viewer).iter().any(|row| row == "Early years"));
     }
 

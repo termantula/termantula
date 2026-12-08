@@ -2,7 +2,7 @@
 
 use dom::{Document, NodeId};
 use termantula_style::{
-    ComputedStyle, Display, FontStyle, Rgba, StyleSource, Styles, Stylesheet, WhiteSpace,
+    ComputedStyle, Display, FontStyle, Rgba, StyleSource, Styles, Stylesheet, Viewport, WhiteSpace,
     compute_styles, style_sources,
 };
 
@@ -18,11 +18,13 @@ impl Page {
         let sheets: Vec<Stylesheet> = style_sources(&document)
             .into_iter()
             .filter_map(|source| match source {
-                StyleSource::Inline(css) => Some(Stylesheet::parse(&css)),
-                StyleSource::Link(_) => None,
+                StyleSource::Inline { css, media } => {
+                    Some(Stylesheet::parse_for_media(&css, &media))
+                }
+                StyleSource::Link { .. } => None,
             })
             .collect();
-        let styles = compute_styles(&document, &sheets);
+        let styles = compute_styles(&document, &sheets, &Viewport::default());
         Page { document, styles }
     }
 
@@ -244,13 +246,15 @@ fn the_root_element_is_always_a_block() {
 }
 
 #[test]
-fn media_and_alternate_stylesheets_are_skipped() {
+fn style_elements_for_other_media_do_not_apply() {
     let page = Page::new(
         "<style media=print>p { color: red }</style>\
-         <style media='screen'>p { font-style: italic }</style><p>x</p>",
+         <style media='screen'>p { font-style: italic }</style>\
+         <style media='(min-width: 10000px)'>p { display: none }</style><p>x</p>",
     );
     assert_eq!(page.style("p").color, None);
     assert_eq!(page.style("p").font_style, FontStyle::Italic);
+    assert_eq!(page.style("p").display, Display::Block);
 }
 
 #[test]
@@ -261,13 +265,22 @@ fn lists_style_sources_in_document_order() {
          <link rel=StyleSheet href=' b.css '><link rel=stylesheet media=print href=print.css>\
          <link rel=stylesheet></head><body><style>q{}</style><svg><style>svg{}</style></svg>",
     );
+    let link = |href: &str, media: &str| StyleSource::Link {
+        href: href.into(),
+        media: media.into(),
+    };
+    let inline = |css: &str| StyleSource::Inline {
+        css: css.into(),
+        media: String::new(),
+    };
     assert_eq!(
         style_sources(&document),
         vec![
-            StyleSource::Link("a.css".into()),
-            StyleSource::Inline("p{}".into()),
-            StyleSource::Link("b.css".into()),
-            StyleSource::Inline("q{}".into()),
+            link("a.css", ""),
+            inline("p{}"),
+            link("b.css", ""),
+            link("print.css", "print"),
+            inline("q{}"),
         ]
     );
 }
