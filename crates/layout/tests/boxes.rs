@@ -139,9 +139,30 @@ fn closed_details_show_only_their_summary() {
 #[test]
 fn unsupported_elements_make_no_boxes() {
     assert_eq!(
-        boxes("<p>a<svg><text>drawing</text></svg><select><option>x</select><iframe></iframe></p>"),
+        boxes("<p>a<svg><text>drawing</text></svg><iframe></iframe></p>"),
         "block <p>\n\
          \x20 text \"a\"\n"
+    );
+}
+
+#[test]
+fn form_controls_are_drawn_as_text() {
+    assert_eq!(
+        boxes(
+            "<p><input value=hi size=4><input type=hidden value=x><input type=checkbox checked><button>Go</button></p>"
+        ),
+        "block <p>\n\
+         \x20 inline <input>\n\
+         \x20   generated \"[\"\n\
+         \x20   inline \n\
+         \x20     generated \"hi\\u{a0}\\u{a0}\"\n\
+         \x20   generated \"]\"\n\
+         \x20 inline <input>\n\
+         \x20   generated \"[x]\"\n\
+         \x20 inline <button>\n\
+         \x20   generated \"[\"\n\
+         \x20   text \"Go\"\n\
+         \x20   generated \"]\"\n"
     );
 }
 

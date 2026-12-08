@@ -38,7 +38,8 @@ deep are flattened into text.
 | `svg` | ignored | |
 | `head`, `title`, `script`, `style`, `template`, `link`, `meta`, `area`, `param`, `datalist`, `noembed`, `noframes`, `rp` | ignored | `display: none` in the built-in stylesheet. As in other browsers, a page's CSS can show them. |
 | `source`, `track` | ignored | Not part of the visible page. |
-| `select`, `textarea`, `input`, `button` | partial | `select`, `textarea` and `input` are skipped; button text is shown. Forms come in milestone 3. |
+| `input`, `textarea`, `select`, `button` | partial | Drawn, not yet usable. Text fields show `[value     ]` at their `size`/`cols` or CSS width (default 20), underlined; an empty field shows its placeholder in italics; passwords show `*`. Checkboxes show `[x]`/`[ ]`, radios `(*)`/`( )`, selects `[chosen option ▾]`, buttons `[label]`, file inputs `[Choose file]`. Hidden inputs show nothing. A textarea shows on one line. Selecting and editing controls comes next, then submission. Pages that hide real checkboxes with `opacity: 0` (Wikipedia's menus) show them, as `opacity` is not supported. |
+| `form`, `label`, `fieldset`, `legend`, `optgroup`, `option` | partial | Laid out as blocks or inline text; `option` and `optgroup` only inside a `select`. |
 | `iframe` | ignored | |
 | Any element with the `hidden` attribute | supported | `[hidden] { display: none }`. |
 | Other elements (`span`, `b`, `em`, `code`, unknown tags...) | partial | Inline unless CSS says otherwise: their text flows with the text around them, in their colours and font styles (`b` and `strong` bold, `em` and `i` italic, `u` underlined, `s` and `del` struck through...). |
@@ -135,3 +136,11 @@ The viewport is the terminal size in CSS pixels: 8 per column and 16 per row, so
 | `caption-side` | supported | `top` and `bottom` (and `block-start`, `block-end`). |
 | `vertical-align` | partial | Used by table cells: `top`, `middle` and `bottom` place the content in its row, in whole lines (rounded towards the top). `baseline` (the initial value) is the top, since every line in a terminal is the same height. `sub`, `super`, `text-top`, `text-bottom` and lengths are accepted and act as `baseline`; inline content is never moved. |
 | Everything else | ignored | |
+
+## Roadmap
+
+Planned changes to how something already listed above works.
+
+- **Editing form fields in place.** Text fields will at first be edited in
+  a prompt at the bottom of the screen. Later, typing will happen in the
+  field itself, with a cursor, and a `textarea` will show its lines.

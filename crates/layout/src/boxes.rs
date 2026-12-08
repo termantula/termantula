@@ -23,6 +23,8 @@ use dom::{Document, Element, NodeData, NodeId};
 const MAX_DEPTH: usize = 512;
 use style::{ComputedStyle, Display, Styles, WhiteSpace};
 
+mod controls;
+
 /// The address of a box in a [`BoxTree`].
 #[derive(Debug, Clone, Copy, PartialEq, Eq, Hash)]
 pub struct BoxId(usize);
@@ -368,6 +370,14 @@ impl Builder<'_> {
             return Start::Done(Vec::new());
         }
 
+        // Form controls are drawn as text. (A `<button>` shows its content,
+        // in brackets.)
+        if let Some(control) = self.document.control(id)
+            && name != "button"
+        {
+            return Start::Done(self.control_boxes(id, control, style));
+        }
+
         // Elements that are drawn specially, whatever their `display`.
         match name {
             "br" => return Start::Done(vec![self.new_box(BoxKind::LineBreak, Some(id), style)]),
@@ -453,8 +463,21 @@ impl Builder<'_> {
     /// Fills in the children of box `new`, made for `element`.
     fn fill(&mut self, new: BoxId, id: NodeId, element: &Element) {
         let mut children = self.link_number(new, element);
+        let button = element.name() == "button" && element.is_html();
+        if button {
+            children.push(self.text_in(new, "["));
+        }
         children.extend(self.children_boxes(id, element));
+        if button {
+            children.push(self.text_in(new, "]"));
+        }
         self.finish(new, children);
+    }
+
+    /// A box of generated `text`, in the style of box `parent`.
+    fn text_in(&mut self, parent: BoxId, text: &str) -> BoxId {
+        let style = self.boxes[parent.0].style;
+        self.generated(text, style)
     }
 
     /// For a link, notes it, and returns the box of its number (`[n]`),
@@ -666,7 +689,7 @@ fn anonymous_style(parent: &ComputedStyle) -> ComputedStyle {
 /// fields that hold text (forms come in milestone 3), frames, and the
 /// sources of audio and video.
 fn not_rendered_yet(name: &str) -> bool {
-    matches!(name, "select" | "textarea" | "iframe" | "source" | "track")
+    matches!(name, "iframe" | "source" | "track")
 }
 
 /// Whether a `display` value makes a block-level box: one that starts on a

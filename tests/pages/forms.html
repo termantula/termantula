@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html>
+<head><title>Forms</title></head>
+<body>
+<h1>Forms</h1>
+
+<form action="/search" method="get">
+  <p><label>Search: <input name="q" value="tarantulas"></label>
+  <input type="submit" value="Search"></p>
+
+  <p>An empty field shows its placeholder:
+  <input name="empty" placeholder="Type here" size="12"></p>
+
+  <p>Password: <input type="password" name="pw" value="secret" size="10"></p>
+
+  <p>A long value is cut to the field's width:
+  <input name="long" size="8" value="a value longer than the field"></p>
+
+  <p><input type="checkbox" name="hairy" checked> Hairy
+  <input type="checkbox" name="venomous"> Venomous</p>
+
+  <p><input type="radio" name="size" value="small"> Small
+  <input type="radio" name="size" value="large" checked> Large</p>
+
+  <p>Select: <select name="family">
+    <option>Theraphosidae</option>
+    <option selected>Lycosidae</option>
+    <optgroup label="Others"><option>Salticidae</option></optgroup>
+  </select></p>
+
+  <p>Notes: <textarea name="notes" cols="16">Eight legs,
+eight eyes</textarea></p>
+
+  <p><input type="hidden" name="token" value="abc">
+  <button type="submit"><b>Go</b> now</button>
+  <input type="reset">
+  <input type="button" value="Does nothing">
+  <input type="image" alt="Send">
+  <input type="file" name="upload"></p>
+</form>
+</body>
+</html>

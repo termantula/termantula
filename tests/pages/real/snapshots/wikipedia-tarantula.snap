@@ -5,6 +5,7 @@ input_file: tests/pages/real/wikipedia-tarantula.html
 ---
 [1]Jump to
 content
+   [ ]
    Main menu
 
      Main menu
@@ -46,7 +47,7 @@ content
 
 
    Tarantula
-   80 languages
+   [ ] 80 languages
 
       * [19]العربية
 
@@ -212,6 +213,7 @@ content
  * [102]Read
  * [103]View source
  * [104]View history
+  [ ]
   Tools
 
     Tools

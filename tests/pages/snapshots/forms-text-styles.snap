@@ -1,0 +1,12 @@
+---
+source: tests/pages.rs
+expression: text_styles
+input_file: tests/pages/forms.html
+---
+1:1 "Forms"  bold underline
+3:10 "tarantulas          "  underline
+5:40 "Type here   "  italic underline
+7:12 "******    "  underline
+9:44 "a value "  underline
+17:9 "Eight legs, eigh"  underline
+19:2 "Go"  bold

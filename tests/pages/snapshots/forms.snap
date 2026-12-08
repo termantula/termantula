@@ -1,0 +1,24 @@
+---
+source: tests/pages.rs
+expression: text
+input_file: tests/pages/forms.html
+---
+Forms
+
+Search: [tarantulas          ] [Search]
+
+An empty field shows its placeholder: [Type here   ]
+
+Password: [******    ]
+
+A long value is cut to the field's width: [a value ]
+
+[x] Hairy [ ] Venomous
+
+( ) Small (*) Large
+
+Select: [Lycosidae     ▾]
+
+Notes: [Eight legs, eigh]
+
+[Go now] [Reset] [Does nothing] [Send] [Choose file]

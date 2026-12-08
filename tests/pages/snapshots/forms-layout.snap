@@ -1,0 +1,28 @@
+---
+source: tests/pages.rs
+expression: layout
+input_file: tests/pages/forms.html
+---
+block <html> at 0,16 size 640x304
+  block <body> at 0,16 size 640x304
+    block <h1> at 0,16 size 640x16
+      line at y 16: "Forms"
+    block <form> at 0,48 size 640x272
+      block <p> at 0,48 size 640x16
+        line at y 48: "Search: [tarantulas          ] [Search]"
+      block <p> at 0,80 size 640x16
+        line at y 80: "An empty field shows its placeholder: [Type here   ]"
+      block <p> at 0,112 size 640x16
+        line at y 112: "Password: [******    ]"
+      block <p> at 0,144 size 640x16
+        line at y 144: "A long value is cut to the field's width: [a value ]"
+      block <p> at 0,176 size 640x16
+        line at y 176: "[x] Hairy [ ] Venomous"
+      block <p> at 0,208 size 640x16
+        line at y 208: "( ) Small (*) Large"
+      block <p> at 0,240 size 640x16
+        line at y 240: "Select: [Lycosidae     ▾]"
+      block <p> at 0,272 size 640x16
+        line at y 272: "Notes: [Eight legs, eigh]"
+      block <p> at 0,304 size 640x16
+        line at y 304: "[Go now] [Reset] [Does nothing] [Send] [Choose file]"
