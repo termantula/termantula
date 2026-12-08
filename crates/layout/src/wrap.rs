@@ -21,7 +21,7 @@ pub fn display_width(text: &str) -> usize {
 /// points (a "grapheme cluster", such as an emoji with a skin tone).
 /// Non-breaking spaces (U+00A0) are kept as part of their word.
 pub fn wrap(text: &str, width: usize) -> Vec<String> {
-    wrap_ranges(text, width)
+    wrap_ranges(text, width, false)
         .into_iter()
         .map(|range| text[range].to_string())
         .collect()
@@ -30,20 +30,38 @@ pub fn wrap(text: &str, width: usize) -> Vec<String> {
 /// Like [`wrap`], but says where each line is in `text`, as a range of byte
 /// positions. The renderer uses this to work out where links end up.
 ///
-/// Each line is one unbroken slice of `text`: lines only break at a space
-/// (which is dropped) or between two characters. `text` must not have runs
-/// of spaces or leading or trailing spaces.
-pub(crate) fn wrap_ranges(text: &str, width: usize) -> Vec<Range<usize>> {
+/// Each line is one unbroken slice of `text`: lines only break at spaces
+/// (which are dropped) or between two characters.
+///
+/// Without `keep_spaces`, `text` must not have runs of spaces or leading or
+/// trailing spaces (the renderer has collapsed them). With `keep_spaces`
+/// (for `white-space: pre-wrap`), each space takes a column, and spaces at
+/// the start of `text` stay as indentation; spaces where a line breaks are
+/// dropped.
+pub(crate) fn wrap_ranges(text: &str, width: usize, keep_spaces: bool) -> Vec<Range<usize>> {
     let mut lines = LineBuilder::new(width.max(1));
     let mut word_start = 0;
+    // Spaces seen since the last word.
+    let mut spaces = 0;
 
     for word in text.split(' ') {
         let this_word = word_start..word_start + word.len();
         // The next word starts after this one and the space after it.
         word_start = this_word.end + 1;
         if word.is_empty() {
+            spaces += 1;
             continue;
         }
+        // How many columns of space go before this word: one between words
+        // when spaces are collapsed, otherwise as many as there were.
+        let gap = if keep_spaces { spaces + 1 } else { 1 };
+        // Spaces at the very start of the text are indentation.
+        let leading = if keep_spaces && this_word.start == spaces {
+            spaces
+        } else {
+            0
+        };
+        spaces = 0;
 
         for (index, piece) in break_pieces(word).into_iter().enumerate() {
             // `piece` is a range within `word`; make it a range within `text`.
@@ -51,7 +69,7 @@ pub(crate) fn wrap_ranges(text: &str, width: usize) -> Vec<Range<usize>> {
             let piece_width = display_width(&text[piece.clone()]);
             // The first piece of a word follows a space; the others are
             // joined straight on to the piece before.
-            let gap = if index == 0 { 1 } else { 0 };
+            let gap = if index == 0 { gap } else { 0 };
 
             // Add the piece to the current line if it fits.
             if lines.fits(gap + piece_width) {
@@ -61,6 +79,10 @@ pub(crate) fn wrap_ranges(text: &str, width: usize) -> Vec<Range<usize>> {
 
             // Otherwise the piece starts a new line.
             lines.finish_line();
+            if index == 0 && leading > 0 && leading + piece_width <= lines.max_width {
+                lines.start(piece.start - leading..piece.end, leading + piece_width);
+                continue;
+            }
             if piece_width <= lines.max_width {
                 lines.start(piece, piece_width);
                 continue;
@@ -259,7 +281,7 @@ mod tests {
     #[test]
     fn ranges_point_at_each_line_in_the_text() {
         let text = "the quick brown fox";
-        let ranges = wrap_ranges(text, 10);
+        let ranges = wrap_ranges(text, 10, false);
         assert_eq!(ranges, [0..9, 10..19]);
         assert_eq!(&text[ranges[0].clone()], "the quick");
     }
@@ -267,5 +289,39 @@ mod tests {
     #[test]
     fn non_breaking_spaces_do_not_break() {
         assert_eq!(wrap("a\u{a0}b c", 3), ["a\u{a0}b", "c"]);
+    }
+
+    /// The lines `wrap_ranges` gives with `keep_spaces`, as text.
+    fn wrap_keeping_spaces(text: &str, width: usize) -> Vec<&str> {
+        wrap_ranges(text, width, true)
+            .into_iter()
+            .map(|range| &text[range])
+            .collect()
+    }
+
+    #[test]
+    fn keeping_spaces_counts_every_space() {
+        assert_eq!(wrap_keeping_spaces("a   b c", 10), ["a   b c"]);
+        // "a   b" is 5 columns, so "c" (after two spaces) does not fit in 7.
+        assert_eq!(wrap_keeping_spaces("a   b  c", 7), ["a   b", "c"]);
+    }
+
+    #[test]
+    fn keeping_spaces_keeps_indentation() {
+        assert_eq!(
+            wrap_keeping_spaces("    indented text", 20),
+            ["    indented text"]
+        );
+        // Only the first line is indented; spaces at a break are dropped.
+        assert_eq!(
+            wrap_keeping_spaces("  one two three", 9),
+            ["  one two", "three"]
+        );
+    }
+
+    #[test]
+    fn keeping_spaces_drops_spaces_at_the_end() {
+        assert_eq!(wrap_keeping_spaces("end   ", 10), ["end"]);
+        assert!(wrap_keeping_spaces("   ", 10).is_empty());
     }
 }

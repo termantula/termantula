@@ -54,7 +54,7 @@ jobs:
 
           # Dependencies first: a crate can only be published once the
           # crates it depends on are on crates.io. Add new crates here.
-          crates="termantula-dom termantula-net termantula-style termantula-layout termantula-tui termantula"
+          crates="termantula-dom termantula-net termantula-style termantula-layout termantula-engine termantula-tui termantula"
 
           # Stop if a workspace crate is missing from the list above.
           all=$(cargo metadata --no-deps --format-version 1 \

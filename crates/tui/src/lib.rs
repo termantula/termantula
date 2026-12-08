@@ -8,24 +8,19 @@ mod viewer;
 use std::error::Error;
 use std::io;
 
-use dom::Document;
-use net::FetchError;
+use engine::Page;
 use ratatui::crossterm::event::{self, Event, KeyEventKind};
-use url::Url;
 
 use viewer::{Action, Viewer};
 
-/// Shows `document` in a full-screen browser until the user quits.
-///
-/// `url` is the address the page was loaded from. It is shown in the status
-/// bar and used to resolve relative links. Links the user follows are
-/// fetched and shown in the same view.
-pub fn run(document: Document, url: Url) -> io::Result<()> {
+/// Shows `page` in a full-screen browser until the user quits. Links the
+/// user follows are loaded and shown in the same view.
+pub fn run(page: Page) -> io::Result<()> {
     // Switch the terminal to "raw mode" (keys arrive one at a time, not a
     // line at a time) and to the alternate screen (a blank screen that
     // disappears on exit, leaving the shell as it was).
     let mut terminal = ratatui::try_init()?;
-    let result = event_loop(&mut terminal, document, url);
+    let result = event_loop(&mut terminal, page);
     // Put the terminal back the way it was, even if the loop failed.
     let restored = ratatui::try_restore();
     // Report the loop's error first, if there was one.
@@ -33,13 +28,9 @@ pub fn run(document: Document, url: Url) -> io::Result<()> {
 }
 
 /// Draws the page and handles key presses until the user quits.
-fn event_loop(
-    terminal: &mut ratatui::DefaultTerminal,
-    document: Document,
-    url: Url,
-) -> io::Result<()> {
+fn event_loop(terminal: &mut ratatui::DefaultTerminal, page: Page) -> io::Result<()> {
     let size = terminal.size()?;
-    let mut viewer = Viewer::new(document, url, size.width, size.height);
+    let mut viewer = Viewer::new(page, size.width, size.height);
 
     loop {
         terminal.draw(|frame| viewer.draw(frame))?;
@@ -54,8 +45,8 @@ fn event_loop(
                     // Show that something is happening while we fetch.
                     viewer.set_message(format!("Loading {url} ..."));
                     terminal.draw(|frame| viewer.draw(frame))?;
-                    match load(&url) {
-                        Ok((document, final_url)) => viewer.open_page(document, final_url),
+                    match engine::load(url.as_str()) {
+                        Ok(page) => viewer.open_page(page),
                         Err(error) => viewer.set_message(error_message(&error)),
                     }
                 }
@@ -64,14 +55,6 @@ fn event_loop(
             _ => {}
         }
     }
-}
-
-/// Fetches and parses a page. Returns the document and the address it came
-/// from after any redirects.
-fn load(url: &Url) -> Result<(Document, Url), FetchError> {
-    let fetched = net::fetch(url.as_str())?;
-    let document = Document::parse(&fetched.body);
-    Ok((document, fetched.url))
 }
 
 /// An error and its causes as one line, like
@@ -90,26 +73,16 @@ fn error_message(error: &dyn Error) -> String {
 #[cfg(test)]
 mod tests {
     use super::*;
-
-    #[test]
-    fn load_fetches_and_parses_a_page() {
-        let path = std::env::temp_dir().join("termantula-tui-load-test.html");
-        std::fs::write(&path, "<p>Loaded</p>").expect("write test page");
-        let url = Url::from_file_path(&path).expect("file URL");
-
-        let (document, final_url) = load(&url).expect("load page");
-        assert!(document.dump().contains("\"Loaded\""));
-        assert_eq!(final_url.scheme(), "file");
-    }
+    use url::Url;
 
     #[test]
     fn errors_are_explained_on_one_line() {
         let url = Url::parse("mailto:someone@example.com").expect("valid URL");
-        let error = load(&url).expect_err("mailto: cannot be loaded");
+        let error = engine::load(url.as_str()).expect_err("mailto: cannot be loaded");
         assert_eq!(error_message(&error), "unsupported URL scheme `mailto:`");
 
         let url = Url::parse("file:///no/such/file.html").expect("valid URL");
-        let error = load(&url).expect_err("missing file");
+        let error = engine::load(url.as_str()).expect_err("missing file");
         let message = error_message(&error);
         assert!(
             message.starts_with("could not read /no/such/file.html: "),

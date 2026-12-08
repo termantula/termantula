@@ -4,36 +4,41 @@ What Termantula supports today. **Supported** means it works as a browser
 would show it in a terminal; **partial** means it is shown, but simplified;
 **ignored** means it is skipped on purpose.
 
-CSS is computed (see below) but not used for display yet: elements are
-still handled by a fixed set of rules in `crates/layout/src/text.rs`.
-`termantula --dump-styles <page>` shows every element's computed style.
+Which elements are hidden, start a new line, are list items or table cells,
+and how their spaces and line breaks are treated come from CSS: the
+built-in stylesheet (`crates/style/src/ua.css`) and the page's own. So a
+page's CSS can change the "Element" rows below. Blank lines, indents and
+heading underlines are still decided by tag name, until margins and padding
+are supported. `termantula --dump-styles <page>` shows every element's
+computed style.
 
 ## HTML elements
 
 | Element | Status | Notes |
 | --- | --- | --- |
-| `p`, `div`, `section`, `article`, `main`, `nav`, `header`, `footer`, `aside`, `address`, `center`, `form`, `fieldset`, `legend`, `figure`, `figcaption`, `hgroup`, `search`, `dl`, `dt` | partial | Start on a new line. `p`, `dl` and `figure` get a blank line around them. |
+| `p`, `div`, `section`, `article`, `main`, `nav`, `header`, `footer`, `aside`, `address`, `center`, `form`, `fieldset`, `legend`, `figure`, `figcaption`, `hgroup`, `search`, `dl`, `dt` | partial | `display: block` in the built-in stylesheet: start on a new line. `p`, `dl` and `figure` get a blank line around them. |
 | `h1`–`h6` | partial | Blank line around them. `h1` is underlined with `=`, `h2` with `-`. No bold yet. |
 | `a` | supported | Links with `href` are numbered `[1]`, `[2]`..., highlighted in the viewer and followed with Tab and Enter. `--dump` lists them under "References". `#id` links scroll within the page. |
 | `id` attribute, `<a name>` | supported | Targets for `#id` links, including percent-encoded ids. |
-| `ul`, `ol`, `menu`, `dir`, `li` | partial | `*` bullets or `1.` numbers, with `<ol start>`. Nested lists are indented. `type`, `reversed` and `<li value>` are ignored. |
-| `pre`, `listing`, `xmp`, `plaintext` | supported | Whitespace kept, not wrapped, tabs expanded to 8 columns. |
+| `ul`, `ol`, `menu`, `dir`, `li` | partial | Any element with `display: list-item` gets a `*` bullet, or a `1.` number inside an `<ol>` (with `<ol start>`). Nested lists are indented. `type`, `reversed`, `<li value>` and `list-style` are ignored. |
+| `pre`, `listing`, `xmp`, `plaintext` | supported | `white-space: pre` in the built-in stylesheet. Tabs expand to 8 columns. |
 | `br` | supported | |
 | `hr` | supported | A line of `─` across the width. |
 | `blockquote`, `dd` | partial | Indented by 4 columns. |
-| `details`, `summary` | partial | Closed: only the summary is shown. `open`: everything. Not toggleable yet. |
-| `dialog` | partial | Shown only with `open`. |
+| `details`, `summary` | partial | Closed: only the summary is shown. `open`: everything. Not toggleable yet, and no disclosure triangle. |
+| `dialog` | partial | Shown only with `open` (`dialog:not([open]) { display: none }`). |
 | `img` | partial | Its `alt` text is shown. No images yet. |
-| `table`, `tr`, `td`, `th`, `caption` | partial | Each row on its own line, cells separated by spaces. Real tables come in milestone 3. |
+| `table`, `tr`, `td`, `th`, `caption` | partial | Each row on its own line, and cells (`display: table-cell`) separated by spaces. Real tables come in milestone 3. |
 | `noscript` | supported | Shown, as JavaScript is not supported. |
 | `base` | supported | `<base href>` changes how relative links resolve. |
 | `math` (MathML) | partial | Its text is shown. |
 | `svg` | ignored | |
-| `head`, `title`, `script`, `style`, `template`, `link`, `meta`, `area`, `param`, `source`, `track`, `datalist`, `noembed`, `noframes`, `rp` | ignored | Not part of the visible page. |
+| `head`, `title`, `script`, `style`, `template`, `link`, `meta`, `area`, `param`, `datalist`, `noembed`, `noframes`, `rp` | ignored | `display: none` in the built-in stylesheet. As in other browsers, a page's CSS can show them. |
+| `source`, `track` | ignored | Not part of the visible page. |
 | `select`, `textarea`, `input`, `button` | partial | `select`, `textarea` and `input` are skipped; button text is shown. Forms come in milestone 3. |
 | `iframe` | ignored | |
-| Any element with the `hidden` attribute | supported | Not shown. |
-| Other elements (`span`, `b`, `em`, `code`, unknown tags...) | partial | Treated as inline: their text flows with the text around them. |
+| Any element with the `hidden` attribute | supported | `[hidden] { display: none }`. |
+| Other elements (`span`, `b`, `em`, `code`, unknown tags...) | partial | Inline unless CSS says otherwise: their text flows with the text around them. |
 
 ## Text
 
@@ -58,7 +63,7 @@ with specificity; **parsed** means it is read but has no effect yet.
 | Feature | Status | Notes |
 | --- | --- | --- |
 | `<style>` | computed | Skipped if its `media` attribute excludes screens (e.g. `media=print`). |
-| `<link rel=stylesheet>` | partial | Loaded by `--dump-styles` only, so far. Resolved against the page's URL, not yet its `<base href>`. Alternate stylesheets and other media are skipped. A web page cannot load `file://` stylesheets. |
+| `<link rel=stylesheet>` | supported | Resolved against the page's `<base href>`. Alternate stylesheets and other media are skipped. A web page cannot load `file://` stylesheets. One that fails to load is skipped (`--dump` prints a warning). |
 | `style=""` attribute | computed | |
 | User-agent stylesheet | computed | Built in (`crates/style/src/ua.css`), from the HTML standard's rendering section. Link colours are left to the viewer. Presentational attributes (`<font color>`, `bgcolor`, `align`) are ignored. |
 | Style rules | computed | A rule with an invalid selector is skipped whole, as the spec says. |
@@ -88,8 +93,8 @@ with specificity; **parsed** means it is read but has no effect yet.
 
 | Property | Status | Notes |
 | --- | --- | --- |
-| `display` | computed | All single keywords: `none`, `block`, `inline`, `list-item`, `flex`, `grid`, table values... Two-keyword syntax is not parsed. The root element is always a block. |
-| `white-space` | computed | `normal`, `pre`, `nowrap`, `pre-wrap`, `pre-line`, `break-spaces`. |
+| `display` | partial | Used: `none` hides; `block`, `flow-root`, `list-item`, `flex`, `grid`, `table` and table rows and groups start a new line; `list-item` gets a marker; `table-cell` is separated by spaces; `inline-block`, `inline-flex`, `inline-grid`, `inline-table` and `contents` flow like `inline`. Two-keyword syntax is not parsed. The root element is always a block. |
+| `white-space` | supported | `normal`, `pre`, `nowrap`, `pre-wrap`, `pre-line`; `break-spaces` acts like `pre-wrap`. Within one block, line wrapping follows the block's own `white-space`. |
 | `color`, `background-color` | computed | Hex, named colours, `transparent`, `currentColor`, `rgb()`/`rgba()`. Not yet `hsl()` and newer colour functions. The default text colour is the terminal's own. |
 | `background` | partial | Only its colour is kept. |
 | `font-weight` | computed | `normal`, `bold`, `bolder`, `lighter` (relative to the parent, per CSS Fonts 4), 1–1000. |

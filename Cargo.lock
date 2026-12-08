@@ -2018,10 +2018,7 @@ dependencies = [
  "anyhow",
  "clap",
  "insta",
- "termantula-dom",
- "termantula-layout",
- "termantula-net",
- "termantula-style",
+ "termantula-engine",
  "termantula-tui",
  "url",
 ]
@@ -2034,10 +2031,22 @@ dependencies = [
 ]
 
 [[package]]
+name = "termantula-engine"
+version = "0.1.0"
+dependencies = [
+ "termantula-dom",
+ "termantula-layout",
+ "termantula-net",
+ "termantula-style",
+ "url",
+]
+
+[[package]]
 name = "termantula-layout"
 version = "0.1.0"
 dependencies = [
  "termantula-dom",
+ "termantula-style",
  "unicode-segmentation",
  "unicode-width",
  "url",
@@ -2065,7 +2074,7 @@ name = "termantula-tui"
 version = "0.1.0"
 dependencies = [
  "ratatui",
- "termantula-dom",
+ "termantula-engine",
  "termantula-layout",
  "termantula-net",
  "unicode-segmentation",

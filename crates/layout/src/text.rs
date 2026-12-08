@@ -1,14 +1,17 @@
 //! Renders a document as plain, word-wrapped text.
 //!
-//! This is the milestone 1 renderer. It knows a fixed list of block
-//! elements and a few special cases (lists, headings, `<pre>`, links); there
-//! is no CSS yet.
+//! Which elements are hidden, which start a new line, which are list items
+//! or table cells, and how spaces and line breaks are treated, all come from
+//! each element's computed style (`display` and `white-space`). Blank lines
+//! around paragraphs, indents and heading underlines are still decided by
+//! tag name, until margins and padding are supported.
 
 use std::collections::HashMap;
 use std::fmt::Write;
 use std::ops::Range;
 
 use dom::{Document, Element, NodeData, NodeId};
+use style::{ComputedStyle, Display, Styles, WhiteSpace};
 use url::Url;
 
 use crate::wrap::{display_width, wrap_ranges};
@@ -80,21 +83,23 @@ impl TextPage {
     }
 }
 
-/// Renders `document` as text wrapped to `width` columns.
+/// Renders `document` as text wrapped to `width` columns, using its computed
+/// `styles`.
 ///
 /// `base` is the address the page was loaded from; relative links are
 /// resolved against it (or against the page's `<base href>`, if it has one).
-pub fn render_text(document: &Document, base: &Url, width: usize) -> TextPage {
+pub fn render_text(document: &Document, styles: &Styles, base: &Url, width: usize) -> TextPage {
     let base = document_base_url(document, base);
-    let mut renderer = Renderer::new(base, width);
+    let mut renderer = Renderer::new(styles, base, width);
     renderer.walk_children(document, document.root());
     renderer.finish()
 }
 
 /// The URL that relative links are resolved against: the `href` of the
-/// first `<base>` element, if there is one, otherwise the page's address.
+/// first `<base>` element, if there is one, otherwise `page_url`, the
+/// address the page was loaded from.
 /// See https://html.spec.whatwg.org/multipage/urls-and-fetching.html#document-base-url
-fn document_base_url(document: &Document, page_url: &Url) -> Url {
+pub fn document_base_url(document: &Document, page_url: &Url) -> Url {
     let mut stack = vec![document.root()];
     while let Some(id) = stack.pop() {
         let node = document.node(id);
@@ -122,7 +127,11 @@ enum List {
 /// Text inside a block (a paragraph, say) is collected into `inline` as one
 /// long string with whitespace collapsed. When the block ends, `inline` is
 /// word-wrapped and becomes lines.
-struct Renderer {
+///
+/// The `'a` is the lifetime of the borrowed `styles`: a `Renderer` cannot
+/// outlive the styles it reads.
+struct Renderer<'a> {
+    styles: &'a Styles,
     base: Url,
     width: usize,
     lines: Vec<String>,
@@ -139,9 +148,9 @@ struct Renderer {
     /// Whether there should be a blank line before the next line, for the
     /// space around paragraphs, headings and lists.
     blank_line_wanted: bool,
-    /// How many `<pre>` elements we are inside. In a `<pre>`, whitespace is
-    /// kept as it is and lines are not wrapped.
-    pre_depth: usize,
+    /// The `white-space` of the element whose text we are reading. While a
+    /// block's text is being turned into lines, its own `white-space`.
+    white_space: WhiteSpace,
     /// The lists we are inside, innermost last.
     lists: Vec<List>,
     /// Links that have started but not ended yet: their index in `links`,
@@ -156,9 +165,10 @@ struct Renderer {
     anchors: HashMap<String, usize>,
 }
 
-impl Renderer {
-    fn new(base: Url, width: usize) -> Renderer {
+impl<'a> Renderer<'a> {
+    fn new(styles: &'a Styles, base: Url, width: usize) -> Renderer<'a> {
         Renderer {
+            styles,
             base,
             width,
             lines: Vec::new(),
@@ -168,7 +178,7 @@ impl Renderer {
             indent: 0,
             marker: None,
             blank_line_wanted: false,
-            pre_depth: 0,
+            white_space: WhiteSpace::Normal,
             lists: Vec::new(),
             open_links: Vec::new(),
             link_ranges: Vec::new(),
@@ -211,17 +221,25 @@ impl Renderer {
 
     fn element(&mut self, document: &Document, id: NodeId, element: &Element) {
         let name = element.name();
-
+        let style = self
+            .styles
+            .get(id)
+            .copied()
+            .unwrap_or(ComputedStyle::INITIAL);
+        if style.display == Display::None {
+            return;
+        }
         if !element.is_html() {
             // SVG drawings are skipped. MathML is shown as its text.
             if name != "svg" {
-                self.walk_children(document, id);
+                self.inline(document, id, element, &style);
             }
             return;
         }
-        if is_hidden(element) {
+        if not_rendered_yet(name) {
             return;
         }
+
         // Remember where elements with an id are, for `#id` links.
         // See https://html.spec.whatwg.org/multipage/browsing-the-web.html#find-a-potential-indicated-element
         let old_style_name = if name == "a" {
@@ -235,70 +253,126 @@ impl Renderer {
                 .push((anchor.to_string(), self.inline.len()));
         }
 
+        // Elements that are drawn specially, whatever their `display`.
         match name {
-            "br" => self.line_break(),
+            "br" => return self.line_break(),
             "hr" => {
                 self.start_block(true);
                 let rule = "─".repeat(self.text_width());
                 self.emit_line(&rule);
                 self.end_block(true);
+                return;
             }
             "img" => {
                 if let Some(alt) = element.attribute("alt") {
                     self.add_text(alt);
                 }
+                return;
             }
-            "a" => {
-                let link = element.attribute("href").map(|href| self.add_link(href));
-                self.walk_children(document, id);
-                if let Some(link) = link {
-                    self.end_link(link);
-                }
+            _ => {}
+        }
+
+        match style.display {
+            // A `<summary>` is a list item only to show a disclosure
+            // triangle, which we do not draw yet.
+            Display::ListItem if name != "summary" => {
+                self.list_item(document, id, element, &style);
             }
-            "td" | "th" => {
+            Display::TableCell => {
                 // Tables come in milestone 3. For now, cells in a row are
                 // separated by spaces.
                 self.pending_space = true;
-                self.walk_children(document, id);
+                self.inline(document, id, element, &style);
                 self.pending_space = true;
             }
-            "pre" | "listing" | "xmp" | "plaintext" => {
-                self.start_block(true);
-                self.pre_depth += 1;
-                self.walk_children(document, id);
-                self.flush_inline();
-                self.pre_depth -= 1;
-                self.end_block(true);
-            }
-            "ul" | "ol" | "menu" | "dir" => self.list(document, id, element),
-            "li" => self.list_item(document, id),
-            "h1" | "h2" | "h3" | "h4" | "h5" | "h6" => self.heading(document, id, name),
-            "blockquote" | "dd" => {
-                let margin = name == "blockquote";
-                self.start_block(margin);
-                self.indent += BLOCK_INDENT;
-                self.walk_children(document, id);
-                self.flush_inline();
-                self.indent -= BLOCK_INDENT;
-                self.end_block(margin);
-            }
-            "details" => self.details(document, id, element),
-            _ if is_block(name) => {
-                let margin = has_margin(name);
-                self.start_block(margin);
-                self.walk_children(document, id);
-                self.end_block(margin);
-            }
-            // Everything else (span, b, em, code, unknown elements...) is
-            // inline: its text flows with the text around it.
-            _ => self.walk_children(document, id),
+            display if is_block_level(display) => match name {
+                "ul" | "ol" | "menu" | "dir" => self.list(document, id, element, &style),
+                "h1" | "h2" | "h3" | "h4" | "h5" | "h6" => {
+                    self.heading(document, id, element, &style);
+                }
+                "blockquote" => self.block(document, id, element, &style, true, BLOCK_INDENT),
+                "dd" => self.block(document, id, element, &style, false, BLOCK_INDENT),
+                _ => self.block(document, id, element, &style, has_margin(name), 0),
+            },
+            // Inline elements (span, b, em, code...) and the rest: their text
+            // flows with the text around them.
+            _ => self.inline(document, id, element, &style),
         }
     }
 
-    /// Adds the text of a text node to the current block.
+    /// Lays out an inline element: its contents join the current block.
+    fn inline(
+        &mut self,
+        document: &Document,
+        id: NodeId,
+        element: &Element,
+        style: &ComputedStyle,
+    ) {
+        let outer = std::mem::replace(&mut self.white_space, style.white_space);
+        self.contents(document, id, element);
+        self.white_space = outer;
+    }
+
+    /// Lays out a block element: it starts on a new line, with a blank line
+    /// around it if `margin` is set, and its lines are indented by `indent`
+    /// more columns.
+    fn block(
+        &mut self,
+        document: &Document,
+        id: NodeId,
+        element: &Element,
+        style: &ComputedStyle,
+        margin: bool,
+        indent: usize,
+    ) {
+        // The text before the block is laid out with the outer
+        // `white-space`, and the block's own text with its own.
+        self.start_block(margin);
+        self.indent += indent;
+        let outer = std::mem::replace(&mut self.white_space, style.white_space);
+        self.contents(document, id, element);
+        self.flush_inline();
+        self.white_space = outer;
+        self.indent -= indent;
+        self.end_block(margin);
+    }
+
+    /// Walks an element's children. Links (`<a href>`) show their number
+    /// first, and a closed `<details>` shows only its `<summary>`.
+    fn contents(&mut self, document: &Document, id: NodeId, element: &Element) {
+        let link = match element.name() {
+            "a" => element.attribute("href").map(|href| self.add_link(href)),
+            _ => None,
+        };
+
+        // See https://html.spec.whatwg.org/multipage/interactive-elements.html#the-details-element
+        if element.name() == "details" && element.attribute("open").is_none() {
+            for &child in document.node(id).children() {
+                let is_summary = document
+                    .node(child)
+                    .as_element()
+                    .is_some_and(|child| child.name() == "summary");
+                if is_summary {
+                    self.walk(document, child);
+                }
+            }
+        } else {
+            self.walk_children(document, id);
+        }
+
+        if let Some(link) = link {
+            self.end_link(link);
+        }
+    }
+
+    /// Adds the text of a text node to the current block, following the
+    /// current `white-space`.
+    /// See https://www.w3.org/TR/css-text-3/#white-space-phase-1
     fn add_text(&mut self, text: &str) {
+        let keep_spaces = keeps_spaces(self.white_space);
+        let keep_newlines = keep_spaces || self.white_space == WhiteSpace::PreLine;
         for ch in text.chars() {
-            if self.pre_depth > 0 {
+            if keep_spaces {
                 match ch {
                     '\n' | '\t' => self.inline.push(ch),
                     // Drop control characters (including \r), so a page
@@ -306,6 +380,12 @@ impl Renderer {
                     _ if ch.is_control() => {}
                     _ => self.inline.push(ch),
                 }
+                continue;
+            }
+            if ch == '\n' && keep_newlines {
+                // `pre-line`: the line break stays, and spaces around it go.
+                self.pending_space = false;
+                self.inline.push('\n');
                 continue;
             }
 
@@ -318,8 +398,8 @@ impl Renderer {
             if ch.is_control() {
                 continue;
             }
-            // No space at the start of a block.
-            if self.pending_space && !self.inline.is_empty() {
+            // No space at the start of a block or of a line.
+            if self.pending_space && !self.inline.is_empty() && !self.inline.ends_with('\n') {
                 self.inline.push(' ');
             }
             self.pending_space = false;
@@ -364,7 +444,7 @@ impl Renderer {
 
     /// Handles `<br>`: ends the current line without starting a new block.
     fn line_break(&mut self) {
-        if self.pre_depth > 0 {
+        if keeps_spaces(self.white_space) || self.white_space == WhiteSpace::PreLine {
             self.inline.push('\n');
         } else if self.inline.is_empty() {
             // `<br>` on an empty line makes a blank line.
@@ -374,7 +454,7 @@ impl Renderer {
         }
     }
 
-    fn list(&mut self, document: &Document, id: NodeId, element: &Element) {
+    fn list(&mut self, document: &Document, id: NodeId, element: &Element, style: &ComputedStyle) {
         // Lists inside lists have no blank lines around them.
         let margin = self.lists.is_empty();
         self.start_block(margin);
@@ -392,15 +472,23 @@ impl Renderer {
         self.lists.push(list);
         self.indent += LIST_INDENT;
 
-        self.walk_children(document, id);
+        let outer = std::mem::replace(&mut self.white_space, style.white_space);
+        self.contents(document, id, element);
         self.flush_inline();
+        self.white_space = outer;
 
         self.indent -= LIST_INDENT;
         self.lists.pop();
         self.end_block(margin);
     }
 
-    fn list_item(&mut self, document: &Document, id: NodeId) {
+    fn list_item(
+        &mut self,
+        document: &Document,
+        id: NodeId,
+        element: &Element,
+        style: &ComputedStyle,
+    ) {
         self.flush_inline();
         // An item that starts with a nested list still shows its own marker.
         if self.marker.is_some() {
@@ -420,8 +508,10 @@ impl Renderer {
         self.indent += marker_width;
         self.marker = Some(marker);
 
-        self.walk_children(document, id);
+        let outer = std::mem::replace(&mut self.white_space, style.white_space);
+        self.contents(document, id, element);
         self.flush_inline();
+        self.white_space = outer;
         // An empty item still shows its marker.
         if self.marker.is_some() {
             self.emit_line("");
@@ -429,16 +519,24 @@ impl Renderer {
         self.indent -= marker_width;
     }
 
-    fn heading(&mut self, document: &Document, id: NodeId, name: &str) {
+    fn heading(
+        &mut self,
+        document: &Document,
+        id: NodeId,
+        element: &Element,
+        style: &ComputedStyle,
+    ) {
         self.start_block(true);
-        self.walk_children(document, id);
+        let outer = std::mem::replace(&mut self.white_space, style.white_space);
+        self.contents(document, id, element);
 
         let first_line = self.lines.len();
         self.flush_inline();
+        self.white_space = outer;
 
         // Underline top-level headings, like this:   Title
         //                                            =====
-        let underline = match name {
+        let underline = match element.name() {
             "h1" => Some("="),
             "h2" => Some("-"),
             _ => None,
@@ -454,26 +552,6 @@ impl Renderer {
             }
         }
         self.end_block(true);
-    }
-
-    /// `<details>` shows only its `<summary>` until it is opened.
-    /// See https://html.spec.whatwg.org/multipage/interactive-elements.html#the-details-element
-    fn details(&mut self, document: &Document, id: NodeId, element: &Element) {
-        self.start_block(false);
-        if element.attribute("open").is_some() {
-            self.walk_children(document, id);
-        } else {
-            for &child in document.node(id).children() {
-                let is_summary = document
-                    .node(child)
-                    .as_element()
-                    .is_some_and(|child| child.name() == "summary");
-                if is_summary {
-                    self.walk(document, child);
-                }
-            }
-        }
-        self.end_block(false);
     }
 
     /// Ends the text before a block starts, and adds space before it if
@@ -521,24 +599,13 @@ impl Renderer {
             return;
         }
 
-        // Where each line is in `text`.
-        let pre = self.pre_depth > 0;
-        let line_ranges = if pre {
-            pre_line_ranges(&text)
-        } else {
-            wrap_ranges(&text, self.text_width())
-        };
-
+        let line_ranges = self.line_ranges(&text);
         let mut emitted = Vec::new();
         for range in line_ranges {
             let slice = &text[range.clone()];
-            let line_text = if pre {
-                expand_tabs(slice)
-            } else {
-                // Non-breaking spaces did their job in `wrap`; show them as
-                // spaces.
-                slice.replace('\u{a0}', " ")
-            };
+            // Non-breaking spaces did their job in `wrap`; show them as
+            // spaces.
+            let line_text = expand_tabs(slice).replace('\u{a0}', " ");
             let (line, prefix_width) = self.emit_line(&line_text);
             emitted.push((line, range.clone()));
 
@@ -551,12 +618,7 @@ impl Renderer {
                 }
                 let columns = |to: usize| {
                     let before = &text[range.start..to];
-                    let width = if pre {
-                        display_width(&expand_tabs(before))
-                    } else {
-                        display_width(before)
-                    };
-                    prefix_width + width
+                    prefix_width + display_width(&expand_tabs(before))
                 };
                 let span = Span {
                     line,
@@ -580,6 +642,35 @@ impl Renderer {
                 self.anchors.entry(id).or_insert(line);
             }
         }
+    }
+
+    /// Where each line of a block's `text` is: it is split at the line
+    /// breaks kept by `white-space` (ignoring one at the very end), and each
+    /// part is wrapped unless `white-space` says not to.
+    fn line_ranges(&self, text: &str) -> Vec<Range<usize>> {
+        let wraps = !matches!(self.white_space, WhiteSpace::Pre | WhiteSpace::Nowrap);
+        let text = text.strip_suffix('\n').unwrap_or(text);
+        let mut ranges = Vec::new();
+        let mut start = 0;
+        for part in text.split('\n') {
+            let part_range = start..start + part.len();
+            start = part_range.end + 1;
+            if !wraps {
+                ranges.push(part_range);
+                continue;
+            }
+            // Collapsed text has single spaces only, which `keep_spaces`
+            // treats just the same, so it can always be on.
+            let wrapped = wrap_ranges(part, self.text_width(), true);
+            if wrapped.is_empty() {
+                // An empty line, or one with only spaces.
+                ranges.push(part_range.start..part_range.start);
+            }
+            for line in wrapped {
+                ranges.push(part_range.start + line.start..part_range.start + line.end);
+            }
+        }
+        ranges
     }
 
     /// Adds one finished line, with the current indent and list marker.
@@ -608,19 +699,6 @@ impl Renderer {
     }
 }
 
-/// Where each line of preformatted `text` is: split at newlines, ignoring
-/// one newline at the very end.
-fn pre_line_ranges(text: &str) -> Vec<Range<usize>> {
-    let text = text.strip_suffix('\n').unwrap_or(text);
-    let mut ranges = Vec::new();
-    let mut start = 0;
-    for line in text.split('\n') {
-        ranges.push(start..start + line.len());
-        start += line.len() + 1;
-    }
-    ranges
-}
-
 /// Replaces tabs with spaces, to the next multiple of 8 columns.
 fn expand_tabs(line: &str) -> String {
     let mut out = String::new();
@@ -638,61 +716,46 @@ fn expand_tabs(line: &str) -> String {
     out
 }
 
-/// Whether an HTML element and everything inside it is not shown.
-fn is_hidden(element: &Element) -> bool {
-    // The `hidden` attribute hides any element.
-    if element.attribute("hidden").is_some() {
-        return true;
-    }
-    match element.name() {
-        // A <dialog> is only shown when it is open.
-        "dialog" => element.attribute("open").is_none(),
-        // Not part of the page's visible text. (`select`, `textarea` and
-        // `iframe` are skipped until forms and frames are supported.)
-        "head" | "title" | "script" | "style" | "template" | "datalist" | "noembed"
-        | "noframes" | "rp" | "select" | "textarea" | "iframe" | "area" | "base" | "link"
-        | "meta" | "param" | "source" | "track" => true,
-        _ => false,
-    }
+/// Whether `white-space` keeps spaces as they are (rather than collapsing
+/// them).
+fn keeps_spaces(white_space: WhiteSpace) -> bool {
+    matches!(
+        white_space,
+        WhiteSpace::Pre | WhiteSpace::PreWrap | WhiteSpace::BreakSpaces
+    )
 }
 
-/// Whether an HTML element starts on a new line, from the HTML spec's
-/// default styles: https://html.spec.whatwg.org/multipage/rendering.html
-fn is_block(name: &str) -> bool {
+/// HTML elements we cannot show yet, though CSS does not hide them: form
+/// fields that hold text (forms come in milestone 3), frames, and the
+/// sources of audio and video.
+fn not_rendered_yet(name: &str) -> bool {
+    matches!(name, "select" | "textarea" | "iframe" | "source" | "track")
+}
+
+/// Whether a `display` value makes a block-level box: one that starts on a
+/// new line, and ends the line after it.
+fn is_block_level(display: Display) -> bool {
     matches!(
-        name,
-        "address"
-            | "article"
-            | "aside"
-            | "body"
-            | "caption"
-            | "center"
-            | "dialog"
-            | "div"
-            | "dl"
-            | "dt"
-            | "fieldset"
-            | "figcaption"
-            | "figure"
-            | "footer"
-            | "form"
-            | "header"
-            | "hgroup"
-            | "html"
-            | "legend"
-            | "main"
-            | "nav"
-            | "p"
-            | "search"
-            | "section"
-            | "summary"
-            | "table"
-            | "tr"
+        display,
+        Display::Block
+            | Display::FlowRoot
+            | Display::ListItem
+            | Display::Flex
+            | Display::Grid
+            | Display::Table
+            | Display::TableRowGroup
+            | Display::TableHeaderGroup
+            | Display::TableFooterGroup
+            | Display::TableRow
+            | Display::TableCaption
     )
 }
 
 /// Whether a block element has blank lines around it (in CSS terms, a
 /// vertical margin of about one line).
 fn has_margin(name: &str) -> bool {
-    matches!(name, "p" | "dl" | "figure")
+    matches!(
+        name,
+        "p" | "dl" | "figure" | "pre" | "listing" | "xmp" | "plaintext"
+    )
 }

@@ -1,7 +1,7 @@
 //! The page viewer: what is on screen, and how keys move around it.
 
-use dom::Document;
-use layout::{TextPage, display_width, render_text};
+use engine::Page;
+use layout::{TextPage, display_width};
 use ratatui::Frame;
 use ratatui::crossterm::event::{KeyCode, KeyEvent, KeyModifiers};
 use ratatui::layout::{Alignment, Constraint, Layout};
@@ -32,7 +32,7 @@ pub(crate) enum Action {
 
 /// A page we can go back to.
 struct PageState {
-    document: Document,
+    content: Page,
     url: Url,
     scroll: usize,
     selected: Option<usize>,
@@ -40,8 +40,10 @@ struct PageState {
 
 /// One step back in the history.
 enum HistoryEntry {
-    /// A different page.
-    Page(PageState),
+    /// A different page. Boxed (kept on the heap) because a whole page is
+    /// much bigger than a `Position`, and every entry would otherwise take
+    /// up as much room as the biggest kind.
+    Page(Box<PageState>),
     /// Another place on the current page, before following a `#id` link.
     Position {
         scroll: usize,
@@ -52,7 +54,10 @@ enum HistoryEntry {
 /// A page on screen: where it is scrolled to, which link is selected, and
 /// the history of pages before it.
 pub(crate) struct Viewer {
-    document: Document,
+    /// The loaded page: its document and styles.
+    content: Page,
+    /// The page's address. Unlike `content.url`, it changes when a `#id`
+    /// link moves within the page.
     url: Url,
     /// The page rendered at the current terminal width.
     page: TextPage,
@@ -73,13 +78,13 @@ pub(crate) struct Viewer {
 }
 
 impl Viewer {
-    /// Creates a viewer showing `document`, for a terminal of the given size.
-    pub(crate) fn new(document: Document, url: Url, width: u16, height: u16) -> Viewer {
+    /// Creates a viewer showing `content`, for a terminal of the given size.
+    pub(crate) fn new(content: Page, width: u16, height: u16) -> Viewer {
         let mut viewer = Viewer {
-            page: render_text(&document, &url, usize::from(width)),
+            page: content.render_text(usize::from(width)),
             links_by_line: Vec::new(),
-            document,
-            url,
+            url: content.url.clone(),
+            content,
             scroll: 0,
             selected: None,
             message: None,
@@ -93,16 +98,17 @@ impl Viewer {
     }
 
     /// Shows a newly loaded page. The current page goes into the history.
-    pub(crate) fn open_page(&mut self, document: Document, url: Url) {
-        // `mem::replace` swaps the new document in and hands back the old
-        // one, so it can move into the history without being copied.
+    pub(crate) fn open_page(&mut self, content: Page) {
+        // `mem::replace` swaps the new page in and hands back the old one,
+        // so it can move into the history without being copied.
+        let url = content.url.clone();
         let old = PageState {
-            document: std::mem::replace(&mut self.document, document),
+            content: std::mem::replace(&mut self.content, content),
             url: std::mem::replace(&mut self.url, url),
             scroll: self.scroll,
             selected: self.selected,
         };
-        self.history.push(HistoryEntry::Page(old));
+        self.history.push(HistoryEntry::Page(Box::new(old)));
         self.scroll = 0;
         self.selected = None;
         self.message = None;
@@ -227,7 +233,7 @@ impl Viewer {
 
     /// Renders the current document at the current width.
     fn rerender(&mut self) {
-        self.page = render_text(&self.document, &self.url, usize::from(self.width));
+        self.page = self.content.render_text(usize::from(self.width));
         self.index_links();
         self.scroll = self.scroll.min(self.max_scroll());
     }
@@ -337,7 +343,7 @@ impl Viewer {
     fn back(&mut self) {
         match self.history.pop() {
             Some(HistoryEntry::Page(state)) => {
-                self.document = state.document;
+                self.content = state.content;
                 self.url = state.url;
                 self.rerender();
                 self.scroll = state.scroll.min(self.max_scroll());
@@ -455,11 +461,11 @@ mod tests {
     use ratatui::buffer::Buffer;
 
     /// A page with `count` paragraphs, "Line 1" to "Line <count>", one per line.
-    fn lines_page(count: usize) -> Document {
+    fn lines_page(count: usize) -> Page {
         let html: String = (1..=count)
             .map(|n| format!("<div>Line {n}</div>"))
             .collect();
-        Document::parse(&html)
+        Page::from_html(&html, url())
     }
 
     fn url() -> Url {
@@ -468,7 +474,7 @@ mod tests {
 
     /// A viewer on `html`, in a 100x5 terminal (4 rows of text).
     fn viewer(html: &str) -> Viewer {
-        Viewer::new(Document::parse(html), url(), 100, 5)
+        Viewer::new(Page::from_html(html, url()), 100, 5)
     }
 
     fn press(viewer: &mut Viewer, code: KeyCode) -> Action {
@@ -501,7 +507,7 @@ mod tests {
 
     #[test]
     fn shows_the_top_of_the_page_and_a_status_bar() {
-        let viewer = Viewer::new(lines_page(10), url(), 100, 5);
+        let viewer = Viewer::new(lines_page(10), 100, 5);
         let screen = screen(&viewer);
 
         assert_eq!(screen[..4], ["Line 1", "Line 2", "Line 3", "Line 4"]);
@@ -515,7 +521,7 @@ mod tests {
 
     #[test]
     fn j_and_k_scroll_by_one_line() {
-        let mut viewer = Viewer::new(lines_page(10), url(), 100, 5);
+        let mut viewer = Viewer::new(lines_page(10), 100, 5);
 
         press(&mut viewer, KeyCode::Char('j'));
         press(&mut viewer, KeyCode::Down);
@@ -527,7 +533,7 @@ mod tests {
 
     #[test]
     fn scrolling_stops_at_the_ends() {
-        let mut viewer = Viewer::new(lines_page(10), url(), 100, 5);
+        let mut viewer = Viewer::new(lines_page(10), 100, 5);
 
         press(&mut viewer, KeyCode::Up);
         assert_eq!(viewer.scroll, 0);
@@ -543,7 +549,7 @@ mod tests {
 
     #[test]
     fn space_and_b_move_by_a_page() {
-        let mut viewer = Viewer::new(lines_page(20), url(), 100, 5);
+        let mut viewer = Viewer::new(lines_page(20), 100, 5);
 
         // A page is 4 rows less 1 line of overlap.
         press(&mut viewer, KeyCode::Char(' '));
@@ -556,7 +562,7 @@ mod tests {
 
     #[test]
     fn home_and_end_jump_to_the_ends() {
-        let mut viewer = Viewer::new(lines_page(20), url(), 100, 5);
+        let mut viewer = Viewer::new(lines_page(20), 100, 5);
 
         press(&mut viewer, KeyCode::End);
         assert_eq!(screen(&viewer)[3], "Line 20");
@@ -568,7 +574,7 @@ mod tests {
 
     #[test]
     fn short_pages_do_not_scroll() {
-        let mut viewer = Viewer::new(lines_page(2), url(), 100, 5);
+        let mut viewer = Viewer::new(lines_page(2), 100, 5);
         press(&mut viewer, KeyCode::Char(' '));
         assert_eq!(viewer.scroll, 0);
         assert!(screen(&viewer)[4].contains("All"));
@@ -576,7 +582,7 @@ mod tests {
 
     #[test]
     fn q_escape_and_ctrl_c_quit() {
-        let mut viewer = Viewer::new(lines_page(2), url(), 100, 5);
+        let mut viewer = Viewer::new(lines_page(2), 100, 5);
         assert_eq!(press(&mut viewer, KeyCode::Char('j')), Action::Continue);
         assert_eq!(press(&mut viewer, KeyCode::Char('q')), Action::Quit);
         assert_eq!(press(&mut viewer, KeyCode::Esc), Action::Quit);
@@ -586,8 +592,8 @@ mod tests {
 
     #[test]
     fn resizing_rewraps_the_text() {
-        let document = Document::parse("<p>one two three four five six seven eight</p>");
-        let mut viewer = Viewer::new(document, url(), 40, 5);
+        let document = Page::from_html("<p>one two three four five six seven eight</p>", url());
+        let mut viewer = Viewer::new(document, 40, 5);
         assert_eq!(
             screen(&viewer)[0],
             "one two three four five six seven eight"
@@ -602,7 +608,7 @@ mod tests {
 
     #[test]
     fn resizing_at_the_bottom_stays_at_the_bottom() {
-        let mut viewer = Viewer::new(lines_page(20), url(), 100, 5);
+        let mut viewer = Viewer::new(lines_page(20), 100, 5);
         press(&mut viewer, KeyCode::End);
 
         viewer.resize(100, 8);
@@ -613,8 +619,8 @@ mod tests {
 
     #[test]
     fn wide_characters_are_drawn_in_two_cells() {
-        let document = Document::parse("<p>日本語 text</p>");
-        let viewer = Viewer::new(document, url(), 20, 3);
+        let document = Page::from_html("<p>日本語 text</p>", url());
+        let viewer = Viewer::new(document, 20, 3);
         // Each character takes two cells; the second shows as a blank here.
         // So "語" is followed by its blank cell and then the real space.
         assert_eq!(screen(&viewer)[0], "日 本 語  text");
@@ -706,10 +712,10 @@ mod tests {
 
     #[test]
     fn backspace_goes_back_to_the_previous_page_and_place() {
-        let mut viewer = Viewer::new(lines_page(20), url(), 100, 5);
+        let mut viewer = Viewer::new(lines_page(20), 100, 5);
         press(&mut viewer, KeyCode::Char(' '));
         let other = Url::parse("https://example.com/other").expect("valid URL");
-        viewer.open_page(Document::parse("<p>Other page</p>"), other);
+        viewer.open_page(Page::from_html("<p>Other page</p>", other));
         assert_eq!(screen(&viewer)[0], "Other page");
 
         press(&mut viewer, KeyCode::Backspace);
@@ -741,10 +747,10 @@ mod tests {
 
     #[test]
     fn opening_a_page_clears_the_loading_message() {
-        let mut viewer = Viewer::new(lines_page(2), url(), 100, 5);
+        let mut viewer = Viewer::new(lines_page(2), 100, 5);
         viewer.set_message("Loading ...".to_string());
         let other = Url::parse("https://example.com/other").expect("valid URL");
-        viewer.open_page(Document::parse("<p>Other</p>"), other);
+        viewer.open_page(Page::from_html("<p>Other</p>", other));
         assert!(
             !screen(&viewer)[4].contains("Loading"),
             "{}",
@@ -754,11 +760,11 @@ mod tests {
 
     #[test]
     fn opening_a_url_with_a_fragment_scrolls_to_it() {
-        let mut viewer = Viewer::new(lines_page(2), url(), 100, 5);
+        let mut viewer = Viewer::new(lines_page(2), 100, 5);
         let mut html: String = (1..=20).map(|n| format!("<div>Line {n}</div>")).collect();
         html += r#"<h2 id="notes">Notes</h2>"#;
         let target = Url::parse("https://example.com/other#notes").expect("valid URL");
-        viewer.open_page(Document::parse(&html), target);
+        viewer.open_page(Page::from_html(&html, target));
         assert!(screen(&viewer).iter().any(|row| row == "Notes"));
     }
 
@@ -771,7 +777,7 @@ mod tests {
         let target = Url::parse("https://example.com/page#2006–2009:_Early_years").expect("URL");
         assert_eq!(target.fragment(), Some("2006%E2%80%932009:_Early_years"));
 
-        let viewer = Viewer::new(Document::parse(&html), target, 100, 5);
+        let viewer = Viewer::new(Page::from_html(&html, target), 100, 5);
         assert!(screen(&viewer).iter().any(|row| row == "Early years"));
     }
 
@@ -787,13 +793,15 @@ mod tests {
     #[test]
     fn a_missing_fragment_shows_a_message() {
         let target = Url::parse("https://example.com/page#nowhere").expect("valid URL");
-        let viewer = Viewer::new(lines_page(2), target, 100, 5);
+        let mut page = lines_page(2);
+        page.url = target;
+        let viewer = Viewer::new(page, 100, 5);
         assert!(screen(&viewer)[4].contains("No #nowhere on this page"));
     }
 
     #[test]
     fn tab_on_a_page_without_links_says_so() {
-        let mut viewer = Viewer::new(lines_page(2), url(), 100, 5);
+        let mut viewer = Viewer::new(lines_page(2), 100, 5);
         press(&mut viewer, KeyCode::Tab);
         assert!(screen(&viewer)[4].contains("No links"));
     }

@@ -10,9 +10,7 @@
 
 use std::path::{Path, PathBuf};
 
-use dom::Document;
-use layout::render_text;
-use style::{StyleSource, Stylesheet, compute_styles, style_sources};
+use engine::Page;
 use url::Url;
 
 /// The width every page is rendered at.
@@ -35,17 +33,9 @@ fn pages_match_their_snapshots() {
         // include the path to this checkout.)
         let base =
             Url::parse(&format!("https://example.com/pages/{name}.html")).expect("valid base URL");
-        let document = Document::parse(&html);
-        let text = render_text(&document, &base, WIDTH).dump();
-
-        let sheets: Vec<Stylesheet> = style_sources(&document)
-            .into_iter()
-            .filter_map(|source| match source {
-                StyleSource::Inline(css) => Some(Stylesheet::parse(&css)),
-                StyleSource::Link(_) => None,
-            })
-            .collect();
-        let styles = compute_styles(&document, &sheets).dump(&document);
+        let loaded = Page::from_html(&html, base);
+        let text = loaded.render_text(WIDTH).dump();
+        let styles = loaded.styles.dump(&loaded.document);
 
         let mut settings = insta::Settings::clone_current();
         settings.set_snapshot_path("pages/snapshots");

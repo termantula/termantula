@@ -11,7 +11,7 @@ repository.workspace = true
 # `crossterm` (terminal input and output) is used through ratatui's re-export,
 # `ratatui::crossterm`, so the two versions always match.
 ratatui = { version = "0.30.2", default-features = false, features = ["crossterm"] }
-dom = { package = "termantula-dom", path = "../dom", version = "0.1.0" }
+engine = { package = "termantula-engine", path = "../engine", version = "0.1.0" }
 layout = { package = "termantula-layout", path = "../layout", version = "0.1.0" }
 net = { package = "termantula-net", path = "../net", version = "0.1.0" }
 unicode-segmentation = "1.13.3"

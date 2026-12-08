@@ -1,13 +1,24 @@
 //! Tests for `render_text`: HTML in, plain text out.
 
 use dom::Document;
+use style::{StyleSource, Stylesheet, compute_styles, style_sources};
 use termantula_layout::{TextPage, render_text};
 use url::Url;
 
-/// Renders `html` at `width` columns, as if loaded from https://example.com/dir/page.
+/// Renders `html` at `width` columns, as if loaded from https://example.com/dir/page,
+/// styled by the built-in stylesheet and its `<style>` elements.
 fn render(html: &str, width: usize) -> TextPage {
     let base = Url::parse("https://example.com/dir/page").expect("valid URL");
-    render_text(&Document::parse(html), &base, width)
+    let document = Document::parse(html);
+    let sheets: Vec<Stylesheet> = style_sources(&document)
+        .into_iter()
+        .filter_map(|source| match source {
+            StyleSource::Inline(css) => Some(Stylesheet::parse(&css)),
+            StyleSource::Link(_) => None,
+        })
+        .collect();
+    let styles = compute_styles(&document, &sheets);
+    render_text(&document, &styles, &base, width)
 }
 
 /// Renders `html` at 40 columns and returns just the text.
@@ -352,4 +363,137 @@ fn an_id_in_the_middle_of_a_wrapped_paragraph_is_on_its_line() {
 fn the_first_element_with_an_id_wins() {
     let page = render(r#"<p id="x">one</p><p id="x">two</p>"#, 80);
     assert_eq!(page.anchors.get("x"), Some(&0));
+}
+
+// What the page's CSS changes. `display` and `white-space` come from the
+// computed style, so the page's own rules apply, as in other browsers.
+
+#[test]
+fn css_display_none_hides_elements() {
+    assert_eq!(
+        text(
+            "<style>.ad { display: none }</style><p>Text</p><div class=ad>Buy now</div><p>More</p>"
+        ),
+        "Text\n\nMore"
+    );
+}
+
+#[test]
+fn css_can_show_what_the_browser_hides() {
+    // As in other browsers: hidden by default, but only by CSS.
+    assert_eq!(
+        text("<style>[hidden] { display: block }</style><p hidden>Shown</p>"),
+        "Shown"
+    );
+    assert_eq!(
+        text("<style>head, title { display: block }</style><title>Title</title><p>Body</p>"),
+        "Title\n\nBody"
+    );
+}
+
+#[test]
+fn css_display_block_and_inline() {
+    assert_eq!(
+        text("<style>span { display: block }</style><p>a<span>b</span>c</p>"),
+        "a\nb\nc"
+    );
+    assert_eq!(
+        text("<style>p, div { display: inline }</style><p>One</p> <div>two</div>"),
+        "One two"
+    );
+}
+
+#[test]
+fn inline_list_items_have_no_markers() {
+    // A common navigation menu. The list itself is still indented, as in
+    // browsers, where pages remove its padding (not supported yet).
+    assert_eq!(
+        text(
+            "<style>nav li { display: inline }</style>\
+              <nav><ul><li>Home</li> <li>About</li> <li>Blog</li></ul></nav>"
+        ),
+        "  Home About Blog"
+    );
+}
+
+#[test]
+fn any_list_item_gets_a_marker() {
+    assert_eq!(
+        text(
+            "<style>.item { display: list-item }</style><div class=item>One</div><div class=item>Two</div>"
+        ),
+        "* One\n* Two"
+    );
+}
+
+#[test]
+fn css_table_cells_are_separated_by_spaces() {
+    assert_eq!(
+        text(
+            "<style>.row { display: table-row } .cell { display: table-cell }</style>\
+              <div class=row><div class=cell>a</div><div class=cell>b</div></div>\
+              <div class=row><div class=cell>c</div><div class=cell>d</div></div>"
+        ),
+        "a b\nc d"
+    );
+}
+
+#[test]
+fn a_block_link_shows_its_number_on_its_own_line() {
+    let page = render(
+        "<p>Before</p><style>a { display: block }</style><a href=/x>Card</a>",
+        40,
+    );
+    assert_eq!(page.lines, ["Before", "", "[1]Card"]);
+    assert_eq!(page.links[0].spans[0].line, 2);
+}
+
+#[test]
+fn white_space_pre_in_css() {
+    assert_eq!(
+        text("<style>.code { white-space: pre }</style><div class=code>  a   b\n    c</div>"),
+        "  a   b\n    c"
+    );
+}
+
+#[test]
+fn white_space_normal_on_pre_collapses() {
+    assert_eq!(
+        text("<style>pre { white-space: normal }</style><pre>  a   b\n  c</pre>"),
+        "a b c"
+    );
+}
+
+#[test]
+fn white_space_pre_wrap_keeps_spaces_and_wraps() {
+    let page = render(
+        "<style>div { white-space: pre-wrap }</style><div>  one  two three four\nfive</div>",
+        12,
+    );
+    assert_eq!(page.lines, ["  one  two", "three four", "five"]);
+}
+
+#[test]
+fn white_space_pre_line_keeps_line_breaks_only() {
+    assert_eq!(
+        text("<style>div { white-space: pre-line }</style><div>one   two  \n   three</div>"),
+        "one two\nthree"
+    );
+}
+
+#[test]
+fn white_space_nowrap_does_not_wrap() {
+    let page = render(
+        "<style>div { white-space: nowrap }</style><div>one   two three four five</div>",
+        10,
+    );
+    assert_eq!(page.lines, ["one two three four five"]);
+}
+
+#[test]
+fn white_space_is_inherited() {
+    assert_eq!(
+        text("<style>div { white-space: pre }</style><div><span>  a\n  b</span></div>"),
+        "  a\n  b"
+    );
 }
