@@ -1,0 +1,303 @@
+//! The painter: turns a laid-out page ([`PageLayout`]) into a
+//! [`DisplayList`], the list of things to draw, in character cells.
+//!
+//! Layout works in CSS pixels. Here positions are snapped to cells (8 pixels
+//! wide, 16 high), so every frontend draws the same thing. The display list
+//! knows nothing about terminals: the terminal viewer is one frontend, and
+//! `termantula --dump` another. Both draw it through a [`Grid`].
+
+mod grid;
+
+use std::collections::HashMap;
+
+use dom::Document;
+use layout::{BoxId, BoxKind, CELL_WIDTH, LINE_HEIGHT, PageLayout, Rect, TextStyle};
+use url::Url;
+
+pub use grid::{Cell, Grid};
+pub use layout::Rgba;
+
+/// A page ready to draw: what to paint, in order, and what a viewer needs to
+/// move around it (its links and `#id` targets).
+#[derive(Debug, Clone, PartialEq)]
+pub struct DisplayList {
+    /// The things to draw, in order: a later item covers an earlier one.
+    pub items: Vec<Item>,
+    /// How many rows high the page is.
+    pub rows: usize,
+    /// How many columns wide the page was laid out. Some text, such as a
+    /// long line in a `<pre>`, can go further.
+    pub columns: usize,
+    /// The page's links. A link is shown as `[n]` before its text, where
+    /// `n` is its position here plus one.
+    pub links: Vec<Link>,
+    /// The row each element `id` (and `<a name>`) is on, for links to a
+    /// place in the page such as `#history`.
+    pub anchors: HashMap<String, usize>,
+}
+
+/// One thing to draw.
+#[derive(Debug, Clone, PartialEq)]
+pub enum Item {
+    /// A rectangle filled with a colour, such as a block's background.
+    Fill {
+        /// Where.
+        area: CellRect,
+        /// The colour.
+        color: Rgba,
+    },
+    /// A stretch of text on one row, all in one style.
+    Text {
+        /// The row, counting from 0 at the top of the page.
+        row: usize,
+        /// The column it starts at. Columns are cells, so a wide character
+        /// takes two.
+        column: usize,
+        /// The text. It has no tabs or control characters.
+        text: String,
+        /// How it looks.
+        style: TextStyle,
+        /// The link it is part of, as an index in [`DisplayList::links`].
+        link: Option<usize>,
+    },
+}
+
+/// A rectangle of cells.
+#[derive(Debug, Clone, Copy, PartialEq, Eq)]
+pub struct CellRect {
+    /// The leftmost column.
+    pub column: usize,
+    /// The top row.
+    pub row: usize,
+    /// How many columns wide.
+    pub width: usize,
+    /// How many rows high.
+    pub height: usize,
+}
+
+/// A link (`<a href="...">`) on the page.
+#[derive(Debug, Clone, PartialEq, Eq)]
+pub struct Link {
+    /// Where it goes: an absolute URL if the `href` could be resolved
+    /// against the page's address, otherwise the `href` as written.
+    pub url: String,
+    /// Where its text (including its `[n]`) is. Usually one span, but a link
+    /// that wraps onto the next line has one per line.
+    pub spans: Vec<Span>,
+}
+
+/// A stretch of one row.
+#[derive(Debug, Clone, Copy, PartialEq, Eq)]
+pub struct Span {
+    /// The row.
+    pub row: usize,
+    /// The first column.
+    pub start: usize,
+    /// The column just after the end.
+    pub end: usize,
+}
+
+/// Paints a laid-out page. `document` is the document it was laid out from,
+/// and `page_url` the address it was loaded from, which relative links are
+/// resolved against (or its `<base href>`, if it has one).
+pub fn paint(layout: &PageLayout, document: &Document, page_url: &Url) -> DisplayList {
+    let mut items = Vec::new();
+    let tree = &layout.tree;
+    let top = Top::of(layout);
+
+    // Horizontal rules: a line of `─` across the box.
+    for id in boxes_in_order(layout) {
+        let layout_box = tree.get(id);
+        if layout_box.kind != BoxKind::Rule {
+            continue;
+        }
+        if let Some(rect) = layout.rect(id) {
+            let width = snap_rect(rect).width;
+            if width > 0 {
+                items.push(Item::Text {
+                    row: top.row(rect.y),
+                    column: snap_column(rect.x),
+                    text: "─".repeat(width),
+                    style: TextStyle {
+                        color: layout_box.style.color,
+                        ..TextStyle::default()
+                    },
+                    link: None,
+                });
+            }
+        }
+    }
+
+    // The text.
+    for line in &layout.lines {
+        let row = top.row(line.rect.y);
+        for run in &line.runs {
+            items.push(Item::Text {
+                row,
+                column: snap_column(run.x),
+                text: run.text.clone(),
+                style: run.style,
+                link: run.link,
+            });
+        }
+    }
+
+    let base = layout::document_base_url(document, page_url);
+    let mut links: Vec<Link> = tree
+        .links
+        .iter()
+        .map(|href| Link {
+            url: match base.join(href) {
+                Ok(url) => url.to_string(),
+                Err(_) => href.clone(),
+            },
+            spans: Vec::new(),
+        })
+        .collect();
+    for item in &items {
+        if let Item::Text {
+            row,
+            column,
+            text,
+            link: Some(link),
+            ..
+        } = item
+            && let Some(link) = links.get_mut(*link)
+        {
+            let end = column + layout::display_width(text);
+            match link.spans.last_mut() {
+                // Runs of one link next to each other, in different styles,
+                // make one span.
+                Some(last) if last.row == *row && last.end == *column => last.end = end,
+                _ => link.spans.push(Span {
+                    row: *row,
+                    start: *column,
+                    end,
+                }),
+            }
+        }
+    }
+
+    DisplayList {
+        items,
+        rows: top.rows(layout),
+        columns: (layout.width / CELL_WIDTH).floor().max(0.0) as usize,
+        links,
+        anchors: anchors(layout, document, top),
+    }
+}
+
+/// The row each `id` (and `<a name>`) is on. An element whose box was not
+/// placed, such as an empty inline box in an empty block, is on the row of
+/// the next box that was; at the end of the page, on the last row.
+/// See https://html.spec.whatwg.org/multipage/browsing-the-web.html#find-a-potential-indicated-element
+fn anchors(layout: &PageLayout, document: &Document, top: Top) -> HashMap<String, usize> {
+    let tree = &layout.tree;
+    // In document order: the name (if any) and row (if placed) of each box.
+    let mut found: Vec<(Option<&str>, Option<usize>)> = Vec::new();
+    for id in boxes_in_order(layout) {
+        let layout_box = tree.get(id);
+        let name = layout_box
+            .node
+            .and_then(|node| document.node(node).as_element())
+            .and_then(|element| {
+                let old_style_name = if element.name() == "a" {
+                    element.attribute("name")
+                } else {
+                    None
+                };
+                element.attribute("id").or(old_style_name)
+            })
+            .filter(|name| !name.is_empty());
+        found.push((name, layout.rect(id).map(|rect| top.row(rect.y))));
+    }
+
+    let last_row = top.rows(layout).saturating_sub(1);
+    let mut anchors = HashMap::new();
+    let mut next_row = last_row;
+    // Backwards, so the next placed row is known.
+    for (name, row) in found.into_iter().rev() {
+        if let Some(row) = row {
+            // An empty box after the last line can be past the end.
+            next_row = row.min(last_row);
+        }
+        if let Some(name) = name {
+            // The first element with an id wins; going backwards, that is
+            // the last one seen.
+            anchors.insert(name.to_string(), next_row);
+        }
+    }
+    anchors
+}
+
+/// Every box of the page, in document order (parents before children).
+fn boxes_in_order(layout: &PageLayout) -> Vec<BoxId> {
+    let tree = &layout.tree;
+    let mut order = Vec::with_capacity(tree.len());
+    // A stack rather than recursion, so deep trees cannot overflow it.
+    let mut stack: Vec<BoxId> = tree.root().into_iter().collect();
+    while let Some(id) = stack.pop() {
+        order.push(id);
+        stack.extend(tree.get(id).children.iter().rev());
+    }
+    order
+}
+
+/// Where the painted page starts: at its first row of text. Blank rows
+/// above it are left out, as in a terminal they only waste room. (They come
+/// from margins: the first paragraph's top margin collapses through
+/// `<body>` to the top of the page.)
+#[derive(Debug, Clone, Copy)]
+struct Top {
+    /// How many rows are left out.
+    skipped: usize,
+}
+
+impl Top {
+    fn of(layout: &PageLayout) -> Top {
+        let rules = boxes_in_order(layout)
+            .into_iter()
+            .filter(|&id| layout.tree.get(id).kind == BoxKind::Rule)
+            .filter_map(|id| layout.rect(id))
+            .map(|rect| snap_row(rect.y));
+        let lines = layout.lines.iter().map(|line| snap_row(line.rect.y));
+        Top {
+            skipped: rules.chain(lines).min().unwrap_or(0),
+        }
+    }
+
+    /// The row at `y` CSS pixels.
+    fn row(self, y: f32) -> usize {
+        snap_row(y).saturating_sub(self.skipped)
+    }
+
+    /// How many rows the page is.
+    fn rows(self, layout: &PageLayout) -> usize {
+        let all = (layout.height / LINE_HEIGHT).ceil().max(0.0) as usize;
+        all.saturating_sub(self.skipped)
+    }
+}
+
+/// The column at `x` CSS pixels.
+fn snap_column(x: f32) -> usize {
+    (x / CELL_WIDTH).round().max(0.0) as usize
+}
+
+/// The row at `y` CSS pixels.
+fn snap_row(y: f32) -> usize {
+    (y / LINE_HEIGHT).round().max(0.0) as usize
+}
+
+/// The cells a rectangle covers, at least partly.
+fn snap_rect(rect: Rect) -> CellRect {
+    let left = (rect.x / CELL_WIDTH).floor().max(0.0) as usize;
+    let top = (rect.y / LINE_HEIGHT).floor().max(0.0) as usize;
+    let right = ((rect.x + rect.width) / CELL_WIDTH).ceil().max(0.0) as usize;
+    let bottom = ((rect.y + rect.height) / LINE_HEIGHT).ceil().max(0.0) as usize;
+    CellRect {
+        column: left,
+        row: top,
+        width: right.saturating_sub(left),
+        height: bottom.saturating_sub(top),
+    }
+}

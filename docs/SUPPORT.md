@@ -14,7 +14,9 @@ computed style, and `--dump-layout` the new layout that will replace the
 text renderer: the CSS box tree laid out in pixels (8 per column, 16 per
 line), with margins, padding, `width`, `max-width` and `text-align`
 applied and vertical margins collapsing. Elements nested more than 512
-deep are flattened into text.
+deep are flattened into text. The `paint` crate snaps that layout to
+character cells (leaving out blank rows above the first text); the viewer
+and `--dump` are switching over to it.
 
 ## HTML elements
 

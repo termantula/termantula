@@ -1,0 +1,189 @@
+//! Tests for painting: HTML is styled, laid out and painted, and the
+//! display list (or the grid it draws) is checked.
+
+use dom::Document;
+use layout::layout_page;
+use style::{StyleSource, Stylesheet, Viewport, compute_styles, style_sources};
+use termantula_paint::{DisplayList, Grid, Item, Span, paint};
+use url::Url;
+
+/// `html` painted `columns` wide, as if loaded from
+/// https://example.com/dir/page, styled by the built-in stylesheet and its
+/// `<style>` elements.
+fn paint_at(html: &str, columns: usize) -> DisplayList {
+    let document = Document::parse(html);
+    let sheets: Vec<Stylesheet> = style_sources(&document)
+        .into_iter()
+        .filter_map(|source| match source {
+            StyleSource::Inline { css, media } => Some(Stylesheet::parse_for_media(&css, &media)),
+            StyleSource::Link { .. } => None,
+        })
+        .collect();
+    let styles = compute_styles(&document, &sheets, &Viewport::default());
+    let layout = layout_page(&document, &styles, columns as f32 * 8.0);
+    let url = Url::parse("https://example.com/dir/page").expect("valid URL");
+    paint(&layout, &document, &url)
+}
+
+/// The rows of `html` painted 40 columns wide.
+fn lines(html: &str) -> Vec<String> {
+    Grid::new(&paint_at(html, 40)).lines()
+}
+
+#[test]
+fn blocks_and_margins_become_rows() {
+    assert_eq!(
+        lines("<p>One</p><p>Two</p><div>Three</div>"),
+        ["One", "", "Two", "", "Three"]
+    );
+}
+
+#[test]
+fn the_page_is_as_many_rows_as_its_layout_is_high() {
+    let list = paint_at("<div>a</div><div>b</div>", 40);
+    assert_eq!(list.rows, 2);
+    assert_eq!(list.columns, 40);
+}
+
+#[test]
+fn padding_and_markers_are_snapped_to_columns() {
+    // 20px of padding is 2.5 columns: text starts at column 3 (2.5 rounds
+    // up). The list's 40px of padding is 5 columns, and its markers hang
+    // just before the text.
+    assert_eq!(
+        lines("<div style='padding-left: 20px'>x</div><ul><li>One</ul>"),
+        ["   x", "", "   * One"]
+    );
+}
+
+#[test]
+fn rules_cross_their_box() {
+    assert_eq!(
+        lines("<div style='margin-left: 80px; width: 80px'><hr style='margin: 0'></div>"),
+        ["          ──────────"]
+    );
+}
+
+#[test]
+fn links_resolve_against_the_page_address() {
+    let list = paint_at(
+        r#"<a href="/one">a</a> <a href=" two ">b</a> <a href="http://[bad">c</a>"#,
+        40,
+    );
+    let urls: Vec<&str> = list.links.iter().map(|link| link.url.as_str()).collect();
+    assert_eq!(
+        urls,
+        [
+            "https://example.com/one",
+            "https://example.com/dir/two",
+            "http://[bad"
+        ]
+    );
+}
+
+#[test]
+fn links_resolve_against_base_href() {
+    let list = paint_at(
+        r#"<base href="https://other.example/x/"><a href="y">y</a>"#,
+        40,
+    );
+    assert_eq!(list.links[0].url, "https://other.example/x/y");
+}
+
+#[test]
+fn a_link_has_one_span_per_row() {
+    // "Go [1]a link that wraps": "Go [1]a link" fits in 12 columns.
+    let list = paint_at(r#"<p>Go <a href="/x">a <b>link</b> that wraps</a></p>"#, 12);
+    assert_eq!(
+        list.links[0].spans,
+        [
+            Span {
+                row: 0,
+                start: 3,
+                end: 12
+            },
+            Span {
+                row: 1,
+                start: 0,
+                end: 10
+            },
+        ],
+        "runs of one link in different styles join into one span"
+    );
+}
+
+#[test]
+fn anchors_give_the_row_of_their_element() {
+    let list = paint_at(
+        r#"<p>Top</p>
+           <p id="para">Para <span id="inline">inline</span></p>
+           <a name="old">old</a><div id="">no name</div>
+           <div id="empty"></div><p>After the empty div</p>
+           <p id="para">a second #para is ignored</p>
+           <div id="last"></div>"#,
+        40,
+    );
+    let row = |name: &str| list.anchors.get(name).copied();
+    assert_eq!(row("para"), Some(2));
+    assert_eq!(row("inline"), Some(2));
+    assert_eq!(row("old"), Some(4));
+    assert_eq!(row(""), None);
+    // An empty block is placed where it is (it is 0 rows high).
+    assert_eq!(row("empty"), Some(6));
+    assert_eq!(row("last"), Some(list.rows - 1));
+}
+
+#[test]
+fn hidden_elements_are_not_anchors() {
+    let list = paint_at(r#"<p>x</p><div hidden><p id="secret">s</p></div>"#, 40);
+    assert_eq!(list.anchors.get("secret"), None);
+}
+
+#[test]
+fn text_items_keep_their_style_and_link() {
+    let list = paint_at(r#"<p><b>bold</b> <a href="/">x</a></p>"#, 40);
+    let texts: Vec<(usize, &str, bool, Option<usize>)> = list
+        .items
+        .iter()
+        .filter_map(|item| match item {
+            Item::Text {
+                column,
+                text,
+                style,
+                link,
+                ..
+            } => Some((*column, text.as_str(), style.bold, *link)),
+            Item::Fill { .. } => None,
+        })
+        .collect();
+    assert_eq!(
+        texts,
+        [
+            (0, "bold", true, None),
+            (4, " ", false, None),
+            (5, "[1]x", false, Some(0))
+        ]
+    );
+}
+
+#[test]
+fn dump_lists_the_links_after_the_text() {
+    let list = paint_at(r#"<p>See <a href="/a">this</a>.</p>"#, 40);
+    assert_eq!(
+        list.dump(),
+        "See [1]this.\n\nReferences\n\n  1. https://example.com/a\n"
+    );
+}
+
+#[test]
+fn blank_rows_above_the_first_text_are_left_out() {
+    // The paragraph's top margin collapses through <body> to the top of the
+    // page, but the page starts at its text.
+    let list = paint_at(
+        r#"<body style="padding-top: 0"><p id="first">First</p>"#,
+        40,
+    );
+    assert_eq!(Grid::new(&list).row_text(0), "First");
+    assert_eq!(list.anchors.get("first"), Some(&0));
+    assert_eq!(list.rows, 2, "the bottom margin is still there");
+}

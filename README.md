@@ -63,6 +63,7 @@ network.
 | `crates/dom`    | the document tree, parsed with `html5ever`          |
 | `crates/style`  | CSS: parsing, selector matching and the cascade     |
 | `crates/layout` | turning the tree into positioned boxes and text     |
+| `crates/paint`  | turning the layout into a display list of cells     |
 | `crates/engine` | loading a page with its stylesheets, ready to show  |
 | `crates/tui`    | the terminal user interface (`ratatui`)             |
 | `tests/pages`   | HTML test pages and their snapshots                 |

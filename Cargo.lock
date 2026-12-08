@@ -2062,6 +2062,17 @@ dependencies = [
 ]
 
 [[package]]
+name = "termantula-paint"
+version = "0.1.0"
+dependencies = [
+ "termantula-dom",
+ "termantula-layout",
+ "termantula-style",
+ "unicode-segmentation",
+ "url",
+]
+
+[[package]]
 name = "termantula-style"
 version = "0.1.0"
 dependencies = [
