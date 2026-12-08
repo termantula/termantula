@@ -69,6 +69,14 @@ pub enum Item {
         /// The link it is part of, as an index in [`DisplayList::links`].
         link: Option<usize>,
     },
+    /// An image, drawn by whoever shows the page in the cells of `area`.
+    /// (A [`Grid`] of text leaves them as they are.)
+    Image {
+        /// The cells it covers.
+        area: CellRect,
+        /// Its address.
+        url: String,
+    },
 }
 
 /// A rectangle of cells.
@@ -173,6 +181,40 @@ pub fn paint(layout: &PageLayout, document: &Document, page_url: &Url) -> Displa
         }
     }
 
+    // Images, over their backgrounds.
+    let base = document_base_url(document, page_url);
+    for &(id, layer) in &ordered {
+        let Some(image) = &tree.get(id).image else {
+            continue;
+        };
+        if image.size.is_none() {
+            continue;
+        }
+        // Placed as text is, at the nearest row and column, so an image
+        // in a line of text is on its row; and as many whole cells as it
+        // is big, so it keeps its shape.
+        let Some(rect) = layout.rect(id) else {
+            continue;
+        };
+        let row = top.row(rect.y);
+        let area = CellRect {
+            column: snap_column(rect.x),
+            row,
+            width: (rect.width / CELL_WIDTH).round().max(1.0) as usize,
+            height: ((rect.height / LINE_HEIGHT).round().max(1.0) as usize)
+                .min(MAX_ROWS.saturating_sub(row)),
+        };
+        if area.height > 0
+            && snap_row(rect.y) >= top.skipped
+            && let Ok(url) = base.join(&image.src)
+        {
+            items[layer].push(vec![Item::Image {
+                area,
+                url: url.to_string(),
+            }]);
+        }
+    }
+
     // Horizontal rules: a line of `─` across the box.
     for &(id, layer) in &ordered {
         let layout_box = tree.get(id);
@@ -241,7 +283,6 @@ pub fn paint(layout: &PageLayout, document: &Document, page_url: &Url) -> Displa
     }
     let items = without_collisions(items);
 
-    let base = document_base_url(document, page_url);
     let mut links: Vec<Link> = tree
         .links
         .iter()
@@ -524,7 +565,7 @@ fn without_collisions(layers: Vec<Vec<Vec<Item>>>) -> Vec<Item> {
             let mut letters: Vec<(usize, usize)> = Vec::new();
             for item in &group {
                 match item {
-                    Item::Fill { area, .. } => {
+                    Item::Fill { area, .. } | Item::Image { area, .. } => {
                         for row in area.row..area.row + area.height {
                             covered
                                 .extend((area.column..area.column + area.width).map(|c| (row, c)));

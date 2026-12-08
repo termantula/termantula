@@ -45,6 +45,8 @@ pub enum Value {
     Paddings([LengthPercentage; 4]),
     /// `width`.
     Width(LengthPercentageAuto),
+    /// `height`.
+    Height(LengthPercentageAuto),
     /// `max-width`: `None` is `none`.
     MaxWidth(Option<LengthPercentage>),
     /// `min-width` (`auto` is 0).
@@ -134,6 +136,8 @@ pub enum Property {
     Paddings,
     /// `width`.
     Width,
+    /// `height`.
+    Height,
     /// `max-width`.
     MaxWidth,
     /// `min-width`.
@@ -763,6 +767,7 @@ pub(crate) fn property_for_name(name: &str) -> Option<Property> {
         "padding-bottom" => Property::Padding(Side::Bottom),
         "padding-left" => Property::Padding(Side::Left),
         "width" => Property::Width,
+        "height" => Property::Height,
         "max-width" => Property::MaxWidth,
         "min-width" => Property::MinWidth,
         "box-sizing" => Property::BoxSizing,
@@ -822,6 +827,7 @@ pub(crate) fn parse_value(name: &str, input: &mut Parser) -> Result<Value, Error
             Property::Padding(side) => Value::Padding(side, parse_padding(input)?),
             Property::Paddings => Value::Paddings(parse_four(input, parse_padding)?),
             Property::Width => Value::Width(parse_size(input)?),
+            Property::Height => Value::Height(parse_size(input)?),
             Property::MaxWidth => Value::MaxWidth(parse_max_width(input)?),
             Property::MinWidth => Value::MinWidth(parse_min_width(input)?),
             Property::BoxSizing => Value::BoxSizing(parse_box_sizing(input)?),

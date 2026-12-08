@@ -67,6 +67,8 @@ impl Grid {
                     style,
                     link,
                 } => grid.text(*row, *column, text, *style, *link),
+                // Drawn by whoever shows the page, over the text.
+                Item::Image { .. } => {}
             }
         }
         grid

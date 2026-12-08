@@ -21,7 +21,10 @@ use style::{
     TextAlign, WhiteSpace,
 };
 
-use crate::boxes::{BoxId, BoxKind, BoxTree, build_box_tree, is_block_level};
+use crate::boxes::{
+    BoxId, BoxKind, BoxTree, build_box_tree, build_box_tree_with_images, is_block_level,
+};
+use crate::images::Images;
 use crate::text_style::TextStyle;
 use crate::wrap::{LineRoom, display_width, wrap_ranges_with};
 
@@ -215,9 +218,20 @@ fn line_text(line: &LineBox) -> String {
 }
 
 /// Builds the box tree for `document` and lays it out at `width` CSS
-/// pixels.
+/// pixels, with images shown as their `alt` text.
 pub fn layout_page(document: &Document, styles: &Styles, width: f32) -> PageLayout {
     let tree = build_box_tree(document, styles);
+    layout(tree, width)
+}
+
+/// As [`layout_page`], with images as `images` says.
+pub fn layout_page_with_images(
+    document: &Document,
+    styles: &Styles,
+    width: f32,
+    images: &Images,
+) -> PageLayout {
+    let tree = build_box_tree_with_images(document, styles, images);
     layout(tree, width)
 }
 
@@ -587,6 +601,13 @@ impl Flow<'_> {
     ) -> f32 {
         let tree = self.tree;
         let layout_box = tree.get(id);
+        // An image is as tall as its width makes it.
+        if let Some(image) = &layout_box.image
+            && image.size.is_some()
+            && layout_box.kind != BoxKind::Inline
+        {
+            return image.height_at(width);
+        }
         match layout_box.kind {
             BoxKind::Rule => LINE_HEIGHT,
             _ if self.is_table(id) => self.table(id, x, width, y, text, link),
@@ -810,10 +831,16 @@ impl Flow<'_> {
                 let before = &content[range.start..offset.clamp(range.start, range.end)];
                 let column =
                     display_width(&expand_tabs(before)) + spread.extra_before(count_gaps(before));
+                // (An image in the line is as wide as the room for it.)
+                let width = tree
+                    .get(inline)
+                    .image
+                    .as_ref()
+                    .map_or(0.0, |image| image.columns() as f32 * CELL_WIDTH);
                 self.rects[inline.index()] = Some(Rect {
                     x: align + column as f32 * CELL_WIDTH,
                     y: *line_y,
-                    width: 0.0,
+                    width,
                     height: LINE_HEIGHT,
                 });
             }

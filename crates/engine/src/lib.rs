@@ -60,6 +60,8 @@ pub struct Page {
     sheets: Vec<Stylesheet>,
     /// The viewport `styles` were computed for.
     viewport: Viewport,
+    /// Whether images are shown, and the sizes of those loaded.
+    images: layout::Images,
 }
 
 /// Loads the page at `address` (a URL or a local file path) with `client`,
@@ -249,6 +251,61 @@ impl Page {
             posted: false,
             sheets,
             viewport,
+            images: layout::Images::default(),
+        }
+    }
+
+    /// Shows the page's images (`shown`), or their `alt` text. They are
+    /// not shown at first, as `--dump` draws no images. Shown, an image is
+    /// a blank box until it has loaded (see [`Page::image_loaded`]), or
+    /// its `alt` text if its size isn't known until then.
+    pub fn set_images_shown(&mut self, shown: bool) {
+        self.images.shown = shown;
+    }
+
+    /// The addresses of the images the page shows, in the order they
+    /// appear, each once: those to fetch. (Hidden images are left out.)
+    pub fn image_sources(&self) -> Vec<Url> {
+        let shown = layout::Images {
+            shown: true,
+            ..self.images.clone()
+        };
+        let tree = layout::build_box_tree_with_images(&self.document, &self.styles, &shown);
+        let base = paint::document_base_url(&self.document, &self.url);
+        let mut sources: Vec<Url> = Vec::new();
+        let mut stack: Vec<layout::BoxId> = tree.root().into_iter().collect();
+        while let Some(id) = stack.pop() {
+            let layout_box = tree.get(id);
+            if let Some(image) = &layout_box.image
+                && let Ok(url) = base.join(&image.src)
+                && !sources.contains(&url)
+            {
+                sources.push(url);
+            }
+            stack.extend(layout_box.positioned.iter().rev().map(|&(_, id)| id));
+            stack.extend(layout_box.children.iter().rev());
+        }
+        sources
+    }
+
+    /// Notes that the image at `url` has loaded, and is `width` by
+    /// `height` pixels: the page is laid out with it from now on.
+    pub fn image_loaded(&mut self, url: &Url, width: u32, height: u32) {
+        let base = paint::document_base_url(&self.document, &self.url);
+        let document = &self.document;
+        let mut stack = vec![document.root()];
+        while let Some(id) = stack.pop() {
+            let node = document.node(id);
+            if let Some(element) = node.as_element()
+                && element.name() == "img"
+                && let Some(src) = element.attribute("src").map(str::trim)
+                && base.join(src).as_ref() == Ok(url)
+            {
+                self.images
+                    .sizes
+                    .insert(src.to_string(), (width as f32, height as f32));
+            }
+            stack.extend(node.children().iter().rev());
         }
     }
 
@@ -282,7 +339,12 @@ impl Page {
     /// The page laid out `columns` character cells wide, as shown by
     /// `termantula --dump-layout`.
     pub fn layout(&self, columns: usize) -> layout::PageLayout {
-        layout::layout_page(&self.document, &self.styles, columns as f32 * CELL_WIDTH)
+        layout::layout_page_with_images(
+            &self.document,
+            &self.styles,
+            columns as f32 * CELL_WIDTH,
+            &self.images,
+        )
     }
 
     /// The page laid out `columns` character cells wide and painted: what
@@ -609,6 +671,61 @@ mod tests {
             ]
         );
     }
+
+    #[test]
+    fn images_are_shown_once_loaded() {
+        let mut page = Page::from_html(
+            "<base href=https://img.example.com/pics/>\
+             <p>A <img src=spider.png alt=Spider> and \
+             <img src=icon.png width=16 height=16 alt=Icon>.</p>\
+             <img src=spider.png alt=Again><img src=hidden.png style='display: none'>",
+            url("https://example.com/"),
+            Viewport::default(),
+        );
+        // Not shown at first: their alt text, as in `--dump`.
+        assert_eq!(lines(&page, 40), ["A Spider and Icon.", "", "Again"]);
+        let images = |page: &Page| -> Vec<(CellRectParts, String)> {
+            page.paint(40)
+                .items
+                .into_iter()
+                .filter_map(|item| match item {
+                    paint::Item::Image { area, url } => {
+                        Some(((area.row, area.column, area.width, area.height), url))
+                    }
+                    _ => None,
+                })
+                .collect()
+        };
+        assert!(images(&page).is_empty());
+
+        page.set_images_shown(true);
+        // Each image to fetch once, in order; the hidden one isn't.
+        let sources: Vec<String> = page.image_sources().iter().map(Url::to_string).collect();
+        assert_eq!(
+            sources,
+            [
+                "https://img.example.com/pics/spider.png",
+                "https://img.example.com/pics/icon.png"
+            ]
+        );
+        // The icon's size is known: it has room in the line. The others
+        // are their alt text until they load.
+        assert_eq!(lines(&page, 40), ["A Spider and   .", "", "Again"]);
+        assert_eq!(
+            images(&page),
+            [(
+                (0, 13, 2, 1),
+                "https://img.example.com/pics/icon.png".to_string()
+            )]
+        );
+
+        page.image_loaded(&url("https://img.example.com/pics/spider.png"), 80, 32);
+        assert_eq!(images(&page).len(), 3);
+        assert_eq!(images(&page)[0].0, (1, 0, 10, 2));
+    }
+
+    /// A cell rectangle's row, column, width and height.
+    type CellRectParts = (usize, usize, usize, usize);
 
     #[test]
     fn a_label_stands_in_for_its_invisible_checkbox() {

@@ -21,7 +21,10 @@ use dom::{Document, Element, NodeData, NodeId};
 /// thousands of elements could otherwise run out of stack. Chrome caps the
 /// depth of its tree at 512 too.
 const MAX_DEPTH: usize = 512;
-use style::{ComputedStyle, Display, Float, Styles, Visibility, WhiteSpace};
+use style::{ComputedStyle, Display, Float, LengthPercentageAuto, Styles, Visibility, WhiteSpace};
+
+use crate::flow::{CELL_WIDTH, LINE_HEIGHT};
+use crate::images::{ImageBox, Images, image_size};
 
 mod controls;
 
@@ -87,6 +90,10 @@ pub struct LayoutBox {
     /// the child it came after, if any, for where it would have been.
     /// (Those inside an inline box are kept by the block around it.)
     pub positioned: Vec<(Option<BoxId>, BoxId)>,
+    /// For an image (`<img>`), when images are shown: what to draw, and
+    /// how big. (An image whose size isn't known yet holds its `alt`
+    /// text.)
+    pub image: Option<ImageBox>,
 }
 
 /// The kinds of box.
@@ -204,6 +211,9 @@ impl BoxTree {
             Some(Target::Control(_)) => line.push_str(" control"),
             None => {}
         }
+        if let Some(image) = &layout_box.image {
+            let _ = write!(line, " image {:?}", image.src);
+        }
         if layout_box.colspan != 1 {
             let _ = write!(line, " colspan {}", layout_box.colspan);
         }
@@ -225,11 +235,22 @@ fn quoted(text: &str) -> String {
     }
 }
 
-/// Builds the box tree for `document`, using its computed `styles`.
+/// Builds the box tree for `document`, using its computed `styles`, with
+/// images shown as their `alt` text.
 pub fn build_box_tree(document: &Document, styles: &Styles) -> BoxTree {
+    build_box_tree_with_images(document, styles, &Images::default())
+}
+
+/// As [`build_box_tree`], with images as `images` says.
+pub fn build_box_tree_with_images(
+    document: &Document,
+    styles: &Styles,
+    images: &Images,
+) -> BoxTree {
     let mut builder = Builder {
         document,
         styles,
+        images,
         boxes: Vec::new(),
         links: Vec::new(),
         link_count: 0,
@@ -283,6 +304,8 @@ struct Builder<'a> {
     lists: Vec<List>,
     /// How many elements deep we are.
     depth: usize,
+    /// Whether images are shown, and the sizes of those loaded.
+    images: &'a Images,
 }
 
 impl Builder<'_> {
@@ -304,6 +327,7 @@ impl Builder<'_> {
             rowspan: 1,
             children: Vec::new(),
             positioned: Vec::new(),
+            image: None,
         })
     }
 
@@ -428,21 +452,7 @@ impl Builder<'_> {
         match name {
             "br" => return Start::Done(vec![self.new_box(BoxKind::LineBreak, Some(id), style)]),
             "hr" => return Start::Done(vec![self.new_box(BoxKind::Rule, Some(id), style)]),
-            "img" => {
-                // Its `alt` text, until images are supported.
-                let Some(alt) = element.attribute("alt").filter(|alt| !alt.is_empty()) else {
-                    return Start::Done(Vec::new());
-                };
-                let kind = if style.float == Float::None {
-                    BoxKind::Inline
-                } else {
-                    BoxKind::Float
-                };
-                let inline = self.new_box(kind, Some(id), style.clone());
-                let text = self.new_box(BoxKind::Text(alt.to_string()), None, style);
-                self.boxes[inline.0].children.push(text);
-                return Start::Done(vec![inline]);
-            }
+            "img" => return Start::Done(self.image_boxes(id, element, style)),
             _ => {}
         }
 
@@ -500,6 +510,72 @@ impl Builder<'_> {
             self.lists.push(list);
         }
         Start::Fill { new, is_list }
+    }
+
+    /// The box for image `element`, with style `style`: the image, if
+    /// images are shown and its size is known, and otherwise its `alt`
+    /// text, if it has any.
+    fn image_boxes(
+        &mut self,
+        id: NodeId,
+        element: &Element,
+        mut style: ComputedStyle,
+    ) -> Vec<BoxId> {
+        let src = element
+            .attribute("src")
+            .map(str::trim)
+            .filter(|src| !src.is_empty());
+        let image = src.filter(|_| self.images.shown).map(|src| ImageBox {
+            src: src.to_string(),
+            size: image_size(&style, self.images.sizes.get(src).copied()),
+        });
+        let floats = style.float != Float::None;
+        if let Some(image) = image.clone()
+            && let Some((width, height)) = image.size
+        {
+            // Too small to draw in a cell: a spacer, or a page counting
+            // its visitors.
+            if width < CELL_WIDTH / 2.0 || height < LINE_HEIGHT / 2.0 {
+                return Vec::new();
+            }
+            let kind = if floats {
+                BoxKind::Float
+            } else if image.fits_in_a_line() && !is_block_level(style.display) {
+                BoxKind::Inline
+            } else {
+                // Taller than a line: a block of its own.
+                BoxKind::Block
+            };
+            if style.width == LengthPercentageAuto::Auto {
+                style.width = LengthPercentageAuto::Px(width);
+            }
+            let new = self.new_box(kind.clone(), Some(id), style.clone());
+            if kind == BoxKind::Inline {
+                // Room in the line, which the image is drawn over.
+                let room = self.generated(&"\u{a0}".repeat(image.columns()), style);
+                self.boxes[new.0].children.push(room);
+            }
+            self.boxes[new.0].image = Some(image);
+            return vec![new];
+        }
+
+        // Its `alt` text: until it has loaded, or if images aren't shown.
+        let alt = element.attribute("alt").filter(|alt| !alt.is_empty());
+        if alt.is_none() && image.is_none() {
+            return Vec::new();
+        }
+        let kind = if floats {
+            BoxKind::Float
+        } else {
+            BoxKind::Inline
+        };
+        let new = self.new_box(kind, Some(id), style.clone());
+        if let Some(alt) = alt {
+            let text = self.new_box(BoxKind::Text(alt.to_string()), None, style);
+            self.boxes[new.0].children.push(text);
+        }
+        self.boxes[new.0].image = image;
+        vec![new]
     }
 
     /// Sets how many columns and rows the box `new` of a `<td>` or `<th>`

@@ -8,7 +8,26 @@ use std::collections::BTreeMap;
 
 use dom::{Document, NodeId};
 use style::{StyleSource, Stylesheet, Viewport, compute_styles, style_sources};
-use termantula_layout::{BoxId, PageLayout, Rect, layout_page};
+use termantula_layout::{BoxId, Images, PageLayout, Rect, layout_page, layout_page_with_images};
+
+/// `html` laid out `width` pixels wide, with images as `images` says.
+pub fn lay_out_with_images(html: &str, width: f32, images: &Images) -> (Document, PageLayout) {
+    let document = Document::parse(html);
+    let styles = compute_styles(&document, &sheets(&document), &Viewport::default());
+    let layout = layout_page_with_images(&document, &styles, width, images);
+    (document, layout)
+}
+
+/// The page's `<style>` sheets.
+fn sheets(document: &Document) -> Vec<Stylesheet> {
+    style_sources(document)
+        .into_iter()
+        .filter_map(|source| match source {
+            StyleSource::Inline { css, media } => Some(Stylesheet::parse_for_media(&css, &media)),
+            StyleSource::Link { .. } => None,
+        })
+        .collect()
+}
 
 /// `html` laid out `width` pixels wide.
 pub fn lay_out(html: &str, width: f32) -> (Document, PageLayout) {
@@ -28,7 +47,11 @@ pub fn lay_out(html: &str, width: f32) -> (Document, PageLayout) {
 /// The page as rows of text, `width` pixels wide: every line's runs put
 /// in place, whichever box they are in.
 pub fn screen(html: &str, width: f32) -> Vec<String> {
-    let (_, layout) = lay_out(html, width);
+    screen_of(&lay_out(html, width).1)
+}
+
+/// `layout` as rows of text, as [`screen`] gives them.
+pub fn screen_of(layout: &PageLayout) -> Vec<String> {
     let mut rows: BTreeMap<i64, Vec<char>> = BTreeMap::new();
     for line in &layout.lines {
         let row = rows.entry((line.rect.y / 16.0).round() as i64).or_default();
@@ -55,7 +78,13 @@ pub fn screen(html: &str, width: f32) -> Vec<String> {
 /// The rectangle of the element with this `id` attribute.
 pub fn rect(html: &str, width: f32, id: &str) -> Rect {
     let (document, layout) = lay_out(html, width);
-    let node = find(&document, id);
+    rect_in(&document, &layout, id)
+}
+
+/// The rectangle of the element with this `id` attribute in `layout`, of
+/// `document`.
+pub fn rect_in(document: &Document, layout: &PageLayout, id: &str) -> Rect {
+    let node = find(document, id);
     let mut stack: Vec<BoxId> = layout.tree.root().into_iter().collect();
     while let Some(box_id) = stack.pop() {
         if layout.tree.get(box_id).node == Some(node) {

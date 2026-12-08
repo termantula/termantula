@@ -52,10 +52,17 @@ pub(crate) fn hints(document: &Document, id: NodeId) -> Vec<Declaration> {
         css.push(format!("vertical-align: {valign}"));
     }
 
-    if matches!(name, "table" | "td" | "th")
+    if matches!(name, "table" | "td" | "th" | "img")
         && let Some(width) = attribute("width").and_then(dimension)
     {
         css.push(format!("width: {width}"));
+    }
+    // An image's size, as CSS would give it.
+    // See https://html.spec.whatwg.org/multipage/rendering.html#dimRendering
+    if name == "img"
+        && let Some(height) = attribute("height").and_then(dimension)
+    {
+        css.push(format!("height: {height}"));
     }
 
     if matches!(

@@ -52,6 +52,9 @@ pub struct ComputedStyle {
     pub padding: [LengthPercentage; 4],
     /// The width of the content box. Not inherited.
     pub width: LengthPercentageAuto,
+    /// The height of the content box. Only images use it so far. Not
+    /// inherited.
+    pub height: LengthPercentageAuto,
     /// The largest the content box's width may be (`None`: no limit). Not
     /// inherited.
     pub max_width: Option<LengthPercentage>,
@@ -151,6 +154,7 @@ impl ComputedStyle {
         margin: [LengthPercentageAuto::Px(0.0); 4],
         padding: [LengthPercentage::Px(0.0); 4],
         width: LengthPercentageAuto::Auto,
+        height: LengthPercentageAuto::Auto,
         max_width: None,
         min_width: LengthPercentage::Px(0.0),
         box_sizing: BoxSizing::ContentBox,
@@ -263,6 +267,9 @@ fn describe(style: &ComputedStyle) -> String {
     }
     if style.width != initial.width {
         parts.push(format!("width: {}", auto_css(style.width)));
+    }
+    if style.height != initial.height {
+        parts.push(format!("height: {}", auto_css(style.height)));
     }
     if let Some(max_width) = style.max_width {
         parts.push(format!("max-width: {}", length_css(max_width)));
@@ -740,6 +747,7 @@ fn apply(style: &mut ComputedStyle, value: &Value, parent: &ComputedStyle) {
         Value::Padding(side, value) => style.padding[side.index()] = *value,
         Value::Paddings(values) => style.padding = *values,
         Value::Width(width) => style.width = *width,
+        Value::Height(height) => style.height = *height,
         Value::MaxWidth(max_width) => style.max_width = *max_width,
         Value::MinWidth(min_width) => style.min_width = *min_width,
         Value::BoxSizing(box_sizing) => style.box_sizing = *box_sizing,
@@ -833,6 +841,7 @@ fn apply_keyword(
         Property::Padding(side) => style.padding[side.index()] = from.padding[side.index()],
         Property::Paddings => style.padding = from.padding,
         Property::Width => style.width = from.width,
+        Property::Height => style.height = from.height,
         Property::MaxWidth => style.max_width = from.max_width,
         Property::MinWidth => style.min_width = from.min_width,
         Property::BoxSizing => style.box_sizing = from.box_sizing,

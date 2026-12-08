@@ -8,13 +8,18 @@
 
 mod boxes;
 mod flow;
+mod images;
 mod text_style;
 mod wrap;
 
-pub use boxes::{BoxId, BoxKind, BoxTree, LayoutBox, Target, build_box_tree};
+pub use boxes::{
+    BoxId, BoxKind, BoxTree, LayoutBox, Target, build_box_tree, build_box_tree_with_images,
+};
 pub use flow::{
     BorderLine, CELL_WIDTH, LINE_HEIGHT, LineBox, PageLayout, Rect, TextRun, layout, layout_page,
+    layout_page_with_images,
 };
+pub use images::{ImageBox, Images};
 pub use text_style::TextStyle;
 pub use wrap::{display_width, wrap};
 

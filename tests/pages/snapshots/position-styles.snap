@@ -13,7 +13,7 @@ html  display: block
     p  display: block; margin: 16px 0px 16px 0px; position: relative
       input  display: block; position: absolute; opacity: 0
       a  display: inline; color: #0000ee; text-decoration-line: underline
-        span  display: inline; color: #0000ee; overflow: hidden hidden
+        span  display: inline; color: #0000ee; height: 1px; overflow: hidden hidden
     div#main  display: block; margin: 16px 0px 16px 0px; padding: 0px 8px 0px 8px; width: 320px; position: relative; border-top: 1px solid currentcolor; border-right: 1px solid currentcolor; border-bottom: 1px solid currentcolor; border-left: 1px solid currentcolor
       h3  display: block; font-weight: 700; margin: 16px 0px 16px 0px
       p  display: block; margin: 16px 0px 16px 0px

@@ -153,7 +153,7 @@ fn text_items_keep_their_style_and_link() {
                 link,
                 ..
             } => Some((*column, text.as_str(), style.bold, *link)),
-            Item::Fill { .. } => None,
+            Item::Fill { .. } | Item::Image { .. } => None,
         })
         .collect();
     assert_eq!(
@@ -207,7 +207,7 @@ fn fills(list: &DisplayList) -> Vec<((usize, usize, usize, usize), String)> {
                 (area.column, area.row, area.width, area.height),
                 format!("#{:02x}{:02x}{:02x}", color.red, color.green, color.blue),
             )),
-            Item::Text { .. } => None,
+            Item::Text { .. } | Item::Image { .. } => None,
         })
         .collect()
 }
@@ -423,7 +423,9 @@ fn a_page_is_painted_with_at_most_max_rows() {
         for item in &list.items {
             match item {
                 Item::Text { row, .. } => assert!(*row < MAX_ROWS),
-                Item::Fill { area, .. } => assert!(area.row + area.height <= MAX_ROWS),
+                Item::Fill { area, .. } | Item::Image { area, .. } => {
+                    assert!(area.row + area.height <= MAX_ROWS)
+                }
             }
         }
     }
@@ -442,7 +444,7 @@ fn a_float_is_drawn_over_the_block_it_is_in() {
         .iter()
         .filter_map(|item| match item {
             Item::Fill { color, .. } => Some(color.red),
-            Item::Text { .. } => None,
+            Item::Text { .. } | Item::Image { .. } => None,
         })
         .collect();
     assert_eq!(fills, [0xee, 0xff]);

@@ -428,6 +428,18 @@ impl Flow<'_> {
         let layout_box = tree.get(id);
         let sizes = if layout_box.kind == BoxKind::Rule {
             Sizes { min: 1, max: 1 }
+        } else if let Some(image) = layout_box
+            .image
+            .as_ref()
+            .filter(|image| image.size.is_some())
+        {
+            // As wide as it is drawn, which `outer_sizes` adds from its
+            // width.
+            let columns = image.columns();
+            Sizes {
+                min: columns,
+                max: columns,
+            }
         } else if self.is_table(id) {
             self.table_sizes(id)
         } else if self.is_flex_or_grid(id) {
