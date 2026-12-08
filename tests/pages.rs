@@ -7,6 +7,12 @@
 //! computed style, and `<name>-layout.snap` for the layout: each block box's
 //! position and size in CSS pixels, and the lines of text in it.
 //!
+//! Saved copies of real sites live in `tests/pages/real/` (see its README).
+//! Each starts with a `<!-- termantula-fixture url=... -->` comment naming
+//! the page it was saved from, which is used as the base URL. Their
+//! stylesheets were inlined when they were saved. Their snapshots are in
+//! `tests/pages/real/snapshots/`.
+//!
 //! When the output changes on purpose, update the snapshots and review the
 //! diff: `cargo insta review` (from `cargo install cargo-insta`), or
 //! `INSTA_UPDATE=always cargo test` and then `git diff`.
@@ -25,35 +31,71 @@ fn pages_match_their_snapshots() {
     assert!(!pages.is_empty(), "no .html files found in tests/pages");
 
     for page in pages {
-        let name = page
-            .file_stem()
-            .and_then(|stem| stem.to_str())
-            .expect("page file names are UTF-8");
-        let html = std::fs::read_to_string(&page).expect("read page");
-
+        let name = file_name(&page);
         // Render as if the page came from a web server, so that relative
         // links resolve the same on every machine. (A file:// URL would
         // include the path to this checkout.)
         let base =
             Url::parse(&format!("https://example.com/pages/{name}.html")).expect("valid base URL");
-        let loaded = Page::from_html(&html, base, engine::viewport_for_cells(WIDTH, 24));
-        let painted = loaded.paint(WIDTH);
-        let text = painted.dump();
-        let text_styles = painted.dump_styles();
-        let styles = loaded.styles.dump(&loaded.document);
-        let layout = loaded.layout(WIDTH).dump(&loaded.document);
-
-        let mut settings = insta::Settings::clone_current();
-        settings.set_snapshot_path("pages/snapshots");
-        settings.set_prepend_module_to_snapshot(false);
-        settings.set_input_file(&page);
-        settings.bind(|| {
-            insta::assert_snapshot!(name, text);
-            insta::assert_snapshot!(format!("{name}-text-styles"), text_styles);
-            insta::assert_snapshot!(format!("{name}-styles"), styles);
-            insta::assert_snapshot!(format!("{name}-layout"), layout);
-        });
+        check_page(&page, base, "pages/snapshots");
     }
+}
+
+#[test]
+fn real_pages_match_their_snapshots() {
+    let pages = html_files(&Path::new(env!("CARGO_MANIFEST_DIR")).join("tests/pages/real"));
+    assert!(
+        !pages.is_empty(),
+        "no .html files found in tests/pages/real"
+    );
+
+    for page in pages {
+        let html = std::fs::read_to_string(&page).expect("read page");
+        let base = fixture_url(&html)
+            .unwrap_or_else(|| panic!("{} has no termantula-fixture url", page.display()));
+        check_page(&page, base, "pages/real/snapshots");
+    }
+}
+
+/// Renders `page` at [`WIDTH`] columns and compares its text, text styles,
+/// computed styles and layout with the snapshots in `snapshot_dir`
+/// (relative to `tests/`).
+fn check_page(page: &Path, base: Url, snapshot_dir: &str) {
+    let name = file_name(page);
+    let html = std::fs::read_to_string(page).expect("read page");
+    let loaded = Page::from_html(&html, base, engine::viewport_for_cells(WIDTH, 24));
+    let painted = loaded.paint(WIDTH);
+    let text = painted.dump();
+    let text_styles = painted.dump_styles();
+    let styles = loaded.styles.dump(&loaded.document);
+    let layout = loaded.layout(WIDTH).dump(&loaded.document);
+
+    let mut settings = insta::Settings::clone_current();
+    settings.set_snapshot_path(snapshot_dir);
+    settings.set_prepend_module_to_snapshot(false);
+    settings.set_input_file(page);
+    settings.bind(|| {
+        insta::assert_snapshot!(name, text);
+        insta::assert_snapshot!(format!("{name}-text-styles"), text_styles);
+        insta::assert_snapshot!(format!("{name}-styles"), styles);
+        insta::assert_snapshot!(format!("{name}-layout"), layout);
+    });
+}
+
+/// The page's file name without `.html`.
+fn file_name(page: &Path) -> &str {
+    page.file_stem()
+        .and_then(|stem| stem.to_str())
+        .expect("page file names are UTF-8")
+}
+
+/// The URL a saved real page came from, read from its first line:
+/// `<!-- termantula-fixture url=https://... saved=... -->`.
+fn fixture_url(html: &str) -> Option<Url> {
+    let first_line = html.lines().next()?;
+    let rest = first_line.strip_prefix("<!-- termantula-fixture url=")?;
+    let url = rest.split_whitespace().next()?;
+    Url::parse(url).ok()
 }
 
 /// The `.html` files directly inside `dir`, sorted by name.

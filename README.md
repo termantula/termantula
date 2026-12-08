@@ -54,6 +54,11 @@ update the snapshots and review the diff with
 `INSTA_UPDATE=always cargo test` and check `git diff`). Tests never use the
 network.
 
+`tests/pages/real/` holds saved copies of real sites (Wikipedia, docs.rs,
+the Rust blog and book), snapshotted the same way. Its
+[README](tests/pages/real/README.md) lists their sources and licences and
+how to add a page with `scripts/save-page.py`.
+
 ## Layout of the repository
 
 | Path            | What it is                                          |

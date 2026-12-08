@@ -1,0 +1,223 @@
+---
+source: tests/pages.rs
+expression: text
+input_file: tests/pages/real/docs-rs-serde.html
+---
+ [1]
+
+ [2]
+
+ [3]
+
+ [4]
+
+ [5]docs.rs
+ [6]Rust
+
+[7]Skip to main content
+                                 [8]Crate serde
+
+   [9]serde
+   1.0.229
+
+ * [10]All Items
+
+
+
+   [11]Sections
+ * [12]Serde
+
+ * [13]Design
+ * [14]Data formats
+
+
+
+   [15]Crate Items
+ * [16]Modules
+
+ * [17]Macros
+ * [18]Traits
+
+ * [19]Derive Macros
+
+
+  [20]Sourcee
+
+
+     Serde
+
+     Serde is a framework for serializing and deserializing Rust data
+     structures efficiently and generically.
+
+     The Serde ecosystem consists of data structures that know how to
+     serialize and deserialize themselves along with data formats that know
+     how to serialize and deserialize other things. Serde provides the layer
+     by which these two groups interact with each other, allowing any
+     supported data structure to be serialized and deserialized using any
+     supported data format.
+
+     See the Serde website [21]https://serde.rs for additional documentation
+     and usage examples.
+
+     Design
+     Where many other languages rely on runtime reflection for serializing
+     data, Serde is instead built on Rust’s powerful trait system. A data
+     structure that knows how to serialize and deserialize itself is one that
+     implements Serde’sSerialize andDeserialize traits (or uses Serde’s derive
+     attribute to automatically generate implementations at compile time).
+     This avoids any overhead of reflection or runtime type information. In
+     fact in many situations the interaction between data structure and data
+     format can be completely optimized away by the Rust compiler, leaving
+     Serde serialization to perform the same speed as a handwritten serializer
+     for the specific selection of data structure and data format.
+
+     Data formats
+
+     The following is a partial list of data formats that have been
+     implemented for Serde by the community.
+
+      * [22]JSON, the ubiquitous JavaScript Object Notation used by many HTTP
+        APIs.
+      * [23]Postcard, a no_std and embedded-systems friendly compact binary
+        format.
+
+      * [24]CBOR, a Concise Binary Object Representation designed for small
+        message size without the need for version negotiation.
+      * [25]YAML, a self-proclaimed human-friendly configuration language that
+        ain’t markup language.
+
+      * [26]MessagePack, an efficient binary format that resembles a compact
+        JSON.
+      * [27]TOML, a minimal configuration format used by [28]Cargo.
+      * [29]Pickle, a format common in the Python world.
+
+      * [30]RON, a Rusty Object Notation.
+      * [31]BSON, the data storage and network transfer format used by
+        MongoDB.
+
+      * [32]Avro, a binary format used within Apache Hadoop, with support for
+        schema definition.
+      * [33]JSON5, a superset of JSON including some productions from ES5.
+      * [34]URL query strings, in the x-www-form-urlencoded format.
+
+      * [35]Starlark, the format used for describing build targets by the
+        Bazel and Buck build systems. (serialization only)
+      * [36]Envy, a way to deserialize environment variables into Rust
+        structs. (deserialization only)
+
+      * [37]Envy Store, a way to deserialize [38]AWS Parameter Store
+        parameters into Rust structs. (deserialization only)
+      * [39]S-expressions, the textual representation of code and data used by
+        the Lisp language family.
+      * [40]D-Bus’s binary wire format.
+
+      * [41]FlexBuffers, the schemaless cousin of Google’s FlatBuffers
+        zero-copy serialization format.
+      * [42]Bencode, a simple binary format used in the BitTorrent protocol.
+
+      * [43]Token streams, for processing Rust procedural macro input.
+        (deserialization only)
+      * [44]DynamoDB Items, the format used by [45]rusoto_dynamodb to transfer
+        data to and from DynamoDB.
+      * [46]Hjson, a syntax extension to JSON designed around human reading
+        and editing. (deserialization only)
+
+      * [47]CSV, Comma-separated values is a tabular text file format.
+
+
+  Modules
+
+  [48]de
+      Generic data structure deserialization framework.
+  [49]ser
+      Generic data structure serialization framework.
+
+
+  Macros
+
+  [50]forward_to_deserialize_anydocsrs
+      Helper macro when implementing theDeserializer part of a new data format
+      for Serde.
+
+
+  Traits
+
+
+  [51]Deserialize
+      A data structure that can be deserialized from any data format supported
+      by Serde.
+  [52]Deserializer
+      A data format that can deserialize any data structure supported by
+      Serde.
+  [53]Serialize
+      A data structure that can be serialized into any data format supported
+      by Serde.
+  [54]Serializer
+      A data format that can serialize any data structure supported by Serde.
+
+  Derive Macros
+
+
+  [55]Deserializederive
+      Derive macro available if serde is built withfeatures = ["derive"] .
+  [56]Serializederive
+      Derive macro available if serde is built withfeatures = ["derive"] .
+
+References
+
+   1. https://docs.rs/
+   2. https://docs.rs/crate/serde/latest
+   3. https://docs.rs/serde/latest/serde/#
+   4. https://docs.rs/crate/serde/latest/features
+   5. https://docs.rs/serde/latest/serde/#
+   6. https://docs.rs/serde/latest/serde/#
+   7. https://docs.rs/serde/latest/serde/#main-content
+   8. https://docs.rs/serde/latest/serde/#
+   9. https://docs.rs/serde/latest/serde/index.html
+  10. https://docs.rs/serde/latest/serde/all.html
+  11. https://docs.rs/serde/latest/serde/#
+  12. https://docs.rs/serde/latest/serde/#serde
+  13. https://docs.rs/serde/latest/serde/#design
+  14. https://docs.rs/serde/latest/serde/#data-formats
+  15. https://docs.rs/serde/latest/serde/#modules
+  16. https://docs.rs/serde/latest/serde/#modules
+  17. https://docs.rs/serde/latest/serde/#macros
+  18. https://docs.rs/serde/latest/serde/#traits
+  19. https://docs.rs/serde/latest/serde/#derives
+  20. https://docs.rs/serde/latest/src/serde/lib.rs.html#1-285
+  21. https://serde.rs/
+  22. https://github.com/serde-rs/json
+  23. https://github.com/jamesmunns/postcard
+  24. https://github.com/enarx/ciborium
+  25. https://github.com/dtolnay/serde-yaml
+  26. https://github.com/3Hren/msgpack-rust
+  27. https://docs.rs/toml
+  28. https://doc.rust-lang.org/cargo/reference/manifest.html
+  29. https://github.com/birkenfeld/serde-pickle
+  30. https://github.com/ron-rs/ron
+  31. https://github.com/mongodb/bson-rust
+  32. https://docs.rs/apache-avro
+  33. https://github.com/callum-oakley/json5-rs
+  34. https://docs.rs/serde_qs
+  35. https://github.com/dtolnay/serde-starlark
+  36. https://github.com/softprops/envy
+  37. https://github.com/softprops/envy-store
+  38. https://docs.aws.amazon.com/systems-manager/latest/userguide/systems-manager-parameter-store.html
+  39. https://github.com/rotty/lexpr-rs
+  40. https://docs.rs/zvariant
+  41. https://github.com/google/flatbuffers/tree/master/rust/flexbuffers
+  42. https://github.com/P3KI/bendy
+  43. https://github.com/oxidecomputer/serde_tokenstream
+  44. https://docs.rs/serde_dynamo
+  45. https://docs.rs/rusoto_dynamodb
+  46. https://github.com/Canop/deser-hjson
+  47. https://docs.rs/csv
+  48. https://docs.rs/serde/latest/serde/de/index.html
+  49. https://docs.rs/serde/latest/serde/ser/index.html
+  50. https://docs.rs/serde/latest/serde/macro.forward_to_deserialize_any.html
+  51. https://docs.rs/serde/latest/serde/trait.Deserialize.html
+  52. https://docs.rs/serde/latest/serde/trait.Deserializer.html
+  53. https://docs.rs/serde/latest/serde/trait.Serialize.html
+  54. https://docs.rs/serde/latest/serde/trait.Serializer.html
+  55. https://docs.rs/serde/latest/serde/derive.Deserialize.html
+  56. https://docs.rs/serde/latest/serde/derive.Serialize.html

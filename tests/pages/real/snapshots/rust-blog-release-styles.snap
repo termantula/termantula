@@ -1,0 +1,740 @@
+---
+source: tests/pages.rs
+expression: styles
+input_file: tests/pages/real/rust-blog-release.html
+---
+html  display: block
+  head  display: none
+    meta  display: none
+    title  display: none
+    meta  display: none
+    meta  display: none
+    meta  display: none
+    meta  display: none
+    meta  display: none
+    meta  display: none
+    meta  display: none
+    meta  display: none
+    meta  display: none
+    meta  display: none
+    meta  display: none
+    meta  display: none
+    meta  display: none
+    style  display: none
+    style  display: none
+    style  display: none
+    style  display: none
+    link#syntax-theme  display: none
+    noscript  display: inline
+      style  display: none
+      style  display: none
+      style  display: none
+    link  display: none
+    link  display: none
+    link  display: none
+    link  display: none
+    link  display: none
+    link  display: none
+    meta  display: none
+    meta  display: none
+    link  display: none
+    script  display: none
+  body  display: flex; color: #222222; background-color: #ffffff
+    nav  display: flex; color: #222222; padding: 0px 32px 0px 16px
+      div  display: block; color: #000000; margin: 3px 0px 0px 0px; width: 100%; text-align: center
+        a  display: inline; color: #000000; text-align: center
+          img  display: inline; color: #000000; margin: -3px 0px 0px 0px; width: 80px; max-width: 100%; text-align: center
+          span  display: inline-block; color: #000000; margin: 0px 0px 0px -16px; text-align: center
+      ul  display: flex; color: #222222; padding: 8px 32px 8px 32px; width: 100%
+        li  display: list-item; color: #222222; padding: 8px 32px 8px 32px; text-align: center
+          a  display: inline; color: #2a3439; text-decoration-line: underline; text-align: center
+        li  display: list-item; color: #222222; padding: 8px 32px 8px 32px; text-align: center
+          a  display: inline; color: #2a3439; text-decoration-line: underline; text-align: center
+        li  display: list-item; color: #222222; padding: 8px 32px 8px 32px; text-align: center
+          a  display: inline; color: #2a3439; text-decoration-line: underline; text-align: center
+        li  display: list-item; color: #222222; padding: 8px 32px 8px 32px; text-align: center
+          a  display: inline; color: #2a3439; text-decoration-line: underline; text-align: center
+        li  display: list-item; color: #222222; padding: 8px 32px 8px 32px; text-align: center
+          a  display: inline; color: #2a3439; text-decoration-line: underline; text-align: center
+        li  display: list-item; color: #222222; padding: 8px 32px 8px 32px; text-align: center
+          a  display: inline; color: #2a3439; text-decoration-line: underline; text-align: center
+        button  display: none; white-space: nowrap; color: #000000; font-weight: 600; padding: 0px 5px 0px 5px; text-align: center
+          ul#theme-choice  display: none; white-space: nowrap; color: #000000; background-color: #ffffff; margin: 3.2px -8px 3.2px -8px; text-align: center
+            li  display: list-item; white-space: nowrap; color: #000000; padding: 0px 5px 0px 5px; text-align: center
+            li  display: list-item; white-space: nowrap; color: #000000; padding: 0px 5px 0px 5px; text-align: center
+            li  display: list-item; white-space: nowrap; color: #000000; padding: 0px 5px 0px 5px; text-align: center
+        script  display: none; color: #222222
+    section#Announcing Rust 1.100.0  display: block; color: #000000; padding: 30px 0px 60px 0px
+      div  display: block; color: #000000; margin: 0px auto 0px auto; padding: 0px 16px 0px 16px; width: 100%; max-width: 1024px
+        header  display: inline-block; color: #000000; padding: 30px 0px 60px 0px
+          h2  display: inline-block; color: #000000; font-weight: 800; text-decoration-line: underline
+          div  display: block; color: #000000; background-color: #ffc832; margin: 8px 0px 16px 0px; width: 120.00001%
+        div  display: block; color: #2a3439; margin: -60px 0px 60px 0px
+        div  display: block; color: #000000
+          p  display: block; color: #000000; margin: 0px 0px 40px 0px
+          p  display: block; color: #000000; margin: 0px 0px 40px 0px
+            code  display: inline; white-space: nowrap; color: #000000; background-color: #2a34390d; margin: 0px 3.2px 0px 3.2px; padding: 3.2px 8px 3.2px 8px
+          pre  display: block; white-space: pre; color: #403f53; background-color: #fbfbfb; margin: 16px 0px 40px 0px
+            code  display: block; white-space: pre; color: #000000; background-color: #2a34390d; margin: 0px 3.2px 0px 3.2px; padding: 16px 24px 16px 24px
+              span  display: inline; white-space: pre; color: #000000
+                span  display: inline; white-space: pre; color: #000000
+                span  display: inline; white-space: pre; color: #000000
+          p  display: block; color: #000000; margin: 0px 0px 40px 0px
+            a  display: inline; color: #000000; text-decoration-line: underline
+              code  display: inline; white-space: nowrap; color: #000000; background-color: #2a34390d; margin: 0px 3.2px 0px 3.2px; padding: 3.2px 8px 3.2px 8px
+            a  display: inline; color: #000000; text-decoration-line: underline
+          p  display: block; color: #000000; margin: 0px 0px 40px 0px
+            code  display: inline; white-space: nowrap; color: #000000; background-color: #2a34390d; margin: 0px 3.2px 0px 3.2px; padding: 3.2px 8px 3.2px 8px
+            code  display: inline; white-space: nowrap; color: #000000; background-color: #2a34390d; margin: 0px 3.2px 0px 3.2px; padding: 3.2px 8px 3.2px 8px
+            a  display: inline; color: #000000; text-decoration-line: underline
+          h2#what-s-in-1-100-0-stable  display: inline-block; color: #000000; font-weight: 800; text-decoration-line: underline; margin: 0px 0px 32px 0px
+            a  display: inline; color: #000000; font-weight: 800; text-decoration-line: underline
+          ul  display: block; color: #000000; margin: 0px 0px 40px 0px; padding: 0px 0px 0px 19.2px
+            li  display: list-item; color: #000000; margin: 0px 0px 16px 0px
+              a  display: inline; color: #000000; text-decoration-line: underline
+            li  display: list-item; color: #000000; margin: 0px 0px 16px 0px
+              a  display: inline; color: #000000; text-decoration-line: underline
+                code  display: inline; white-space: nowrap; color: #000000; background-color: #2a34390d; margin: 0px 3.2px 0px 3.2px; padding: 3.2px 8px 3.2px 8px
+            li  display: list-item; color: #000000; margin: 0px 0px 16px 0px
+              a  display: inline; color: #000000; text-decoration-line: underline
+                code  display: inline; white-space: nowrap; color: #000000; background-color: #2a34390d; margin: 0px 3.2px 0px 3.2px; padding: 3.2px 8px 3.2px 8px
+            li  display: list-item; color: #000000; margin: 0px 0px 16px 0px
+              a  display: inline; color: #000000; text-decoration-line: underline
+            li  display: list-item; color: #000000; margin: 0px 0px 16px 0px
+              a  display: inline; color: #000000; text-decoration-line: underline
+            li  display: list-item; color: #000000; margin: 0px 0px 16px 0px
+              a  display: inline; color: #000000; text-decoration-line: underline
+            li  display: list-item; color: #000000; margin: 0px 0px 16px 0px
+              a  display: inline; color: #000000; text-decoration-line: underline
+            li  display: list-item; color: #000000; margin: 0px 0px 16px 0px
+              a  display: inline; color: #000000; text-decoration-line: underline
+          h3#never-type  display: block; color: #000000; font-weight: 800; margin: 0px 0px 32px 0px
+            a  display: inline; color: #000000; font-weight: 800; text-decoration-line: underline
+          p  display: block; color: #000000; margin: 0px 0px 40px 0px
+            strong  display: inline; color: #000000; font-weight: 700
+              a  display: inline; color: #000000; font-weight: 700; text-decoration-line: underline
+            a  display: inline; color: #000000; text-decoration-line: underline
+          p  display: block; color: #000000; margin: 0px 0px 40px 0px
+            code  display: inline; white-space: nowrap; color: #000000; background-color: #2a34390d; margin: 0px 3.2px 0px 3.2px; padding: 3.2px 8px 3.2px 8px
+            code  display: inline; white-space: nowrap; color: #000000; background-color: #2a34390d; margin: 0px 3.2px 0px 3.2px; padding: 3.2px 8px 3.2px 8px
+            code  display: inline; white-space: nowrap; color: #000000; background-color: #2a34390d; margin: 0px 3.2px 0px 3.2px; padding: 3.2px 8px 3.2px 8px
+            a  display: inline; color: #000000; text-decoration-line: underline
+              code  display: inline; white-space: nowrap; color: #000000; background-color: #2a34390d; margin: 0px 3.2px 0px 3.2px; padding: 3.2px 8px 3.2px 8px
+            code  display: inline; white-space: nowrap; color: #000000; background-color: #2a34390d; margin: 0px 3.2px 0px 3.2px; padding: 3.2px 8px 3.2px 8px
+          p  display: block; color: #000000; margin: 0px 0px 40px 0px
+            code  display: inline; white-space: nowrap; color: #000000; background-color: #2a34390d; margin: 0px 3.2px 0px 3.2px; padding: 3.2px 8px 3.2px 8px
+            code  display: inline; white-space: nowrap; color: #000000; background-color: #2a34390d; margin: 0px 3.2px 0px 3.2px; padding: 3.2px 8px 3.2px 8px
+            code  display: inline; white-space: nowrap; color: #000000; background-color: #2a34390d; margin: 0px 3.2px 0px 3.2px; padding: 3.2px 8px 3.2px 8px
+          pre  display: block; white-space: pre; color: #403f53; background-color: #fbfbfb; margin: 16px 0px 40px 0px
+            code  display: block; white-space: pre; color: #000000; background-color: #2a34390d; margin: 0px 3.2px 0px 3.2px; padding: 16px 24px 16px 24px
+              span  display: inline; white-space: pre; color: #000000
+                span  display: inline; white-space: pre; color: #994cc3
+                span  display: inline; white-space: pre; color: #4876d6
+                span  display: inline; white-space: pre; color: #000000
+                span  display: inline; white-space: pre; color: #4876d6
+                span  display: inline; white-space: pre; color: #0c969b
+                span  display: inline; white-space: pre; color: #000000
+                span  display: inline; white-space: pre; color: #000000
+                span  display: inline; white-space: pre; color: #000000
+                span  display: inline; white-space: pre; color: #000000
+                span  display: inline; white-space: pre; color: #000000
+                span  display: inline; white-space: pre; color: #000000
+              span  display: inline; white-space: pre; color: #000000
+                span  display: inline; white-space: pre; color: #994cc3
+                span  display: inline; white-space: pre; color: #4876d6
+                span  display: inline; white-space: pre; color: #994cc3
+                span  display: inline; white-space: pre; color: #994cc3
+                span  display: inline; white-space: pre; color: #4876d6
+                span  display: inline; white-space: pre; color: #000000
+              span  display: inline; white-space: pre; color: #000000
+                span  display: inline; white-space: pre; color: #989fb1
+                span  display: inline; white-space: pre; color: #939dbb
+              span  display: inline; white-space: pre; color: #000000
+                span  display: inline; white-space: pre; color: #000000
+                span  display: inline; white-space: pre; color: #000000
+                span  display: inline; white-space: pre; color: #4876d6
+                span  display: inline; white-space: pre; color: #000000
+                span  display: inline; white-space: pre; color: #0c969b
+                span  display: inline; white-space: pre; color: #4876d6
+                span  display: inline; white-space: pre; color: #000000
+              span  display: inline; white-space: pre; color: #000000
+                span  display: inline; white-space: pre; color: #989fb1
+                span  display: inline; white-space: pre; color: #939dbb
+              span  display: inline; white-space: pre; color: #000000
+                span  display: inline; white-space: pre; color: #989fb1
+                span  display: inline; white-space: pre; color: #939dbb
+              span  display: inline; white-space: pre; color: #000000
+                span  display: inline; white-space: pre; color: #000000
+                span  display: inline; white-space: pre; color: #0c969b
+                span  display: inline; white-space: pre; color: #994cc3
+                span  display: inline; white-space: pre; color: #000000
+              span  display: inline; white-space: pre; color: #000000
+                span  display: inline; white-space: pre; color: #000000
+                span  display: inline; white-space: pre; color: #000000
+              span  display: inline; white-space: pre; color: #000000
+                span  display: inline; white-space: pre; color: #989fb1
+                span  display: inline; white-space: pre; color: #939dbb
+              span  display: inline; white-space: pre; color: #000000
+                span  display: inline; white-space: pre; color: #000000
+          p  display: block; color: #000000; margin: 0px 0px 40px 0px
+            code  display: inline; white-space: nowrap; color: #000000; background-color: #2a34390d; margin: 0px 3.2px 0px 3.2px; padding: 3.2px 8px 3.2px 8px
+          pre  display: block; white-space: pre; color: #403f53; background-color: #fbfbfb; margin: 16px 0px 40px 0px
+            code  display: block; white-space: pre; color: #000000; background-color: #2a34390d; margin: 0px 3.2px 0px 3.2px; padding: 16px 24px 16px 24px
+              span  display: inline; white-space: pre; color: #000000
+                span  display: inline; white-space: pre; color: #994cc3
+                span  display: inline; white-space: pre; color: #4876d6
+                span  display: inline; white-space: pre; color: #000000
+                span  display: inline; white-space: pre; color: #000000
+                span  display: inline; white-space: pre; color: #000000
+                span  display: inline; white-space: pre; color: #000000
+                span  display: inline; white-space: pre; color: #4876d6
+                span  display: inline; white-space: pre; color: #0c969b
+                span  display: inline; white-space: pre; color: #000000
+                span  display: inline; white-space: pre; color: #000000
+                span  display: inline; white-space: pre; color: #000000
+                span  display: inline; white-space: pre; color: #000000
+                span  display: inline; white-space: pre; color: #994cc3
+                span  display: inline; white-space: pre; color: #000000
+                span  display: inline; white-space: pre; color: #000000
+                span  display: inline; white-space: pre; color: #0c969b
+                span  display: inline; white-space: pre; color: #000000
+                span  display: inline; white-space: pre; color: #000000
+              span  display: inline; white-space: pre; color: #000000
+                span  display: inline; white-space: pre; color: #989fb1
+                span  display: inline; white-space: pre; color: #939dbb
+              span  display: inline; white-space: pre; color: #000000
+                span  display: inline; white-space: pre; color: #994cc3
+                span  display: inline; white-space: pre; color: #000000
+                span  display: inline; white-space: pre; color: #000000
+                span  display: inline; white-space: pre; color: #4876d6
+                span  display: inline; white-space: pre; color: #000000
+                span  display: inline; white-space: pre; color: #994cc3
+                span  display: inline; white-space: pre; color: #4876d6
+                span  display: inline; white-space: pre; color: #000000
+              span  display: inline; white-space: pre; color: #000000
+                span  display: inline; white-space: pre; color: #4876d6
+              span  display: inline; white-space: pre; color: #000000
+                span  display: inline; white-space: pre; color: #000000
+          p  display: block; color: #000000; margin: 0px 0px 40px 0px
+            a  display: inline; color: #000000; text-decoration-line: underline
+              code  display: inline; white-space: nowrap; color: #000000; background-color: #2a34390d; margin: 0px 3.2px 0px 3.2px; padding: 3.2px 8px 3.2px 8px
+            code  display: inline; white-space: nowrap; color: #000000; background-color: #2a34390d; margin: 0px 3.2px 0px 3.2px; padding: 3.2px 8px 3.2px 8px
+            code  display: inline; white-space: nowrap; color: #000000; background-color: #2a34390d; margin: 0px 3.2px 0px 3.2px; padding: 3.2px 8px 3.2px 8px
+            code  display: inline; white-space: nowrap; color: #000000; background-color: #2a34390d; margin: 0px 3.2px 0px 3.2px; padding: 3.2px 8px 3.2px 8px
+            a  display: inline; color: #000000; text-decoration-line: underline
+          p  display: block; color: #000000; margin: 0px 0px 40px 0px
+            code  display: inline; white-space: nowrap; color: #000000; background-color: #2a34390d; margin: 0px 3.2px 0px 3.2px; padding: 3.2px 8px 3.2px 8px
+            code  display: inline; white-space: nowrap; color: #000000; background-color: #2a34390d; margin: 0px 3.2px 0px 3.2px; padding: 3.2px 8px 3.2px 8px
+            code  display: inline; white-space: nowrap; color: #000000; background-color: #2a34390d; margin: 0px 3.2px 0px 3.2px; padding: 3.2px 8px 3.2px 8px
+            strong  display: inline; color: #000000; font-weight: 700
+            a  display: inline; color: #000000; text-decoration-line: underline
+          p  display: block; color: #000000; margin: 0px 0px 40px 0px
+          h3#allocator-api  display: block; color: #000000; font-weight: 800; margin: 0px 0px 32px 0px
+            a  display: inline; color: #000000; font-weight: 800; text-decoration-line: underline
+            code  display: inline; white-space: nowrap; color: #000000; background-color: #2a34390d; font-weight: 800; margin: 0px 3.2px 0px 3.2px; padding: 3.2px 8px 3.2px 8px
+          p  display: block; color: #000000; margin: 0px 0px 40px 0px
+            a  display: inline; color: #000000; text-decoration-line: underline
+              code  display: inline; white-space: nowrap; color: #000000; background-color: #2a34390d; margin: 0px 3.2px 0px 3.2px; padding: 3.2px 8px 3.2px 8px
+            code  display: inline; white-space: nowrap; color: #000000; background-color: #2a34390d; margin: 0px 3.2px 0px 3.2px; padding: 3.2px 8px 3.2px 8px
+            code  display: inline; white-space: nowrap; color: #000000; background-color: #2a34390d; margin: 0px 3.2px 0px 3.2px; padding: 3.2px 8px 3.2px 8px
+            a  display: inline; color: #000000; text-decoration-line: underline
+              code  display: inline; white-space: nowrap; color: #000000; background-color: #2a34390d; margin: 0px 3.2px 0px 3.2px; padding: 3.2px 8px 3.2px 8px
+          p  display: block; color: #000000; margin: 0px 0px 40px 0px
+            a  display: inline; color: #000000; text-decoration-line: underline
+          h3#dropguard-run-a-closure-on-every-exit-path  display: block; color: #000000; font-weight: 800; margin: 0px 0px 32px 0px
+            a  display: inline; color: #000000; font-weight: 800; text-decoration-line: underline
+            code  display: inline; white-space: nowrap; color: #000000; background-color: #2a34390d; font-weight: 800; margin: 0px 3.2px 0px 3.2px; padding: 3.2px 8px 3.2px 8px
+          p  display: block; color: #000000; margin: 0px 0px 40px 0px
+            code  display: inline; white-space: nowrap; color: #000000; background-color: #2a34390d; margin: 0px 3.2px 0px 3.2px; padding: 3.2px 8px 3.2px 8px
+            code  display: inline; white-space: nowrap; color: #000000; background-color: #2a34390d; margin: 0px 3.2px 0px 3.2px; padding: 3.2px 8px 3.2px 8px
+            code  display: inline; white-space: nowrap; color: #000000; background-color: #2a34390d; margin: 0px 3.2px 0px 3.2px; padding: 3.2px 8px 3.2px 8px
+            code  display: inline; white-space: nowrap; color: #000000; background-color: #2a34390d; margin: 0px 3.2px 0px 3.2px; padding: 3.2px 8px 3.2px 8px
+            a  display: inline; color: #000000; text-decoration-line: underline
+          p  display: block; color: #000000; margin: 0px 0px 40px 0px
+            code  display: inline; white-space: nowrap; color: #000000; background-color: #2a34390d; margin: 0px 3.2px 0px 3.2px; padding: 3.2px 8px 3.2px 8px
+            code  display: inline; white-space: nowrap; color: #000000; background-color: #2a34390d; margin: 0px 3.2px 0px 3.2px; padding: 3.2px 8px 3.2px 8px
+          p  display: block; color: #000000; margin: 0px 0px 40px 0px
+            code  display: inline; white-space: nowrap; color: #000000; background-color: #2a34390d; margin: 0px 3.2px 0px 3.2px; padding: 3.2px 8px 3.2px 8px
+            code  display: inline; white-space: nowrap; color: #000000; background-color: #2a34390d; margin: 0px 3.2px 0px 3.2px; padding: 3.2px 8px 3.2px 8px
+            code  display: inline; white-space: nowrap; color: #000000; background-color: #2a34390d; margin: 0px 3.2px 0px 3.2px; padding: 3.2px 8px 3.2px 8px
+          p  display: block; color: #000000; margin: 0px 0px 40px 0px
+            code  display: inline; white-space: nowrap; color: #000000; background-color: #2a34390d; margin: 0px 3.2px 0px 3.2px; padding: 3.2px 8px 3.2px 8px
+            code  display: inline; white-space: nowrap; color: #000000; background-color: #2a34390d; margin: 0px 3.2px 0px 3.2px; padding: 3.2px 8px 3.2px 8px
+            sup#fr-not_a_method-1  display: inline; color: #000000
+              a  display: inline; color: #000000; text-decoration-line: underline
+          pre  display: block; white-space: pre; color: #403f53; background-color: #fbfbfb; margin: 16px 0px 40px 0px
+            code  display: block; white-space: pre; color: #000000; background-color: #2a34390d; margin: 0px 3.2px 0px 3.2px; padding: 16px 24px 16px 24px
+              span  display: inline; white-space: pre; color: #000000
+                span  display: inline; white-space: pre; color: #994cc3
+                span  display: inline; white-space: pre; color: #000000
+                span  display: inline; white-space: pre; color: #0c969b
+                span  display: inline; white-space: pre; color: #000000
+                span  display: inline; white-space: pre; color: #0c969b
+                span  display: inline; white-space: pre; color: #000000
+                span  display: inline; white-space: pre; color: #000000
+              span  display: inline; white-space: pre; color: #000000
+                span  display: inline; white-space: pre; color: #994cc3
+                span  display: inline; white-space: pre; color: #000000
+                span  display: inline; white-space: pre; color: #0c969b
+                span  display: inline; white-space: pre; color: #000000
+                span  display: inline; white-space: pre; color: #0c969b
+                span  display: inline; white-space: pre; color: #000000
+                span  display: inline; white-space: pre; color: #000000
+              span  display: inline; white-space: pre; color: #000000
+              span  display: inline; white-space: pre; color: #000000
+                span  display: inline; white-space: pre; color: #989fb1
+                span  display: inline; white-space: pre; color: #989fb1
+              span  display: inline; white-space: pre; color: #000000
+                span  display: inline; white-space: pre; color: #989fb1
+                span  display: inline; white-space: pre; color: #989fb1
+              span  display: inline; white-space: pre; color: #000000
+                span  display: inline; white-space: pre; color: #994cc3
+                span  display: inline; white-space: pre; color: #4876d6
+                span  display: inline; white-space: pre; color: #000000
+                span  display: inline; white-space: pre; color: #4876d6
+                span  display: inline; white-space: pre; color: #0c969b
+                span  display: inline; white-space: pre; color: #0c969b
+                span  display: inline; white-space: pre; color: #994cc3
+                span  display: inline; white-space: pre; color: #000000
+                span  display: inline; white-space: pre; color: #000000
+                span  display: inline; white-space: pre; color: #000000
+                span  display: inline; white-space: pre; color: #000000
+                span  display: inline; white-space: pre; color: #000000
+                span  display: inline; white-space: pre; color: #4876d6
+                span  display: inline; white-space: pre; color: #0c969b
+                span  display: inline; white-space: pre; color: #0c969b
+                span  display: inline; white-space: pre; color: #000000
+                span  display: inline; white-space: pre; color: #0c969b
+                span  display: inline; white-space: pre; color: #000000
+                span  display: inline; white-space: pre; color: #000000
+                span  display: inline; white-space: pre; color: #000000
+                span  display: inline; white-space: pre; color: #0c969b
+                span  display: inline; white-space: pre; color: #000000
+                span  display: inline; white-space: pre; color: #000000
+                span  display: inline; white-space: pre; color: #000000
+                span  display: inline; white-space: pre; color: #000000
+                span  display: inline; white-space: pre; color: #000000
+                span  display: inline; white-space: pre; color: #000000
+                span  display: inline; white-space: pre; color: #000000
+                span  display: inline; white-space: pre; color: #000000
+              span  display: inline; white-space: pre; color: #000000
+                span  display: inline; white-space: pre; color: #994cc3
+                span  display: inline; white-space: pre; color: #4876d6
+                span  display: inline; white-space: pre; color: #994cc3
+                span  display: inline; white-space: pre; color: #4876d6
+                span  display: inline; white-space: pre; color: #0c969b
+                span  display: inline; white-space: pre; color: #4876d6
+                span  display: inline; white-space: pre; color: #000000
+                span  display: inline; white-space: pre; color: #000000
+                span  display: inline; white-space: pre; color: #000000
+              span  display: inline; white-space: pre; color: #000000
+                span  display: inline; white-space: pre; color: #994cc3
+                span  display: inline; white-space: pre; color: #994cc3
+                span  display: inline; white-space: pre; color: #4876d6
+                span  display: inline; white-space: pre; color: #994cc3
+                span  display: inline; white-space: pre; color: #000000
+                span  display: inline; white-space: pre; color: #0c969b
+                span  display: inline; white-space: pre; color: #4876d6
+                span  display: inline; white-space: pre; color: #000000
+                span  display: inline; white-space: pre; color: #4876d6
+                span  display: inline; white-space: pre; color: #000000
+                span  display: inline; white-space: pre; color: #994cc3
+                span  display: inline; white-space: pre; color: #994cc3
+                span  display: inline; white-space: pre; color: #4876d6
+                span  display: inline; white-space: pre; color: #994cc3
+                span  display: inline; white-space: pre; color: #000000
+              span  display: inline; white-space: pre; color: #000000
+                span  display: inline; white-space: pre; color: #4876d6
+                span  display: inline; white-space: pre; color: #0c969b
+                span  display: inline; white-space: pre; color: #4876d6
+                span  display: inline; white-space: pre; color: #000000
+                span  display: inline; white-space: pre; color: #4876d6
+                span  display: inline; white-space: pre; color: #000000
+                span  display: inline; white-space: pre; color: #000000
+                span  display: inline; white-space: pre; color: #989fb1
+                span  display: inline; white-space: pre; color: #939dbb
+              span  display: inline; white-space: pre; color: #000000
+                span  display: inline; white-space: pre; color: #000000
+                span  display: inline; white-space: pre; color: #000000
+                span  display: inline; white-space: pre; color: #000000
+              span  display: inline; white-space: pre; color: #000000
+              span  display: inline; white-space: pre; color: #000000
+                span  display: inline; white-space: pre; color: #994cc3
+                span  display: inline; white-space: pre; color: #4876d6
+                span  display: inline; white-space: pre; color: #994cc3
+                span  display: inline; white-space: pre; color: #4876d6
+                span  display: inline; white-space: pre; color: #000000
+              span  display: inline; white-space: pre; color: #000000
+                span  display: inline; white-space: pre; color: #4876d6
+                span  display: inline; white-space: pre; color: #0c969b
+                span  display: inline; white-space: pre; color: #4876d6
+                span  display: inline; white-space: pre; color: #000000
+                span  display: inline; white-space: pre; color: #4876d6
+                span  display: inline; white-space: pre; color: #0c969b
+                span  display: inline; white-space: pre; color: #4876d6
+                span  display: inline; white-space: pre; color: #000000
+                span  display: inline; white-space: pre; color: #000000
+                span  display: inline; white-space: pre; color: #0c969b
+                span  display: inline; white-space: pre; color: #000000
+                span  display: inline; white-space: pre; color: #000000
+                span  display: inline; white-space: pre; color: #989fb1
+                span  display: inline; white-space: pre; color: #939dbb
+              span  display: inline; white-space: pre; color: #000000
+                span  display: inline; white-space: pre; color: #000000
+              span  display: inline; white-space: pre; color: #000000
+              span  display: inline; white-space: pre; color: #000000
+                span  display: inline; white-space: pre; color: #000000
+                span  display: inline; white-space: pre; color: #0c969b
+                span  display: inline; white-space: pre; color: #4876d6
+                span  display: inline; white-space: pre; color: #000000
+                span  display: inline; white-space: pre; color: #4876d6
+                span  display: inline; white-space: pre; color: #000000
+                span  display: inline; white-space: pre; color: #000000
+                span  display: inline; white-space: pre; color: #989fb1
+                span  display: inline; white-space: pre; color: #939dbb
+              span  display: inline; white-space: pre; color: #000000
+                span  display: inline; white-space: pre; color: #000000
+                span  display: inline; white-space: pre; color: #000000
+                span  display: inline; white-space: pre; color: #000000
+                span  display: inline; white-space: pre; color: #000000
+                span  display: inline; white-space: pre; color: #000000
+              span  display: inline; white-space: pre; color: #000000
+                span  display: inline; white-space: pre; color: #000000
+          h3#conjuring-zero-sized-types  display: block; color: #000000; font-weight: 800; margin: 0px 0px 32px 0px
+            a  display: inline; color: #000000; font-weight: 800; text-decoration-line: underline
+          p  display: block; color: #000000; margin: 0px 0px 40px 0px
+            a  display: inline; color: #000000; text-decoration-line: underline
+          p  display: block; color: #000000; margin: 0px 0px 40px 0px
+            a  display: inline; color: #000000; text-decoration-line: underline
+              code  display: inline; white-space: nowrap; color: #000000; background-color: #2a34390d; margin: 0px 3.2px 0px 3.2px; padding: 3.2px 8px 3.2px 8px
+          p  display: block; color: #000000; margin: 0px 0px 40px 0px
+            code  display: inline; white-space: nowrap; color: #000000; background-color: #2a34390d; margin: 0px 3.2px 0px 3.2px; padding: 3.2px 8px 3.2px 8px
+            code  display: inline; white-space: nowrap; color: #000000; background-color: #2a34390d; margin: 0px 3.2px 0px 3.2px; padding: 3.2px 8px 3.2px 8px
+          p  display: block; color: #000000; margin: 0px 0px 40px 0px
+            a  display: inline; color: #000000; text-decoration-line: underline
+              code  display: inline; white-space: nowrap; color: #000000; background-color: #2a34390d; margin: 0px 3.2px 0px 3.2px; padding: 3.2px 8px 3.2px 8px
+          h3#reporting-unused-dependencies-in-cargo  display: block; color: #000000; font-weight: 800; margin: 0px 0px 32px 0px
+            a  display: inline; color: #000000; font-weight: 800; text-decoration-line: underline
+          p  display: block; color: #000000; margin: 0px 0px 40px 0px
+            code  display: inline; white-space: nowrap; color: #000000; background-color: #2a34390d; margin: 0px 3.2px 0px 3.2px; padding: 3.2px 8px 3.2px 8px
+            code  display: inline; white-space: nowrap; color: #000000; background-color: #2a34390d; margin: 0px 3.2px 0px 3.2px; padding: 3.2px 8px 3.2px 8px
+            code  display: inline; white-space: nowrap; color: #000000; background-color: #2a34390d; margin: 0px 3.2px 0px 3.2px; padding: 3.2px 8px 3.2px 8px
+          p  display: block; color: #000000; margin: 0px 0px 40px 0px
+          pre  display: block; white-space: pre; color: #403f53; background-color: #fbfbfb; margin: 16px 0px 40px 0px
+            code  display: block; white-space: pre; color: #000000; background-color: #2a34390d; margin: 0px 3.2px 0px 3.2px; padding: 16px 24px 16px 24px
+              span  display: inline; white-space: pre; color: #000000
+                span  display: inline; white-space: pre; color: #000000
+              span  display: inline; white-space: pre; color: #000000
+                span  display: inline; white-space: pre; color: #000000
+              span  display: inline; white-space: pre; color: #000000
+                span  display: inline; white-space: pre; color: #000000
+              span  display: inline; white-space: pre; color: #000000
+                span  display: inline; white-space: pre; color: #000000
+              span  display: inline; white-space: pre; color: #000000
+                span  display: inline; white-space: pre; color: #000000
+              span  display: inline; white-space: pre; color: #000000
+                span  display: inline; white-space: pre; color: #000000
+              span  display: inline; white-space: pre; color: #000000
+                span  display: inline; white-space: pre; color: #000000
+              span  display: inline; white-space: pre; color: #000000
+                span  display: inline; white-space: pre; color: #000000
+          p  display: block; color: #000000; margin: 0px 0px 40px 0px
+            code  display: inline; white-space: nowrap; color: #000000; background-color: #2a34390d; margin: 0px 3.2px 0px 3.2px; padding: 3.2px 8px 3.2px 8px
+            code  display: inline; white-space: nowrap; color: #000000; background-color: #2a34390d; margin: 0px 3.2px 0px 3.2px; padding: 3.2px 8px 3.2px 8px
+            code  display: inline; white-space: nowrap; color: #000000; background-color: #2a34390d; margin: 0px 3.2px 0px 3.2px; padding: 3.2px 8px 3.2px 8px
+            code  display: inline; white-space: nowrap; color: #000000; background-color: #2a34390d; margin: 0px 3.2px 0px 3.2px; padding: 3.2px 8px 3.2px 8px
+          p  display: block; color: #000000; margin: 0px 0px 40px 0px
+            code  display: inline; white-space: nowrap; color: #000000; background-color: #2a34390d; margin: 0px 3.2px 0px 3.2px; padding: 3.2px 8px 3.2px 8px
+            code  display: inline; white-space: nowrap; color: #000000; background-color: #2a34390d; margin: 0px 3.2px 0px 3.2px; padding: 3.2px 8px 3.2px 8px
+            a  display: inline; color: #000000; text-decoration-line: underline
+            a  display: inline; color: #000000; text-decoration-line: underline
+          h3#reducing-cargo-cache-collisions  display: block; color: #000000; font-weight: 800; margin: 0px 0px 32px 0px
+            a  display: inline; color: #000000; font-weight: 800; text-decoration-line: underline
+          p  display: block; color: #000000; margin: 0px 0px 40px 0px
+            code  display: inline; white-space: nowrap; color: #000000; background-color: #2a34390d; margin: 0px 3.2px 0px 3.2px; padding: 3.2px 8px 3.2px 8px
+            code  display: inline; white-space: nowrap; color: #000000; background-color: #2a34390d; margin: 0px 3.2px 0px 3.2px; padding: 3.2px 8px 3.2px 8px
+            code  display: inline; white-space: nowrap; color: #000000; background-color: #2a34390d; margin: 0px 3.2px 0px 3.2px; padding: 3.2px 8px 3.2px 8px
+            code  display: inline; white-space: nowrap; color: #000000; background-color: #2a34390d; margin: 0px 3.2px 0px 3.2px; padding: 3.2px 8px 3.2px 8px
+            code  display: inline; white-space: nowrap; color: #000000; background-color: #2a34390d; margin: 0px 3.2px 0px 3.2px; padding: 3.2px 8px 3.2px 8px
+          p  display: block; color: #000000; margin: 0px 0px 40px 0px
+            code  display: inline; white-space: nowrap; color: #000000; background-color: #2a34390d; margin: 0px 3.2px 0px 3.2px; padding: 3.2px 8px 3.2px 8px
+          p  display: block; color: #000000; margin: 0px 0px 40px 0px
+            a  display: inline; color: #000000; text-decoration-line: underline
+            a  display: inline; color: #000000; text-decoration-line: underline
+          p  display: block; color: #000000; margin: 0px 0px 40px 0px
+            a  display: inline; color: #000000; text-decoration-line: underline
+            a  display: inline; color: #000000; text-decoration-line: underline
+          h3#cargo-min-publish-age-a-k-a-dependency-cooldowns  display: block; color: #000000; font-weight: 800; margin: 0px 0px 32px 0px
+            a  display: inline; color: #000000; font-weight: 800; text-decoration-line: underline
+          p  display: block; color: #000000; margin: 0px 0px 40px 0px
+          p  display: block; color: #000000; margin: 0px 0px 40px 0px
+            a  display: inline; color: #000000; text-decoration-line: underline
+              code  display: inline; white-space: nowrap; color: #000000; background-color: #2a34390d; margin: 0px 3.2px 0px 3.2px; padding: 3.2px 8px 3.2px 8px
+          pre  display: block; white-space: pre; color: #403f53; background-color: #fbfbfb; margin: 16px 0px 40px 0px
+            code  display: block; white-space: pre; color: #000000; background-color: #2a34390d; margin: 0px 3.2px 0px 3.2px; padding: 16px 24px 16px 24px
+              span  display: inline; white-space: pre; color: #000000
+                span  display: inline; white-space: pre; color: #000000
+                span  display: inline; white-space: pre; color: #000000
+                span  display: inline; white-space: pre; color: #000000
+              span  display: inline; white-space: pre; color: #000000
+                span  display: inline; white-space: pre; color: #4876d6
+                span  display: inline; white-space: pre; color: #000000
+                span  display: inline; white-space: pre; color: #111111
+                span  display: inline; white-space: pre; color: #c96765
+                span  display: inline; white-space: pre; color: #111111
+          p  display: block; color: #000000; margin: 0px 0px 40px 0px
+          pre  display: block; white-space: pre; color: #403f53; background-color: #fbfbfb; margin: 16px 0px 40px 0px
+            code  display: block; white-space: pre; color: #000000; background-color: #2a34390d; margin: 0px 3.2px 0px 3.2px; padding: 16px 24px 16px 24px
+              span  display: inline; white-space: pre; color: #000000
+                span  display: inline; white-space: pre; color: #000000
+                span  display: inline; white-space: pre; color: #000000
+              span  display: inline; white-space: pre; color: #000000
+                span  display: inline; white-space: pre; color: #000000
+              span  display: inline; white-space: pre; color: #000000
+                span  display: inline; white-space: pre; color: #000000
+              span  display: inline; white-space: pre; color: #000000
+                span  display: inline; white-space: pre; color: #000000
+              span  display: inline; white-space: pre; color: #000000
+                span  display: inline; white-space: pre; color: #000000
+          p  display: block; color: #000000; margin: 0px 0px 40px 0px
+          pre  display: block; white-space: pre; color: #403f53; background-color: #fbfbfb; margin: 16px 0px 40px 0px
+            code  display: block; white-space: pre; color: #000000; background-color: #2a34390d; margin: 0px 3.2px 0px 3.2px; padding: 16px 24px 16px 24px
+              span  display: inline; white-space: pre; color: #000000
+                span  display: inline; white-space: pre; color: #000000
+                span  display: inline; white-space: pre; color: #4876d6
+                span  display: inline; white-space: pre; color: #994cc3
+                span  display: inline; white-space: pre; color: #4876d6
+                span  display: inline; white-space: pre; color: #4876d6
+                span  display: inline; white-space: pre; color: #4876d6
+                span  display: inline; white-space: pre; color: #4876d6
+                span  display: inline; white-space: pre; color: #4876d6
+                span  display: inline; white-space: pre; color: #4876d6
+                span  display: inline; white-space: pre; color: #4876d6
+                span  display: inline; white-space: pre; color: #4876d6
+                span  display: inline; white-space: pre; color: #4876d6
+                span  display: inline; white-space: pre; color: #4876d6
+                span  display: inline; white-space: pre; color: #aa0982
+              span  display: inline; white-space: pre; color: #000000
+                span  display: inline; white-space: pre; color: #000000
+              span  display: inline; white-space: pre; color: #000000
+                span  display: inline; white-space: pre; color: #000000
+          p  display: block; color: #000000; margin: 0px 0px 40px 0px
+            code  display: inline; white-space: nowrap; color: #000000; background-color: #2a34390d; margin: 0px 3.2px 0px 3.2px; padding: 3.2px 8px 3.2px 8px
+            code  display: inline; white-space: nowrap; color: #000000; background-color: #2a34390d; margin: 0px 3.2px 0px 3.2px; padding: 3.2px 8px 3.2px 8px
+          p  display: block; color: #000000; margin: 0px 0px 40px 0px
+          ul  display: block; color: #000000; margin: 0px 0px 40px 0px; padding: 0px 0px 0px 19.2px
+            li  display: list-item; color: #000000; margin: 0px 0px 16px 0px
+              p  display: block; color: #000000; margin: 0px 0px 40px 0px
+                code  display: inline; white-space: nowrap; color: #000000; background-color: #2a34390d; margin: 0px 3.2px 0px 3.2px; padding: 3.2px 8px 3.2px 8px
+            li  display: list-item; color: #000000; margin: 0px 0px 16px 0px
+              p  display: block; color: #000000; margin: 0px 0px 40px 0px
+                code  display: inline; white-space: nowrap; color: #000000; background-color: #2a34390d; margin: 0px 3.2px 0px 3.2px; padding: 3.2px 8px 3.2px 8px
+                code  display: inline; white-space: nowrap; color: #000000; background-color: #2a34390d; margin: 0px 3.2px 0px 3.2px; padding: 3.2px 8px 3.2px 8px
+            li  display: list-item; color: #000000; margin: 0px 0px 16px 0px
+              p  display: block; color: #000000; margin: 0px 0px 40px 0px
+          p  display: block; color: #000000; margin: 0px 0px 40px 0px
+            a  display: inline; color: #000000; text-decoration-line: underline
+          h3#stabilized-apis  display: block; color: #000000; font-weight: 800; margin: 0px 0px 32px 0px
+            a  display: inline; color: #000000; font-weight: 800; text-decoration-line: underline
+          ul  display: block; color: #000000; margin: 0px 0px 40px 0px; padding: 0px 0px 0px 19.2px
+            li  display: list-item; color: #000000; margin: 0px 0px 16px 0px
+              a  display: inline; color: #000000; text-decoration-line: underline
+                code  display: inline; white-space: nowrap; color: #000000; background-color: #2a34390d; margin: 0px 3.2px 0px 3.2px; padding: 3.2px 8px 3.2px 8px
+            li  display: list-item; color: #000000; margin: 0px 0px 16px 0px
+              a  display: inline; color: #000000; text-decoration-line: underline
+                code  display: inline; white-space: nowrap; color: #000000; background-color: #2a34390d; margin: 0px 3.2px 0px 3.2px; padding: 3.2px 8px 3.2px 8px
+            li  display: list-item; color: #000000; margin: 0px 0px 16px 0px
+              a  display: inline; color: #000000; text-decoration-line: underline
+                code  display: inline; white-space: nowrap; color: #000000; background-color: #2a34390d; margin: 0px 3.2px 0px 3.2px; padding: 3.2px 8px 3.2px 8px
+            li  display: list-item; color: #000000; margin: 0px 0px 16px 0px
+              a  display: inline; color: #000000; text-decoration-line: underline
+                code  display: inline; white-space: nowrap; color: #000000; background-color: #2a34390d; margin: 0px 3.2px 0px 3.2px; padding: 3.2px 8px 3.2px 8px
+            li  display: list-item; color: #000000; margin: 0px 0px 16px 0px
+              a  display: inline; color: #000000; text-decoration-line: underline
+                code  display: inline; white-space: nowrap; color: #000000; background-color: #2a34390d; margin: 0px 3.2px 0px 3.2px; padding: 3.2px 8px 3.2px 8px
+            li  display: list-item; color: #000000; margin: 0px 0px 16px 0px
+              a  display: inline; color: #000000; text-decoration-line: underline
+                code  display: inline; white-space: nowrap; color: #000000; background-color: #2a34390d; margin: 0px 3.2px 0px 3.2px; padding: 3.2px 8px 3.2px 8px
+            li  display: list-item; color: #000000; margin: 0px 0px 16px 0px
+              a  display: inline; color: #000000; text-decoration-line: underline
+                code  display: inline; white-space: nowrap; color: #000000; background-color: #2a34390d; margin: 0px 3.2px 0px 3.2px; padding: 3.2px 8px 3.2px 8px
+            li  display: list-item; color: #000000; margin: 0px 0px 16px 0px
+              a  display: inline; color: #000000; text-decoration-line: underline
+                code  display: inline; white-space: nowrap; color: #000000; background-color: #2a34390d; margin: 0px 3.2px 0px 3.2px; padding: 3.2px 8px 3.2px 8px
+            li  display: list-item; color: #000000; margin: 0px 0px 16px 0px
+              a  display: inline; color: #000000; text-decoration-line: underline
+                code  display: inline; white-space: nowrap; color: #000000; background-color: #2a34390d; margin: 0px 3.2px 0px 3.2px; padding: 3.2px 8px 3.2px 8px
+            li  display: list-item; color: #000000; margin: 0px 0px 16px 0px
+              a  display: inline; color: #000000; text-decoration-line: underline
+                code  display: inline; white-space: nowrap; color: #000000; background-color: #2a34390d; margin: 0px 3.2px 0px 3.2px; padding: 3.2px 8px 3.2px 8px
+            li  display: list-item; color: #000000; margin: 0px 0px 16px 0px
+              a  display: inline; color: #000000; text-decoration-line: underline
+                code  display: inline; white-space: nowrap; color: #000000; background-color: #2a34390d; margin: 0px 3.2px 0px 3.2px; padding: 3.2px 8px 3.2px 8px
+            li  display: list-item; color: #000000; margin: 0px 0px 16px 0px
+              a  display: inline; color: #000000; text-decoration-line: underline
+                code  display: inline; white-space: nowrap; color: #000000; background-color: #2a34390d; margin: 0px 3.2px 0px 3.2px; padding: 3.2px 8px 3.2px 8px
+            li  display: list-item; color: #000000; margin: 0px 0px 16px 0px
+              a  display: inline; color: #000000; text-decoration-line: underline
+                code  display: inline; white-space: nowrap; color: #000000; background-color: #2a34390d; margin: 0px 3.2px 0px 3.2px; padding: 3.2px 8px 3.2px 8px
+            li  display: list-item; color: #000000; margin: 0px 0px 16px 0px
+              a  display: inline; color: #000000; text-decoration-line: underline
+                code  display: inline; white-space: nowrap; color: #000000; background-color: #2a34390d; margin: 0px 3.2px 0px 3.2px; padding: 3.2px 8px 3.2px 8px
+            li  display: list-item; color: #000000; margin: 0px 0px 16px 0px
+              a  display: inline; color: #000000; text-decoration-line: underline
+                code  display: inline; white-space: nowrap; color: #000000; background-color: #2a34390d; margin: 0px 3.2px 0px 3.2px; padding: 3.2px 8px 3.2px 8px
+            li  display: list-item; color: #000000; margin: 0px 0px 16px 0px
+              a  display: inline; color: #000000; text-decoration-line: underline
+                code  display: inline; white-space: nowrap; color: #000000; background-color: #2a34390d; margin: 0px 3.2px 0px 3.2px; padding: 3.2px 8px 3.2px 8px
+            li  display: list-item; color: #000000; margin: 0px 0px 16px 0px
+              a  display: inline; color: #000000; text-decoration-line: underline
+                code  display: inline; white-space: nowrap; color: #000000; background-color: #2a34390d; margin: 0px 3.2px 0px 3.2px; padding: 3.2px 8px 3.2px 8px
+            li  display: list-item; color: #000000; margin: 0px 0px 16px 0px
+              a  display: inline; color: #000000; text-decoration-line: underline
+                code  display: inline; white-space: nowrap; color: #000000; background-color: #2a34390d; margin: 0px 3.2px 0px 3.2px; padding: 3.2px 8px 3.2px 8px
+            li  display: list-item; color: #000000; margin: 0px 0px 16px 0px
+              a  display: inline; color: #000000; text-decoration-line: underline
+                code  display: inline; white-space: nowrap; color: #000000; background-color: #2a34390d; margin: 0px 3.2px 0px 3.2px; padding: 3.2px 8px 3.2px 8px
+            li  display: list-item; color: #000000; margin: 0px 0px 16px 0px
+              a  display: inline; color: #000000; text-decoration-line: underline
+                code  display: inline; white-space: nowrap; color: #000000; background-color: #2a34390d; margin: 0px 3.2px 0px 3.2px; padding: 3.2px 8px 3.2px 8px
+            li  display: list-item; color: #000000; margin: 0px 0px 16px 0px
+              a  display: inline; color: #000000; text-decoration-line: underline
+                code  display: inline; white-space: nowrap; color: #000000; background-color: #2a34390d; margin: 0px 3.2px 0px 3.2px; padding: 3.2px 8px 3.2px 8px
+            li  display: list-item; color: #000000; margin: 0px 0px 16px 0px
+              a  display: inline; color: #000000; text-decoration-line: underline
+                code  display: inline; white-space: nowrap; color: #000000; background-color: #2a34390d; margin: 0px 3.2px 0px 3.2px; padding: 3.2px 8px 3.2px 8px
+            li  display: list-item; color: #000000; margin: 0px 0px 16px 0px
+              a  display: inline; color: #000000; text-decoration-line: underline
+                code  display: inline; white-space: nowrap; color: #000000; background-color: #2a34390d; margin: 0px 3.2px 0px 3.2px; padding: 3.2px 8px 3.2px 8px
+            li  display: list-item; color: #000000; margin: 0px 0px 16px 0px
+              a  display: inline; color: #000000; text-decoration-line: underline
+                code  display: inline; white-space: nowrap; color: #000000; background-color: #2a34390d; margin: 0px 3.2px 0px 3.2px; padding: 3.2px 8px 3.2px 8px
+            li  display: list-item; color: #000000; margin: 0px 0px 16px 0px
+              a  display: inline; color: #000000; text-decoration-line: underline
+                code  display: inline; white-space: nowrap; color: #000000; background-color: #2a34390d; margin: 0px 3.2px 0px 3.2px; padding: 3.2px 8px 3.2px 8px
+            li  display: list-item; color: #000000; margin: 0px 0px 16px 0px
+              a  display: inline; color: #000000; text-decoration-line: underline
+                code  display: inline; white-space: nowrap; color: #000000; background-color: #2a34390d; margin: 0px 3.2px 0px 3.2px; padding: 3.2px 8px 3.2px 8px
+            li  display: list-item; color: #000000; margin: 0px 0px 16px 0px
+              a  display: inline; color: #000000; text-decoration-line: underline
+                code  display: inline; white-space: nowrap; color: #000000; background-color: #2a34390d; margin: 0px 3.2px 0px 3.2px; padding: 3.2px 8px 3.2px 8px
+            li  display: list-item; color: #000000; margin: 0px 0px 16px 0px
+              a  display: inline; color: #000000; text-decoration-line: underline
+                code  display: inline; white-space: nowrap; color: #000000; background-color: #2a34390d; margin: 0px 3.2px 0px 3.2px; padding: 3.2px 8px 3.2px 8px
+            li  display: list-item; color: #000000; margin: 0px 0px 16px 0px
+              a  display: inline; color: #000000; text-decoration-line: underline
+                code  display: inline; white-space: nowrap; color: #000000; background-color: #2a34390d; margin: 0px 3.2px 0px 3.2px; padding: 3.2px 8px 3.2px 8px
+            li  display: list-item; color: #000000; margin: 0px 0px 16px 0px
+              a  display: inline; color: #000000; text-decoration-line: underline
+                code  display: inline; white-space: nowrap; color: #000000; background-color: #2a34390d; margin: 0px 3.2px 0px 3.2px; padding: 3.2px 8px 3.2px 8px
+            li  display: list-item; color: #000000; margin: 0px 0px 16px 0px
+              a  display: inline; color: #000000; text-decoration-line: underline
+                code  display: inline; white-space: nowrap; color: #000000; background-color: #2a34390d; margin: 0px 3.2px 0px 3.2px; padding: 3.2px 8px 3.2px 8px
+            li  display: list-item; color: #000000; margin: 0px 0px 16px 0px
+              a  display: inline; color: #000000; text-decoration-line: underline
+                code  display: inline; white-space: nowrap; color: #000000; background-color: #2a34390d; margin: 0px 3.2px 0px 3.2px; padding: 3.2px 8px 3.2px 8px
+            li  display: list-item; color: #000000; margin: 0px 0px 16px 0px
+              a  display: inline; color: #000000; text-decoration-line: underline
+                code  display: inline; white-space: nowrap; color: #000000; background-color: #2a34390d; margin: 0px 3.2px 0px 3.2px; padding: 3.2px 8px 3.2px 8px
+            li  display: list-item; color: #000000; margin: 0px 0px 16px 0px
+              a  display: inline; color: #000000; text-decoration-line: underline
+                code  display: inline; white-space: nowrap; color: #000000; background-color: #2a34390d; margin: 0px 3.2px 0px 3.2px; padding: 3.2px 8px 3.2px 8px
+            li  display: list-item; color: #000000; margin: 0px 0px 16px 0px
+              a  display: inline; color: #000000; text-decoration-line: underline
+                code  display: inline; white-space: nowrap; color: #000000; background-color: #2a34390d; margin: 0px 3.2px 0px 3.2px; padding: 3.2px 8px 3.2px 8px
+            li  display: list-item; color: #000000; margin: 0px 0px 16px 0px
+              a  display: inline; color: #000000; text-decoration-line: underline
+                code  display: inline; white-space: nowrap; color: #000000; background-color: #2a34390d; margin: 0px 3.2px 0px 3.2px; padding: 3.2px 8px 3.2px 8px
+            li  display: list-item; color: #000000; margin: 0px 0px 16px 0px
+              a  display: inline; color: #000000; text-decoration-line: underline
+                code  display: inline; white-space: nowrap; color: #000000; background-color: #2a34390d; margin: 0px 3.2px 0px 3.2px; padding: 3.2px 8px 3.2px 8px
+            li  display: list-item; color: #000000; margin: 0px 0px 16px 0px
+              a  display: inline; color: #000000; text-decoration-line: underline
+                code  display: inline; white-space: nowrap; color: #000000; background-color: #2a34390d; margin: 0px 3.2px 0px 3.2px; padding: 3.2px 8px 3.2px 8px
+            li  display: list-item; color: #000000; margin: 0px 0px 16px 0px
+              a  display: inline; color: #000000; text-decoration-line: underline
+                code  display: inline; white-space: nowrap; color: #000000; background-color: #2a34390d; margin: 0px 3.2px 0px 3.2px; padding: 3.2px 8px 3.2px 8px
+            li  display: list-item; color: #000000; margin: 0px 0px 16px 0px
+              a  display: inline; color: #000000; text-decoration-line: underline
+                code  display: inline; white-space: nowrap; color: #000000; background-color: #2a34390d; margin: 0px 3.2px 0px 3.2px; padding: 3.2px 8px 3.2px 8px
+            li  display: list-item; color: #000000; margin: 0px 0px 16px 0px
+              a  display: inline; color: #000000; text-decoration-line: underline
+                code  display: inline; white-space: nowrap; color: #000000; background-color: #2a34390d; margin: 0px 3.2px 0px 3.2px; padding: 3.2px 8px 3.2px 8px
+            li  display: list-item; color: #000000; margin: 0px 0px 16px 0px
+              a  display: inline; color: #000000; text-decoration-line: underline
+                code  display: inline; white-space: nowrap; color: #000000; background-color: #2a34390d; margin: 0px 3.2px 0px 3.2px; padding: 3.2px 8px 3.2px 8px
+            li  display: list-item; color: #000000; margin: 0px 0px 16px 0px
+              a  display: inline; color: #000000; text-decoration-line: underline
+                code  display: inline; white-space: nowrap; color: #000000; background-color: #2a34390d; margin: 0px 3.2px 0px 3.2px; padding: 3.2px 8px 3.2px 8px
+            li  display: list-item; color: #000000; margin: 0px 0px 16px 0px
+              a  display: inline; color: #000000; text-decoration-line: underline
+                code  display: inline; white-space: nowrap; color: #000000; background-color: #2a34390d; margin: 0px 3.2px 0px 3.2px; padding: 3.2px 8px 3.2px 8px
+            li  display: list-item; color: #000000; margin: 0px 0px 16px 0px
+              a  display: inline; color: #000000; text-decoration-line: underline
+                code  display: inline; white-space: nowrap; color: #000000; background-color: #2a34390d; margin: 0px 3.2px 0px 3.2px; padding: 3.2px 8px 3.2px 8px
+            li  display: list-item; color: #000000; margin: 0px 0px 16px 0px
+              a  display: inline; color: #000000; text-decoration-line: underline
+                code  display: inline; white-space: nowrap; color: #000000; background-color: #2a34390d; margin: 0px 3.2px 0px 3.2px; padding: 3.2px 8px 3.2px 8px
+            li  display: list-item; color: #000000; margin: 0px 0px 16px 0px
+              a  display: inline; color: #000000; text-decoration-line: underline
+                code  display: inline; white-space: nowrap; color: #000000; background-color: #2a34390d; margin: 0px 3.2px 0px 3.2px; padding: 3.2px 8px 3.2px 8px
+          h3#other-changes  display: block; color: #000000; font-weight: 800; margin: 0px 0px 32px 0px
+            a  display: inline; color: #000000; font-weight: 800; text-decoration-line: underline
+          p  display: block; color: #000000; margin: 0px 0px 40px 0px
+            a  display: inline; color: #000000; text-decoration-line: underline
+            a  display: inline; color: #000000; text-decoration-line: underline
+            a  display: inline; color: #000000; text-decoration-line: underline
+          h2#contributors-to-1-100-0  display: inline-block; color: #000000; font-weight: 800; text-decoration-line: underline; margin: 0px 0px 32px 0px
+            a  display: inline; color: #000000; font-weight: 800; text-decoration-line: underline
+          p  display: block; color: #000000; margin: 0px 0px 40px 0px
+            a  display: inline; color: #000000; text-decoration-line: underline
+          section  display: block; color: #000000; padding: 30px 0px 60px 0px
+            ol  display: block; color: #000000; margin: 0px 0px 40px 0px; padding: 0px 0px 0px 19.2px
+              li#fn-not_a_method  display: list-item; color: #000000; margin: 0px 0px 16px 0px
+                p  display: block; color: #000000; margin: 0px 0px 40px 0px
+                  code  display: inline; white-space: nowrap; color: #000000; background-color: #2a34390d; margin: 0px 3.2px 0px 3.2px; padding: 3.2px 8px 3.2px 8px
+                  a  display: inline; color: #000000; text-decoration-line: underline
+    footer  display: block; color: #cccccc; background-color: #000000; padding: 30px 0px 30px 0px
+      div  display: block; color: #cccccc; margin: 0px auto 0px auto; padding: 0px 16px 0px 16px; width: 100%; max-width: 1024px
+        div  display: block; color: #cccccc
+          div#get-help  display: block; color: #cccccc; margin: 16px 0px 0px 0px; width: 30.666668%
+            h4  display: block; color: #cccccc; font-weight: 800; margin: 0px 0px 32px 0px
+            ul  display: block; color: #cccccc; margin: 0px 0px 40px 0px
+              li  display: list-item; color: #cccccc; margin: 0px 0px 16px 0px
+                a  display: inline; color: #ffc832
+              li  display: list-item; color: #cccccc; margin: 0px 0px 16px 0px
+                a  display: inline; color: #ffc832
+          div  display: block; color: #cccccc; margin: 16px 0px 0px 4%; width: 30.666668%
+            h4  display: block; color: #cccccc; font-weight: 800; margin: 0px 0px 32px 0px
+            ul  display: block; color: #cccccc; margin: 0px 0px 40px 0px
+              li  display: list-item; color: #cccccc; margin: 0px 0px 16px 0px
+                a  display: inline; color: #ffc832
+              li  display: list-item; color: #cccccc; margin: 0px 0px 16px 0px
+                a  display: inline; color: #ffc832
+              li  display: list-item; color: #cccccc; margin: 0px 0px 16px 0px
+                a  display: inline; color: #ffc832
+              li  display: list-item; color: #cccccc; margin: 0px 0px 16px 0px
+                a  display: inline; color: #ffc832
+              li  display: list-item; color: #cccccc; margin: 0px 0px 16px 0px
+                a  display: inline; color: #ffc832
+          div  display: block; color: #cccccc; margin: 16px 0px 0px 4%; width: 30.666668%
+            h4  display: block; color: #cccccc; font-weight: 800; margin: 0px 0px 32px 0px
+            div  display: flex; color: #cccccc
+              a  display: inline; color: #ffc832
+                img  display: inline; color: #ffc832; padding: 0px 10px 0px 10px; width: 40px; max-width: 100%
+              a  display: inline; color: #ffc832
+                img  display: inline; color: #ffc832; padding: 0px 10px 0px 10px; width: 40px; max-width: 100%
+              a  display: inline; color: #ffc832
+                img  display: inline; color: #ffc832; padding: 6px 10px 6px 10px; width: 40px; max-width: 100%
+              a  display: inline; color: #ffc832
+                img  display: inline; color: #ffc832; padding: 0px 10px 0px 10px; width: 40px; max-width: 100%
+              a  display: inline; color: #ffc832
+                img  display: inline; color: #ffc832; padding: 0px 10px 0px 10px; width: 40px; max-width: 100%
+            h4  display: block; color: #cccccc; font-weight: 800; margin: 32px 0px 16px 0px
+            ul  display: block; color: #cccccc; margin: 0px 0px 40px 0px
+              li  display: list-item; color: #cccccc; margin: 0px 0px 16px 0px
+                a  display: inline; color: #ffc832
+              li  display: list-item; color: #cccccc; margin: 0px 0px 16px 0px
+                a  display: inline; color: #ffc832
+        div  display: block; color: #cccccc; padding: 30px 0px 0px 0px; text-align: center
+          a  display: inline; color: #ffc832; text-align: center

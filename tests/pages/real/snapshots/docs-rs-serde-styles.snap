@@ -1,0 +1,297 @@
+---
+source: tests/pages.rs
+expression: styles
+input_file: tests/pages/real/docs-rs-serde.html
+---
+html  display: block
+  head  display: none
+    meta  display: none
+    meta  display: none
+    meta  display: none
+    meta  display: none
+    title  display: none
+    script  display: none
+    style  display: none
+    style  display: none
+    style  display: none
+    meta  display: none
+    script  display: none
+    script  display: none
+    script  display: none
+    noscript  display: inline
+      style  display: none
+    link  display: none
+    link  display: none
+    style  display: none
+    style  display: none
+    link  display: none
+    script  display: none
+  body  display: block; color: #000000; background-color: #ffffff
+    div  display: block; color: #777777; background-color: #ffffff
+      div  display: block; color: #777777
+        div  display: block; white-space: nowrap; color: #777777; width: 100%
+          form#nav-search-form  display: flex; white-space: nowrap; color: #777777; width: 100%
+            a  display: block; white-space: nowrap; color: #777777; padding: 6.4px 10px 6.4px 10px
+              span  display: inline; white-space: nowrap; color: #777777
+                span  display: inline-block; white-space: nowrap; color: #777777; font-weight: 900
+              span  display: none; white-space: nowrap; color: #777777
+            ul  display: inline-block; white-space: nowrap; color: #777777
+              script#crate-metadata  display: none; white-space: nowrap; color: #777777
+              li  display: inline-block; white-space: nowrap; color: #777777
+                a  display: block; white-space: nowrap; color: #777777; background-color: #ffffff; padding: 6.4px 10px 6.4px 10px; max-width: 200px
+                  span  display: inline-block; white-space: nowrap; color: #777777; font-weight: 900
+                  span  display: none; white-space: nowrap; color: #777777
+                div#crate-details-menu  display: none; white-space: nowrap; color: #777777; background-color: #ffffff; width: 350px
+                  span  display: inline-block; white-space: nowrap; color: #777777
+                    span  display: inline-block; white-space: nowrap; color: #777777; font-weight: 900
+              li  display: inline-block; white-space: nowrap; color: #777777
+                a  display: block; white-space: nowrap; color: #777777; background-color: #ffffff; padding: 6.4px 10px 6.4px 10px
+                  span  display: inline-block; white-space: nowrap; color: #777777; font-weight: 900
+                  span  display: none; white-space: nowrap; color: #777777
+                ul#platforms  display: none; white-space: nowrap; color: #777777; background-color: #ffffff
+                  li  display: block; white-space: nowrap; color: #777777
+                    a  display: block; white-space: nowrap; color: #777777; padding: 6.4px 10px 6.4px 10px
+              li  display: inline-block; white-space: nowrap; color: #777777
+                a  display: block; white-space: nowrap; color: #777777; padding: 6.4px 10px 6.4px 10px
+                  span  display: inline-block; white-space: nowrap; color: #777777; font-weight: 900
+                  span  display: none; white-space: nowrap; color: #777777
+              li#crate-warnings  display: none; white-space: nowrap; color: #777777
+            div  display: block; white-space: nowrap; color: #777777
+            div#abnormalities  display: none; white-space: nowrap; color: #777777
+            ul  display: inline-block; white-space: nowrap; color: #777777
+              li  display: inline-block; white-space: nowrap; color: #777777
+                a  display: block; white-space: nowrap; color: #777777; background-color: #ffffff; padding: 6.4px 10px 6.4px 10px
+                ul  display: none; white-space: nowrap; color: #777777; background-color: #ffffff
+                  li  display: block; white-space: nowrap; color: #777777
+                    a  display: block; white-space: nowrap; color: #777777; padding: 6.4px 10px 6.4px 10px
+                      span  display: inline-block; white-space: nowrap; color: #777777; font-weight: 900
+                  li  display: block; white-space: nowrap; color: #777777
+                    a  display: block; white-space: nowrap; color: #777777; padding: 6.4px 10px 6.4px 10px
+                      span  display: inline-block; white-space: nowrap; color: #777777
+                  li  display: block; white-space: nowrap; color: #777777
+                    a  display: block; white-space: nowrap; color: #777777; padding: 6.4px 10px 6.4px 10px
+                      span  display: inline-block; white-space: nowrap; color: #777777; font-weight: 900
+                  li  display: block; white-space: nowrap; color: #777777
+                    a  display: block; white-space: nowrap; color: #777777; padding: 6.4px 10px 6.4px 10px
+                      span  display: inline-block; white-space: nowrap; color: #777777; font-weight: 900
+                  li  display: block; white-space: nowrap; color: #777777
+                    a  display: block; white-space: nowrap; color: #777777; padding: 6.4px 10px 6.4px 10px
+                      span  display: inline-block; white-space: nowrap; color: #777777; font-weight: 900
+                  li  display: block; white-space: nowrap; color: #777777
+                    a  display: block; white-space: nowrap; color: #777777; padding: 6.4px 10px 6.4px 10px
+                      span  display: inline-block; white-space: nowrap; color: #777777; font-weight: 900
+                  li  display: block; white-space: nowrap; color: #777777
+                    a  display: block; white-space: nowrap; color: #777777; padding: 6.4px 10px 6.4px 10px
+                      span  display: inline-block; white-space: nowrap; color: #777777; font-weight: 900
+                  li  display: block; white-space: nowrap; color: #777777
+                    a  display: block; white-space: nowrap; color: #777777; padding: 6.4px 10px 6.4px 10px
+                      span  display: inline-block; white-space: nowrap; color: #777777; font-weight: 900
+                  li  display: block; white-space: nowrap; color: #777777
+                    a  display: block; white-space: nowrap; color: #777777; padding: 6.4px 10px 6.4px 10px
+                      span  display: inline-block; white-space: nowrap; color: #777777; font-weight: 900
+            ul  display: inline-block; white-space: nowrap; color: #777777
+              li  display: inline-block; white-space: nowrap; color: #777777
+                a  display: block; white-space: nowrap; color: #777777; background-color: #ffffff; padding: 6.4px 10px 6.4px 10px
+                ul  display: none; white-space: nowrap; color: #777777; background-color: #ffffff
+                  li  display: block; white-space: nowrap; color: #777777
+                    a  display: block; white-space: nowrap; color: #777777; padding: 6.4px 10px 6.4px 10px
+                  li  display: block; white-space: nowrap; color: #777777
+                    a  display: block; white-space: nowrap; color: #777777; padding: 6.4px 10px 6.4px 10px
+                  li  display: block; white-space: nowrap; color: #777777
+                    a  display: block; white-space: nowrap; color: #777777; padding: 6.4px 10px 6.4px 10px
+                  li  display: block; white-space: nowrap; color: #777777
+                    a  display: block; white-space: nowrap; color: #777777; padding: 6.4px 10px 6.4px 10px
+                  li  display: block; white-space: nowrap; color: #777777
+                    a  display: block; white-space: nowrap; color: #777777; padding: 6.4px 10px 6.4px 10px
+                  li  display: block; white-space: nowrap; color: #777777
+                    a  display: block; white-space: nowrap; color: #777777; padding: 6.4px 10px 6.4px 10px
+            div#search-input-nav  display: block; white-space: nowrap; color: #777777
+              label  display: inline; white-space: nowrap; color: #777777; padding: 0px 0px 0px 8px
+                span  display: inline-block; white-space: nowrap; color: #777777; font-weight: 900
+              input#nav-search  display: inline-block; white-space: nowrap; color: #777777; background-color: #ffffff
+    div#alerts  display: none; color: #000000
+    div#rustdoc_body_wrapper  display: block; color: #000000
+      script  display: none; color: #000000
+      iframe  display: none; color: #000000
+      a  display: inline; color: #000000; background-color: #ffffff; font-weight: 500; padding: 8px 16px 8px 16px
+      rustdoc-topbar  display: flex; color: #000000; background-color: #f5f5f5; width: 100%
+        h2  display: block; white-space: nowrap; color: #000000; font-weight: 500; text-decoration-line: underline; margin: auto auto auto auto; padding: 3px 0px 0px 0px; text-align: center
+          a  display: inline; white-space: nowrap; color: #000000; font-weight: 500; text-align: center
+      nav  display: block; color: #000000; background-color: #f5f5f5; width: 100%
+        div  display: flex; color: #000000; margin: 14px 32px 16px 32px
+          h2  display: block; color: #000000; font-weight: 500; text-decoration-line: underline; margin: 0px -8px 0px -8px
+            a  display: block; color: #000000; font-weight: 500
+            span  display: block; color: #000000
+        div  display: block; color: #000000; margin: 16px 0px 0px 0px; padding: 0px 0px 0px 24px
+          ul  display: block; color: #000000; margin: 0px 0px 32px 0px
+            li  display: list-item; color: #000000
+              a#all-types  display: block; white-space: nowrap; color: #356da4; margin: 16px 4px 0px 0px; padding: 4px 4px 4px 0px
+          section#rustdoc-toc  display: block; color: #000000
+            h3  display: block; color: #000000; font-weight: 500
+              a  display: block; color: #000000; font-weight: 500; margin: 0px 4px 0px 0px; padding: 4px 4px 4px 0px
+            ul  display: block; color: #000000; margin: 0px 0px 32px 0px
+              li  display: list-item; color: #000000
+                a  display: block; white-space: nowrap; color: #356da4; margin: 0px 4px 0px 0px; padding: 4px 4px 4px 0px
+                ul  display: block; color: #000000
+                  li  display: list-item; color: #000000
+                    a  display: block; white-space: nowrap; color: #356da4; margin: 0px 4px 0px 0px; padding: 4px 4px 4px 0px
+                  li  display: list-item; color: #000000
+                    a  display: block; white-space: nowrap; color: #356da4; margin: 0px 4px 0px 0px; padding: 4px 4px 4px 0px
+            h3  display: block; color: #000000; font-weight: 500
+              a  display: block; color: #000000; font-weight: 500; margin: 0px 4px 0px 0px; padding: 4px 4px 4px 0px
+            ul  display: block; color: #000000; margin: 0px 0px 32px 0px
+              li  display: list-item; color: #000000
+                a  display: block; white-space: nowrap; color: #356da4; margin: 0px 4px 0px 0px; padding: 4px 4px 4px 0px
+              li  display: list-item; color: #000000
+                a  display: block; white-space: nowrap; color: #356da4; margin: 0px 4px 0px 0px; padding: 4px 4px 4px 0px
+              li  display: list-item; color: #000000
+                a  display: block; white-space: nowrap; color: #356da4; margin: 0px 4px 0px 0px; padding: 4px 4px 4px 0px
+              li  display: list-item; color: #000000
+                a  display: block; white-space: nowrap; color: #356da4; margin: 0px 4px 0px 0px; padding: 4px 4px 4px 0px
+          div#rustdoc-modnav  display: block; color: #000000
+      div  display: none; color: #808080; width: 9px
+      main  display: block; color: #000000; margin: 32px 0px 0px 0px; padding: 0px 15px 40px 15px
+        div  display: block; color: #000000; margin: 0px auto 0px 0px; max-width: 960px
+          section#main-content  display: block; color: #000000
+            div  display: grid; color: #000000; margin: 0px 0px 15px 0px; padding: 0px 0px 6px 0px
+              h1  display: block; color: #000000; font-weight: 500; text-decoration-line: underline
+                span  display: inline; color: #000000; font-weight: 500
+                button#copy-path  display: none; color: #999999; background-color: #ffffff; font-weight: 500; margin: 0px 0px 0px 10px; padding: 0px 0px 0px 2px; width: 0px
+              rustdoc-toolbar  display: grid; color: #808080; margin: -10px 0px 0px 0px
+              span  display: inline; color: #808080; padding: 0px 0px 4px 0px
+                a  display: inline; color: #3873ad
+            details  display: block; color: #000000
+              summary  display: list-item; color: #000000
+                span  display: none; color: #999999; margin: 0px 0px 0px 9px
+              div  display: block; color: #000000; margin: 0px 0px 0px 24px
+                h2#serde  display: block; color: #000000; font-weight: 500; text-decoration-line: underline; margin: 0px 0px 15px 0px; padding: 3px 0px 9px 0px
+                  a  display: none; color: #000000; font-weight: 500; padding: 0px 10px 0px 3px
+                p  display: block; color: #000000; margin: 0px 0px 12px 0px
+                  em  display: inline; color: #000000; font-style: italic
+                    strong  display: inline; color: #000000; font-weight: 700; font-style: italic
+                  em  display: inline; color: #000000; font-style: italic
+                    strong  display: inline; color: #000000; font-weight: 700; font-style: italic
+                p  display: block; color: #000000; margin: 0px 0px 12px 0px
+                p  display: block; color: #000000; margin: 0px 0px 12px 0px
+                  a  display: inline; color: #3873ad
+                h3#design  display: block; color: #000000; font-weight: 500; margin: 15px 0px 5px 0px; padding: 0px 0px 6px 0px
+                  a  display: none; color: #000000; font-weight: 500; padding: 0px 10px 0px 3px
+                p  display: block; color: #000000; margin: 0px 0px 12px 0px
+                  code  display: inline; white-space: pre-wrap; color: #000000; background-color: #eaeaea; padding: 2px 2px 2px 2px
+                  code  display: inline; white-space: pre-wrap; color: #000000; background-color: #eaeaea; padding: 2px 2px 2px 2px
+                h3#data-formats  display: block; color: #000000; font-weight: 500; margin: 15px 0px 5px 0px; padding: 0px 0px 6px 0px
+                  a  display: none; color: #000000; font-weight: 500; padding: 0px 10px 0px 3px
+                p  display: block; color: #000000; margin: 0px 0px 12px 0px
+                ul  display: block; color: #000000; margin: 16px 0px 16px 0px; padding: 0px 0px 0px 24px
+                  li  display: list-item; color: #000000; margin: 0px 0px 6.4px 0px
+                    a  display: inline; color: #3873ad
+                  li  display: list-item; color: #000000; margin: 0px 0px 6.4px 0px
+                    a  display: inline; color: #3873ad
+                  li  display: list-item; color: #000000; margin: 0px 0px 6.4px 0px
+                    a  display: inline; color: #3873ad
+                  li  display: list-item; color: #000000; margin: 0px 0px 6.4px 0px
+                    a  display: inline; color: #3873ad
+                  li  display: list-item; color: #000000; margin: 0px 0px 6.4px 0px
+                    a  display: inline; color: #3873ad
+                  li  display: list-item; color: #000000; margin: 0px 0px 6.4px 0px
+                    a  display: inline; color: #3873ad
+                    a  display: inline; color: #3873ad
+                  li  display: list-item; color: #000000; margin: 0px 0px 6.4px 0px
+                    a  display: inline; color: #3873ad
+                  li  display: list-item; color: #000000; margin: 0px 0px 6.4px 0px
+                    a  display: inline; color: #3873ad
+                  li  display: list-item; color: #000000; margin: 0px 0px 6.4px 0px
+                    a  display: inline; color: #3873ad
+                  li  display: list-item; color: #000000; margin: 0px 0px 6.4px 0px
+                    a  display: inline; color: #3873ad
+                  li  display: list-item; color: #000000; margin: 0px 0px 6.4px 0px
+                    a  display: inline; color: #3873ad
+                  li  display: list-item; color: #000000; margin: 0px 0px 6.4px 0px
+                    a  display: inline; color: #3873ad
+                  li  display: list-item; color: #000000; margin: 0px 0px 6.4px 0px
+                    a  display: inline; color: #3873ad
+                    em  display: inline; color: #000000; font-style: italic
+                  li  display: list-item; color: #000000; margin: 0px 0px 6.4px 0px
+                    a  display: inline; color: #3873ad
+                    em  display: inline; color: #000000; font-style: italic
+                  li  display: list-item; color: #000000; margin: 0px 0px 6.4px 0px
+                    a  display: inline; color: #3873ad
+                    a  display: inline; color: #3873ad
+                    em  display: inline; color: #000000; font-style: italic
+                  li  display: list-item; color: #000000; margin: 0px 0px 6.4px 0px
+                    a  display: inline; color: #3873ad
+                  li  display: list-item; color: #000000; margin: 0px 0px 6.4px 0px
+                    a  display: inline; color: #3873ad
+                  li  display: list-item; color: #000000; margin: 0px 0px 6.4px 0px
+                    a  display: inline; color: #3873ad
+                  li  display: list-item; color: #000000; margin: 0px 0px 6.4px 0px
+                    a  display: inline; color: #3873ad
+                  li  display: list-item; color: #000000; margin: 0px 0px 6.4px 0px
+                    a  display: inline; color: #3873ad
+                    em  display: inline; color: #000000; font-style: italic
+                  li  display: list-item; color: #000000; margin: 0px 0px 6.4px 0px
+                    a  display: inline; color: #3873ad
+                    a  display: inline; color: #3873ad
+                  li  display: list-item; color: #000000; margin: 0px 0px 6.4px 0px
+                    a  display: inline; color: #3873ad
+                    em  display: inline; color: #000000; font-style: italic
+                  li  display: list-item; color: #000000; margin: 0px 0px 6.4px 0px
+                    a  display: inline; color: #3873ad
+            h2#modules  display: block; color: #000000; font-weight: 500; text-decoration-line: underline; margin: 25px 0px 15px 0px; padding: 3px 0px 9px 0px
+              a  display: none; color: #000000; font-weight: 500; padding: 0px 6px 0px 0px
+            dl  display: block; color: #000000; width: 100%
+              dt  display: block; color: #000000; padding: 0px 20px 0px 0px
+                a  display: inline; color: #3873ad
+              dd  display: block; color: #000000; padding: 0px 0px 0px 32px
+              dt  display: block; color: #000000; padding: 0px 20px 0px 0px
+                a  display: inline; color: #3873ad
+              dd  display: block; color: #000000; padding: 0px 0px 0px 32px
+            h2#macros  display: block; color: #000000; font-weight: 500; text-decoration-line: underline; margin: 25px 0px 15px 0px; padding: 3px 0px 9px 0px
+              a  display: none; color: #000000; font-weight: 500; padding: 0px 6px 0px 0px
+            dl  display: block; color: #000000; width: 100%
+              dt  display: block; color: #000000; padding: 0px 20px 0px 0px
+                a  display: inline; color: #068000
+                  wbr  display: inline; color: #068000
+                  wbr  display: inline; color: #068000
+                  wbr  display: inline; color: #068000
+                wbr  display: inline; color: #000000
+                span  display: inline; color: #000000; background-color: #fff5d6; margin: 0px 0px 0px 5px; padding: 0px 2px 0px 2px
+                  code  display: inline; color: #000000
+              dd  display: block; color: #000000; padding: 0px 0px 0px 32px
+                code  display: inline; white-space: pre-wrap; color: #000000; background-color: #eaeaea; padding: 0px 2px 0px 2px
+            h2#traits  display: block; color: #000000; font-weight: 500; text-decoration-line: underline; margin: 25px 0px 15px 0px; padding: 3px 0px 9px 0px
+              a  display: none; color: #000000; font-weight: 500; padding: 0px 6px 0px 0px
+            dl  display: block; color: #000000; width: 100%
+              dt  display: block; color: #000000; padding: 0px 20px 0px 0px
+                a  display: inline; color: #6e4fc9
+              dd  display: block; color: #000000; padding: 0px 0px 0px 32px
+                strong  display: inline; color: #000000; font-weight: 700
+              dt  display: block; color: #000000; padding: 0px 20px 0px 0px
+                a  display: inline; color: #6e4fc9
+              dd  display: block; color: #000000; padding: 0px 0px 0px 32px
+                strong  display: inline; color: #000000; font-weight: 700
+              dt  display: block; color: #000000; padding: 0px 20px 0px 0px
+                a  display: inline; color: #6e4fc9
+              dd  display: block; color: #000000; padding: 0px 0px 0px 32px
+                strong  display: inline; color: #000000; font-weight: 700
+              dt  display: block; color: #000000; padding: 0px 20px 0px 0px
+                a  display: inline; color: #6e4fc9
+              dd  display: block; color: #000000; padding: 0px 0px 0px 32px
+                strong  display: inline; color: #000000; font-weight: 700
+            h2#derives  display: block; color: #000000; font-weight: 500; text-decoration-line: underline; margin: 25px 0px 15px 0px; padding: 3px 0px 9px 0px
+              a  display: none; color: #000000; font-weight: 500; padding: 0px 6px 0px 0px
+            dl  display: block; color: #000000; width: 100%
+              dt  display: block; color: #000000; padding: 0px 20px 0px 0px
+                a  display: inline; color: #068000
+                wbr  display: inline; color: #000000
+                span  display: inline; color: #000000; background-color: #fff5d6; margin: 0px 0px 0px 5px; padding: 0px 2px 0px 2px
+                  code  display: inline; color: #000000
+              dd  display: block; color: #000000; padding: 0px 0px 0px 32px
+                code  display: inline; white-space: pre-wrap; color: #000000; background-color: #eaeaea; padding: 0px 2px 0px 2px
+              dt  display: block; color: #000000; padding: 0px 20px 0px 0px
+                a  display: inline; color: #068000
+                wbr  display: inline; color: #000000
+                span  display: inline; color: #000000; background-color: #fff5d6; margin: 0px 0px 0px 5px; padding: 0px 2px 0px 2px
+                  code  display: inline; color: #000000
+              dd  display: block; color: #000000; padding: 0px 0px 0px 32px
+                code  display: inline; white-space: pre-wrap; color: #000000; background-color: #eaeaea; padding: 0px 2px 0px 2px
