@@ -244,6 +244,96 @@ fn text_align() {
 }
 
 #[test]
+fn styles_change_in_the_right_place_after_a_non_breaking_space() {
+    let (_, layout) = lay_out("<p>1&nbsp;cm <b>bold</b> after</p>");
+    let runs: Vec<(f32, &str)> = layout.lines[0]
+        .runs
+        .iter()
+        .map(|run| (run.x, run.text.as_str()))
+        .collect();
+    assert_eq!(runs, [(0.0, "1 cm "), (40.0, "bold"), (72.0, " after")]);
+}
+
+#[test]
+fn justified_lines_fill_the_width() {
+    // 12 columns. The first line is 11 wide with 3 gaps, so the one spare
+    // column goes to the first gap. The last line is not justified.
+    let justify = |body: &str| {
+        lines(&format!(
+            "<div style='text-align: justify; width: 96px'>{body}</div>"
+        ))
+    };
+    assert_eq!(
+        justify("aa bb cc dd eeeee"),
+        [
+            (0.0, "aa  bb cc dd".to_string()),
+            (16.0, "eeeee".to_string())
+        ]
+    );
+    assert_eq!(
+        justify("aa bb cc ddd eeeee"),
+        [
+            (0.0, "aa bb cc ddd".to_string()),
+            (16.0, "eeeee".to_string())
+        ],
+        "a full line stays as it is"
+    );
+    assert_eq!(
+        justify("aaaaaaa bb cc"),
+        [(0.0, "aaaaaaa   bb".to_string()), (16.0, "cc".to_string())],
+        "one gap takes all the room"
+    );
+    assert_eq!(
+        justify("aa bb<br>cc"),
+        [(0.0, "aa bb".to_string()), (16.0, "cc".to_string())],
+        "a line before a forced break is not justified"
+    );
+    assert_eq!(
+        justify("aaaaaaaaaaaaaaa"),
+        [(0.0, "aaaaaaaaaaaa".to_string()), (16.0, "aaa".to_string())],
+        "a line with no gaps stays at the start"
+    );
+    assert_eq!(
+        justify("aa&nbsp;bb cc dd eeeee"),
+        [
+            (0.0, "aa bb  cc dd".to_string()),
+            (16.0, "eeeee".to_string())
+        ],
+        "a non-breaking space is part of its word"
+    );
+}
+
+#[test]
+fn justified_preformatted_text_keeps_its_indentation() {
+    assert_eq!(
+        lines(
+            "<div style='text-align: justify; width: 96px; white-space: pre-wrap'>  aa bb cc dd</div>"
+        ),
+        [(0.0, "  aa  bb  cc".to_string()), (16.0, "dd".to_string())]
+    );
+}
+
+#[test]
+fn justified_gaps_keep_the_style_of_their_text() {
+    let (document, layout) = lay_out(
+        "<div style='text-align: justify; width: 96px'><a href=/x>aa bb</a> <b id=b>cc</b> dd eeeee</div>",
+    );
+    let first: Vec<(f32, &str)> = layout.lines[0]
+        .runs
+        .iter()
+        .map(|run| (run.x, run.text.as_str()))
+        .collect();
+    // "[1]aa bb cc" is 11 columns with 2 gaps. The link's gap widens
+    // inside the link's run, so its underline carries on across it.
+    assert_eq!(first, [(0.0, "[1]aa  bb"), (72.0, " "), (80.0, "cc")]);
+    // Inline boxes after a widened gap move along with their text.
+    let b = layout
+        .rect(box_of(&document, &layout, "b"))
+        .expect("#b is placed");
+    assert_eq!(b.x, 80.0);
+}
+
+#[test]
 fn list_markers_hang_before_the_first_line() {
     assert_eq!(
         lines("<ul><li>one</li><li><p>para</p></li><li></li></ul><ol start=9><li>nine<li>ten</ol>"),

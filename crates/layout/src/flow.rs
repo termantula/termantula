@@ -542,27 +542,40 @@ impl Flow<'_> {
 
         let mut line_y = y;
         let mut placed = Vec::new();
-        for range in ranges {
-            let line_runs = runs_on_line(&content, &runs, range.clone());
+        for (range, wraps) in ranges {
+            let mut line_runs = runs_on_line(&content, &runs, range.clone());
             let used: usize = line_runs
                 .last()
                 .map_or(0, |(column, run)| column + display_width(&run.text));
-            // `text-align` moves the line along by the room left over.
-            let room = columns.saturating_sub(used) as f32 * CELL_WIDTH;
+            let room = columns.saturating_sub(used);
+            // `text-align` moves the line along by the room left over, or
+            // (for `justify`) spreads it between the words. The last line
+            // of a paragraph, and one before a forced break, is not
+            // justified. See https://www.w3.org/TR/css-text-3/#text-align-property
+            let mut spread = Spread::NONE;
             let offset = match layout_box.style.text_align {
-                TextAlign::Start | TextAlign::Justify => 0.0,
+                TextAlign::Start => 0,
+                TextAlign::Justify => {
+                    if wraps {
+                        spread = Spread::new(room, count_gaps(&content[range.clone()]));
+                        line_runs = spread.apply(line_runs);
+                    }
+                    0
+                }
                 TextAlign::End => room,
-                TextAlign::Center => (room / CELL_WIDTH / 2.0).floor() * CELL_WIDTH,
+                TextAlign::Center => room / 2,
             };
+            let offset = offset as f32 * CELL_WIDTH;
             let text_runs: Vec<TextRun> = line_runs
                 .into_iter()
                 .map(|(column, run)| TextRun {
                     x: x + offset + column as f32 * CELL_WIDTH,
+                    text: run.text.replace('\u{a0}', " "),
                     ..run
                 })
                 .collect();
             self.line(id, x, width, line_y, text_runs);
-            placed.push((range, line_y, offset));
+            placed.push((range, line_y, offset, spread));
             line_y += LINE_HEIGHT;
         }
 
@@ -570,11 +583,12 @@ impl Flow<'_> {
         for (inline, offset) in inline_starts {
             let found = placed
                 .iter()
-                .find(|(range, _, _)| offset < range.end)
+                .find(|(range, _, _, _)| offset < range.end)
                 .or(placed.last());
-            if let Some((range, line_y, align)) = found {
+            if let Some((range, line_y, align, spread)) = found {
                 let before = &content[range.start..offset.clamp(range.start, range.end)];
-                let column = display_width(&expand_tabs(before));
+                let column =
+                    display_width(&expand_tabs(before)) + spread.extra_before(count_gaps(before));
                 self.rects[inline.index()] = Some(Rect {
                     x: x + align + column as f32 * CELL_WIDTH,
                     y: *line_y,
@@ -787,7 +801,7 @@ impl InlineCollector {
 /// Where each line of a block's collected `text` is: it is split at line
 /// breaks (ignoring one at the very end), and each part is wrapped to
 /// `columns` unless `white-space` says not to.
-fn line_ranges(text: &str, white_space: WhiteSpace, columns: usize) -> Vec<Range<usize>> {
+fn line_ranges(text: &str, white_space: WhiteSpace, columns: usize) -> Vec<(Range<usize>, bool)> {
     if text.is_empty() {
         return Vec::new();
     }
@@ -799,7 +813,7 @@ fn line_ranges(text: &str, white_space: WhiteSpace, columns: usize) -> Vec<Range
         let part_range = start..start + part.len();
         start = part_range.end + 1;
         if !wraps {
-            ranges.push(part_range);
+            ranges.push((part_range, false));
             continue;
         }
         // Collapsed text has single spaces only, which `keep_spaces`
@@ -807,10 +821,12 @@ fn line_ranges(text: &str, white_space: WhiteSpace, columns: usize) -> Vec<Range
         let wrapped = wrap_ranges(part, columns, true);
         if wrapped.is_empty() {
             // An empty line, or one with only spaces.
-            ranges.push(part_range.start..part_range.start);
+            ranges.push((part_range.start..part_range.start, false));
         }
-        for line in wrapped {
-            ranges.push(part_range.start + line.start..part_range.start + line.end);
+        let count = wrapped.len();
+        for (index, line) in wrapped.into_iter().enumerate() {
+            let range = part_range.start + line.start..part_range.start + line.end;
+            ranges.push((range, index + 1 < count));
         }
     }
     ranges
@@ -823,7 +839,9 @@ fn runs_on_line(text: &str, runs: &[RunStart], range: Range<usize>) -> Vec<(usiz
     // Tabs expand to the next multiple of 8 columns from the line's start;
     // expanding a beginning of the line gives a beginning of the expanded
     // line, so byte positions can be found by expanding prefixes.
-    let expanded = expand_tabs(line).replace('\u{a0}', " ");
+    // (Non-breaking spaces stay as they are, so that `Spread` can tell them
+    // from spaces between words; the caller turns them into spaces.)
+    let expanded = expand_tabs(line);
     let visible = expanded.trim_end().len();
     let expanded_position = |to: usize| expand_tabs(&line[..to - range.start]).len().min(visible);
 
@@ -851,6 +869,92 @@ fn runs_on_line(text: &str, runs: &[RunStart], range: Range<usize>) -> Vec<(usiz
         ));
     }
     result
+}
+
+/// Whether `c` is a space between words (a tab counts, in preformatted text).
+fn is_space(c: char) -> bool {
+    c == ' ' || c == '\t'
+}
+
+/// The number of gaps between words in `text`: places where spaces follow
+/// something that is not a space. Spaces at the start of `text` (indentation)
+/// are not gaps, and non-breaking spaces are part of their word.
+fn count_gaps(text: &str) -> usize {
+    let mut gaps = 0;
+    let mut previous: Option<char> = None;
+    for c in text.chars() {
+        if is_space(c) && previous.is_some_and(|p| !is_space(p)) {
+            gaps += 1;
+        }
+        previous = Some(c);
+    }
+    gaps
+}
+
+/// How a justified line shares out its spare columns between its gaps:
+/// each gap gets `each` more columns, and the first `left_over` gaps get
+/// one more than that. (A terminal can't widen a space by a fraction of
+/// a cell, so the extra columns go to the gaps on the left.)
+#[derive(Debug, Clone, Copy, PartialEq)]
+struct Spread {
+    each: usize,
+    left_over: usize,
+}
+
+impl Spread {
+    /// No extra space at all.
+    const NONE: Spread = Spread {
+        each: 0,
+        left_over: 0,
+    };
+
+    /// Shares `room` spare columns between `gaps` gaps.
+    fn new(room: usize, gaps: usize) -> Spread {
+        if gaps == 0 {
+            return Spread::NONE;
+        }
+        Spread {
+            each: room / gaps,
+            left_over: room % gaps,
+        }
+    }
+
+    /// The extra columns the gap numbered `gap` (from 0) gets.
+    fn extra(self, gap: usize) -> usize {
+        self.each + usize::from(gap < self.left_over)
+    }
+
+    /// The extra columns in total before the text after `gaps` gaps.
+    fn extra_before(self, gaps: usize) -> usize {
+        gaps * self.each + gaps.min(self.left_over)
+    }
+
+    /// Widens the gaps in a line's runs (each with the column it starts
+    /// at) by adding spaces to them. The spaces take the style of the
+    /// run they are added to, so an underlined link stays underlined
+    /// across a widened gap.
+    fn apply(self, runs: Vec<(usize, TextRun)>) -> Vec<(usize, TextRun)> {
+        if self == Spread::NONE {
+            return runs;
+        }
+        let mut gaps = 0;
+        let mut previous: Option<char> = None;
+        runs.into_iter()
+            .map(|(column, run)| {
+                let column = column + self.extra_before(gaps);
+                let mut text = String::with_capacity(run.text.len());
+                for c in run.text.chars() {
+                    if is_space(c) && previous.is_some_and(|p| !is_space(p)) {
+                        text.extend(std::iter::repeat_n(' ', self.extra(gaps)));
+                        gaps += 1;
+                    }
+                    text.push(c);
+                    previous = Some(c);
+                }
+                (column, TextRun { text, ..run })
+            })
+            .collect()
+    }
 }
 
 /// The text style of a box with computed style `style`, whose parent's text
