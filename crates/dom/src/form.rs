@@ -618,4 +618,50 @@ impl Document {
         }
         false
     }
+
+    /// The first control of form `form` that is `required` but empty or unchecked,
+    /// if any. A disabled or read-only control is never checked.
+    /// See https://html.spec.whatwg.org/multipage/input.html#attr-input-required
+    pub fn missing_required(&self, form: NodeId) -> Option<NodeId> {
+        self.form_controls(form).into_iter().find(|&id| {
+            let required = self
+                .node(id)
+                .as_element()
+                .is_some_and(|element| element.attribute("required").is_some());
+            if !required || self.is_disabled(id) || self.is_read_only(id) {
+                return false;
+            }
+            match self.control(id) {
+                Some(Control::Text | Control::Password | Control::TextArea) => {
+                    self.value(id).is_empty()
+                }
+                Some(Control::Checkbox) => !self.checked(id),
+                // A required radio button needs one of its group checked.
+                Some(Control::Radio) => {
+                    let name = self
+                        .node(id)
+                        .as_element()
+                        .and_then(|element| element.attribute("name"));
+                    !self.form_controls(form).into_iter().any(|other| {
+                        self.control(other) == Some(Control::Radio)
+                            && self.checked(other)
+                            && (other == id
+                                || (name.is_some_and(|name| !name.is_empty())
+                                    && self
+                                        .node(other)
+                                        .as_element()
+                                        .and_then(|element| element.attribute("name"))
+                                        == name))
+                    })
+                }
+                // A required select needs a chosen option with a value, as its
+                // first option is often a "Choose one" with an empty value.
+                Some(Control::Select) => !self
+                    .select_options(id)
+                    .iter()
+                    .any(|option| option.selected && !option.value.is_empty()),
+                _ => false,
+            }
+        })
+    }
 }

@@ -663,7 +663,11 @@ impl Tab {
     /// Enter: follows the selected link, or uses the selected form control.
     pub(crate) fn follow_selected(&mut self) -> Outcome {
         if let Some(node) = self.selected_control() {
-            if !self.click(node) {
+            let go_on = self.click(node);
+            if let Some(outcome) = self.take_navigation() {
+                return outcome;
+            }
+            if !go_on {
                 return Outcome::Done;
             }
             return self.use_control(node);
@@ -672,10 +676,15 @@ impl Tab {
             Ok(target) => target,
             Err(message) => return Outcome::Message(message),
         };
-        if let Some(node) = self.selected.and_then(|link| self.link_node(link))
-            && !self.click(node)
-        {
-            return Outcome::Done;
+        if let Some(node) = self.selected.and_then(|link| self.link_node(link)) {
+            let go_on = self.click(node);
+            // Its listeners may have sent a form instead.
+            if let Some(outcome) = self.take_navigation() {
+                return outcome;
+            }
+            if !go_on {
+                return Outcome::Done;
+            }
         }
         // `javascript:` links are for their click listeners: running the
         // link's own code is not supported yet.
@@ -763,14 +772,23 @@ impl Tab {
 
     /// Runs the page's timers that are due, if it's their time (see
     /// [`Tab::next_timer`]), and draws the page again if they changed it.
-    pub(crate) fn run_timers(&mut self, shown: bool) {
+    /// If they sent a form, says what to do about it.
+    pub(crate) fn run_timers(&mut self, shown: bool) -> Option<Outcome> {
         if self.next_timer(shown) != Some(Duration::ZERO) {
-            return;
+            return None;
         }
         self.timers_ran = Instant::now();
         if self.content.run_timers() {
             self.redraw_changed_page();
         }
+        self.take_navigation()
+    }
+
+    /// What to do about the form the page's scripts asked to send, if they
+    /// asked: load what it sends to, or say why it can't be sent.
+    pub(crate) fn take_navigation(&mut self) -> Option<Outcome> {
+        let result = self.content.take_navigation()?;
+        Some(self.send(result))
     }
 
     /// Selects link `link` (an index in the page's links), without

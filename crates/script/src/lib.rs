@@ -1,7 +1,7 @@
 //! JavaScript for Termantula: runs a page's scripts.
 //!
 //! The rest of Termantula sees only the types here ([`Scripts`],
-//! [`Message`], [`ScriptError`]), never the JavaScript engine underneath
+//! [`Message`], [`ScriptError`], [`FormRequest`]), never the JavaScript engine underneath
 //! (QuickJS, through the `rquickjs` crate). Changing engines means
 //! changing this crate alone.
 //!
@@ -10,6 +10,8 @@
 //! rather than freezing the browser.
 
 mod dom;
+
+pub use dom::FormRequest;
 
 use std::sync::atomic::Ordering;
 use std::sync::{Arc, Mutex, PoisonError};
@@ -127,6 +129,9 @@ enum Work<'a> {
     Click(u32),
     /// `input` and then `change`, at the node with this id.
     Changed(u32),
+    /// Sending the form with this id, with no button: `submit`, then the
+    /// request to send it.
+    Submit(u32),
     /// The timers and animation frame callbacks that are due.
     Timers,
 }
@@ -320,6 +325,22 @@ impl Scripts {
         let _ = self.lend(document, work, EVENT_TIME_LIMIT);
     }
 
+    /// Asks to send form `form` as pressing Enter in one of its fields does
+    /// when it has no submit button: its controls are checked, its
+    /// `submit` listeners run (for at most 100 ms) and may cancel it, and
+    /// then the request is among [`Scripts::take_form_requests`].
+    pub fn submit(&mut self, form: NodeId, document: &mut Document) {
+        let work = Work::Submit(dom::index(form));
+        let _ = self.lend(document, work, EVENT_TIME_LIMIT);
+    }
+
+    /// What scripts have asked of the page's forms since the last time,
+    /// oldest first, such as `form.submit()` or a click on a submit
+    /// button: only the browser can send a form.
+    pub fn take_form_requests(&mut self) -> Vec<FormRequest> {
+        std::mem::take(&mut *lock(&self.shared.requests))
+    }
+
     /// How long until the next timer (`setTimeout`, `setInterval`) or
     /// animation frame is due: zero if one is due now, `None` if none is
     /// waiting.
@@ -389,6 +410,7 @@ impl Scripts {
                 Work::Click(id) => internal::<bool>(&ctx, "click", (id,)),
                 Work::Timers => internal::<Value>(&ctx, "runDue", ()).map(|_| true),
                 Work::Changed(id) => internal::<Value>(&ctx, "changed", (id,)).map(|_| true),
+                Work::Submit(id) => internal::<Value>(&ctx, "requestSubmit", (id,)).map(|_| true),
             };
             let result = match outcome.catch(&ctx) {
                 Ok(go_on) => Ok(go_on),

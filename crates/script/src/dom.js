@@ -688,6 +688,7 @@
         get body() {
             return this.documentElement?.children.find((node) => node.localName === "body") ?? null;
         }
+        get forms() { return this.querySelectorAll("form"); }
         get title() {
             const title = this.querySelector("title");
             return title === null ? "" : title.textContent.replace(/\s+/g, " ").trim();
@@ -745,15 +746,6 @@
         // that, such as checking a checkbox (see forms.js). Returns false
         // if a listener cancelled it.
         activate: (target, event) => dispatch(target, event),
-        // Sends the event `type` from the browser to node `id`, such as
-        // `change` when you have chosen an option. Returns false if a
-        // listener cancelled it.
-        fire(id, type) {
-            const target = wrap(id);
-            if (target === null) return true;
-            const cancelable = type === "submit" || type === "reset";
-            return dispatch(target, trusted(new Event(type, { bubbles: true, cancelable })));
-        },
         // The page has loaded: `DOMContentLoaded` at the document, then
         // `load` at the window.
         loaded() {

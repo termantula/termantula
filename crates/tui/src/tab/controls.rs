@@ -98,6 +98,11 @@ impl Tab {
                     column,
                 })
             }
+            // With scripts, the click reset or sent the form, unless its
+            // listeners stopped it (see `Page::click`).
+            Control::Button(ButtonKind::Reset | ButtonKind::Submit) if self.scripting() => {
+                Outcome::Done
+            }
             Control::Button(ButtonKind::Reset) => {
                 if let Some(form) = document.form_owner(node) {
                     self.content.reset_form(form);
@@ -126,15 +131,24 @@ impl Tab {
     pub(crate) fn set_value(&mut self, node: NodeId, value: &str) -> Outcome {
         self.content.set_value(node, value);
         self.rerender();
+        // Its `change` listeners may have sent the form already.
+        if let Some(outcome) = self.take_navigation() {
+            return outcome;
+        }
         match self.content.submit_from_field(node) {
             Some(result) => self.send(result),
-            None => Outcome::Done,
+            None => {
+                if self.scripting() {
+                    self.redraw_changed_page();
+                }
+                Outcome::Done
+            }
         }
     }
 
     /// Loads the page a form sends to, or says why it can't be sent. A
     /// `required` field left empty is selected.
-    fn send(&mut self, result: Result<Submission, SubmitError>) -> Outcome {
+    pub(super) fn send(&mut self, result: Result<Submission, SubmitError>) -> Outcome {
         match result {
             Ok(Submission { url, post }) => Outcome::Load(Request {
                 address: url.to_string(),
@@ -157,10 +171,12 @@ impl Tab {
         }
     }
 
-    /// Chooses `option` in `<select>` `select`.
-    pub(crate) fn choose_option(&mut self, select: NodeId, option: NodeId) {
+    /// Chooses `option` in `<select>` `select`. Its `change` listeners may
+    /// send its form, as many do.
+    pub(crate) fn choose_option(&mut self, select: NodeId, option: NodeId) -> Outcome {
         self.content.choose_option(select, option);
-        self.rerender();
+        self.redraw_changed_page();
+        self.take_navigation().unwrap_or(Outcome::Done)
     }
 
     /// What the status bar says about the selected control.

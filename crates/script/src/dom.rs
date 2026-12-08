@@ -10,7 +10,7 @@
 use std::sync::atomic::{AtomicBool, Ordering};
 use std::sync::{Arc, Mutex};
 
-use dom::{Document, InsertError, NodeData, NodeId};
+use dom::{ButtonKind, Control, Document, InsertError, NodeData, NodeId};
 use rquickjs::{Ctx, Function, Object};
 use style::Selector;
 
@@ -24,6 +24,26 @@ pub(crate) struct Shared {
     pub(crate) document: Mutex<Document>,
     /// Whether a script changed the document since this was last cleared.
     pub(crate) changed: AtomicBool,
+    /// What scripts have asked of the page's forms, oldest first.
+    pub(crate) requests: Mutex<Vec<FormRequest>>,
+}
+
+/// What a page's scripts ask the browser to do with a form, which only the
+/// browser can: send it, or tell you why it can't be sent.
+#[derive(Debug, Clone, Copy, PartialEq, Eq)]
+pub enum FormRequest {
+    /// Send form `form`, by button `submitter` if one sends it. Its
+    /// `submit` event has been fired already, and its controls checked if
+    /// they were to be.
+    Submit {
+        /// The `<form>`.
+        form: NodeId,
+        /// The submit button that sends it, if one does.
+        submitter: Option<NodeId>,
+    },
+    /// The form could not be sent, because this control is `required` but
+    /// empty or unchecked.
+    Invalid(NodeId),
 }
 
 /// The JavaScript that builds the DOM's classes and `document` on the
@@ -420,6 +440,82 @@ fn install_forms<'js>(
             node(&document, id).map_or_else(Vec::new, |id| {
                 document.form_controls(id).into_iter().map(index).collect()
             })
+        })?,
+    )?;
+
+    install_submission(ctx, functions, shared)
+}
+
+/// Adds the functions for sending and resetting forms to `functions`.
+fn install_submission<'js>(
+    ctx: &Ctx<'js>,
+    functions: &Object<'js>,
+    shared: &Arc<Shared>,
+) -> rquickjs::Result<()> {
+    // What clicking element `id` does to its form: "submit", "reset", or
+    // "" for nothing (not a button that does either, or disabled).
+    let s = Arc::clone(shared);
+    functions.set(
+        "buttonKind",
+        Function::new(ctx.clone(), move |id: u32| -> &'static str {
+            let document = lock(&s.document);
+            let Some(id) = node(&document, id) else {
+                return "";
+            };
+            if document.is_disabled(id) {
+                return "";
+            }
+            match document.control(id) {
+                Some(Control::Button(ButtonKind::Submit)) => "submit",
+                Some(Control::Button(ButtonKind::Reset)) => "reset",
+                _ => "",
+            }
+        })?,
+    )?;
+
+    let s = Arc::clone(shared);
+    functions.set(
+        "missingRequired",
+        Function::new(ctx.clone(), move |id: u32| -> Option<u32> {
+            let document = lock(&s.document);
+            node(&document, id)
+                .and_then(|id| document.missing_required(id))
+                .map(index)
+        })?,
+    )?;
+
+    let s = Arc::clone(shared);
+    functions.set(
+        "submitForm",
+        Function::new(ctx.clone(), move |id: u32, submitter: Option<u32>| {
+            let document = lock(&s.document);
+            if let Some(form) = node(&document, id) {
+                let submitter = submitter.and_then(|id| node(&document, id));
+                lock(&s.requests).push(FormRequest::Submit { form, submitter });
+            }
+        })?,
+    )?;
+
+    let s = Arc::clone(shared);
+    functions.set(
+        "reportInvalid",
+        Function::new(ctx.clone(), move |id: u32| {
+            let document = lock(&s.document);
+            if let Some(id) = node(&document, id) {
+                lock(&s.requests).push(FormRequest::Invalid(id));
+            }
+        })?,
+    )?;
+
+    let s = Arc::clone(shared);
+    functions.set(
+        "resetForm",
+        Function::new(ctx.clone(), move |id: u32| {
+            let mut document = lock(&s.document);
+            if let Some(id) = node(&document, id) {
+                document.reset_form(id);
+                s.changed.store(true, Ordering::Relaxed);
+            }
         })?,
     )?;
 

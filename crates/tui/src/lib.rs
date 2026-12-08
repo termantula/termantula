@@ -209,6 +209,7 @@ fn event_loop(
         // Timers that are due run whatever woke the loop, so a busy stream
         // of events doesn't hold them up.
         browser.run_timers();
+        start_asked(terminal, &mut browser, loader)?;
         // Then everything else that has arrived (such as a page's images,
         // which often come together), before drawing again.
         while let Ok(event) = events.try_recv() {
@@ -256,7 +257,25 @@ fn handle(
         }
         AppEvent::Image(done) => browser.image_done(done),
     }
+    start_asked(terminal, browser, loader)?;
     Ok(Flow::Continue)
+}
+
+/// Starts the loads pages have asked for themselves, such as forms their
+/// scripts sent.
+fn start_asked(
+    terminal: &ratatui::DefaultTerminal,
+    browser: &mut Browser,
+    loader: &Loader,
+) -> io::Result<()> {
+    for (ticket, request) in browser.take_started() {
+        let js = browser.js().clone();
+        start_load(terminal, loader, ticket, request, js)?;
+    }
+    for ticket in browser.take_cancelled() {
+        loader.cancel(ticket);
+    }
+    Ok(())
 }
 
 /// Starts loading what `request` asks for, styled for the terminal's size,

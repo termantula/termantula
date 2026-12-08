@@ -122,6 +122,9 @@ pub(crate) struct Browser {
     pending: Vec<Pending>,
     /// Loads that are no longer wanted, for the event loop to cancel.
     cancelled: Vec<engine::Ticket>,
+    /// Loads that pages asked for themselves, such as a form their scripts
+    /// sent, for the event loop to start.
+    started: Vec<(engine::Ticket, Request)>,
     /// The next load's ticket number.
     next_ticket: u64,
     /// The next new tab's [`Tab::id`].
@@ -175,6 +178,7 @@ impl Browser {
             search_url: engine::DEFAULT_SEARCH_URL.to_string(),
             pending: Vec::new(),
             cancelled: Vec::new(),
+            started: Vec::new(),
             next_ticket: 0,
             next_tab_id: 1,
             images,
@@ -240,6 +244,36 @@ impl Browser {
             self.message = None;
             self.apply(outcome);
         }
+        // Its scripts may have sent a form as it loaded, as pages that
+        // pass you on to another site do.
+        let shown = if kind == LoadKind::NewTab {
+            index + 1
+        } else {
+            index
+        };
+        if let Some(outcome) = self.tabs[shown].take_navigation() {
+            self.navigate(shown, outcome);
+        }
+    }
+
+    /// Acts on what the page in the tab at `index` asked for by itself: a
+    /// page to load (into that tab), or a message, which is shown if the
+    /// tab is on screen.
+    fn navigate(&mut self, index: usize, outcome: Outcome) {
+        match outcome {
+            Outcome::Load(request) => {
+                let ticket = self.start_load_in(self.tabs[index].id, &request);
+                self.started.push((ticket, request));
+            }
+            Outcome::Message(message) if index == self.active => self.message = Some(message),
+            _ => {}
+        }
+    }
+
+    /// The loads pages have asked for since the last time, each with its
+    /// ticket, for the event loop to start.
+    pub(crate) fn take_started(&mut self) -> Vec<(engine::Ticket, Request)> {
+        std::mem::take(&mut self.started)
     }
 
     /// Shows a page loaded for a [`Request`] of the given kind, for the tab
@@ -253,7 +287,12 @@ impl Browser {
     /// into the tab replaces any it was already waiting for; a load into a
     /// new tab doesn't, nor is it replaced.
     fn start_load(&mut self, request: &Request) -> engine::Ticket {
-        let tab = self.tabs[self.active].id;
+        self.start_load_in(self.tabs[self.active].id, request)
+    }
+
+    /// Records a load for the tab with [`Tab::id`] `tab`, as
+    /// [`Browser::start_load`] does for the tab on screen.
+    fn start_load_in(&mut self, tab: u64, request: &Request) -> engine::Ticket {
         if request.kind != LoadKind::NewTab {
             self.cancel_loads(|load| load.tab == tab && load.kind != LoadKind::NewTab);
         }
@@ -329,11 +368,18 @@ impl Browser {
             .min()
     }
 
-    /// Runs the timers that are due in every tab's page.
+    /// Runs the timers that are due in every tab's page. A form they send
+    /// is loaded (see [`Browser::take_started`]).
     pub(crate) fn run_timers(&mut self) {
         let active = self.active;
+        let mut asked = Vec::new();
         for (index, tab) in self.tabs.iter_mut().enumerate() {
-            tab.run_timers(index == active);
+            if let Some(outcome) = tab.run_timers(index == active) {
+                asked.push((index, outcome));
+            }
+        }
+        for (index, outcome) in asked {
+            self.navigate(index, outcome);
         }
     }
 
@@ -369,7 +415,8 @@ impl Browser {
                 MenuResult::Cancelled => self.menu = None,
                 MenuResult::Chosen { select, option } => {
                     self.menu = None;
-                    self.tab().choose_option(select, option);
+                    let outcome = self.tab().choose_option(select, option);
+                    return self.apply(outcome);
                 }
             }
             return Action::Continue;
@@ -2365,5 +2412,103 @@ mod tests {
         viewer.finished(ticket, Ok(text_page("/a", "Page A")));
         assert_eq!(viewer.tabs.len(), 1);
         assert_eq!(viewer.tabs[0].url.path(), "/b");
+    }
+
+    #[test]
+    fn submit_buttons_go_through_the_pages_scripts() {
+        let mut viewer = scripted_viewer(
+            "<p id=out>Nothing yet</p>\
+             <form action=/search><input name=q value=x required>\
+             <input type=submit id=go value=Go></form>\
+             <script>\
+               let stop = true;\
+               document.forms[0].onsubmit = () => {\
+                 document.getElementById('out').textContent = 'Checked';\
+                 const go = !stop;\
+                 stop = false;\
+                 return go;\
+               };\
+             </script>",
+        );
+        // Its listener stops it the first time, and changes the page.
+        command(&mut viewer, KeyCode::Tab);
+        command(&mut viewer, KeyCode::Tab);
+        assert!(matches!(
+            command(&mut viewer, KeyCode::Enter),
+            Command::Continue
+        ));
+        assert_eq!(screen(&viewer)[0], "Checked");
+        // Then it lets it go.
+        match command(&mut viewer, KeyCode::Enter) {
+            Command::Load(_, request) => {
+                assert_eq!(request.address, "https://example.com/search?q=x");
+            }
+            other => panic!("{other:?}"),
+        }
+    }
+
+    #[test]
+    fn a_required_field_stops_a_scripted_submit() {
+        let mut viewer = scripted_viewer(
+            "<form><input name=q required><input type=submit value=Go></form><script></script>",
+        );
+        command(&mut viewer, KeyCode::Tab);
+        command(&mut viewer, KeyCode::Tab);
+        assert!(matches!(
+            command(&mut viewer, KeyCode::Enter),
+            Command::Continue
+        ));
+        assert_eq!(viewer.message.as_deref(), Some("Fill in q first"));
+        // The field is selected, to fill in.
+        assert_eq!(viewer.tabs[viewer.active].selected, Some(0));
+    }
+
+    #[test]
+    fn pages_can_send_forms_by_themselves() {
+        // From a timer.
+        let mut viewer = scripted_viewer(
+            "<form action=/later></form>\
+             <script>setTimeout(() => document.forms[0].submit(), 0)</script>",
+        );
+        assert!(viewer.take_started().is_empty());
+        viewer.run_timers();
+        let started = viewer.take_started();
+        assert_eq!(started.len(), 1);
+        assert_eq!(started[0].1.address, "https://example.com/later?");
+        let (timer_ticket, _) = started[0];
+
+        // As the page loads: it is sent once it is on screen.
+        let viewport = engine::Viewport {
+            scripting: true,
+            ..engine::Viewport::default()
+        };
+        let page = Page::from_html(
+            "<body onload='document.forms[0].submit()'><form action=/next></form>",
+            url(),
+            viewport,
+        );
+        viewer.loaded(LoadKind::New, page);
+        let started = viewer.take_started();
+        assert_eq!(started.len(), 1);
+        assert_eq!(started[0].1.address, "https://example.com/next?");
+        // It replaces the load the timer asked for.
+        assert_eq!(viewer.take_cancelled(), [timer_ticket]);
+    }
+
+    #[test]
+    fn choosing_an_option_can_send_the_form() {
+        let mut viewer = scripted_viewer(
+            "<form action=/sort><select name=by onchange='this.form.submit()'>\
+             <option>name<option>date</select></form>",
+        );
+        press(&mut viewer, KeyCode::Tab);
+        press(&mut viewer, KeyCode::Enter);
+        press(&mut viewer, KeyCode::Down);
+        match press(&mut viewer, KeyCode::Enter) {
+            Action::Load(request) => {
+                assert_eq!(request.address, "https://example.com/sort?by=date");
+            }
+            other => panic!("{other:?}"),
+        }
     }
 }

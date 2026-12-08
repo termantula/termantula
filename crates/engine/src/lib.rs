@@ -80,6 +80,9 @@ pub struct Page {
     /// The scripts' engine, kept for their event listeners. `None` if they
     /// don't run.
     scripts: Option<script::Scripts>,
+    /// The form the page's scripts last asked to send, until the viewer
+    /// takes it (see [`Page::take_navigation`]).
+    navigation: Option<Result<Submission, SubmitError>>,
 }
 
 /// What came of a click, as [`Page::click`] tells it.
@@ -329,6 +332,7 @@ impl Page {
             images: layout::Images::default(),
             console: Vec::new(),
             scripts: None,
+            navigation: None,
         };
         if viewport.scripting {
             page.run_scripts();
@@ -444,11 +448,30 @@ impl Page {
         // Keep the console from growing without end on a busy page.
         let excess = self.console.len().saturating_sub(MAX_CONSOLE);
         self.console.drain(..excess);
+        let requests = engine.take_form_requests();
         let changed = engine.take_changed();
+        // A later request replaces an earlier one, as a page can only go
+        // to one place.
+        for request in requests {
+            self.navigation = Some(match request {
+                script::FormRequest::Submit { form, submitter } => {
+                    self.submission(form, submitter, false)
+                }
+                script::FormRequest::Invalid(control) => Err(SubmitError::Required(control)),
+            });
+        }
         if changed {
             self.restyle();
         }
         changed
+    }
+
+    /// Takes the request the page's scripts made to send a form, as with
+    /// `form.submit()` or a click on a submit button they heard, if they
+    /// made one: the viewer should then load it, or say why it can't.
+    /// (Pages without scripts are sent with [`Page::submit`].)
+    pub fn take_navigation(&mut self) -> Option<Result<Submission, SubmitError>> {
+        self.navigation.take()
     }
 
     /// Whether the page's scripts ran: whether [`JsSettings`] allowed them

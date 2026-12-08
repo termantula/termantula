@@ -1,6 +1,7 @@
 // Form controls as scripts see them: HTMLInputElement and its kin, with
 // their `value`, `checked` and `selected`, which the browser keeps apart
-// from their attributes, and what clicking a checkbox or radio button does.
+// from their attributes, what clicking a checkbox or radio button does,
+// and sending and resetting forms.
 // See https://html.spec.whatwg.org/multipage/forms.html
 //
 // This is a function: the browser calls it with what the DOM script gave
@@ -8,7 +9,7 @@
 ((internals) => {
     "use strict";
     const { native, wrap, idOf, dispatch, trusted, elementClasses } = internals;
-    const { HTMLElement, Event, UIEvent } = globalThis;
+    const { HTMLElement, Event, UIEvent, DOMException } = globalThis;
 
     class InputEvent extends UIEvent {
         #init;
@@ -181,6 +182,17 @@
     reflect(HTMLButtonElement.prototype, ["name", "value"]);
     reflectBoolean(HTMLButtonElement.prototype, ["disabled", "autofocus"]);
 
+    // The event a form's `submit` listeners hear, with the button that sent
+    // it. See https://html.spec.whatwg.org/multipage/form-control-infrastructure.html#the-submitevent-interface
+    class SubmitEvent extends Event {
+        #submitter;
+        constructor(type, init = {}) {
+            super(type, init);
+            this.#submitter = init?.submitter ?? null;
+        }
+        get submitter() { return this.#submitter; }
+    }
+
     class HTMLFormElement extends HTMLElement {
         get elements() { return native.formControls(idOf(this)).map(wrap); }
         get length() { return this.elements.length; }
@@ -189,8 +201,26 @@
             return method === "post" || method === "dialog" ? method : "get";
         }
         set method(value) { this.setAttribute("method", String(value)); }
-        checkValidity() { return true; }
-        reportValidity() { return true; }
+        checkValidity() { return native.missingRequired(idOf(this)) == null; }
+        reportValidity() { return this.checkValidity(); }
+        // Sends the form at once: no `submit` event, and its controls are
+        // not checked.
+        submit() { native.submitForm(idOf(this), null); }
+        // Sends the form as a click on `submitter` (a submit button in it)
+        // would, or as Enter in a field would if there is none.
+        requestSubmit(submitter = null) {
+            if (submitter !== null) {
+                if (!(submitter instanceof HTMLElement)
+                    || native.buttonKind(idOf(submitter)) !== "submit") {
+                    throw new TypeError("requestSubmit: not a submit button");
+                }
+                if (submitter.form !== this) {
+                    throw new DOMException("The button is not in this form.", "NotFoundError");
+                }
+            }
+            requestSubmit(this, submitter);
+        }
+        reset() { reset(this); }
     }
     reflect(HTMLFormElement.prototype, ["name", "action", "target", "enctype"]);
     reflectBoolean(HTMLFormElement.prototype, ["noValidate"]);
@@ -203,7 +233,7 @@
         elementClasses.set(name, element);
     }
     Object.assign(globalThis, {
-        InputEvent, HTMLInputElement, HTMLTextAreaElement, HTMLSelectElement,
+        InputEvent, SubmitEvent, HTMLInputElement, HTMLTextAreaElement, HTMLSelectElement,
         HTMLOptionElement, HTMLButtonElement, HTMLFormElement,
     });
 
@@ -213,14 +243,69 @@
         dispatch(target, trusted(new Event("change", { bubbles: true })));
     };
 
+    // The forms whose `submit` listeners are running, which can't be sent
+    // again until they have finished.
+    const submitting = new Set();
+
+    // Sends `form`, by `submitter` if a button sends it: checks its
+    // controls (unless it says not to), fires `submit`, and if no listener
+    // cancels that, asks the browser to send it.
+    // See https://html.spec.whatwg.org/multipage/form-control-infrastructure.html#form-submission-algorithm
+    const requestSubmit = (form, submitter) => {
+        const id = idOf(form);
+        if (submitting.has(id)) return;
+        const novalidate = form.hasAttribute("novalidate")
+            || (submitter !== null && submitter.hasAttribute("formnovalidate"));
+        if (!novalidate) {
+            const invalid = native.missingRequired(id);
+            if (invalid != null) {
+                dispatch(wrap(invalid), trusted(new Event("invalid", { cancelable: true })));
+                native.reportInvalid(invalid);
+                return;
+            }
+        }
+        submitting.add(id);
+        let go_on;
+        try {
+            go_on = dispatch(form, trusted(new SubmitEvent("submit", {
+                bubbles: true, cancelable: true, submitter,
+            })));
+        } finally {
+            submitting.delete(id);
+        }
+        if (go_on) native.submitForm(id, submitter === null ? null : idOf(submitter));
+    };
+
+    // Resets `form`, unless a `reset` listener cancels it.
+    // See https://html.spec.whatwg.org/multipage/forms.html#concept-form-reset
+    const reset = (form) => {
+        const event = trusted(new Event("reset", { bubbles: true, cancelable: true }));
+        if (dispatch(form, event)) native.resetForm(idOf(form));
+    };
+
+    // A click, then what it does if no listener cancels it: a submit
+    // button sends its form, and a reset button resets it.
+    // See https://html.spec.whatwg.org/multipage/form-elements.html#the-button-element:activation-behaviour
+    internals.activate = (target, event) => {
+        const type = target instanceof HTMLInputElement ? target.type : null;
+        if (type === "checkbox" || type === "radio") {
+            return activateCheckable(target, event, type === "radio");
+        }
+        if (!dispatch(target, event)) return false;
+        const kind = native.buttonKind(idOf(target));
+        const form = kind === "" ? null : target.form;
+        if (form != null) {
+            if (kind === "submit") requestSubmit(form, target);
+            else reset(form);
+        }
+        return true;
+    };
+
     // A click on a checkbox or radio button checks it before the click's
     // listeners hear of it, and puts it back if they cancel the click;
     // otherwise `input` and `change` follow.
     // See https://html.spec.whatwg.org/multipage/input.html#the-input-element:legacy-pre-activation-behavior
-    internals.activate = (target, event) => {
-        const type = target instanceof HTMLInputElement ? target.type : null;
-        if (type !== "checkbox" && type !== "radio") return dispatch(target, event);
-        const radio = type === "radio";
+    const activateCheckable = (target, event, radio) => {
         const before = radio
             ? native.radioGroup(idOf(target)).map(wrap).find((other) => other.checked) ?? null
             : target.checked;
@@ -240,5 +325,12 @@
     internals.changed = (id) => {
         const target = wrap(id);
         if (target !== null) changed(target);
+    };
+
+    // You pressed Enter in a field of form `id`, which has no submit
+    // button to press.
+    internals.requestSubmit = (id) => {
+        const form = wrap(id);
+        if (form instanceof HTMLFormElement) requestSubmit(form, null);
     };
 })

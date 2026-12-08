@@ -1,7 +1,7 @@
 //! Sending forms: working out where a form goes, how, and with what.
 //! See https://html.spec.whatwg.org/multipage/form-control-infrastructure.html#form-submission-algorithm
 
-use dom::{ButtonKind, Control, Document, FormEntry, NodeId};
+use dom::{ButtonKind, Control, FormEntry, NodeId};
 use net::Post;
 use url::Url;
 use url::form_urlencoded;
@@ -38,14 +38,18 @@ impl Page {
             return None;
         }
         let form = document.form_owner(submitter)?;
-        Some(self.submission(form, Some(submitter)))
+        Some(self.submission(form, Some(submitter), true))
     }
 
     /// The request that pressing Enter in text field `field` makes, if it
     /// sends its form: when the form has no other text field, as with a
     /// search box. It is sent as if its first submit button was pressed.
     /// See https://html.spec.whatwg.org/multipage/form-control-infrastructure.html#implicit-submission
-    pub fn submit_from_field(&self, field: NodeId) -> Option<Result<Submission, SubmitError>> {
+    ///
+    /// If the page's scripts run, they hear of it first, as a click on
+    /// that button (or with none, the form's `submit` event), and may
+    /// cancel it: then this is `None`, and the page may have changed.
+    pub fn submit_from_field(&mut self, field: NodeId) -> Option<Result<Submission, SubmitError>> {
         let document = &self.document;
         if !matches!(
             document.control(field),
@@ -67,17 +71,33 @@ impl Page {
         if fields > 1 {
             return None;
         }
-        match document.default_button(form) {
-            Some(button) if document.is_disabled(button) => None,
-            button => Some(self.submission(form, button)),
+        let button = document.default_button(form);
+        if button.is_some_and(|button| document.is_disabled(button)) {
+            return None;
         }
+        let Some(engine) = &mut self.scripts else {
+            return Some(self.submission(form, button, true));
+        };
+        match button {
+            Some(button) => {
+                self.click(button);
+            }
+            None => {
+                engine.submit(form, &mut self.document);
+                self.after_scripts();
+            }
+        }
+        self.take_navigation()
     }
 
     /// The request for sending `form`, by `submitter` if a button sends it.
-    fn submission(
+    /// Its controls are checked first if `validate` (and it doesn't say
+    /// not to).
+    pub(crate) fn submission(
         &self,
         form: NodeId,
         submitter: Option<NodeId>,
+        validate: bool,
     ) -> Result<Submission, SubmitError> {
         let document = &self.document;
         // A submit button's `formaction` (and so on) wins over the form's
@@ -91,8 +111,9 @@ impl Page {
                 .map(str::trim)
         };
 
-        if attribute("novalidate").is_none()
-            && let Some(control) = missing_required(document, form)
+        if validate
+            && attribute("novalidate").is_none()
+            && let Some(control) = document.missing_required(form)
         {
             return Err(SubmitError::Required(control));
         }
@@ -144,52 +165,6 @@ impl Page {
             post: Some(post),
         })
     }
-}
-
-/// The first control of `form` that is `required` but empty or unchecked,
-/// if any. A disabled or read-only control is never checked.
-/// See https://html.spec.whatwg.org/multipage/input.html#attr-input-required
-fn missing_required(document: &Document, form: NodeId) -> Option<NodeId> {
-    document.form_controls(form).into_iter().find(|&id| {
-        let required = document
-            .node(id)
-            .as_element()
-            .is_some_and(|element| element.attribute("required").is_some());
-        if !required || document.is_disabled(id) || document.is_read_only(id) {
-            return false;
-        }
-        match document.control(id) {
-            Some(Control::Text | Control::Password | Control::TextArea) => {
-                document.value(id).is_empty()
-            }
-            Some(Control::Checkbox) => !document.checked(id),
-            // A required radio button needs one of its group checked.
-            Some(Control::Radio) => {
-                let name = document
-                    .node(id)
-                    .as_element()
-                    .and_then(|element| element.attribute("name"));
-                !document.form_controls(form).into_iter().any(|other| {
-                    document.control(other) == Some(Control::Radio)
-                        && document.checked(other)
-                        && (other == id
-                            || (name.is_some_and(|name| !name.is_empty())
-                                && document
-                                    .node(other)
-                                    .as_element()
-                                    .and_then(|element| element.attribute("name"))
-                                    == name))
-                })
-            }
-            // A required select needs a chosen option with a value, as its
-            // first option is often a "Choose one" with an empty value.
-            Some(Control::Select) => !document
-                .select_options(id)
-                .iter()
-                .any(|option| option.selected && !option.value.is_empty()),
-            _ => false,
-        }
-    })
 }
 
 /// Line breaks in names and values are sent as CR LF.
@@ -424,7 +399,7 @@ mod tests {
 
     #[test]
     fn enter_sends_a_form_with_one_text_field() {
-        let page = page(
+        let mut page = page(
             "<form action=/search><input name=q value=x><input type=checkbox name=c checked>\
              <input type=submit name=go value=Go></form>\
              <form><input name=user><input type=password name=pw></form>\
@@ -446,5 +421,91 @@ mod tests {
             Some("https://example.com/plain?only=")
         );
         assert_eq!(page.submit_from_field(ids[1]), None, "not a text field");
+    }
+
+    /// A page with `html` whose scripts run.
+    fn scripted(html: &str) -> Page {
+        let url = Url::parse("https://example.com/dir/page").expect("valid URL");
+        let viewport = Viewport {
+            scripting: true,
+            ..Viewport::default()
+        };
+        Page::from_html(html, url, viewport)
+    }
+
+    /// Where a request to send a form goes, or the control that stopped it.
+    fn sent(navigation: Option<Result<Submission, SubmitError>>) -> Option<Result<String, NodeId>> {
+        match navigation? {
+            Ok(submission) => Some(Ok(submission.url.to_string())),
+            Err(SubmitError::Required(control)) => Some(Err(control)),
+            Err(SubmitError::Unsupported(message)) => panic!("{message}"),
+        }
+    }
+
+    #[test]
+    fn scripts_send_forms_through_the_page() {
+        // Their `submit` listener changes what is sent.
+        let mut page = scripted(
+            "<form action=/search id=f><input name=q value=x id=q>\
+             <button name=go value=1>Go</button></form>\
+             <script>document.getElementById('f').addEventListener('submit', () => {\
+               document.getElementById('q').value = 'from script'; });</script>",
+        );
+        assert_eq!(page.take_navigation(), None);
+        let button = controls(&page)[1];
+        assert!(page.click(button).go_on);
+        assert_eq!(
+            sent(page.take_navigation()),
+            Some(Ok(
+                "https://example.com/search?q=from+script&go=1".to_string()
+            ))
+        );
+        assert_eq!(page.take_navigation(), None);
+    }
+
+    #[test]
+    fn forms_sent_as_the_page_loads_are_waiting() {
+        // `submit()` doesn't check the form, as pages that pass you on to
+        // another site rely on.
+        let mut page = scripted(
+            "<body onload='document.forms[0].submit()'>\
+             <form method=post action=https://other.example/login>\
+             <input type=hidden name=token value=abc><input name=x required></form>",
+        );
+        let navigation = page.take_navigation();
+        assert!(
+            matches!(&navigation, Some(Ok(Submission { url, post: Some(_) }))
+                if url.as_str() == "https://other.example/login"),
+            "{navigation:?}"
+        );
+    }
+
+    #[test]
+    fn enter_with_scripts_clicks_the_button_or_fires_submit() {
+        let mut page = scripted(
+            "<form action=/a><input name=q><button onclick='return false'>Go</button></form>\
+             <form action=/b onsubmit='this.elements[0].value += \"!\"'><input name=q value=hi></form>\
+             <form action=/c><input name=q required></form>",
+        );
+        let ids = controls(&page);
+        assert_eq!(
+            page.submit_from_field(ids[0]),
+            None,
+            "the click was cancelled"
+        );
+        assert_eq!(
+            sent(page.submit_from_field(ids[2])),
+            Some(Ok("https://example.com/b?q=hi%21".to_string()))
+        );
+        assert_eq!(sent(page.submit_from_field(ids[3])), Some(Err(ids[3])));
+    }
+
+    #[test]
+    fn scripts_reset_forms() {
+        let mut page = scripted("<form><input value=start><input type=reset></form>");
+        let ids = controls(&page);
+        page.set_value(ids[0], "typed");
+        assert!(page.click(ids[1]).changed);
+        assert_eq!(page.document.value(ids[0]), "start");
     }
 }

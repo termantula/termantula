@@ -2,7 +2,7 @@
 //! from changing them.
 
 use dom::{Document, NodeId};
-use termantula_script::{Level, Scripts};
+use termantula_script::{FormRequest, Level, Scripts};
 
 /// A page with `html` and its scripts' engine, once `script` has run.
 fn page(html: &str, script: &str) -> (Document, Scripts) {
@@ -166,4 +166,154 @@ fn typing_sends_input_and_change() {
     scripts.changed(t, &mut document);
     assert_eq!(console(&mut scripts), ["input hello true"]);
     assert!(document.dump().contains("\"You typed hello\""));
+}
+
+#[test]
+fn clicking_a_submit_button_fires_submit_then_asks_to_send() {
+    let (mut document, mut scripts) = page(
+        "<form id=f><input name=q value=x><button id=b>Go</button></form>",
+        "const f = document.getElementById('f');
+         document.getElementById('b').addEventListener('click', () => console.log('click'));
+         f.addEventListener('submit', (event) => console.log(
+             'submit', event instanceof SubmitEvent, event.submitter.id,
+             event.cancelable, event.isTrusted));",
+    );
+    let (form, button) = (by_id(&document, "f"), by_id(&document, "b"));
+    assert!(scripts.click(button, &mut document));
+    assert_eq!(console(&mut scripts), ["click", "submit true b true true"]);
+    assert_eq!(
+        scripts.take_form_requests(),
+        [FormRequest::Submit {
+            form,
+            submitter: Some(button)
+        }]
+    );
+    assert!(scripts.take_form_requests().is_empty());
+}
+
+#[test]
+fn cancelled_submits_are_not_sent() {
+    // Cancelled by the click, by `submit`, or by an `onsubmit` that
+    // returns false.
+    for script in [
+        "document.getElementById('b').onclick = () => false;",
+        "document.getElementById('f').addEventListener('submit', (e) => e.preventDefault());",
+        "document.getElementById('f').setAttribute('onsubmit', 'return false');",
+    ] {
+        let (mut document, mut scripts) = page(
+            "<form id=f><button id=b>Go</button><button id=n type=button>No</button></form>",
+            script,
+        );
+        scripts.click(by_id(&document, "b"), &mut document);
+        // A plain button sends nothing either.
+        scripts.click(by_id(&document, "n"), &mut document);
+        assert_eq!(console(&mut scripts), Vec::<String>::new(), "{script}");
+        assert!(scripts.take_form_requests().is_empty(), "{script}");
+    }
+}
+
+#[test]
+fn required_fields_stop_a_submit_before_its_event() {
+    let (mut document, mut scripts) = page(
+        "<form id=f><input id=t required><input type=submit id=b></form>",
+        "const f = document.getElementById('f');
+         f.addEventListener('submit', () => console.log('submit'));
+         document.getElementById('t').addEventListener('invalid', () => console.log('invalid'));
+         console.log(f.checkValidity());",
+    );
+    let (field, button) = (by_id(&document, "t"), by_id(&document, "b"));
+    scripts.click(button, &mut document);
+    assert_eq!(console(&mut scripts), ["false", "invalid"]);
+    assert_eq!(scripts.take_form_requests(), [FormRequest::Invalid(field)]);
+}
+
+#[test]
+fn scripts_can_send_forms() {
+    let (document, mut scripts) = page(
+        "<form id=f><input id=t required><button id=b>Go</button></form><button id=x>X</button>",
+        "const f = document.forms[0];
+         f.addEventListener('submit', (event) => console.log('submit', event.submitter?.id));
+         f.submit();
+         f.requestSubmit();
+         document.getElementById('t').value = 'filled';
+         f.requestSubmit();
+         f.requestSubmit(document.getElementById('b'));
+         try { f.requestSubmit(document.getElementById('x')); } catch (e) { console.log(e.name); }
+         try { f.requestSubmit(f); } catch (e) { console.log(e.name); }",
+    );
+    let (form, field, button) = (
+        by_id(&document, "f"),
+        by_id(&document, "t"),
+        by_id(&document, "b"),
+    );
+    // `submit()` skips the event and the check; `requestSubmit()` does both.
+    assert_eq!(
+        console(&mut scripts),
+        ["submit undefined", "submit b", "NotFoundError", "TypeError"]
+    );
+    assert_eq!(
+        scripts.take_form_requests(),
+        [
+            FormRequest::Submit {
+                form,
+                submitter: None
+            },
+            FormRequest::Invalid(field),
+            FormRequest::Submit {
+                form,
+                submitter: None
+            },
+            FormRequest::Submit {
+                form,
+                submitter: Some(button)
+            },
+        ]
+    );
+}
+
+#[test]
+fn a_submit_listener_cannot_submit_again() {
+    let (mut document, mut scripts) = page(
+        "<form id=f><button id=b>Go</button></form>",
+        "const f = document.getElementById('f');
+         f.addEventListener('submit', () => { console.log('submit'); f.requestSubmit(); });",
+    );
+    let form = by_id(&document, "f");
+    scripts.submit(form, &mut document);
+    assert_eq!(console(&mut scripts), ["submit"]);
+    assert_eq!(
+        scripts.take_form_requests(),
+        [FormRequest::Submit {
+            form,
+            submitter: None
+        }]
+    );
+}
+
+#[test]
+fn reset_buttons_and_reset_fire_reset() {
+    let (mut document, mut scripts) = page(
+        "<form id=f><input id=t value=start><input type=reset id=r></form>",
+        "const f = document.getElementById('f');
+         const t = document.getElementById('t');
+         let cancel = true;
+         f.onreset = (event) => { console.log('reset', event.cancelable); return !cancel; };
+         t.value = 'typed';
+         f.reset();
+         console.log(t.value);
+         cancel = false;
+         f.reset();
+         console.log(t.value);
+         t.value = 'again';",
+    );
+    assert_eq!(
+        console(&mut scripts),
+        ["reset true", "typed", "reset true", "start"]
+    );
+    let field = by_id(&document, "t");
+    assert_eq!(document.value(field), "again");
+    scripts.click(by_id(&document, "r"), &mut document);
+    assert_eq!(console(&mut scripts), ["reset true"]);
+    assert_eq!(document.value(field), "start");
+    assert!(scripts.take_changed());
 }
