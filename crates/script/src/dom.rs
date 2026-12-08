@@ -239,19 +239,7 @@ pub(crate) fn install<'js>(ctx: &Ctx<'js>, shared: &Arc<Shared>) -> rquickjs::Re
     functions.set(
         "elementById",
         Function::new(ctx.clone(), move |wanted: String| -> Option<u32> {
-            let document = lock(&s.document);
-            let mut stack = vec![document.root()];
-            while let Some(id) = stack.pop() {
-                let node = document.node(id);
-                if node
-                    .as_element()
-                    .is_some_and(|element| element.attribute("id") == Some(wanted.as_str()))
-                {
-                    return Some(index(id));
-                }
-                stack.extend(node.children().iter().rev());
-            }
-            None
+            lock(&s.document).element_by_id(&wanted).map(index)
         })?,
     )?;
 
@@ -325,7 +313,7 @@ fn node(document: &Document, id: u32) -> Option<NodeId> {
 
 /// A node's id, as scripts see it. A document has fewer than 2^32 nodes:
 /// it would need more memory than scripts may use.
-fn index(id: NodeId) -> u32 {
+pub(crate) fn index(id: NodeId) -> u32 {
     u32::try_from(id.index()).unwrap_or(u32::MAX)
 }
 

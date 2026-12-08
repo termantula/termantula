@@ -37,6 +37,12 @@
   link.setAttribute('href', '/elsewhere');
   link.append('A link made by a script');
   document.body.append(link);
+  // Runs once every script has: after the link above.
+  document.addEventListener('DOMContentLoaded', () => {
+    const note = document.createElement('p');
+    note.textContent = 'Added when the page had loaded.';
+    document.body.append(note);
+  });
 </script>
 </body>
 </html>

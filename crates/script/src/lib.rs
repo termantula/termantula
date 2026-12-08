@@ -14,10 +14,13 @@ mod dom;
 use std::sync::atomic::Ordering;
 use std::sync::{Arc, Mutex, PoisonError};
 
-use ::dom::Document;
+use ::dom::{Document, NodeId};
 use std::time::{Duration, Instant};
 
-use rquickjs::{CatchResultExt, CaughtError, Context, Function, Runtime, context::EvalOptions};
+use rquickjs::{
+    CatchResultExt, CaughtError, Context, Ctx, Function, Object, Runtime, Value,
+    context::EvalOptions,
+};
 
 /// The most memory a page's scripts may use together: 256 MiB.
 const MEMORY_LIMIT: usize = 256 * 1024 * 1024;
@@ -26,8 +29,13 @@ const MEMORY_LIMIT: usize = 256 * 1024 * 1024;
 /// deep recursion in real code, well within the thread's stack.
 const STACK_LIMIT: usize = 1024 * 1024;
 
-/// How long one script may run before it is stopped.
+/// How long one script may run before it is stopped, and the listeners
+/// for the page having loaded, which often do a script's work.
 const TIME_LIMIT: Duration = Duration::from_secs(2);
+
+/// How long the listeners for one event from you, such as a click, may
+/// run. They run while the browser waits, so this is much shorter.
+const EVENT_TIME_LIMIT: Duration = Duration::from_millis(100);
 
 /// The property a rejected promise is marked with, to know it again if a
 /// handler is added later.
@@ -96,13 +104,24 @@ pub enum ScriptError {
     /// `ReferenceError: x is not defined`.
     #[error("{0}")]
     Uncaught(String),
-    /// The script ran for longer than allowed, and was stopped.
-    #[error("stopped: ran for longer than {} seconds", TIME_LIMIT.as_secs())]
-    TooSlow,
+    /// The script ran for longer than allowed (this long), and was stopped.
+    #[error("stopped: ran for longer than {} ms", .0.as_millis())]
+    TooSlow(Duration),
+}
+
+/// What [`Scripts::run_lent`] runs.
+enum Work<'a> {
+    /// A script, with where it came from.
+    Script { source: &'a str, name: &'a str },
+    /// The listeners for the page having loaded.
+    Loaded,
+    /// The listeners for a click on the node with this id.
+    Click(u32),
 }
 
 /// A page's JavaScript: the global environment its scripts share, and what
-/// they have written to the console.
+/// they have written to the console. It is kept for as long as the page,
+/// for its event listeners.
 pub struct Scripts {
     // The context is dropped before the runtime it belongs to: fields are
     // dropped in the order they are declared.
@@ -182,7 +201,14 @@ impl Scripts {
                 ctx.globals().set("__termantula_console", send)?;
                 ctx.eval::<(), _>(PRELUDE)?;
                 dom::install(&ctx, &shared)?;
-                ctx.eval::<(), _>(dom::DOM_JS)
+                // What the DOM script gives back is for the browser alone
+                // (see `internal`), so it is kept in the runtime, where
+                // pages can't reach it.
+                let internals: Object = ctx.eval(dom::DOM_JS)?;
+                match ctx.store_userdata(internals) {
+                    Ok(_) => Ok(()),
+                    Err(_) => Err(rquickjs::Error::Unknown),
+                }
             })
             .map_err(setup)?;
         Ok(Scripts {
@@ -210,9 +236,36 @@ impl Scripts {
         name: &str,
         document: &mut Document,
     ) -> Result<(), ScriptError> {
-        // Lent to the DOM functions for the run, then taken back.
+        self.lend(document, Work::Script { source, name }, TIME_LIMIT)
+            .map(|_| ())
+    }
+
+    /// Tells the page it has loaded, once its scripts have run: the
+    /// `DOMContentLoaded` event, then `load`. A listener's error is written
+    /// to the console; one that runs for too long stops the rest.
+    pub fn loaded(&mut self, document: &mut Document) -> Result<(), ScriptError> {
+        self.lend(document, Work::Loaded, TIME_LIMIT).map(|_| ())
+    }
+
+    /// Tells the page you clicked `node`: the `click` event. Returns
+    /// whether the browser should go on to do what the click does, such as
+    /// following a link: false if a listener cancelled it. Listeners'
+    /// errors are written to the console.
+    pub fn click(&mut self, node: NodeId, document: &mut Document) -> bool {
+        let work = Work::Click(dom::index(node));
+        self.lend(document, work, EVENT_TIME_LIMIT).unwrap_or(true)
+    }
+
+    /// Runs `work` with `document` lent to the DOM functions, then takes
+    /// it back.
+    fn lend(
+        &mut self,
+        document: &mut Document,
+        work: Work<'_>,
+        limit: Duration,
+    ) -> Result<bool, ScriptError> {
         *lock(&self.shared.document) = std::mem::take(document);
-        let result = self.run_lent(source, name);
+        let result = self.run_lent(work, limit);
         *document = std::mem::take(&mut *lock(&self.shared.document));
         result
     }
@@ -223,20 +276,30 @@ impl Scripts {
         self.shared.changed.swap(false, Ordering::Relaxed)
     }
 
-    /// Runs a script on the document lent to it.
-    fn run_lent(&mut self, source: &str, name: &str) -> Result<(), ScriptError> {
-        *lock(&self.deadline) = Instant::now() + TIME_LIMIT;
+    /// Runs `work` on the document lent to it, for at most `limit`. A
+    /// script gives true; an event, whether it was not cancelled.
+    fn run_lent(&mut self, work: Work<'_>, limit: Duration) -> Result<bool, ScriptError> {
+        *lock(&self.deadline) = Instant::now() + limit;
         let deadline = Arc::clone(&self.deadline);
         let messages = Arc::clone(&self.messages);
         let result = self.context.with(|ctx| {
-            let mut options = EvalOptions::default();
-            // Scripts on web pages are not strict unless they ask to be.
-            options.strict = false;
-            options.filename = Some(name.to_string());
-            let result = match ctx.eval_with_options::<(), _>(source, options).catch(&ctx) {
-                Ok(()) => Ok(()),
+            let outcome = match work {
+                Work::Script { source, name } => {
+                    let mut options = EvalOptions::default();
+                    // Scripts on web pages are not strict unless they ask
+                    // to be.
+                    options.strict = false;
+                    options.filename = Some(name.to_string());
+                    ctx.eval_with_options::<(), _>(source, options)
+                        .map(|()| true)
+                }
+                Work::Loaded => internal::<Value>(&ctx, "loaded", ()).map(|_| true),
+                Work::Click(id) => internal::<bool>(&ctx, "click", (id,)),
+            };
+            let result = match outcome.catch(&ctx) {
+                Ok(go_on) => Ok(go_on),
                 // The interrupt handler stopped it.
-                Err(_) if Instant::now() > *lock(&deadline) => Err(ScriptError::TooSlow),
+                Err(_) if Instant::now() > *lock(&deadline) => Err(ScriptError::TooSlow(limit)),
                 Err(error) => Err(describe(error)),
             };
             // Reported at once, before what the script left waiting runs.
@@ -249,6 +312,7 @@ impl Scripts {
                     },
                 );
             }
+            report_thrown(&ctx, &messages);
             // Then what it left waiting, such as promise callbacks. One
             // that throws is logged, and the rest still run.
             while let Err(failed) = ctx.drain_jobs() {
@@ -267,6 +331,7 @@ impl Scripts {
                     },
                 );
             }
+            report_thrown(&ctx, &messages);
             result
         });
         for (_, text) in std::mem::take(&mut *lock(&self.rejections)) {
@@ -284,6 +349,46 @@ impl Scripts {
     /// The console's messages since the last time, oldest first.
     pub fn take_messages(&mut self) -> Vec<Message> {
         std::mem::take(&mut *lock(&self.messages))
+    }
+}
+
+impl std::fmt::Debug for Scripts {
+    /// Only says what it is: what is inside is the engine's.
+    fn fmt(&self, formatter: &mut std::fmt::Formatter<'_>) -> std::fmt::Result {
+        formatter.debug_struct("Scripts").finish_non_exhaustive()
+    }
+}
+
+/// Calls the function `name` of what the DOM script gave the browser (see
+/// dom.js) with `args`.
+fn internal<'js, R: rquickjs::FromJs<'js>>(
+    ctx: &Ctx<'js>,
+    name: &str,
+    args: impl rquickjs::function::IntoArgs<'js>,
+) -> rquickjs::Result<R> {
+    let internals = match ctx.userdata::<Object>() {
+        Some(internals) => internals.clone(),
+        None => return Err(rquickjs::Error::Unknown),
+    };
+    let function: Function = internals.get(name)?;
+    function.call(args)
+}
+
+/// Writes to the console what event listeners threw, as browsers do: such
+/// an error doesn't stop the other listeners, or the script that sent the
+/// event.
+fn report_thrown(ctx: &Ctx<'_>, messages: &Mutex<Vec<Message>>) {
+    let Ok(thrown) = internal::<Vec<Value>>(ctx, "takeErrors", ()) else {
+        return;
+    };
+    for value in thrown {
+        push(
+            messages,
+            Message {
+                level: Level::Error,
+                text: describe_value(value).to_string(),
+            },
+        );
     }
 }
 
@@ -475,7 +580,7 @@ mod tests {
         let mut scripts = Scripts::new().expect("engine");
         assert_eq!(
             scripts.run("while (true) {}", "loop.js", &mut Document::default()),
-            Err(ScriptError::TooSlow)
+            Err(ScriptError::TooSlow(TIME_LIMIT))
         );
         assert!(start.elapsed() < TIME_LIMIT * 3);
         // The next script gets its own time.

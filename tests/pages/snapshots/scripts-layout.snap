@@ -3,8 +3,8 @@ source: tests/pages.rs
 expression: layout
 input_file: tests/pages/scripts.html
 ---
-block <html> at 0,16 size 640x208
-  block <body> at 0,16 size 640x208
+block <html> at 0,16 size 640x240
+  block <body> at 0,16 size 640x240
     block <h1> at 0,16 size 640x16
       line at y 16: "Pages changed by their scripts"
     block <p> at 0,48 size 640x16
@@ -22,3 +22,5 @@ block <html> at 0,16 size 640x208
       line at y 176: "3 items, made by a script."
     anonymous block at 0,208 size 640x16
       line at y 208: "[1]A link made by a script"
+    block <p> at 0,240 size 640x16
+      line at y 240: "Added when the page had loaded."

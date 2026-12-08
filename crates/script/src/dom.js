@@ -97,15 +97,330 @@
         return wrap(siblings[siblings.indexOf(node[ID]) + step]);
     };
 
-    // Events come later: for now, listeners are accepted and never called.
-    class EventTarget {
-        constructor() { illegal(); }
-        addEventListener() {}
-        removeEventListener() {}
-        dispatchEvent() { return true; }
+    // Events. See https://dom.spec.whatwg.org/#events
+    //
+    // What is private to an event (its target, whether it was cancelled...)
+    // is kept here, keyed by the event, so dispatch can change it and
+    // scripts can only read it.
+    const eventState = new WeakMap();
+    // Each target's listeners: a Map of event type to a list of entries.
+    const listenerLists = new WeakMap();
+    // Each target's `onclick`-style handlers set by scripts: a Map of
+    // event type to a function or null.
+    const handlerValues = new WeakMap();
+    // What listeners threw, for the browser to log (see `takeErrors`).
+    let thrown = [];
+
+    const NONE = 0, CAPTURING_PHASE = 1, AT_TARGET = 2, BUBBLING_PHASE = 3;
+
+    class Event {
+        constructor(type, init = {}) {
+            if (arguments.length === 0) {
+                throw new TypeError("Event needs a type");
+            }
+            eventState.set(this, {
+                type: String(type),
+                bubbles: Boolean(init?.bubbles),
+                cancelable: Boolean(init?.cancelable),
+                composed: Boolean(init?.composed),
+                trusted: false,
+                target: null,
+                currentTarget: null,
+                phase: NONE,
+                path: [],
+                canceled: false,
+                passive: false,
+                stop: false,
+                stopNow: false,
+                dispatching: false,
+                timeStamp: Date.now(),
+            });
+        }
+        get type() { return eventState.get(this).type; }
+        get bubbles() { return eventState.get(this).bubbles; }
+        get cancelable() { return eventState.get(this).cancelable; }
+        get composed() { return eventState.get(this).composed; }
+        get isTrusted() { return eventState.get(this).trusted; }
+        get target() { return eventState.get(this).target; }
+        get srcElement() { return this.target; }
+        get currentTarget() { return eventState.get(this).currentTarget; }
+        get eventPhase() { return eventState.get(this).phase; }
+        get defaultPrevented() { return eventState.get(this).canceled; }
+        get returnValue() { return !this.defaultPrevented; }
+        set returnValue(value) { if (!value) this.preventDefault(); }
+        get cancelBubble() { return eventState.get(this).stop; }
+        set cancelBubble(value) { if (value) this.stopPropagation(); }
+        get timeStamp() { return eventState.get(this).timeStamp; }
+        composedPath() {
+            const state = eventState.get(this);
+            return state.dispatching ? [...state.path] : [];
+        }
+        preventDefault() {
+            const state = eventState.get(this);
+            if (state.cancelable && !state.passive) state.canceled = true;
+        }
+        stopPropagation() { eventState.get(this).stop = true; }
+        stopImmediatePropagation() {
+            const state = eventState.get(this);
+            state.stop = true;
+            state.stopNow = true;
+        }
+    }
+    Object.assign(Event, { NONE, CAPTURING_PHASE, AT_TARGET, BUBBLING_PHASE });
+
+    class CustomEvent extends Event {
+        #detail;
+        constructor(type, init = {}) {
+            super(type, init);
+            this.#detail = init?.detail ?? null;
+        }
+        get detail() { return this.#detail; }
     }
 
+    class UIEvent extends Event {
+        #detail;
+        constructor(type, init = {}) {
+            super(type, init);
+            this.#detail = Number(init?.detail ?? 0);
+        }
+        get detail() { return this.#detail; }
+        get view() { return globalThis; }
+    }
+
+    class MouseEvent extends UIEvent {
+        #init;
+        constructor(type, init = {}) {
+            super(type, init);
+            this.#init = init ?? {};
+        }
+        get button() { return Number(this.#init.button ?? 0); }
+        get buttons() { return Number(this.#init.buttons ?? 0); }
+        get clientX() { return Number(this.#init.clientX ?? 0); }
+        get clientY() { return Number(this.#init.clientY ?? 0); }
+        get screenX() { return Number(this.#init.screenX ?? 0); }
+        get screenY() { return Number(this.#init.screenY ?? 0); }
+        get pageX() { return this.clientX; }
+        get pageY() { return this.clientY; }
+        get offsetX() { return 0; }
+        get offsetY() { return 0; }
+        get ctrlKey() { return Boolean(this.#init.ctrlKey); }
+        get shiftKey() { return Boolean(this.#init.shiftKey); }
+        get altKey() { return Boolean(this.#init.altKey); }
+        get metaKey() { return Boolean(this.#init.metaKey); }
+        get relatedTarget() { return this.#init.relatedTarget ?? null; }
+        getModifierState() { return false; }
+    }
+
+    // `capture` from addEventListener's third argument, which can be a
+    // boolean or an object.
+    const captureOf = (options) =>
+        typeof options === "object" && options !== null ? Boolean(options.capture) : Boolean(options);
+
+    const listenersFor = (target, type) => {
+        let lists = listenerLists.get(target);
+        if (!lists) {
+            lists = new Map();
+            listenerLists.set(target, lists);
+        }
+        let list = lists.get(type);
+        if (!list) {
+            list = [];
+            lists.set(type, list);
+        }
+        return list;
+    };
+
+    class EventTarget {
+        addEventListener(type, callback, options) {
+            if (callback === null || callback === undefined) return;
+            const target = this ?? globalThis;
+            const list = listenersFor(target, String(type));
+            const capture = captureOf(options);
+            if (list.some((entry) => entry.callback === callback && entry.capture === capture)) {
+                return;
+            }
+            const object = typeof options === "object" && options !== null ? options : {};
+            const entry = {
+                callback,
+                capture,
+                once: Boolean(object.once),
+                passive: Boolean(object.passive),
+                removed: false,
+            };
+            if (object.signal?.aborted) return;
+            object.signal?.addEventListener?.("abort", () => remove(target, String(type), entry));
+            list.push(entry);
+        }
+        removeEventListener(type, callback, options) {
+            const target = this ?? globalThis;
+            const capture = captureOf(options);
+            const list = listenerLists.get(target)?.get(String(type)) ?? [];
+            const entry = list.find((entry) => entry.callback === callback && entry.capture === capture);
+            if (entry) remove(target, String(type), entry);
+        }
+        dispatchEvent(event) {
+            if (!eventState.has(event)) {
+                throw new TypeError("parameter is not of type 'Event'");
+            }
+            if (eventState.get(event).dispatching) {
+                throw new DOMException("The event is already being dispatched.", "InvalidStateError");
+            }
+            return dispatch(this ?? globalThis, event);
+        }
+    }
+
+    const remove = (target, type, entry) => {
+        entry.removed = true;
+        const list = listenerLists.get(target)?.get(type);
+        if (list) list.splice(list.indexOf(entry), 1);
+    };
+
+    // The object after `target` on an event's path: a node's parent, then
+    // the document, then the window, except for `load`, which stops at
+    // the document. See https://dom.spec.whatwg.org/#get-the-parent
+    const parentOf = (target, event) => {
+        if (target === globalThis) return null;
+        if (!(target instanceof Node)) return null;
+        if (target.nodeType === 9) return event.type === "load" ? null : globalThis;
+        return target.parentNode;
+    };
+
+    // Runs `event` through its path from `target`: capturing down to it,
+    // then at it, then bubbling back up if it bubbles. Returns false if a
+    // listener cancelled it. See https://dom.spec.whatwg.org/#concept-event-dispatch
+    const dispatch = (target, event) => {
+        const state = eventState.get(event);
+        state.dispatching = true;
+        state.target = target;
+        const path = [];
+        for (let item = target; item !== null && path.length < 10000; item = parentOf(item, event)) {
+            path.push(item);
+        }
+        state.path = path;
+        for (let i = path.length - 1; i > 0 && !state.stop; i--) {
+            invoke(path[i], event, CAPTURING_PHASE);
+        }
+        if (!state.stop) invoke(target, event, AT_TARGET);
+        if (state.bubbles) {
+            for (let i = 1; i < path.length && !state.stop; i++) {
+                invoke(path[i], event, BUBBLING_PHASE);
+            }
+        }
+        state.dispatching = false;
+        state.currentTarget = null;
+        state.phase = NONE;
+        state.path = [];
+        state.stop = false;
+        state.stopNow = false;
+        return !state.canceled;
+    };
+
+    // Calls `target`'s listeners for `event` in `phase`, in the order they
+    // were added. One that throws is noted, and the rest still run.
+    const invoke = (target, event, phase) => {
+        const state = eventState.get(event);
+        state.currentTarget = target;
+        state.phase = phase;
+        attributeHandler(target, state.type);
+        const list = listenerLists.get(target)?.get(state.type);
+        if (!list) return;
+        for (const entry of [...list]) {
+            if (entry.removed) continue;
+            if (phase === CAPTURING_PHASE && !entry.capture) continue;
+            if (phase === BUBBLING_PHASE && entry.capture) continue;
+            if (entry.once) remove(target, state.type, entry);
+            state.passive = entry.passive;
+            try {
+                const callback = entry.callback;
+                if (typeof callback === "function") {
+                    callback.call(target, event);
+                } else if (typeof callback?.handleEvent === "function") {
+                    callback.handleEvent(event);
+                }
+            } catch (error) {
+                thrown.push(error);
+            }
+            state.passive = false;
+            if (state.stopNow) break;
+        }
+    };
+
+    // Event handlers: `element.onclick = ...` and `onclick="..."`. A
+    // handler is one more listener, added where it was first set; one that
+    // returns false cancels the event.
+    // See https://html.spec.whatwg.org/multipage/webappapis.html#event-handler-attributes
+    const HANDLER_TYPES = [
+        "abort", "blur", "change", "click", "contextmenu", "dblclick", "error", "focus",
+        "focusin", "focusout", "input", "keydown", "keypress", "keyup", "load",
+        "mousedown", "mouseenter", "mouseleave", "mousemove", "mouseout", "mouseover",
+        "mouseup", "reset", "resize", "scroll", "select", "submit", "toggle",
+    ];
+    const handlerListener = (target, type) => function (event) {
+        const handler = handlerValue(target, type);
+        if (typeof handler !== "function") return;
+        const result = handler.call(target, event);
+        if (result === false) event.preventDefault();
+    };
+    // Adds the listener that calls `target`'s `type` handler, once: last,
+    // or `first`, for one from an attribute in the HTML, which browsers
+    // add as the page is parsed, before any script's.
+    const ensureHandlerListener = (target, type, first) => {
+        const values = handlerValues.get(target) ?? new Map();
+        handlerValues.set(target, values);
+        if (!values.has(type)) {
+            values.set(type, undefined);
+            target.addEventListener.call(target, type, handlerListener(target, type));
+            if (first) {
+                const list = listenersFor(target, type);
+                list.unshift(list.pop());
+            }
+        }
+        return values;
+    };
+    // The element whose attributes hold the window's handlers: `<body
+    // onload="...">` is the window's `onload`.
+    const handlerElement = (target) =>
+        target === globalThis ? document.body : target instanceof Element ? target : null;
+    // `target`'s handler for `type`: the one a script set, or else one
+    // made from its `on...` attribute.
+    const handlerValue = (target, type) => {
+        const values = handlerValues.get(target);
+        const value = values?.get(type);
+        if (value !== undefined) return value;
+        const element = handlerElement(target);
+        const code = element?.getAttribute("on" + type);
+        if (code === null || code === undefined) return null;
+        try {
+            return new Function("event", code);
+        } catch (error) {
+            thrown.push(error);
+            return null;
+        }
+    };
+    // A target with an `on...` attribute gets its handler's listener when
+    // an event of that type first reaches it.
+    const attributeHandler = (target, type) => {
+        if (!HANDLER_TYPES.includes(type)) return;
+        const element = handlerElement(target);
+        if (element?.hasAttribute("on" + type)) ensureHandlerListener(target, type, true);
+    };
+    const defineHandlers = (object) => {
+        for (const type of HANDLER_TYPES) {
+            Object.defineProperty(object, "on" + type, {
+                configurable: true,
+                enumerable: true,
+                get() { return handlerValue(this ?? globalThis, type); },
+                set(value) {
+                    const target = this ?? globalThis;
+                    const values = ensureHandlerListener(target, type, false);
+                    values.set(type, typeof value === "function" ? value : null);
+                },
+            });
+        }
+    };
+
     class Node extends EventTarget {
+        constructor() { super(); illegal(); }
         get nodeType() { return native.nodeType(this[ID]); }
         get nodeName() {
             switch (this.nodeType) {
@@ -343,7 +658,15 @@
             return null;
         }
     }
-    class HTMLElement extends Element {}
+    class HTMLElement extends Element {
+        click() {
+            if (this.hasAttribute("disabled")) return;
+            dispatch(this, new MouseEvent("click", {
+                bubbles: true, cancelable: true, composed: true, detail: 1,
+            }));
+        }
+    }
+    defineHandlers(HTMLElement.prototype);
 
     class CharacterData extends Node {
         get data() { return this.textContent; }
@@ -383,9 +706,50 @@
         createTextNode(text) { return wrap(native.createText(String(text))); }
     }
 
+    defineHandlers(Document.prototype);
+
     Object.assign(globalThis, {
         EventTarget, Node, Element, HTMLElement, CharacterData, Text, Comment, Document,
-        DOMTokenList, DOMException,
+        DOMTokenList, DOMException, Event, CustomEvent, UIEvent, MouseEvent,
     });
     globalThis.document = wrap(native.root());
+
+    // The window is an event target too: the end of most events' paths.
+    for (const name of ["addEventListener", "removeEventListener", "dispatchEvent"]) {
+        const method = EventTarget.prototype[name];
+        globalThis[name] = (...values) => method.apply(globalThis, values);
+    }
+    defineHandlers(globalThis);
+
+    // An event from the browser rather than a script: `isTrusted` is true.
+    const trusted = (event) => {
+        eventState.get(event).trusted = true;
+        return event;
+    };
+
+    // For the browser, not the page: this is the value of the script that
+    // defines the DOM, which only the browser sees.
+    return {
+        // The page has loaded: `DOMContentLoaded` at the document, then
+        // `load` at the window.
+        loaded() {
+            dispatch(document, trusted(new Event("DOMContentLoaded", { bubbles: true })));
+            dispatch(globalThis, trusted(new Event("load")));
+        },
+        // You clicked node `id`. Returns false if a listener cancelled it,
+        // so the browser doesn't do what the click would (follow a link...).
+        click(id) {
+            const target = wrap(id);
+            if (target === null) return true;
+            return dispatch(target, trusted(new MouseEvent("click", {
+                bubbles: true, cancelable: true, composed: true, detail: 1,
+            })));
+        },
+        // What listeners have thrown since the last time.
+        takeErrors() {
+            const errors = thrown;
+            thrown = [];
+            return errors;
+        },
+    };
 })();

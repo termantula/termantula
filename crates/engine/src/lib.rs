@@ -31,6 +31,9 @@ use url::Url;
 /// CSS pixels, and `@media (min-width: ...)` is tested in them, so a
 /// terminal 80 columns wide is a 640 pixel viewport.
 pub const CELL_WIDTH: f32 = layout::CELL_WIDTH;
+/// How many console messages a page keeps: older ones are dropped.
+const MAX_CONSOLE: usize = 1000;
+
 /// How tall one terminal cell is, in CSS pixels: one line of text.
 pub const CELL_HEIGHT: f32 = layout::LINE_HEIGHT;
 
@@ -43,8 +46,12 @@ pub fn viewport_for_cells(columns: usize, rows: usize) -> Viewport {
     }
 }
 
-/// A loaded page: its document and the computed styles of its elements.
-#[derive(Debug, Clone)]
+/// A loaded page: its document and the computed styles of its elements,
+/// and its scripts' engine, if they run.
+///
+/// It can't be copied (it isn't `Clone`): a page's scripts' engine is one
+/// of a kind.
+#[derive(Debug)]
 pub struct Page {
     /// Where the page came from, after any redirects.
     pub url: Url,
@@ -69,6 +76,19 @@ pub struct Page {
     /// What the page's scripts wrote to the console, and the errors they
     /// didn't catch, oldest first, if they ran.
     pub console: Vec<script::Message>,
+    /// The scripts' engine, kept for their event listeners. `None` if they
+    /// don't run.
+    scripts: Option<script::Scripts>,
+}
+
+/// What came of a click, as [`Page::click`] tells it.
+#[derive(Debug, Clone, Copy, PartialEq, Eq)]
+pub struct Clicked {
+    /// Whether to go on to do what the click does (follow the link, check
+    /// the box...): false if the page's scripts cancelled it.
+    pub go_on: bool,
+    /// Whether the scripts changed the page, so it must be drawn again.
+    pub changed: bool,
 }
 
 /// Loads the page at `address` (a URL or a local file path) with `client`,
@@ -278,6 +298,7 @@ impl Page {
             viewport,
             images: layout::Images::default(),
             console: Vec::new(),
+            scripts: None,
         };
         if viewport.scripting {
             page.run_scripts();
@@ -289,12 +310,10 @@ impl Page {
     /// to the console in [`Page::console`]. For now, only scripts in the
     /// page itself run (not those with a `src`). Scripts see the document
     /// through the DOM, and if they change it the page is styled again. An
-    /// error in one script doesn't stop the next.
+    /// error in one script doesn't stop the next. Then the page is told it
+    /// has loaded (`DOMContentLoaded`, then `load`), and the engine is
+    /// kept, for the listeners the scripts added.
     fn run_scripts(&mut self) {
-        let scripts = inline_scripts(&self.document);
-        if scripts.is_empty() {
-            return;
-        }
         let mut engine = match script::Scripts::new() {
             Ok(engine) => engine,
             Err(error) => {
@@ -303,15 +322,45 @@ impl Page {
             }
         };
         let name = self.url.to_string();
-        for source in scripts {
+        for source in inline_scripts(&self.document) {
             // An error is on the console already.
             let _ = engine.run(&source, &name, &mut self.document);
         }
+        let _ = engine.loaded(&mut self.document);
+        self.scripts = Some(engine);
+        self.after_scripts();
+    }
+
+    /// Tells the page's scripts you clicked `node`, if they run, and
+    /// restyles the page if they changed it. Its listeners may cancel the
+    /// click, so check [`Clicked::go_on`] before doing what the click does.
+    pub fn click(&mut self, node: NodeId) -> Clicked {
+        let Some(engine) = &mut self.scripts else {
+            return Clicked {
+                go_on: true,
+                changed: false,
+            };
+        };
+        let go_on = engine.click(node, &mut self.document);
+        let changed = self.after_scripts();
+        Clicked { go_on, changed }
+    }
+
+    /// Keeps what scripts wrote to the console, and restyles the page if
+    /// they changed it. Returns whether they did.
+    fn after_scripts(&mut self) -> bool {
+        let Some(engine) = &mut self.scripts else {
+            return false;
+        };
         self.console.extend(engine.take_messages());
-        // A script that changed the document changed what the page shows.
-        if engine.take_changed() {
+        // Keep the console from growing without end on a busy page.
+        let excess = self.console.len().saturating_sub(MAX_CONSOLE);
+        self.console.drain(..excess);
+        let changed = engine.take_changed();
+        if changed {
             self.restyle();
         }
+        changed
     }
 
     /// Whether the page's scripts ran: whether [`JsSettings`] allowed them
@@ -978,6 +1027,51 @@ mod tests {
         // A new element is styled too: a heading, above the rest.
         let added = text.find("Added by a script").expect("the new heading");
         assert!(added < text.find("New text").expect("the changed text"));
+    }
+
+    #[test]
+    fn clicks_reach_the_pages_listeners() {
+        let html = "<p id=count>0 clicks</p><a href=/next id=link>Next</a>\
+                    <script>\
+                      let clicks = 0;\
+                      addEventListener('load', () => document.title = 'Loaded');\
+                      document.getElementById('link').addEventListener('click', (e) => {\
+                        clicks++;\
+                        document.getElementById('count').textContent = clicks + ' clicks';\
+                        if (clicks > 1) e.preventDefault();\
+                      });\
+                    </script>";
+        let mut page = Page::from_html(html, url("https://example.com/"), scripted());
+        assert_eq!(page.title().as_deref(), Some("Loaded"));
+        let link = page.document.element_by_id("link").expect("the link");
+        let clicked = page.click(link);
+        assert_eq!(
+            clicked,
+            Clicked {
+                go_on: true,
+                changed: true
+            }
+        );
+        assert!(page.paint(80).dump().contains("1 clicks"));
+        assert_eq!(
+            page.click(link),
+            Clicked {
+                go_on: false,
+                changed: true
+            }
+        );
+        assert!(page.paint(80).dump().contains("2 clicks"));
+
+        // Without scripts, a click just goes on.
+        let mut page = Page::from_html(html, url("https://example.com/"), Viewport::default());
+        let link = page.document.element_by_id("link").expect("the link");
+        assert_eq!(
+            page.click(link),
+            Clicked {
+                go_on: true,
+                changed: false
+            }
+        );
     }
 
     #[test]

@@ -2052,6 +2052,67 @@ mod tests {
 
     const TWO_LINKS: &str = r#"<p><a href="/a">A</a> <a href="/b">B</a></p>"#;
 
+    /// A viewer on `html`, with its scripts running.
+    fn scripted_viewer(html: &str) -> Browser {
+        let viewport = engine::Viewport {
+            scripting: true,
+            ..engine::Viewport::default()
+        };
+        Browser::new(
+            Page::from_html(html, url(), viewport),
+            100,
+            5,
+            Background::Dark,
+        )
+    }
+
+    #[test]
+    fn enter_clicks_for_the_pages_scripts() {
+        let mut viewer = scripted_viewer(
+            "<p id=out>Nothing yet</p>\
+             <button type=button id=more>More</button> <a href=/away id=away>Away</a>\
+             <script>\
+               const out = document.getElementById('out');\
+               document.getElementById('more').onclick = () => out.textContent = 'Button pressed';\
+               document.getElementById('away').addEventListener('click', (e) => {\
+                 e.preventDefault();\
+                 out.textContent = 'Link stopped';\
+               });\
+             </script>",
+        );
+        // The button: its listener changes the page, which is drawn again,
+        // with the button still selected.
+        command(&mut viewer, KeyCode::Tab);
+        assert!(matches!(
+            command(&mut viewer, KeyCode::Enter),
+            Command::Continue
+        ));
+        assert_eq!(screen(&viewer)[0], "Button pressed");
+        assert_eq!(viewer.tabs[viewer.active].selected, Some(0));
+        assert!(!screen(&viewer)[4].contains("JavaScript"));
+        // The link: its listener cancels the click, so it isn't followed.
+        command(&mut viewer, KeyCode::Tab);
+        assert!(matches!(
+            command(&mut viewer, KeyCode::Enter),
+            Command::Continue
+        ));
+        assert_eq!(screen(&viewer)[0], "Link stopped");
+    }
+
+    #[test]
+    fn without_scripts_their_buttons_and_links_say_so() {
+        let mut viewer = viewer("<button type=button>B</button> <a href='javascript:go()'>L</a>");
+        command(&mut viewer, KeyCode::Tab);
+        command(&mut viewer, KeyCode::Enter);
+        assert!(screen(&viewer)[4].contains("needs JavaScript: press J"));
+        command(&mut viewer, KeyCode::Tab);
+        assert!(matches!(
+            command(&mut viewer, KeyCode::Enter),
+            Command::Continue
+        ));
+        assert!(screen(&viewer)[4].contains("needs JavaScript: press J"));
+    }
+
     #[test]
     fn r_loads_the_page_again_at_the_same_place() {
         let mut viewer = Browser::new(lines_page(20), 100, 5, Background::Dark);

@@ -55,8 +55,9 @@ JavaScript is off unless you turn it on for a site: press `J` in the
 viewer, and the page loads again with its scripts running (`JS` in the
 status bar says they ran). Your choices are saved in
 `javascript.txt`, next to the cookies, and `--js on` runs scripts on every
-other site too. Scripts run once, as the page loads; events, timers and
-`fetch` are not there yet, so many sites still work better without them.
+other site too. Scripts run as the page loads, and their listeners hear
+your clicks; timers and `fetch` are not there yet, so many sites still work
+better without them.
 A dump runs scripts only with `--js on` (or `--dump-console`), whatever the
 file says.
 

@@ -118,9 +118,10 @@ impl Tab {
                 Some(result) => self.send(result),
                 None => Outcome::Message("This button is not in a form".to_string()),
             },
-            Control::Button(ButtonKind::Plain) => {
-                Outcome::Message("This button needs JavaScript, which is not supported".to_string())
-            }
+            // What it does is up to the page's scripts, which have had
+            // its click.
+            Control::Button(ButtonKind::Plain) if self.scripting() => Outcome::Done,
+            Control::Button(ButtonKind::Plain) => Outcome::Message(super::NEEDS_JS.to_string()),
             Control::File => {
                 Outcome::Message("Choosing files to send is not supported yet".to_string())
             }

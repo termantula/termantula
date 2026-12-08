@@ -137,10 +137,9 @@ fn scripting_says_whether_scripts_run() {
         ..wide(640.0)
     };
     let check = |query: &str| MediaQueryList::parse(query).matches(&viewport);
-    // They run as the page loads, and not after.
     assert!(check("(scripting)"));
-    assert!(check("(scripting: initial-only)"));
-    assert!(!check("(scripting: enabled)"));
+    assert!(check("(scripting: enabled)"));
+    assert!(!check("(scripting: initial-only)"));
     assert!(!check("(scripting: none)"));
 }
 

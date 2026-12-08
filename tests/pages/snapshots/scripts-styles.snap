@@ -23,3 +23,4 @@ html  display: block
     div#more  display: none
     script  display: none
     a  display: inline; color: #0000ee; text-decoration-line: underline
+    p  display: block; margin: 16px 0px 16px 0px

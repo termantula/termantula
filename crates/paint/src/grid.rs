@@ -234,7 +234,7 @@ impl DisplayList {
             .links
             .iter()
             .filter_map(|link| match &link.target {
-                crate::Target::Url { url, number } => Some((*number, url.as_str())),
+                crate::Target::Url { url, number, .. } => Some((*number, url.as_str())),
                 crate::Target::Control(_) => None,
             })
             .collect();

@@ -54,6 +54,8 @@ pub struct BoxTree {
 pub enum Target {
     /// A link (`<a href>`).
     Link {
+        /// The `<a>` element.
+        node: NodeId,
         /// Its `href`, as written.
         href: String,
         /// Its number, shown as `[n]` before it. Links are numbered from 1
@@ -205,7 +207,7 @@ impl BoxTree {
             let _ = write!(line, " marker {marker:?}");
         }
         match layout_box.link.and_then(|link| self.links.get(link)) {
-            Some(Target::Link { href, number }) => {
+            Some(Target::Link { href, number, .. }) => {
                 let _ = write!(line, " link {number} {href:?}");
             }
             Some(Target::Control(_)) => line.push_str(" control"),
@@ -596,7 +598,7 @@ impl Builder<'_> {
 
     /// Fills in the children of box `new`, made for `element`.
     fn fill(&mut self, new: BoxId, id: NodeId, element: &Element) {
-        let mut children = self.link_number(new, element);
+        let mut children = self.link_number(new, id, element);
         let button = element.name() == "button" && element.is_html();
         if button {
             self.add_control(new, id);
@@ -617,12 +619,13 @@ impl Builder<'_> {
 
     /// For a link, notes it, and returns the box of its number (`[n]`),
     /// which goes before its text.
-    fn link_number(&mut self, new: BoxId, element: &Element) -> Vec<BoxId> {
+    fn link_number(&mut self, new: BoxId, node: NodeId, element: &Element) -> Vec<BoxId> {
         if element.name() == "a"
             && let Some(href) = element.attribute("href")
         {
             self.link_count += 1;
             self.links.push(Target::Link {
+                node,
                 href: href.trim().to_string(),
                 number: self.link_count,
             });

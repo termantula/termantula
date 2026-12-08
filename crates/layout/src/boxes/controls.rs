@@ -152,7 +152,7 @@ impl Builder<'_> {
     /// See https://html.spec.whatwg.org/multipage/forms.html#the-label-element
     pub(super) fn add_label(&mut self, label_box: BoxId, id: NodeId, element: &Element) {
         let control = match element.attribute("for") {
-            Some(target) => self.element_with_id(target),
+            Some(target) => self.document.element_by_id(target),
             None => self.first_control_in(id),
         };
         let Some(control) = control else { return };
@@ -168,23 +168,6 @@ impl Builder<'_> {
         if labelable && !shown {
             self.add_control(label_box, control);
         }
-    }
-
-    /// The element whose `id` is `wanted`, if there is one.
-    fn element_with_id(&self, wanted: &str) -> Option<NodeId> {
-        let document = self.document;
-        let mut stack = vec![document.root()];
-        while let Some(id) = stack.pop() {
-            let node = document.node(id);
-            if node
-                .as_element()
-                .is_some_and(|element| element.attribute("id") == Some(wanted))
-            {
-                return Some(id);
-            }
-            stack.extend(node.children().iter().rev());
-        }
-        None
     }
 
     /// The first form control inside node `id`.

@@ -265,8 +265,7 @@ fn viewport_value(name: &str, viewport: &Viewport) -> Option<Value> {
         // pointer, which keeps sites from switching to touch layouts.
         "hover" | "any-hover" => keyword("hover"),
         "pointer" | "any-pointer" => keyword("fine"),
-        // Scripts run once, as the page loads: they don't update it later.
-        "scripting" if viewport.scripting => keyword("initial-only"),
+        "scripting" if viewport.scripting => keyword("enabled"),
         "scripting" => keyword("none"),
         // Until we show colours, the page's light scheme is as good as any.
         "prefers-color-scheme" => keyword("light"),

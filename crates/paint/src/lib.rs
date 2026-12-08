@@ -108,6 +108,8 @@ pub struct Link {
 pub enum Target {
     /// A link.
     Url {
+        /// The `<a>` element.
+        node: NodeId,
         /// Where it goes: an absolute URL if the `href` could be resolved
         /// against the page's address, otherwise the `href` as written.
         url: String,
@@ -288,7 +290,8 @@ pub fn paint(layout: &PageLayout, document: &Document, page_url: &Url) -> Displa
         .iter()
         .map(|target| Link {
             target: match target {
-                layout::Target::Link { href, number } => Target::Url {
+                layout::Target::Link { node, href, number } => Target::Url {
+                    node: *node,
                     url: match base.join(href) {
                         Ok(url) => url.to_string(),
                         Err(_) => href.clone(),

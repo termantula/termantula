@@ -1,7 +1,7 @@
 //! A tab: one page on screen, how it is scrolled, the selected link, and
 //! the tab's history.
 
-use engine::Page;
+use engine::{NodeId, Page};
 use paint::{DisplayList, Grid};
 use ratatui::Frame;
 use ratatui::layout::Rect;
@@ -20,6 +20,10 @@ mod controls;
 pub(crate) use controls::{Choice, Edit};
 
 /// How the selected link looks, on top of its own style.
+/// What the status bar says of something that only works with JavaScript,
+/// where it is off.
+pub(crate) const NEEDS_JS: &str = "This needs JavaScript: press J to turn it on for this site";
+
 const SELECTED_STYLE: Style = Style::new().add_modifier(Modifier::REVERSED);
 
 /// How the current search match looks: dark on yellow, like link hints.
@@ -649,12 +653,29 @@ impl Tab {
     /// Enter: follows the selected link, or uses the selected form control.
     pub(crate) fn follow_selected(&mut self) -> Outcome {
         if let Some(node) = self.selected_control() {
+            if !self.click(node) {
+                return Outcome::Done;
+            }
             return self.use_control(node);
         }
         let target = match self.selected_link() {
             Ok(target) => target,
             Err(message) => return Outcome::Message(message),
         };
+        if let Some(node) = self.selected.and_then(|link| self.link_node(link))
+            && !self.click(node)
+        {
+            return Outcome::Done;
+        }
+        // `javascript:` links are for their click listeners: running the
+        // link's own code is not supported yet.
+        if target.scheme() == "javascript" {
+            return if self.scripting() {
+                Outcome::Done
+            } else {
+                Outcome::Message(NEEDS_JS.to_string())
+            };
+        }
 
         // A link to another place on this page (`#history`) just scrolls.
         if target.fragment().is_some() && same_document(&target, &self.url) {
@@ -685,6 +706,30 @@ impl Tab {
                 Some((index, span.row - self.scroll, span.start))
             })
             .collect()
+    }
+
+    /// The element link `link` (an index in the page's links) is: the
+    /// `<a>`, or the form control.
+    fn link_node(&self, link: usize) -> Option<NodeId> {
+        match self.page.links.get(link)?.target {
+            paint::Target::Url { node, .. } | paint::Target::Control(node) => Some(node),
+        }
+    }
+
+    /// Tells the page's scripts you clicked `node`, and draws the page
+    /// again if they changed it, keeping the same link selected. Returns
+    /// whether to go on to do what the click does: false if they
+    /// cancelled it.
+    fn click(&mut self, node: NodeId) -> bool {
+        let clicked = self.content.click(node);
+        if clicked.changed {
+            let selected = self.selected.and_then(|link| self.link_node(link));
+            self.rerender();
+            self.selected = selected.and_then(|selected| {
+                (0..self.page.links.len()).find(|&link| self.link_node(link) == Some(selected))
+            });
+        }
+        clicked.go_on
     }
 
     /// Selects link `link` (an index in the page's links), without

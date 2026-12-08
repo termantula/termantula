@@ -138,6 +138,23 @@ impl Document {
         html5ever::parse_document(sink::Sink::new(), options).one(html)
     }
 
+    /// The first element, in document order, whose `id` is `wanted`.
+    /// See https://dom.spec.whatwg.org/#dom-nonelementparentnode-getelementbyid
+    pub fn element_by_id(&self, wanted: &str) -> Option<NodeId> {
+        let mut stack = vec![self.root()];
+        while let Some(id) = stack.pop() {
+            let node = self.node(id);
+            if node
+                .as_element()
+                .is_some_and(|element| element.attribute("id") == Some(wanted))
+            {
+                return Some(id);
+            }
+            stack.extend(node.children().iter().rev());
+        }
+        None
+    }
+
     /// The root `#document` node.
     pub fn root(&self) -> NodeId {
         NodeId(0)
