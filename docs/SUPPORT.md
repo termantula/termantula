@@ -10,7 +10,8 @@ built-in stylesheet (`crates/style/src/ua.css`) and the page's own. So a
 page's CSS can change the "Element" rows below. Blank lines, indents and
 heading underlines are still decided by tag name, until margins and padding
 are supported. `termantula --dump-styles <page>` shows every element's
-computed style.
+computed style, and `--dump-layout` the CSS box tree that will replace
+the text renderer (block, inline and anonymous boxes; not positioned yet).
 
 ## HTML elements
 

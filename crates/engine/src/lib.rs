@@ -134,6 +134,11 @@ impl Page {
         }
     }
 
+    /// The page's CSS box tree, as shown by `termantula --dump-layout`.
+    pub fn box_tree(&self) -> layout::BoxTree {
+        layout::build_box_tree(&self.document, &self.styles)
+    }
+
     /// Renders the page as text wrapped to `width` columns.
     pub fn render_text(&self, width: usize) -> TextPage {
         layout::render_text(&self.document, &self.styles, &self.url, width)

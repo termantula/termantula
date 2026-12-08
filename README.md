@@ -23,6 +23,7 @@ cargo run -- --dump https://example.com          # print a page as text
 cargo run -- --dump --width 60 page.html         # a local file, 60 columns wide
 cargo run -- --dump-dom https://example.com      # print the parsed tree
 cargo run -- --dump-styles https://example.com   # print each element's computed style
+cargo run -- --dump-layout https://example.com   # print the CSS box tree
 cargo run -- --light-background https://example.com  # for a terminal with a light background
 ```
 

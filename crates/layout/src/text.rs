@@ -15,6 +15,7 @@ use dom::{Document, Element, NodeData, NodeId};
 use style::{ComputedStyle, Display, Rgba, Styles, WhiteSpace};
 use url::Url;
 
+use crate::boxes::{is_block_level, not_rendered_yet};
 use crate::wrap::{display_width, wrap_ranges};
 
 /// How many columns a `<blockquote>` or `<dd>` is indented by.
@@ -956,32 +957,6 @@ fn keeps_spaces(white_space: WhiteSpace) -> bool {
     matches!(
         white_space,
         WhiteSpace::Pre | WhiteSpace::PreWrap | WhiteSpace::BreakSpaces
-    )
-}
-
-/// HTML elements we cannot show yet, though CSS does not hide them: form
-/// fields that hold text (forms come in milestone 3), frames, and the
-/// sources of audio and video.
-fn not_rendered_yet(name: &str) -> bool {
-    matches!(name, "select" | "textarea" | "iframe" | "source" | "track")
-}
-
-/// Whether a `display` value makes a block-level box: one that starts on a
-/// new line, and ends the line after it.
-fn is_block_level(display: Display) -> bool {
-    matches!(
-        display,
-        Display::Block
-            | Display::FlowRoot
-            | Display::ListItem
-            | Display::Flex
-            | Display::Grid
-            | Display::Table
-            | Display::TableRowGroup
-            | Display::TableHeaderGroup
-            | Display::TableFooterGroup
-            | Display::TableRow
-            | Display::TableCaption
     )
 }
 

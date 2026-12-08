@@ -1,0 +1,495 @@
+//! The box tree: the boxes CSS generates for a document, before they are
+//! given sizes and positions.
+//!
+//! Each element that is shown gets a box, depending on its `display`: a
+//! block box starts on a new line and is as wide as its container, and an
+//! inline box flows with the text around it. Text gets text boxes. Some
+//! boxes have no element: anonymous block boxes, which wrap inline content
+//! that sits next to blocks, and generated text such as link numbers.
+//!
+//! Like the DOM, the tree is an arena: a `Vec` of boxes addressed by
+//! [`BoxId`].
+//!
+//! See https://www.w3.org/TR/CSS2/visuren.html#box-gen
+
+use std::fmt::Write;
+
+use dom::{Document, Element, NodeData, NodeId};
+use style::{ComputedStyle, Display, Styles, WhiteSpace};
+
+/// The address of a box in a [`BoxTree`].
+#[derive(Debug, Clone, Copy, PartialEq, Eq, Hash)]
+pub struct BoxId(usize);
+
+impl BoxId {
+    /// The box's position in the tree's list of boxes.
+    pub fn index(self) -> usize {
+        self.0
+    }
+}
+
+/// The boxes for a document.
+#[derive(Debug, Clone)]
+pub struct BoxTree {
+    boxes: Vec<LayoutBox>,
+    root: Option<BoxId>,
+    /// The `href` of each link, as written. A link's number, shown as `[n]`,
+    /// is its position here plus one.
+    pub links: Vec<String>,
+}
+
+/// One box.
+#[derive(Debug, Clone)]
+pub struct LayoutBox {
+    /// What kind of box it is.
+    pub kind: BoxKind,
+    /// The element (or text node) it was made for, if any.
+    pub node: Option<NodeId>,
+    /// Its style. Anonymous boxes inherit what can be inherited from their
+    /// parent; text boxes have their parent element's style.
+    pub style: ComputedStyle,
+    /// For a list item: the marker to show before it, such as `* ` or `3. `.
+    pub marker: Option<String>,
+    /// For a link (`<a href>`): its index in [`BoxTree::links`].
+    pub link: Option<usize>,
+    /// The boxes inside it, in order.
+    pub children: Vec<BoxId>,
+}
+
+/// The kinds of box.
+#[derive(Debug, Clone, PartialEq, Eq)]
+pub enum BoxKind {
+    /// A block-level box for an element: `display: block`, `list-item`,
+    /// `table` and so on.
+    Block,
+    /// A block box with no element, wrapping a run of inline content in a
+    /// block that also holds blocks.
+    AnonymousBlock,
+    /// An inline-level box for an element, such as `<span>` or `<a>`.
+    Inline,
+    /// Text from the document, as written (spaces are dealt with in
+    /// layout).
+    Text(String),
+    /// Text that Termantula adds, such as a link's number `[3]`.
+    Generated(String),
+    /// A forced line break: `<br>`.
+    LineBreak,
+    /// A horizontal rule: `<hr>`.
+    Rule,
+}
+
+impl BoxKind {
+    /// Whether boxes of this kind are block-level: they stack vertically,
+    /// rather than flowing in lines.
+    pub fn is_block_level(&self) -> bool {
+        matches!(
+            self,
+            BoxKind::Block | BoxKind::AnonymousBlock | BoxKind::Rule
+        )
+    }
+}
+
+impl BoxTree {
+    /// The root box (the `<html>` element's), if anything is shown.
+    pub fn root(&self) -> Option<BoxId> {
+        self.root
+    }
+
+    /// The box with address `id`.
+    ///
+    /// # Panics
+    ///
+    /// If `id` is not from this tree.
+    pub fn get(&self, id: BoxId) -> &LayoutBox {
+        &self.boxes[id.0]
+    }
+
+    /// How many boxes there are.
+    pub fn len(&self) -> usize {
+        self.boxes.len()
+    }
+
+    /// Whether there are no boxes at all.
+    pub fn is_empty(&self) -> bool {
+        self.boxes.is_empty()
+    }
+
+    /// The tree as indented text, for debugging and tests, as printed by
+    /// `termantula --dump-layout`.
+    pub fn dump(&self, document: &Document) -> String {
+        let mut out = String::new();
+        let Some(root) = self.root else {
+            return out;
+        };
+        let mut stack = vec![(root, 0)];
+        while let Some((id, depth)) = stack.pop() {
+            let layout_box = self.get(id);
+            out.push_str(&"  ".repeat(depth));
+            out.push_str(&self.describe(layout_box, document));
+            out.push('\n');
+            for &child in layout_box.children.iter().rev() {
+                stack.push((child, depth + 1));
+            }
+        }
+        out
+    }
+
+    /// One box as a line of text, like `block <p#intro>`.
+    fn describe(&self, layout_box: &LayoutBox, document: &Document) -> String {
+        let element = layout_box
+            .node
+            .and_then(|node| document.node(node).as_element())
+            .map(|element| match element.attribute("id") {
+                Some(id) => format!("<{}#{}>", element.name(), id),
+                None => format!("<{}>", element.name()),
+            });
+        let mut line = match &layout_box.kind {
+            BoxKind::Block => format!("block {}", element.unwrap_or_default()),
+            BoxKind::AnonymousBlock => "anonymous block".to_string(),
+            BoxKind::Inline => format!("inline {}", element.unwrap_or_default()),
+            BoxKind::Text(text) => format!("text {}", quoted(text)),
+            BoxKind::Generated(text) => format!("generated {}", quoted(text)),
+            BoxKind::LineBreak => "line break".to_string(),
+            BoxKind::Rule => "rule".to_string(),
+        };
+        if let Some(marker) = &layout_box.marker {
+            let _ = write!(line, " marker {marker:?}");
+        }
+        if let Some(link) = layout_box.link {
+            let href = self.links.get(link).map_or("", String::as_str);
+            let _ = write!(line, " link {} {href:?}", link + 1);
+        }
+        line
+    }
+}
+
+/// Text in quotes, shortened if it is long.
+fn quoted(text: &str) -> String {
+    const MAX: usize = 60;
+    if text.chars().count() > MAX {
+        let short: String = text.chars().take(MAX).collect();
+        format!("{short:?}...")
+    } else {
+        format!("{text:?}")
+    }
+}
+
+/// Builds the box tree for `document`, using its computed `styles`.
+pub fn build_box_tree(document: &Document, styles: &Styles) -> BoxTree {
+    let mut builder = Builder {
+        document,
+        styles,
+        boxes: Vec::new(),
+        links: Vec::new(),
+        lists: Vec::new(),
+    };
+    // The root element is the document's first element child.
+    let root_element = document
+        .node(document.root())
+        .children()
+        .iter()
+        .copied()
+        .find(|&child| document.node(child).as_element().is_some());
+    let root = root_element
+        .map(|element| builder.element(element))
+        .and_then(|boxes| boxes.first().copied());
+    BoxTree {
+        boxes: builder.boxes,
+        root,
+        links: builder.links,
+    }
+}
+
+/// The kind of list we are inside, and for numbered lists the next number.
+enum List {
+    Unordered,
+    Ordered { next: i64 },
+}
+
+/// Builds the tree. The `'a` is the lifetime of the borrowed document and
+/// styles.
+struct Builder<'a> {
+    document: &'a Document,
+    styles: &'a Styles,
+    boxes: Vec<LayoutBox>,
+    links: Vec<String>,
+    /// The lists we are inside, innermost last.
+    lists: Vec<List>,
+}
+
+impl Builder<'_> {
+    /// Adds a box and returns its address.
+    fn add(&mut self, layout_box: LayoutBox) -> BoxId {
+        self.boxes.push(layout_box);
+        BoxId(self.boxes.len() - 1)
+    }
+
+    /// A new box with no marker, link or children.
+    fn new_box(&mut self, kind: BoxKind, node: Option<NodeId>, style: ComputedStyle) -> BoxId {
+        self.add(LayoutBox {
+            kind,
+            node,
+            style,
+            marker: None,
+            link: None,
+            children: Vec::new(),
+        })
+    }
+
+    /// The boxes for an element, to go in its parent: none if it is not
+    /// shown, usually one, and for `display: contents` those of its
+    /// children.
+    fn element(&mut self, id: NodeId) -> Vec<BoxId> {
+        let Some(element) = self.document.node(id).as_element() else {
+            return Vec::new();
+        };
+        let Some(style) = self.styles.get(id).copied() else {
+            return Vec::new();
+        };
+        let name = element.name();
+        if style.display == Display::None {
+            return Vec::new();
+        }
+        if !element.is_html() {
+            // SVG drawings are skipped. MathML is shown as its text.
+            if name == "svg" {
+                return Vec::new();
+            }
+            let inline = self.new_box(BoxKind::Inline, Some(id), style);
+            self.fill(inline, id, element);
+            return vec![inline];
+        }
+        if not_rendered_yet(name) {
+            return Vec::new();
+        }
+
+        // Elements that are drawn specially, whatever their `display`.
+        match name {
+            "br" => return vec![self.new_box(BoxKind::LineBreak, Some(id), style)],
+            "hr" => return vec![self.new_box(BoxKind::Rule, Some(id), style)],
+            "img" => {
+                // Its `alt` text, until images are supported.
+                let Some(alt) = element.attribute("alt").filter(|alt| !alt.is_empty()) else {
+                    return Vec::new();
+                };
+                let inline = self.new_box(BoxKind::Inline, Some(id), style);
+                let text = self.new_box(BoxKind::Text(alt.to_string()), None, style);
+                self.boxes[inline.0].children.push(text);
+                return vec![inline];
+            }
+            _ => {}
+        }
+
+        if style.display == Display::Contents {
+            // No box of its own: its children go in its parent.
+            // See https://www.w3.org/TR/css-display-3/#box-generation
+            return self.children_boxes(id, element, &style);
+        }
+
+        let kind = if is_block_level(style.display) {
+            BoxKind::Block
+        } else {
+            // Inline, and for now the atomic inlines (`inline-block`...)
+            // and table cells, which flow like text until tables come in
+            // milestone 3.
+            BoxKind::Inline
+        };
+        let new = self.new_box(kind, Some(id), style);
+
+        // A `<summary>` is a list item only to show a disclosure triangle,
+        // which we do not draw yet.
+        if style.display == Display::ListItem && name != "summary" {
+            let marker = match self.lists.last_mut() {
+                Some(List::Ordered { next }) => {
+                    let marker = format!("{next}. ");
+                    *next += 1;
+                    marker
+                }
+                _ => "* ".to_string(),
+            };
+            self.boxes[new.0].marker = Some(marker);
+        }
+
+        let list = match name {
+            "ol" => Some(List::Ordered {
+                // `<ol start="5">` starts counting at 5. A bad value means 1.
+                next: element
+                    .attribute("start")
+                    .and_then(|start| start.trim().parse().ok())
+                    .unwrap_or(1),
+            }),
+            "ul" | "menu" | "dir" => Some(List::Unordered),
+            _ => None,
+        };
+        let is_list = list.is_some();
+        if let Some(list) = list {
+            self.lists.push(list);
+        }
+        self.fill(new, id, element);
+        if is_list {
+            self.lists.pop();
+        }
+        vec![new]
+    }
+
+    /// Fills in the children of box `new`, made for `element`.
+    fn fill(&mut self, new: BoxId, id: NodeId, element: &Element) {
+        let style = self.boxes[new.0].style;
+        let mut children = Vec::new();
+
+        // A link shows its number first.
+        if element.name() == "a"
+            && let Some(href) = element.attribute("href")
+        {
+            self.links.push(href.trim().to_string());
+            let link = self.links.len() - 1;
+            self.boxes[new.0].link = Some(link);
+            let number = format!("[{}]", link + 1);
+            children.push(self.new_box(BoxKind::Generated(number), None, style));
+        }
+
+        children.extend(self.children_boxes(id, element, &style));
+
+        // An inline box that holds blocks is treated as a block. (CSS
+        // splits it around the blocks instead; that comes later.)
+        if self.boxes[new.0].kind == BoxKind::Inline
+            && children
+                .iter()
+                .any(|&child| self.boxes[child.0].kind.is_block_level())
+        {
+            self.boxes[new.0].kind = BoxKind::Block;
+        }
+
+        let children = if self.boxes[new.0].kind.is_block_level() {
+            self.wrap_inline_runs(children, &style)
+        } else {
+            children
+        };
+        self.boxes[new.0].children = children;
+    }
+
+    /// The boxes for an element's children. A closed `<details>` shows only
+    /// its `<summary>`.
+    fn children_boxes(
+        &mut self,
+        id: NodeId,
+        element: &Element,
+        style: &ComputedStyle,
+    ) -> Vec<BoxId> {
+        let closed_details = element.name() == "details" && element.attribute("open").is_none();
+        let mut boxes = Vec::new();
+        for &child in self.document.node(id).children() {
+            match self.document.node(child).data() {
+                NodeData::Text(text) if !closed_details => {
+                    let text = self.new_box(BoxKind::Text(text.clone()), Some(child), *style);
+                    boxes.push(text);
+                }
+                NodeData::Element(child_element) => {
+                    // See https://html.spec.whatwg.org/multipage/interactive-elements.html#the-details-element
+                    if closed_details && child_element.name() != "summary" {
+                        continue;
+                    }
+                    boxes.extend(self.element(child));
+                }
+                // Comments and doctypes are not shown.
+                _ => {}
+            }
+        }
+        boxes
+    }
+
+    /// If `children` mixes block-level and inline-level boxes, wraps each
+    /// run of inline-level boxes in an anonymous block box, so that a block
+    /// holds either only blocks or only inline content. Runs that are only
+    /// spaces between blocks are dropped.
+    /// See https://www.w3.org/TR/CSS2/visuren.html#anonymous-block-level
+    fn wrap_inline_runs(&mut self, children: Vec<BoxId>, parent: &ComputedStyle) -> Vec<BoxId> {
+        let any_blocks = children
+            .iter()
+            .any(|&child| self.boxes[child.0].kind.is_block_level());
+        if !any_blocks {
+            return children;
+        }
+        let mut result = Vec::new();
+        let mut run: Vec<BoxId> = Vec::new();
+        for child in children {
+            if self.boxes[child.0].kind.is_block_level() {
+                self.end_run(&mut run, &mut result, parent);
+                result.push(child);
+            } else {
+                run.push(child);
+            }
+        }
+        self.end_run(&mut run, &mut result, parent);
+        result
+    }
+
+    /// Wraps `run` in an anonymous block, added to `result`, unless it is
+    /// only collapsible spaces.
+    fn end_run(&mut self, run: &mut Vec<BoxId>, result: &mut Vec<BoxId>, parent: &ComputedStyle) {
+        let run = std::mem::take(run);
+        if run.iter().all(|&child| self.is_collapsible_space(child)) {
+            return;
+        }
+        let style = anonymous_style(parent);
+        let anonymous = self.new_box(BoxKind::AnonymousBlock, None, style);
+        self.boxes[anonymous.0].children = run;
+        result.push(anonymous);
+    }
+
+    /// Whether a box is text made only of spaces that collapse away.
+    fn is_collapsible_space(&self, id: BoxId) -> bool {
+        let layout_box = &self.boxes[id.0];
+        match &layout_box.kind {
+            BoxKind::Text(text) => {
+                matches!(
+                    layout_box.style.white_space,
+                    WhiteSpace::Normal | WhiteSpace::Nowrap
+                ) && text
+                    .chars()
+                    .all(|ch| matches!(ch, ' ' | '\t' | '\n' | '\r' | '\u{c}'))
+            }
+            _ => false,
+        }
+    }
+}
+
+/// The style of an anonymous box in a box with style `parent`: inherited
+/// properties come from the parent, the others are initial.
+/// See https://www.w3.org/TR/CSS2/visuren.html#anonymous
+fn anonymous_style(parent: &ComputedStyle) -> ComputedStyle {
+    ComputedStyle {
+        display: Display::Block,
+        white_space: parent.white_space,
+        color: parent.color,
+        font_weight: parent.font_weight,
+        font_style: parent.font_style,
+        ..ComputedStyle::INITIAL
+    }
+}
+
+/// HTML elements we cannot show yet, though CSS does not hide them: form
+/// fields that hold text (forms come in milestone 3), frames, and the
+/// sources of audio and video.
+pub(crate) fn not_rendered_yet(name: &str) -> bool {
+    matches!(name, "select" | "textarea" | "iframe" | "source" | "track")
+}
+
+/// Whether a `display` value makes a block-level box: one that starts on a
+/// new line, and ends the line after it.
+pub(crate) fn is_block_level(display: Display) -> bool {
+    matches!(
+        display,
+        Display::Block
+            | Display::FlowRoot
+            | Display::ListItem
+            | Display::Flex
+            | Display::Grid
+            | Display::Table
+            | Display::TableRowGroup
+            | Display::TableHeaderGroup
+            | Display::TableFooterGroup
+            | Display::TableRow
+            | Display::TableCaption
+    )
+}

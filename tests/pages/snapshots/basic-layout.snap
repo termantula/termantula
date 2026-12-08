@@ -1,0 +1,116 @@
+---
+source: tests/pages.rs
+expression: layout
+input_file: tests/pages/basic.html
+---
+block <html>
+  block <body>
+    block <header>
+      block <nav>
+        inline <a> link 1 "/"
+          generated "[1]"
+          text "Home"
+        text " | "
+        inline <a> link 2 "/blog/"
+          generated "[2]"
+          text "Blog"
+        text " | "
+        inline <a> link 3 "about.html"
+          generated "[3]"
+          text "About"
+    block <main>
+      block <h1>
+        text "Termantula test page"
+      block <p>
+        text "This page is the first "
+        inline <em>
+          text "snapshot test"
+        text " fixture. It has a little of\n       everything the milestone"...
+        inline <a> link 4 "https://www.rust-lang.org/"
+          generated "[4]"
+          text "link\n       to the Rust website"
+        text ", a "
+        inline <a> link 5 "#section-two"
+          generated "[5]"
+          text "link within the page"
+        text "\n       and some "
+        inline <code>
+          text "inline code"
+        text "."
+      block <p>
+        text "Entities: fish & chips, 3\u{a0}km, <tags>, © 2026."
+        line break
+        text "\n       This line follows a line break."
+      block <h2#section-two>
+        text "Lists"
+      block <ul>
+        block <li> marker "* "
+          text "An item in a bulleted list."
+        block <li> marker "* "
+          text "An item long enough to wrap onto a second line, to check tha"...
+        block <li> marker "* "
+          anonymous block
+            text "An item with a nested list:\n        "
+          block <ol>
+            block <li> marker "1. "
+              text "First"
+            block <li> marker "2. "
+              text "Second"
+      block <ol>
+        block <li> marker "8. "
+          text "Eight"
+        block <li> marker "9. "
+          text "Nine"
+        block <li> marker "10. "
+          text "Ten"
+      block <h3>
+        text "Code"
+      block <pre>
+        text "fn main() {\n    println!(\"Hello, world!\");\n}"
+      block <h3>
+        text "Quotes and rules"
+      block <blockquote>
+        block <p>
+          text "A quotation, indented from the text around it, which is long"...
+      rule
+      block <p>
+        inline <img>
+          text "A picture of a cat"
+        text " and an image without alt\n       text: "
+        text " (nothing shown)."
+      block <h3>
+        text "A table"
+      block <table>
+        block <tbody>
+          block <tr>
+            inline <th>
+              text "Name"
+            inline <th>
+              text "Legs"
+          block <tr>
+            inline <td>
+              text "Spider"
+            inline <td>
+              text "8"
+          block <tr>
+            inline <td>
+              text "Cat"
+            inline <td>
+              text "4"
+      block <h3>
+        text "Other scripts"
+      block <p>
+        text "日本語のテキストは、単語の間にスペースがなくても、正しい位置で折り返す必要があります。「かぎ括弧」や句読点の扱いも確認し"...
+      block <noscript>
+        block <p>
+          text "JavaScript is off, so this is shown."
+      block <details>
+        block <summary>
+          text "A closed details element: only this summary is shown"
+    block <footer>
+      block <p>
+        text "Footer text with an "
+        inline <a> link 6 "mailto:someone@example.com"
+          generated "[6]"
+          text "email link"
+        text "."

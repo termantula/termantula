@@ -1,0 +1,53 @@
+---
+source: tests/pages.rs
+expression: layout
+input_file: tests/pages/styled.html
+---
+block <html>
+  block <body>
+    block <nav>
+      inline <a> link 1 "/"
+        generated "[1]"
+        text "Home"
+      text " "
+      inline <a> link 2 "/about"
+        generated "[2]"
+        text "About"
+    block <h1>
+      text "Styled "
+      inline <em>
+        text "page"
+    block <p>
+      text "An intro that the "
+      inline <code>
+        text "!important"
+      text " rule keeps upright."
+    block <p>
+      text "This one is italic, with "
+      inline <strong>
+        text "bold"
+      text " and "
+      inline <a> link 3 "#x"
+        generated "[3]"
+        text "a link"
+      text "."
+    block <p#warning>
+      text "The style attribute wins over the id."
+    block <div>
+      text "Danger, "
+      inline <span>
+        text "inherited"
+      text "."
+    block <div>
+      text "A "
+      inline <a> link 4 "/green"
+        generated "[4]"
+        text "themed link"
+      text "."
+    block <ul>
+      block <li> marker "* "
+        text "One"
+      block <li> marker "* "
+        text "Two "
+        inline <b>
+          text "bolder"

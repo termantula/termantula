@@ -3,8 +3,8 @@
 //! elements; linked stylesheets are not loaded). These are compared with
 //! saved snapshots in `tests/pages/snapshots/`: `<name>.snap` for the text,
 //! `<name>-text-styles.snap` for how each part of the text looks (colours,
-//! bold, underline...), and `<name>-styles.snap` for every element's
-//! computed style.
+//! bold, underline...), `<name>-styles.snap` for every element's
+//! computed style, and `<name>-layout.snap` for the box tree.
 //!
 //! When the output changes on purpose, update the snapshots and review the
 //! diff: `cargo insta review` (from `cargo install cargo-insta`), or
@@ -40,6 +40,7 @@ fn pages_match_their_snapshots() {
         let text = rendered.dump();
         let text_styles = rendered.dump_styles();
         let styles = loaded.styles.dump(&loaded.document);
+        let layout = loaded.box_tree().dump(&loaded.document);
 
         let mut settings = insta::Settings::clone_current();
         settings.set_snapshot_path("pages/snapshots");
@@ -49,6 +50,7 @@ fn pages_match_their_snapshots() {
             insta::assert_snapshot!(name, text);
             insta::assert_snapshot!(format!("{name}-text-styles"), text_styles);
             insta::assert_snapshot!(format!("{name}-styles"), styles);
+            insta::assert_snapshot!(format!("{name}-layout"), layout);
         });
     }
 }

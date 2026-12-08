@@ -26,6 +26,10 @@ struct Args {
     #[arg(long, conflicts_with_all = ["dump", "dump_dom"])]
     dump_styles: bool,
 
+    /// Print the page's box tree and exit (for debugging).
+    #[arg(long, conflicts_with_all = ["dump", "dump_dom", "dump_styles"])]
+    dump_layout: bool,
+
     /// The width to wrap text to with --dump, in columns. (The viewer uses
     /// the terminal's width.)
     #[arg(long, default_value_t = 80)]
@@ -50,7 +54,7 @@ fn main() -> anyhow::Result<()> {
     // Open the full-screen viewer, unless asked for a dump, or the output is
     // going to a file or another program (`termantula <url> | less`): then
     // print the text.
-    let dumping = args.dump || args.dump_dom || args.dump_styles;
+    let dumping = args.dump || args.dump_dom || args.dump_styles || args.dump_layout;
     if !dumping && std::io::stdout().is_terminal() {
         let background = if args.light_background {
             tui::Background::Light
@@ -68,6 +72,9 @@ fn main() -> anyhow::Result<()> {
     }
     if args.dump_styles {
         return print_output(&page.styles.dump(&page.document));
+    }
+    if args.dump_layout {
+        return print_output(&page.box_tree().dump(&page.document));
     }
     print_output(&page.render_text(args.width).dump())
 }
