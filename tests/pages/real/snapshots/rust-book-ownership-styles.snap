@@ -28,7 +28,7 @@ html  display: block; color: #000000; background-color: #ffffff
     script  display: none; color: #000000
   body  display: block; color: #000000
     div#mdbook-help-container  display: none; color: #000000; background-color: #c8c8cd66
-      div#mdbook-help-popup  display: flex; color: #000000; background-color: #ffffff; padding: 10px 10px 10px 10px; width: 100%; max-width: 500px
+      div#mdbook-help-popup  display: flex; color: #000000; background-color: #ffffff; padding: 10px 10px 10px 10px; width: 100%; max-width: 500px; min-width: 300px
         h2  display: block; color: #000000; font-weight: 700; text-decoration-line: underline; margin: 10px 10px 10px 10px; text-align: center
         div  display: block; color: #000000
           p  display: block; color: #000000; margin: 16px 0px 16px 0px
@@ -463,11 +463,11 @@ html  display: block; color: #000000; background-color: #ffffff
                     path  display: inline; color: #20609f; text-align: center
               div  display: block; color: #000000
         nav  display: none; color: #000000
-          a  display: flex; color: #747474; max-width: 150px; text-align: center
+          a  display: flex; color: #747474; max-width: 150px; min-width: 90px; text-align: center
             span  display: inline; color: #747474; text-align: center
               svg  display: inline; color: #747474; margin: 0px 0px -1.6px 0px; width: 16px; text-align: center
                 path  display: inline; color: #747474; text-align: center
-          a  display: flex; color: #747474; max-width: 150px; text-align: center
+          a  display: flex; color: #747474; max-width: 150px; min-width: 90px; text-align: center
             span  display: inline; color: #747474; text-align: center
               svg  display: inline; color: #747474; margin: 0px 0px -1.6px 0px; width: 16px; text-align: center
                 path  display: inline; color: #747474; text-align: center

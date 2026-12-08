@@ -52,6 +52,8 @@ pub struct ComputedStyle {
     /// The largest the content box's width may be (`None`: no limit). Not
     /// inherited.
     pub max_width: Option<LengthPercentage>,
+    /// The smallest the content box's width may be. Not inherited.
+    pub min_width: LengthPercentage,
     /// How lines of text line up. Inherited.
     pub text_align: TextAlign,
 }
@@ -75,6 +77,7 @@ impl ComputedStyle {
         padding: [LengthPercentage::Px(0.0); 4],
         width: LengthPercentageAuto::Auto,
         max_width: None,
+        min_width: LengthPercentage::Px(0.0),
         text_align: TextAlign::Start,
     };
 }
@@ -172,6 +175,9 @@ fn describe(style: &ComputedStyle) -> String {
     }
     if let Some(max_width) = style.max_width {
         parts.push(format!("max-width: {}", length_css(max_width)));
+    }
+    if style.min_width != initial.min_width {
+        parts.push(format!("min-width: {}", length_css(style.min_width)));
     }
     if style.text_align != initial.text_align {
         parts.push(format!("text-align: {}", style.text_align.as_css()));
@@ -521,6 +527,7 @@ fn apply(style: &mut ComputedStyle, value: &Value, parent: &ComputedStyle) {
         Value::Paddings(values) => style.padding = *values,
         Value::Width(width) => style.width = *width,
         Value::MaxWidth(max_width) => style.max_width = *max_width,
+        Value::MinWidth(min_width) => style.min_width = *min_width,
         Value::TextAlign(text_align) => style.text_align = *text_align,
         Value::Keyword(property, keyword) => {
             apply_keyword(style, *property, *keyword, parent);
@@ -583,6 +590,7 @@ fn apply_keyword(
         Property::Paddings => style.padding = from.padding,
         Property::Width => style.width = from.width,
         Property::MaxWidth => style.max_width = from.max_width,
+        Property::MinWidth => style.min_width = from.min_width,
         Property::TextAlign => style.text_align = from.text_align,
     }
 }

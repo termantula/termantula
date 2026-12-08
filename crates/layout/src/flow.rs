@@ -293,18 +293,25 @@ fn block_widths(style: &ComputedStyle, containing: f32) -> Widths {
     let padding_right = resolve(style.padding[1], containing);
     let mut width = resolve_auto(style.width, containing);
 
-    // `max-width` limits the width, whether it was set or worked out.
-    let max_width = style.max_width.map(|max| resolve(max, containing));
-    if let Some(max) = max_width {
-        let auto_width = containing
-            - margin_left.unwrap_or(0.0)
-            - margin_right.unwrap_or(0.0)
-            - padding_left
-            - padding_right;
-        let wanted = width.unwrap_or(auto_width);
-        if wanted > max {
-            width = Some(max);
-        }
+    // `max-width` and then `min-width` limit the width, whether it was set
+    // or worked out; `min-width` wins if they disagree. A limited width
+    // is then used as if it had been set.
+    // See https://www.w3.org/TR/CSS2/visudet.html#min-max-widths
+    let auto_width = containing
+        - margin_left.unwrap_or(0.0)
+        - margin_right.unwrap_or(0.0)
+        - padding_left
+        - padding_right;
+    if let Some(max) = style.max_width.map(|max| resolve(max, containing))
+        && width.unwrap_or(auto_width) > max
+    {
+        width = Some(max);
+    }
+    // (The default minimum, 0, changes nothing, even where padding leaves
+    // a negative width to fill.)
+    let min = resolve(style.min_width, containing);
+    if min > 0.0 && width.unwrap_or(auto_width) < min {
+        width = Some(min);
     }
 
     let content = match width {

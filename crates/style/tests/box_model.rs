@@ -78,6 +78,17 @@ fn padding_and_widths_cannot_be_negative_or_auto() {
         Some(Value::MaxWidth(Some(Lp::Px(960.0))))
     );
     assert_eq!(value("max-width: auto"), None);
+    assert_eq!(
+        value("min-width: 20em"),
+        Some(Value::MinWidth(Lp::Px(320.0)))
+    );
+    assert_eq!(
+        value("min-width: 50%"),
+        Some(Value::MinWidth(Lp::Percent(50.0)))
+    );
+    assert_eq!(value("min-width: auto"), Some(Value::MinWidth(Lp::Px(0.0))));
+    assert_eq!(value("min-width: -1px"), None);
+    assert_eq!(value("min-width: none"), None);
 }
 
 #[test]

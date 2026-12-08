@@ -39,13 +39,13 @@ html  display: block
     div#mw-aria-live-region  display: block; color: #202122
     a  display: block; color: #3366cc; margin: -1px -1px -1px -1px; width: 1px
     div  display: flex; color: #202122; width: 100%
-      header  display: flex; color: #202122; background-color: #ffffff; padding: 8px 24px 8px 24px; width: 100%; max-width: 1596px
+      header  display: flex; color: #202122; background-color: #ffffff; padding: 8px 24px 8px 24px; width: 100%; max-width: 1596px; min-width: 300px
         div  display: flex; color: #202122
           nav  display: block; color: #202122
             div#vector-main-menu-dropdown  display: block; color: #202122
               input#vector-main-menu-dropdown-checkbox  display: inline-block; color: #202122; width: 100%
-              label#vector-main-menu-dropdown-label  display: inline-flex; white-space: nowrap; color: #404244; font-weight: 700; max-width: 448px
-                span  display: inline-block; white-space: nowrap; color: #404244; background-color: #202122; font-weight: 700
+              label#vector-main-menu-dropdown-label  display: inline-flex; white-space: nowrap; color: #404244; font-weight: 700; max-width: 448px; min-width: 44px
+                span  display: inline-block; white-space: nowrap; color: #404244; background-color: #202122; font-weight: 700; min-width: 10px
                 span  display: block; white-space: nowrap; color: #404244; font-weight: 700; margin: -1px -1px -1px -1px; width: 1px
               div  display: block; color: #202122; background-color: #ffffff; padding: 16px 16px 16px 16px; max-width: 200px
                 div#vector-main-menu-unpinned-container  display: block; color: #202122
@@ -105,16 +105,16 @@ html  display: block
               img  display: block; color: #3366cc; margin: 5px auto 0px auto; width: 140px
         div  display: flex; color: #202122
           div#p-search  display: block; color: #202122
-            a  display: inline-flex; white-space: nowrap; color: #404244; font-weight: 700; max-width: 448px
-              span  display: inline-block; white-space: nowrap; color: #404244; background-color: #202122; font-weight: 700
+            a  display: inline-flex; white-space: nowrap; color: #404244; font-weight: 700; max-width: 448px; min-width: 44px
+              span  display: inline-block; white-space: nowrap; color: #404244; background-color: #202122; font-weight: 700; min-width: 10px
               span  display: block; white-space: nowrap; color: #404244; font-weight: 700; margin: -1px -1px -1px -1px; width: 1px
             div  display: none; color: #202122; margin: 0px 12px 0px 0px; max-width: 500px
               div  display: block; color: #202122
                 form#searchform  display: flex; color: #202122; background-color: #ffffff
                   div#simpleSearch  display: block; color: #202122; margin: -1px -1px -1px -1px
-                    div  display: block; color: #202122
+                    div  display: block; color: #202122; min-width: 256px
                       input#searchInput  display: block; color: #202122; background-color: #ffffff; padding: 4px 8px 4px 0px; width: 100%
-                      span  display: inline-block; color: #202122
+                      span  display: inline-block; color: #202122; min-width: 10px
                     input  display: inline-block; color: #202122
                   button  display: inline-flex; white-space: nowrap; color: #404244; background-color: #f8f9fa; font-weight: 700; margin: -1px -1px -1px 0px; padding: 0px 11px 0px 11px; max-width: 448px
           nav  display: flex; color: #202122
@@ -128,8 +128,8 @@ html  display: block
               nav  display: none; color: #202122
                 div#vector-appearance-dropdown  display: block; color: #202122
                   input#vector-appearance-dropdown-checkbox  display: inline-block; color: #202122; width: 100%
-                  label#vector-appearance-dropdown-label  display: inline-flex; white-space: nowrap; color: #404244; font-weight: 700; margin: 0px 4px 0px 4px; max-width: 448px
-                    span  display: inline-block; white-space: nowrap; color: #404244; background-color: #202122; font-weight: 700
+                  label#vector-appearance-dropdown-label  display: inline-flex; white-space: nowrap; color: #404244; font-weight: 700; margin: 0px 4px 0px 4px; max-width: 448px; min-width: 44px
+                    span  display: inline-block; white-space: nowrap; color: #404244; background-color: #202122; font-weight: 700; min-width: 10px
                     span  display: block; white-space: nowrap; color: #404244; font-weight: 700; margin: -1px -1px -1px -1px; width: 1px
                   div  display: block; color: #202122; background-color: #ffffff; padding: 16px 16px 16px 16px; max-width: 200px
                     div#vector-appearance-unpinned-container  display: block; color: #202122
@@ -150,8 +150,8 @@ html  display: block
                         span  display: inline; color: #3366cc
             div#vector-user-links-dropdown  display: none; color: #202122
               input#vector-user-links-dropdown-checkbox  display: inline-block; color: #202122; width: 100%
-              label#vector-user-links-dropdown-label  display: inline-flex; white-space: nowrap; color: #404244; font-weight: 700; margin: 0px 4px 0px 4px; max-width: 448px
-                span  display: inline-block; white-space: nowrap; color: #404244; background-color: #202122; font-weight: 700
+              label#vector-user-links-dropdown-label  display: inline-flex; white-space: nowrap; color: #404244; font-weight: 700; margin: 0px 4px 0px 4px; max-width: 448px; min-width: 44px
+                span  display: inline-block; white-space: nowrap; color: #404244; background-color: #202122; font-weight: 700; min-width: 10px
                 span  display: block; white-space: nowrap; color: #404244; font-weight: 700; margin: -1px -1px -1px -1px; width: 1px
               div  display: block; color: #202122; background-color: #ffffff; padding: 16px 16px 16px 16px; max-width: 200px
                 div#p-personal  display: block; color: #202122
@@ -159,15 +159,15 @@ html  display: block
                     ul  display: block; color: #202122
                       li#pt-sitesupport  display: none; color: #202122
                         a  display: flex; color: #3366cc; padding: 6px 0px 6px 0px
-                          span  display: inline-block; color: #3366cc; background-color: #202122; margin: 0px 6px 0px 0px
+                          span  display: inline-block; color: #3366cc; background-color: #202122; margin: 0px 6px 0px 0px; min-width: 10px
                           span  display: inline; color: #3366cc
                       li#pt-createaccount  display: none; color: #202122
                         a  display: flex; color: #3366cc; padding: 6px 0px 6px 0px
-                          span  display: inline-block; color: #3366cc; background-color: #202122; margin: 0px 6px 0px 0px
+                          span  display: inline-block; color: #3366cc; background-color: #202122; margin: 0px 6px 0px 0px; min-width: 10px
                           span  display: inline; color: #3366cc
                       li#pt-login  display: none; color: #202122
                         a  display: flex; color: #3366cc; padding: 6px 0px 6px 0px
-                          span  display: inline-block; color: #3366cc; background-color: #202122; margin: 0px 6px 0px 0px
+                          span  display: inline-block; color: #3366cc; background-color: #202122; margin: 0px 6px 0px 0px; min-width: 10px
                           span  display: inline; color: #3366cc
     div  display: block; color: #202122; background-color: #ffffff; margin: 0px auto 0px auto; padding: 0.05px 24px 0px 24px; max-width: 1596px
       div  display: block; color: #202122
@@ -207,8 +207,8 @@ html  display: block
                         div  display: block; color: #3366cc; padding: 6px 0px 6px 0px
                           span  display: none; color: #3366cc
                           span  display: inline; color: #3366cc
-                      button  display: none; white-space: nowrap; color: #404244; font-weight: 700; max-width: 448px
-                        span  display: inline-block; white-space: nowrap; color: #404244; background-color: #202122; font-weight: 700
+                      button  display: none; white-space: nowrap; color: #404244; font-weight: 700; max-width: 448px; min-width: 22px
+                        span  display: inline-block; white-space: nowrap; color: #404244; background-color: #202122; font-weight: 700; min-width: 10px
                         span  display: block; white-space: nowrap; color: #404244; font-weight: 700; margin: -1px -1px -1px -1px; width: 1px
                       ul#toc-Etymology-sublist  display: block; color: #202122
                         li#toc-The_element_pelma_in_genus_names  display: list-item; color: #202122; padding: 0px 0px 0px 12px
@@ -229,8 +229,8 @@ html  display: block
                         div  display: block; color: #3366cc; padding: 6px 0px 6px 0px
                           span  display: none; color: #3366cc
                           span  display: inline; color: #3366cc
-                      button  display: none; white-space: nowrap; color: #404244; font-weight: 700; max-width: 448px
-                        span  display: inline-block; white-space: nowrap; color: #404244; background-color: #202122; font-weight: 700
+                      button  display: none; white-space: nowrap; color: #404244; font-weight: 700; max-width: 448px; min-width: 22px
+                        span  display: inline-block; white-space: nowrap; color: #404244; background-color: #202122; font-weight: 700; min-width: 10px
                         span  display: block; white-space: nowrap; color: #404244; font-weight: 700; margin: -1px -1px -1px -1px; width: 1px
                       ul#toc-Habits-sublist  display: block; color: #202122
                         li#toc-Appendages  display: list-item; color: #202122; padding: 0px 0px 0px 12px
@@ -244,8 +244,8 @@ html  display: block
                         div  display: block; color: #3366cc; padding: 6px 0px 6px 0px
                           span  display: none; color: #3366cc
                           span  display: inline; color: #3366cc
-                      button  display: none; white-space: nowrap; color: #404244; font-weight: 700; max-width: 448px
-                        span  display: inline-block; white-space: nowrap; color: #404244; background-color: #202122; font-weight: 700
+                      button  display: none; white-space: nowrap; color: #404244; font-weight: 700; max-width: 448px; min-width: 22px
+                        span  display: inline-block; white-space: nowrap; color: #404244; background-color: #202122; font-weight: 700; min-width: 10px
                         span  display: block; white-space: nowrap; color: #404244; font-weight: 700; margin: -1px -1px -1px -1px; width: 1px
                       ul#toc-Internal_anatomy-sublist  display: block; color: #202122
                         li#toc-Digestive_system  display: list-item; color: #202122; padding: 0px 0px 0px 12px
@@ -295,8 +295,8 @@ html  display: block
                         div  display: block; color: #3366cc; padding: 6px 0px 6px 0px
                           span  display: none; color: #3366cc
                           span  display: inline; color: #3366cc
-                      button  display: none; white-space: nowrap; color: #404244; font-weight: 700; max-width: 448px
-                        span  display: inline-block; white-space: nowrap; color: #404244; background-color: #202122; font-weight: 700
+                      button  display: none; white-space: nowrap; color: #404244; font-weight: 700; max-width: 448px; min-width: 22px
+                        span  display: inline-block; white-space: nowrap; color: #404244; background-color: #202122; font-weight: 700; min-width: 10px
                         span  display: block; white-space: nowrap; color: #404244; font-weight: 700; margin: -1px -1px -1px -1px; width: 1px
                       ul#toc-Life_cycle-sublist  display: block; color: #202122
                         li#toc-Reproduction  display: list-item; color: #202122; padding: 0px 0px 0px 12px
@@ -310,8 +310,8 @@ html  display: block
                         div  display: block; color: #3366cc; padding: 6px 0px 6px 0px
                           span  display: none; color: #3366cc
                           span  display: inline; color: #3366cc
-                      button  display: none; white-space: nowrap; color: #404244; font-weight: 700; max-width: 448px
-                        span  display: inline-block; white-space: nowrap; color: #404244; background-color: #202122; font-weight: 700
+                      button  display: none; white-space: nowrap; color: #404244; font-weight: 700; max-width: 448px; min-width: 22px
+                        span  display: inline-block; white-space: nowrap; color: #404244; background-color: #202122; font-weight: 700; min-width: 10px
                         span  display: block; white-space: nowrap; color: #404244; font-weight: 700; margin: -1px -1px -1px -1px; width: 1px
                       ul#toc-Taxonomy-sublist  display: block; color: #202122
                         li#toc-Subfamilies  display: list-item; color: #202122; padding: 0px 0px 0px 12px
@@ -362,8 +362,8 @@ html  display: block
               nav  display: none; color: #202122
                 div#vector-page-titlebar-toc  display: block; color: #202122
                   input#vector-page-titlebar-toc-checkbox  display: inline-block; color: #202122; width: 100%
-                  label#vector-page-titlebar-toc-label  display: inline-flex; white-space: nowrap; color: #404244; font-weight: 700; max-width: 448px
-                    span  display: inline-block; white-space: nowrap; color: #404244; background-color: #202122; font-weight: 700
+                  label#vector-page-titlebar-toc-label  display: inline-flex; white-space: nowrap; color: #404244; font-weight: 700; max-width: 448px; min-width: 44px
+                    span  display: inline-block; white-space: nowrap; color: #404244; background-color: #202122; font-weight: 700; min-width: 10px
                     span  display: block; white-space: nowrap; color: #404244; font-weight: 700; margin: -1px -1px -1px -1px; width: 1px
                   div  display: block; color: #202122; background-color: #ffffff; padding: 16px 16px 16px 16px; max-width: 200px
                     div#vector-page-titlebar-toc-unpinned-container  display: block; color: #202122
@@ -373,7 +373,7 @@ html  display: block
               div#p-lang-btn  display: block; color: #202122
                 input#p-lang-btn-checkbox  display: inline-flex; color: #202122; width: 100%
                 label#p-lang-btn-label  display: inline-flex; white-space: nowrap; color: #3366cc; font-weight: 700; padding: 0px 11px 0px 11px; max-width: 448px
-                  span  display: inline-block; white-space: nowrap; color: #3366cc; background-color: #3366cc; font-weight: 700
+                  span  display: inline-block; white-space: nowrap; color: #3366cc; background-color: #3366cc; font-weight: 700; min-width: 10px
                   span  display: inline; white-space: nowrap; color: #3366cc; font-weight: 700
                 div  display: block; color: #202122; background-color: #ffffff; padding: 16px 16px 16px 16px; max-width: 200px
                   div  display: block; color: #202122
@@ -657,14 +657,14 @@ html  display: block
                             a  display: inline-flex; white-space: nowrap; color: #3366cc
                               span  display: inline; white-space: nowrap; color: #3366cc
                           li#ca-bookmark  display: none; white-space: nowrap; color: #202122
-                            a#  display: inline-flex; white-space: nowrap; color: #404244; max-width: 448px
-                              span  display: inline-block; white-space: nowrap; color: #404244; background-color: #202122
+                            a#  display: inline-flex; white-space: nowrap; color: #404244; max-width: 448px; min-width: 32px
+                              span  display: inline-block; white-space: nowrap; color: #404244; background-color: #202122; min-width: 10px
                               span  display: block; white-space: nowrap; color: #404244; margin: -1px -1px -1px -1px; width: 1px
                   nav  display: block; color: #202122
                     div#vector-page-tools-dropdown  display: block; color: #202122
                       input#vector-page-tools-dropdown-checkbox  display: inline-block; color: #202122; width: 100%
-                      label#vector-page-tools-dropdown-label  display: inline-flex; white-space: nowrap; color: #404244; max-width: 448px
-                        span  display: inline-block; white-space: nowrap; color: #404244; background-color: #202122
+                      label#vector-page-tools-dropdown-label  display: inline-flex; white-space: nowrap; color: #404244; max-width: 448px; min-width: 32px
+                        span  display: inline-block; white-space: nowrap; color: #404244; background-color: #202122; min-width: 10px
                         span  display: block; white-space: nowrap; color: #404244; margin: -1px -1px -1px -1px; width: 1px
                       div  display: block; color: #202122; background-color: #ffffff; padding: 16px 16px 16px 16px; max-width: 200px
                         div#vector-page-tools-unpinned-container  display: block; color: #202122
@@ -679,19 +679,19 @@ html  display: block
                                 ul  display: block; color: #202122
                                   li#ca-view-more  display: none; color: #202122; margin: 0px 0px 1.6px 0px
                                     a  display: flex; color: #3366cc; padding: 6px 0px 6px 0px
-                                      span  display: none; color: #3366cc; background-color: #202122; margin: 0px 6px 0px 0px
+                                      span  display: none; color: #3366cc; background-color: #202122; margin: 0px 6px 0px 0px; min-width: 10px
                                       span  display: inline; color: #3366cc
                                   li#ca-viewsource-more  display: none; color: #202122; margin: 0px 0px 1.6px 0px
                                     a  display: flex; color: #3366cc; padding: 6px 0px 6px 0px
-                                      span  display: none; color: #3366cc; background-color: #202122; margin: 0px 6px 0px 0px
+                                      span  display: none; color: #3366cc; background-color: #202122; margin: 0px 6px 0px 0px; min-width: 10px
                                       span  display: inline; color: #3366cc
                                   li#ca-history-more  display: none; color: #202122; margin: 0px 0px 1.6px 0px
                                     a  display: flex; color: #3366cc; padding: 6px 0px 6px 0px
-                                      span  display: none; color: #3366cc; background-color: #202122; margin: 0px 6px 0px 0px
+                                      span  display: none; color: #3366cc; background-color: #202122; margin: 0px 6px 0px 0px; min-width: 10px
                                       span  display: inline; color: #3366cc
                                   li#ca-bookmark-more  display: none; color: #202122; margin: 0px 0px 1.6px 0px
                                     a  display: flex; color: #3366cc; padding: 6px 0px 6px 0px
-                                      span  display: none; color: #3366cc; background-color: #202122; margin: 0px 6px 0px 0px
+                                      span  display: none; color: #3366cc; background-color: #202122; margin: 0px 6px 0px 0px; min-width: 10px
                                       span  display: inline; color: #3366cc
                             div#p-tb  display: block; color: #202122
                               div  display: block; color: #54595d; margin: 6px 0px 6px 0px; padding: 6px 0px 6px 0px
@@ -844,7 +844,7 @@ html  display: block
                             i  display: inline; color: #202122; font-style: italic; text-align: center
                               a  display: inline; color: #3366cc; font-style: italic; text-align: center
                         tr  display: table-row; color: #202122
-                          th  display: table-cell; color: #202122; background-color: #ebebd2; font-weight: 700; width: 50%; text-align: center
+                          th  display: table-cell; color: #202122; background-color: #ebebd2; font-weight: 700; width: 50%; min-width: 240px; text-align: center
                             a  display: inline; color: #3366cc; font-weight: 700; text-align: center
                             span  display: inline; color: #202122; font-weight: 700; margin: 0px 0px 0px -48px; padding: 0px 6.4px 0px 0px; text-align: center
                               span  display: inline; color: #202122; font-weight: 700; text-align: center
@@ -1027,7 +1027,7 @@ html  display: block
                           span#mwSQ  display: inline; white-space: nowrap; color: #3366cc
                             span#mwSg  display: inline; white-space: nowrap; color: #3366cc
                             span#mwSw  display: inline; white-space: nowrap; color: #3366cc
-                    figure#mwTA  display: table; color: #202122; background-color: #f8f9fa; margin: 8px 22.4px 20.8px 0px; text-align: center
+                    figure#mwTA  display: table; color: #202122; background-color: #f8f9fa; margin: 8px 22.4px 20.8px 0px; min-width: 100px; text-align: center
                       a#mwTQ  display: block; color: #3366cc; text-align: center
                         img#mwTg  display: inline; color: #202122; background-color: #ffffff; margin: 3px 3px 3px 3px; max-width: 100%; text-align: center
                       figcaption#mwTw  display: table-caption; color: #202122; background-color: #f8f9fa; padding: 0px 6px 6px 6px
@@ -1042,7 +1042,7 @@ html  display: block
                         a#mwWA  display: inline; color: #3366cc; font-style: italic
                       i#mwWQ  display: inline; color: #202122; font-style: italic
                         a#mwWg  display: inline; color: #3366cc; font-style: italic
-                    figure#mwWw  display: table; color: #202122; background-color: #f8f9fa; margin: 8px 22.4px 20.8px 0px; text-align: center
+                    figure#mwWw  display: table; color: #202122; background-color: #f8f9fa; margin: 8px 22.4px 20.8px 0px; min-width: 100px; text-align: center
                       a#mwXA  display: block; color: #3366cc; text-align: center
                         img#mwXQ  display: inline; color: #202122; background-color: #ffffff; margin: 3px 3px 3px 3px; max-width: 100%; text-align: center
                       figcaption#mwXg  display: table-caption; color: #202122; background-color: #f8f9fa; padding: 0px 6px 6px 6px
@@ -1133,11 +1133,11 @@ html  display: block
                       a#mwqw  display: inline; color: #3366cc
                       a#mwrA  display: inline; color: #3366cc
                       a#mwrQ  display: inline; color: #3366cc
-                    figure#mwrg  display: table; color: #202122; background-color: #f8f9fa; margin: 8px 0px 20.8px 22.4px; text-align: center
+                    figure#mwrg  display: table; color: #202122; background-color: #f8f9fa; margin: 8px 0px 20.8px 22.4px; min-width: 100px; text-align: center
                       a#mwrw  display: block; color: #3366cc; text-align: center
                         img#mwsA  display: inline; color: #202122; background-color: #ffffff; margin: 3px 3px 3px 3px; max-width: 100%; text-align: center
                       figcaption#mwsQ  display: table-caption; color: #202122; background-color: #f8f9fa; padding: 0px 6px 6px 6px
-                    figure#mwsg  display: table; color: #202122; background-color: #f8f9fa; margin: 8px 0px 20.8px 22.4px; text-align: center
+                    figure#mwsg  display: table; color: #202122; background-color: #f8f9fa; margin: 8px 0px 20.8px 22.4px; min-width: 100px; text-align: center
                       a#mwsw  display: block; color: #3366cc; text-align: center
                         img#mwtA  display: inline; color: #202122; background-color: #ffffff; margin: 3px 3px 3px 3px; max-width: 100%; text-align: center
                       figcaption#mwtQ  display: table-caption; color: #202122; background-color: #f8f9fa; padding: 0px 6px 6px 6px
@@ -1339,7 +1339,7 @@ html  display: block
                   section#mwAUg  display: block; color: #202122
                     div  display: flow-root; color: #101418; margin: 4px 0px 4px 0px; padding: 8px 0px 2.72px 0px
                       h2#Distribution  display: inline; color: #101418; text-decoration-line: underline; margin: 0px 0px 4px 0px
-                    figure#mwAUk  display: table; color: #202122; background-color: #f8f9fa; margin: 8px 0px 20.8px 22.4px; text-align: center
+                    figure#mwAUk  display: table; color: #202122; background-color: #f8f9fa; margin: 8px 0px 20.8px 22.4px; min-width: 100px; text-align: center
                       span#mwAUo  display: inline; color: #202122; text-align: center
                         video#mwAUs  display: inline; color: #202122; background-color: #ffffff; margin: 3px 3px 3px 3px; max-width: 100%; text-align: center
                           source#mwAUw  display: inline; color: #202122; text-align: center
@@ -1367,7 +1367,7 @@ html  display: block
                     section#mwAWA  display: block; color: #202122
                       div  display: flow-root; color: #101418; font-weight: 700; margin: 4px 0px 4px 0px; padding: 8px 0px 0px 0px
                         h3#Appendages  display: inline; color: #101418; font-weight: 700; margin: 0px 0px 4px 0px
-                      figure#mwAWE  display: table; color: #202122; background-color: #f8f9fa; margin: 8px 0px 20.8px 22.4px; text-align: center
+                      figure#mwAWE  display: table; color: #202122; background-color: #f8f9fa; margin: 8px 0px 20.8px 22.4px; min-width: 100px; text-align: center
                         a#mwAWI  display: block; color: #3366cc; text-align: center
                           img#mwAWM  display: inline; color: #202122; background-color: #ffffff; margin: 3px 3px 3px 3px; max-width: 100%; text-align: center
                         figcaption#mwAWQ  display: table-caption; color: #202122; background-color: #f8f9fa; padding: 0px 6px 6px 6px
@@ -1386,13 +1386,13 @@ html  display: block
                         a#mwAXE  display: inline; color: #3366cc
                         a#mwAXI  display: inline; color: #3366cc
                         a#mwAXM  display: inline; color: #3366cc
-                      figure#mwAXQ  display: table; color: #202122; background-color: #f8f9fa; margin: 8px 0px 20.8px 22.4px; text-align: center
+                      figure#mwAXQ  display: table; color: #202122; background-color: #f8f9fa; margin: 8px 0px 20.8px 22.4px; min-width: 100px; text-align: center
                         a#mwAXU  display: block; color: #3366cc; text-align: center
                           img#mwAXY  display: inline; color: #202122; background-color: #ffffff; margin: 3px 3px 3px 3px; max-width: 100%; text-align: center
                         figcaption#mwAXc  display: table-caption; color: #202122; background-color: #f8f9fa; padding: 0px 6px 6px 6px
                           i#mwAXg  display: inline; color: #202122; font-style: italic
                             a#mwAXk  display: inline; color: #3366cc; font-style: italic
-                      figure#mwAXo  display: table; color: #202122; background-color: #f8f9fa; margin: 8px 0px 20.8px 22.4px; text-align: center
+                      figure#mwAXo  display: table; color: #202122; background-color: #f8f9fa; margin: 8px 0px 20.8px 22.4px; min-width: 100px; text-align: center
                         a#mwAXs  display: block; color: #3366cc; text-align: center
                           img#mwAXw  display: inline; color: #202122; background-color: #ffffff; margin: 3px 3px 3px 3px; max-width: 100%; text-align: center
                         figcaption#mwAX0  display: table-caption; color: #202122; background-color: #f8f9fa; padding: 0px 6px 6px 6px
@@ -1406,11 +1406,11 @@ html  display: block
                     section#mwAYM  display: block; color: #202122
                       div  display: flow-root; color: #101418; font-weight: 700; margin: 4px 0px 4px 0px; padding: 8px 0px 0px 0px
                         h3#Digestive_system  display: inline; color: #101418; font-weight: 700; margin: 0px 0px 4px 0px
-                      figure#mwAYQ  display: table; color: #202122; background-color: #f8f9fa; margin: 8px 0px 20.8px 22.4px; text-align: center
+                      figure#mwAYQ  display: table; color: #202122; background-color: #f8f9fa; margin: 8px 0px 20.8px 22.4px; min-width: 100px; text-align: center
                         a#mwAYU  display: block; color: #3366cc; text-align: center
                           img#mwAYY  display: inline; color: #202122; background-color: #ffffff; margin: 3px 3px 3px 3px; max-width: 100%; text-align: center
                         figcaption#mwAYc  display: table-caption; color: #202122; background-color: #f8f9fa; padding: 0px 6px 6px 6px
-                      figure#mwAYg  display: table; color: #202122; background-color: #f8f9fa; margin: 8px 0px 20.8px 22.4px; text-align: center
+                      figure#mwAYg  display: table; color: #202122; background-color: #f8f9fa; margin: 8px 0px 20.8px 22.4px; min-width: 100px; text-align: center
                         a#mwAYk  display: block; color: #3366cc; text-align: center
                           img#mwAYo  display: inline; color: #202122; background-color: #ffffff; margin: 3px 3px 3px 3px; max-width: 100%; text-align: center
                         figcaption#mwAYs  display: table-caption; color: #202122; background-color: #f8f9fa; padding: 0px 6px 6px 6px
@@ -1433,7 +1433,7 @@ html  display: block
                       p#mwAZk  display: block; color: #202122; margin: 8px 0px 16px 0px
                         a#mwAZo  display: inline; color: #3366cc
                         a#mwAZs  display: inline; color: #3366cc
-                      figure#mwAZw  display: table; color: #202122; background-color: #f8f9fa; margin: 8px 0px 20.8px 22.4px; text-align: center
+                      figure#mwAZw  display: table; color: #202122; background-color: #f8f9fa; margin: 8px 0px 20.8px 22.4px; min-width: 100px; text-align: center
                         a#mwAZ0  display: block; color: #3366cc; text-align: center
                           img#mwAZ4  display: inline; color: #202122; background-color: #ffffff; margin: 3px 3px 3px 3px; max-width: 100%; text-align: center
                         figcaption#mwAZ8  display: table-caption; color: #202122; background-color: #f8f9fa; padding: 0px 6px 6px 6px
@@ -1447,7 +1447,7 @@ html  display: block
                     section#mwAaU  display: block; color: #202122
                       div  display: flow-root; color: #101418; font-weight: 700; margin: 4px 0px 4px 0px; padding: 8px 0px 0px 0px
                         h3#Circulatory_system  display: inline; color: #101418; font-weight: 700; margin: 0px 0px 4px 0px
-                      figure#mwAaY  display: table; color: #202122; background-color: #f8f9fa; margin: 8px 0px 20.8px 22.4px; text-align: center
+                      figure#mwAaY  display: table; color: #202122; background-color: #f8f9fa; margin: 8px 0px 20.8px 22.4px; min-width: 100px; text-align: center
                         a#mwAac  display: block; color: #3366cc; text-align: center
                           img#mwAag  display: inline; color: #202122; background-color: #ffffff; margin: 3px 3px 3px 3px; max-width: 100%; text-align: center
                         figcaption#mwAak  display: table-caption; color: #202122; background-color: #f8f9fa; padding: 0px 6px 6px 6px
@@ -1494,7 +1494,7 @@ html  display: block
                           span#mwAc0  display: inline; white-space: nowrap; color: #3366cc
                             span#mwAc4  display: inline; white-space: nowrap; color: #3366cc
                             span#mwAc8  display: inline; white-space: nowrap; color: #3366cc
-                    figure#mwAdA  display: table; color: #202122; background-color: #f8f9fa; margin: 8px 0px 20.8px 22.4px; text-align: center
+                    figure#mwAdA  display: table; color: #202122; background-color: #f8f9fa; margin: 8px 0px 20.8px 22.4px; min-width: 100px; text-align: center
                       a#mwAdE  display: block; color: #3366cc; text-align: center
                         img#mwAdI  display: inline; color: #202122; background-color: #ffffff; margin: 3px 3px 3px 3px; max-width: 100%; text-align: center
                       figcaption#mwAdM  display: table-caption; color: #202122; background-color: #f8f9fa; padding: 0px 6px 6px 6px
@@ -1521,7 +1521,7 @@ html  display: block
                   section#mwAeY  display: block; color: #202122
                     div  display: flow-root; color: #101418; margin: 4px 0px 4px 0px; padding: 8px 0px 2.72px 0px
                       h2#Bites_and_urticating_bristles  display: inline; color: #101418; text-decoration-line: underline; margin: 0px 0px 4px 0px
-                    figure#mwAec  display: table; color: #202122; background-color: #f8f9fa; margin: 8px 0px 20.8px 22.4px; text-align: center
+                    figure#mwAec  display: table; color: #202122; background-color: #f8f9fa; margin: 8px 0px 20.8px 22.4px; min-width: 100px; text-align: center
                       a#mwAeg  display: block; color: #3366cc; text-align: center
                         img#mwAek  display: inline; color: #202122; background-color: #ffffff; margin: 3px 3px 3px 3px; max-width: 100%; text-align: center
                       figcaption#mwAeo  display: table-caption; color: #202122; background-color: #f8f9fa; padding: 0px 6px 6px 6px
@@ -1615,7 +1615,7 @@ html  display: block
                       a#mwAio  display: inline; color: #3366cc
                       i#mwAis  display: inline; color: #202122; font-style: italic
                         a#mwAiw  display: inline; color: #3366cc; font-style: italic
-                    figure#mwAi0  display: table; color: #202122; background-color: #f8f9fa; margin: 8px 0px 20.8px 22.4px; text-align: center
+                    figure#mwAi0  display: table; color: #202122; background-color: #f8f9fa; margin: 8px 0px 20.8px 22.4px; min-width: 100px; text-align: center
                       a#mwAi4  display: block; color: #3366cc; text-align: center
                         img#mwAi8  display: inline; color: #202122; background-color: #ffffff; margin: 3px 3px 3px 3px; max-width: 100%; text-align: center
                       figcaption#mwAjA  display: table-caption; color: #202122; background-color: #f8f9fa; padding: 0px 6px 6px 6px
@@ -1647,7 +1647,7 @@ html  display: block
                   section#mwAkg  display: block; color: #202122
                     div  display: flow-root; color: #101418; margin: 4px 0px 4px 0px; padding: 8px 0px 2.72px 0px
                       h2#Life_cycle  display: inline; color: #101418; text-decoration-line: underline; margin: 0px 0px 4px 0px
-                    figure#mwAkk  display: table; color: #202122; background-color: #f8f9fa; margin: 8px 0px 20.8px 22.4px; text-align: center
+                    figure#mwAkk  display: table; color: #202122; background-color: #f8f9fa; margin: 8px 0px 20.8px 22.4px; min-width: 100px; text-align: center
                       a#mwAko  display: block; color: #3366cc; text-align: center
                         img#mwAks  display: inline; color: #202122; background-color: #ffffff; margin: 3px 3px 3px 3px; max-width: 100%; text-align: center
                       figcaption#mwAkw  display: table-caption; color: #202122; background-color: #f8f9fa; padding: 0px 6px 6px 6px
@@ -1678,7 +1678,7 @@ html  display: block
                     section#mwAmI  display: block; color: #202122
                       div  display: flow-root; color: #101418; font-weight: 700; margin: 4px 0px 4px 0px; padding: 8px 0px 0px 0px
                         h3#Reproduction  display: inline; color: #101418; font-weight: 700; margin: 0px 0px 4px 0px
-                      figure#mwAmM  display: table; color: #202122; background-color: #f8f9fa; margin: 8px 0px 20.8px 22.4px; text-align: center
+                      figure#mwAmM  display: table; color: #202122; background-color: #f8f9fa; margin: 8px 0px 20.8px 22.4px; min-width: 100px; text-align: center
                         a#mwAmQ  display: block; color: #3366cc; text-align: center
                           img#mwAmU  display: inline; color: #202122; background-color: #ffffff; margin: 3px 3px 3px 3px; max-width: 100%; text-align: center
                         figcaption#mwAmY  display: table-caption; color: #202122; background-color: #f8f9fa; padding: 0px 6px 6px 6px
@@ -1815,21 +1815,21 @@ html  display: block
                         table  display: table; color: #202122
                           tbody  display: table-row-group; color: #202122
                             tr  display: table-row; color: #202122
-                              td  display: table-cell; white-space: nowrap; color: #202122; padding: 1.6px 4px 1.6px 4px; width: 11.2px; text-align: center
+                              td  display: table-cell; white-space: nowrap; color: #202122; padding: 1.6px 4px 1.6px 4px; width: 11.2px; min-width: 11.2px; text-align: center
                               td  display: table-cell; color: #202122
                                 div  display: block; color: #202122
                                   link  display: none; color: #202122
                                   table  display: table; color: #202122; width: 100%
                                     tbody  display: table-row-group; color: #202122
                                       tr  display: table-row; color: #202122
-                                        td  display: table-cell; white-space: nowrap; color: #202122; padding: 1.6px 4px 1.6px 4px; width: 11.2px; text-align: center
+                                        td  display: table-cell; white-space: nowrap; color: #202122; padding: 1.6px 4px 1.6px 4px; width: 11.2px; min-width: 11.2px; text-align: center
                                         td  display: table-cell; color: #202122
                                           div  display: block; color: #202122
                                             link  display: none; color: #202122
                                             table  display: table; color: #202122; width: 100%
                                               tbody  display: table-row-group; color: #202122
                                                 tr  display: table-row; color: #202122
-                                                  td  display: table-cell; white-space: nowrap; color: #202122; padding: 1.6px 4px 1.6px 4px; width: 11.2px; text-align: center
+                                                  td  display: table-cell; white-space: nowrap; color: #202122; padding: 1.6px 4px 1.6px 4px; width: 11.2px; min-width: 11.2px; text-align: center
                                                   td  display: table-cell; color: #202122
                                                     p  display: block; color: #202122; margin: 8px 0px 16px 0px; padding: 0px 5px 0px 2px
                                                       span  display: inline; color: #202122; background-color: #ffff66
@@ -1839,7 +1839,7 @@ html  display: block
                                                 tr  display: table-row; color: #202122
                                                   td  display: table-cell; white-space: nowrap; color: #202122; padding: 1.6px 4px 1.6px 4px; text-align: center
                                                 tr  display: table-row; color: #202122
-                                                  td  display: table-cell; white-space: nowrap; color: #202122; padding: 1.6px 4px 1.6px 4px; width: 11.2px; text-align: center
+                                                  td  display: table-cell; white-space: nowrap; color: #202122; padding: 1.6px 4px 1.6px 4px; width: 11.2px; min-width: 11.2px; text-align: center
                                                   td  display: table-cell; color: #202122
                                                     p  display: block; color: #202122; margin: 8px 0px 16px 0px; padding: 0px 5px 0px 2px
                                                       a  display: inline; color: #3366cc
@@ -1848,28 +1848,28 @@ html  display: block
                                       tr  display: table-row; color: #202122
                                         td  display: table-cell; white-space: nowrap; color: #202122; padding: 1.6px 4px 1.6px 4px; text-align: center
                                       tr  display: table-row; color: #202122
-                                        td  display: table-cell; white-space: nowrap; color: #202122; padding: 1.6px 4px 1.6px 4px; width: 11.2px; text-align: center
+                                        td  display: table-cell; white-space: nowrap; color: #202122; padding: 1.6px 4px 1.6px 4px; width: 11.2px; min-width: 11.2px; text-align: center
                                         td  display: table-cell; color: #202122
                                           div  display: block; color: #202122
                                             link  display: none; color: #202122
                                             table  display: table; color: #202122; width: 100%
                                               tbody  display: table-row-group; color: #202122
                                                 tr  display: table-row; color: #202122
-                                                  td  display: table-cell; white-space: nowrap; color: #202122; padding: 1.6px 4px 1.6px 4px; width: 11.2px; text-align: center
+                                                  td  display: table-cell; white-space: nowrap; color: #202122; padding: 1.6px 4px 1.6px 4px; width: 11.2px; min-width: 11.2px; text-align: center
                                                   td  display: table-cell; color: #202122
                                                     div  display: block; color: #202122
                                                       link  display: none; color: #202122
                                                       table  display: table; color: #202122; width: 100%
                                                         tbody  display: table-row-group; color: #202122
                                                           tr  display: table-row; color: #202122
-                                                            td  display: table-cell; white-space: nowrap; color: #202122; padding: 1.6px 4px 1.6px 4px; width: 11.2px; text-align: center
+                                                            td  display: table-cell; white-space: nowrap; color: #202122; padding: 1.6px 4px 1.6px 4px; width: 11.2px; min-width: 11.2px; text-align: center
                                                             td  display: table-cell; color: #202122
                                                               p  display: block; color: #202122; margin: 8px 0px 16px 0px; padding: 0px 5px 0px 2px
                                                                 a  display: inline; color: #bf3c2c
                                                           tr  display: table-row; color: #202122
                                                             td  display: table-cell; white-space: nowrap; color: #202122; padding: 1.6px 4px 1.6px 4px; text-align: center
                                                           tr  display: table-row; color: #202122
-                                                            td  display: table-cell; white-space: nowrap; color: #202122; padding: 1.6px 4px 1.6px 4px; width: 11.2px; text-align: center
+                                                            td  display: table-cell; white-space: nowrap; color: #202122; padding: 1.6px 4px 1.6px 4px; width: 11.2px; min-width: 11.2px; text-align: center
                                                             td  display: table-cell; color: #202122
                                                               p  display: block; color: #202122; margin: 8px 0px 16px 0px; padding: 0px 5px 0px 2px
                                                                 a  display: inline; color: #3366cc
@@ -1878,35 +1878,35 @@ html  display: block
                                                 tr  display: table-row; color: #202122
                                                   td  display: table-cell; white-space: nowrap; color: #202122; padding: 1.6px 4px 1.6px 4px; text-align: center
                                                 tr  display: table-row; color: #202122
-                                                  td  display: table-cell; white-space: nowrap; color: #202122; padding: 1.6px 4px 1.6px 4px; width: 11.2px; text-align: center
+                                                  td  display: table-cell; white-space: nowrap; color: #202122; padding: 1.6px 4px 1.6px 4px; width: 11.2px; min-width: 11.2px; text-align: center
                                                   td  display: table-cell; color: #202122
                                                     div  display: block; color: #202122
                                                       link  display: none; color: #202122
                                                       table  display: table; color: #202122; width: 100%
                                                         tbody  display: table-row-group; color: #202122
                                                           tr  display: table-row; color: #202122
-                                                            td  display: table-cell; white-space: nowrap; color: #202122; padding: 1.6px 4px 1.6px 4px; width: 11.2px; text-align: center
+                                                            td  display: table-cell; white-space: nowrap; color: #202122; padding: 1.6px 4px 1.6px 4px; width: 11.2px; min-width: 11.2px; text-align: center
                                                             td  display: table-cell; color: #202122
                                                               div  display: block; color: #202122
                                                                 link  display: none; color: #202122
                                                                 table  display: table; color: #202122; width: 100%
                                                                   tbody  display: table-row-group; color: #202122
                                                                     tr  display: table-row; color: #202122
-                                                                      td  display: table-cell; white-space: nowrap; color: #202122; padding: 1.6px 4px 1.6px 4px; width: 11.2px; text-align: center
+                                                                      td  display: table-cell; white-space: nowrap; color: #202122; padding: 1.6px 4px 1.6px 4px; width: 11.2px; min-width: 11.2px; text-align: center
                                                                       td  display: table-cell; color: #202122
                                                                         div  display: block; color: #202122
                                                                           link  display: none; color: #202122
                                                                           table  display: table; color: #202122; width: 100%
                                                                             tbody  display: table-row-group; color: #202122
                                                                               tr  display: table-row; color: #202122
-                                                                                td  display: table-cell; white-space: nowrap; color: #202122; padding: 1.6px 4px 1.6px 4px; width: 11.2px; text-align: center
+                                                                                td  display: table-cell; white-space: nowrap; color: #202122; padding: 1.6px 4px 1.6px 4px; width: 11.2px; min-width: 11.2px; text-align: center
                                                                                 td  display: table-cell; color: #202122
                                                                                   p  display: block; color: #202122; margin: 8px 0px 16px 0px; padding: 0px 5px 0px 2px
                                                                                     a  display: inline; color: #3366cc
                                                                               tr  display: table-row; color: #202122
                                                                                 td  display: table-cell; white-space: nowrap; color: #202122; padding: 1.6px 4px 1.6px 4px; text-align: center
                                                                               tr  display: table-row; color: #202122
-                                                                                td  display: table-cell; white-space: nowrap; color: #202122; padding: 1.6px 4px 1.6px 4px; width: 11.2px; text-align: center
+                                                                                td  display: table-cell; white-space: nowrap; color: #202122; padding: 1.6px 4px 1.6px 4px; width: 11.2px; min-width: 11.2px; text-align: center
                                                                                 td  display: table-cell; color: #202122
                                                                                   p  display: block; color: #202122; margin: 8px 0px 16px 0px; padding: 0px 5px 0px 2px
                                                                                     a  display: inline; color: #3366cc
@@ -1915,21 +1915,21 @@ html  display: block
                                                                     tr  display: table-row; color: #202122
                                                                       td  display: table-cell; white-space: nowrap; color: #202122; padding: 1.6px 4px 1.6px 4px; text-align: center
                                                                     tr  display: table-row; color: #202122
-                                                                      td  display: table-cell; white-space: nowrap; color: #202122; padding: 1.6px 4px 1.6px 4px; width: 11.2px; text-align: center
+                                                                      td  display: table-cell; white-space: nowrap; color: #202122; padding: 1.6px 4px 1.6px 4px; width: 11.2px; min-width: 11.2px; text-align: center
                                                                       td  display: table-cell; color: #202122
                                                                         div  display: block; color: #202122
                                                                           link  display: none; color: #202122
                                                                           table  display: table; color: #202122; width: 100%
                                                                             tbody  display: table-row-group; color: #202122
                                                                               tr  display: table-row; color: #202122
-                                                                                td  display: table-cell; white-space: nowrap; color: #202122; padding: 1.6px 4px 1.6px 4px; width: 11.2px; text-align: center
+                                                                                td  display: table-cell; white-space: nowrap; color: #202122; padding: 1.6px 4px 1.6px 4px; width: 11.2px; min-width: 11.2px; text-align: center
                                                                                 td  display: table-cell; color: #202122
                                                                                   p  display: block; color: #202122; margin: 8px 0px 16px 0px; padding: 0px 5px 0px 2px
                                                                                     a  display: inline; color: #3366cc
                                                                               tr  display: table-row; color: #202122
                                                                                 td  display: table-cell; white-space: nowrap; color: #202122; padding: 1.6px 4px 1.6px 4px; text-align: center
                                                                               tr  display: table-row; color: #202122
-                                                                                td  display: table-cell; white-space: nowrap; color: #202122; padding: 1.6px 4px 1.6px 4px; width: 11.2px; text-align: center
+                                                                                td  display: table-cell; white-space: nowrap; color: #202122; padding: 1.6px 4px 1.6px 4px; width: 11.2px; min-width: 11.2px; text-align: center
                                                                                 td  display: table-cell; color: #202122
                                                                                   p  display: block; color: #202122; margin: 8px 0px 16px 0px; padding: 0px 5px 0px 2px
                                                                                     a  display: inline; color: #3366cc
@@ -1940,14 +1940,14 @@ html  display: block
                                                           tr  display: table-row; color: #202122
                                                             td  display: table-cell; white-space: nowrap; color: #202122; padding: 1.6px 4px 1.6px 4px; text-align: center
                                                           tr  display: table-row; color: #202122
-                                                            td  display: table-cell; white-space: nowrap; color: #202122; padding: 1.6px 4px 1.6px 4px; width: 11.2px; text-align: center
+                                                            td  display: table-cell; white-space: nowrap; color: #202122; padding: 1.6px 4px 1.6px 4px; width: 11.2px; min-width: 11.2px; text-align: center
                                                             td  display: table-cell; color: #202122
                                                               div  display: block; color: #202122
                                                                 link  display: none; color: #202122
                                                                 table  display: table; color: #202122; width: 100%
                                                                   tbody  display: table-row-group; color: #202122
                                                                     tr  display: table-row; color: #202122
-                                                                      td  display: table-cell; white-space: nowrap; color: #202122; padding: 1.6px 4px 1.6px 4px; width: 11.2px; text-align: center
+                                                                      td  display: table-cell; white-space: nowrap; color: #202122; padding: 1.6px 4px 1.6px 4px; width: 11.2px; min-width: 11.2px; text-align: center
                                                                       td  display: table-cell; color: #202122
                                                                         p  display: block; color: #202122; margin: 8px 0px 16px 0px; padding: 0px 5px 0px 2px
                                                                           span  display: inline; color: #202122; background-color: #ffff66
@@ -1957,7 +1957,7 @@ html  display: block
                                                                     tr  display: table-row; color: #202122
                                                                       td  display: table-cell; white-space: nowrap; color: #202122; padding: 1.6px 4px 1.6px 4px; text-align: center
                                                                     tr  display: table-row; color: #202122
-                                                                      td  display: table-cell; white-space: nowrap; color: #202122; padding: 1.6px 4px 1.6px 4px; width: 11.2px; text-align: center
+                                                                      td  display: table-cell; white-space: nowrap; color: #202122; padding: 1.6px 4px 1.6px 4px; width: 11.2px; min-width: 11.2px; text-align: center
                                                                         span  display: inline; white-space: nowrap; color: #202122; text-align: center
                                                                       td  display: table-cell; color: #202122
                                                                         div  display: block; color: #202122
@@ -1965,35 +1965,35 @@ html  display: block
                                                                           table  display: table; color: #202122; width: 100%
                                                                             tbody  display: table-row-group; color: #202122
                                                                               tr  display: table-row; color: #202122
-                                                                                td  display: table-cell; white-space: nowrap; color: #202122; padding: 1.6px 4px 1.6px 4px; width: 11.2px; text-align: center
+                                                                                td  display: table-cell; white-space: nowrap; color: #202122; padding: 1.6px 4px 1.6px 4px; width: 11.2px; min-width: 11.2px; text-align: center
                                                                                 td  display: table-cell; color: #202122
                                                                                   div  display: block; color: #202122
                                                                                     link  display: none; color: #202122
                                                                                     table  display: table; color: #202122; width: 100%
                                                                                       tbody  display: table-row-group; color: #202122
                                                                                         tr  display: table-row; color: #202122
-                                                                                          td  display: table-cell; white-space: nowrap; color: #202122; padding: 1.6px 4px 1.6px 4px; width: 11.2px; text-align: center
+                                                                                          td  display: table-cell; white-space: nowrap; color: #202122; padding: 1.6px 4px 1.6px 4px; width: 11.2px; min-width: 11.2px; text-align: center
                                                                                           td  display: table-cell; color: #202122
                                                                                             p  display: block; color: #202122; margin: 8px 0px 16px 0px; padding: 0px 5px 0px 2px
                                                                                               a  display: inline; color: #3366cc
                                                                                         tr  display: table-row; color: #202122
                                                                                           td  display: table-cell; white-space: nowrap; color: #202122; padding: 1.6px 4px 1.6px 4px; text-align: center
                                                                                         tr  display: table-row; color: #202122
-                                                                                          td  display: table-cell; white-space: nowrap; color: #202122; padding: 1.6px 4px 1.6px 4px; width: 11.2px; text-align: center
+                                                                                          td  display: table-cell; white-space: nowrap; color: #202122; padding: 1.6px 4px 1.6px 4px; width: 11.2px; min-width: 11.2px; text-align: center
                                                                                           td  display: table-cell; color: #202122
                                                                                             div  display: block; color: #202122
                                                                                               link  display: none; color: #202122
                                                                                               table  display: table; color: #202122; width: 100%
                                                                                                 tbody  display: table-row-group; color: #202122
                                                                                                   tr  display: table-row; color: #202122
-                                                                                                    td  display: table-cell; white-space: nowrap; color: #202122; padding: 1.6px 4px 1.6px 4px; width: 11.2px; text-align: center
+                                                                                                    td  display: table-cell; white-space: nowrap; color: #202122; padding: 1.6px 4px 1.6px 4px; width: 11.2px; min-width: 11.2px; text-align: center
                                                                                                     td  display: table-cell; color: #202122
                                                                                                       p  display: block; color: #202122; margin: 8px 0px 16px 0px; padding: 0px 5px 0px 2px
                                                                                                         a  display: inline; color: #bf3c2c
                                                                                                   tr  display: table-row; color: #202122
                                                                                                     td  display: table-cell; white-space: nowrap; color: #202122; padding: 1.6px 4px 1.6px 4px; text-align: center
                                                                                                   tr  display: table-row; color: #202122
-                                                                                                    td  display: table-cell; white-space: nowrap; color: #202122; padding: 1.6px 4px 1.6px 4px; width: 11.2px; text-align: center
+                                                                                                    td  display: table-cell; white-space: nowrap; color: #202122; padding: 1.6px 4px 1.6px 4px; width: 11.2px; min-width: 11.2px; text-align: center
                                                                                                     td  display: table-cell; color: #202122
                                                                                                       p  display: block; color: #202122; margin: 8px 0px 16px 0px; padding: 0px 5px 0px 2px
                                                                                                         a  display: inline; color: #bf3c2c
@@ -2004,7 +2004,7 @@ html  display: block
                                                                               tr  display: table-row; color: #202122
                                                                                 td  display: table-cell; white-space: nowrap; color: #202122; padding: 1.6px 4px 1.6px 4px; text-align: center
                                                                               tr  display: table-row; color: #202122
-                                                                                td  display: table-cell; white-space: nowrap; color: #202122; padding: 1.6px 4px 1.6px 4px; width: 11.2px; text-align: center
+                                                                                td  display: table-cell; white-space: nowrap; color: #202122; padding: 1.6px 4px 1.6px 4px; width: 11.2px; min-width: 11.2px; text-align: center
                                                                                 td  display: table-cell; color: #202122
                                                                                   p  display: block; color: #202122; margin: 8px 0px 16px 0px; padding: 0px 5px 0px 2px
                                                                                     a  display: inline; color: #3366cc
@@ -4258,28 +4258,28 @@ html  display: block
                     source  display: inline; white-space: nowrap; color: #404244; font-weight: 700; text-align: end
                     img  display: inline; white-space: nowrap; color: #404244; font-weight: 700; text-align: end
     div  display: none; color: #202122; width: 100%
-      div#vector-sticky-header  display: block; color: #202122; background-color: #ffffff; padding: 0px 24px 0px 24px; width: 100%; max-width: 1596px
+      div#vector-sticky-header  display: block; color: #202122; background-color: #ffffff; padding: 0px 24px 0px 24px; width: 100%; max-width: 1596px; min-width: 300px
         div  display: block; color: #202122
           div  display: block; color: #202122
-            button  display: inline-flex; white-space: nowrap; color: #404244; font-weight: 700; max-width: 448px
-              span  display: inline-block; white-space: nowrap; color: #404244; background-color: #202122; font-weight: 700
+            button  display: inline-flex; white-space: nowrap; color: #404244; font-weight: 700; max-width: 448px; min-width: 32px
+              span  display: inline-block; white-space: nowrap; color: #404244; background-color: #202122; font-weight: 700; min-width: 10px
               span  display: block; white-space: nowrap; color: #404244; font-weight: 700; margin: -1px -1px -1px -1px; width: 1px
           div  display: block; color: #202122
             div  display: block; color: #202122; margin: 0px 12px 0px 0px; max-width: 500px
               div  display: block; color: #202122
                 form#vector-sticky-search-form  display: flex; color: #202122; background-color: #ffffff
                   div  display: block; color: #202122; margin: -1px -1px -1px -1px
-                    div  display: block; color: #202122
+                    div  display: block; color: #202122; min-width: 256px
                       input  display: block; color: #202122; background-color: #ffffff; padding: 4px 8px 4px 0px; width: 100%
-                      span  display: inline-block; color: #202122
+                      span  display: inline-block; color: #202122; min-width: 10px
                     input  display: inline-block; color: #202122
                   button  display: inline-flex; white-space: nowrap; color: #404244; background-color: #f8f9fa; font-weight: 700; margin: -1px -1px -1px 0px; padding: 0px 11px 0px 11px; max-width: 448px
           div  display: block; color: #202122
             nav  display: none; color: #202122
               div#vector-sticky-header-toc  display: block; color: #202122
                 input#vector-sticky-header-toc-checkbox  display: inline-block; color: #202122; width: 100%
-                label#vector-sticky-header-toc-label  display: inline-flex; white-space: nowrap; color: #404244; font-weight: 700; max-width: 448px
-                  span  display: inline-block; white-space: nowrap; color: #404244; background-color: #202122; font-weight: 700
+                label#vector-sticky-header-toc-label  display: inline-flex; white-space: nowrap; color: #404244; font-weight: 700; max-width: 448px; min-width: 32px
+                  span  display: inline-block; white-space: nowrap; color: #404244; background-color: #202122; font-weight: 700; min-width: 10px
                   span  display: block; white-space: nowrap; color: #404244; font-weight: 700; margin: -1px -1px -1px -1px; width: 1px
                 div  display: block; color: #202122; background-color: #ffffff; padding: 16px 16px 16px 16px; max-width: 200px
                   div#vector-sticky-header-toc-unpinned-container  display: block; color: #202122
@@ -4288,33 +4288,33 @@ html  display: block
                 span  display: inline; color: #202122
         div  display: block; color: #202122
           div  display: block; color: #202122
-            a#ca-talk-sticky-header  display: inline-flex; white-space: nowrap; color: #404244; font-weight: 700; max-width: 448px
-              span  display: inline-block; white-space: nowrap; color: #404244; background-color: #202122; font-weight: 700
+            a#ca-talk-sticky-header  display: inline-flex; white-space: nowrap; color: #404244; font-weight: 700; max-width: 448px; min-width: 32px
+              span  display: inline-block; white-space: nowrap; color: #404244; background-color: #202122; font-weight: 700; min-width: 10px
               span  display: block; white-space: nowrap; color: #404244; font-weight: 700; margin: -1px -1px -1px -1px; width: 1px
-            a#ca-subject-sticky-header  display: inline-flex; white-space: nowrap; color: #404244; font-weight: 700; max-width: 448px
-              span  display: inline-block; white-space: nowrap; color: #404244; background-color: #202122; font-weight: 700
+            a#ca-subject-sticky-header  display: inline-flex; white-space: nowrap; color: #404244; font-weight: 700; max-width: 448px; min-width: 32px
+              span  display: inline-block; white-space: nowrap; color: #404244; background-color: #202122; font-weight: 700; min-width: 10px
               span  display: block; white-space: nowrap; color: #404244; font-weight: 700; margin: -1px -1px -1px -1px; width: 1px
-            a#ca-history-sticky-header  display: inline-flex; white-space: nowrap; color: #404244; font-weight: 700; max-width: 448px
-              span  display: inline-block; white-space: nowrap; color: #404244; background-color: #202122; font-weight: 700
+            a#ca-history-sticky-header  display: inline-flex; white-space: nowrap; color: #404244; font-weight: 700; max-width: 448px; min-width: 32px
+              span  display: inline-block; white-space: nowrap; color: #404244; background-color: #202122; font-weight: 700; min-width: 10px
               span  display: block; white-space: nowrap; color: #404244; font-weight: 700; margin: -1px -1px -1px -1px; width: 1px
-            a#ca-watchstar-sticky-header  display: inline-flex; white-space: nowrap; color: #404244; font-weight: 700; max-width: 448px
-              span  display: inline-block; white-space: nowrap; color: #404244; background-color: #202122; font-weight: 700
+            a#ca-watchstar-sticky-header  display: inline-flex; white-space: nowrap; color: #404244; font-weight: 700; max-width: 448px; min-width: 32px
+              span  display: inline-block; white-space: nowrap; color: #404244; background-color: #202122; font-weight: 700; min-width: 10px
               span  display: block; white-space: nowrap; color: #404244; font-weight: 700; margin: -1px -1px -1px -1px; width: 1px
-            a#ca-edit-sticky-header  display: inline-flex; white-space: nowrap; color: #404244; font-weight: 700; max-width: 448px
-              span  display: inline-block; white-space: nowrap; color: #404244; background-color: #202122; font-weight: 700
+            a#ca-edit-sticky-header  display: inline-flex; white-space: nowrap; color: #404244; font-weight: 700; max-width: 448px; min-width: 32px
+              span  display: inline-block; white-space: nowrap; color: #404244; background-color: #202122; font-weight: 700; min-width: 10px
               span  display: block; white-space: nowrap; color: #404244; font-weight: 700; margin: -1px -1px -1px -1px; width: 1px
-            a#ca-ve-edit-sticky-header  display: inline-flex; white-space: nowrap; color: #404244; font-weight: 700; max-width: 448px
-              span  display: inline-block; white-space: nowrap; color: #404244; background-color: #202122; font-weight: 700
+            a#ca-ve-edit-sticky-header  display: inline-flex; white-space: nowrap; color: #404244; font-weight: 700; max-width: 448px; min-width: 32px
+              span  display: inline-block; white-space: nowrap; color: #404244; background-color: #202122; font-weight: 700; min-width: 10px
               span  display: block; white-space: nowrap; color: #404244; font-weight: 700; margin: -1px -1px -1px -1px; width: 1px
-            a#ca-viewsource-sticky-header  display: inline-flex; white-space: nowrap; color: #404244; font-weight: 700; max-width: 448px
-              span  display: inline-block; white-space: nowrap; color: #404244; background-color: #202122; font-weight: 700
+            a#ca-viewsource-sticky-header  display: inline-flex; white-space: nowrap; color: #404244; font-weight: 700; max-width: 448px; min-width: 32px
+              span  display: inline-block; white-space: nowrap; color: #404244; background-color: #202122; font-weight: 700; min-width: 10px
               span  display: block; white-space: nowrap; color: #404244; font-weight: 700; margin: -1px -1px -1px -1px; width: 1px
           div  display: block; color: #202122
             button#p-lang-btn-sticky-header  display: inline-flex; white-space: nowrap; color: #404244; font-weight: 700; padding: 0px 11px 0px 11px; max-width: 448px
-              span  display: inline-block; white-space: nowrap; color: #404244; background-color: #202122; font-weight: 700
+              span  display: inline-block; white-space: nowrap; color: #404244; background-color: #202122; font-weight: 700; min-width: 10px
               span  display: inline; white-space: nowrap; color: #404244; font-weight: 700
             a#ca-addsection-sticky-header  display: inline-flex; white-space: nowrap; color: #3366cc; font-weight: 700; padding: 0px 11px 0px 11px; max-width: 448px
-              span  display: inline-block; white-space: nowrap; color: #3366cc; background-color: #3366cc; font-weight: 700
+              span  display: inline-block; white-space: nowrap; color: #3366cc; background-color: #3366cc; font-weight: 700; min-width: 10px
               span  display: inline; white-space: nowrap; color: #3366cc; font-weight: 700
           div  display: block; color: #202122
             div  display: flex; color: #202122

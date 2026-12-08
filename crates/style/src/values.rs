@@ -45,6 +45,8 @@ pub enum Value {
     Width(LengthPercentageAuto),
     /// `max-width`: `None` is `none`.
     MaxWidth(Option<LengthPercentage>),
+    /// `min-width` (`auto` is 0).
+    MinWidth(LengthPercentage),
     /// `text-align`.
     TextAlign(TextAlign),
     /// `inherit`, `initial` or `unset`, which any property can take.
@@ -99,6 +101,8 @@ pub enum Property {
     Width,
     /// `max-width`.
     MaxWidth,
+    /// `min-width`.
+    MinWidth,
     /// `text-align`.
     TextAlign,
 }
@@ -351,6 +355,7 @@ pub(crate) fn property_for_name(name: &str) -> Option<Property> {
         "padding-left" => Property::Padding(Side::Left),
         "width" => Property::Width,
         "max-width" => Property::MaxWidth,
+        "min-width" => Property::MinWidth,
         "text-align" => Property::TextAlign,
         _ => return None,
     })
@@ -388,6 +393,7 @@ pub(crate) fn parse_value(name: &str, input: &mut Parser) -> Result<Value, Error
             Property::Paddings => Value::Paddings(parse_four(input, parse_padding)?),
             Property::Width => Value::Width(parse_size(input)?),
             Property::MaxWidth => Value::MaxWidth(parse_max_width(input)?),
+            Property::MinWidth => Value::MinWidth(parse_min_width(input)?),
             Property::TextAlign => Value::TextAlign(parse_text_align(input)?),
             _ => return Err(input.new_error_for_next_token()),
         },
@@ -461,6 +467,19 @@ fn parse_max_width(input: &mut Parser) -> Result<Option<LengthPercentage>, Error
         return Ok(None);
     }
     parse_padding(input).map(Some)
+}
+
+/// Parses `min-width`: `auto` (which is 0 for the block boxes we lay out),
+/// or a length or percentage that is not negative.
+/// See https://www.w3.org/TR/css-sizing-3/#min-size-auto
+fn parse_min_width(input: &mut Parser) -> Result<LengthPercentage, Error> {
+    if input
+        .try_parse(|input| input.expect_ident_matching("auto"))
+        .is_ok()
+    {
+        return Ok(LengthPercentage::Px(0.0));
+    }
+    parse_padding(input)
 }
 
 /// Parses a shorthand of one to four values, such as `margin: 1em auto`, as

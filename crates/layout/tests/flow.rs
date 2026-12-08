@@ -138,6 +138,39 @@ fn widths_and_auto_margins() {
         "max-width limits an auto width"
     );
     assert_eq!(
+        rect(
+            "<div id=a style='width: 100px; min-width: 200px'>x</div>",
+            "a"
+        ),
+        (0.0, 0.0, 200.0, 16.0),
+        "min-width raises a set width"
+    );
+    assert_eq!(
+        rect("<div id=a style='width: 10%; min-width: 50%'>x</div>", "a"),
+        (0.0, 0.0, 320.0, 16.0)
+    );
+    assert_eq!(
+        rect("<div id=a style='min-width: 800px'>x</div>", "a"),
+        (0.0, 0.0, 800.0, 16.0),
+        "min-width can make a box wider than its container"
+    );
+    assert_eq!(
+        rect(
+            "<div id=a style='min-width: 200px; margin: 0 auto'>x</div>",
+            "a"
+        ),
+        (0.0, 0.0, 640.0, 16.0),
+        "an auto width that is already wide enough stays"
+    );
+    assert_eq!(
+        rect(
+            "<div id=a style='max-width: 100px; min-width: 200px; margin: 0 auto'>x</div>",
+            "a"
+        ),
+        (220.0, 0.0, 200.0, 16.0),
+        "min-width wins over max-width"
+    );
+    assert_eq!(
         rect("<div id=a style='width: 50%; padding: 0 10%'>x</div>", "a"),
         (0.0, 0.0, 448.0, 16.0),
         "percentages are of the container's width; width is the content box"

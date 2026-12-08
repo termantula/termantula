@@ -128,6 +128,6 @@ The viewport is the terminal size in CSS pixels: 8 per column and 16 per row, so
 | `text-decoration-line`, `text-decoration` | partial | `underline` and `line-through` are drawn, through the text of descendants too. `overline` is computed but cannot be drawn in a terminal. Line style, colour and thickness are ignored. |
 | `margin`, `margin-top`/`-right`/`-bottom`/`-left` | supported | Lengths (`px`, `em` and `rem` as 16px, `ch` and `ex` as 8px, `in`, `cm`, `mm`, `pt`, `pc`), percentages and `auto` (which centres a box with a `width`). Vertical margins collapse. Positions are rounded to whole cells. Not yet `vw`/`vh`, `calc()`, or logical properties (`margin-inline`, `margin-block`). |
 | `padding`, `padding-top`/`-right`/`-bottom`/`-left` | supported | As for `margin`, but not negative or `auto`. |
-| `width`, `max-width` | supported | `auto`/`none`, lengths and percentages. Text is never wrapped narrower than 10 columns. `min-width`, `height` and `box-sizing` are ignored. |
+| `width`, `min-width`, `max-width` | supported | `auto`/`none`, lengths and percentages, for block boxes; `min-width` wins over `max-width`. A box can end up wider than the page; `--dump` then prints lines past the width. Text is never wrapped narrower than 10 columns. `height` and `box-sizing` are ignored. |
 | `text-align` | partial | `left`/`start`, `right`/`end`, `center`, `justify` (extra columns go to the gaps on the left, since a gap can't widen by part of a cell). Ignores direction: `start` is always left. |
 | Everything else | ignored | |
