@@ -4,8 +4,8 @@
  * https://html.spec.whatwg.org/multipage/rendering.html
  * keeping only the properties Termantula supports so far.
  *
- * Link colours are left to the terminal frontend, which knows the
- * terminal's colour scheme; links are only underlined here.
+ * Colours are the standard's, which assume a white page. The terminal
+ * frontend adjusts any colour that would be hard to read on its background.
  */
 
 /* Hidden elements (15.3.1) */
@@ -46,7 +46,11 @@ s, strike, del {
   text-decoration: line-through;
 }
 :link {
+  color: #0000ee;
   text-decoration: underline;
+}
+:visited {
+  color: #551a8b;
 }
 nobr {
   white-space: nowrap;

@@ -12,15 +12,15 @@ html  display: block
   body  display: block
     header  display: block
       nav  display: block
-        a  display: inline; text-decoration-line: underline
-        a  display: inline; text-decoration-line: underline
-        a  display: inline; text-decoration-line: underline
+        a  display: inline; color: #0000ee; text-decoration-line: underline
+        a  display: inline; color: #0000ee; text-decoration-line: underline
+        a  display: inline; color: #0000ee; text-decoration-line: underline
     main  display: block
       h1  display: block; font-weight: 700
       p  display: block
         em  display: inline; font-style: italic
-        a  display: inline; text-decoration-line: underline
-        a  display: inline; text-decoration-line: underline
+        a  display: inline; color: #0000ee; text-decoration-line: underline
+        a  display: inline; color: #0000ee; text-decoration-line: underline
         code  display: inline
       p  display: block
         br  display: inline
@@ -67,5 +67,5 @@ html  display: block
         p  display: block
     footer  display: block
       p  display: block
-        a  display: inline; text-decoration-line: underline
+        a  display: inline; color: #0000ee; text-decoration-line: underline
     script  display: none

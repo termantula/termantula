@@ -17,8 +17,8 @@ computed style.
 | Element | Status | Notes |
 | --- | --- | --- |
 | `p`, `div`, `section`, `article`, `main`, `nav`, `header`, `footer`, `aside`, `address`, `center`, `form`, `fieldset`, `legend`, `figure`, `figcaption`, `hgroup`, `search`, `dl`, `dt` | partial | `display: block` in the built-in stylesheet: start on a new line. `p`, `dl` and `figure` get a blank line around them. |
-| `h1`–`h6` | partial | Blank line around them. `h1` is underlined with `=`, `h2` with `-`. No bold yet. |
-| `a` | supported | Links with `href` are numbered `[1]`, `[2]`..., highlighted in the viewer and followed with Tab and Enter. `--dump` lists them under "References". `#id` links scroll within the page. |
+| `h1`–`h6` | partial | Blank line around them. `h1` is underlined with `=`, `h2` with `-`. Bold, from the built-in stylesheet. |
+| `a` | supported | Links with `href` are numbered `[1]`, `[2]`..., shown in the page's link colour (`#0000ee` and underlined by default) in the viewer, and followed with Tab and Enter. `--dump` lists them under "References". `#id` links scroll within the page. |
 | `id` attribute, `<a name>` | supported | Targets for `#id` links, including percent-encoded ids. |
 | `ul`, `ol`, `menu`, `dir`, `li` | partial | Any element with `display: list-item` gets a `*` bullet, or a `1.` number inside an `<ol>` (with `<ol start>`). Nested lists are indented. `type`, `reversed`, `<li value>` and `list-style` are ignored. |
 | `pre`, `listing`, `xmp`, `plaintext` | supported | `white-space: pre` in the built-in stylesheet. Tabs expand to 8 columns. |
@@ -38,7 +38,7 @@ computed style.
 | `select`, `textarea`, `input`, `button` | partial | `select`, `textarea` and `input` are skipped; button text is shown. Forms come in milestone 3. |
 | `iframe` | ignored | |
 | Any element with the `hidden` attribute | supported | `[hidden] { display: none }`. |
-| Other elements (`span`, `b`, `em`, `code`, unknown tags...) | partial | Inline unless CSS says otherwise: their text flows with the text around them. |
+| Other elements (`span`, `b`, `em`, `code`, unknown tags...) | partial | Inline unless CSS says otherwise: their text flows with the text around them, in their colours and font styles (`b` and `strong` bold, `em` and `i` italic, `u` underlined, `s` and `del` struck through...). |
 
 ## Text
 
@@ -53,8 +53,10 @@ computed style.
 ## CSS
 
 Milestone 2 is in progress. The `style` crate runs the cascade and gives
-every element a computed style, but the text renderer does not use it yet.
-**Computed** means a property gets its final value per element (see
+every element a computed style. The text renderer uses `display`,
+`white-space` and the text styles (colours, weight, style and lines); the
+rest of the box model comes with the box tree.
+**Supported** properties are used when drawing the page; **computed** means a property gets its final value per element (see
 `--dump-styles`); **matched** means a selector is tested against elements,
 with specificity; **parsed** means it is read but has no effect yet.
 
@@ -65,7 +67,7 @@ with specificity; **parsed** means it is read but has no effect yet.
 | `<style>` | computed | A `media` attribute is a media query list, as for `@media`. |
 | `<link rel=stylesheet>` | supported | Resolved against the page's `<base href>`. Alternate stylesheets are skipped. A `media` attribute works as for `<style>`. A web page cannot load `file://` stylesheets. One that fails to load is skipped (`--dump` prints a warning). |
 | `style=""` attribute | computed | |
-| User-agent stylesheet | computed | Built in (`crates/style/src/ua.css`), from the HTML standard's rendering section. Link colours are left to the viewer. Presentational attributes (`<font color>`, `bgcolor`, `align`) are ignored. |
+| User-agent stylesheet | computed | Built in (`crates/style/src/ua.css`), from the HTML standard's rendering section. Links are `#0000ee` (`#551a8b` once visited, when history is tracked). Presentational attributes (`<font color>`, `bgcolor`, `align`) are ignored. |
 | Style rules | computed | A rule with an invalid selector is skipped whole, as the spec says. |
 | Cascade order | computed | Origin and `!important`, then the `style` attribute, then specificity, then order. |
 | `!important` | computed | |
@@ -116,9 +118,10 @@ The viewport is the terminal size in CSS pixels: 8 per column and 16 per row, so
 | --- | --- | --- |
 | `display` | partial | Used: `none` hides; `block`, `flow-root`, `list-item`, `flex`, `grid`, `table` and table rows and groups start a new line; `list-item` gets a marker; `table-cell` is separated by spaces; `inline-block`, `inline-flex`, `inline-grid`, `inline-table` and `contents` flow like `inline`. Two-keyword syntax is not parsed. The root element is always a block. |
 | `white-space` | supported | `normal`, `pre`, `nowrap`, `pre-wrap`, `pre-line`; `break-spaces` acts like `pre-wrap`. Within one block, line wrapping follows the block's own `white-space`. |
-| `color`, `background-color` | computed | Hex, named colours, `transparent`, `currentColor`, `rgb()`/`rgba()`. Not yet `hsl()` and newer colour functions. The default text colour is the terminal's own. |
+| `color` | supported | Hex, named colours, `transparent`, `currentColor`, `rgb()`/`rgba()`. Not yet `hsl()` and newer colour functions. The default text colour is the terminal's own. In the viewer, a colour that would be hard to read on the terminal's background (WCAG contrast below 4.5) is lightened, or darkened on a light terminal, keeping its hue; a grey becomes the terminal's own text colour. The terminal is assumed dark unless `COLORFGBG` says otherwise or `--light-background` is given. Drawn in 24-bit colour; a 256-colour fallback comes in milestone 4. |
+| `background-color` | partial | Drawn behind the text of inline elements (`<code>`, `<mark>`), toned down to sit near the terminal's background. Backgrounds of blocks need the box tree. |
 | `background` | partial | Only its colour is kept. |
-| `font-weight` | computed | `normal`, `bold`, `bolder`, `lighter` (relative to the parent, per CSS Fonts 4), 1–1000. |
-| `font-style` | computed | `oblique` is treated as `italic`. |
-| `text-decoration-line`, `text-decoration` | partial | Only the line (`underline`, `overline`, `line-through`) is kept. Drawing the line through descendants' text is up to the renderer. |
+| `font-weight` | supported | `normal`, `bold`, `bolder`, `lighter` (relative to the parent, per CSS Fonts 4), 1–1000. 600 and over is drawn bold; there are no lighter weights in a terminal. |
+| `font-style` | supported | `oblique` is treated as `italic`. Drawn in italics, where the terminal can. |
+| `text-decoration-line`, `text-decoration` | partial | `underline` and `line-through` are drawn, through the text of descendants too. `overline` is computed but cannot be drawn in a terminal. Line style, colour and thickness are ignored. |
 | Everything else | ignored | |

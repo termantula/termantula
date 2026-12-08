@@ -13,7 +13,7 @@ what is supported.
 
 ## Building
 
-You need a stable Rust toolchain (1.85 or newer).
+You need a stable Rust toolchain (1.88 or newer).
 
 ```sh
 cargo build
@@ -23,7 +23,13 @@ cargo run -- --dump https://example.com          # print a page as text
 cargo run -- --dump --width 60 page.html         # a local file, 60 columns wide
 cargo run -- --dump-dom https://example.com      # print the parsed tree
 cargo run -- --dump-styles https://example.com   # print each element's computed style
+cargo run -- --light-background https://example.com  # for a terminal with a light background
 ```
+
+In the viewer, pages are shown in their own colours, made readable on the
+terminal's background (assumed dark, unless `COLORFGBG` says otherwise or
+`--light-background` is given), with bold, italic, underline and
+strikethrough.
 
 In the viewer:
 

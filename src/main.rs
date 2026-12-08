@@ -30,6 +30,12 @@ struct Args {
     /// the terminal's width.)
     #[arg(long, default_value_t = 80)]
     width: usize,
+
+    /// Adjust page colours for a terminal with a light background. (By
+    /// default it is assumed dark, unless the COLORFGBG variable says
+    /// otherwise.)
+    #[arg(long)]
+    light_background: bool,
 }
 
 fn main() -> anyhow::Result<()> {
@@ -46,7 +52,12 @@ fn main() -> anyhow::Result<()> {
     // print the text.
     let dumping = args.dump || args.dump_dom || args.dump_styles;
     if !dumping && std::io::stdout().is_terminal() {
-        return tui::run(page).context("terminal error");
+        let background = if args.light_background {
+            tui::Background::Light
+        } else {
+            tui::Background::from_environment()
+        };
+        return tui::run(page, background).context("terminal error");
     }
 
     for warning in &page.warnings {

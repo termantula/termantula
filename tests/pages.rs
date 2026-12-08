@@ -1,8 +1,10 @@
 //! Snapshot tests: every `.html` file in `tests/pages/` is rendered as text
 //! at 80 columns, and its computed styles are dumped (using its `<style>`
-//! elements; linked stylesheets are not loaded). Both are compared with
-//! saved snapshots in `tests/pages/snapshots/`: `<name>.snap` and
-//! `<name>-styles.snap`.
+//! elements; linked stylesheets are not loaded). These are compared with
+//! saved snapshots in `tests/pages/snapshots/`: `<name>.snap` for the text,
+//! `<name>-text-styles.snap` for how each part of the text looks (colours,
+//! bold, underline...), and `<name>-styles.snap` for every element's
+//! computed style.
 //!
 //! When the output changes on purpose, update the snapshots and review the
 //! diff: `cargo insta review` (from `cargo install cargo-insta`), or
@@ -34,7 +36,9 @@ fn pages_match_their_snapshots() {
         let base =
             Url::parse(&format!("https://example.com/pages/{name}.html")).expect("valid base URL");
         let loaded = Page::from_html(&html, base, engine::viewport_for_cells(WIDTH, 24));
-        let text = loaded.render_text(WIDTH).dump();
+        let rendered = loaded.render_text(WIDTH);
+        let text = rendered.dump();
+        let text_styles = rendered.dump_styles();
         let styles = loaded.styles.dump(&loaded.document);
 
         let mut settings = insta::Settings::clone_current();
@@ -43,6 +47,7 @@ fn pages_match_their_snapshots() {
         settings.set_input_file(&page);
         settings.bind(|| {
             insta::assert_snapshot!(name, text);
+            insta::assert_snapshot!(format!("{name}-text-styles"), text_styles);
             insta::assert_snapshot!(format!("{name}-styles"), styles);
         });
     }

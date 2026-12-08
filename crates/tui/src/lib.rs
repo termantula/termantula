@@ -3,7 +3,10 @@
 //! This is the only crate that touches the terminal. Everything before it in
 //! the pipeline also works headless (for example `termantula --dump`).
 
+mod colors;
 mod viewer;
+
+pub use colors::Background;
 
 use std::error::Error;
 use std::io;
@@ -14,13 +17,14 @@ use ratatui::crossterm::event::{self, Event, KeyEventKind};
 use viewer::{Action, Viewer};
 
 /// Shows `page` in a full-screen browser until the user quits. Links the
-/// user follows are loaded and shown in the same view.
-pub fn run(page: Page) -> io::Result<()> {
+/// user follows are loaded and shown in the same view. Page colours are
+/// adjusted to be readable on `background`, the terminal's.
+pub fn run(page: Page, background: Background) -> io::Result<()> {
     // Switch the terminal to "raw mode" (keys arrive one at a time, not a
     // line at a time) and to the alternate screen (a blank screen that
     // disappears on exit, leaving the shell as it was).
     let mut terminal = ratatui::try_init()?;
-    let result = event_loop(&mut terminal, page);
+    let result = event_loop(&mut terminal, page, background);
     // Put the terminal back the way it was, even if the loop failed.
     let restored = ratatui::try_restore();
     // Report the loop's error first, if there was one.
@@ -28,9 +32,13 @@ pub fn run(page: Page) -> io::Result<()> {
 }
 
 /// Draws the page and handles key presses until the user quits.
-fn event_loop(terminal: &mut ratatui::DefaultTerminal, page: Page) -> io::Result<()> {
+fn event_loop(
+    terminal: &mut ratatui::DefaultTerminal,
+    page: Page,
+    background: Background,
+) -> io::Result<()> {
     let size = terminal.size()?;
-    let mut viewer = Viewer::new(page, size.width, size.height);
+    let mut viewer = Viewer::new(page, size.width, size.height, background);
 
     loop {
         terminal.draw(|frame| viewer.draw(frame))?;

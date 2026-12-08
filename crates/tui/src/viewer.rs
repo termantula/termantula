@@ -5,20 +5,18 @@ use layout::{TextPage, display_width};
 use ratatui::Frame;
 use ratatui::crossterm::event::{KeyCode, KeyEvent, KeyModifiers};
 use ratatui::layout::{Alignment, Constraint, Layout};
-use ratatui::style::{Color, Modifier, Style};
+use ratatui::style::{Modifier, Style};
 use ratatui::text::{Line, Span};
 use ratatui::widgets::Paragraph;
 use unicode_segmentation::UnicodeSegmentation;
 use url::Url;
 
+use crate::colors::{Background, terminal_style};
+
 /// The keys, as shown in the status bar.
 const KEY_HELP: &str = "tab/enter links  bksp back  q quit";
 
-/// How links look.
-const LINK_STYLE: Style = Style::new()
-    .fg(Color::Cyan)
-    .add_modifier(Modifier::UNDERLINED);
-/// How the selected link looks.
+/// How the selected link looks, on top of its own style.
 const SELECTED_STYLE: Style = Style::new().add_modifier(Modifier::REVERSED);
 
 /// What the event loop should do after a key press.
@@ -64,6 +62,12 @@ pub(crate) struct Viewer {
     /// For each line of `page`, the links on it: start column, end column
     /// and the link's index in `page.links`.
     links_by_line: Vec<Vec<(usize, usize, usize)>>,
+    /// For each line of `page`, its styled stretches: start column, end
+    /// column and the terminal style to draw them in.
+    styles_by_line: Vec<Vec<(usize, usize, Style)>>,
+    /// Whether the terminal is dark or light, which page colours are
+    /// adjusted for.
+    background: Background,
     /// The index of the first line on screen.
     scroll: usize,
     /// The link that Enter follows, as an index in `page.links`.
@@ -78,12 +82,20 @@ pub(crate) struct Viewer {
 }
 
 impl Viewer {
-    /// Creates a viewer showing `content`, for a terminal of the given size.
-    pub(crate) fn new(mut content: Page, width: u16, height: u16) -> Viewer {
+    /// Creates a viewer showing `content`, for a terminal of the given size
+    /// and background.
+    pub(crate) fn new(
+        mut content: Page,
+        width: u16,
+        height: u16,
+        background: Background,
+    ) -> Viewer {
         content.resize(viewport(width, height));
         let mut viewer = Viewer {
             page: content.render_text(usize::from(width)),
             links_by_line: Vec::new(),
+            styles_by_line: Vec::new(),
+            background,
             url: content.url.clone(),
             content,
             scroll: 0,
@@ -201,24 +213,46 @@ impl Viewer {
         );
     }
 
-    /// Line `index` of the page, with its links highlighted.
+    /// Line `index` of the page, in the page's styles, with the selected
+    /// link highlighted.
     fn styled_line(&self, index: usize) -> Line<'_> {
         let text = self.page.lines[index].as_str();
-        let mut spans = Vec::new();
-        let mut done = 0; // How much of `text` (in bytes) is in `spans` so far.
-        for &(start, end, link) in &self.links_by_line[index] {
-            let start = byte_at_column(text, start).max(done);
-            let end = byte_at_column(text, end).max(start);
-            let style = if self.selected == Some(link) {
-                SELECTED_STYLE
-            } else {
-                LINK_STYLE
-            };
-            spans.push(Span::raw(&text[done..start]));
-            spans.push(Span::styled(&text[start..end], style));
-            done = end;
+        let styles = &self.styles_by_line[index];
+        let selected: Vec<(usize, usize)> = self.links_by_line[index]
+            .iter()
+            .filter(|&&(_, _, link)| self.selected == Some(link))
+            .map(|&(start, end, _)| (start, end))
+            .collect();
+
+        // The columns where the style may change. Between two of them, the
+        // style is the same all the way.
+        let mut cuts = vec![0, display_width(text)];
+        for &(start, end, _) in styles {
+            cuts.extend([start, end]);
         }
-        spans.push(Span::raw(&text[done..]));
+        for &(start, end) in &selected {
+            cuts.extend([start, end]);
+        }
+        cuts.sort_unstable();
+        cuts.dedup();
+
+        let mut spans = Vec::new();
+        for pair in cuts.windows(2) {
+            let (from, to) = (pair[0], pair[1]);
+            let inside = |&(start, end): &(usize, usize)| start <= from && to <= end;
+            let mut style = styles
+                .iter()
+                .find(|&&(start, end, _)| inside(&(start, end)))
+                .map_or(Style::new(), |&(_, _, style)| style);
+            if selected.iter().any(inside) {
+                style = style.patch(SELECTED_STYLE);
+            }
+            let start = byte_at_column(text, from);
+            let end = byte_at_column(text, to).max(start);
+            if start < end {
+                spans.push(Span::styled(&text[start..end], style));
+            }
+        }
         Line::from(spans)
     }
 
@@ -254,6 +288,15 @@ impl Viewer {
         }
         for line in &mut self.links_by_line {
             line.sort();
+        }
+
+        self.styles_by_line = vec![Vec::new(); self.page.lines.len()];
+        for styled in &self.page.styled {
+            let span = styled.span;
+            if let Some(line) = self.styles_by_line.get_mut(span.line) {
+                let style = terminal_style(&styled.style, self.background);
+                line.push((span.start, span.end, style));
+            }
         }
     }
 
@@ -490,6 +533,7 @@ mod tests {
             Page::from_html(html, url(), engine::Viewport::default()),
             100,
             5,
+            Background::Dark,
         )
     }
 
@@ -523,7 +567,7 @@ mod tests {
 
     #[test]
     fn shows_the_top_of_the_page_and_a_status_bar() {
-        let viewer = Viewer::new(lines_page(10), 100, 5);
+        let viewer = Viewer::new(lines_page(10), 100, 5, Background::Dark);
         let screen = screen(&viewer);
 
         assert_eq!(screen[..4], ["Line 1", "Line 2", "Line 3", "Line 4"]);
@@ -537,7 +581,7 @@ mod tests {
 
     #[test]
     fn j_and_k_scroll_by_one_line() {
-        let mut viewer = Viewer::new(lines_page(10), 100, 5);
+        let mut viewer = Viewer::new(lines_page(10), 100, 5, Background::Dark);
 
         press(&mut viewer, KeyCode::Char('j'));
         press(&mut viewer, KeyCode::Down);
@@ -549,7 +593,7 @@ mod tests {
 
     #[test]
     fn scrolling_stops_at_the_ends() {
-        let mut viewer = Viewer::new(lines_page(10), 100, 5);
+        let mut viewer = Viewer::new(lines_page(10), 100, 5, Background::Dark);
 
         press(&mut viewer, KeyCode::Up);
         assert_eq!(viewer.scroll, 0);
@@ -565,7 +609,7 @@ mod tests {
 
     #[test]
     fn space_and_b_move_by_a_page() {
-        let mut viewer = Viewer::new(lines_page(20), 100, 5);
+        let mut viewer = Viewer::new(lines_page(20), 100, 5, Background::Dark);
 
         // A page is 4 rows less 1 line of overlap.
         press(&mut viewer, KeyCode::Char(' '));
@@ -578,7 +622,7 @@ mod tests {
 
     #[test]
     fn home_and_end_jump_to_the_ends() {
-        let mut viewer = Viewer::new(lines_page(20), 100, 5);
+        let mut viewer = Viewer::new(lines_page(20), 100, 5, Background::Dark);
 
         press(&mut viewer, KeyCode::End);
         assert_eq!(screen(&viewer)[3], "Line 20");
@@ -590,7 +634,7 @@ mod tests {
 
     #[test]
     fn short_pages_do_not_scroll() {
-        let mut viewer = Viewer::new(lines_page(2), 100, 5);
+        let mut viewer = Viewer::new(lines_page(2), 100, 5, Background::Dark);
         press(&mut viewer, KeyCode::Char(' '));
         assert_eq!(viewer.scroll, 0);
         assert!(screen(&viewer)[4].contains("All"));
@@ -598,7 +642,7 @@ mod tests {
 
     #[test]
     fn q_escape_and_ctrl_c_quit() {
-        let mut viewer = Viewer::new(lines_page(2), 100, 5);
+        let mut viewer = Viewer::new(lines_page(2), 100, 5, Background::Dark);
         assert_eq!(press(&mut viewer, KeyCode::Char('j')), Action::Continue);
         assert_eq!(press(&mut viewer, KeyCode::Char('q')), Action::Quit);
         assert_eq!(press(&mut viewer, KeyCode::Esc), Action::Quit);
@@ -613,7 +657,7 @@ mod tests {
             url(),
             engine::Viewport::default(),
         );
-        let mut viewer = Viewer::new(document, 40, 5);
+        let mut viewer = Viewer::new(document, 40, 5, Background::Dark);
         assert_eq!(
             screen(&viewer)[0],
             "one two three four five six seven eight"
@@ -628,7 +672,7 @@ mod tests {
 
     #[test]
     fn resizing_at_the_bottom_stays_at_the_bottom() {
-        let mut viewer = Viewer::new(lines_page(20), 100, 5);
+        let mut viewer = Viewer::new(lines_page(20), 100, 5, Background::Dark);
         press(&mut viewer, KeyCode::End);
 
         viewer.resize(100, 8);
@@ -640,7 +684,7 @@ mod tests {
     #[test]
     fn wide_characters_are_drawn_in_two_cells() {
         let document = Page::from_html("<p>日本語 text</p>", url(), engine::Viewport::default());
-        let viewer = Viewer::new(document, 20, 3);
+        let viewer = Viewer::new(document, 20, 3, Background::Dark);
         // Each character takes two cells; the second shows as a blank here.
         // So "語" is followed by its blank cell and then the real space.
         assert_eq!(screen(&viewer)[0], "日 本 語  text");
@@ -654,11 +698,55 @@ mod tests {
     fn links_are_highlighted() {
         let viewer = viewer(LINKS);
         let buffer = draw(&viewer);
-        // "Go [1]one or [2]two.": the link starts at column 3.
-        let cyan = |x: u16| buffer[(x, 0)].style().fg == Some(Color::Cyan);
-        assert!(!cyan(2));
-        assert!(cyan(3) && cyan(8));
-        assert!(!cyan(9));
+        // "Go [1]one or [2]two.": the link starts at column 3. Links are
+        // coloured and underlined, by the default stylesheet.
+        let link = |x: u16| {
+            let style = buffer[(x, 0)].style();
+            style.fg.is_some() && style.add_modifier.contains(Modifier::UNDERLINED)
+        };
+        assert!(!link(2));
+        assert!(link(3) && link(8));
+        assert!(!link(9));
+    }
+
+    #[test]
+    fn page_styles_are_drawn() {
+        let viewer = viewer(
+            "<style>em { color: #ff8800 }</style>\
+             <p>a <b>bold</b> <em>orange</em> 日本<s>語x</s></p>",
+        );
+        let buffer = draw(&viewer);
+        let style = |x: u16| buffer[(x, 0)].style();
+        // "a bold orange 日本語x"
+        assert!(!style(1).add_modifier.contains(Modifier::BOLD));
+        assert!(style(2).add_modifier.contains(Modifier::BOLD));
+        assert!(style(5).add_modifier.contains(Modifier::BOLD));
+        assert!(!style(6).add_modifier.contains(Modifier::BOLD));
+        assert_eq!(style(7).fg, Some(ratatui::style::Color::Rgb(0xff, 0x88, 0)));
+        assert!(style(7).add_modifier.contains(Modifier::ITALIC));
+        // 日本 takes columns 14 to 17, 語 18 and 19, x 20.
+        assert!(!style(17).add_modifier.contains(Modifier::CROSSED_OUT));
+        assert!(style(18).add_modifier.contains(Modifier::CROSSED_OUT));
+        assert!(style(20).add_modifier.contains(Modifier::CROSSED_OUT));
+        assert!(!style(21).add_modifier.contains(Modifier::CROSSED_OUT));
+    }
+
+    #[test]
+    fn the_selected_link_keeps_its_own_style_too() {
+        let mut viewer = viewer(LINKS);
+        press(&mut viewer, KeyCode::Tab);
+        let buffer = draw(&viewer);
+        let style = buffer[(4, 0)].style();
+        assert!(style.add_modifier.contains(Modifier::REVERSED));
+        assert!(style.add_modifier.contains(Modifier::UNDERLINED));
+        assert!(style.fg.is_some());
+        // The other link is not selected.
+        assert!(
+            !buffer[(13, 0)]
+                .style()
+                .add_modifier
+                .contains(Modifier::REVERSED)
+        );
     }
 
     #[test]
@@ -732,7 +820,7 @@ mod tests {
 
     #[test]
     fn backspace_goes_back_to_the_previous_page_and_place() {
-        let mut viewer = Viewer::new(lines_page(20), 100, 5);
+        let mut viewer = Viewer::new(lines_page(20), 100, 5, Background::Dark);
         press(&mut viewer, KeyCode::Char(' '));
         let other = Url::parse("https://example.com/other").expect("valid URL");
         viewer.open_page(Page::from_html(
@@ -771,7 +859,7 @@ mod tests {
 
     #[test]
     fn opening_a_page_clears_the_loading_message() {
-        let mut viewer = Viewer::new(lines_page(2), 100, 5);
+        let mut viewer = Viewer::new(lines_page(2), 100, 5, Background::Dark);
         viewer.set_message("Loading ...".to_string());
         let other = Url::parse("https://example.com/other").expect("valid URL");
         viewer.open_page(Page::from_html(
@@ -788,7 +876,7 @@ mod tests {
 
     #[test]
     fn opening_a_url_with_a_fragment_scrolls_to_it() {
-        let mut viewer = Viewer::new(lines_page(2), 100, 5);
+        let mut viewer = Viewer::new(lines_page(2), 100, 5, Background::Dark);
         let mut html: String = (1..=20).map(|n| format!("<div>Line {n}</div>")).collect();
         html += r#"<h2 id="notes">Notes</h2>"#;
         let target = Url::parse("https://example.com/other#notes").expect("valid URL");
@@ -809,6 +897,7 @@ mod tests {
             Page::from_html(&html, target, engine::Viewport::default()),
             100,
             5,
+            Background::Dark,
         );
         assert!(screen(&viewer).iter().any(|row| row == "Early years"));
     }
@@ -827,13 +916,13 @@ mod tests {
         let target = Url::parse("https://example.com/page#nowhere").expect("valid URL");
         let mut page = lines_page(2);
         page.url = target;
-        let viewer = Viewer::new(page, 100, 5);
+        let viewer = Viewer::new(page, 100, 5, Background::Dark);
         assert!(screen(&viewer)[4].contains("No #nowhere on this page"));
     }
 
     #[test]
     fn tab_on_a_page_without_links_says_so() {
-        let mut viewer = Viewer::new(lines_page(2), 100, 5);
+        let mut viewer = Viewer::new(lines_page(2), 100, 5, Background::Dark);
         press(&mut viewer, KeyCode::Tab);
         assert!(screen(&viewer)[4].contains("No links"));
     }

@@ -1,0 +1,19 @@
+---
+source: tests/pages.rs
+expression: text_styles
+input_file: tests/pages/basic.html
+---
+1:1 "[1]Home"  #0000ee underline
+1:11 "[2]Blog"  #0000ee underline
+1:21 "[3]About"  #0000ee underline
+3:1 "Termantula test page"  bold
+6:24 "snapshot test"  italic
+8:17 "[4]link to the Rust website"  #0000ee underline
+8:48 "[5]link within the page"  #0000ee underline
+14:1 "Lists"  bold
+28:1 "Code"  bold
+34:1 "Quotes and rules"  bold
+42:1 "A table"  bold
+44:1 "Name Legs"  bold
+48:1 "Other scripts"  bold
+57:21 "[6]email link"  #0000ee underline

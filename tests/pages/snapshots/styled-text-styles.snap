@@ -1,0 +1,26 @@
+---
+source: tests/pages.rs
+expression: text_styles
+input_file: tests/pages/styled.html
+---
+1:1 "[1]Home"  #3366cc
+1:8 " "  #333333
+1:9 "[2]About"  #3366cc
+3:1 "Styled "  #333333 bold
+3:8 "page"  #333333 bold italic
+6:1 "An intro that the "  #333333
+6:19 "!important"  #333333 on #eeeeee
+6:29 " rule keeps upright."  #333333
+8:1 "This one is italic, with "  #333333 italic
+8:26 "bold"  #333333 bold italic
+8:30 " and "  #333333 italic
+8:35 "[3]a link"  #3366cc italic underline
+8:44 "."  #333333 italic
+10:1 "The style attribute wins over the id."  #ffa500 bold
+12:1 "Danger, inherited."  #c80000 bold
+13:1 "A "  #333333
+13:3 "[4]themed link"  #007800 underline
+13:17 "."  #333333
+15:5 "One"  #333333
+16:5 "Two "  #333333
+16:9 "bolder"  #333333 bold

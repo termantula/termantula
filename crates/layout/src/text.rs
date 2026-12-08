@@ -1,4 +1,5 @@
-//! Renders a document as plain, word-wrapped text.
+//! Renders a document as word-wrapped text, with the style of each part
+//! of it (colours, bold, italic and lines).
 //!
 //! Which elements are hidden, which start a new line, which are list items
 //! or table cells, and how spaces and line breaks are treated, all come from
@@ -11,7 +12,7 @@ use std::fmt::Write;
 use std::ops::Range;
 
 use dom::{Document, Element, NodeData, NodeId};
-use style::{ComputedStyle, Display, Styles, WhiteSpace};
+use style::{ComputedStyle, Display, Rgba, Styles, WhiteSpace};
 use url::Url;
 
 use crate::wrap::{display_width, wrap_ranges};
@@ -34,6 +35,42 @@ pub struct TextPage {
     /// The line each element `id` (and `<a name>`) is on, for links to a
     /// place in the page such as `#history`.
     pub anchors: HashMap<String, usize>,
+    /// The stretches of text that are not in the default style, in order.
+    /// They never overlap.
+    pub styled: Vec<StyledSpan>,
+}
+
+/// How a stretch of text looks: the parts of its computed style that apply
+/// to text.
+///
+/// Colours are the page's own. Making them readable on a particular screen
+/// is up to whoever draws the text.
+#[derive(Debug, Clone, Copy, Default, PartialEq, Eq)]
+pub struct TextStyle {
+    /// The text colour, or `None` for the default (such as the terminal's
+    /// own text colour).
+    pub color: Option<Rgba>,
+    /// The background behind the text, from an inline element such as
+    /// `<code>` or `<mark>`, or `None`. Backgrounds of blocks are not drawn
+    /// yet.
+    pub background: Option<Rgba>,
+    /// A font weight of 600 or more.
+    pub bold: bool,
+    /// Italic (or oblique).
+    pub italic: bool,
+    /// Underlined, by this element or an ancestor.
+    pub underline: bool,
+    /// Struck through, by this element or an ancestor.
+    pub line_through: bool,
+}
+
+/// A stretch of text in a [`TextStyle`].
+#[derive(Debug, Clone, Copy, PartialEq, Eq)]
+pub struct StyledSpan {
+    /// Where the text is.
+    pub span: Span,
+    /// How it looks.
+    pub style: TextStyle,
 }
 
 /// A link (`<a href="...">`) on a [`TextPage`].
@@ -81,6 +118,80 @@ impl TextPage {
         }
         out
     }
+
+    /// The styled stretches of text, one per line, for debugging and
+    /// snapshot tests: where each is (line and column, counting from 1), its
+    /// text, and its style.
+    pub fn dump_styles(&self) -> String {
+        let mut out = String::new();
+        for styled in &self.styled {
+            let span = styled.span;
+            let line = self.lines.get(span.line).map_or("", String::as_str);
+            let text = columns_of(line, span.start, span.end);
+            let _ = writeln!(
+                out,
+                "{}:{} {:?}  {}",
+                span.line + 1,
+                span.start + 1,
+                text,
+                describe(&styled.style)
+            );
+        }
+        out
+    }
+}
+
+/// The part of `line` from column `start` up to column `end`.
+fn columns_of(line: &str, start: usize, end: usize) -> &str {
+    let mut column = 0;
+    let mut start_byte = line.len();
+    let mut end_byte = line.len();
+    for (byte, ch) in line.char_indices() {
+        if column == start && start_byte == line.len() {
+            start_byte = byte;
+        }
+        if column >= end {
+            end_byte = byte;
+            break;
+        }
+        column += display_width(ch.encode_utf8(&mut [0; 4]));
+    }
+    &line[start_byte.min(end_byte)..end_byte]
+}
+
+/// A text style as a short description, like `#3366cc underline`.
+fn describe(style: &TextStyle) -> String {
+    let hex = |color: Rgba| {
+        let Rgba {
+            red,
+            green,
+            blue,
+            alpha,
+        } = color;
+        if alpha == 255 {
+            format!("#{red:02x}{green:02x}{blue:02x}")
+        } else {
+            format!("#{red:02x}{green:02x}{blue:02x}{alpha:02x}")
+        }
+    };
+    let mut parts = Vec::new();
+    if let Some(color) = style.color {
+        parts.push(hex(color));
+    }
+    if let Some(background) = style.background {
+        parts.push(format!("on {}", hex(background)));
+    }
+    for (on, name) in [
+        (style.bold, "bold"),
+        (style.italic, "italic"),
+        (style.underline, "underline"),
+        (style.line_through, "line-through"),
+    ] {
+        if on {
+            parts.push(name.to_string());
+        }
+    }
+    parts.join(" ")
 }
 
 /// Renders `document` as text wrapped to `width` columns, using its computed
@@ -141,6 +252,8 @@ struct Renderer<'a> {
     /// Whether a space should go before the next piece of text. Runs of
     /// whitespace in HTML collapse into one space.
     pending_space: bool,
+    /// The style of the whitespace that `pending_space` stands for.
+    pending_space_style: TextStyle,
     /// How many columns the current block is indented by.
     indent: usize,
     /// A list marker (such as `* ` or `3. `) to put before the next line.
@@ -163,6 +276,12 @@ struct Renderer<'a> {
     /// the element started.
     pending_anchors: Vec<(String, usize)>,
     anchors: HashMap<String, usize>,
+    /// The style of the text being read: that of the innermost element.
+    text_style: TextStyle,
+    /// Where each style starts in `inline`, in order. Never empty: the first
+    /// is at 0.
+    style_runs: Vec<(usize, TextStyle)>,
+    styled: Vec<StyledSpan>,
 }
 
 impl<'a> Renderer<'a> {
@@ -175,6 +294,7 @@ impl<'a> Renderer<'a> {
             links: Vec::new(),
             inline: String::new(),
             pending_space: false,
+            pending_space_style: TextStyle::default(),
             indent: 0,
             marker: None,
             blank_line_wanted: false,
@@ -184,6 +304,9 @@ impl<'a> Renderer<'a> {
             link_ranges: Vec::new(),
             pending_anchors: Vec::new(),
             anchors: HashMap::new(),
+            text_style: TextStyle::default(),
+            style_runs: vec![(0, TextStyle::default())],
+            styled: Vec::new(),
         }
     }
 
@@ -201,6 +324,7 @@ impl<'a> Renderer<'a> {
             lines: self.lines,
             links: self.links,
             anchors: self.anchors,
+            styled: self.styled,
         }
     }
 
@@ -240,6 +364,22 @@ impl<'a> Renderer<'a> {
             return;
         }
 
+        let text_style = text_style(&style, &self.text_style);
+        let outer = std::mem::replace(&mut self.text_style, text_style);
+        self.element_box(document, id, element, &style);
+        self.text_style = outer;
+    }
+
+    /// Lays out a shown HTML element, depending on its `display`.
+    fn element_box(
+        &mut self,
+        document: &Document,
+        id: NodeId,
+        element: &Element,
+        style: &ComputedStyle,
+    ) {
+        let name = element.name();
+
         // Remember where elements with an id are, for `#id` links.
         // See https://html.spec.whatwg.org/multipage/browsing-the-web.html#find-a-potential-indicated-element
         let old_style_name = if name == "a" {
@@ -272,6 +412,7 @@ impl<'a> Renderer<'a> {
             _ => {}
         }
 
+        let style = *style;
         match style.display {
             // A `<summary>` is a list item only to show a disclosure
             // triangle, which we do not draw yet.
@@ -281,9 +422,9 @@ impl<'a> Renderer<'a> {
             Display::TableCell => {
                 // Tables come in milestone 3. For now, cells in a row are
                 // separated by spaces.
-                self.pending_space = true;
+                self.collapsible_space();
                 self.inline(document, id, element, &style);
-                self.pending_space = true;
+                self.collapsible_space();
             }
             display if is_block_level(display) => match name {
                 "ul" | "ol" | "menu" | "dir" => self.list(document, id, element, &style),
@@ -374,11 +515,14 @@ impl<'a> Renderer<'a> {
         for ch in text.chars() {
             if keep_spaces {
                 match ch {
-                    '\n' | '\t' => self.inline.push(ch),
+                    '\n' => self.inline.push(ch),
                     // Drop control characters (including \r), so a page
                     // cannot send escape sequences to the terminal.
-                    _ if ch.is_control() => {}
-                    _ => self.inline.push(ch),
+                    _ if ch.is_control() && ch != '\t' => {}
+                    _ => {
+                        self.mark_style();
+                        self.inline.push(ch);
+                    }
                 }
                 continue;
             }
@@ -392,18 +536,47 @@ impl<'a> Renderer<'a> {
             // Collapse runs of HTML whitespace into one space.
             // See https://html.spec.whatwg.org/multipage/infrastructure.html#space-characters
             if matches!(ch, ' ' | '\t' | '\n' | '\r' | '\u{c}') {
-                self.pending_space = true;
+                self.collapsible_space();
                 continue;
             }
             if ch.is_control() {
                 continue;
             }
-            // No space at the start of a block or of a line.
+            // No space at the start of a block or of a line. The space
+            // keeps the style of the text it was in.
             if self.pending_space && !self.inline.is_empty() && !self.inline.ends_with('\n') {
+                self.mark_style_as(self.pending_space_style);
                 self.inline.push(' ');
             }
             self.pending_space = false;
+            self.mark_style();
             self.inline.push(ch);
+        }
+    }
+
+    /// Notes some whitespace that collapses: one space will go before the
+    /// next text, unless it starts a line. The first whitespace in a run is
+    /// the one kept, with its style.
+    fn collapsible_space(&mut self) {
+        if !self.pending_space {
+            self.pending_space = true;
+            self.pending_space_style = self.text_style;
+        }
+    }
+
+    /// Notes that text added from here on is in the current text style.
+    fn mark_style(&mut self) {
+        self.mark_style_as(self.text_style);
+    }
+
+    /// Notes that text added from here on is in `new_style`.
+    fn mark_style_as(&mut self, new_style: TextStyle) {
+        let position = self.inline.len();
+        match self.style_runs.last_mut() {
+            Some((_, style)) if *style == new_style => {}
+            // Nothing was added in the last style: replace it.
+            Some((start, style)) if *start == position => *style = new_style,
+            _ => self.style_runs.push((position, new_style)),
         }
     }
 
@@ -591,6 +764,19 @@ impl<'a> Renderer<'a> {
             *start = 0;
         }
         let link_ranges = std::mem::take(&mut self.link_ranges);
+        let style_runs = std::mem::replace(&mut self.style_runs, vec![(0, self.text_style)]);
+        // Each style's part of `text`, leaving out the default style.
+        let style_ranges: Vec<(TextStyle, Range<usize>)> = style_runs
+            .iter()
+            .enumerate()
+            .map(|(index, &(start, style))| {
+                let end = style_runs
+                    .get(index + 1)
+                    .map_or(text.len(), |&(next, _)| next);
+                (style, start..end)
+            })
+            .filter(|(style, range)| *style != TextStyle::default() && !range.is_empty())
+            .collect();
         if text.is_empty() {
             // Anchors wait for the next line of text.
             for (_, offset) in &mut self.pending_anchors {
@@ -608,6 +794,32 @@ impl<'a> Renderer<'a> {
             let line_text = expand_tabs(slice).replace('\u{a0}', " ");
             let (line, prefix_width) = self.emit_line(&line_text);
             emitted.push((line, range.clone()));
+            let columns = |to: usize| {
+                let before = &text[range.start..to];
+                prefix_width + display_width(&expand_tabs(before))
+            };
+
+            // The styled parts of this line. Spaces trimmed from the end of
+            // the line are left out.
+            let line_width = self.lines.get(line).map_or(0, |line| display_width(line));
+            for (style, style_range) in &style_ranges {
+                let start = style_range.start.max(range.start);
+                let end = style_range.end.min(range.end);
+                if start >= end {
+                    continue;
+                }
+                let span = Span {
+                    line,
+                    start: columns(start),
+                    end: columns(end).min(line_width),
+                };
+                if span.start < span.end {
+                    self.styled.push(StyledSpan {
+                        span,
+                        style: *style,
+                    });
+                }
+            }
 
             // The parts of links on this line.
             for (index, link_range) in &link_ranges {
@@ -616,10 +828,6 @@ impl<'a> Renderer<'a> {
                 if start >= end {
                     continue;
                 }
-                let columns = |to: usize| {
-                    let before = &text[range.start..to];
-                    prefix_width + display_width(&expand_tabs(before))
-                };
                 let span = Span {
                     line,
                     start: columns(start),
@@ -696,6 +904,32 @@ impl<'a> Renderer<'a> {
         line.truncate(line.trim_end().len());
         self.lines.push(line);
         (self.lines.len() - 1, prefix_width)
+    }
+}
+
+/// The text style of an element with computed style `style`, whose parent's
+/// text is in `parent`.
+fn text_style(style: &ComputedStyle, parent: &TextStyle) -> TextStyle {
+    let visible = |color: Rgba| color.alpha > 0;
+    // A background is drawn behind an inline element's text, and the text
+    // of the inline elements in it. Block backgrounds need the box tree.
+    let background = if is_block_level(style.display) || style.display == Display::TableCell {
+        None
+    } else {
+        Some(style.background_color)
+            .filter(|color| visible(*color))
+            .or(parent.background)
+    };
+    let line = style.text_decoration_line;
+    TextStyle {
+        color: style.color,
+        background,
+        bold: style.font_weight >= 600,
+        italic: style.font_style == style::FontStyle::Italic,
+        // Lines go through the text of every descendant too.
+        // See https://www.w3.org/TR/css-text-decor-3/#line-decoration
+        underline: parent.underline || line.underline,
+        line_through: parent.line_through || line.line_through,
     }
 }
 
