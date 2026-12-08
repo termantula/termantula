@@ -11,7 +11,7 @@ mod flow;
 mod text_style;
 mod wrap;
 
-pub use boxes::{BoxId, BoxKind, BoxTree, LayoutBox, build_box_tree};
+pub use boxes::{BoxId, BoxKind, BoxTree, LayoutBox, Target, build_box_tree};
 pub use flow::{
     BorderLine, CELL_WIDTH, LINE_HEIGHT, LineBox, PageLayout, Rect, TextRun, layout, layout_page,
 };

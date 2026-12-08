@@ -6,7 +6,7 @@
 use dom::{ButtonKind, Control, NodeId};
 use style::{ComputedStyle, FontStyle, LengthPercentageAuto};
 
-use super::{BoxId, BoxKind, Builder};
+use super::{BoxId, BoxKind, Builder, Target};
 use crate::wrap::display_width;
 
 /// How many characters a text field shows when its `size` doesn't say.
@@ -32,10 +32,14 @@ impl Builder<'_> {
                 .as_element()
                 .and_then(|element| element.attribute(name))
         };
+        if control == Control::Hidden {
+            return Vec::new();
+        }
         let control_box = self.new_box(BoxKind::Inline, Some(id), style);
+        self.add_control(control_box, id);
         let mut children = Vec::new();
         match control {
-            Control::Hidden => return Vec::new(),
+            Control::Hidden => {}
             Control::Text | Control::Password | Control::TextArea => {
                 let size_attribute = if control == Control::TextArea {
                     "cols"
@@ -50,7 +54,7 @@ impl Builder<'_> {
                         .unwrap_or(DEFAULT_SIZE),
                 }
                 .clamp(1, 1000);
-                let value = document.default_value(id);
+                let value = document.value(id);
                 let (text, placeholder) = if value.is_empty() {
                     (
                         attribute("placeholder").unwrap_or_default().to_string(),
@@ -75,7 +79,7 @@ impl Builder<'_> {
                 children.push(self.generated("]", style));
             }
             Control::Checkbox => {
-                let mark = if document.default_checked(id) {
+                let mark = if document.checked(id) {
                     "[x]"
                 } else {
                     "[\u{a0}]"
@@ -83,7 +87,7 @@ impl Builder<'_> {
                 children.push(self.generated(mark, style));
             }
             Control::Radio => {
-                let mark = if document.default_checked(id) {
+                let mark = if document.checked(id) {
                     "(*)"
                 } else {
                     "(\u{a0})"
@@ -129,6 +133,15 @@ impl Builder<'_> {
         }
         self.boxes[control_box.0].children = children;
         vec![control_box]
+    }
+
+    /// Makes box `control_box`, for form control `id`, something that can
+    /// be selected, unless the control is disabled.
+    pub(super) fn add_control(&mut self, control_box: BoxId, id: NodeId) {
+        if !self.document.is_disabled(id) {
+            self.links.push(Target::Control(id));
+            self.boxes[control_box.0].link = Some(self.links.len() - 1);
+        }
     }
 
     /// A box of generated text, in `style`.

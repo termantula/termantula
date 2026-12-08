@@ -1,0 +1,217 @@
+//! Using form controls: what Enter does when one is selected.
+
+use engine::{ButtonKind, Control, NodeId};
+
+use super::{Outcome, Tab};
+
+/// A text field or textarea to edit in the bottom prompt.
+#[derive(Debug, Clone, PartialEq, Eq)]
+pub(crate) struct Edit {
+    /// The control.
+    pub(crate) node: NodeId,
+    /// What to call it in the prompt, such as `q: `.
+    pub(crate) label: String,
+    /// Its value now, to start from.
+    pub(crate) text: String,
+    /// Whether to hide what is typed (a password).
+    pub(crate) secret: bool,
+}
+
+/// A `<select>`'s options, to choose from in a menu.
+#[derive(Debug, Clone, PartialEq, Eq)]
+pub(crate) struct Choice {
+    /// The `<select>`.
+    pub(crate) node: NodeId,
+    /// Its options, in order.
+    pub(crate) options: Vec<ChoiceOption>,
+    /// Whether several options can be chosen at once.
+    pub(crate) multiple: bool,
+    /// Where the select is on screen: its row (from 0 at the top of the
+    /// page area) and column.
+    pub(crate) row: usize,
+    pub(crate) column: usize,
+}
+
+/// One option of a [`Choice`].
+#[derive(Debug, Clone, PartialEq, Eq)]
+pub(crate) struct ChoiceOption {
+    /// The `<option>` element.
+    pub(crate) node: NodeId,
+    pub(crate) label: String,
+    pub(crate) selected: bool,
+    pub(crate) disabled: bool,
+}
+
+impl Tab {
+    /// The form control that is selected, if a control (not a link) is.
+    pub(crate) fn selected_control(&self) -> Option<NodeId> {
+        match self.page.links.get(self.selected?)?.target {
+            paint::Target::Control(node) => Some(node),
+            paint::Target::Url { .. } => None,
+        }
+    }
+
+    /// Enter on form control `node`: edits, toggles or chooses it, or says
+    /// why it can't be used.
+    pub(super) fn use_control(&mut self, node: NodeId) -> Outcome {
+        let document = &self.content.document;
+        let Some(control) = document.control(node) else {
+            return Outcome::Done;
+        };
+        match control {
+            Control::Text | Control::Password | Control::TextArea => {
+                if document.is_read_only(node) {
+                    return Outcome::Message("This field is read-only".to_string());
+                }
+                Outcome::Edit(Edit {
+                    node,
+                    label: format!("{}: ", self.control_name(node)),
+                    text: document.value(node),
+                    secret: control == Control::Password,
+                })
+            }
+            Control::Checkbox => {
+                let checked = document.checked(node);
+                self.content.set_checked(node, !checked);
+                self.rerender();
+                Outcome::Done
+            }
+            Control::Radio => {
+                self.content.set_checked(node, true);
+                self.rerender();
+                Outcome::Done
+            }
+            Control::Select => {
+                let options = document
+                    .select_options(node)
+                    .into_iter()
+                    .map(|option| ChoiceOption {
+                        node: option.node,
+                        label: option.label,
+                        selected: option.selected,
+                        disabled: option.disabled,
+                    })
+                    .collect();
+                let multiple = document
+                    .node(node)
+                    .as_element()
+                    .is_some_and(|element| element.attribute("multiple").is_some());
+                let (row, column) = self.selected_position();
+                Outcome::Choose(Choice {
+                    node,
+                    options,
+                    multiple,
+                    row,
+                    column,
+                })
+            }
+            Control::Button(ButtonKind::Reset) => {
+                if let Some(form) = document.form_owner(node) {
+                    self.content.reset_form(form);
+                    self.rerender();
+                }
+                Outcome::Done
+            }
+            Control::Button(ButtonKind::Submit) => {
+                Outcome::Message("Sending forms is not supported yet".to_string())
+            }
+            Control::Button(ButtonKind::Plain) => {
+                Outcome::Message("This button needs JavaScript, which is not supported".to_string())
+            }
+            Control::File => {
+                Outcome::Message("Choosing files to send is not supported yet".to_string())
+            }
+            Control::Hidden => Outcome::Done,
+        }
+    }
+
+    /// Sets the value of text field or textarea `node` to what was typed.
+    pub(crate) fn set_value(&mut self, node: NodeId, value: &str) {
+        self.content.set_value(node, value);
+        self.rerender();
+    }
+
+    /// Chooses `option` in `<select>` `select`.
+    pub(crate) fn choose_option(&mut self, select: NodeId, option: NodeId) {
+        self.content.choose_option(select, option);
+        self.rerender();
+    }
+
+    /// What the status bar says about the selected control.
+    pub(super) fn describe_control(&self, node: NodeId) -> String {
+        let document = &self.content.document;
+        let name = self.control_name(node);
+        match document.control(node) {
+            Some(Control::Text | Control::Password | Control::TextArea) => {
+                if document.is_read_only(node) {
+                    format!("{name} (read-only)")
+                } else {
+                    format!("{name}: Enter to edit")
+                }
+            }
+            Some(Control::Checkbox) => format!("{name}: Enter to check or uncheck"),
+            Some(Control::Radio) => format!("{name}: Enter to choose"),
+            Some(Control::Select) => format!("{name}: Enter to choose"),
+            Some(Control::Button(ButtonKind::Submit)) => format!("{name}: sends the form"),
+            Some(Control::Button(ButtonKind::Reset)) => format!("{name}: resets the form"),
+            _ => name,
+        }
+    }
+
+    /// A short name for control `node`, for the status bar and prompts:
+    /// what the page calls it (`aria-label`, `title`, `placeholder`), else
+    /// its `name` (for a button, its label), else what kind of control it
+    /// is.
+    fn control_name(&self, node: NodeId) -> String {
+        let document = &self.content.document;
+        let element = document.node(node).as_element();
+        // A button's `name` is not what it says on it, so it is not used.
+        let attributes: &[&str] = match document.control(node) {
+            Some(Control::Button(_)) => &["aria-label", "title"],
+            _ => &["aria-label", "title", "placeholder", "name"],
+        };
+        let given = attributes
+            .iter()
+            .filter_map(|attribute| element.and_then(|element| element.attribute(attribute)))
+            .map(|text| text.split_whitespace().collect::<Vec<_>>().join(" "))
+            .find(|text| !text.is_empty());
+        if let Some(given) = given {
+            return given;
+        }
+        // A button is called what it says on it.
+        if let Some(Control::Button(kind)) = document.control(node) {
+            let label = match element.and_then(|element| element.attribute("value")) {
+                Some(value) if element.is_some_and(|e| e.name() == "input") => value.to_string(),
+                _ => document.text_content(node),
+            };
+            let label = label.split_whitespace().collect::<Vec<_>>().join(" ");
+            return match (label.is_empty(), kind) {
+                (false, _) => label,
+                (true, ButtonKind::Submit) => "Submit".to_string(),
+                (true, ButtonKind::Reset) => "Reset".to_string(),
+                (true, ButtonKind::Plain) => "Button".to_string(),
+            };
+        }
+        match document.control(node) {
+            Some(Control::Password) => "Password",
+            Some(Control::TextArea) => "Text area",
+            Some(Control::Checkbox) => "Checkbox",
+            Some(Control::Radio) => "Radio button",
+            Some(Control::Select) => "Menu",
+            Some(Control::Button(_)) => "Button",
+            Some(Control::File) => "File",
+            _ => "Text field",
+        }
+        .to_string()
+    }
+
+    /// Where the selected link or control first shows on screen: its row in
+    /// the page area and its column. The top left if it isn't on screen.
+    fn selected_position(&self) -> (usize, usize) {
+        let screen = self.scroll..self.scroll + self.height;
+        self.selected
+            .and_then(|selected| self.page.links.get(selected))
+            .and_then(|link| link.spans.iter().find(|span| screen.contains(&span.row)))
+            .map_or((0, 0), |span| (span.row - self.scroll, span.start))
+    }
+}

@@ -81,6 +81,21 @@ pub struct Element {
     template_contents: Option<NodeId>,
     /// Needed by the parser for `<annotation-xml>` inside MathML.
     mathml_annotation_xml_integration_point: bool,
+    /// For a form control: what the user has done to it, which overrides
+    /// what its attributes say.
+    state: ControlState,
+}
+
+/// What the user has changed in a form control. `None` means unchanged:
+/// the control still has the value or checkedness its markup gives it.
+/// See https://html.spec.whatwg.org/multipage/form-control-infrastructure.html#concept-fe-dirty
+#[derive(Debug, Clone, Default)]
+struct ControlState {
+    /// A text field's or textarea's value.
+    value: Option<String>,
+    /// A checkbox's or radio button's checkedness, or an `<option>`'s
+    /// selectedness.
+    checked: Option<bool>,
 }
 
 /// One attribute of an element, such as `href="/about"`.
@@ -136,6 +151,14 @@ impl Document {
     /// If `id` came from a different document and is out of range.
     pub fn node(&self, id: NodeId) -> &Node {
         &self.nodes[id.0]
+    }
+
+    /// The element `id`, to change, if it is one.
+    fn element_mut(&mut self, id: NodeId) -> Option<&mut Element> {
+        match &mut self.nodes.get_mut(id.0)?.data {
+            NodeData::Element(element) => Some(element),
+            _ => None,
+        }
     }
 
     /// Returns a readable, indented dump of the tree, one node per line.

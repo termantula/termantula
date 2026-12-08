@@ -149,20 +149,29 @@ fn unsupported_elements_make_no_boxes() {
 fn form_controls_are_drawn_as_text() {
     assert_eq!(
         boxes(
-            "<p><input value=hi size=4><input type=hidden value=x><input type=checkbox checked><button>Go</button></p>"
+            "<p><input value=hi size=4><input type=hidden value=x><input type=checkbox checked>\
+             <button>Go</button><input disabled size=1><a href=/x>x</a></p>"
         ),
         "block <p>\n\
-         \x20 inline <input>\n\
+         \x20 inline <input> control\n\
          \x20   generated \"[\"\n\
          \x20   inline \n\
          \x20     generated \"hi\\u{a0}\\u{a0}\"\n\
          \x20   generated \"]\"\n\
-         \x20 inline <input>\n\
+         \x20 inline <input> control\n\
          \x20   generated \"[x]\"\n\
-         \x20 inline <button>\n\
+         \x20 inline <button> control\n\
          \x20   generated \"[\"\n\
          \x20   text \"Go\"\n\
-         \x20   generated \"]\"\n"
+         \x20   generated \"]\"\n\
+         \x20 inline <input>\n\
+         \x20   generated \"[\"\n\
+         \x20   inline \n\
+         \x20     generated \"\\u{a0}\"\n\
+         \x20   generated \"]\"\n\
+         \x20 inline <a> link 1 \"/x\"\n\
+         \x20   generated \"[1]\"\n\
+         \x20   text \"x\"\n"
     );
 }
 

@@ -204,7 +204,9 @@ impl Document {
             node: id,
             label,
             value: attribute("value").map_or(text, str::to_string),
-            selected: attribute("selected").is_some(),
+            selected: element
+                .and_then(|element| element.state.checked)
+                .unwrap_or_else(|| attribute("selected").is_some()),
             disabled: group_disabled || attribute("disabled").is_some(),
         }
     }
@@ -220,5 +222,281 @@ impl Document {
             }
         }
         text
+    }
+
+    /// The current value of text field or textarea `id`: what the user
+    /// typed, or else the value it started with.
+    pub fn value(&self, id: NodeId) -> String {
+        match self
+            .node(id)
+            .as_element()
+            .and_then(|e| e.state.value.clone())
+        {
+            Some(value) => value,
+            None => self.default_value(id),
+        }
+    }
+
+    /// Sets the value of text field or textarea `id`, as if the user had
+    /// typed it. A one-line field drops line breaks; a textarea's become
+    /// `\n`. Other elements are left alone.
+    /// See https://html.spec.whatwg.org/multipage/input.html#value-sanitization-algorithm
+    pub fn set_value(&mut self, id: NodeId, value: &str) {
+        let value = match self.control(id) {
+            Some(Control::Text | Control::Password) => {
+                value.chars().filter(|&c| c != '\n' && c != '\r').collect()
+            }
+            Some(Control::TextArea) => value.replace("\r\n", "\n").replace('\r', "\n"),
+            _ => return,
+        };
+        if let Some(element) = self.element_mut(id) {
+            element.state.value = Some(value);
+        }
+    }
+
+    /// Whether checkbox or radio button `id` is checked now.
+    pub fn checked(&self, id: NodeId) -> bool {
+        let Some(element) = self.node(id).as_element() else {
+            return false;
+        };
+        match (element.state.checked, self.control(id)) {
+            (Some(checked), _) => checked,
+            // Of radio buttons in one group marked `checked`, the last
+            // wins, as each one parsed unchecks the others.
+            // See https://html.spec.whatwg.org/multipage/input.html#radio-button-group
+            (None, Some(Control::Radio)) => {
+                self.default_checked(id)
+                    && !self
+                        .radio_group(id)
+                        .into_iter()
+                        .skip_while(|&other| other != id)
+                        .skip(1)
+                        .any(|other| self.default_checked(other))
+            }
+            (None, _) => self.default_checked(id),
+        }
+    }
+
+    /// Checks or unchecks checkbox `id`, or checks radio button `id` and
+    /// unchecks the others in its group. (A radio button can't be
+    /// unchecked by itself.)
+    pub fn set_checked(&mut self, id: NodeId, checked: bool) {
+        match self.control(id) {
+            Some(Control::Checkbox) => {
+                if let Some(element) = self.element_mut(id) {
+                    element.state.checked = Some(checked);
+                }
+            }
+            Some(Control::Radio) if checked => {
+                for other in self.radio_group(id) {
+                    if let Some(element) = self.element_mut(other) {
+                        element.state.checked = Some(other == id);
+                    }
+                }
+            }
+            _ => {}
+        }
+    }
+
+    /// Chooses `<option>` `option` of `<select>` `select`. In a select that
+    /// takes one choice, the others are no longer chosen; in a `multiple`
+    /// one, the option is chosen or not, the opposite of before.
+    pub fn choose_option(&mut self, select: NodeId, option: NodeId) {
+        let multiple = self
+            .node(select)
+            .as_element()
+            .is_some_and(|element| element.attribute("multiple").is_some());
+        for choice in self.select_options(select) {
+            let selected = if multiple {
+                choice.selected != (choice.node == option)
+            } else {
+                choice.node == option
+            };
+            if let Some(element) = self.element_mut(choice.node) {
+                element.state.checked = Some(selected);
+            }
+        }
+    }
+
+    /// Whether `<option>` `id` is chosen in its `<select>`.
+    pub fn option_selected(&self, id: NodeId) -> bool {
+        let mut parent = self.node(id).parent();
+        if let Some(group) = parent
+            && self.is_html_element(group, "optgroup")
+        {
+            parent = self.node(group).parent();
+        }
+        match parent {
+            Some(select) if self.is_html_element(select, "select") => self
+                .select_options(select)
+                .iter()
+                .any(|option| option.node == id && option.selected),
+            // An option outside a select goes by its attribute.
+            _ => self.node(id).as_element().is_some_and(|element| {
+                element
+                    .state
+                    .checked
+                    .unwrap_or_else(|| element.attribute("selected").is_some())
+            }),
+        }
+    }
+
+    /// The `<form>` control `id` belongs to: the one its `form` attribute
+    /// names, or else the form it is in.
+    /// See https://html.spec.whatwg.org/multipage/form-control-infrastructure.html#form-owner
+    pub fn form_owner(&self, id: NodeId) -> Option<NodeId> {
+        if let Some(form_id) = self.node(id).as_element()?.attribute("form") {
+            return self.elements().find(|&other| {
+                self.is_html_element(other, "form")
+                    && self
+                        .node(other)
+                        .as_element()
+                        .and_then(|e| e.attribute("id"))
+                        == Some(form_id)
+            });
+        }
+        let mut ancestor = self.node(id).parent();
+        while let Some(node) = ancestor {
+            if self.is_html_element(node, "form") {
+                return Some(node);
+            }
+            ancestor = self.node(node).parent();
+        }
+        None
+    }
+
+    /// The controls that belong to form `form`, in document order.
+    pub fn form_controls(&self, form: NodeId) -> Vec<NodeId> {
+        self.elements()
+            .filter(|&id| self.control(id).is_some() && self.form_owner(id) == Some(form))
+            .collect()
+    }
+
+    /// Puts every control of form `form` back as its markup has it, as a
+    /// reset button does.
+    /// See https://html.spec.whatwg.org/multipage/form-control-infrastructure.html#concept-form-reset
+    pub fn reset_form(&mut self, form: NodeId) {
+        for control in self.form_controls(form) {
+            let options: Vec<NodeId> = self
+                .select_options(control)
+                .iter()
+                .map(|option| option.node)
+                .collect();
+            for id in options.into_iter().chain([control]) {
+                if let Some(element) = self.element_mut(id) {
+                    element.state = Default::default();
+                }
+            }
+        }
+    }
+
+    /// Whether control `id` is disabled: by its own `disabled` attribute,
+    /// an `<option>` in a disabled `<optgroup>`, or a control inside a
+    /// disabled `<fieldset>` (except inside its first `<legend>`).
+    /// See https://html.spec.whatwg.org/multipage/semantics-other.html#concept-element-disabled
+    pub fn is_disabled(&self, id: NodeId) -> bool {
+        let Some(element) = self.node(id).as_element() else {
+            return false;
+        };
+        if element.attribute("disabled").is_some() {
+            return true;
+        }
+        if element.name() == "option"
+            && let Some(parent) = self.node(id).parent()
+            && let Some(group) = self.node(parent).as_element()
+            && group.name() == "optgroup"
+            && group.attribute("disabled").is_some()
+        {
+            return true;
+        }
+
+        // Look for a disabled <fieldset> around it.
+        let mut child = id;
+        let mut ancestor = self.node(id).parent();
+        while let Some(fieldset) = ancestor {
+            if self.is_html_element(fieldset, "fieldset")
+                && self
+                    .node(fieldset)
+                    .as_element()
+                    .is_some_and(|element| element.attribute("disabled").is_some())
+            {
+                // Controls in the fieldset's first <legend> stay enabled.
+                let first_legend = self
+                    .node(fieldset)
+                    .children()
+                    .iter()
+                    .copied()
+                    .find(|&c| self.is_html_element(c, "legend"));
+                if first_legend != Some(child) {
+                    return true;
+                }
+            }
+            child = fieldset;
+            ancestor = self.node(fieldset).parent();
+        }
+        false
+    }
+
+    /// Whether text field or textarea `id` is `readonly`: shown, sent, but
+    /// not editable.
+    pub fn is_read_only(&self, id: NodeId) -> bool {
+        self.node(id)
+            .as_element()
+            .is_some_and(|element| element.attribute("readonly").is_some())
+    }
+
+    /// The radio buttons in the same group as radio button `id`, itself
+    /// included, in document order: those with the same `name` in the same
+    /// form. One without a name is in a group of its own.
+    /// See https://html.spec.whatwg.org/multipage/input.html#radio-button-group
+    fn radio_group(&self, id: NodeId) -> Vec<NodeId> {
+        let name = self
+            .node(id)
+            .as_element()
+            .and_then(|element| element.attribute("name"))
+            .filter(|name| !name.is_empty());
+        let Some(name) = name else {
+            return vec![id];
+        };
+        let form = self.form_owner(id);
+        let mut group: Vec<NodeId> = self
+            .elements()
+            .filter(|&other| {
+                other == id
+                    || (self.control(other) == Some(Control::Radio)
+                        && self
+                            .node(other)
+                            .as_element()
+                            .and_then(|e| e.attribute("name"))
+                            == Some(name)
+                        && self.form_owner(other) == form)
+            })
+            .collect();
+        // A detached radio button is not found by walking the tree.
+        if !group.contains(&id) {
+            group = vec![id];
+        }
+        group
+    }
+
+    /// Whether node `id` is the HTML element called `name`.
+    fn is_html_element(&self, id: NodeId, name: &str) -> bool {
+        self.node(id)
+            .as_element()
+            .is_some_and(|element| element.is_html() && element.name() == name)
+    }
+
+    /// Every element in the tree, in document order.
+    fn elements(&self) -> impl Iterator<Item = NodeId> + '_ {
+        let mut stack = vec![self.root()];
+        std::iter::from_fn(move || {
+            while let Some(id) = stack.pop() {
+                stack.extend(self.node(id).children().iter().rev());
+                if self.node(id).as_element().is_some() {
+                    return Some(id);
+                }
+            }
+            None
+        })
     }
 }

@@ -249,17 +249,17 @@ fn pseudo_class_matches(
             element.is_html()
                 && match element.name() {
                     "input" => {
-                        let kind = element.attribute("type").unwrap_or("");
-                        (kind.eq_ignore_ascii_case("checkbox")
-                            || kind.eq_ignore_ascii_case("radio"))
-                            && element.attribute("checked").is_some()
+                        matches!(
+                            document.control(id),
+                            Some(dom::Control::Checkbox | dom::Control::Radio)
+                        ) && document.checked(id)
                     }
-                    "option" => element.attribute("selected").is_some(),
+                    "option" => document.option_selected(id),
                     _ => false,
                 }
         }
-        PseudoClass::Disabled => is_form_control(element) && is_disabled(document, id),
-        PseudoClass::Enabled => is_form_control(element) && !is_disabled(document, id),
+        PseudoClass::Disabled => is_form_control(element) && document.is_disabled(id),
+        PseudoClass::Enabled => is_form_control(element) && !document.is_disabled(id),
         PseudoClass::Not(list) => !list.iter().any(|selector| selector.matches(document, id)),
         PseudoClass::Is(list) | PseudoClass::Where(list) => {
             list.iter().any(|selector| selector.matches(document, id))
@@ -274,58 +274,6 @@ fn is_form_control(element: &Element) -> bool {
             element.name(),
             "button" | "input" | "select" | "textarea" | "optgroup" | "option" | "fieldset"
         )
-}
-
-/// Whether a form control is disabled: by its own `disabled` attribute, an
-/// `<option>` in a disabled `<optgroup>`, or a control inside a disabled
-/// `<fieldset>` (except inside its first `<legend>`).
-///
-/// See https://html.spec.whatwg.org/multipage/semantics-other.html#concept-element-disabled
-fn is_disabled(document: &Document, id: NodeId) -> bool {
-    let Some(element) = document.node(id).as_element() else {
-        return false;
-    };
-    if element.attribute("disabled").is_some() {
-        return true;
-    }
-    if element.name() == "option"
-        && let Some(parent) = parent_element(document, id)
-        && let Some(parent_element) = document.node(parent).as_element()
-        && parent_element.name() == "optgroup"
-        && parent_element.attribute("disabled").is_some()
-    {
-        return true;
-    }
-
-    // Look for a disabled <fieldset> around it.
-    let mut child = id;
-    let mut ancestor = parent_element(document, id);
-    while let Some(fieldset) = ancestor {
-        if let Some(element) = document.node(fieldset).as_element()
-            && element.is_html()
-            && element.name() == "fieldset"
-            && element.attribute("disabled").is_some()
-        {
-            // Controls in the fieldset's first <legend> stay enabled.
-            let first_legend = document
-                .node(fieldset)
-                .children()
-                .iter()
-                .copied()
-                .find(|&c| {
-                    document
-                        .node(c)
-                        .as_element()
-                        .is_some_and(|e| e.is_html() && e.name() == "legend")
-                });
-            if first_legend != Some(child) {
-                return true;
-            }
-        }
-        child = fieldset;
-        ancestor = parent_element(document, fieldset);
-    }
-    false
 }
 
 /// The element's position among its parent's child elements, where the

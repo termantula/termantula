@@ -19,8 +19,10 @@ pub(crate) enum PromptResult {
 
 /// A prompt: a label such as `Open: ` and the text typed after it.
 pub(crate) struct Prompt {
-    label: &'static str,
+    label: String,
     text: String,
+    /// Whether to show each character typed as `*`, for a password.
+    secret: bool,
     /// Where the cursor is, as a byte position in `text`. Always on the
     /// boundary between two characters.
     cursor: usize,
@@ -28,11 +30,20 @@ pub(crate) struct Prompt {
 
 impl Prompt {
     /// A prompt showing `label`, holding `text`, with the cursor at the end.
-    pub(crate) fn new(label: &'static str, text: String) -> Prompt {
+    pub(crate) fn new(label: &str, text: String) -> Prompt {
         Prompt {
-            label,
+            label: label.to_string(),
             cursor: text.len(),
             text,
+            secret: false,
+        }
+    }
+
+    /// A prompt like [`Prompt::new`]'s whose text shows as `*`s.
+    pub(crate) fn secret(label: &str, text: String) -> Prompt {
+        Prompt {
+            secret: true,
+            ..Prompt::new(label, text)
         }
     }
 
@@ -93,8 +104,16 @@ impl Prompt {
     /// in it. If the text is too long, it scrolls so the cursor stays on
     /// screen.
     pub(crate) fn draw(&self, frame: &mut Frame, area: Rect) {
-        let line = format!("{}{}", self.label, self.text);
-        let cursor_column = self.label.width() + self.text[..self.cursor].width();
+        let (shown, before_cursor) = if self.secret {
+            (
+                "*".repeat(self.text.chars().count()),
+                "*".repeat(self.text[..self.cursor].chars().count()),
+            )
+        } else {
+            (self.text.clone(), self.text[..self.cursor].to_string())
+        };
+        let line = format!("{}{shown}", self.label);
+        let cursor_column = self.label.width() + before_cursor.width();
         // Keep the last column free for the cursor at the end of the text.
         let room = usize::from(area.width).saturating_sub(1);
         let offset = cursor_column.saturating_sub(room);

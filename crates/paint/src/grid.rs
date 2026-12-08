@@ -228,14 +228,22 @@ impl DisplayList {
             out.push_str(line);
             out.push('\n');
         }
-        if !self.links.is_empty() {
+        let references: Vec<(usize, &str)> = self
+            .links
+            .iter()
+            .filter_map(|link| match &link.target {
+                crate::Target::Url { url, number } => Some((*number, url.as_str())),
+                crate::Target::Control(_) => None,
+            })
+            .collect();
+        if let Some(&(last, _)) = references.last() {
             if !lines.is_empty() {
                 out.push('\n');
             }
             out.push_str("References\n\n");
-            let number_width = self.links.len().to_string().len();
-            for (index, link) in self.links.iter().enumerate() {
-                let _ = writeln!(out, "  {:>number_width$}. {}", index + 1, link.url);
+            let number_width = last.to_string().len();
+            for (number, url) in references {
+                let _ = writeln!(out, "  {number:>number_width$}. {url}");
             }
         }
         out

@@ -10,7 +10,7 @@ mod grid;
 
 use std::collections::HashMap;
 
-use dom::Document;
+use dom::{Document, NodeId};
 use layout::{BoxId, BoxKind, CELL_WIDTH, LINE_HEIGHT, PageLayout, Rect, TextStyle};
 use unicode_segmentation::UnicodeSegmentation;
 use url::Url;
@@ -29,8 +29,8 @@ pub struct DisplayList {
     /// How many columns wide the page was laid out. Some text, such as a
     /// long line in a `<pre>`, can go further.
     pub columns: usize,
-    /// The page's links. A link is shown as `[n]` before its text, where
-    /// `n` is its position here plus one.
+    /// What can be selected on the page, in document order: its links and
+    /// form controls.
     pub links: Vec<Link>,
     /// The row each element `id` (and `<a name>`) is on, for links to a
     /// place in the page such as `#history`.
@@ -82,15 +82,40 @@ pub struct CellRect {
     pub height: usize,
 }
 
-/// A link (`<a href="...">`) on the page.
+/// Something on the page that can be selected: a link (`<a href="...">`)
+/// or a form control.
 #[derive(Debug, Clone, PartialEq, Eq)]
 pub struct Link {
-    /// Where it goes: an absolute URL if the `href` could be resolved
-    /// against the page's address, otherwise the `href` as written.
-    pub url: String,
+    /// What it is.
+    pub target: Target,
     /// Where its text (including its `[n]`) is. Usually one span, but a link
     /// that wraps onto the next line has one per line.
     pub spans: Vec<Span>,
+}
+
+/// What a [`Link`] is.
+#[derive(Debug, Clone, PartialEq, Eq)]
+pub enum Target {
+    /// A link.
+    Url {
+        /// Where it goes: an absolute URL if the `href` could be resolved
+        /// against the page's address, otherwise the `href` as written.
+        url: String,
+        /// Its number, shown as `[n]` before its text.
+        number: usize,
+    },
+    /// A form control: the element.
+    Control(NodeId),
+}
+
+impl Link {
+    /// Where the link goes, if it is a link rather than a form control.
+    pub fn url(&self) -> Option<&str> {
+        match &self.target {
+            Target::Url { url, .. } => Some(url),
+            Target::Control(_) => None,
+        }
+    }
 }
 
 /// A stretch of one row.
@@ -183,10 +208,16 @@ pub fn paint(layout: &PageLayout, document: &Document, page_url: &Url) -> Displa
     let mut links: Vec<Link> = tree
         .links
         .iter()
-        .map(|href| Link {
-            url: match base.join(href) {
-                Ok(url) => url.to_string(),
-                Err(_) => href.clone(),
+        .map(|target| Link {
+            target: match target {
+                layout::Target::Link { href, number } => Target::Url {
+                    url: match base.join(href) {
+                        Ok(url) => url.to_string(),
+                        Err(_) => href.clone(),
+                    },
+                    number: *number,
+                },
+                layout::Target::Control(id) => Target::Control(*id),
             },
             spans: Vec::new(),
         })

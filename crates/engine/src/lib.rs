@@ -10,6 +10,7 @@ use net::FetchError;
 use paint::DisplayList;
 use style::{StyleSource, Styles, Stylesheet};
 
+pub use dom::{ButtonKind, Control, NodeId};
 pub use net::address_from_input;
 pub use style::Viewport;
 use url::Url;
@@ -83,6 +84,38 @@ impl Page {
         if changed {
             self.styles = style::compute_styles(&self.document, &self.sheets, &viewport);
         }
+    }
+
+    /// Sets the value of text field or textarea `id`, as if typed.
+    /// Values don't change any style, so the page is not restyled.
+    pub fn set_value(&mut self, id: NodeId, value: &str) {
+        self.document.set_value(id, value);
+    }
+
+    /// Checks or unchecks checkbox or radio button `id` (see
+    /// [`Document::set_checked`]), and restyles the page, for `:checked`.
+    pub fn set_checked(&mut self, id: NodeId, checked: bool) {
+        self.document.set_checked(id, checked);
+        self.restyle();
+    }
+
+    /// Chooses `option` in `<select>` `select` (see
+    /// [`Document::choose_option`]), and restyles the page, for `:checked`.
+    pub fn choose_option(&mut self, select: NodeId, option: NodeId) {
+        self.document.choose_option(select, option);
+        self.restyle();
+    }
+
+    /// Puts form `form`'s controls back as the page had them, and restyles
+    /// the page.
+    pub fn reset_form(&mut self, form: NodeId) {
+        self.document.reset_form(form);
+        self.restyle();
+    }
+
+    /// Works out every element's style again, after the document changed.
+    fn restyle(&mut self) {
+        self.styles = style::compute_styles(&self.document, &self.sheets, &self.viewport);
     }
 
     /// Parses `html` and styles it, using `fetch` to get the text of each
@@ -331,6 +364,46 @@ mod tests {
                 "skipped stylesheet file:///etc/passwd: file stylesheets are not allowed on this page",
             ]
         );
+    }
+
+    /// The form control that is target `index` (links and controls
+    /// counted together) of `page`.
+    fn control(page: &Page, index: usize) -> NodeId {
+        match page.paint(80).links[index].target {
+            paint::Target::Control(node) => node,
+            paint::Target::Url { .. } => panic!("target {index} is a link"),
+        }
+    }
+
+    #[test]
+    fn checking_a_box_restyles_the_page() {
+        // A menu opened by a checkbox, with no JavaScript, as on Wikipedia.
+        let mut page = Page::from_html(
+            "<style>.menu { display: none } :checked ~ .menu { display: block }</style>\
+             <input type=checkbox> Menu<div class=menu>Opened</div>",
+            url("https://example.com/"),
+            Viewport::default(),
+        );
+        assert_eq!(lines(&page, 80), ["[ ] Menu"]);
+        let checkbox = control(&page, 0);
+        page.set_checked(checkbox, true);
+        assert_eq!(lines(&page, 80), ["[x] Menu", "Opened"]);
+    }
+
+    #[test]
+    fn controls_show_their_values() {
+        let mut page = Page::from_html(
+            "<input value=old size=5><select><option>a<option>bb</select>\
+             <form><input type=reset></form>",
+            url("https://example.com/"),
+            Viewport::default(),
+        );
+        let field = control(&page, 0);
+        page.set_value(field, "new");
+        let select = control(&page, 1);
+        let option = page.document.select_options(select)[1].node;
+        page.choose_option(select, option);
+        assert_eq!(lines(&page, 80), ["[new  ][bb ▾]", "[Reset]"]);
     }
 
     #[test]

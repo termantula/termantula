@@ -110,7 +110,7 @@ fn links_are_numbered_and_resolved() {
         .list
         .links
         .iter()
-        .map(|link| link.url.as_str())
+        .filter_map(|link| link.url())
         .collect();
     assert_eq!(
         urls,
@@ -128,7 +128,10 @@ fn base_element_changes_how_links_resolve() {
         r#"<head><base href="https://docs.example.org/v2/"></head><a href="intro">x</a>"#,
         80,
     );
-    assert_eq!(page.list.links[0].url, "https://docs.example.org/v2/intro");
+    assert_eq!(
+        page.list.links[0].url(),
+        Some("https://docs.example.org/v2/intro")
+    );
 }
 
 #[test]

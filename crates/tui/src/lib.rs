@@ -7,6 +7,7 @@ mod browser;
 mod colors;
 mod hints;
 mod history;
+mod menu;
 mod prompt;
 mod search;
 mod tab;

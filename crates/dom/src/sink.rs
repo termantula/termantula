@@ -145,6 +145,7 @@ impl TreeSink for Sink {
             attributes,
             template_contents,
             mathml_annotation_xml_integration_point: flags.mathml_annotation_xml_integration_point,
+            state: Default::default(),
         }))
     }
 

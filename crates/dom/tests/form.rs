@@ -1,4 +1,4 @@
-//! Tests for form controls: their kinds and starting values.
+//! Tests for form controls: their kinds, starting values, and changes.
 
 use termantula_dom::{ButtonKind, Control, Document, NodeId};
 
@@ -113,4 +113,161 @@ fn select_options_and_which_is_selected() {
             .iter()
             .all(|option| !option.selected)
     );
+}
+
+/// Every element named `name` in `document`, in document order.
+fn find_all(document: &Document, name: &str) -> Vec<NodeId> {
+    let mut found = Vec::new();
+    let mut stack = vec![document.root()];
+    while let Some(id) = stack.pop() {
+        let node = document.node(id);
+        if node
+            .as_element()
+            .is_some_and(|element| element.name() == name)
+        {
+            found.push(id);
+        }
+        stack.extend(node.children().iter().rev());
+    }
+    found
+}
+
+#[test]
+fn typed_values_replace_the_starting_value() {
+    let mut document = Document::parse("<input value=old><textarea>old</textarea><p>");
+    let field = find(&document, "input");
+    let area = find(&document, "textarea");
+    document.set_value(field, "new\nline");
+    document.set_value(area, "two\r\nlines");
+    assert_eq!(document.value(field), "newline", "one line only");
+    assert_eq!(document.value(area), "two\nlines");
+    assert_eq!(
+        document.default_value(field),
+        "old",
+        "the attribute is kept"
+    );
+
+    let paragraph = find(&document, "p");
+    document.set_value(paragraph, "x");
+    assert_eq!(document.value(paragraph), "", "not a control");
+}
+
+#[test]
+fn checking_a_radio_button_unchecks_the_rest_of_its_group() {
+    let mut document = Document::parse(
+        "<form><input type=radio name=a checked><input type=radio name=a>\
+         <input type=radio name=b checked></form>\
+         <form><input type=radio name=a checked></form>",
+    );
+    let radios = find_all(&document, "input");
+    let checked = |document: &Document| -> Vec<bool> {
+        radios.iter().map(|&id| document.checked(id)).collect()
+    };
+    assert_eq!(checked(&document), [true, false, true, true]);
+    document.set_checked(radios[1], true);
+    assert_eq!(
+        checked(&document),
+        [false, true, true, true],
+        "other names and forms are other groups"
+    );
+    document.set_checked(radios[1], false);
+    assert_eq!(
+        checked(&document),
+        [false, true, true, true],
+        "a radio button can't be unchecked by itself"
+    );
+}
+
+#[test]
+fn the_last_radio_button_marked_checked_wins() {
+    let document =
+        Document::parse("<input type=radio name=a checked><input type=radio name=a checked>");
+    let radios = find_all(&document, "input");
+    assert!(!document.checked(radios[0]));
+    assert!(document.checked(radios[1]));
+}
+
+#[test]
+fn checkboxes_toggle() {
+    let mut document = Document::parse("<input type=checkbox checked>");
+    let checkbox = find(&document, "input");
+    document.set_checked(checkbox, false);
+    assert!(!document.checked(checkbox));
+    assert!(document.default_checked(checkbox));
+}
+
+#[test]
+fn choosing_options() {
+    let mut document = Document::parse(
+        "<select><option>a<option selected>b<option>c</select>\
+         <select multiple><option selected>x<option>y</select>",
+    );
+    let selects = find_all(&document, "select");
+    let options = find_all(&document, "option");
+    let chosen = |document: &Document, select: NodeId| -> Vec<String> {
+        document
+            .select_options(select)
+            .into_iter()
+            .filter(|option| option.selected)
+            .map(|option| option.label)
+            .collect()
+    };
+    document.choose_option(selects[0], options[2]);
+    assert_eq!(chosen(&document, selects[0]), ["c"]);
+    assert!(document.option_selected(options[2]));
+    assert!(!document.option_selected(options[1]));
+
+    document.choose_option(selects[1], options[4]);
+    assert_eq!(chosen(&document, selects[1]), ["x", "y"], "multiple: added");
+    document.choose_option(selects[1], options[3]);
+    assert_eq!(chosen(&document, selects[1]), ["y"], "and taken away");
+}
+
+#[test]
+fn form_owners() {
+    let document = Document::parse(
+        "<form id=f><input name=inside></form><input name=outside>\
+         <input name=linked form=f><input name=missing form=nowhere>",
+    );
+    let form = find(&document, "form");
+    let inputs = find_all(&document, "input");
+    let owners: Vec<Option<NodeId>> = inputs.iter().map(|&id| document.form_owner(id)).collect();
+    assert_eq!(owners, [Some(form), None, Some(form), None]);
+    assert_eq!(document.form_controls(form), [inputs[0], inputs[2]]);
+}
+
+#[test]
+fn reset_puts_controls_back() {
+    let mut document = Document::parse(
+        "<form><input value=a><input type=checkbox checked>\
+         <select><option>x<option selected>y</select></form><input value=outside>",
+    );
+    let form = find(&document, "form");
+    let inputs = find_all(&document, "input");
+    let options = find_all(&document, "option");
+    let select = find(&document, "select");
+    document.set_value(inputs[0], "changed");
+    document.set_checked(inputs[1], false);
+    document.choose_option(select, options[0]);
+    document.set_value(inputs[2], "changed too");
+
+    document.reset_form(form);
+    assert_eq!(document.value(inputs[0]), "a");
+    assert!(document.checked(inputs[1]));
+    assert!(document.option_selected(options[1]));
+    assert_eq!(document.value(inputs[2]), "changed too", "not in the form");
+}
+
+#[test]
+fn disabled_and_read_only_controls() {
+    let document = Document::parse(
+        "<input disabled><input readonly>\
+         <fieldset disabled><legend><input></legend><input></fieldset>\
+         <select><optgroup disabled><option>x</optgroup></select>",
+    );
+    let inputs = find_all(&document, "input");
+    let disabled: Vec<bool> = inputs.iter().map(|&id| document.is_disabled(id)).collect();
+    assert_eq!(disabled, [true, false, false, true]);
+    assert!(document.is_read_only(inputs[1]));
+    assert!(document.is_disabled(find(&document, "option")));
 }

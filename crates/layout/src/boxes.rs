@@ -41,9 +41,24 @@ impl BoxId {
 pub struct BoxTree {
     boxes: Vec<LayoutBox>,
     root: Option<BoxId>,
-    /// The `href` of each link, as written. A link's number, shown as `[n]`,
-    /// is its position here plus one.
-    pub links: Vec<String>,
+    /// What can be selected on the page, in document order: links, and
+    /// form controls. Boxes refer to them by their index here.
+    pub links: Vec<Target>,
+}
+
+/// Something on the page that can be selected: a link or a form control.
+#[derive(Debug, Clone, PartialEq, Eq)]
+pub enum Target {
+    /// A link (`<a href>`).
+    Link {
+        /// Its `href`, as written.
+        href: String,
+        /// Its number, shown as `[n]` before it. Links are numbered from 1
+        /// in document order.
+        number: usize,
+    },
+    /// A form control that can be used: not hidden or disabled.
+    Control(NodeId),
 }
 
 /// One box.
@@ -58,7 +73,7 @@ pub struct LayoutBox {
     pub style: ComputedStyle,
     /// For a list item: the marker to show before it, such as `* ` or `3. `.
     pub marker: Option<String>,
-    /// For a link (`<a href>`): its index in [`BoxTree::links`].
+    /// For a link or form control: its index in [`BoxTree::links`].
     pub link: Option<usize>,
     /// For a table cell: how many columns it spans (`colspan`), at least 1.
     pub colspan: usize,
@@ -171,9 +186,12 @@ impl BoxTree {
         if let Some(marker) = &layout_box.marker {
             let _ = write!(line, " marker {marker:?}");
         }
-        if let Some(link) = layout_box.link {
-            let href = self.links.get(link).map_or("", String::as_str);
-            let _ = write!(line, " link {} {href:?}", link + 1);
+        match layout_box.link.and_then(|link| self.links.get(link)) {
+            Some(Target::Link { href, number }) => {
+                let _ = write!(line, " link {number} {href:?}");
+            }
+            Some(Target::Control(_)) => line.push_str(" control"),
+            None => {}
         }
         if layout_box.colspan != 1 {
             let _ = write!(line, " colspan {}", layout_box.colspan);
@@ -203,6 +221,7 @@ pub fn build_box_tree(document: &Document, styles: &Styles) -> BoxTree {
         styles,
         boxes: Vec::new(),
         links: Vec::new(),
+        link_count: 0,
         lists: Vec::new(),
         depth: 0,
     };
@@ -246,7 +265,9 @@ struct Builder<'a> {
     document: &'a Document,
     styles: &'a Styles,
     boxes: Vec<LayoutBox>,
-    links: Vec<String>,
+    links: Vec<Target>,
+    /// How many links (`<a href>`) there have been so far.
+    link_count: usize,
     /// The lists we are inside, innermost last.
     lists: Vec<List>,
     /// How many elements deep we are.
@@ -465,6 +486,7 @@ impl Builder<'_> {
         let mut children = self.link_number(new, element);
         let button = element.name() == "button" && element.is_html();
         if button {
+            self.add_control(new, id);
             children.push(self.text_in(new, "["));
         }
         children.extend(self.children_boxes(id, element));
@@ -486,10 +508,13 @@ impl Builder<'_> {
         if element.name() == "a"
             && let Some(href) = element.attribute("href")
         {
-            self.links.push(href.trim().to_string());
-            let link = self.links.len() - 1;
-            self.boxes[new.0].link = Some(link);
-            let number = format!("[{}]", link + 1);
+            self.link_count += 1;
+            self.links.push(Target::Link {
+                href: href.trim().to_string(),
+                number: self.link_count,
+            });
+            self.boxes[new.0].link = Some(self.links.len() - 1);
+            let number = format!("[{}]", self.link_count);
             let style = self.boxes[new.0].style;
             return vec![self.new_box(BoxKind::Generated(number), None, style)];
         }

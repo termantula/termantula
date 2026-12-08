@@ -70,7 +70,7 @@ fn links_resolve_against_the_page_address() {
         r#"<a href="/one">a</a> <a href=" two ">b</a> <a href="http://[bad">c</a>"#,
         40,
     );
-    let urls: Vec<&str> = list.links.iter().map(|link| link.url.as_str()).collect();
+    let urls: Vec<&str> = list.links.iter().filter_map(|link| link.url()).collect();
     assert_eq!(
         urls,
         [
@@ -87,7 +87,7 @@ fn links_resolve_against_base_href() {
         r#"<base href="https://other.example/x/"><a href="y">y</a>"#,
         40,
     );
-    assert_eq!(list.links[0].url, "https://other.example/x/y");
+    assert_eq!(list.links[0].url(), Some("https://other.example/x/y"));
 }
 
 #[test]

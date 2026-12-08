@@ -14,6 +14,10 @@ use crate::colors::{Background, DEFAULT_PAGE_BACKGROUND, terminal_style};
 use crate::history::{Direction, History, Place, Position};
 use crate::search::{self, Match};
 
+mod controls;
+
+pub(crate) use controls::{Choice, Edit};
+
 /// How the selected link looks, on top of its own style.
 const SELECTED_STYLE: Style = Style::new().add_modifier(Modifier::REVERSED);
 
@@ -52,6 +56,12 @@ pub(crate) enum Outcome {
     Message(String),
     /// Load a page, then hand it to [`Tab::loaded`].
     Load(Request),
+    /// Ask for a text field's new value in the bottom prompt, then hand it
+    /// to [`Tab::set_value`].
+    Edit(Edit),
+    /// Show a `<select>`'s options to choose from, then hand the choice to
+    /// [`Tab::choose_option`].
+    Choose(Choice),
 }
 
 /// A page to load for a tab.
@@ -90,7 +100,8 @@ pub(crate) struct Tab {
     rows: usize,
     /// The index of the first line on screen.
     pub(crate) scroll: usize,
-    /// The link that Enter follows, as an index in `page.links`.
+    /// The link that Enter follows (or the form control it uses), as an
+    /// index in `page.links`.
     pub(crate) selected: Option<usize>,
     /// Where Back and Forward go.
     history: History,
@@ -256,11 +267,17 @@ impl Tab {
         frame.render_widget(Paragraph::new(visible), area);
     }
 
-    /// The address to show in the status bar: the selected link's, or else
-    /// the page's.
+    /// What to show in the status bar: the selected link's address, or
+    /// what the selected form control is, or else the page's address.
     pub(crate) fn status_address(&self) -> String {
-        match self.selected {
-            Some(selected) => self.page.links[selected].url.clone(),
+        match self
+            .selected
+            .and_then(|selected| self.page.links.get(selected))
+        {
+            Some(link) => match &link.target {
+                paint::Target::Url { url, .. } => url.clone(),
+                paint::Target::Control(node) => self.describe_control(*node),
+            },
             None => self.url.to_string(),
         }
     }
@@ -354,6 +371,8 @@ impl Tab {
         self.grid = Grid::new(&self.page);
         self.rows = self.grid.lines().len();
         self.scroll = self.scroll.min(self.max_scroll());
+        // A change to a form control can show or hide links.
+        self.selected = self.selected.filter(|&link| link < self.page.links.len());
         // The text may have wrapped differently: find the matches again.
         if let Some(search) = &mut self.search {
             search.matches = search::find(&self.grid, self.rows, &search.query);
@@ -484,8 +503,11 @@ impl Tab {
         Outcome::Done
     }
 
-    /// Enter: follows the selected link.
+    /// Enter: follows the selected link, or uses the selected form control.
     pub(crate) fn follow_selected(&mut self) -> Outcome {
+        if let Some(node) = self.selected_control() {
+            return self.use_control(node);
+        }
         let target = match self.selected_link() {
             Ok(target) => target,
             Err(message) => return Outcome::Message(message),
@@ -533,7 +555,9 @@ impl Tab {
         let Some(selected) = self.selected else {
             return Err("Press Tab to select a link".to_string());
         };
-        let address = &self.page.links[selected].url;
+        let Some(address) = self.page.links.get(selected).and_then(|link| link.url()) else {
+            return Err("That is a form field, not a link".to_string());
+        };
         Url::parse(address).map_err(|_| format!("Not a valid address: {address}"))
     }
 

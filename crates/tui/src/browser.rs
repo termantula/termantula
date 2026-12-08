@@ -12,6 +12,7 @@ use unicode_width::{UnicodeWidthChar, UnicodeWidthStr};
 use crate::colors::Background;
 use crate::hints::{Hints, Typed};
 use crate::history::Direction;
+use crate::menu::{Menu, MenuResult};
 use crate::prompt::{Prompt, PromptResult};
 use crate::tab::{LoadKind, Outcome, Request, Tab};
 
@@ -56,6 +57,8 @@ struct BottomPrompt {
 /// What a bottom-row prompt is for.
 #[derive(Debug, Clone, Copy, PartialEq, Eq)]
 enum Purpose {
+    /// Editing a text field: set it to the text typed.
+    Edit { node: engine::NodeId },
     /// The URL bar: load the address typed, in this tab or a new one.
     Open { new_tab: bool },
     /// `/`: find the text typed on the page.
@@ -75,6 +78,8 @@ pub(crate) struct Browser {
     prompt: Option<BottomPrompt>,
     /// The link hints, while they are on screen (after `f` or `F`).
     hints: Option<Hints>,
+    /// A `<select>`'s menu, while it is open.
+    menu: Option<Menu>,
     /// Whether `g` was pressed, waiting for the key after it (`gg`, `gt`).
     pending_g: bool,
     /// Whether the terminal is dark or light, which page colours are
@@ -102,6 +107,7 @@ impl Browser {
             active: 0,
             prompt: None,
             hints: None,
+            menu: None,
             pending_g: false,
             background,
             message: None,
@@ -153,6 +159,17 @@ impl Browser {
         }
         if self.hints.is_some() {
             return self.hint_key(key);
+        }
+        if let Some(menu) = &mut self.menu {
+            match menu.handle_key(key) {
+                MenuResult::Open => {}
+                MenuResult::Cancelled => self.menu = None,
+                MenuResult::Chosen { select, option } => {
+                    self.menu = None;
+                    self.tab().choose_option(select, option);
+                }
+            }
+            return Action::Continue;
         }
         let control = key.modifiers.contains(KeyModifiers::CONTROL);
         let shift = key.modifiers.contains(KeyModifiers::SHIFT);
@@ -253,6 +270,10 @@ impl Browser {
                 let purpose = bar.purpose;
                 self.prompt = None;
                 match purpose {
+                    Purpose::Edit { node } => {
+                        self.tab().set_value(node, &text);
+                        Action::Continue
+                    }
                     Purpose::Open { .. } if text.trim().is_empty() => Action::Continue,
                     Purpose::Open { new_tab } => Action::Load(Request {
                         address: engine::address_from_input(&text),
@@ -382,6 +403,26 @@ impl Browser {
                 Action::Continue
             }
             Outcome::Load(request) => Action::Load(request),
+            Outcome::Edit(edit) => {
+                let prompt = if edit.secret {
+                    Prompt::secret(&edit.label, edit.text)
+                } else {
+                    Prompt::new(&edit.label, edit.text)
+                };
+                self.prompt = Some(BottomPrompt {
+                    prompt,
+                    purpose: Purpose::Edit { node: edit.node },
+                });
+                Action::Continue
+            }
+            Outcome::Choose(choice) => {
+                if choice.options.is_empty() {
+                    self.message = Some("This menu has no options".to_string());
+                } else {
+                    self.menu = Some(Menu::new(choice));
+                }
+                Action::Continue
+            }
         }
     }
 
@@ -410,6 +451,9 @@ impl Browser {
         if let Some(hints) = &self.hints {
             draw_hints(frame, page_area, hints);
         }
+        if let Some(menu) = &self.menu {
+            menu.draw(frame, page_area);
+        }
         if let Some(bar) = &self.prompt {
             bar.prompt.draw(frame, status_area);
             return;
@@ -419,6 +463,9 @@ impl Browser {
         // address, or else the page's.
         let left = match (&self.message, &self.hints) {
             (Some(message), _) => message.clone(),
+            (None, _) if self.menu.is_some() => {
+                "↑ ↓ and Enter to choose, Esc to cancel".to_string()
+            }
             (None, Some(hints)) if hints.new_tab => {
                 format!("Open link in new tab: {}", hints.typed)
             }
@@ -1426,5 +1473,141 @@ mod tests {
         let mut viewer = Browser::new(lines_page(2), 100, 5, Background::Dark);
         press(&mut viewer, KeyCode::Tab);
         assert!(screen(&viewer)[4].contains("No links"));
+    }
+
+    // Form controls.
+
+    #[test]
+    fn enter_on_a_text_field_edits_it_in_the_prompt() {
+        let mut viewer = viewer("<input name=q value=hi size=6> <a href=/x>x</a>");
+        press(&mut viewer, KeyCode::Tab);
+        assert!(screen(&viewer)[4].starts_with(" q: Enter to edit"));
+        press(&mut viewer, KeyCode::Enter);
+        assert_eq!(screen(&viewer)[4], "q: hi");
+        type_text(&mut viewer, " there");
+        press(&mut viewer, KeyCode::Enter);
+        assert_eq!(screen(&viewer)[0], "[hi the] [1]x", "cut to the field");
+
+        // Esc leaves the value as it was.
+        press(&mut viewer, KeyCode::Enter);
+        press(&mut viewer, KeyCode::Backspace);
+        press(&mut viewer, KeyCode::Esc);
+        assert_eq!(screen(&viewer)[0], "[hi the] [1]x");
+    }
+
+    #[test]
+    fn passwords_are_hidden_while_typed() {
+        let mut viewer = viewer("<input type=password>");
+        press(&mut viewer, KeyCode::Tab);
+        press(&mut viewer, KeyCode::Enter);
+        type_text(&mut viewer, "abc");
+        assert_eq!(screen(&viewer)[4], "Password: ***");
+        press(&mut viewer, KeyCode::Enter);
+        assert!(screen(&viewer)[0].starts_with("[***"));
+    }
+
+    #[test]
+    fn read_only_and_disabled_fields_cannot_be_edited() {
+        let mut viewer = viewer("<input readonly value=fixed><input disabled>");
+        press(&mut viewer, KeyCode::Tab);
+        press(&mut viewer, KeyCode::Enter);
+        assert!(screen(&viewer)[4].contains("This field is read-only"));
+        press(&mut viewer, KeyCode::Tab);
+        assert_eq!(
+            viewer.tabs[viewer.active].selected,
+            Some(0),
+            "a disabled field can't be selected"
+        );
+    }
+
+    #[test]
+    fn enter_toggles_checkboxes_and_chooses_radio_buttons() {
+        let mut viewer = viewer(
+            "<input type=checkbox> <input type=radio name=r checked> <input type=radio name=r>",
+        );
+        assert_eq!(screen(&viewer)[0], "[ ] (*) ( )");
+        press(&mut viewer, KeyCode::Tab);
+        press(&mut viewer, KeyCode::Enter);
+        assert_eq!(screen(&viewer)[0], "[x] (*) ( )");
+        press(&mut viewer, KeyCode::Enter);
+        assert_eq!(screen(&viewer)[0], "[ ] (*) ( )");
+        press(&mut viewer, KeyCode::Tab);
+        press(&mut viewer, KeyCode::Tab);
+        press(&mut viewer, KeyCode::Enter);
+        assert_eq!(screen(&viewer)[0], "[ ] ( ) (*)");
+    }
+
+    #[test]
+    fn enter_on_a_select_opens_a_menu_of_its_options() {
+        let mut viewer = Browser::new(
+            Page::from_html(
+                "<select><option>One<option disabled>Two<option>Three</select>",
+                url(),
+                engine::Viewport::default(),
+            ),
+            40,
+            8,
+            Background::Dark,
+        );
+        press(&mut viewer, KeyCode::Tab);
+        press(&mut viewer, KeyCode::Enter);
+        assert_eq!(
+            screen(&viewer)[..6],
+            [
+                "[One   ▾]",
+                "┌───────┐",
+                "│  One  │",
+                "│  Two  │",
+                "│  Three│",
+                "└───────┘",
+            ]
+        );
+        assert!(screen(&viewer)[7].contains("Enter to choose"));
+        // Down skips the option that can't be chosen.
+        press(&mut viewer, KeyCode::Down);
+        press(&mut viewer, KeyCode::Enter);
+        assert_eq!(screen(&viewer)[..2], ["[Three ▾]", ""]);
+
+        // Esc closes the menu without choosing.
+        press(&mut viewer, KeyCode::Enter);
+        press(&mut viewer, KeyCode::Up);
+        press(&mut viewer, KeyCode::Esc);
+        assert_eq!(screen(&viewer)[..2], ["[Three ▾]", ""]);
+    }
+
+    #[test]
+    fn hints_label_form_controls_too() {
+        let mut viewer = viewer("<a href=/one>one</a> <input type=checkbox>");
+        press(&mut viewer, KeyCode::Char('f'));
+        assert_eq!(screen(&viewer)[0], "S1]one A ]");
+        press(&mut viewer, KeyCode::Char('a'));
+        assert_eq!(screen(&viewer)[0], "[1]one [x]");
+    }
+
+    #[test]
+    fn buttons_reset_or_say_what_they_cannot_do() {
+        let mut viewer = viewer(
+            "<form><input value=a size=3><input type=reset><input type=submit name=go value=Send>\
+             <button type=button>JS</button></form>",
+        );
+        press(&mut viewer, KeyCode::Tab);
+        press(&mut viewer, KeyCode::Enter);
+        type_text(&mut viewer, "bc");
+        press(&mut viewer, KeyCode::Enter);
+        assert!(screen(&viewer)[0].starts_with("[abc]"));
+        press(&mut viewer, KeyCode::Tab);
+        assert!(screen(&viewer)[4].contains("Reset: resets the form"));
+        press(&mut viewer, KeyCode::Enter);
+        assert!(screen(&viewer)[0].starts_with("[a  ]"));
+
+        press(&mut viewer, KeyCode::Tab);
+        assert!(screen(&viewer)[4].contains("Send: sends the form"));
+        press(&mut viewer, KeyCode::Enter);
+        assert!(screen(&viewer)[4].contains("Sending forms is not supported yet"));
+        press(&mut viewer, KeyCode::Tab);
+        press(&mut viewer, KeyCode::Enter);
+        assert!(screen(&viewer)[4].contains("needs JavaScript"));
+        press(&mut viewer, KeyCode::Char('T'));
+        assert!(screen(&viewer)[4].contains("That is a form field, not a link"));
     }
 }
