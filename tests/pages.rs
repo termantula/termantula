@@ -14,7 +14,8 @@
 //! `tests/pages/real/snapshots/`.
 //!
 //! A page with a `<!-- termantula-fixture js=on -->` comment runs its
-//! scripts, as with `--js on`; others don't.
+//! scripts, as with `--js on`, and its timers for a second (without
+//! waiting), as `--dump` does; others don't.
 //!
 //! When the output changes on purpose, update the snapshots and review the
 //! diff: `cargo insta review` (from `cargo install cargo-insta`), or
@@ -70,7 +71,9 @@ fn check_page(page: &Path, base: Url, snapshot_dir: &str) {
         scripting: html.contains("<!-- termantula-fixture js=on -->"),
         ..engine::viewport_for_cells(WIDTH, 24)
     };
-    let loaded = Page::from_html(&html, base, viewport);
+    let mut loaded = Page::from_html(&html, base, viewport);
+    // As `--dump` does.
+    loaded.settle(std::time::Duration::from_secs(1));
     assert!(
         loaded
             .console

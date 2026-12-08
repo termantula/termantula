@@ -183,8 +183,8 @@ and loads the page again. Choices are kept in `javascript.txt` in the user
 data folder, next to `cookies.json`. `--js on` makes it on for sites with no
 choice. A dump uses neither the file nor the key: it runs scripts with
 `--js on` or `--dump-console` (unless `--js off`). Scripts run as the page
-loads; then the page hears `DOMContentLoaded` and `load`, and later the
-clicks you make (Enter or a link hint on a link or form control). A click a
+loads; then the page hears `DOMContentLoaded` and `load`, its timers run,
+and it hears the clicks you make (Enter or a link hint on a link or form control). A click a
 listener cancels (`preventDefault`) isn't followed. Listeners for a click
 may run for 100 ms, and are stopped past that. Where scripts run,
 `<noscript>` is hidden, and the status bar says `JS`.
@@ -204,7 +204,8 @@ What scripts can use of the DOM:
 | Events | partial | `addEventListener` (with `capture`, `once`, `passive`, and objects with `handleEvent`), `removeEventListener`, `dispatchEvent`, on nodes and `window`: events capture down to their target and bubble back up (`document`, then `window`), and `stopPropagation`, `stopImmediatePropagation` and `preventDefault` work. `Event`, `CustomEvent`, `UIEvent` and `MouseEvent` can be made with `new`. A listener that throws is reported on the console, and the others still run. |
 | Event handlers | partial | `onclick`, `onload`, `oninput` and the like, as properties and as attributes (`<button onclick="...">`, `<body onload="...">` for the window's); returning `false` cancels the event. |
 | Events from the browser | partial | `DOMContentLoaded` and then `load` after the scripts run; `click` (a trusted `MouseEvent`) when you use a link or form control; `element.click()`. Not yet: keys, focus, `input`, `change`, `submit`. `javascript:` links do nothing but their click. |
-| `innerHTML`, `setTimeout`, `fetch`, `location`, `document.cookie`, form fields' `value` and `checked` | ignored | Not yet. |
+| Timers | supported | `setTimeout`, `setInterval` (with arguments, or code as a string), `clearTimeout`, `clearInterval`, `requestAnimationFrame` (60 frames a second), `cancelAnimationFrame`, `performance.now()`. As in browsers, timers set by timers nested more than 5 deep, and intervals, wait at least 4 ms, and a timer set by a timer waits for the next turn. In the viewer, timers run on time in the tab on screen, and at most once a second in other tabs; pages in the history are paused. A dump runs the page's timers due in its first second, at once, without waiting. Due timers may run for 100 ms in all; one that runs longer is stopped and cleared. |
+| `innerHTML`, `fetch`, `location`, `document.cookie`, form fields' `value` and `checked` | ignored | Not yet. |
 
 ## Networking
 

@@ -155,9 +155,10 @@ fn a_listener_that_throws_does_not_stop_the_others() {
          p.dispatchEvent(new Event('a'));
          console.log('and so does the script');",
     );
+    // Reported at once, as browsers do.
     assert_eq!(
         lines,
-        ["still runs", "and so does the script", "!TypeError: oops"]
+        ["!TypeError: oops", "still runs", "and so does the script"]
     );
 }
 

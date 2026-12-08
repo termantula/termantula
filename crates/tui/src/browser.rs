@@ -1,5 +1,7 @@
 //! The browser: its tabs, the tab bar and status bar, and what keys do.
 
+use std::time::Duration;
+
 use engine::{JsSettings, Page};
 use ratatui::Frame;
 use ratatui::crossterm::event::{KeyCode, KeyEvent, KeyModifiers};
@@ -314,6 +316,25 @@ impl Browser {
     /// Which sites' scripts run, for the page loads the browser asks for.
     pub(crate) fn js(&self) -> &JsSettings {
         &self.js
+    }
+
+    /// How long until a tab's page has timers to run: `None` if none has.
+    /// Then call [`Browser::run_timers`].
+    pub(crate) fn next_timer(&mut self) -> Option<Duration> {
+        let active = self.active;
+        self.tabs
+            .iter_mut()
+            .enumerate()
+            .filter_map(|(index, tab)| tab.next_timer(index == active))
+            .min()
+    }
+
+    /// Runs the timers that are due in every tab's page.
+    pub(crate) fn run_timers(&mut self) {
+        let active = self.active;
+        for (index, tab) in self.tabs.iter_mut().enumerate() {
+            tab.run_timers(index == active);
+        }
     }
 
     /// Sets the status bar message, until the next key press.
@@ -2064,6 +2085,41 @@ mod tests {
             5,
             Background::Dark,
         )
+    }
+
+    #[test]
+    fn timers_change_the_page_on_screen() {
+        let mut viewer = scripted_viewer(
+            "<p id=clock>Starting</p>\
+             <script>\
+               let ticks = 0;\
+               setInterval(() => document.getElementById('clock').textContent = 'Tick ' + ++ticks, 50);\
+             </script>",
+        );
+        assert_eq!(screen(&viewer)[0], "Starting");
+        let wait = viewer.next_timer().expect("a timer");
+        assert!(wait <= Duration::from_millis(50));
+        std::thread::sleep(wait);
+        viewer.run_timers();
+        assert_eq!(screen(&viewer)[0], "Tick 1");
+    }
+
+    #[test]
+    fn background_tabs_run_timers_once_a_second() {
+        let viewport = engine::Viewport {
+            scripting: true,
+            ..engine::Viewport::default()
+        };
+        let page = Page::from_html("<script>setTimeout(() => {}, 0)</script>", url(), viewport);
+        let (mut tab, _) = Tab::new(1, page, 100, 4, viewport, false);
+        assert_eq!(tab.next_timer(true), Some(Duration::ZERO));
+        let wait = tab.next_timer(false).expect("a timer");
+        assert!(wait > Duration::from_millis(900), "{wait:?}");
+        // Not run until then.
+        tab.run_timers(false);
+        assert_eq!(tab.next_timer(true), Some(Duration::ZERO));
+        tab.run_timers(true);
+        assert_eq!(tab.next_timer(true), None);
     }
 
     #[test]

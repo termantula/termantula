@@ -1,6 +1,8 @@
 //! A tab: one page on screen, how it is scrolled, the selected link, and
 //! the tab's history.
 
+use std::time::{Duration, Instant};
+
 use engine::{NodeId, Page};
 use paint::{DisplayList, Grid};
 use ratatui::Frame;
@@ -135,7 +137,14 @@ pub(crate) struct Tab {
     /// The images in `page`: each at a size, and its top-left corner's row
     /// and column.
     image_places: Vec<(Key, usize, usize)>,
+    /// When the page's timers last ran, to run a background tab's no more
+    /// than once a second.
+    timers_ran: Instant,
 }
+
+/// How often the timers of a page in a tab you aren't looking at may run.
+/// Browsers slow such tabs down the same way, to save work.
+const BACKGROUND_TIMERS: Duration = Duration::from_secs(1);
 
 impl Tab {
     /// A tab named `id` showing `content`, painted `width` cells wide with
@@ -171,6 +180,7 @@ impl Tab {
             viewport,
             images_shown,
             waiting_images: Vec::new(),
+            timers_ran: Instant::now(),
             image_places: Vec::new(),
         };
         tab.wait_for_images();
@@ -723,13 +733,44 @@ impl Tab {
     fn click(&mut self, node: NodeId) -> bool {
         let clicked = self.content.click(node);
         if clicked.changed {
-            let selected = self.selected.and_then(|link| self.link_node(link));
-            self.rerender();
-            self.selected = selected.and_then(|selected| {
-                (0..self.page.links.len()).find(|&link| self.link_node(link) == Some(selected))
-            });
+            self.redraw_changed_page();
         }
         clicked.go_on
+    }
+
+    /// Draws the page again after its scripts changed it, keeping the same
+    /// link selected, wherever it is now.
+    fn redraw_changed_page(&mut self) {
+        let selected = self.selected.and_then(|link| self.link_node(link));
+        self.rerender();
+        self.selected = selected.and_then(|selected| {
+            (0..self.page.links.len()).find(|&link| self.link_node(link) == Some(selected))
+        });
+    }
+
+    /// How long until the page has timers to run (see
+    /// [`Tab::run_timers`]): `None` if it has none. If the tab isn't the
+    /// one on screen (`shown`), at most once a second.
+    pub(crate) fn next_timer(&mut self, shown: bool) -> Option<Duration> {
+        let wait = self.content.next_timer()?;
+        if shown {
+            return Some(wait);
+        }
+        let throttled =
+            (self.timers_ran + BACKGROUND_TIMERS).saturating_duration_since(Instant::now());
+        Some(wait.max(throttled))
+    }
+
+    /// Runs the page's timers that are due, if it's their time (see
+    /// [`Tab::next_timer`]), and draws the page again if they changed it.
+    pub(crate) fn run_timers(&mut self, shown: bool) {
+        if self.next_timer(shown) != Some(Duration::ZERO) {
+            return;
+        }
+        self.timers_ran = Instant::now();
+        if self.content.run_timers() {
+            self.redraw_changed_page();
+        }
     }
 
     /// Selects link `link` (an index in the page's links), without

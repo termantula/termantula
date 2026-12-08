@@ -37,6 +37,12 @@
   link.setAttribute('href', '/elsewhere');
   link.append('A link made by a script');
   document.body.append(link);
+  // Timers run too, here as the page settles.
+  setTimeout(() => {
+    const later = document.createElement('p');
+    later.textContent = 'Added by a timer, half a second later.';
+    document.body.append(later);
+  }, 500);
   // Runs once every script has: after the link above.
   document.addEventListener('DOMContentLoaded', () => {
     const note = document.createElement('p');

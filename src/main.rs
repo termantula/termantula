@@ -77,6 +77,9 @@ struct Args {
     js: Option<String>,
 }
 
+/// How long a dump lets the page's timers run for (on the page's clock).
+const DUMP_SETTLE_TIME: std::time::Duration = std::time::Duration::from_secs(1);
+
 fn main() -> anyhow::Result<()> {
     let args = Args::parse();
 
@@ -156,8 +159,11 @@ fn main() -> anyhow::Result<()> {
     // wherever it runs: scripts run if --js says so, or for --dump-console.
     let client = engine::Client::new()?;
     let js = engine::JsSettings::new(js_default.unwrap_or(args.dump_console));
-    let page = engine::load(&client, &address, &engine::Initiator::User, viewport, &js)
+    let mut page = engine::load(&client, &address, &engine::Initiator::User, viewport, &js)
         .with_context(|| format!("could not load {address}"))?;
+    // Show the page as it is a second after it loads, once its timers have
+    // done their work, but without waiting that second.
+    page.settle(DUMP_SETTLE_TIME);
 
     for warning in &page.warnings {
         eprintln!("warning: {warning}");

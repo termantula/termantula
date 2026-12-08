@@ -11,6 +11,7 @@ mod loader;
 
 use std::sync::atomic::{AtomicUsize, Ordering};
 use std::thread;
+use std::time::Duration;
 
 use dom::Document;
 use net::FetchError;
@@ -344,6 +345,48 @@ impl Page {
         let go_on = engine.click(node, &mut self.document);
         let changed = self.after_scripts();
         Clicked { go_on, changed }
+    }
+
+    /// How long until the page's next timer (`setTimeout`...) or animation
+    /// frame is due: zero if one is due now, `None` if none is waiting or
+    /// its scripts don't run. Then call [`Page::run_timers`].
+    pub fn next_timer(&mut self) -> Option<Duration> {
+        self.scripts.as_mut()?.next_timer()
+    }
+
+    /// Runs the page's timers and animation frame callbacks that are due,
+    /// and restyles the page if they changed it. Returns whether they did.
+    pub fn run_timers(&mut self) -> bool {
+        let Some(engine) = &mut self.scripts else {
+            return false;
+        };
+        engine.run_timers(&mut self.document);
+        self.after_scripts()
+    }
+
+    /// Runs what the page's timers would do in the next `time`, without
+    /// waiting for it: the page's clock is moved on to each timer as it
+    /// comes due. For a dump, which shows the page once, as it is after
+    /// its timers have shown what they are going to.
+    pub fn settle(&mut self, time: Duration) {
+        let Some(engine) = &mut self.scripts else {
+            return;
+        };
+        let mut skipped = Duration::ZERO;
+        // An interval every 4 ms for a second is 250 runs; more than this
+        // is a page that never settles.
+        for _ in 0..1000 {
+            let Some(wait) = engine.next_timer() else {
+                break;
+            };
+            skipped += wait;
+            if skipped > time {
+                break;
+            }
+            engine.skip(wait);
+            engine.run_timers(&mut self.document);
+        }
+        self.after_scripts();
     }
 
     /// Keeps what scripts wrote to the console, and restyles the page if
@@ -1072,6 +1115,29 @@ mod tests {
                 changed: false
             }
         );
+    }
+
+    #[test]
+    fn timers_change_the_page() {
+        let html = "<p id=status>Waiting</p>\
+                    <script>\
+                      const status = document.getElementById('status');\
+                      setTimeout(() => status.textContent = 'One second on', 1000);\
+                      setTimeout(() => status.textContent = 'Ten seconds on', 10000);\
+                    </script>";
+        let mut page = Page::from_html(html, url("https://example.com/"), scripted());
+        let wait = page.next_timer().expect("a timer");
+        assert!(wait <= Duration::from_secs(1) && wait > Duration::from_millis(900));
+        // Nothing is due yet.
+        assert!(!page.run_timers());
+        page.settle(Duration::from_secs(2));
+        assert!(page.paint(80).dump().contains("One second on"));
+        page.settle(Duration::from_secs(10));
+        assert!(page.paint(80).dump().contains("Ten seconds on"));
+        assert_eq!(page.next_timer(), None);
+
+        let mut page = Page::from_html(html, url("https://example.com/"), Viewport::default());
+        assert_eq!(page.next_timer(), None);
     }
 
     #[test]

@@ -186,15 +186,29 @@ fn event_loop(
         // Drawing asks for the images on screen to be encoded.
         workers.start(browser.take_image_jobs());
 
-        // Wait for the next key press, resize, finished load and so on.
-        let Ok(event) = events.recv() else {
-            // Everything that sends events has stopped: nothing more can
-            // happen.
-            return Ok(());
+        // Wait for the next key press, resize, finished load and so on, or
+        // until a page's timer is due.
+        // If everything that sends events has stopped, nothing more can
+        // happen.
+        let event = match browser.next_timer() {
+            Some(wait) => match events.recv_timeout(wait) {
+                Ok(event) => Some(event),
+                Err(mpsc::RecvTimeoutError::Timeout) => None,
+                Err(mpsc::RecvTimeoutError::Disconnected) => return Ok(()),
+            },
+            None => match events.recv() {
+                Ok(event) => Some(event),
+                Err(_) => return Ok(()),
+            },
         };
-        if let Flow::Quit = handle(event, terminal, &mut browser, loader)? {
+        if let Some(event) = event
+            && let Flow::Quit = handle(event, terminal, &mut browser, loader)?
+        {
             return Ok(());
         }
+        // Timers that are due run whatever woke the loop, so a busy stream
+        // of events doesn't hold them up.
+        browser.run_timers();
         // Then everything else that has arrived (such as a page's images,
         // which often come together), before drawing again.
         while let Ok(event) = events.try_recv() {

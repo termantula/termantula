@@ -41,6 +41,9 @@ const EVENT_TIME_LIMIT: Duration = Duration::from_millis(100);
 /// handler is added later.
 const REJECTION_MARK: &str = "__termantula_rejection";
 
+/// The timers: `setTimeout` and the like (see timers.js).
+const TIMERS_JS: &str = include_str!("timers.js");
+
 /// How many messages a page's console keeps; older ones are dropped.
 const MAX_MESSAGES: usize = 1000;
 
@@ -110,6 +113,7 @@ pub enum ScriptError {
 }
 
 /// What [`Scripts::run_lent`] runs.
+#[derive(Debug, Clone, Copy)]
 enum Work<'a> {
     /// A script, with where it came from.
     Script { source: &'a str, name: &'a str },
@@ -117,6 +121,22 @@ enum Work<'a> {
     Loaded,
     /// The listeners for a click on the node with this id.
     Click(u32),
+    /// The timers and animation frame callbacks that are due.
+    Timers,
+}
+
+/// The page's clock, which timers go by: the time since the page's
+/// scripts started, plus any time skipped (see [`Scripts::skip`]).
+struct Clock {
+    start: Instant,
+    skipped: Duration,
+}
+
+impl Clock {
+    /// The time on the clock.
+    fn now(&self) -> Duration {
+        self.start.elapsed() + self.skipped
+    }
 }
 
 /// A page's JavaScript: the global environment its scripts share, and what
@@ -138,6 +158,8 @@ pub struct Scripts {
     rejections: Arc<Mutex<Vec<(u64, String)>>>,
     /// The document while it is lent to scripts, for the DOM functions.
     shared: Arc<dom::Shared>,
+    /// The page's clock, for timers.
+    clock: Arc<Mutex<Clock>>,
 }
 
 impl Scripts {
@@ -187,9 +209,17 @@ impl Scripts {
         )));
         let context = Context::full(&runtime).map_err(setup)?;
         let console_messages = Arc::clone(&messages);
+        let error_messages = Arc::clone(&messages);
         let shared = Arc::new(dom::Shared::default());
-        context
-            .with(|ctx| {
+        let clock = Arc::new(Mutex::new(Clock {
+            start: Instant::now(),
+            skipped: Duration::ZERO,
+        }));
+        let timer_clock = Arc::clone(&clock);
+        context.with(|ctx| {
+            // Set up in a closure, so `?` stops at its end, where an
+            // exception can be described.
+            let installed = (|| {
                 let send = Function::new(ctx.clone(), move |level: i32, text: String| {
                     let level = match level {
                         1 => Level::Warn,
@@ -201,16 +231,33 @@ impl Scripts {
                 ctx.globals().set("__termantula_console", send)?;
                 ctx.eval::<(), _>(PRELUDE)?;
                 dom::install(&ctx, &shared)?;
+                // For errors callbacks throw, which don't stop the script
+                // or event they ran for: written to the console at once.
+                let report = Function::new(ctx.clone(), move |error: Value| {
+                    let text = describe_value(error).to_string();
+                    let level = Level::Error;
+                    push(&error_messages, Message { level, text });
+                })?;
+                let native: Object = ctx.globals().get("__termantula_dom")?;
+                native.set("report", report)?;
                 // What the DOM script gives back is for the browser alone
                 // (see `internal`), so it is kept in the runtime, where
                 // pages can't reach it.
                 let internals: Object = ctx.eval(dom::DOM_JS)?;
+                let now = Function::new(ctx.clone(), move || -> f64 {
+                    lock(&timer_clock).now().as_secs_f64() * 1000.0
+                })?;
+                let timers: Function = ctx.eval(TIMERS_JS)?;
+                timers.call::<_, ()>((internals.clone(), now))?;
                 match ctx.store_userdata(internals) {
                     Ok(_) => Ok(()),
                     Err(_) => Err(rquickjs::Error::Unknown),
                 }
-            })
-            .map_err(setup)?;
+            })();
+            installed
+                .catch(&ctx)
+                .map_err(|error| ScriptError::Setup(describe(error).to_string()))
+        })?;
         Ok(Scripts {
             context,
             _runtime: runtime,
@@ -218,6 +265,7 @@ impl Scripts {
             messages,
             rejections,
             shared,
+            clock,
         })
     }
 
@@ -254,6 +302,34 @@ impl Scripts {
     pub fn click(&mut self, node: NodeId, document: &mut Document) -> bool {
         let work = Work::Click(dom::index(node));
         self.lend(document, work, EVENT_TIME_LIMIT).unwrap_or(true)
+    }
+
+    /// How long until the next timer (`setTimeout`, `setInterval`) or
+    /// animation frame is due: zero if one is due now, `None` if none is
+    /// waiting.
+    pub fn next_timer(&mut self) -> Option<Duration> {
+        *lock(&self.deadline) = Instant::now() + EVENT_TIME_LIMIT;
+        let due: Option<f64> = self
+            .context
+            .with(|ctx| internal(&ctx, "nextDue", ()).ok())
+            .flatten();
+        let due = due.filter(|due| due.is_finite())?;
+        let now = lock(&self.clock).now().as_secs_f64() * 1000.0;
+        Some(Duration::from_secs_f64((due - now).max(0.0) / 1000.0))
+    }
+
+    /// Runs the timers that are due, and the animation frame callbacks if
+    /// a frame is due, on `document`. Their errors are written to the
+    /// console. Together they may run for 100 ms; one that runs longer is
+    /// stopped, and its timer cleared.
+    pub fn run_timers(&mut self, document: &mut Document) {
+        let _ = self.lend(document, Work::Timers, EVENT_TIME_LIMIT);
+    }
+
+    /// Moves the page's clock on by `time`, as if that much time had
+    /// passed, without waiting. Then more timers may be due.
+    pub fn skip(&mut self, time: Duration) {
+        lock(&self.clock).skipped += time;
     }
 
     /// Runs `work` with `document` lent to the DOM functions, then takes
@@ -295,6 +371,7 @@ impl Scripts {
                 }
                 Work::Loaded => internal::<Value>(&ctx, "loaded", ()).map(|_| true),
                 Work::Click(id) => internal::<bool>(&ctx, "click", (id,)),
+                Work::Timers => internal::<Value>(&ctx, "runDue", ()).map(|_| true),
             };
             let result = match outcome.catch(&ctx) {
                 Ok(go_on) => Ok(go_on),
@@ -302,6 +379,11 @@ impl Scripts {
                 Err(_) if Instant::now() > *lock(&deadline) => Err(ScriptError::TooSlow(limit)),
                 Err(error) => Err(describe(error)),
             };
+            if let (Err(ScriptError::TooSlow(_)), Work::Timers) = (&result, &work) {
+                // Clear the timer that was too slow, with time to do so.
+                *lock(&deadline) = Instant::now() + EVENT_TIME_LIMIT;
+                let _ = internal::<Value>(&ctx, "stopRunning", ());
+            }
             // Reported at once, before what the script left waiting runs.
             if let Err(error) = &result {
                 push(
@@ -312,7 +394,6 @@ impl Scripts {
                     },
                 );
             }
-            report_thrown(&ctx, &messages);
             // Then what it left waiting, such as promise callbacks. One
             // that throws is logged, and the rest still run.
             while let Err(failed) = ctx.drain_jobs() {
@@ -331,7 +412,6 @@ impl Scripts {
                     },
                 );
             }
-            report_thrown(&ctx, &messages);
             result
         });
         for (_, text) in std::mem::take(&mut *lock(&self.rejections)) {
@@ -372,24 +452,6 @@ fn internal<'js, R: rquickjs::FromJs<'js>>(
     };
     let function: Function = internals.get(name)?;
     function.call(args)
-}
-
-/// Writes to the console what event listeners threw, as browsers do: such
-/// an error doesn't stop the other listeners, or the script that sent the
-/// event.
-fn report_thrown(ctx: &Ctx<'_>, messages: &Mutex<Vec<Message>>) {
-    let Ok(thrown) = internal::<Vec<Value>>(ctx, "takeErrors", ()) else {
-        return;
-    };
-    for value in thrown {
-        push(
-            messages,
-            Message {
-                level: Level::Error,
-                text: describe_value(value).to_string(),
-            },
-        );
-    }
 }
 
 /// A caught error as one line, such as `TypeError: x is not a function`.

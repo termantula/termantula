@@ -19,6 +19,8 @@ Italic, as @media (scripting) matches.
 
 Added when the page had loaded.
 
+Added by a timer, half a second later.
+
 References
 
   1. https://example.com/elsewhere

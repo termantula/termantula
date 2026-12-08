@@ -108,8 +108,6 @@
     // Each target's `onclick`-style handlers set by scripts: a Map of
     // event type to a function or null.
     const handlerValues = new WeakMap();
-    // What listeners threw, for the browser to log (see `takeErrors`).
-    let thrown = [];
 
     const NONE = 0, CAPTURING_PHASE = 1, AT_TARGET = 2, BUBBLING_PHASE = 3;
 
@@ -338,7 +336,7 @@
                     callback.handleEvent(event);
                 }
             } catch (error) {
-                thrown.push(error);
+                native.report(error);
             }
             state.passive = false;
             if (state.stopNow) break;
@@ -393,7 +391,7 @@
         try {
             return new Function("event", code);
         } catch (error) {
-            thrown.push(error);
+            native.report(error);
             return null;
         }
     };
@@ -745,11 +743,9 @@
                 bubbles: true, cancelable: true, composed: true, detail: 1,
             })));
         },
-        // What listeners have thrown since the last time.
-        takeErrors() {
-            const errors = thrown;
-            thrown = [];
-            return errors;
+        // Writes an error a callback threw to the console.
+        report(error) {
+            native.report(error);
         },
     };
 })();

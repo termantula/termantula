@@ -55,11 +55,12 @@ JavaScript is off unless you turn it on for a site: press `J` in the
 viewer, and the page loads again with its scripts running (`JS` in the
 status bar says they ran). Your choices are saved in
 `javascript.txt`, next to the cookies, and `--js on` runs scripts on every
-other site too. Scripts run as the page loads, and their listeners hear
-your clicks; timers and `fetch` are not there yet, so many sites still work
-better without them.
+other site too. Scripts run as the page loads, their timers run, and their
+listeners hear your clicks; `fetch` and form events are not there yet, so
+many sites still work better without them.
 A dump runs scripts only with `--js on` (or `--dump-console`), whatever the
-file says.
+file says, and shows the page as its timers leave it a second after it
+loads (without waiting that second).
 
 Searches use [DuckDuckGo Lite](https://lite.duckduckgo.com/lite/). To
 use another search engine, give its search URL with `%s` where the query
