@@ -372,6 +372,29 @@ impl Tab {
         })
     }
 
+    /// The links on screen, for link hints: each link's index, and the row
+    /// on screen (from 0) and column where it first shows.
+    pub(crate) fn visible_links(&self) -> Vec<(usize, usize, usize)> {
+        let screen = self.scroll..self.scroll + self.height;
+        self.page
+            .links
+            .iter()
+            .enumerate()
+            .filter_map(|(index, link)| {
+                let span = link.spans.iter().find(|span| screen.contains(&span.row))?;
+                Some((index, span.row - self.scroll, span.start))
+            })
+            .collect()
+    }
+
+    /// Selects link `link` (an index in the page's links), without
+    /// scrolling.
+    pub(crate) fn select_link(&mut self, link: usize) {
+        if link < self.page.links.len() {
+            self.selected = Some(link);
+        }
+    }
+
     /// The selected link's address, or a message saying why there is none.
     pub(crate) fn selected_link(&self) -> Result<Url, String> {
         let Some(selected) = self.selected else {

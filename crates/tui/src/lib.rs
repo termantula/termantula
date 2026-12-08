@@ -5,6 +5,7 @@
 
 mod browser;
 mod colors;
+mod hints;
 mod history;
 mod prompt;
 mod tab;

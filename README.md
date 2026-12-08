@@ -42,6 +42,7 @@ In the viewer:
 | Home or `gg`, End or `G` | Jump to the top or bottom |
 | Tab / Shift-Tab | Select the next or previous link |
 | Enter | Follow the selected link |
+| `f` / `F` | Link hints: label the links on screen with letters (`s`, `a`, `d`, …, or two letters when there are many); type a label to follow its link (with `F`, in a new tab). Backspace takes back a letter, Esc cancels. |
 | `T` (or Shift-Enter, in terminals that report it) | Open the selected link in a new tab |
 | `H` or Backspace / `L` | Go back / forward (the last 10 pages stay in memory; older ones are loaded again) |
 | `o` / `O` | Open the URL bar, empty or holding the page's address. Type an address (`example.com`, a URL or a file path) and press Enter, or Esc to cancel. ←/→, Home/End (or Ctrl-A/Ctrl-E), Backspace, Delete and Ctrl-U edit it. |

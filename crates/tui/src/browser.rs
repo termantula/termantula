@@ -10,12 +10,13 @@ use ratatui::widgets::Paragraph;
 use unicode_width::{UnicodeWidthChar, UnicodeWidthStr};
 
 use crate::colors::Background;
+use crate::hints::{Hints, Typed};
 use crate::history::Direction;
 use crate::prompt::{Prompt, PromptResult};
 use crate::tab::{LoadKind, Outcome, Request, Tab};
 
 /// The keys, as shown in the status bar.
-const KEY_HELP: &str = "tab/enter links  o open  t tab  H/L back/fwd  q quit";
+const KEY_HELP: &str = "f/tab/enter links  o open  t tab  H/L back/fwd  q quit";
 
 /// The URL bar's label.
 const OPEN_LABEL: &str = "Open: ";
@@ -27,6 +28,12 @@ const BAR_STYLE: Style = Style::new().add_modifier(Modifier::REVERSED);
 /// How the tab on screen looks in the tab bar: unlike the others, not
 /// reversed, so it stands out.
 const ACTIVE_TAB_STYLE: Style = Style::new().add_modifier(Modifier::BOLD);
+
+/// How link hint labels look: dark on yellow, like a sticky note.
+const HINT_STYLE: Style = Style::new()
+    .fg(ratatui::style::Color::Black)
+    .bg(ratatui::style::Color::Yellow)
+    .add_modifier(Modifier::BOLD);
 
 /// What the event loop should do after a key press.
 #[derive(Debug, Clone, PartialEq, Eq)]
@@ -53,6 +60,8 @@ pub(crate) struct Browser {
     active: usize,
     /// The URL bar, while it is open. It takes the status bar's place.
     url_bar: Option<UrlBar>,
+    /// The link hints, while they are on screen (after `f` or `F`).
+    hints: Option<Hints>,
     /// Whether `g` was pressed, waiting for the key after it (`gg`, `gt`).
     pending_g: bool,
     /// Whether the terminal is dark or light, which page colours are
@@ -79,6 +88,7 @@ impl Browser {
             tabs: vec![tab],
             active: 0,
             url_bar: None,
+            hints: None,
             pending_g: false,
             background,
             message: None,
@@ -127,6 +137,9 @@ impl Browser {
         self.message = None;
         if self.url_bar.is_some() {
             return self.url_bar_key(key);
+        }
+        if self.hints.is_some() {
+            return self.hint_key(key);
         }
         let control = key.modifiers.contains(KeyModifiers::CONTROL);
         let shift = key.modifiers.contains(KeyModifiers::SHIFT);
@@ -196,6 +209,8 @@ impl Browser {
             }
             KeyCode::Char('t') => self.open_url_bar(String::new(), true),
             KeyCode::Char('x') => self.close_tab(),
+            KeyCode::Char('f') => self.show_hints(false),
+            KeyCode::Char('F') => self.show_hints(true),
             _ => Outcome::Done,
         };
         self.apply(outcome)
@@ -228,6 +243,47 @@ impl Browser {
                 })
             }
         }
+    }
+
+    /// `f` or `F`: labels the links on screen, to follow one (in a new tab
+    /// for `F`) by typing its label.
+    fn show_hints(&mut self, new_tab: bool) -> Outcome {
+        let links = self.tab().visible_links();
+        if links.is_empty() {
+            return Outcome::Message("No links on screen".to_string());
+        }
+        self.hints = Some(Hints::new(links, new_tab));
+        Outcome::Done
+    }
+
+    /// Handles a key while link hints are on screen.
+    fn hint_key(&mut self, key: KeyEvent) -> Action {
+        let Some(hints) = &mut self.hints else {
+            return Action::Continue;
+        };
+        let control = key.modifiers.contains(KeyModifiers::CONTROL);
+        match key.code {
+            KeyCode::Esc => self.hints = None,
+            KeyCode::Char('c') if control => self.hints = None,
+            KeyCode::Backspace => hints.backspace(),
+            KeyCode::Char(letter) if !control => {
+                if let Typed::Link(link) = hints.type_letter(letter) {
+                    let new_tab = hints.new_tab;
+                    self.hints = None;
+                    // Select the link and follow it as Enter would, so that
+                    // coming back selects it again.
+                    self.tab().select_link(link);
+                    let outcome = if new_tab {
+                        self.open_link_in_new_tab()
+                    } else {
+                        self.tab().follow_selected()
+                    };
+                    return self.apply(outcome);
+                }
+            }
+            _ => {}
+        }
+        Action::Continue
     }
 
     /// Opens the URL bar holding `text`, to load what is typed in this tab
@@ -317,6 +373,9 @@ impl Browser {
         }
         let tab = &self.tabs[self.active];
         tab.draw(frame, page_area, self.background);
+        if let Some(hints) = &self.hints {
+            draw_hints(frame, page_area, hints);
+        }
         if let Some(bar) = &self.url_bar {
             bar.prompt.draw(frame, status_area);
             return;
@@ -324,9 +383,13 @@ impl Browser {
 
         // The left of the status bar: a message, or else the selected link's
         // address, or else the page's.
-        let left = match &self.message {
-            Some(message) => message.clone(),
-            None => tab.status_address(),
+        let left = match (&self.message, &self.hints) {
+            (Some(message), _) => message.clone(),
+            (None, Some(hints)) if hints.new_tab => {
+                format!("Open link in new tab: {}", hints.typed)
+            }
+            (None, Some(hints)) => format!("Follow link: {}", hints.typed),
+            (None, None) => tab.status_address(),
         };
         // The key help goes when there isn't room for it and the address.
         let mut right = format!(" {}  {} ", tab.position(), KEY_HELP);
@@ -364,6 +427,27 @@ impl Browser {
             })
             .collect();
         frame.render_widget(Paragraph::new(Line::from(spans)).style(BAR_STYLE), area);
+    }
+}
+
+/// Draws the labels of the hints still showing over the page in `area`,
+/// each where its link starts.
+fn draw_hints(frame: &mut Frame, area: Rect, hints: &Hints) {
+    for hint in hints.showing() {
+        let (Ok(row), Ok(column)) = (u16::try_from(hint.row), u16::try_from(hint.column)) else {
+            continue;
+        };
+        if row >= area.height || column >= area.width {
+            continue;
+        }
+        let label_area = Rect {
+            x: area.x + column,
+            y: area.y + row,
+            width: (area.width - column).min(u16::try_from(hint.label.len()).unwrap_or(u16::MAX)),
+            height: 1,
+        };
+        let label = Span::styled(hint.label.to_uppercase(), HINT_STYLE);
+        frame.render_widget(Paragraph::new(Line::from(label)), label_area);
     }
 }
 
@@ -1066,6 +1150,79 @@ mod tests {
         // (That is 7 columns, padded to 8.)
         assert_eq!(fit(" 1 日本語 ", 8), " 1 日…  ");
         assert_eq!(fit(" 1 Title ", 0), "");
+    }
+
+    #[test]
+    fn f_labels_the_links_and_typing_a_label_follows_it() {
+        let mut viewer = viewer(LINKS);
+        press(&mut viewer, KeyCode::Char('f'));
+        // "Go [1]one or [2]two.": the labels cover the start of each link.
+        assert_eq!(screen(&viewer)[0], "Go S1]one or A2]two.");
+        assert!(screen(&viewer)[4].starts_with(" Follow link: "));
+        let buffer = draw(&viewer);
+        assert_eq!(
+            buffer[(3, 0)].style().bg,
+            Some(ratatui::style::Color::Yellow)
+        );
+
+        assert_eq!(
+            press(&mut viewer, KeyCode::Char('a')),
+            Action::Load(Request {
+                address: "https://example.com/two".to_string(),
+                kind: LoadKind::New
+            })
+        );
+        // The link is selected, so coming back to the page selects it again.
+        assert_eq!(viewer.tabs[viewer.active].selected, Some(1));
+        assert_eq!(screen(&viewer)[0], "Go [1]one or [2]two.", "labels gone");
+    }
+
+    #[test]
+    fn shift_f_follows_a_hint_in_a_new_tab() {
+        let mut viewer = viewer(LINKS);
+        press(&mut viewer, KeyCode::Char('F'));
+        assert!(screen(&viewer)[4].starts_with(" Open link in new tab: "));
+        assert_eq!(
+            press(&mut viewer, KeyCode::Char('S')),
+            Action::Load(Request {
+                address: "https://example.com/one".to_string(),
+                kind: LoadKind::NewTab
+            })
+        );
+    }
+
+    #[test]
+    fn esc_puts_the_hints_away_and_other_letters_are_ignored() {
+        let mut viewer = viewer(LINKS);
+        press(&mut viewer, KeyCode::Char('f'));
+        assert_eq!(press(&mut viewer, KeyCode::Char('q')), Action::Continue);
+        assert_eq!(press(&mut viewer, KeyCode::Esc), Action::Continue);
+        assert_eq!(screen(&viewer)[0], "Go [1]one or [2]two.");
+        assert_eq!(press(&mut viewer, KeyCode::Char('q')), Action::Quit);
+    }
+
+    #[test]
+    fn only_links_on_screen_get_hints() {
+        let html: String = (1..=20)
+            .map(|n| format!(r#"<div><a href="/{n}">Link {n}</a></div>"#))
+            .collect();
+        let mut viewer = viewer(&html);
+        press(&mut viewer, KeyCode::End);
+        press(&mut viewer, KeyCode::Char('f'));
+        // Links 17 to 20 are on screen: 4 one-letter labels.
+        assert_eq!(screen(&viewer)[0], "S17]Link 17");
+        assert_eq!(screen(&viewer)[3], "F20]Link 20");
+        assert_eq!(
+            press(&mut viewer, KeyCode::Char('d')),
+            Action::Load(Request {
+                address: "https://example.com/19".to_string(),
+                kind: LoadKind::New
+            })
+        );
+
+        let mut viewer = Browser::new(lines_page(2), 100, 5, Background::Dark);
+        press(&mut viewer, KeyCode::Char('f'));
+        assert!(screen(&viewer)[4].contains("No links on screen"));
     }
 
     #[test]
