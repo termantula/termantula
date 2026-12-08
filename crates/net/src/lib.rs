@@ -80,6 +80,49 @@ pub fn fetch(address: &str) -> Result<Document, FetchError> {
     }
 }
 
+/// Turns an address as a person types it into one [`fetch`] understands,
+/// as a browser's address bar does:
+///
+/// - a URL is kept as it is (`https://example.com`, `file:///tmp/a.html`),
+/// - so is the path of a file that exists (`tests/pages/basic.html`),
+/// - something that looks like a host name gets `https://` in front
+///   (`example.com/page` becomes `https://example.com/page`), or `http://`
+///   for `localhost`, which rarely has a certificate.
+///
+/// Anything else is returned trimmed but otherwise unchanged, and fetching
+/// it reports why it failed.
+pub fn address_from_input(input: &str) -> String {
+    let input = input.trim();
+    if let Ok(url) = Url::parse(input)
+        && url.scheme().len() > 1
+        && !is_host_and_port(input)
+    {
+        return input.to_string();
+    }
+    if Path::new(input).exists() {
+        return input.to_string();
+    }
+    let host = input.split(['/', ':', '?', '#']).next().unwrap_or_default();
+    if host.eq_ignore_ascii_case("localhost") {
+        return format!("http://{input}");
+    }
+    if !input.contains(char::is_whitespace) && host.contains('.') {
+        return format!("https://{input}");
+    }
+    input.to_string()
+}
+
+/// Whether `input` starts with a host and a port, like `localhost:8080` or
+/// `example.com:81/page`, which would otherwise parse as a URL whose
+/// scheme is `localhost` or `example.com`.
+fn is_host_and_port(input: &str) -> bool {
+    let Some((host, rest)) = input.split_once(':') else {
+        return false;
+    };
+    (host.eq_ignore_ascii_case("localhost") || host.contains('.'))
+        && rest.starts_with(|c: char| c.is_ascii_digit())
+}
+
 /// Fetches a document from a parsed URL, choosing how by its scheme.
 fn fetch_url(url: Url) -> Result<Document, FetchError> {
     let fragment = url.fragment().map(str::to_string);

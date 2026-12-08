@@ -50,8 +50,11 @@ fn main() -> anyhow::Result<()> {
     // Style the page for a standard 80x24 terminal, or as wide as --width
     // asks. (The viewer restyles it for the real terminal size.)
     let viewport = engine::viewport_for_cells(args.width, 24);
-    let page = engine::load(&args.address, viewport)
-        .with_context(|| format!("could not load {}", args.address))?;
+    // Like a browser's address bar, accept `example.com` for
+    // `https://example.com`.
+    let address = engine::address_from_input(&args.address);
+    let page =
+        engine::load(&address, viewport).with_context(|| format!("could not load {address}"))?;
 
     // Open the full-screen viewer, unless asked for a dump, or the output is
     // going to a file or another program (`termantula <url> | less`): then

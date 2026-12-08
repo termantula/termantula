@@ -10,6 +10,7 @@ use net::FetchError;
 use paint::DisplayList;
 use style::{StyleSource, Styles, Stylesheet};
 
+pub use net::address_from_input;
 pub use style::Viewport;
 use url::Url;
 

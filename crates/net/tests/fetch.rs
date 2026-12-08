@@ -192,3 +192,29 @@ fn http_error_status_is_an_error() {
         Err(FetchError::Status { status: 404, .. })
     ));
 }
+
+#[test]
+fn typed_addresses_are_made_into_urls() {
+    use termantula_net::address_from_input as address;
+    assert_eq!(address("https://example.com/a"), "https://example.com/a");
+    assert_eq!(address("  example.com "), "https://example.com");
+    assert_eq!(
+        address("en.wikipedia.org/wiki/Rust"),
+        "https://en.wikipedia.org/wiki/Rust"
+    );
+    assert_eq!(address("example.com:8443/x"), "https://example.com:8443/x");
+    assert_eq!(address("localhost:8080"), "http://localhost:8080");
+    assert_eq!(address("localhost"), "http://localhost");
+    assert_eq!(address("file:///tmp/page.html"), "file:///tmp/page.html");
+    assert_eq!(
+        address("mailto:someone@example.com"),
+        "mailto:someone@example.com"
+    );
+    // A file that exists is read as a file, even with a dot in its name.
+    let file = data_file("hello.html");
+    let path = file.to_str().expect("UTF-8 path");
+    assert_eq!(address(path), path);
+    // Anything else is left for `fetch` to report.
+    assert_eq!(address("no such thing"), "no such thing");
+    assert_eq!(address("nosuchfile"), "nosuchfile");
+}
