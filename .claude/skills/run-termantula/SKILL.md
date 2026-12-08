@@ -41,7 +41,7 @@ $D/driver.sh stop
 | command | what it does |
 |---|---|
 | `start <url-or-file> [columns] [rows] [flags...]` | Opens the viewer in a `columns`×`rows` pane (default 100×36) and waits until the page is on screen (the status bar's `tab/enter links`). Extra flags go to termantula, e.g. `--light-background`. If termantula exits, prints its error and fails at once. |
-| `keys <keys...>` | tmux key names: `j`, `k`, `Space`, `b`, `G`, `Home`, `End`, `Tab`, `BTab` (Shift-Tab), `Enter`, `BSpace` (back), `q`. |
+| `keys <keys...>` | tmux key names: `j`, `k`, `Space`, `b`, `G`, `Home`, `End`, `Tab`, `BTab` (Shift-Tab), `Enter`, `BSpace` or `H` (back), `L` (forward), `q`. |
 | `wait <text> [seconds]` | Waits until `text` is on screen (default 30 s). Use after `Enter` on a link to another page. |
 | `page-to <text> [max]` | Presses Space until `text` is on screen (default up to 100 pages). |
 | `text` | The screen as plain text. The last row is the status bar: a message, the selected link's address, or the page's, then `Top`/`Bot`/`All`/`NN%`. |
@@ -49,7 +49,7 @@ $D/driver.sh stop
 | `stop` | Quits and closes the tmux session. |
 
 Viewer keys: `j`/`k` or arrows scroll, `Space`/`b` page, `Home`/`End`/`G`,
-`Tab`/`Shift-Tab` select links, `Enter` follows, `Backspace` goes back,
+`Tab`/`Shift-Tab` select links, `Enter` follows, `H`/`Backspace` goes back, `L` forward,
 `q`/`Esc`/`Ctrl-C` quit.
 
 ## Direct invocation (headless)

@@ -41,7 +41,7 @@ In the viewer:
 | Home, End or `G` | Jump to the top or bottom |
 | Tab / Shift-Tab | Select the next or previous link |
 | Enter | Follow the selected link |
-| Backspace | Go back |
+| `H` or Backspace / `L` | Go back / forward (the last 10 pages stay in memory; older ones are loaded again) |
 | `q`, Esc or Ctrl-C | Quit |
 
 ## Tests

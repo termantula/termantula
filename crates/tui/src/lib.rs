@@ -3,8 +3,10 @@
 //! This is the only crate that touches the terminal. Everything before it in
 //! the pipeline also works headless (for example `termantula --dump`).
 
+mod browser;
 mod colors;
-mod viewer;
+mod history;
+mod tab;
 
 pub use colors::Background;
 
@@ -14,7 +16,7 @@ use std::io;
 use engine::Page;
 use ratatui::crossterm::event::{self, Event, KeyEventKind};
 
-use viewer::{Action, Viewer};
+use browser::{Action, Browser};
 
 /// Shows `page` in a full-screen browser until the user quits. Links the
 /// user follows are loaded and shown in the same view. Page colours are
@@ -38,33 +40,34 @@ fn event_loop(
     background: Background,
 ) -> io::Result<()> {
     let size = terminal.size()?;
-    let mut viewer = Viewer::new(page, size.width, size.height, background);
+    let mut browser = Browser::new(page, size.width, size.height, background);
 
     loop {
-        terminal.draw(|frame| viewer.draw(frame))?;
+        terminal.draw(|frame| browser.draw(frame))?;
 
         // Wait for the next key press, resize, mouse event and so on.
         match event::read()? {
             // Only react to presses. (Some terminals also report releases.)
-            Event::Key(key) if key.kind == KeyEventKind::Press => match viewer.handle_key(key) {
+            Event::Key(key) if key.kind == KeyEventKind::Press => match browser.handle_key(key) {
                 Action::Continue => {}
                 Action::Quit => return Ok(()),
-                Action::Open(url) => {
+                Action::Load(request) => {
                     // Show that something is happening while we fetch.
-                    viewer.set_message(format!("Loading {url} ..."));
-                    terminal.draw(|frame| viewer.draw(frame))?;
+                    let url = &request.url;
+                    browser.set_message(format!("Loading {url} ..."));
+                    terminal.draw(|frame| browser.draw(frame))?;
                     let size = terminal.size()?;
                     let viewport = engine::viewport_for_cells(
                         usize::from(size.width),
                         usize::from(size.height),
                     );
                     match engine::load(url.as_str(), viewport) {
-                        Ok(page) => viewer.open_page(page),
-                        Err(error) => viewer.set_message(error_message(&error)),
+                        Ok(page) => browser.loaded(request.kind, page),
+                        Err(error) => browser.set_message(error_message(&error)),
                     }
                 }
             },
-            Event::Resize(width, height) => viewer.resize(width, height),
+            Event::Resize(width, height) => browser.resize(width, height),
             _ => {}
         }
     }
