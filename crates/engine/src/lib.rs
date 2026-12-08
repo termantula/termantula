@@ -8,6 +8,9 @@
 mod form;
 mod loader;
 
+use std::sync::atomic::{AtomicUsize, Ordering};
+use std::thread;
+
 use dom::Document;
 use net::FetchError;
 use paint::DisplayList;
@@ -185,7 +188,7 @@ impl Page {
         html: &str,
         url: Url,
         viewport: Viewport,
-        fetch: impl Fn(&Url) -> Result<String, String>,
+        fetch: impl Fn(&Url) -> Result<String, String> + Sync,
     ) -> Page {
         let document = Document::parse(html);
         // Relative stylesheet links resolve like other links: against the
@@ -193,18 +196,37 @@ impl Page {
         let base = paint::document_base_url(&document, &url);
         let mut warnings = Vec::new();
 
+        // Work out which stylesheets to fetch, then fetch them all at once,
+        // rather than waiting for each before asking for the next.
+        let sources = style::style_sources(&document);
+        let links: Vec<Url> = sources
+            .iter()
+            .filter_map(|source| match source {
+                StyleSource::Link { href, .. } => base.join(href).ok(),
+                StyleSource::Inline { .. } => None,
+            })
+            .filter(|link| may_load(&url, link))
+            .collect();
+        let mut fetched = fetch_all(&links, &fetch).into_iter();
+
+        // Then use them in document order, as the cascade needs.
         let mut sheets = Vec::new();
-        for source in style::style_sources(&document) {
+        for source in sources {
             let (css, media) = match source {
                 StyleSource::Inline { css, media } => (css, media),
                 StyleSource::Link { href, media } => {
+                    // The same tests as above, in the same order, so a
+                    // link fetched there takes its result from `fetched`.
                     let result = match base.join(&href) {
                         Err(_) => Err("not a valid URL".to_string()),
                         Ok(link) if !may_load(&url, &link) => Err(format!(
                             "{} stylesheets are not allowed on this page",
                             link.scheme()
                         )),
-                        Ok(link) => fetch(&link),
+                        Ok(_) => fetched
+                            .next()
+                            .flatten()
+                            .unwrap_or_else(|| Err("not fetched".to_string())),
                     };
                     match result {
                         Ok(css) => (css, media),
@@ -282,6 +304,57 @@ fn error_chain(error: &dyn std::error::Error) -> String {
     message
 }
 
+/// How many stylesheets are fetched at once, at most. Browsers open up to
+/// six connections to a server at a time.
+const PARALLEL_FETCHES: usize = 6;
+
+/// Fetches every URL in `urls` with `fetch`, several at once, and returns
+/// the results in the same order as `urls`. A result is `None` only if a
+/// fetch panicked.
+fn fetch_all<T: Send>(urls: &[Url], fetch: &(impl Fn(&Url) -> T + Sync)) -> Vec<Option<T>> {
+    // The index of the next URL for a thread to take.
+    let next = AtomicUsize::new(0);
+    // Each thread fetches URLs until there are none left, and returns them
+    // with their places in `urls`.
+    let work = || {
+        let mut done = Vec::new();
+        loop {
+            let index = next.fetch_add(1, Ordering::Relaxed);
+            let Some(url) = urls.get(index) else {
+                return done;
+            };
+            done.push((index, fetch(url)));
+        }
+    };
+
+    let finished: Vec<(usize, T)> = thread::scope(|scope| {
+        // This thread works too, so one fewer is started. A thread that
+        // can't be started just leaves more for the others.
+        let helpers: Vec<_> = (1..PARALLEL_FETCHES.min(urls.len()))
+            .filter_map(|_| {
+                thread::Builder::new()
+                    .name("termantula-fetch".to_string())
+                    .spawn_scoped(scope, work)
+                    .ok()
+            })
+            .collect();
+        let mut results = work();
+        for helper in helpers {
+            // A helper that panicked loses its results, leaving their
+            // places empty.
+            if let Ok(done) = helper.join() {
+                results.extend(done);
+            }
+        }
+        results
+    });
+    let mut results: Vec<Option<T>> = urls.iter().map(|_| None).collect();
+    for (index, result) in finished {
+        results[index] = Some(result);
+    }
+    results
+}
+
 /// Whether a page at `page_url` may load a resource from `url`. A page from
 /// the web must not read files on this computer: only a local page may load
 /// local files.
@@ -356,16 +429,22 @@ mod tests {
         page_url: &str,
         sheets: &[(&str, &str)],
     ) -> (Page, Vec<String>) {
-        let requested = std::cell::RefCell::new(Vec::new());
+        let requested = std::sync::Mutex::new(Vec::new());
         let page = Page::new(html, url(page_url), Viewport::default(), |link| {
-            requested.borrow_mut().push(link.to_string());
+            requested
+                .lock()
+                .expect("not poisoned")
+                .push(link.to_string());
             sheets
                 .iter()
                 .find(|(address, _)| *address == link.as_str())
                 .map(|(_, css)| css.to_string())
                 .ok_or_else(|| "not found".to_string())
         });
-        (page, requested.into_inner())
+        // Stylesheets are fetched in parallel, so in no particular order.
+        let mut requested = requested.into_inner().expect("not poisoned");
+        requested.sort();
+        (page, requested)
     }
 
     #[test]
@@ -381,10 +460,70 @@ mod tests {
         );
         assert_eq!(
             requested,
-            ["https://example.com/dir/a.css", "https://example.com/b.css"]
+            ["https://example.com/b.css", "https://example.com/dir/a.css"]
         );
         assert_eq!(lines(&page, 80), ["   * x"], "b.css comes last, so it wins");
         assert!(page.warnings.is_empty());
+    }
+
+    #[test]
+    fn stylesheets_are_fetched_at_the_same_time() {
+        use std::sync::atomic::{AtomicUsize, Ordering};
+        use std::time::Duration;
+
+        let running = AtomicUsize::new(0);
+        let most = AtomicUsize::new(0);
+        let html: String = (0..10)
+            .map(|n| format!("<link rel=stylesheet href={n}.css>"))
+            .collect();
+        let page = Page::new(
+            &html,
+            url("https://example.com/"),
+            Viewport::default(),
+            |_| {
+                let now = running.fetch_add(1, Ordering::SeqCst) + 1;
+                most.fetch_max(now, Ordering::SeqCst);
+                std::thread::sleep(Duration::from_millis(50));
+                running.fetch_sub(1, Ordering::SeqCst);
+                Ok(String::new())
+            },
+        );
+        assert!(page.warnings.is_empty());
+        let most = most.into_inner();
+        assert!(most > 1, "only {most} at a time");
+        assert!(most <= PARALLEL_FETCHES, "{most} at a time");
+    }
+
+    #[test]
+    fn a_slow_stylesheet_keeps_its_place_in_the_cascade() {
+        use std::time::Duration;
+
+        // a.css arrives last but comes first, so b.css still wins.
+        let page = Page::new(
+            "<link rel=stylesheet href=a.css><link rel=stylesheet href=b.css><ul><p>x</p></ul>",
+            url("https://example.com/"),
+            Viewport::default(),
+            |link| {
+                if link.path() == "/a.css" {
+                    std::thread::sleep(Duration::from_millis(100));
+                    Ok("p { display: none }".to_string())
+                } else {
+                    Ok("p { display: list-item }".to_string())
+                }
+            },
+        );
+        assert_eq!(lines(&page, 80), ["   * x"]);
+    }
+
+    #[test]
+    fn fetch_all_keeps_the_order_of_its_urls() {
+        let urls: Vec<Url> = (0..20)
+            .map(|n| url(&format!("https://example.com/{n}")))
+            .collect();
+        let results = fetch_all(&urls, &|url: &Url| url.path().to_string());
+        let expected: Vec<Option<String>> = (0..20).map(|n| Some(format!("/{n}"))).collect();
+        assert_eq!(results, expected);
+        assert!(fetch_all(&[], &|url: &Url| url.to_string()).is_empty());
     }
 
     #[test]
