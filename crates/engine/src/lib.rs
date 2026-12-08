@@ -95,7 +95,7 @@ impl Page {
         let document = Document::parse(html);
         // Relative stylesheet links resolve like other links: against the
         // page's <base href>, if it has one.
-        let base = layout::document_base_url(&document, &url);
+        let base = paint::document_base_url(&document, &url);
         let mut warnings = Vec::new();
 
         let mut sheets = Vec::new();

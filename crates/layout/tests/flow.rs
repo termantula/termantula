@@ -263,6 +263,29 @@ fn list_markers_hang_before_the_first_line() {
 }
 
 #[test]
+fn links_holding_blocks_cover_their_text() {
+    let (_, layout) = lay_out("<a href=/story><h3>Headline</h3><p>Summary <b>text</b></p></a>");
+    let links: Vec<Vec<(&str, Option<usize>)>> = layout
+        .lines
+        .iter()
+        .map(|line| {
+            line.runs
+                .iter()
+                .map(|run| (run.text.as_str(), run.link))
+                .collect()
+        })
+        .collect();
+    assert_eq!(
+        links,
+        [
+            vec![("[1]", Some(0))],
+            vec![("Headline", Some(0))],
+            vec![("Summary ", Some(0)), ("text", Some(0))],
+        ]
+    );
+}
+
+#[test]
 fn markers_with_no_room_start_left_of_the_page() {
     let (_, layout) = lay_out("<p style='display: list-item'>x</p>");
     let runs: Vec<(f32, &str)> = layout.lines[0]

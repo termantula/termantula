@@ -12,7 +12,6 @@ dom = { package = "termantula-dom", path = "../dom", version = "0.1.0" }
 style = { package = "termantula-style", path = "../style", version = "0.1.0" }
 unicode-segmentation = "1.13.3"
 unicode-width = "0.2.3"
-url = "2.5.9"
 
 [lints]
 workspace = true

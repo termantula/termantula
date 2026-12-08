@@ -1,13 +1,25 @@
-//! Tests for `render_text`: HTML in, plain text out.
+//! Whole pages painted as text: HTML in, rows of text out. These began as
+//! the tests of the old text renderer, and check that the box tree, layout
+//! and painting together still show pages as they should.
 
 use dom::Document;
+use layout::layout_page;
 use style::{StyleSource, Stylesheet, Viewport, compute_styles, style_sources};
-use termantula_layout::{TextPage, render_text};
+use termantula_paint::{DisplayList, Grid, paint};
 use url::Url;
 
-/// Renders `html` at `width` columns, as if loaded from https://example.com/dir/page,
-/// styled by the built-in stylesheet and its `<style>` elements.
-fn render(html: &str, width: usize) -> TextPage {
+/// A painted page: its display list, the grid it draws, and the grid's rows
+/// of text.
+struct Painted {
+    list: DisplayList,
+    grid: Grid,
+    lines: Vec<String>,
+}
+
+/// Paints `html` `width` columns wide, as if loaded from
+/// https://example.com/dir/page, styled by the built-in stylesheet and its
+/// `<style>` elements.
+fn render(html: &str, width: usize) -> Painted {
     let base = Url::parse("https://example.com/dir/page").expect("valid URL");
     let document = Document::parse(html);
     let sheets: Vec<Stylesheet> = style_sources(&document)
@@ -18,10 +30,14 @@ fn render(html: &str, width: usize) -> TextPage {
         })
         .collect();
     let styles = compute_styles(&document, &sheets, &Viewport::default());
-    render_text(&document, &styles, &base, width)
+    let layout = layout_page(&document, &styles, width as f32 * layout::CELL_WIDTH);
+    let list = paint(&layout, &document, &base);
+    let grid = Grid::new(&list);
+    let lines = grid.lines();
+    Painted { list, grid, lines }
 }
 
-/// Renders `html` at 40 columns and returns just the text.
+/// Paints `html` 40 columns wide and returns just the text.
 fn text(html: &str) -> String {
     render(html, 40).lines.join("\n")
 }
@@ -90,7 +106,12 @@ fn links_are_numbered_and_resolved() {
         page.lines,
         ["See [1]about, [2]other and [3]Rust. Not a link."]
     );
-    let urls: Vec<&str> = page.links.iter().map(|link| link.url.as_str()).collect();
+    let urls: Vec<&str> = page
+        .list
+        .links
+        .iter()
+        .map(|link| link.url.as_str())
+        .collect();
     assert_eq!(
         urls,
         [
@@ -107,36 +128,39 @@ fn base_element_changes_how_links_resolve() {
         r#"<head><base href="https://docs.example.org/v2/"></head><a href="intro">x</a>"#,
         80,
     );
-    assert_eq!(page.links[0].url, "https://docs.example.org/v2/intro");
+    assert_eq!(page.list.links[0].url, "https://docs.example.org/v2/intro");
 }
 
 #[test]
 fn dump_lists_the_links_at_the_end() {
     let page = render(r#"<p>Go <a href="/a">here</a>.</p>"#, 80);
     assert_eq!(
-        page.dump(),
+        page.list.dump(),
         "Go [1]here.\n\nReferences\n\n  1. https://example.com/a\n"
     );
 }
 
 #[test]
-fn top_level_headings_are_underlined() {
+fn headings_have_blank_lines_around_them() {
+    // The top two are underlined: see `page_styles.rs`.
     assert_eq!(
         text("<h1>Title</h1><p>Text</p><h2>Section</h2><h3>Sub</h3>"),
-        "Title\n=====\n\nText\n\nSection\n-------\n\nSub"
+        "Title\n\nText\n\nSection\n\nSub"
     );
 }
 
 #[test]
 fn unordered_lists_have_bullets() {
-    assert_eq!(text("<ul><li>One<li>Two</ul>"), "  * One\n  * Two");
+    // The list's 40px of padding is 5 columns; the marker hangs in it.
+    assert_eq!(text("<ul><li>One<li>Two</ul>"), "   * One\n   * Two");
 }
 
 #[test]
 fn ordered_lists_are_numbered_from_start() {
     assert_eq!(
         text(r#"<ol><li>a<li>b</ol><ol start="9"><li>c<li>d</ol>"#),
-        "  1. a\n  2. b\n\n  9. c\n  10. d"
+        "  1. a\n  2. b\n\n  9. c\n 10. d",
+        "markers end where the item's text starts"
     );
 }
 
@@ -144,7 +168,7 @@ fn ordered_lists_are_numbered_from_start() {
 fn nested_lists_are_indented() {
     assert_eq!(
         text("<ul><li>Fruit<ul><li>Apple<li>Pear</ul></li><li>Veg</ul>"),
-        "  * Fruit\n      * Apple\n      * Pear\n  * Veg"
+        "   * Fruit\n        * Apple\n        * Pear\n   * Veg"
     );
 }
 
@@ -153,13 +177,13 @@ fn list_items_wrap_under_their_text() {
     let page = render("<ul><li>one two three four five six</li></ul>", 16);
     assert_eq!(
         page.lines,
-        ["  * one two", "    three four", "    five six"]
+        ["   * one two", "     three four", "     five six"]
     );
 }
 
 #[test]
 fn empty_list_items_still_show_their_marker() {
-    assert_eq!(text("<ul><li></li><li>x</ul>"), "  *\n  * x");
+    assert_eq!(text("<ul><li></li><li>x</ul>"), "   *\n   * x");
 }
 
 #[test]
@@ -185,7 +209,7 @@ fn preformatted_text_is_not_wrapped() {
 fn blockquotes_are_indented() {
     assert_eq!(
         text("<p>He said:</p><blockquote>Hello</blockquote>"),
-        "He said:\n\n    Hello"
+        "He said:\n\n     Hello"
     );
 }
 
@@ -254,22 +278,17 @@ fn wide_characters_wrap_by_display_width() {
     assert_eq!(page.lines, ["日本語のテ", "キストです"]);
 }
 
-/// The text a link covers on screen: each of its spans, cut out of its line.
-fn link_text(page: &TextPage, link: usize) -> Vec<String> {
-    page.links[link]
+/// The text a link covers on screen: each of its spans, cut out of its row.
+fn link_text(page: &Painted, link: usize) -> Vec<String> {
+    page.list.links[link]
         .spans
         .iter()
         .map(|span| {
-            // Columns are terminal cells, so walk the line counting widths.
-            let mut column = 0;
-            let mut out = String::new();
-            for ch in page.lines[span.line].chars() {
-                if column >= span.start && column < span.end {
-                    out.push(ch);
-                }
-                column += termantula_layout::display_width(ch.encode_utf8(&mut [0; 4]));
-            }
-            out
+            let cells = page.grid.row(span.row);
+            cells[span.start..span.end.min(cells.len())]
+                .iter()
+                .map(|cell| cell.symbol.as_str())
+                .collect()
         })
         .collect()
 }
@@ -278,8 +297,8 @@ fn link_text(page: &TextPage, link: usize) -> Vec<String> {
 fn link_positions_cover_the_marker_and_text() {
     let page = render(r#"<p>See <a href="/a">the about page</a> now.</p>"#, 80);
     assert_eq!(link_text(&page, 0), ["[1]the about page"]);
-    assert_eq!(page.links[0].spans[0].line, 0);
-    assert_eq!(page.links[0].spans[0].start, 4);
+    assert_eq!(page.list.links[0].spans[0].row, 0);
+    assert_eq!(page.list.links[0].spans[0].start, 4);
 }
 
 #[test]
@@ -295,9 +314,10 @@ fn a_wrapped_link_has_one_span_per_line() {
 #[test]
 fn link_positions_count_indents_and_wide_characters() {
     let page = render(r#"<ul><li>日本 <a href="/a">link</a></li></ul>"#, 80);
-    assert_eq!(page.lines, ["  * 日本 [1]link"]);
-    // "  * " is 4 columns and "日本 " is 5, so the link starts at column 9.
-    assert_eq!(page.links[0].spans[0].start, 9);
+    assert_eq!(page.lines, ["   * 日本 [1]link"]);
+    // The item's text starts at column 5, and "日本 " is 5 columns, so the
+    // link starts at column 10.
+    assert_eq!(page.list.links[0].spans[0].start, 10);
     assert_eq!(link_text(&page, 0), ["[1]link"]);
 }
 
@@ -321,7 +341,7 @@ fn several_links_on_one_line() {
 fn links_in_preformatted_text() {
     let page = render("<pre>\tx <a href=\"/a\">y</a></pre>", 80);
     assert_eq!(page.lines, ["        x [1]y"]);
-    assert_eq!(page.links[0].spans[0].start, 10);
+    assert_eq!(page.list.links[0].spans[0].start, 10);
 }
 
 #[test]
@@ -338,31 +358,30 @@ fn anchors_record_the_line_of_each_id() {
             "Intro",
             "",
             "History",
-            "-------",
             "",
             "Text with an inline id.",
             "",
             "Old"
         ]
     );
-    assert_eq!(page.anchors.get("intro"), Some(&0));
-    assert_eq!(page.anchors.get("history"), Some(&2));
-    assert_eq!(page.anchors.get("inline"), Some(&5));
-    assert_eq!(page.anchors.get("old-style"), Some(&7));
-    assert_eq!(page.anchors.get("missing"), None);
+    assert_eq!(page.list.anchors.get("intro"), Some(&0));
+    assert_eq!(page.list.anchors.get("history"), Some(&2));
+    assert_eq!(page.list.anchors.get("inline"), Some(&4));
+    assert_eq!(page.list.anchors.get("old-style"), Some(&6));
+    assert_eq!(page.list.anchors.get("missing"), None);
 }
 
 #[test]
 fn an_id_in_the_middle_of_a_wrapped_paragraph_is_on_its_line() {
     let page = render(r#"<p>one two three four <b id="here">five</b> six</p>"#, 10);
     assert_eq!(page.lines, ["one two", "three four", "five six"]);
-    assert_eq!(page.anchors.get("here"), Some(&2));
+    assert_eq!(page.list.anchors.get("here"), Some(&2));
 }
 
 #[test]
 fn the_first_element_with_an_id_wins() {
     let page = render(r#"<p id="x">one</p><p id="x">two</p>"#, 80);
-    assert_eq!(page.anchors.get("x"), Some(&0));
+    assert_eq!(page.list.anchors.get("x"), Some(&0));
 }
 
 // What the page's CSS changes. `display` and `white-space` come from the
@@ -405,14 +424,14 @@ fn css_display_block_and_inline() {
 
 #[test]
 fn inline_list_items_have_no_markers() {
-    // A common navigation menu. The list itself is still indented, as in
-    // browsers, where pages remove its padding (not supported yet).
+    // A common navigation menu. The list itself is still indented by its
+    // padding, as in browsers.
     assert_eq!(
         text(
             "<style>nav li { display: inline }</style>\
               <nav><ul><li>Home</li> <li>About</li> <li>Blog</li></ul></nav>"
         ),
-        "  Home About Blog"
+        "     Home About Blog"
     );
 }
 
@@ -420,9 +439,16 @@ fn inline_list_items_have_no_markers() {
 fn any_list_item_gets_a_marker() {
     assert_eq!(
         text(
-            "<style>.item { display: list-item }</style><div class=item>One</div><div class=item>Two</div>"
+            "<style>.item { display: list-item; margin-left: 2ch }</style>\
+             <div class=item>One</div><div class=item>Two</div>"
         ),
         "* One\n* Two"
+    );
+    // With no room before the item, the marker is past the left edge of the
+    // page, as in browsers.
+    assert_eq!(
+        text("<style>div { display: list-item }</style><div>One</div>"),
+        "One"
     );
 }
 
@@ -445,7 +471,7 @@ fn a_block_link_shows_its_number_on_its_own_line() {
         40,
     );
     assert_eq!(page.lines, ["Before", "", "[1]Card"]);
-    assert_eq!(page.links[0].spans[0].line, 2);
+    assert_eq!(page.list.links[0].spans[0].row, 2);
 }
 
 #[test]

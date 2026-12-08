@@ -148,7 +148,7 @@ pub fn paint(layout: &PageLayout, document: &Document, page_url: &Url) -> Displa
         }
     }
 
-    let base = layout::document_base_url(document, page_url);
+    let base = document_base_url(document, page_url);
     let mut links: Vec<Link> = tree
         .links
         .iter()
@@ -191,6 +191,27 @@ pub fn paint(layout: &PageLayout, document: &Document, page_url: &Url) -> Displa
         links,
         anchors: anchors(layout, document, top),
     }
+}
+
+/// The URL that relative links are resolved against: the `href` of the
+/// first `<base>` element, if there is one, otherwise `page_url`, the
+/// address the page was loaded from.
+/// See https://html.spec.whatwg.org/multipage/urls-and-fetching.html#document-base-url
+pub fn document_base_url(document: &Document, page_url: &Url) -> Url {
+    let mut stack = vec![document.root()];
+    while let Some(id) = stack.pop() {
+        let node = document.node(id);
+        if let Some(element) = node.as_element()
+            && element.is_html()
+            && element.name() == "base"
+            && let Some(href) = element.attribute("href")
+            && let Ok(url) = page_url.join(href)
+        {
+            return url;
+        }
+        stack.extend(node.children().iter().rev());
+    }
+    page_url.clone()
 }
 
 /// The row each `id` (and `<a name>`) is on. An element whose box was not

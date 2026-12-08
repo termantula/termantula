@@ -2050,7 +2050,6 @@ dependencies = [
  "termantula-style",
  "unicode-segmentation",
  "unicode-width",
- "url",
 ]
 
 [[package]]

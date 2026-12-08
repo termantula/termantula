@@ -21,7 +21,7 @@ use style::{
 };
 
 use crate::boxes::{BoxId, BoxKind, BoxTree, build_box_tree, is_block_level};
-use crate::text::TextStyle;
+use crate::text_style::TextStyle;
 use crate::wrap::{display_width, wrap_ranges};
 
 /// The width of a character cell, in CSS pixels.
@@ -191,7 +191,7 @@ pub fn layout(tree: BoxTree, width: f32) -> PageLayout {
     let height = match tree.root() {
         Some(root) => {
             let top = flow.collapsed_top(root, width).value();
-            let height = flow.block(root, 0.0, width, top, TextStyle::default());
+            let height = flow.block(root, 0.0, width, top, TextStyle::default(), None);
             top + height + flow.collapsed_bottom(root, width).value()
         }
         None => 0.0,
@@ -338,11 +338,21 @@ fn block_widths(style: &ComputedStyle, containing: f32) -> Widths {
 impl Flow<'_> {
     /// Lays out block-level box `id`, whose container's content box starts
     /// at `x` and is `containing` pixels wide, with its border box's top at
-    /// `y`. Its text is inside text in `parent_text`. Returns its border
-    /// box's height.
-    fn block(&mut self, id: BoxId, x: f32, containing: f32, y: f32, parent_text: TextStyle) -> f32 {
+    /// `y`. Its text is inside text in `parent_text`, and in link
+    /// `parent_link` if that is set. Returns its border box's height.
+    fn block(
+        &mut self,
+        id: BoxId,
+        x: f32,
+        containing: f32,
+        y: f32,
+        parent_text: TextStyle,
+        parent_link: Option<usize>,
+    ) -> f32 {
         let tree = self.tree;
         let layout_box = tree.get(id);
+        // A link that is a block (or holds blocks) covers all the text in it.
+        let link = layout_box.link.or(parent_link);
         let style = layout_box.style;
         let widths = block_widths(&style, containing);
         let border_x = x + widths.margin_left;
@@ -375,9 +385,9 @@ impl Flow<'_> {
                 .iter()
                 .any(|&child| tree.get(child).kind.is_block_level()) =>
             {
-                self.block_children(id, content_x, widths.content, content_y, text)
+                self.block_children(id, content_x, widths.content, content_y, text, link)
             }
-            _ => self.inline_content(id, content_x, widths.content, content_y, text),
+            _ => self.inline_content(id, content_x, widths.content, content_y, text, link),
         };
 
         // A list item whose marker found no line: if it is empty, the
@@ -411,6 +421,7 @@ impl Flow<'_> {
         width: f32,
         y: f32,
         text: TextStyle,
+        link: Option<usize>,
     ) -> f32 {
         let tree = self.tree;
         let children = &tree.get(parent).children;
@@ -425,7 +436,7 @@ impl Flow<'_> {
                 pending = pending.join(self.collapsed_top(child, width));
             }
             let child_y = cursor + pending.value();
-            let height = self.block(child, x, width, child_y, text);
+            let height = self.block(child, x, width, child_y, text, link);
             if height == 0.0 && self.is_collapse_through(child) {
                 // An empty box: its margins collapse with those after it.
                 pending = pending.join(self.collapsed_bottom(child, width));
@@ -499,13 +510,22 @@ impl Flow<'_> {
 
     /// Lays out the inline content of block box `id` (its text and inline
     /// boxes) in lines from `y` down, in a content box starting at `x` and
-    /// `width` pixels wide. Returns the height of the lines.
-    fn inline_content(&mut self, id: BoxId, x: f32, width: f32, y: f32, text: TextStyle) -> f32 {
+    /// `width` pixels wide, in link `link` if that is set. Returns the
+    /// height of the lines.
+    fn inline_content(
+        &mut self,
+        id: BoxId,
+        x: f32,
+        width: f32,
+        y: f32,
+        text: TextStyle,
+        link: Option<usize>,
+    ) -> f32 {
         let tree = self.tree;
         let layout_box = tree.get(id);
         let mut collector = InlineCollector::new(text);
         for &child in &layout_box.children {
-            collector.add_box(tree, child, text, None);
+            collector.add_box(tree, child, text, link);
         }
         let InlineCollector {
             text: content,
@@ -835,7 +855,7 @@ fn runs_on_line(text: &str, runs: &[RunStart], range: Range<usize>) -> Vec<(usiz
 
 /// The text style of a box with computed style `style`, whose parent's text
 /// is in `parent`.
-pub(crate) fn text_style(style: &ComputedStyle, parent: &TextStyle) -> TextStyle {
+fn text_style(style: &ComputedStyle, parent: &TextStyle) -> TextStyle {
     let visible = |color: Rgba| color.alpha > 0;
     // A background is drawn behind an inline element's text, and the text
     // of the inline elements in it. Block backgrounds are drawn as boxes.
@@ -860,7 +880,7 @@ pub(crate) fn text_style(style: &ComputedStyle, parent: &TextStyle) -> TextStyle
 }
 
 /// Replaces tabs with spaces, to the next multiple of 8 columns.
-pub(crate) fn expand_tabs(line: &str) -> String {
+fn expand_tabs(line: &str) -> String {
     let mut out = String::new();
     let mut column = 0;
     for ch in line.chars() {
@@ -878,7 +898,7 @@ pub(crate) fn expand_tabs(line: &str) -> String {
 
 /// Whether `white-space` keeps spaces as they are (rather than collapsing
 /// them).
-pub(crate) fn keeps_spaces(white_space: WhiteSpace) -> bool {
+fn keeps_spaces(white_space: WhiteSpace) -> bool {
     matches!(
         white_space,
         WhiteSpace::Pre | WhiteSpace::PreWrap | WhiteSpace::BreakSpaces

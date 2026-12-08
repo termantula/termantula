@@ -522,7 +522,7 @@ fn anonymous_style(parent: &ComputedStyle) -> ComputedStyle {
 /// HTML elements we cannot show yet, though CSS does not hide them: form
 /// fields that hold text (forms come in milestone 3), frames, and the
 /// sources of audio and video.
-pub(crate) fn not_rendered_yet(name: &str) -> bool {
+fn not_rendered_yet(name: &str) -> bool {
     matches!(name, "select" | "textarea" | "iframe" | "source" | "track")
 }
 

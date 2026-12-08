@@ -1,11 +1,14 @@
-//! Tests for the styles of rendered text: colours, bold, italic and lines.
+//! The styles of painted text (colours, bold, italic and lines), as
+//! `dump_styles` shows them. These began as the tests of the old text
+//! renderer.
 
 use dom::Document;
+use layout::layout_page;
 use style::{Rgba, StyleSource, Stylesheet, Viewport, compute_styles, style_sources};
-use termantula_layout::{Span, TextPage, TextStyle, render_text};
+use termantula_paint::{DisplayList, paint};
 use url::Url;
 
-fn render(html: &str, width: usize) -> TextPage {
+fn render(html: &str, width: usize) -> DisplayList {
     let document = Document::parse(html);
     let sheets: Vec<Stylesheet> = style_sources(&document)
         .into_iter()
@@ -15,13 +18,24 @@ fn render(html: &str, width: usize) -> TextPage {
         })
         .collect();
     let styles = compute_styles(&document, &sheets, &Viewport::default());
+    let layout = layout_page(&document, &styles, width as f32 * layout::CELL_WIDTH);
     let base = Url::parse("https://example.com/").expect("valid URL");
-    render_text(&document, &styles, &base, width)
+    paint(&layout, &document, &base)
 }
 
 /// The styled stretches of a page, as `dump_styles` shows them.
 fn styles(html: &str) -> String {
     render(html, 80).dump_styles()
+}
+
+/// The style of the first cell of `row` that has text in it.
+fn style_at(html: &str, row: usize) -> layout::TextStyle {
+    let grid = termantula_paint::Grid::new(&render(html, 80));
+    grid.row(row)
+        .iter()
+        .find(|cell| cell.symbol != " ")
+        .map(|cell| cell.style)
+        .unwrap_or_default()
 }
 
 fn rgb(red: u8, green: u8, blue: u8) -> Option<Rgba> {
@@ -35,8 +49,7 @@ fn rgb(red: u8, green: u8, blue: u8) -> Option<Rgba> {
 
 #[test]
 fn plain_text_has_no_styled_spans() {
-    let page = render("<p>Just text, <span>even in a span</span>.</p>", 80);
-    assert!(page.styled.is_empty());
+    assert_eq!(styles("<p>Just text, <span>even in a span</span>.</p>"), "");
 }
 
 #[test]
@@ -109,63 +122,58 @@ fn decoration_lines_go_through_descendants() {
 #[test]
 fn styles_follow_text_onto_wrapped_lines() {
     let page = render("<p>one <b>two three four</b> five</p>", 12);
-    assert_eq!(page.lines, ["one two", "three four", "five"]);
-    let spans: Vec<Span> = page.styled.iter().map(|styled| styled.span).collect();
     assert_eq!(
-        spans,
-        [
-            Span {
-                line: 0,
-                start: 4,
-                end: 7
-            },
-            Span {
-                line: 1,
-                start: 0,
-                end: 10
-            },
-        ],
-        "the space at the end of line 1 is trimmed, so not styled"
+        page.dump_styles(),
+        "1:5 \"two\"  bold\n\
+         2:1 \"three four\"  bold\n",
+        "the space at the end of row 1 is not drawn, so not styled"
     );
 }
 
 #[test]
 fn spans_count_columns_not_bytes() {
-    let page = render("<p>日本 <b>語</b></p>", 80);
-    assert_eq!(page.styled.len(), 1);
-    let span = page.styled[0].span;
-    assert_eq!(
-        (span.start, span.end),
-        (5, 7),
-        "each of 日本 is two columns"
-    );
+    // Each of 日本 is two columns.
+    assert_eq!(styles("<p>日本 <b>語</b></p>"), "1:6 \"語\"  bold\n");
 }
 
 #[test]
 fn indented_and_list_text_is_offset_by_the_indent() {
     assert_eq!(
         styles("<ul><li><b>item</b></li></ul><blockquote><i>quote</i></blockquote>"),
-        "1:5 \"item\"  bold\n\
-         3:5 \"quote\"  italic\n"
+        "1:6 \"item\"  bold\n\
+         3:6 \"quote\"  italic\n"
     );
 }
 
 #[test]
 fn headings_are_bold() {
-    let page = render("<h3>Title</h3>", 80);
     assert_eq!(
-        page.styled[0].style,
-        TextStyle {
+        style_at("<h3>Title</h3>", 0),
+        layout::TextStyle {
             bold: true,
-            ..TextStyle::default()
+            ..layout::TextStyle::default()
         }
     );
 }
 
 #[test]
+fn the_top_headings_are_underlined() {
+    // A terminal has one size of text, so the built-in stylesheet underlines
+    // h1 and h2 instead.
+    assert_eq!(
+        styles("<h1>One</h1><h2>Two</h2><h3>Three</h3>"),
+        "1:1 \"One\"  bold underline\n\
+         3:1 \"Two\"  bold underline\n\
+         5:1 \"Three\"  bold\n"
+    );
+}
+
+#[test]
 fn page_colours_inherit_to_the_text() {
-    let page = render("<body style='color: #202122'><p>text</p>", 80);
-    assert_eq!(page.styled[0].style.color, rgb(0x20, 0x21, 0x22));
+    assert_eq!(
+        style_at("<body style='color: #202122'><p>text</p>", 0).color,
+        rgb(0x20, 0x21, 0x22)
+    );
 }
 
 #[test]
