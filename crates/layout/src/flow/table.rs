@@ -35,8 +35,8 @@ const MAX_COLUMNS: usize = 1000;
 /// See https://www.w3.org/TR/css-sizing-3/#intrinsic-sizes
 #[derive(Debug, Clone, Copy, Default, PartialEq)]
 pub(super) struct Sizes {
-    min: usize,
-    max: usize,
+    pub(super) min: usize,
+    pub(super) max: usize,
 }
 
 /// A table's captions, and its cells placed in rows and columns.
@@ -430,6 +430,8 @@ impl Flow<'_> {
             Sizes { min: 1, max: 1 }
         } else if self.is_table(id) {
             self.table_sizes(id)
+        } else if self.is_flex(id) {
+            self.flex_sizes(id)
         } else if layout_box
             .children
             .iter()
@@ -451,7 +453,7 @@ impl Flow<'_> {
 
     /// The narrowest and widest block-level box `id` can be, with its
     /// padding and margins, and with any fixed width it is given.
-    fn outer_sizes(&mut self, id: BoxId) -> Sizes {
+    pub(super) fn outer_sizes(&mut self, id: BoxId) -> Sizes {
         let mut sizes = self.content_sizes(id);
         let style = self.tree.get(id).style;
         let padding = columns_for(fixed(style.padding[1]) + fixed(style.padding[3]));

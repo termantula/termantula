@@ -11,6 +11,7 @@
 //! characters). Positions are kept in pixels here; whoever draws the page
 //! snaps them to cells.
 
+use std::collections::HashMap;
 use std::fmt::Write;
 use std::ops::Range;
 
@@ -33,6 +34,7 @@ pub const LINE_HEIGHT: f32 = 16.0;
 /// exempt: table layout has already made them wide enough.)
 const MIN_TEXT_COLUMNS: usize = 10;
 
+mod flex;
 mod table;
 
 /// A straight line of a table's border, a cell thick. It runs along a row
@@ -213,6 +215,9 @@ pub fn layout(tree: BoxTree, width: f32) -> PageLayout {
         borders: Vec::new(),
         sizes: vec![None; tree.len()],
         min_columns: MIN_TEXT_COLUMNS,
+        independent: vec![false; tree.len()],
+        heights: HashMap::new(),
+        flex_depth: 0,
     };
     let height = match tree.root() {
         Some(root) => {
@@ -294,6 +299,16 @@ struct Flow<'a> {
     sizes: Vec<Option<table::Sizes>>,
     /// Text is not wrapped narrower than this many columns.
     min_columns: usize,
+    /// Which boxes lay out their content on their own, so their children's
+    /// margins don't collapse with theirs: flex items. (Indexed by
+    /// [`BoxId::index`].)
+    independent: Vec<bool>,
+    /// The heights of boxes' content at a given width, as measured for
+    /// flex layout: see [`Flow::content_height`]. Keyed by the box's index
+    /// and the width's bits (an `f32` can't be a key itself).
+    heights: HashMap<(usize, u32), f32>,
+    /// How many flex containers deep we are.
+    flex_depth: usize,
 }
 
 /// The used size of a length or percentage, given the containing block's
@@ -404,16 +419,30 @@ impl Flow<'_> {
         parent_text: TextStyle,
         parent_link: Option<usize>,
     ) -> f32 {
-        let tree = self.tree;
-        let layout_box = tree.get(id);
-        // A link that is a block (or holds blocks) covers all the text in it.
-        let link = layout_box.link.or(parent_link);
-        let mut style = layout_box.style;
+        let mut style = self.tree.get(id).style;
         // A table is as wide as its columns need, if it can be.
-        let table = self.is_table(id);
-        if table {
+        if self.is_table(id) {
             style = self.table_style(id, style, containing);
         }
+        self.block_styled(id, style, x, containing, y, parent_text, parent_link)
+    }
+
+    /// As [`Flow::block`], but with `style` in place of the box's own,
+    /// for its margins, padding and width.
+    #[allow(clippy::too_many_arguments)]
+    fn block_styled(
+        &mut self,
+        id: BoxId,
+        style: ComputedStyle,
+        x: f32,
+        containing: f32,
+        y: f32,
+        parent_text: TextStyle,
+        parent_link: Option<usize>,
+    ) -> f32 {
+        let layout_box = self.tree.get(id);
+        // A link that is a block (or holds blocks) covers all the text in it.
+        let link = layout_box.link.or(parent_link);
         let widths = block_widths(&style, containing);
         let border_x = x + widths.margin_left;
         let content_x = border_x + widths.padding_left;
@@ -438,18 +467,7 @@ impl Flow<'_> {
             });
         }
 
-        let mut content_height = match layout_box.kind {
-            BoxKind::Rule => LINE_HEIGHT,
-            _ if table => self.table(id, content_x, widths.content, content_y, text, link),
-            _ if layout_box
-                .children
-                .iter()
-                .any(|&child| tree.get(child).kind.is_block_level()) =>
-            {
-                self.block_children(id, content_x, widths.content, content_y, text, link)
-            }
-            _ => self.inline_content(id, content_x, widths.content, content_y, text, link),
-        };
+        let mut content_height = self.content(id, content_x, widths.content, content_y, text, link);
 
         // A list item whose marker found no line: if it is empty, the
         // marker gets a line of its own; otherwise (an item holding only a
@@ -471,6 +489,35 @@ impl Flow<'_> {
             height,
         });
         height
+    }
+
+    /// Lays out what is inside box `id`, in a content box starting at `x`
+    /// and `y` and `width` pixels wide, and returns its height: a rule, a
+    /// table's rows, a flex container's items, blocks, or lines of text.
+    fn content(
+        &mut self,
+        id: BoxId,
+        x: f32,
+        width: f32,
+        y: f32,
+        text: TextStyle,
+        link: Option<usize>,
+    ) -> f32 {
+        let tree = self.tree;
+        let layout_box = tree.get(id);
+        match layout_box.kind {
+            BoxKind::Rule => LINE_HEIGHT,
+            _ if self.is_table(id) => self.table(id, x, width, y, text, link),
+            _ if self.is_flex(id) => self.flex(id, x, width, y, text, link),
+            _ if layout_box
+                .children
+                .iter()
+                .any(|&child| tree.get(child).kind.is_block_level()) =>
+            {
+                self.block_children(id, x, width, y, text, link)
+            }
+            _ => self.inline_content(id, x, width, y, text, link),
+        }
     }
 
     /// Lays out the block-level children of `parent`, from `y` down, and
@@ -517,7 +564,8 @@ impl Flow<'_> {
     /// padding, and its content is blocks.
     fn top_collapses_through(&self, id: BoxId) -> bool {
         let layout_box = self.tree.get(id);
-        margins_collapse_into(layout_box.style.display)
+        !self.independent[id.index()]
+            && margins_collapse_into(layout_box.style.display)
             && is_zero(layout_box.style.padding[0])
             && layout_box
                 .children
@@ -528,7 +576,8 @@ impl Flow<'_> {
     /// Whether a box's bottom margin adjoins its last child's.
     fn bottom_collapses_through(&self, id: BoxId) -> bool {
         let layout_box = self.tree.get(id);
-        margins_collapse_into(layout_box.style.display)
+        !self.independent[id.index()]
+            && margins_collapse_into(layout_box.style.display)
             && is_zero(layout_box.style.padding[2])
             && layout_box
                 .children
@@ -714,6 +763,7 @@ fn margins_collapse_into(display: Display) -> bool {
             | Display::TableRow
             | Display::TableCell
             | Display::TableCaption
+            | Display::Flex
     )
 }
 

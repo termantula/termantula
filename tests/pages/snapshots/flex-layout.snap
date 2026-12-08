@@ -1,0 +1,74 @@
+---
+source: tests/pages.rs
+expression: layout
+input_file: tests/pages/flex.html
+---
+block <html> at 0,0 size 640x320
+  block <body> at 0,0 size 640x320
+    block <nav> at 0,0 size 640x16
+      block <span> at 8,0 size 400x16
+        line at y 0: " Termantula"
+      block <a> link 1 "/docs" at 424,0 size 56x16
+        line at y 0: "                                                     [1]Docs"
+      block <a> link 2 "/blog" at 496,0 size 56x16
+        line at y 0: "                                                              [2]Blog"
+      block <a> link 3 "/about" at 568,0 size 64x16
+        line at y 0: "                                                                       [3]About"
+    block <div> at 0,32 size 640x128
+      block <div> at 0,32 size 208x128
+        block <h3> at 8,56 size 192x16
+          line at y 56: " Fast"
+        block <p> at 8,88 size 192x48
+          line at y 88: " Pages load in the"
+          line at y 104: " background while you"
+          line at y 120: " read."
+      block <div> at 216,32 size 208x128
+        block <h3> at 224,56 size 192x16
+          line at y 56: "                            Small"
+        block <p> at 224,88 size 192x16
+          line at y 88: "                            A single binary."
+      block <div> at 432,32 size 208x128
+        block <h3> at 440,56 size 192x16
+          line at y 56: "                                                       Keyboard first"
+        block <p> at 440,88 size 192x32
+          line at y 88: "                                                       Vim keys, link hints and"
+          line at y 104: "                                                       tabs."
+    block <div> at 0,176 size 640x16
+      block <span> at 272,176 size 96x16
+        line at y 176: "                                  Centred text"
+    block <div> at 0,192 size 640x16
+      block <span> at 0,192 size 32x16
+        line at y 192: "Left"
+      block <span> at 600,192 size 40x16
+        line at y 192: "                                                                           Right"
+    block <ul> at 0,224 size 640x16
+      block <li> at 40,224 size 24x16
+        line at y 224: "     One"
+      block <li> at 72,224 size 24x16
+        line at y 224: "         Two"
+      block <li> at 104,224 size 40x16
+        line at y 224: "             Three"
+    block <div> at 0,256 size 200x32
+      block <span> at 0,256 size 40x16
+        line at y 256: "alpha"
+      block <span> at 56,256 size 32x16
+        line at y 256: "       beta"
+      block <span> at 104,256 size 40x16
+        line at y 256: "             gamma"
+      block <span> at 160,256 size 40x16
+        line at y 256: "                    delta"
+      block <span> at 0,272 size 56x16
+        line at y 272: "epsilon"
+    block <div> at 0,288 size 640x32
+      block <div> at 24,288 size 96x32
+        block <b> at 24,288 size 96x16
+          line at y 288: "   Name"
+        block <span> at 24,304 size 96x16
+          line at y 304: "   Ada Lovelace"
+      block <div> at 136,288 size 32x32
+        block <b> at 136,288 size 32x16
+          line at y 288: "                 Born"
+        block <span> at 136,304 size 32x16
+          line at y 304: "                 1815"
+      block <div> at 0,296 size 8x16
+        line at y 296: "*"

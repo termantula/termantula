@@ -5,17 +5,9 @@ input_file: tests/pages/real/rust-blog-release.html
 ---
                                 [1] Rust Blog
 
-        *                          [2]Rust
+           [2]Rust        [3]Install        [4]Learn        [5]Tools
 
-        *                         [3]Install
-
-        *                          [4]Learn
-
-        *                          [5]Tools
-
-        *                       [6]Governance
-
-        *                        [7]Community
+                       [6]Governance        [7]Community
 
 
 
@@ -559,8 +551,7 @@ input_file: tests/pages/real/rust-blog-release.html
      [111]Mastodon
      [112]Bluesky
      [113]YouTube
-     [114]Discord
-     [115]GitHub
+     [114]Discord[115]GitHub
 
 
      RSS

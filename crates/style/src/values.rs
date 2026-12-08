@@ -3,6 +3,7 @@
 
 use cssparser::{Parser, Token};
 
+use crate::flex::{FlexProperty, FlexValue};
 use crate::selector::Error;
 
 /// One `property: value` pair from a rule or a `style` attribute.
@@ -57,6 +58,8 @@ pub enum Value {
     VerticalAlign(VerticalAlign),
     /// Any of the `border` properties: the parts of each side it sets.
     Border(BorderValue),
+    /// Any of the flexbox properties: the parts it sets.
+    Flex(FlexValue),
     /// `inherit`, `initial` or `unset`, which any property can take.
     Keyword(Property, CssWideKeyword),
     /// A custom property, such as `--accent: #36c`, which `var()` can use
@@ -121,6 +124,8 @@ pub enum Property {
     VerticalAlign,
     /// One of the `border` properties, such as `border-top-color`.
     Border(BorderProperty),
+    /// One of the flexbox properties, such as `flex-grow` or `gap`.
+    Flex(FlexProperty),
 }
 
 /// Which sides and parts a `border` property sets. `border` sets every
@@ -559,7 +564,11 @@ pub(crate) fn property_for_name(name: &str) -> Option<Property> {
         "text-align" => Property::TextAlign,
         "caption-side" => Property::CaptionSide,
         "vertical-align" => Property::VerticalAlign,
-        _ => return BorderProperty::from_name(name).map(Property::Border),
+        _ => {
+            return BorderProperty::from_name(name)
+                .map(Property::Border)
+                .or_else(|| FlexProperty::from_name(name).map(Property::Flex));
+        }
     })
 }
 
@@ -601,6 +610,7 @@ pub(crate) fn parse_value(name: &str, input: &mut Parser) -> Result<Value, Error
             Property::CaptionSide => Value::CaptionSide(parse_caption_side(input)?),
             Property::VerticalAlign => Value::VerticalAlign(parse_vertical_align(input)?),
             Property::Border(property) => Value::Border(parse_border(property, input)?),
+            Property::Flex(property) => Value::Flex(crate::flex::parse(property, input)?),
             _ => return Err(input.new_error_for_next_token()),
         },
     };
@@ -610,7 +620,7 @@ pub(crate) fn parse_value(name: &str, input: &mut Parser) -> Result<Value, Error
 
 /// Parses a length (`12px`, `1.5em`, a plain `0`) or a percentage. Negative
 /// values are allowed here; callers that forbid them check.
-fn parse_length_percentage(input: &mut Parser) -> Result<LengthPercentage, Error> {
+pub(crate) fn parse_length_percentage(input: &mut Parser) -> Result<LengthPercentage, Error> {
     let token = input.next()?.clone();
     match token {
         Token::Dimension { value, unit, .. } => {

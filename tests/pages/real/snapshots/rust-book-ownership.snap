@@ -3,8 +3,7 @@ source: tests/pages.rs
 expression: text
 input_file: tests/pages/real/rust-book-ownership.html
 ---
-  The Rust Programming Language
-    [1] [2]
+                     The Rust Programming Language                   [1] [2]
 
    [3]What Is Ownership?
 

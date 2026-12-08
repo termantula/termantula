@@ -1,0 +1,48 @@
+---
+source: tests/pages.rs
+expression: styles
+input_file: tests/pages/flex.html
+---
+html  display: block
+  head  display: none
+    title  display: none
+    style  display: none
+  body  display: block
+    nav  display: flex; color: #ffffff; background-color: #222222; padding: 0px 8px 0px 8px; row-gap: 16px; column-gap: 16px
+      span  display: inline; color: #ffffff; font-weight: 700; flex-grow: 1
+      a  display: inline; color: #0000ee; text-decoration-line: underline
+      a  display: inline; color: #0000ee; text-decoration-line: underline
+      a  display: inline; color: #0000ee; text-decoration-line: underline
+    div  display: flex; margin: 16px 0px 0px 0px; row-gap: 8px; column-gap: 8px
+      div  display: block; background-color: #eeeeff; padding: 8px 8px 8px 8px; border-top: 1px solid currentcolor; border-right: 1px solid currentcolor; border-bottom: 1px solid currentcolor; border-left: 1px solid currentcolor; flex-grow: 1; flex-basis: 0%
+        h3  display: block; font-weight: 700; margin: 16px 0px 16px 0px
+        p  display: block; margin: 16px 0px 16px 0px
+      div  display: block; background-color: #eeeeff; padding: 8px 8px 8px 8px; border-top: 1px solid currentcolor; border-right: 1px solid currentcolor; border-bottom: 1px solid currentcolor; border-left: 1px solid currentcolor; flex-grow: 1; flex-basis: 0%
+        h3  display: block; font-weight: 700; margin: 16px 0px 16px 0px
+        p  display: block; margin: 16px 0px 16px 0px
+      div  display: block; background-color: #eeeeff; padding: 8px 8px 8px 8px; border-top: 1px solid currentcolor; border-right: 1px solid currentcolor; border-bottom: 1px solid currentcolor; border-left: 1px solid currentcolor; flex-grow: 1; flex-basis: 0%
+        h3  display: block; font-weight: 700; margin: 16px 0px 16px 0px
+        p  display: block; margin: 16px 0px 16px 0px
+    div  display: flex; margin: 16px 0px 0px 0px; justify-content: center
+      span  display: inline
+    div  display: flex; justify-content: space-between
+      span  display: inline
+      span  display: inline
+    ul  display: flex; margin: 16px 0px 16px 0px; padding: 0px 0px 0px 40px; row-gap: 8px; column-gap: 8px
+      li  display: list-item
+      li  display: list-item
+      li  display: list-item
+    div  display: flex; width: 200px; flex-wrap: wrap; column-gap: 16px
+      span  display: inline
+      span  display: inline
+      span  display: inline
+      span  display: inline
+      span  display: inline
+    div  display: flex; row-gap: 16px; column-gap: 16px
+      div  display: flex; flex-direction: column
+        b  display: inline; font-weight: 700
+        span  display: inline
+      div  display: flex; flex-direction: column
+        b  display: inline; font-weight: 700
+        span  display: inline
+      div  display: block; align-self: center; order: -1

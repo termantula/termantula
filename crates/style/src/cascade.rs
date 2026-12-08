@@ -6,6 +6,7 @@
 use dom::{Document, NodeData, NodeId};
 
 use crate::custom::{self, CustomProperties};
+use crate::flex::FlexStyle;
 
 use crate::{
     BorderStyle, BoxSizing, CaptionSide, Color, CssWideKeyword, Declaration, Display, FontStyle,
@@ -70,6 +71,8 @@ pub struct ComputedStyle {
     pub border_width: [f32; 4],
     /// Each border's colour. Not inherited.
     pub border_color: [Color; 4],
+    /// The flexbox properties, and the gaps. Not inherited.
+    pub flex: FlexStyle,
 }
 
 impl ComputedStyle {
@@ -116,6 +119,7 @@ impl ComputedStyle {
         border_style: [BorderStyle::None; 4],
         border_width: [MEDIUM_BORDER; 4],
         border_color: [Color::CurrentColor; 4],
+        flex: FlexStyle::INITIAL,
     };
 }
 
@@ -242,6 +246,7 @@ fn describe(style: &ComputedStyle) -> String {
             ));
         }
     }
+    parts.extend(style.flex.describe());
     parts.join("; ")
 }
 
@@ -624,6 +629,7 @@ fn apply(style: &mut ComputedStyle, value: &Value, parent: &ComputedStyle) {
                 }
             }
         }
+        Value::Flex(flex) => flex.apply_to(&mut style.flex),
         Value::Keyword(property, keyword) => {
             apply_keyword(style, *property, *keyword, parent);
         }
@@ -691,6 +697,7 @@ fn apply_keyword(
         Property::TextAlign => style.text_align = from.text_align,
         Property::CaptionSide => style.caption_side = from.caption_side,
         Property::VerticalAlign => style.vertical_align = from.vertical_align,
+        Property::Flex(property) => property.copy_from(&from.flex).apply_to(&mut style.flex),
         Property::Border(border) => {
             for side in (0..4).filter(|&side| border.sides[side]) {
                 if border.style {

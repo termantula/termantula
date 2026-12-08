@@ -536,10 +536,12 @@ impl Builder<'_> {
             self.boxes[new.0].kind = BoxKind::Block;
         }
 
-        let children = if self.boxes[new.0].kind.is_block_level() {
-            self.wrap_inline_runs(children, &style)
-        } else {
+        let children = if !self.boxes[new.0].kind.is_block_level() {
             children
+        } else if style.display == Display::Flex {
+            self.flex_items(children, &style)
+        } else {
+            self.wrap_inline_runs(children, &style)
         };
         self.boxes[new.0].children = children;
     }
@@ -655,6 +657,63 @@ impl Builder<'_> {
         let mut run: Vec<BoxId> = Vec::new();
         for child in children {
             if self.boxes[child.0].kind.is_block_level() {
+                self.end_run(&mut run, &mut result, parent);
+                result.push(child);
+            } else {
+                run.push(child);
+            }
+        }
+        self.end_run(&mut run, &mut result, parent);
+        result
+    }
+
+    /// Makes the children of a flex container into flex items: each element
+    /// becomes block-level, and each run of text between them is wrapped in
+    /// an anonymous block, unless it is only spaces.
+    /// See https://www.w3.org/TR/css-flexbox-1/#flex-items
+    fn flex_items(&mut self, mut children: Vec<BoxId>, parent: &ComputedStyle) -> Vec<BoxId> {
+        // A link's number (`[3]`) would be an item of its own, beside the
+        // link's text rather than before it, so it goes into the first
+        // item instead, if that holds text.
+        // (Spaces between them would go anyway, as items can't start
+        // with a space.)
+        if children
+            .first()
+            .is_some_and(|&number| matches!(self.boxes[number.0].kind, BoxKind::Generated(_)))
+        {
+            while children.len() > 1 && self.is_collapsible_space(children[1]) {
+                children.remove(1);
+            }
+        }
+        if let [number, first, ..] = children[..]
+            && matches!(self.boxes[number.0].kind, BoxKind::Generated(_))
+            && self.boxes[first.0].node.is_some()
+            && !self.boxes[first.0]
+                .children
+                .iter()
+                .any(|&child| self.boxes[child.0].kind.is_block_level())
+            && !matches!(
+                self.boxes[first.0].kind,
+                BoxKind::Text(_) | BoxKind::Rule | BoxKind::LineBreak
+            )
+        {
+            self.boxes[first.0].children.insert(0, number);
+            children.remove(0);
+        }
+        let mut result = Vec::new();
+        let mut run: Vec<BoxId> = Vec::new();
+        for child in children {
+            let layout_box = &mut self.boxes[child.0];
+            let element = layout_box.node.is_some() && layout_box.kind == BoxKind::Inline;
+            if element {
+                // "Blockified": an inline element is laid out as a block.
+                layout_box.kind = BoxKind::Block;
+            }
+            // A list item's marker would hang outside it, over the item
+            // before. Lists laid out as rows are menus, nearly always with
+            // `list-style: none` (which we don't read yet), so markers go.
+            layout_box.marker = None;
+            if layout_box.kind.is_block_level() {
                 self.end_run(&mut run, &mut result, parent);
                 result.push(child);
             } else {

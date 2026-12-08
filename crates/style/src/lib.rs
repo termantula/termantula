@@ -15,6 +15,7 @@
 
 mod cascade;
 mod custom;
+mod flex;
 mod hints;
 mod matching;
 mod media;
@@ -22,6 +23,9 @@ mod selector;
 mod values;
 
 pub use cascade::{ComputedStyle, StyleSource, Styles, compute_styles, style_sources};
+pub use flex::{
+    ContentAlign, FlexBasis, FlexDirection, FlexProperty, FlexStyle, FlexValue, FlexWrap, ItemAlign,
+};
 pub use matching::Specificity;
 pub use media::{MediaQueryList, Viewport};
 

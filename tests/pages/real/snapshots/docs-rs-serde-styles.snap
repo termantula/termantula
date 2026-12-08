@@ -31,80 +31,80 @@ html  display: block; box-sizing: border-box
       div  display: block; color: #777777; box-sizing: border-box
         div  display: block; white-space: nowrap; color: #777777; width: 100%; box-sizing: border-box
           form#nav-search-form  display: flex; white-space: nowrap; color: #777777; width: 100%; box-sizing: border-box
-            a  display: block; white-space: nowrap; color: #777777; padding: 6.4px 10px 6.4px 10px; box-sizing: border-box; vertical-align: middle
+            a  display: block; white-space: nowrap; color: #777777; padding: 6.4px 10px 6.4px 10px; box-sizing: border-box; vertical-align: middle; align-content: center
               span  display: inline; white-space: nowrap; color: #777777; box-sizing: border-box
                 span  display: inline-block; white-space: nowrap; color: #777777; font-weight: 900; box-sizing: border-box
               span  display: none; white-space: nowrap; color: #777777; box-sizing: border-box
             ul  display: inline-block; white-space: nowrap; color: #777777; box-sizing: border-box
               script#crate-metadata  display: none; white-space: nowrap; color: #777777; box-sizing: border-box
               li  display: inline-block; white-space: nowrap; color: #777777; box-sizing: border-box; vertical-align: middle; border-left: 1px solid #dddddd
-                a  display: block; white-space: nowrap; color: #777777; background-color: #ffffff; padding: 6.4px 10px 6.4px 10px; max-width: 200px; box-sizing: border-box
+                a  display: block; white-space: nowrap; color: #777777; background-color: #ffffff; padding: 6.4px 10px 6.4px 10px; max-width: 200px; box-sizing: border-box; align-content: center
                   span  display: inline-block; white-space: nowrap; color: #777777; font-weight: 900; box-sizing: border-box
                   span  display: none; white-space: nowrap; color: #777777; box-sizing: border-box
                 div#crate-details-menu  display: none; white-space: nowrap; color: #777777; background-color: #ffffff; width: 350px; box-sizing: border-box; border-top: 1px solid #dddddd; border-right: 1px solid #dddddd; border-bottom: 1px solid #dddddd; border-left: 1px solid #dddddd
                   span  display: inline-block; white-space: nowrap; color: #777777; box-sizing: border-box
                     span  display: inline-block; white-space: nowrap; color: #777777; font-weight: 900; box-sizing: border-box
               li  display: inline-block; white-space: nowrap; color: #777777; box-sizing: border-box; vertical-align: middle; border-left: 1px solid #dddddd
-                a  display: block; white-space: nowrap; color: #777777; background-color: #ffffff; padding: 6.4px 10px 6.4px 10px; box-sizing: border-box
+                a  display: block; white-space: nowrap; color: #777777; background-color: #ffffff; padding: 6.4px 10px 6.4px 10px; box-sizing: border-box; align-content: center
                   span  display: inline-block; white-space: nowrap; color: #777777; font-weight: 900; box-sizing: border-box
                   span  display: none; white-space: nowrap; color: #777777; box-sizing: border-box
                 ul#platforms  display: none; white-space: nowrap; color: #777777; background-color: #ffffff; box-sizing: border-box; border-top: 1px solid #dddddd; border-right: 1px solid #dddddd; border-bottom: 1px solid #dddddd; border-left: 1px solid #dddddd
                   li  display: block; white-space: nowrap; color: #777777; box-sizing: border-box; vertical-align: middle
-                    a  display: block; white-space: nowrap; color: #777777; padding: 6.4px 10px 6.4px 10px; box-sizing: border-box
+                    a  display: block; white-space: nowrap; color: #777777; padding: 6.4px 10px 6.4px 10px; box-sizing: border-box; align-content: center
               li  display: inline-block; white-space: nowrap; color: #777777; box-sizing: border-box; vertical-align: middle; border-left: 1px solid #dddddd
-                a  display: block; white-space: nowrap; color: #777777; padding: 6.4px 10px 6.4px 10px; box-sizing: border-box
+                a  display: block; white-space: nowrap; color: #777777; padding: 6.4px 10px 6.4px 10px; box-sizing: border-box; align-content: center
                   span  display: inline-block; white-space: nowrap; color: #777777; font-weight: 900; box-sizing: border-box
                   span  display: none; white-space: nowrap; color: #777777; box-sizing: border-box
               li#crate-warnings  display: none; white-space: nowrap; color: #777777; box-sizing: border-box; vertical-align: middle; border-left: 1px solid #dddddd
-            div  display: block; white-space: nowrap; color: #777777; box-sizing: border-box
+            div  display: block; white-space: nowrap; color: #777777; box-sizing: border-box; flex-grow: 1
             div#abnormalities  display: none; white-space: nowrap; color: #777777; box-sizing: border-box
             ul  display: inline-block; white-space: nowrap; color: #777777; box-sizing: border-box
               li  display: inline-block; white-space: nowrap; color: #777777; box-sizing: border-box; vertical-align: middle; border-left: 1px solid #dddddd
-                a  display: block; white-space: nowrap; color: #777777; background-color: #ffffff; padding: 6.4px 10px 6.4px 10px; box-sizing: border-box
+                a  display: block; white-space: nowrap; color: #777777; background-color: #ffffff; padding: 6.4px 10px 6.4px 10px; box-sizing: border-box; align-content: center
                 ul  display: none; white-space: nowrap; color: #777777; background-color: #ffffff; box-sizing: border-box; border-top: 1px solid #dddddd; border-right: 1px solid #dddddd; border-bottom: 1px solid #dddddd; border-left: 1px solid #dddddd
                   li  display: block; white-space: nowrap; color: #777777; box-sizing: border-box; vertical-align: middle
-                    a  display: block; white-space: nowrap; color: #777777; padding: 6.4px 10px 6.4px 10px; box-sizing: border-box
+                    a  display: block; white-space: nowrap; color: #777777; padding: 6.4px 10px 6.4px 10px; box-sizing: border-box; align-content: center
                       span  display: inline-block; white-space: nowrap; color: #777777; font-weight: 900; box-sizing: border-box
                   li  display: block; white-space: nowrap; color: #777777; box-sizing: border-box; vertical-align: middle
-                    a  display: block; white-space: nowrap; color: #777777; padding: 6.4px 10px 6.4px 10px; box-sizing: border-box
+                    a  display: block; white-space: nowrap; color: #777777; padding: 6.4px 10px 6.4px 10px; box-sizing: border-box; align-content: center
                       span  display: inline-block; white-space: nowrap; color: #777777; box-sizing: border-box
                   li  display: block; white-space: nowrap; color: #777777; box-sizing: border-box; vertical-align: middle
-                    a  display: block; white-space: nowrap; color: #777777; padding: 6.4px 10px 6.4px 10px; box-sizing: border-box
+                    a  display: block; white-space: nowrap; color: #777777; padding: 6.4px 10px 6.4px 10px; box-sizing: border-box; align-content: center
                       span  display: inline-block; white-space: nowrap; color: #777777; font-weight: 900; box-sizing: border-box
                   li  display: block; white-space: nowrap; color: #777777; box-sizing: border-box; vertical-align: middle
-                    a  display: block; white-space: nowrap; color: #777777; padding: 6.4px 10px 6.4px 10px; box-sizing: border-box
+                    a  display: block; white-space: nowrap; color: #777777; padding: 6.4px 10px 6.4px 10px; box-sizing: border-box; align-content: center
                       span  display: inline-block; white-space: nowrap; color: #777777; font-weight: 900; box-sizing: border-box
                   li  display: block; white-space: nowrap; color: #777777; box-sizing: border-box; vertical-align: middle
-                    a  display: block; white-space: nowrap; color: #777777; padding: 6.4px 10px 6.4px 10px; box-sizing: border-box
+                    a  display: block; white-space: nowrap; color: #777777; padding: 6.4px 10px 6.4px 10px; box-sizing: border-box; align-content: center
                       span  display: inline-block; white-space: nowrap; color: #777777; font-weight: 900; box-sizing: border-box
                   li  display: block; white-space: nowrap; color: #777777; box-sizing: border-box; vertical-align: middle
-                    a  display: block; white-space: nowrap; color: #777777; padding: 6.4px 10px 6.4px 10px; box-sizing: border-box
+                    a  display: block; white-space: nowrap; color: #777777; padding: 6.4px 10px 6.4px 10px; box-sizing: border-box; align-content: center
                       span  display: inline-block; white-space: nowrap; color: #777777; font-weight: 900; box-sizing: border-box
                   li  display: block; white-space: nowrap; color: #777777; box-sizing: border-box; vertical-align: middle
-                    a  display: block; white-space: nowrap; color: #777777; padding: 6.4px 10px 6.4px 10px; box-sizing: border-box
+                    a  display: block; white-space: nowrap; color: #777777; padding: 6.4px 10px 6.4px 10px; box-sizing: border-box; align-content: center
                       span  display: inline-block; white-space: nowrap; color: #777777; font-weight: 900; box-sizing: border-box
                   li  display: block; white-space: nowrap; color: #777777; box-sizing: border-box; vertical-align: middle
-                    a  display: block; white-space: nowrap; color: #777777; padding: 6.4px 10px 6.4px 10px; box-sizing: border-box
+                    a  display: block; white-space: nowrap; color: #777777; padding: 6.4px 10px 6.4px 10px; box-sizing: border-box; align-content: center
                       span  display: inline-block; white-space: nowrap; color: #777777; font-weight: 900; box-sizing: border-box
                   li  display: block; white-space: nowrap; color: #777777; box-sizing: border-box; vertical-align: middle
-                    a  display: block; white-space: nowrap; color: #777777; padding: 6.4px 10px 6.4px 10px; box-sizing: border-box
+                    a  display: block; white-space: nowrap; color: #777777; padding: 6.4px 10px 6.4px 10px; box-sizing: border-box; align-content: center
                       span  display: inline-block; white-space: nowrap; color: #777777; font-weight: 900; box-sizing: border-box
             ul  display: inline-block; white-space: nowrap; color: #777777; box-sizing: border-box
               li  display: inline-block; white-space: nowrap; color: #777777; box-sizing: border-box; vertical-align: middle; border-left: 1px solid #dddddd
-                a  display: block; white-space: nowrap; color: #777777; background-color: #ffffff; padding: 6.4px 10px 6.4px 10px; box-sizing: border-box
+                a  display: block; white-space: nowrap; color: #777777; background-color: #ffffff; padding: 6.4px 10px 6.4px 10px; box-sizing: border-box; align-content: center
                 ul  display: none; white-space: nowrap; color: #777777; background-color: #ffffff; box-sizing: border-box; border-top: 1px solid #dddddd; border-right: 1px solid #dddddd; border-bottom: 1px solid #dddddd; border-left: 1px solid #dddddd
                   li  display: block; white-space: nowrap; color: #777777; box-sizing: border-box; vertical-align: middle
-                    a  display: block; white-space: nowrap; color: #777777; padding: 6.4px 10px 6.4px 10px; box-sizing: border-box
+                    a  display: block; white-space: nowrap; color: #777777; padding: 6.4px 10px 6.4px 10px; box-sizing: border-box; align-content: center
                   li  display: block; white-space: nowrap; color: #777777; box-sizing: border-box; vertical-align: middle
-                    a  display: block; white-space: nowrap; color: #777777; padding: 6.4px 10px 6.4px 10px; box-sizing: border-box
+                    a  display: block; white-space: nowrap; color: #777777; padding: 6.4px 10px 6.4px 10px; box-sizing: border-box; align-content: center
                   li  display: block; white-space: nowrap; color: #777777; box-sizing: border-box; vertical-align: middle
-                    a  display: block; white-space: nowrap; color: #777777; padding: 6.4px 10px 6.4px 10px; box-sizing: border-box
+                    a  display: block; white-space: nowrap; color: #777777; padding: 6.4px 10px 6.4px 10px; box-sizing: border-box; align-content: center
                   li  display: block; white-space: nowrap; color: #777777; box-sizing: border-box; vertical-align: middle
-                    a  display: block; white-space: nowrap; color: #777777; padding: 6.4px 10px 6.4px 10px; box-sizing: border-box
+                    a  display: block; white-space: nowrap; color: #777777; padding: 6.4px 10px 6.4px 10px; box-sizing: border-box; align-content: center
                   li  display: block; white-space: nowrap; color: #777777; box-sizing: border-box; vertical-align: middle
-                    a  display: block; white-space: nowrap; color: #777777; padding: 6.4px 10px 6.4px 10px; box-sizing: border-box
+                    a  display: block; white-space: nowrap; color: #777777; padding: 6.4px 10px 6.4px 10px; box-sizing: border-box; align-content: center
                   li  display: block; white-space: nowrap; color: #777777; box-sizing: border-box; vertical-align: middle
-                    a  display: block; white-space: nowrap; color: #777777; padding: 6.4px 10px 6.4px 10px; box-sizing: border-box
+                    a  display: block; white-space: nowrap; color: #777777; padding: 6.4px 10px 6.4px 10px; box-sizing: border-box; align-content: center
             div#search-input-nav  display: block; white-space: nowrap; color: #777777; box-sizing: border-box; border-left: 1px solid #dddddd
               label  display: inline; white-space: nowrap; color: #777777; padding: 0px 0px 0px 8px; box-sizing: border-box
                 span  display: inline-block; white-space: nowrap; color: #777777; font-weight: 900; box-sizing: border-box
@@ -117,9 +117,9 @@ html  display: block; box-sizing: border-box
       rustdoc-topbar  display: flex; color: #000000; background-color: #f5f5f5; width: 100%; box-sizing: border-box
         h2  display: block; white-space: nowrap; color: #000000; font-weight: 500; text-decoration-line: underline; margin: auto auto auto auto; padding: 3px 0px 0px 0px; box-sizing: border-box; text-align: center
           a  display: inline; white-space: nowrap; color: #000000; font-weight: 500; box-sizing: border-box; text-align: center
-      nav  display: block; color: #000000; background-color: #f5f5f5; width: 100%; box-sizing: border-box
-        div  display: flex; color: #000000; margin: 14px 32px 16px 32px; box-sizing: border-box
-          h2  display: block; color: #000000; font-weight: 500; text-decoration-line: underline; margin: 0px -8px 0px -8px; box-sizing: border-box
+      nav  display: block; color: #000000; background-color: #f5f5f5; width: 100%; box-sizing: border-box; flex-shrink: 0; flex-basis: 200px
+        div  display: flex; color: #000000; margin: 14px 32px 16px 32px; box-sizing: border-box; flex-wrap: wrap; justify-content: center; align-items: center; row-gap: 10px; column-gap: 32px
+          h2  display: block; color: #000000; font-weight: 500; text-decoration-line: underline; margin: 0px -8px 0px -8px; box-sizing: border-box; align-self: start; flex-grow: 1
             a  display: block; color: #000000; font-weight: 500; box-sizing: border-box
             span  display: block; color: #000000; box-sizing: border-box
         div  display: block; color: #000000; margin: 16px 0px 0px 0px; padding: 0px 0px 0px 24px; box-sizing: border-box
@@ -149,8 +149,8 @@ html  display: block; box-sizing: border-box
               li  display: list-item; color: #000000; box-sizing: border-box
                 a  display: block; white-space: nowrap; color: #356da4; margin: 0px 4px 0px 0px; padding: 4px 4px 4px 0px; box-sizing: border-box
           div#rustdoc-modnav  display: block; color: #000000; box-sizing: border-box
-      div  display: none; color: #808080; width: 9px; box-sizing: border-box
-      main  display: block; color: #000000; margin: 32px 0px 0px 0px; padding: 0px 15px 40px 15px; box-sizing: border-box
+      div  display: none; color: #808080; width: 9px; box-sizing: border-box; justify-content: start; align-items: center
+      main  display: block; color: #000000; margin: 32px 0px 0px 0px; padding: 0px 15px 40px 15px; box-sizing: border-box; flex-grow: 1
         div  display: block; color: #000000; margin: 0px auto 0px 0px; max-width: 960px; box-sizing: border-box
           section#main-content  display: block; color: #000000; box-sizing: border-box
             div  display: grid; color: #000000; margin: 0px 0px 15px 0px; padding: 0px 0px 6px 0px; box-sizing: border-box

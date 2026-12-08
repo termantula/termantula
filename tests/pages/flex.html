@@ -1,0 +1,29 @@
+<!DOCTYPE html>
+<title>Flexbox</title>
+<!-- Flex layout: a nav bar, a row of cards, centring, space-between, a
+     list laid out as a row, wrapping, columns and order. -->
+<style>
+nav { display: flex; gap: 16px; background: #222; color: white; padding: 0 8px }
+nav .logo { flex-grow: 1; font-weight: bold }
+.cards { display: flex; gap: 8px; margin-top: 16px }
+.card { flex: 1; border: 1px solid; padding: 8px; background: #eef }
+.center { display: flex; justify-content: center; margin-top: 16px }
+.split { display: flex; justify-content: space-between }
+</style>
+<nav><span class=logo>Termantula</span><a href=/docs>Docs</a><a href=/blog>Blog</a><a href=/about>About</a></nav>
+<div class=cards>
+ <div class=card><h3>Fast</h3><p>Pages load in the background while you read.</p></div>
+ <div class=card><h3>Small</h3><p>A single binary.</p></div>
+ <div class=card><h3>Keyboard first</h3><p>Vim keys, link hints and tabs.</p></div>
+</div>
+<div class=center><span>Centred text</span></div>
+<div class=split><span>Left</span><span>Right</span></div>
+<ul style="display:flex; gap: 8px; list-style: none"><li>One</li><li>Two</li><li>Three</li></ul>
+<div style="display:flex; flex-wrap: wrap; gap: 0 16px; width: 200px">
+ <span>alpha</span><span>beta</span><span>gamma</span><span>delta</span><span>epsilon</span>
+</div>
+<div style="display:flex; gap: 16px">
+ <div style="display:flex; flex-direction: column"><b>Name</b><span>Ada Lovelace</span></div>
+ <div style="display:flex; flex-direction: column"><b>Born</b><span>1815</span></div>
+ <div style="order: -1; align-self: center">*</div>
+</div>

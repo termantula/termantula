@@ -1,0 +1,46 @@
+---
+source: tests/pages.rs
+expression: text_styles
+input_file: tests/pages/flex.html
+---
+1:1 " "  on #222222
+1:2 "Termantula"  #ffffff on #222222 bold
+1:12 "                                          "  on #222222
+1:54 "[1]Docs"  #0000ee on #222222 underline
+1:61 "  "  on #222222
+1:63 "[2]Blog"  #0000ee on #222222 underline
+1:70 "  "  on #222222
+1:72 "[3]About"  #0000ee on #222222 underline
+1:80 " "  on #222222
+3:1 "                          "  on #eeeeff
+3:28 "                          "  on #eeeeff
+3:55 "                          "  on #eeeeff
+4:1 "                          "  on #eeeeff
+4:28 "                          "  on #eeeeff
+4:55 "                          "  on #eeeeff
+5:1 " "  on #eeeeff
+5:2 "Fast"  on #eeeeff bold
+5:6 "                     "  on #eeeeff
+5:28 " "  on #eeeeff
+5:29 "Small"  on #eeeeff bold
+5:34 "                    "  on #eeeeff
+5:55 " "  on #eeeeff
+5:56 "Keyboard first"  on #eeeeff bold
+5:70 "           "  on #eeeeff
+6:1 "                          "  on #eeeeff
+6:28 "                          "  on #eeeeff
+6:55 "                          "  on #eeeeff
+7:1 " Pages load in the        "  on #eeeeff
+7:28 " A single binary.         "  on #eeeeff
+7:55 " Vim keys, link hints and "  on #eeeeff
+8:1 " background while you     "  on #eeeeff
+8:28 "                          "  on #eeeeff
+8:55 " tabs.                    "  on #eeeeff
+9:1 " read.                    "  on #eeeeff
+9:28 "                          "  on #eeeeff
+9:55 "                          "  on #eeeeff
+10:1 "                          "  on #eeeeff
+10:28 "                          "  on #eeeeff
+10:55 "                          "  on #eeeeff
+19:4 "Name"  bold
+19:18 "Born"  bold

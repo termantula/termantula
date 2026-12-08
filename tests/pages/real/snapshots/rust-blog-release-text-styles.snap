@@ -4,908 +4,899 @@ expression: text_styles
 input_file: tests/pages/real/rust-blog-release.html
 ---
 1:33 "[1] Rust Blog"  #000000
-3:9 "* "  #222222
-3:36 "[2]Rust"  #2a3439 underline
-5:9 "* "  #222222
-5:35 "[3]Install"  #2a3439 underline
-7:9 "* "  #222222
-7:36 "[4]Learn"  #2a3439 underline
-9:9 "* "  #222222
-9:36 "[5]Tools"  #2a3439 underline
-11:9 "* "  #222222
-11:33 "[6]Governance"  #2a3439 underline
-13:9 "* "  #222222
-13:34 "[7]Community"  #2a3439 underline
-19:3 "Announcing Rust 1.100.0"  #000000 bold underline
-20:3 "                                                                                            "  on #ffc832
-21:3 "Nov. 12, 2026 · The Rust Release Team"  #2a3439
-26:3 "The Rust team is happy to announce a new version of Rust, 1.100.0. Rust is a"  #000000
-27:3 "programming language empowering everyone to build reliable and efficient"  #000000
-28:3 "software."  #000000
-31:3 "If you have a previous version of Rust installed via "  #000000
-31:56 "rustup"  #000000 on #2a34390d
-31:62 ", you can get"  #000000
-32:3 "1.100.0 with:"  #000000
-35:3 "                                                                            "  on #2a34390d
-36:3 "                                                                            "  on #2a34390d
-37:3 "   "  on #2a34390d
-37:6 "$ rustup update stable"  #000000 on #2a34390d
-37:28 "                                                   "  on #2a34390d
-38:3 "                                                                            "  on #2a34390d
-41:3 "If you don't have it already, you can get "  #000000
-41:45 "[8]"  #000000 underline
-41:48 "rustup"  #000000 on #2a34390d underline
-41:54 " from the appropriate"  #000000
-42:3 "page on our website, and check out the "  #000000
-42:42 "[9]detailed release notes for"  #000000 underline
-43:3 "1.100.0"  #000000 underline
-43:10 "."  #000000
-47:3 "If you'd like to help us out by testing future releases, you might consider"  #000000
-48:3 "updating locally to use the beta channel ("  #000000
-48:45 "rustup default beta"  #000000 on #2a34390d
-48:64 ") or the"  #000000
-49:3 "nightly channel ("  #000000
-49:20 "rustup default nightly"  #000000 on #2a34390d
-49:42 "). Please "  #000000
-49:52 "[10]report"  #000000 underline
-49:62 " any bugs you"  #000000
-50:3 "might come across!"  #000000
-53:3 "[11] What's in 1.100.0 stable"  #000000 bold underline
+3:12 "[2]Rust"  #2a3439 underline
+3:27 "[3]Install"  #2a3439 underline
+3:45 "[4]Learn"  #2a3439 underline
+3:61 "[5]Tools"  #2a3439 underline
+5:24 "[6]Governance"  #2a3439 underline
+5:45 "[7]Community"  #2a3439 underline
+11:3 "Announcing Rust 1.100.0"  #000000 bold underline
+12:3 "                                                                                            "  on #ffc832
+13:3 "Nov. 12, 2026 · The Rust Release Team"  #2a3439
+18:3 "The Rust team is happy to announce a new version of Rust, 1.100.0. Rust is a"  #000000
+19:3 "programming language empowering everyone to build reliable and efficient"  #000000
+20:3 "software."  #000000
+23:3 "If you have a previous version of Rust installed via "  #000000
+23:56 "rustup"  #000000 on #2a34390d
+23:62 ", you can get"  #000000
+24:3 "1.100.0 with:"  #000000
+27:3 "                                                                            "  on #2a34390d
+28:3 "                                                                            "  on #2a34390d
+29:3 "   "  on #2a34390d
+29:6 "$ rustup update stable"  #000000 on #2a34390d
+29:28 "                                                   "  on #2a34390d
+30:3 "                                                                            "  on #2a34390d
+33:3 "If you don't have it already, you can get "  #000000
+33:45 "[8]"  #000000 underline
+33:48 "rustup"  #000000 on #2a34390d underline
+33:54 " from the appropriate"  #000000
+34:3 "page on our website, and check out the "  #000000
+34:42 "[9]detailed release notes for"  #000000 underline
+35:3 "1.100.0"  #000000 underline
+35:10 "."  #000000
+39:3 "If you'd like to help us out by testing future releases, you might consider"  #000000
+40:3 "updating locally to use the beta channel ("  #000000
+40:45 "rustup default beta"  #000000 on #2a34390d
+40:64 ") or the"  #000000
+41:3 "nightly channel ("  #000000
+41:20 "rustup default nightly"  #000000 on #2a34390d
+41:42 "). Please "  #000000
+41:52 "[10]report"  #000000 underline
+41:62 " any bugs you"  #000000
+42:3 "might come across!"  #000000
+45:3 "[11] What's in 1.100.0 stable"  #000000 bold underline
+46:3 "* "  #000000
+46:5 "[12]Never type"  #000000 underline
+48:3 "* "  #000000
+48:5 "[13]"  #000000 underline
+48:9 "Allocator"  #000000 on #2a34390d underline
+48:18 " API"  #000000 underline
+50:3 "* "  #000000
+50:5 "[14]"  #000000 underline
+50:9 "DropGuard"  #000000 on #2a34390d underline
+50:18 " API"  #000000 underline
+52:3 "* "  #000000
+52:5 "[15]Conjuring zero-sized types"  #000000 underline
 54:3 "* "  #000000
-54:5 "[12]Never type"  #000000 underline
+54:5 "[16]Reporting unused dependencies in Cargo"  #000000 underline
 56:3 "* "  #000000
-56:5 "[13]"  #000000 underline
-56:9 "Allocator"  #000000 on #2a34390d underline
-56:18 " API"  #000000 underline
+56:5 "[17]Reducing Cargo cache collisions"  #000000 underline
 58:3 "* "  #000000
-58:5 "[14]"  #000000 underline
-58:9 "DropGuard"  #000000 on #2a34390d underline
-58:18 " API"  #000000 underline
+58:5 "[18]Cargo min-publish-age"  #000000 underline
 60:3 "* "  #000000
-60:5 "[15]Conjuring zero-sized types"  #000000 underline
-62:3 "* "  #000000
-62:5 "[16]Reporting unused dependencies in Cargo"  #000000 underline
-64:3 "* "  #000000
-64:5 "[17]Reducing Cargo cache collisions"  #000000 underline
-66:3 "* "  #000000
-66:5 "[18]Cargo min-publish-age"  #000000 underline
-68:3 "* "  #000000
-68:5 "[19]Stabilized APIs"  #000000 underline
-72:3 "[20]"  #000000 bold underline
-72:7 " Never type"  #000000 bold
-75:3 "After 10 years and 5 failed stabilization attempts, "  #000000
-75:55 "the "  #000000 bold
-75:59 "[21]never type"  #000000 bold underline
-75:73 " is"  #000000 bold
-76:3 "finally stable"  #000000 bold
-76:17 "! This also completes the "  #000000
-76:43 "[22]project goal"  #000000 underline
-76:59 " for this work."  #000000
-79:3 "The never type, spelled "  #000000
-79:27 "!"  #000000 on #2a34390d
-79:28 " in code, is the canonical uninhabited type. It"  #000000
-80:3 "represents the type of diverging computations – computations which never"  #000000
-81:3 "resolve to any value – where any code that follows is unreachable."  #000000
-82:3 "Expressions that terminate control flow, such as "  #000000
-82:52 "return"  #000000 on #2a34390d
-82:58 ", "  #000000
-82:60 "break"  #000000 on #2a34390d
-82:65 ", and"  #000000
-83:3 "[23]"  #000000 underline
-83:7 "std::process::exit"  #000000 on #2a34390d underline
-83:25 ", also have the type "  #000000
-83:46 "!"  #000000 on #2a34390d
-83:47 "."  #000000
-87:3 "Since having a value of the never type is impossible, Rust permits a"  #000000
-88:3 "never-to-any coercion, allowing to turn "  #000000
-88:43 "!"  #000000 on #2a34390d
-88:44 " into any other type (this is what"  #000000
-89:3 "distinguishes it from any other uninhabited types). This can be used, for"  #000000
-90:3 "example, to not return a value from one of the branches of a "  #000000
-90:64 "match"  #000000 on #2a34390d
-90:69 " or an "  #000000
-90:76 "if"  #000000 on #2a34390d
-90:78 ":"  #000000
-93:3 "                                                                            "  on #2a34390d
+60:5 "[19]Stabilized APIs"  #000000 underline
+64:3 "[20]"  #000000 bold underline
+64:7 " Never type"  #000000 bold
+67:3 "After 10 years and 5 failed stabilization attempts, "  #000000
+67:55 "the "  #000000 bold
+67:59 "[21]never type"  #000000 bold underline
+67:73 " is"  #000000 bold
+68:3 "finally stable"  #000000 bold
+68:17 "! This also completes the "  #000000
+68:43 "[22]project goal"  #000000 underline
+68:59 " for this work."  #000000
+71:3 "The never type, spelled "  #000000
+71:27 "!"  #000000 on #2a34390d
+71:28 " in code, is the canonical uninhabited type. It"  #000000
+72:3 "represents the type of diverging computations – computations which never"  #000000
+73:3 "resolve to any value – where any code that follows is unreachable."  #000000
+74:3 "Expressions that terminate control flow, such as "  #000000
+74:52 "return"  #000000 on #2a34390d
+74:58 ", "  #000000
+74:60 "break"  #000000 on #2a34390d
+74:65 ", and"  #000000
+75:3 "[23]"  #000000 underline
+75:7 "std::process::exit"  #000000 on #2a34390d underline
+75:25 ", also have the type "  #000000
+75:46 "!"  #000000 on #2a34390d
+75:47 "."  #000000
+79:3 "Since having a value of the never type is impossible, Rust permits a"  #000000
+80:3 "never-to-any coercion, allowing to turn "  #000000
+80:43 "!"  #000000 on #2a34390d
+80:44 " into any other type (this is what"  #000000
+81:3 "distinguishes it from any other uninhabited types). This can be used, for"  #000000
+82:3 "example, to not return a value from one of the branches of a "  #000000
+82:64 "match"  #000000 on #2a34390d
+82:69 " or an "  #000000
+82:76 "if"  #000000 on #2a34390d
+82:78 ":"  #000000
+85:3 "                                                                            "  on #2a34390d
+86:3 "   "  on #2a34390d
+86:6 "fn"  #994cc3 on #2a34390d
+86:8 " mrrrow"  #4876d6 on #2a34390d
+86:15 "("  #000000 on #2a34390d
+86:16 "option"  #4876d6 on #2a34390d
+86:22 ":"  #0c969b on #2a34390d
+86:23 " Option<u32>) {"  #000000 on #2a34390d
+86:38 "                                         "  on #2a34390d
+87:3 "   "  on #2a34390d
+87:6 "    let"  #994cc3 on #2a34390d
+87:13 " value"  #4876d6 on #2a34390d
+87:19 " = match"  #994cc3 on #2a34390d
+87:27 " option"  #4876d6 on #2a34390d
+87:34 " {"  #000000 on #2a34390d
+87:36 "                                           "  on #2a34390d
+88:3 "   "  on #2a34390d
+88:6 "        //"  #989fb1 on #2a34390d
+88:16 " `x` has type `u32`"  #939dbb on #2a34390d
+88:35 "                                            "  on #2a34390d
+89:3 "   "  on #2a34390d
+89:6 "        Some("  #000000 on #2a34390d
+89:19 "x"  #4876d6 on #2a34390d
+89:20 ")"  #000000 on #2a34390d
+89:21 " =>"  #0c969b on #2a34390d
+89:24 " x"  #4876d6 on #2a34390d
+89:26 ","  #000000 on #2a34390d
+89:27 "                                                    "  on #2a34390d
+90:3 "   "  on #2a34390d
+90:6 "        //"  #989fb1 on #2a34390d
+90:16 " `return` has type `!`, which is then coerced to `u32`,"  #939dbb on #2a34390d
+90:71 "        "  on #2a34390d
+91:3 "   "  on #2a34390d
+91:6 "        //"  #989fb1 on #2a34390d
+91:16 " allowing the `match` to pass type checking."  #939dbb on #2a34390d
+91:60 "                   "  on #2a34390d
+92:3 "   "  on #2a34390d
+92:6 "        None"  #000000 on #2a34390d
+92:18 " =>"  #0c969b on #2a34390d
+92:21 " return"  #994cc3 on #2a34390d
+92:28 ","  #000000 on #2a34390d
+92:29 "                                                  "  on #2a34390d
+93:3 "   "  on #2a34390d
+93:6 "    };"  #000000 on #2a34390d
+93:12 "                                                                   "  on #2a34390d
 94:3 "   "  on #2a34390d
-94:6 "fn"  #994cc3 on #2a34390d
-94:8 " mrrrow"  #4876d6 on #2a34390d
-94:15 "("  #000000 on #2a34390d
-94:16 "option"  #4876d6 on #2a34390d
-94:22 ":"  #0c969b on #2a34390d
-94:23 " Option<u32>) {"  #000000 on #2a34390d
-94:38 "                                         "  on #2a34390d
+94:6 "    //"  #989fb1 on #2a34390d
+94:12 " ..."  #939dbb on #2a34390d
+94:16 "                                                               "  on #2a34390d
 95:3 "   "  on #2a34390d
-95:6 "    let"  #994cc3 on #2a34390d
-95:13 " value"  #4876d6 on #2a34390d
-95:19 " = match"  #994cc3 on #2a34390d
-95:27 " option"  #4876d6 on #2a34390d
-95:34 " {"  #000000 on #2a34390d
-95:36 "                                           "  on #2a34390d
-96:3 "   "  on #2a34390d
-96:6 "        //"  #989fb1 on #2a34390d
-96:16 " `x` has type `u32`"  #939dbb on #2a34390d
-96:35 "                                            "  on #2a34390d
-97:3 "   "  on #2a34390d
-97:6 "        Some("  #000000 on #2a34390d
-97:19 "x"  #4876d6 on #2a34390d
-97:20 ")"  #000000 on #2a34390d
-97:21 " =>"  #0c969b on #2a34390d
-97:24 " x"  #4876d6 on #2a34390d
-97:26 ","  #000000 on #2a34390d
-97:27 "                                                    "  on #2a34390d
-98:3 "   "  on #2a34390d
-98:6 "        //"  #989fb1 on #2a34390d
-98:16 " `return` has type `!`, which is then coerced to `u32`,"  #939dbb on #2a34390d
-98:71 "        "  on #2a34390d
-99:3 "   "  on #2a34390d
-99:6 "        //"  #989fb1 on #2a34390d
-99:16 " allowing the `match` to pass type checking."  #939dbb on #2a34390d
-99:60 "                   "  on #2a34390d
-100:3 "   "  on #2a34390d
-100:6 "        None"  #000000 on #2a34390d
-100:18 " =>"  #0c969b on #2a34390d
-100:21 " return"  #994cc3 on #2a34390d
-100:28 ","  #000000 on #2a34390d
-100:29 "                                                  "  on #2a34390d
-101:3 "   "  on #2a34390d
-101:6 "    };"  #000000 on #2a34390d
-101:12 "                                                                   "  on #2a34390d
-102:3 "   "  on #2a34390d
-102:6 "    //"  #989fb1 on #2a34390d
-102:12 " ..."  #939dbb on #2a34390d
-102:16 "                                                               "  on #2a34390d
-103:3 "   "  on #2a34390d
-103:6 "}"  #000000 on #2a34390d
-103:7 "                                                                        "  on #2a34390d
-104:3 "                                                                            "  on #2a34390d
+95:6 "}"  #000000 on #2a34390d
+95:7 "                                                                        "  on #2a34390d
+96:3 "                                                                            "  on #2a34390d
+97:3 "                                                                            "  on #2a34390d
+100:3 "While the never type could already be used and observed this way, and even"  #000000
+101:3 "named in the return type of functions ("  #000000
+101:42 "-> !"  #000000 on #2a34390d
+101:46 "), this release allows naming the"  #000000
+102:3 "never type anywhere:"  #000000
 105:3 "                                                                            "  on #2a34390d
-108:3 "While the never type could already be used and observed this way, and even"  #000000
-109:3 "named in the return type of functions ("  #000000
-109:42 "-> !"  #000000 on #2a34390d
-109:46 "), this release allows naming the"  #000000
-110:3 "never type anywhere:"  #000000
-113:3 "                                                                            "  on #2a34390d
-114:3 "   "  on #2a34390d
-114:6 "fn"  #994cc3 on #2a34390d
-114:8 " infallible_unwrap"  #4876d6 on #2a34390d
-114:26 "<T>("  #000000 on #2a34390d
-114:30 "res"  #4876d6 on #2a34390d
-114:33 ":"  #0c969b on #2a34390d
-114:34 " Result<T,"  #000000 on #2a34390d
-114:44 " !"  #994cc3 on #2a34390d
-114:46 ">)"  #000000 on #2a34390d
-114:48 " ->"  #0c969b on #2a34390d
-114:51 " T {"  #000000 on #2a34390d
-114:55 "                        "  on #2a34390d
-115:3 "   "  on #2a34390d
-115:6 "    //"  #989fb1 on #2a34390d
-115:12 " ^^ writing `Result<_, !>` was not allowed before"  #939dbb on #2a34390d
-115:61 "                  "  on #2a34390d
-116:3 "   "  on #2a34390d
-116:6 "    let"  #994cc3 on #2a34390d
-116:13 " Ok("  #000000 on #2a34390d
-116:17 "v"  #4876d6 on #2a34390d
-116:18 ")"  #000000 on #2a34390d
-116:19 " ="  #994cc3 on #2a34390d
-116:21 " res"  #4876d6 on #2a34390d
-116:25 ";"  #000000 on #2a34390d
-116:26 "                                                     "  on #2a34390d
-117:3 "   "  on #2a34390d
-117:6 "    v"  #4876d6 on #2a34390d
-117:11 "                                                                    "  on #2a34390d
-118:3 "   "  on #2a34390d
-118:6 "}"  #000000 on #2a34390d
-118:7 "                                                                        "  on #2a34390d
-119:3 "                                                                            "  on #2a34390d
-120:3 "                                                                            "  on #2a34390d
-123:3 "Additionally this release changes "  #000000
-123:37 "[24]"  #000000 underline
-123:41 "Infallible"  #000000 on #2a34390d underline
-123:51 " to be an alias to the never"  #000000
-124:3 "type. That makes all old APIs that used "  #000000
-124:43 "Infallible"  #000000 on #2a34390d
-124:53 " be compatible with using"  #000000
-125:3 "!"  #000000 on #2a34390d
-125:4 ". This was the plan ever since the introduction of "  #000000
-125:55 "Infallible"  #000000 on #2a34390d
-125:65 " and is one of"  #000000
-126:3 "the reasons why the never type stabilization was so hard (waffle gave a"  #000000
-127:3 "[25]talk"  #000000 underline
-127:11 " about some of the troubles of the stabilization)."  #000000
-130:3 "Unfortunately, to allow changing "  #000000
-130:36 "Infallible"  #000000 on #2a34390d
-130:46 ", we had to introduce a breaking"  #000000
-131:3 "change. This release changes the \"never type fallback\" from "  #000000
-131:63 "()"  #000000 on #2a34390d
-131:65 " to "  #000000
-131:69 "!"  #000000 on #2a34390d
-131:70 " in"  #000000
-132:3 "editions "  #000000
-132:12 "before"  #000000 bold
-132:18 " 2024 (i.e. 2015, 2018, and 2021), similarly to what has"  #000000
-133:3 "[26]already been done in edition 2024"  #000000 underline
-133:40 ". This should largely be unnoticeable,"  #000000
-134:3 "but can affect code in some rare cases (for example when ignoring a result"  #000000
-135:3 "of a function returning a generic parameter). Note that this change might"  #000000
-136:3 "also make the compiler detect more code as unreachable."  #000000
-140:3 "We tried to minimize the impact of this breaking change as much as possible,"  #000000
-141:3 "by providing future compatibility warnings far in advance and releasing"  #000000
-142:3 "fixes to public crates that have been broken by this. If a dependency is"  #000000
-143:3 "failing due to issues with the never type, consider updating it, as a fix"  #000000
-144:3 "might have already been released for it."  #000000
-147:3 "[27]"  #000000 bold underline
-147:7 " "  #000000 bold
-147:8 "Allocator"  #000000 on #2a34390d bold
-147:17 " API"  #000000 bold
-150:3 "This release brings about the stabilization of the core parts of"  #000000
-151:3 "[28]"  #000000 underline
-151:7 "allocator_api"  #000000 on #2a34390d underline
-151:20 ", enabling library authors to define custom allocators that"  #000000
-152:3 "can be used together with certain standard library types - currently "  #000000
-152:72 "Vec"  #000000 on #2a34390d
-152:75 " and"  #000000
-153:3 "Box"  #000000 on #2a34390d
-153:6 ". These are enabled through the newly-stabilized "  #000000
-153:55 "[29]"  #000000 underline
-153:59 "Allocator"  #000000 on #2a34390d underline
-153:68 " trait."  #000000
-157:3 "This is the foundation of the "  #000000
-157:33 "[30]Allocators 1.0 project goal"  #000000 underline
-157:64 ". A lot remains"  #000000
-158:3 "to be done still, including expanding the API surface usable with custom"  #000000
-159:3 "allocators and stabilizing their use on more collections and pointer types;"  #000000
-160:3 "with the core trait and design out of the way though, expect to see more"  #000000
-161:3 "being stabilized soon!"  #000000
-164:3 "[31]"  #000000 bold underline
-164:7 " "  #000000 bold
-164:8 "DropGuard"  #000000 on #2a34390d bold
-164:17 ": run a closure on every exit path"  #000000 bold
-167:3 "The "  #000000
-167:7 "Drop"  #000000 on #2a34390d
-167:11 " trait in Rust makes it possible to run code when a variable goes"  #000000
-168:3 "out of scope, regardless of whether we "  #000000
-168:42 "return"  #000000 on #2a34390d
-168:48 ", "  #000000
-168:50 "?"  #000000 on #2a34390d
-168:51 ", or panic. "  #000000
-168:63 "Drop"  #000000 on #2a34390d
-168:67 " being a"  #000000
-169:3 "part of types means that "  #000000
-169:28 "[32]in Rust you never have to close a socket"  #000000 underline
-169:72 "."  #000000
-173:3 "Implementing "  #000000
-173:16 "Drop"  #000000 on #2a34390d
-173:20 " can however feel a little inconvenient when all you want"  #000000
-174:3 "is to run some code unconditionally when a function exits. This is why we’re"  #000000
-175:3 "introducing "  #000000
-175:15 "core::mem::DropGuard"  #000000 on #2a34390d
-175:35 ": a new helper type that runs a closure when"  #000000
-176:3 "dropped."  #000000
-179:3 "DropGuard"  #000000 on #2a34390d
-179:12 " takes two arguments: a variable and a closure. It implements "  #000000
-179:74 "Deref"  #000000 on #2a34390d
-180:3 "and "  #000000
-180:7 "DerefMut"  #000000 on #2a34390d
-180:15 " so you can keep working with the variable as normal. But when"  #000000
-181:3 "dropped it runs the closure and consumes the variable."  #000000
-185:3 "DropGuard"  #000000 on #2a34390d
-185:12 " also implements a "  #000000
-185:31 "dismiss"  #000000 on #2a34390d
-185:38 " associated function"  #000000
-185:58 "[33][1]"  #000000 underline
-185:65 " which returns"  #000000
-186:3 "the variable from the guard without running the destructor. This makes it"  #000000
-187:3 "possible to quickly implement all-or-nothing transaction-like APIs with a"  #000000
-188:3 "rollback. Here is an example implementing a parser which uses a guard to"  #000000
-189:3 "roll back mutations in case of failure:"  #000000
-192:3 "                                                                            "  on #2a34390d
+106:3 "   "  on #2a34390d
+106:6 "fn"  #994cc3 on #2a34390d
+106:8 " infallible_unwrap"  #4876d6 on #2a34390d
+106:26 "<T>("  #000000 on #2a34390d
+106:30 "res"  #4876d6 on #2a34390d
+106:33 ":"  #0c969b on #2a34390d
+106:34 " Result<T,"  #000000 on #2a34390d
+106:44 " !"  #994cc3 on #2a34390d
+106:46 ">)"  #000000 on #2a34390d
+106:48 " ->"  #0c969b on #2a34390d
+106:51 " T {"  #000000 on #2a34390d
+106:55 "                        "  on #2a34390d
+107:3 "   "  on #2a34390d
+107:6 "    //"  #989fb1 on #2a34390d
+107:12 " ^^ writing `Result<_, !>` was not allowed before"  #939dbb on #2a34390d
+107:61 "                  "  on #2a34390d
+108:3 "   "  on #2a34390d
+108:6 "    let"  #994cc3 on #2a34390d
+108:13 " Ok("  #000000 on #2a34390d
+108:17 "v"  #4876d6 on #2a34390d
+108:18 ")"  #000000 on #2a34390d
+108:19 " ="  #994cc3 on #2a34390d
+108:21 " res"  #4876d6 on #2a34390d
+108:25 ";"  #000000 on #2a34390d
+108:26 "                                                     "  on #2a34390d
+109:3 "   "  on #2a34390d
+109:6 "    v"  #4876d6 on #2a34390d
+109:11 "                                                                    "  on #2a34390d
+110:3 "   "  on #2a34390d
+110:6 "}"  #000000 on #2a34390d
+110:7 "                                                                        "  on #2a34390d
+111:3 "                                                                            "  on #2a34390d
+112:3 "                                                                            "  on #2a34390d
+115:3 "Additionally this release changes "  #000000
+115:37 "[24]"  #000000 underline
+115:41 "Infallible"  #000000 on #2a34390d underline
+115:51 " to be an alias to the never"  #000000
+116:3 "type. That makes all old APIs that used "  #000000
+116:43 "Infallible"  #000000 on #2a34390d
+116:53 " be compatible with using"  #000000
+117:3 "!"  #000000 on #2a34390d
+117:4 ". This was the plan ever since the introduction of "  #000000
+117:55 "Infallible"  #000000 on #2a34390d
+117:65 " and is one of"  #000000
+118:3 "the reasons why the never type stabilization was so hard (waffle gave a"  #000000
+119:3 "[25]talk"  #000000 underline
+119:11 " about some of the troubles of the stabilization)."  #000000
+122:3 "Unfortunately, to allow changing "  #000000
+122:36 "Infallible"  #000000 on #2a34390d
+122:46 ", we had to introduce a breaking"  #000000
+123:3 "change. This release changes the \"never type fallback\" from "  #000000
+123:63 "()"  #000000 on #2a34390d
+123:65 " to "  #000000
+123:69 "!"  #000000 on #2a34390d
+123:70 " in"  #000000
+124:3 "editions "  #000000
+124:12 "before"  #000000 bold
+124:18 " 2024 (i.e. 2015, 2018, and 2021), similarly to what has"  #000000
+125:3 "[26]already been done in edition 2024"  #000000 underline
+125:40 ". This should largely be unnoticeable,"  #000000
+126:3 "but can affect code in some rare cases (for example when ignoring a result"  #000000
+127:3 "of a function returning a generic parameter). Note that this change might"  #000000
+128:3 "also make the compiler detect more code as unreachable."  #000000
+132:3 "We tried to minimize the impact of this breaking change as much as possible,"  #000000
+133:3 "by providing future compatibility warnings far in advance and releasing"  #000000
+134:3 "fixes to public crates that have been broken by this. If a dependency is"  #000000
+135:3 "failing due to issues with the never type, consider updating it, as a fix"  #000000
+136:3 "might have already been released for it."  #000000
+139:3 "[27]"  #000000 bold underline
+139:7 " "  #000000 bold
+139:8 "Allocator"  #000000 on #2a34390d bold
+139:17 " API"  #000000 bold
+142:3 "This release brings about the stabilization of the core parts of"  #000000
+143:3 "[28]"  #000000 underline
+143:7 "allocator_api"  #000000 on #2a34390d underline
+143:20 ", enabling library authors to define custom allocators that"  #000000
+144:3 "can be used together with certain standard library types - currently "  #000000
+144:72 "Vec"  #000000 on #2a34390d
+144:75 " and"  #000000
+145:3 "Box"  #000000 on #2a34390d
+145:6 ". These are enabled through the newly-stabilized "  #000000
+145:55 "[29]"  #000000 underline
+145:59 "Allocator"  #000000 on #2a34390d underline
+145:68 " trait."  #000000
+149:3 "This is the foundation of the "  #000000
+149:33 "[30]Allocators 1.0 project goal"  #000000 underline
+149:64 ". A lot remains"  #000000
+150:3 "to be done still, including expanding the API surface usable with custom"  #000000
+151:3 "allocators and stabilizing their use on more collections and pointer types;"  #000000
+152:3 "with the core trait and design out of the way though, expect to see more"  #000000
+153:3 "being stabilized soon!"  #000000
+156:3 "[31]"  #000000 bold underline
+156:7 " "  #000000 bold
+156:8 "DropGuard"  #000000 on #2a34390d bold
+156:17 ": run a closure on every exit path"  #000000 bold
+159:3 "The "  #000000
+159:7 "Drop"  #000000 on #2a34390d
+159:11 " trait in Rust makes it possible to run code when a variable goes"  #000000
+160:3 "out of scope, regardless of whether we "  #000000
+160:42 "return"  #000000 on #2a34390d
+160:48 ", "  #000000
+160:50 "?"  #000000 on #2a34390d
+160:51 ", or panic. "  #000000
+160:63 "Drop"  #000000 on #2a34390d
+160:67 " being a"  #000000
+161:3 "part of types means that "  #000000
+161:28 "[32]in Rust you never have to close a socket"  #000000 underline
+161:72 "."  #000000
+165:3 "Implementing "  #000000
+165:16 "Drop"  #000000 on #2a34390d
+165:20 " can however feel a little inconvenient when all you want"  #000000
+166:3 "is to run some code unconditionally when a function exits. This is why we’re"  #000000
+167:3 "introducing "  #000000
+167:15 "core::mem::DropGuard"  #000000 on #2a34390d
+167:35 ": a new helper type that runs a closure when"  #000000
+168:3 "dropped."  #000000
+171:3 "DropGuard"  #000000 on #2a34390d
+171:12 " takes two arguments: a variable and a closure. It implements "  #000000
+171:74 "Deref"  #000000 on #2a34390d
+172:3 "and "  #000000
+172:7 "DerefMut"  #000000 on #2a34390d
+172:15 " so you can keep working with the variable as normal. But when"  #000000
+173:3 "dropped it runs the closure and consumes the variable."  #000000
+177:3 "DropGuard"  #000000 on #2a34390d
+177:12 " also implements a "  #000000
+177:31 "dismiss"  #000000 on #2a34390d
+177:38 " associated function"  #000000
+177:58 "[33][1]"  #000000 underline
+177:65 " which returns"  #000000
+178:3 "the variable from the guard without running the destructor. This makes it"  #000000
+179:3 "possible to quickly implement all-or-nothing transaction-like APIs with a"  #000000
+180:3 "rollback. Here is an example implementing a parser which uses a guard to"  #000000
+181:3 "roll back mutations in case of failure:"  #000000
+184:3 "                                                                            "  on #2a34390d
+185:3 "   "  on #2a34390d
+185:6 "use"  #994cc3 on #2a34390d
+185:9 " std"  #000000 on #2a34390d
+185:13 "::"  #0c969b on #2a34390d
+185:15 "mem"  #000000 on #2a34390d
+185:18 "::"  #0c969b on #2a34390d
+185:20 "DropGuard;"  #000000 on #2a34390d
+185:30 "                                                 "  on #2a34390d
+186:3 "   "  on #2a34390d
+186:6 "use"  #994cc3 on #2a34390d
+186:9 " std"  #000000 on #2a34390d
+186:13 "::"  #0c969b on #2a34390d
+186:15 "num"  #000000 on #2a34390d
+186:18 "::"  #0c969b on #2a34390d
+186:20 "ParseIntError;"  #000000 on #2a34390d
+186:34 "                                             "  on #2a34390d
+187:3 "                                                                            "  on #2a34390d
+188:3 "   "  on #2a34390d
+188:6 "/// Attempt to parse all `strings` and push them into `nums`."  #989fb1 on #2a34390d
+188:67 "            "  on #2a34390d
+189:3 "   "  on #2a34390d
+189:6 "/// If parsing any of them fails, `nums` remains unchanged."  #989fb1 on #2a34390d
+189:65 "              "  on #2a34390d
+190:3 "   "  on #2a34390d
+190:6 "fn"  #994cc3 on #2a34390d
+190:8 " parse_all"  #4876d6 on #2a34390d
+190:18 "("  #000000 on #2a34390d
+190:19 "nums"  #4876d6 on #2a34390d
+190:23 ": &"  #0c969b on #2a34390d
+190:26 "mut"  #994cc3 on #2a34390d
+190:29 " Vec<u32>,"  #000000 on #2a34390d
+190:39 " strings"  #4876d6 on #2a34390d
+190:47 ": &"  #0c969b on #2a34390d
+190:50 "["  #000000 on #2a34390d
+190:51 "&"  #0c969b on #2a34390d
+190:52 "str])"  #000000 on #2a34390d
+190:57 " ->"  #0c969b on #2a34390d
+190:60 " Result<(), ParseIn"  #000000 on #2a34390d
+190:79 "tError> {"  #000000
+191:3 "   "  on #2a34390d
+191:6 "    let"  #994cc3 on #2a34390d
+191:13 " len"  #4876d6 on #2a34390d
+191:17 " ="  #994cc3 on #2a34390d
+191:19 " nums"  #4876d6 on #2a34390d
+191:24 "."  #0c969b on #2a34390d
+191:25 "len"  #4876d6 on #2a34390d
+191:28 "();"  #000000 on #2a34390d
+191:31 "                                                "  on #2a34390d
+192:3 "   "  on #2a34390d
+192:6 "    let mut"  #994cc3 on #2a34390d
+192:17 " nums"  #4876d6 on #2a34390d
+192:22 " ="  #994cc3 on #2a34390d
+192:24 " DropGuard"  #000000 on #2a34390d
+192:34 "::"  #0c969b on #2a34390d
+192:36 "new"  #4876d6 on #2a34390d
+192:39 "("  #000000 on #2a34390d
+192:40 "nums"  #4876d6 on #2a34390d
+192:44 ","  #000000 on #2a34390d
+192:45 " move |"  #994cc3 on #2a34390d
+192:52 "nums"  #4876d6 on #2a34390d
+192:56 "|"  #994cc3 on #2a34390d
+192:57 " {"  #000000 on #2a34390d
+192:59 "                    "  on #2a34390d
 193:3 "   "  on #2a34390d
-193:6 "use"  #994cc3 on #2a34390d
-193:9 " std"  #000000 on #2a34390d
-193:13 "::"  #0c969b on #2a34390d
-193:15 "mem"  #000000 on #2a34390d
-193:18 "::"  #0c969b on #2a34390d
-193:20 "DropGuard;"  #000000 on #2a34390d
-193:30 "                                                 "  on #2a34390d
+193:6 "        nums"  #4876d6 on #2a34390d
+193:18 "."  #0c969b on #2a34390d
+193:19 "truncate"  #4876d6 on #2a34390d
+193:27 "("  #000000 on #2a34390d
+193:28 "len"  #4876d6 on #2a34390d
+193:31 ");"  #000000 on #2a34390d
+193:33 "    //"  #989fb1 on #2a34390d
+193:39 " ← 1. Reset the vec on failure"  #939dbb on #2a34390d
+193:69 "          "  on #2a34390d
 194:3 "   "  on #2a34390d
-194:6 "use"  #994cc3 on #2a34390d
-194:9 " std"  #000000 on #2a34390d
-194:13 "::"  #0c969b on #2a34390d
-194:15 "num"  #000000 on #2a34390d
-194:18 "::"  #0c969b on #2a34390d
-194:20 "ParseIntError;"  #000000 on #2a34390d
-194:34 "                                             "  on #2a34390d
+194:6 "    });"  #000000 on #2a34390d
+194:13 "                                                                  "  on #2a34390d
 195:3 "                                                                            "  on #2a34390d
 196:3 "   "  on #2a34390d
-196:6 "/// Attempt to parse all `strings` and push them into `nums`."  #989fb1 on #2a34390d
-196:67 "            "  on #2a34390d
+196:6 "    for"  #994cc3 on #2a34390d
+196:13 " s"  #4876d6 on #2a34390d
+196:15 " in"  #994cc3 on #2a34390d
+196:18 " strings"  #4876d6 on #2a34390d
+196:26 " {"  #000000 on #2a34390d
+196:28 "                                                   "  on #2a34390d
 197:3 "   "  on #2a34390d
-197:6 "/// If parsing any of them fails, `nums` remains unchanged."  #989fb1 on #2a34390d
-197:65 "              "  on #2a34390d
+197:6 "        nums"  #4876d6 on #2a34390d
+197:18 "."  #0c969b on #2a34390d
+197:19 "push"  #4876d6 on #2a34390d
+197:23 "("  #000000 on #2a34390d
+197:24 "s"  #4876d6 on #2a34390d
+197:25 "."  #0c969b on #2a34390d
+197:26 "parse"  #4876d6 on #2a34390d
+197:31 "()"  #000000 on #2a34390d
+197:33 "?"  #0c969b on #2a34390d
+197:34 ");"  #000000 on #2a34390d
+197:36 " //"  #989fb1 on #2a34390d
+197:39 " ← 2. If `?` returns an error, roll back"  #939dbb on #2a34390d
 198:3 "   "  on #2a34390d
-198:6 "fn"  #994cc3 on #2a34390d
-198:8 " parse_all"  #4876d6 on #2a34390d
-198:18 "("  #000000 on #2a34390d
-198:19 "nums"  #4876d6 on #2a34390d
-198:23 ": &"  #0c969b on #2a34390d
-198:26 "mut"  #994cc3 on #2a34390d
-198:29 " Vec<u32>,"  #000000 on #2a34390d
-198:39 " strings"  #4876d6 on #2a34390d
-198:47 ": &"  #0c969b on #2a34390d
-198:50 "["  #000000 on #2a34390d
-198:51 "&"  #0c969b on #2a34390d
-198:52 "str])"  #000000 on #2a34390d
-198:57 " ->"  #0c969b on #2a34390d
-198:60 " Result<(), ParseIn"  #000000 on #2a34390d
-198:79 "tError> {"  #000000
-199:3 "   "  on #2a34390d
-199:6 "    let"  #994cc3 on #2a34390d
-199:13 " len"  #4876d6 on #2a34390d
-199:17 " ="  #994cc3 on #2a34390d
-199:19 " nums"  #4876d6 on #2a34390d
-199:24 "."  #0c969b on #2a34390d
-199:25 "len"  #4876d6 on #2a34390d
-199:28 "();"  #000000 on #2a34390d
-199:31 "                                                "  on #2a34390d
+198:6 "    }"  #000000 on #2a34390d
+198:11 "                                                                    "  on #2a34390d
+199:3 "                                                                            "  on #2a34390d
 200:3 "   "  on #2a34390d
-200:6 "    let mut"  #994cc3 on #2a34390d
-200:17 " nums"  #4876d6 on #2a34390d
-200:22 " ="  #994cc3 on #2a34390d
-200:24 " DropGuard"  #000000 on #2a34390d
-200:34 "::"  #0c969b on #2a34390d
-200:36 "new"  #4876d6 on #2a34390d
-200:39 "("  #000000 on #2a34390d
-200:40 "nums"  #4876d6 on #2a34390d
-200:44 ","  #000000 on #2a34390d
-200:45 " move |"  #994cc3 on #2a34390d
-200:52 "nums"  #4876d6 on #2a34390d
-200:56 "|"  #994cc3 on #2a34390d
-200:57 " {"  #000000 on #2a34390d
-200:59 "                    "  on #2a34390d
+200:6 "    DropGuard"  #000000 on #2a34390d
+200:19 "::"  #0c969b on #2a34390d
+200:21 "dismiss"  #4876d6 on #2a34390d
+200:28 "("  #000000 on #2a34390d
+200:29 "nums"  #4876d6 on #2a34390d
+200:33 ");"  #000000 on #2a34390d
+200:35 "  //"  #989fb1 on #2a34390d
+200:39 " ← 3. Parsing successful, dismiss the gu"  #939dbb on #2a34390d
+200:79 "ard"  #939dbb
 201:3 "   "  on #2a34390d
-201:6 "        nums"  #4876d6 on #2a34390d
-201:18 "."  #0c969b on #2a34390d
-201:19 "truncate"  #4876d6 on #2a34390d
-201:27 "("  #000000 on #2a34390d
-201:28 "len"  #4876d6 on #2a34390d
-201:31 ");"  #000000 on #2a34390d
-201:33 "    //"  #989fb1 on #2a34390d
-201:39 " ← 1. Reset the vec on failure"  #939dbb on #2a34390d
-201:69 "          "  on #2a34390d
+201:6 "    Ok(())"  #000000 on #2a34390d
+201:16 "                                                               "  on #2a34390d
 202:3 "   "  on #2a34390d
-202:6 "    });"  #000000 on #2a34390d
-202:13 "                                                                  "  on #2a34390d
+202:6 "}"  #000000 on #2a34390d
+202:7 "                                                                        "  on #2a34390d
 203:3 "                                                                            "  on #2a34390d
-204:3 "   "  on #2a34390d
-204:6 "    for"  #994cc3 on #2a34390d
-204:13 " s"  #4876d6 on #2a34390d
-204:15 " in"  #994cc3 on #2a34390d
-204:18 " strings"  #4876d6 on #2a34390d
-204:26 " {"  #000000 on #2a34390d
-204:28 "                                                   "  on #2a34390d
-205:3 "   "  on #2a34390d
-205:6 "        nums"  #4876d6 on #2a34390d
-205:18 "."  #0c969b on #2a34390d
-205:19 "push"  #4876d6 on #2a34390d
-205:23 "("  #000000 on #2a34390d
-205:24 "s"  #4876d6 on #2a34390d
-205:25 "."  #0c969b on #2a34390d
-205:26 "parse"  #4876d6 on #2a34390d
-205:31 "()"  #000000 on #2a34390d
-205:33 "?"  #0c969b on #2a34390d
-205:34 ");"  #000000 on #2a34390d
-205:36 " //"  #989fb1 on #2a34390d
-205:39 " ← 2. If `?` returns an error, roll back"  #939dbb on #2a34390d
-206:3 "   "  on #2a34390d
-206:6 "    }"  #000000 on #2a34390d
-206:11 "                                                                    "  on #2a34390d
-207:3 "                                                                            "  on #2a34390d
-208:3 "   "  on #2a34390d
-208:6 "    DropGuard"  #000000 on #2a34390d
-208:19 "::"  #0c969b on #2a34390d
-208:21 "dismiss"  #4876d6 on #2a34390d
-208:28 "("  #000000 on #2a34390d
-208:29 "nums"  #4876d6 on #2a34390d
-208:33 ");"  #000000 on #2a34390d
-208:35 "  //"  #989fb1 on #2a34390d
-208:39 " ← 3. Parsing successful, dismiss the gu"  #939dbb on #2a34390d
-208:79 "ard"  #939dbb
-209:3 "   "  on #2a34390d
-209:6 "    Ok(())"  #000000 on #2a34390d
-209:16 "                                                               "  on #2a34390d
-210:3 "   "  on #2a34390d
-210:6 "}"  #000000 on #2a34390d
-210:7 "                                                                        "  on #2a34390d
-211:3 "                                                                            "  on #2a34390d
-212:3 "                                                                            "  on #2a34390d
-215:3 "[34]"  #000000 bold underline
-215:7 " Conjuring zero-sized types"  #000000 bold
-218:3 "As Rust's "  #000000
-218:13 "[35]unsafe code guidelines"  #000000 underline
-218:39 " are still being decided, it became"  #000000
-219:3 "clear that it would be very useful to decide what exactly it means to create"  #000000
-220:3 "zero-sized types in an unsafe way, and what we should recommend for people"  #000000
-221:3 "to do this."  #000000
-224:3 "This question is answered in Rust 1.100 with a single function:"  #000000
-225:3 "[36]"  #000000 underline
-225:7 "std::mem::conjure_zst"  #000000 on #2a34390d underline
-225:28 "."  #000000
-229:3 "Instead of transmuting "  #000000
-229:26 "()"  #000000 on #2a34390d
-229:28 ", "  #000000
-229:30 "MaybeUninit::uninit().assume_init()"  #000000 on #2a34390d
-229:65 ", or various"  #000000
-230:3 "other incantations, this is the dedicated way to create a value of a"  #000000
-231:3 "zero-sized type when you know that doing so is safe to do. If an inhabited"  #000000
-232:3 "type has no size, we know exactly what value it must be: nothing."  #000000
-235:3 "Of course, APIs often rely on the inability to construct such types for"  #000000
-236:3 "safety, and that's why this function is unsafe. For example, PyO3's"  #000000
-237:3 "[37]"  #000000 underline
-237:7 "Python<'py>"  #000000 on #2a34390d underline
-237:18 " is a zero-sized marker token that represents holding the"  #000000
-238:3 "Python GIL (global interpreter lock). Many of Python's APIs require holding"  #000000
-239:3 "this lock to be safe, but conjuring a token from thin air would allow safe"  #000000
-240:3 "PyO3 calls to violate that precondition."  #000000
-244:3 "[38]"  #000000 bold underline
-244:7 " Reporting unused dependencies in Cargo"  #000000 bold
-247:3 "Building dependencies that are no longer used or are only needed for"  #000000
-248:3 "specific platforms can slow down builds. Rustc has the"  #000000
-249:3 "unused_crate_dependencies"  #000000 on #2a34390d
-249:28 " lint for this but it has false positives when used"  #000000
-250:3 "with Cargo because dependencies may be shared between multiple build"  #000000
-251:3 "targets, e.g. "  #000000
-251:17 "dependencies.tracing-subscriber"  #000000 on #2a34390d
-251:48 " being available for every "  #000000
-251:75 "bin"  #000000 on #2a34390d
-252:3 "in a package when only some may use it."  #000000
-255:3 "Cargo now reports unused dependencies to users, e.g."  #000000
-258:3 "                                                                            "  on #2a34390d
-259:3 "                                                                            "  on #2a34390d
-260:3 "   "  on #2a34390d
-260:6 "warning: unused dependency `tracing-subscriber`"  #000000 on #2a34390d
-260:53 "                          "  on #2a34390d
-261:3 "   "  on #2a34390d
-261:6 "  --> Cargo.toml:23:1"  #000000 on #2a34390d
-261:27 "                                                    "  on #2a34390d
-262:3 "   "  on #2a34390d
-262:6 "   |"  #000000 on #2a34390d
-262:10 "                                                                     "  on #2a34390d
-263:3 "   "  on #2a34390d
-263:6 "23 | tracing-subscriber.workspace = true"  #000000 on #2a34390d
-263:46 "                                 "  on #2a34390d
-264:3 "   "  on #2a34390d
-264:6 "   | ^^^^^^^^^^^^^^^^^^"  #000000 on #2a34390d
-264:29 "                                                  "  on #2a34390d
-265:3 "   "  on #2a34390d
-265:6 "   |"  #000000 on #2a34390d
-265:10 "                                                                     "  on #2a34390d
-266:3 "   "  on #2a34390d
-266:6 "   = note: `cargo::unused_dependencies` is set to `warn` by default"  #000000 on #2a34390d
-266:73 "      "  on #2a34390d
-267:3 "   "  on #2a34390d
-267:6 "help: consider removing the dependency on `tracing-subscriber`"  #000000 on #2a34390d
-267:68 "           "  on #2a34390d
-268:3 "                                                                            "  on #2a34390d
-271:3 "A limitation of this warning is that it will only appear when building every"  #000000
-272:3 "build target that may use an entry in a dependencies table. For example,"  #000000
-273:3 "running "  #000000
-273:11 "cargo check --bin foo"  #000000 on #2a34390d
-273:32 " won't show warnings for unused "  #000000
-273:64 "[dependencies]"  #000000 on #2a34390d
-274:3 "because another "  #000000
-274:19 "bin"  #000000 on #2a34390d
-274:22 " may be present that uses them. No warning will be shown"  #000000
-275:3 "for unused "  #000000
-275:14 "dev-dependencies"  #000000 on #2a34390d
-275:30 " because there isn't a way to ensure every"  #000000
-276:3 "development build target is built."  #000000
-280:3 "This warning is being introduced as part of a new linting system for Cargo,"  #000000
-281:3 "controlled by the "  #000000
-281:21 "[lints.cargo]"  #000000 on #2a34390d
-281:34 " table in "  #000000
-281:44 "Cargo.toml"  #000000 on #2a34390d
-281:54 ", completing this"  #000000
-282:3 "[39]project goal"  #000000 underline
-282:19 ". See also the "  #000000
-282:34 "[40]other lints that have been introduced"  #000000 underline
-282:75 "."  #000000
-285:3 "[41]"  #000000 bold underline
-285:7 " Reducing Cargo cache collisions"  #000000 bold
-288:3 "Cargo builds all libraries and binaries in the "  #000000
-288:50 "build-dir"  #000000 on #2a34390d
-288:59 " and then uplifts"  #000000
-289:3 "final artifacts to the "  #000000
-289:26 "target-dir"  #000000 on #2a34390d
-289:36 ". At this time, these share a common parent"  #000000
-290:3 "directory. Different build configurations, like "  #000000
-290:51 "--features"  #000000 on #2a34390d
-290:61 ", can lead to"  #000000
-291:3 "different copies of libraries and binaries in the "  #000000
-291:53 "build-dir"  #000000 on #2a34390d
-291:62 ". These copies"  #000000
-292:3 "are kept unique by a build-configuration hash but this hash was not always"  #000000
-293:3 "applied due to platform constraints. This can lead to extra rebuilds, missed"  #000000
-294:3 "rebuilds, confusion over what binaries or libraries are used, and so on."  #000000
-295:3 "These problems get exacerbated when sharing a "  #000000
-295:49 "build-dir"  #000000 on #2a34390d
-295:58 " across git"  #000000
-296:3 "worktrees."  #000000
-300:3 "The "  #000000
-300:7 "build-dir"  #000000 on #2a34390d
-300:16 " now consistently applies the build-configuration hash to all"  #000000
-301:3 "content by organizing the directories around their build step, rather than"  #000000
-302:3 "their file type, and moving the hash from a file's name to the parent"  #000000
-303:3 "directory."  #000000
-306:3 "This work began with the "  #000000
-306:28 "[42]build directory layout project goal"  #000000 underline
-306:67 " in 2025,"  #000000
-307:3 "and its stabilization is a milestone toward a new "  #000000
-307:53 "[43]project goal"  #000000 underline
-307:69 ","  #000000
-308:3 "unblocking future improvements such as cache garbage collection,"  #000000
-309:3 "cross-workspace cache de-duplication, cross-workspace caching, and fine"  #000000
-310:3 "grain locking."  #000000
-314:3 "We previously published a "  #000000
-314:29 "[44]call for testing"  #000000 underline
-314:49 " for the changes that are now"  #000000
-315:3 "taking effect. While this is an internal change, this may break build"  #000000
-316:3 "processes and tests that had workarounds for missing or incomplete features."  #000000
-317:3 "In some cases, the workaround is no longer needed. See "  #000000
-317:58 "[45]cargo#17287"  #000000 underline
-317:73 " for"  #000000
-318:3 "possible solutions and to add any new use cases."  #000000
-321:3 "[46]"  #000000 bold underline
-321:7 " Cargo min-publish-age a.k.a. dependency cooldowns"  #000000 bold
-324:3 "Malicious versions of packages are often caught within hours or days after"  #000000
-325:3 "being published, by either automated scanners or by the community. Rust"  #000000
-326:3 "1.100 stabilizes Cargo's min-publish-age aware dependency resolution, which"  #000000
-327:3 "lets you wait for that window before it picks up newly published versions."  #000000
-328:3 "This practice is also known as dependency cooldowns."  #000000
-332:3 "You can opt in via "  #000000
-332:22 "[47]"  #000000 underline
-332:26 ".cargo/config.toml"  #000000 on #2a34390d underline
-332:44 ":"  #000000
-335:3 "                                                                            "  on #2a34390d
-336:3 "   "  on #2a34390d
-336:6 "[registry]"  #000000 on #2a34390d
-336:16 "                                                               "  on #2a34390d
-337:3 "   "  on #2a34390d
-337:6 "global-min-publish-age"  #4876d6 on #2a34390d
-337:28 " ="  #000000 on #2a34390d
-337:30 " \""  #111111 on #2a34390d
-337:32 "3 days"  #c96765 on #2a34390d
-337:38 "\""  #111111 on #2a34390d
-337:39 "                                        "  on #2a34390d
+204:3 "                                                                            "  on #2a34390d
+207:3 "[34]"  #000000 bold underline
+207:7 " Conjuring zero-sized types"  #000000 bold
+210:3 "As Rust's "  #000000
+210:13 "[35]unsafe code guidelines"  #000000 underline
+210:39 " are still being decided, it became"  #000000
+211:3 "clear that it would be very useful to decide what exactly it means to create"  #000000
+212:3 "zero-sized types in an unsafe way, and what we should recommend for people"  #000000
+213:3 "to do this."  #000000
+216:3 "This question is answered in Rust 1.100 with a single function:"  #000000
+217:3 "[36]"  #000000 underline
+217:7 "std::mem::conjure_zst"  #000000 on #2a34390d underline
+217:28 "."  #000000
+221:3 "Instead of transmuting "  #000000
+221:26 "()"  #000000 on #2a34390d
+221:28 ", "  #000000
+221:30 "MaybeUninit::uninit().assume_init()"  #000000 on #2a34390d
+221:65 ", or various"  #000000
+222:3 "other incantations, this is the dedicated way to create a value of a"  #000000
+223:3 "zero-sized type when you know that doing so is safe to do. If an inhabited"  #000000
+224:3 "type has no size, we know exactly what value it must be: nothing."  #000000
+227:3 "Of course, APIs often rely on the inability to construct such types for"  #000000
+228:3 "safety, and that's why this function is unsafe. For example, PyO3's"  #000000
+229:3 "[37]"  #000000 underline
+229:7 "Python<'py>"  #000000 on #2a34390d underline
+229:18 " is a zero-sized marker token that represents holding the"  #000000
+230:3 "Python GIL (global interpreter lock). Many of Python's APIs require holding"  #000000
+231:3 "this lock to be safe, but conjuring a token from thin air would allow safe"  #000000
+232:3 "PyO3 calls to violate that precondition."  #000000
+236:3 "[38]"  #000000 bold underline
+236:7 " Reporting unused dependencies in Cargo"  #000000 bold
+239:3 "Building dependencies that are no longer used or are only needed for"  #000000
+240:3 "specific platforms can slow down builds. Rustc has the"  #000000
+241:3 "unused_crate_dependencies"  #000000 on #2a34390d
+241:28 " lint for this but it has false positives when used"  #000000
+242:3 "with Cargo because dependencies may be shared between multiple build"  #000000
+243:3 "targets, e.g. "  #000000
+243:17 "dependencies.tracing-subscriber"  #000000 on #2a34390d
+243:48 " being available for every "  #000000
+243:75 "bin"  #000000 on #2a34390d
+244:3 "in a package when only some may use it."  #000000
+247:3 "Cargo now reports unused dependencies to users, e.g."  #000000
+250:3 "                                                                            "  on #2a34390d
+251:3 "                                                                            "  on #2a34390d
+252:3 "   "  on #2a34390d
+252:6 "warning: unused dependency `tracing-subscriber`"  #000000 on #2a34390d
+252:53 "                          "  on #2a34390d
+253:3 "   "  on #2a34390d
+253:6 "  --> Cargo.toml:23:1"  #000000 on #2a34390d
+253:27 "                                                    "  on #2a34390d
+254:3 "   "  on #2a34390d
+254:6 "   |"  #000000 on #2a34390d
+254:10 "                                                                     "  on #2a34390d
+255:3 "   "  on #2a34390d
+255:6 "23 | tracing-subscriber.workspace = true"  #000000 on #2a34390d
+255:46 "                                 "  on #2a34390d
+256:3 "   "  on #2a34390d
+256:6 "   | ^^^^^^^^^^^^^^^^^^"  #000000 on #2a34390d
+256:29 "                                                  "  on #2a34390d
+257:3 "   "  on #2a34390d
+257:6 "   |"  #000000 on #2a34390d
+257:10 "                                                                     "  on #2a34390d
+258:3 "   "  on #2a34390d
+258:6 "   = note: `cargo::unused_dependencies` is set to `warn` by default"  #000000 on #2a34390d
+258:73 "      "  on #2a34390d
+259:3 "   "  on #2a34390d
+259:6 "help: consider removing the dependency on `tracing-subscriber`"  #000000 on #2a34390d
+259:68 "           "  on #2a34390d
+260:3 "                                                                            "  on #2a34390d
+263:3 "A limitation of this warning is that it will only appear when building every"  #000000
+264:3 "build target that may use an entry in a dependencies table. For example,"  #000000
+265:3 "running "  #000000
+265:11 "cargo check --bin foo"  #000000 on #2a34390d
+265:32 " won't show warnings for unused "  #000000
+265:64 "[dependencies]"  #000000 on #2a34390d
+266:3 "because another "  #000000
+266:19 "bin"  #000000 on #2a34390d
+266:22 " may be present that uses them. No warning will be shown"  #000000
+267:3 "for unused "  #000000
+267:14 "dev-dependencies"  #000000 on #2a34390d
+267:30 " because there isn't a way to ensure every"  #000000
+268:3 "development build target is built."  #000000
+272:3 "This warning is being introduced as part of a new linting system for Cargo,"  #000000
+273:3 "controlled by the "  #000000
+273:21 "[lints.cargo]"  #000000 on #2a34390d
+273:34 " table in "  #000000
+273:44 "Cargo.toml"  #000000 on #2a34390d
+273:54 ", completing this"  #000000
+274:3 "[39]project goal"  #000000 underline
+274:19 ". See also the "  #000000
+274:34 "[40]other lints that have been introduced"  #000000 underline
+274:75 "."  #000000
+277:3 "[41]"  #000000 bold underline
+277:7 " Reducing Cargo cache collisions"  #000000 bold
+280:3 "Cargo builds all libraries and binaries in the "  #000000
+280:50 "build-dir"  #000000 on #2a34390d
+280:59 " and then uplifts"  #000000
+281:3 "final artifacts to the "  #000000
+281:26 "target-dir"  #000000 on #2a34390d
+281:36 ". At this time, these share a common parent"  #000000
+282:3 "directory. Different build configurations, like "  #000000
+282:51 "--features"  #000000 on #2a34390d
+282:61 ", can lead to"  #000000
+283:3 "different copies of libraries and binaries in the "  #000000
+283:53 "build-dir"  #000000 on #2a34390d
+283:62 ". These copies"  #000000
+284:3 "are kept unique by a build-configuration hash but this hash was not always"  #000000
+285:3 "applied due to platform constraints. This can lead to extra rebuilds, missed"  #000000
+286:3 "rebuilds, confusion over what binaries or libraries are used, and so on."  #000000
+287:3 "These problems get exacerbated when sharing a "  #000000
+287:49 "build-dir"  #000000 on #2a34390d
+287:58 " across git"  #000000
+288:3 "worktrees."  #000000
+292:3 "The "  #000000
+292:7 "build-dir"  #000000 on #2a34390d
+292:16 " now consistently applies the build-configuration hash to all"  #000000
+293:3 "content by organizing the directories around their build step, rather than"  #000000
+294:3 "their file type, and moving the hash from a file's name to the parent"  #000000
+295:3 "directory."  #000000
+298:3 "This work began with the "  #000000
+298:28 "[42]build directory layout project goal"  #000000 underline
+298:67 " in 2025,"  #000000
+299:3 "and its stabilization is a milestone toward a new "  #000000
+299:53 "[43]project goal"  #000000 underline
+299:69 ","  #000000
+300:3 "unblocking future improvements such as cache garbage collection,"  #000000
+301:3 "cross-workspace cache de-duplication, cross-workspace caching, and fine"  #000000
+302:3 "grain locking."  #000000
+306:3 "We previously published a "  #000000
+306:29 "[44]call for testing"  #000000 underline
+306:49 " for the changes that are now"  #000000
+307:3 "taking effect. While this is an internal change, this may break build"  #000000
+308:3 "processes and tests that had workarounds for missing or incomplete features."  #000000
+309:3 "In some cases, the workaround is no longer needed. See "  #000000
+309:58 "[45]cargo#17287"  #000000 underline
+309:73 " for"  #000000
+310:3 "possible solutions and to add any new use cases."  #000000
+313:3 "[46]"  #000000 bold underline
+313:7 " Cargo min-publish-age a.k.a. dependency cooldowns"  #000000 bold
+316:3 "Malicious versions of packages are often caught within hours or days after"  #000000
+317:3 "being published, by either automated scanners or by the community. Rust"  #000000
+318:3 "1.100 stabilizes Cargo's min-publish-age aware dependency resolution, which"  #000000
+319:3 "lets you wait for that window before it picks up newly published versions."  #000000
+320:3 "This practice is also known as dependency cooldowns."  #000000
+324:3 "You can opt in via "  #000000
+324:22 "[47]"  #000000 underline
+324:26 ".cargo/config.toml"  #000000 on #2a34390d underline
+324:44 ":"  #000000
+327:3 "                                                                            "  on #2a34390d
+328:3 "   "  on #2a34390d
+328:6 "[registry]"  #000000 on #2a34390d
+328:16 "                                                               "  on #2a34390d
+329:3 "   "  on #2a34390d
+329:6 "global-min-publish-age"  #4876d6 on #2a34390d
+329:28 " ="  #000000 on #2a34390d
+329:30 " \""  #111111 on #2a34390d
+329:32 "3 days"  #c96765 on #2a34390d
+329:38 "\""  #111111 on #2a34390d
+329:39 "                                        "  on #2a34390d
+330:3 "                                                                            "  on #2a34390d
+331:3 "                                                                            "  on #2a34390d
+334:3 "When selecting versions, Cargo now skips any version published more recently"  #000000
+335:3 "than that, and tells you what it held back:"  #000000
 338:3 "                                                                            "  on #2a34390d
-339:3 "                                                                            "  on #2a34390d
-342:3 "When selecting versions, Cargo now skips any version published more recently"  #000000
-343:3 "than that, and tells you what it held back:"  #000000
-346:3 "                                                                            "  on #2a34390d
-347:3 "   "  on #2a34390d
-347:6 "$ cargo update"  #000000 on #2a34390d
-347:20 "                                                           "  on #2a34390d
-348:3 "   "  on #2a34390d
-348:6 "    Updating crates.io index"  #000000 on #2a34390d
-348:34 "                                             "  on #2a34390d
-349:3 "   "  on #2a34390d
-349:6 "     Locking 2 packages to highest compatible version as of min-publish-a"  #000000 on #2a34390d
-349:79 "ge"  #000000
-350:3 "   "  on #2a34390d
-350:6 "      Adding cc v1.11.0 (available: v1.18.0, published 3 hours ago)"  #000000 on #2a34390d
-350:73 "      "  on #2a34390d
-351:3 "   "  on #2a34390d
-351:6 "      Adding clap 4.6.7 (available: 4.6.9, published 2 days ago)"  #000000 on #2a34390d
-351:70 "         "  on #2a34390d
+339:3 "   "  on #2a34390d
+339:6 "$ cargo update"  #000000 on #2a34390d
+339:20 "                                                           "  on #2a34390d
+340:3 "   "  on #2a34390d
+340:6 "    Updating crates.io index"  #000000 on #2a34390d
+340:34 "                                             "  on #2a34390d
+341:3 "   "  on #2a34390d
+341:6 "     Locking 2 packages to highest compatible version as of min-publish-a"  #000000 on #2a34390d
+341:79 "ge"  #000000
+342:3 "   "  on #2a34390d
+342:6 "      Adding cc v1.11.0 (available: v1.18.0, published 3 hours ago)"  #000000 on #2a34390d
+342:73 "      "  on #2a34390d
+343:3 "   "  on #2a34390d
+343:6 "      Adding clap 4.6.7 (available: 4.6.9, published 2 days ago)"  #000000 on #2a34390d
+343:70 "         "  on #2a34390d
+344:3 "                                                                            "  on #2a34390d
+345:3 "                                                                            "  on #2a34390d
+348:3 "When a new version is needed right away, you can override the check for a"  #000000
+349:3 "single update:"  #000000
 352:3 "                                                                            "  on #2a34390d
-353:3 "                                                                            "  on #2a34390d
-356:3 "When a new version is needed right away, you can override the check for a"  #000000
-357:3 "single update:"  #000000
-360:3 "                                                                            "  on #2a34390d
-361:3 "   "  on #2a34390d
-361:6 "$"  #000000 on #2a34390d
-361:7 " CARGO_RESOLVER_INCOMPATIBLE_PUBLISH_AGE"  #4876d6 on #2a34390d
-361:47 "="  #994cc3 on #2a34390d
-361:48 "allow cargo update clap --preci"  #4876d6 on #2a34390d
-361:79 "se"  #4876d6
-361:81 " 4.6.9"  #aa0982
-362:3 "   "  on #2a34390d
-362:6 "    Updating crates.io index"  #000000 on #2a34390d
-362:34 "                                             "  on #2a34390d
-363:3 "   "  on #2a34390d
-363:6 "    Updating clap 4.6.7 -> clap 4.6.9 (published 2 days ago, minimum age "  #000000 on #2a34390d
-363:79 "3 days)"  #000000
-364:3 "                                                                            "  on #2a34390d
-365:3 "                                                                            "  on #2a34390d
-368:3 "The newer version will be recorded in "  #000000
-368:41 "Cargo.lock"  #000000 on #2a34390d
-368:51 " and kept from then on until"  #000000
-369:3 "a later "  #000000
-369:11 "cargo update"  #000000 on #2a34390d
-369:23 " re-resolves it."  #000000
-372:3 "A few things to keep in mind:"  #000000
-376:3 "* This depends on the registry recording when each version was published."  #000000
-377:5 "Versions without a "  #000000
-377:24 "pubtime"  #000000 on #2a34390d
-377:31 " field in the index are never held back."  #000000
-380:3 "* "  #000000
-380:5 "cargo install"  #000000 on #2a34390d
-380:18 " ignores the minimum publish age, for both the installed"  #000000
-381:5 "crate and its dependencies. Pin a version with "  #000000
-381:52 "cargo install foo@1.2.3"  #000000 on #2a34390d
-381:75 " if"  #000000
-382:5 "needed."  #000000
-386:3 "* Cooldowns reduce the risk from some supply chain attacks but are not a"  #000000
-387:5 "complete defense on their own. Please keep reviewing dependency updates"  #000000
-388:5 "as you otherwise would."  #000000
-391:3 "Further work to protect the ecosystem is planned under the "  #000000
-391:62 "[48]crates.io"  #000000 underline
-392:3 "supply chain hardening project goal"  #000000 underline
-392:38 ", including quarantine support and"  #000000
-393:3 "automated detection of suspicious releases."  #000000
-397:3 "[49]"  #000000 bold underline
-397:7 " Stabilized APIs"  #000000 bold
+353:3 "   "  on #2a34390d
+353:6 "$"  #000000 on #2a34390d
+353:7 " CARGO_RESOLVER_INCOMPATIBLE_PUBLISH_AGE"  #4876d6 on #2a34390d
+353:47 "="  #994cc3 on #2a34390d
+353:48 "allow cargo update clap --preci"  #4876d6 on #2a34390d
+353:79 "se"  #4876d6
+353:81 " 4.6.9"  #aa0982
+354:3 "   "  on #2a34390d
+354:6 "    Updating crates.io index"  #000000 on #2a34390d
+354:34 "                                             "  on #2a34390d
+355:3 "   "  on #2a34390d
+355:6 "    Updating clap 4.6.7 -> clap 4.6.9 (published 2 days ago, minimum age "  #000000 on #2a34390d
+355:79 "3 days)"  #000000
+356:3 "                                                                            "  on #2a34390d
+357:3 "                                                                            "  on #2a34390d
+360:3 "The newer version will be recorded in "  #000000
+360:41 "Cargo.lock"  #000000 on #2a34390d
+360:51 " and kept from then on until"  #000000
+361:3 "a later "  #000000
+361:11 "cargo update"  #000000 on #2a34390d
+361:23 " re-resolves it."  #000000
+364:3 "A few things to keep in mind:"  #000000
+368:3 "* This depends on the registry recording when each version was published."  #000000
+369:5 "Versions without a "  #000000
+369:24 "pubtime"  #000000 on #2a34390d
+369:31 " field in the index are never held back."  #000000
+372:3 "* "  #000000
+372:5 "cargo install"  #000000 on #2a34390d
+372:18 " ignores the minimum publish age, for both the installed"  #000000
+373:5 "crate and its dependencies. Pin a version with "  #000000
+373:52 "cargo install foo@1.2.3"  #000000 on #2a34390d
+373:75 " if"  #000000
+374:5 "needed."  #000000
+378:3 "* Cooldowns reduce the risk from some supply chain attacks but are not a"  #000000
+379:5 "complete defense on their own. Please keep reviewing dependency updates"  #000000
+380:5 "as you otherwise would."  #000000
+383:3 "Further work to protect the ecosystem is planned under the "  #000000
+383:62 "[48]crates.io"  #000000 underline
+384:3 "supply chain hardening project goal"  #000000 underline
+384:38 ", including quarantine support and"  #000000
+385:3 "automated detection of suspicious releases."  #000000
+389:3 "[49]"  #000000 bold underline
+389:7 " Stabilized APIs"  #000000 bold
+392:3 "* "  #000000
+392:5 "[50]"  #000000 underline
+392:9 "impl PartialEq<Cow<'_, [U]>> for Vec<T, A>"  #000000 on #2a34390d underline
+394:3 "* "  #000000
+394:5 "[51]"  #000000 underline
+394:9 "impl PartialEq<Cow<'_, [U]>> for &[T]"  #000000 on #2a34390d underline
+396:3 "* "  #000000
+396:5 "[52]"  #000000 underline
+396:9 "impl PartialEq<Cow<'_, [U]>> for &mut [T]"  #000000 on #2a34390d underline
+398:3 "* "  #000000
+398:5 "[53]"  #000000 underline
+398:9 "std::alloc::Allocator"  #000000 on #2a34390d underline
 400:3 "* "  #000000
-400:5 "[50]"  #000000 underline
-400:9 "impl PartialEq<Cow<'_, [U]>> for Vec<T, A>"  #000000 on #2a34390d underline
+400:5 "[54]"  #000000 underline
+400:9 "std::alloc::Global"  #000000 on #2a34390d underline
 402:3 "* "  #000000
-402:5 "[51]"  #000000 underline
-402:9 "impl PartialEq<Cow<'_, [U]>> for &[T]"  #000000 on #2a34390d underline
+402:5 "[55]"  #000000 underline
+402:9 "std::alloc::System"  #000000 on #2a34390d underline
 404:3 "* "  #000000
-404:5 "[52]"  #000000 underline
-404:9 "impl PartialEq<Cow<'_, [U]>> for &mut [T]"  #000000 on #2a34390d underline
+404:5 "[56]"  #000000 underline
+404:9 "impl Allocator for Global"  #000000 on #2a34390d underline
 406:3 "* "  #000000
-406:5 "[53]"  #000000 underline
-406:9 "std::alloc::Allocator"  #000000 on #2a34390d underline
+406:5 "[57]"  #000000 underline
+406:9 "impl Allocator for System"  #000000 on #2a34390d underline
 408:3 "* "  #000000
-408:5 "[54]"  #000000 underline
-408:9 "std::alloc::Global"  #000000 on #2a34390d underline
+408:5 "[58]"  #000000 underline
+408:9 "impl<A: Allocator> Allocator for &A"  #000000 on #2a34390d underline
 410:3 "* "  #000000
-410:5 "[55]"  #000000 underline
-410:9 "std::alloc::System"  #000000 on #2a34390d underline
+410:5 "[59]"  #000000 underline
+410:9 "impl<T: Allocator, A: Allocator> Allocator for Box<T, A>"  #000000 on #2a34390d underline
 412:3 "* "  #000000
-412:5 "[56]"  #000000 underline
-412:9 "impl Allocator for Global"  #000000 on #2a34390d underline
+412:5 "[60]"  #000000 underline
+412:9 "impl<A: Allocator> Allocator for &mut A"  #000000 on #2a34390d underline
 414:3 "* "  #000000
-414:5 "[57]"  #000000 underline
-414:9 "impl Allocator for System"  #000000 on #2a34390d underline
+414:5 "[61]"  #000000 underline
+414:9 "impl<T: Allocator, A: Allocator> Allocator for Arc<T, A>"  #000000 on #2a34390d underline
 416:3 "* "  #000000
-416:5 "[58]"  #000000 underline
-416:9 "impl<A: Allocator> Allocator for &A"  #000000 on #2a34390d underline
+416:5 "[62]"  #000000 underline
+416:9 "impl<T: Allocator, A: Allocator> Allocator for Rc<T, A>"  #000000 on #2a34390d underline
 418:3 "* "  #000000
-418:5 "[59]"  #000000 underline
-418:9 "impl<T: Allocator, A: Allocator> Allocator for Box<T, A>"  #000000 on #2a34390d underline
+418:5 "[63]"  #000000 underline
+418:9 "Box::new_in"  #000000 on #2a34390d underline
 420:3 "* "  #000000
-420:5 "[60]"  #000000 underline
-420:9 "impl<A: Allocator> Allocator for &mut A"  #000000 on #2a34390d underline
+420:5 "[64]"  #000000 underline
+420:9 "Box::from_raw_in"  #000000 on #2a34390d underline
 422:3 "* "  #000000
-422:5 "[61]"  #000000 underline
-422:9 "impl<T: Allocator, A: Allocator> Allocator for Arc<T, A>"  #000000 on #2a34390d underline
+422:5 "[65]"  #000000 underline
+422:9 "Box::from_non_null_in"  #000000 on #2a34390d underline
 424:3 "* "  #000000
-424:5 "[62]"  #000000 underline
-424:9 "impl<T: Allocator, A: Allocator> Allocator for Rc<T, A>"  #000000 on #2a34390d underline
+424:5 "[66]"  #000000 underline
+424:9 "Box::into_raw_with_allocator"  #000000 on #2a34390d underline
 426:3 "* "  #000000
-426:5 "[63]"  #000000 underline
-426:9 "Box::new_in"  #000000 on #2a34390d underline
+426:5 "[67]"  #000000 underline
+426:9 "Box::into_non_null_with_allocator"  #000000 on #2a34390d underline
 428:3 "* "  #000000
-428:5 "[64]"  #000000 underline
-428:9 "Box::from_raw_in"  #000000 on #2a34390d underline
+428:5 "[68]"  #000000 underline
+428:9 "Box::allocator"  #000000 on #2a34390d underline
 430:3 "* "  #000000
-430:5 "[65]"  #000000 underline
-430:9 "Box::from_non_null_in"  #000000 on #2a34390d underline
+430:5 "[69]"  #000000 underline
+430:9 "Vec::new_in"  #000000 on #2a34390d underline
 432:3 "* "  #000000
-432:5 "[66]"  #000000 underline
-432:9 "Box::into_raw_with_allocator"  #000000 on #2a34390d underline
+432:5 "[70]"  #000000 underline
+432:9 "Vec::with_capacity_in"  #000000 on #2a34390d underline
 434:3 "* "  #000000
-434:5 "[67]"  #000000 underline
-434:9 "Box::into_non_null_with_allocator"  #000000 on #2a34390d underline
+434:5 "[71]"  #000000 underline
+434:9 "Vec::from_raw_parts_in"  #000000 on #2a34390d underline
 436:3 "* "  #000000
-436:5 "[68]"  #000000 underline
-436:9 "Box::allocator"  #000000 on #2a34390d underline
+436:5 "[72]"  #000000 underline
+436:9 "Vec::from_parts_in"  #000000 on #2a34390d underline
 438:3 "* "  #000000
-438:5 "[69]"  #000000 underline
-438:9 "Vec::new_in"  #000000 on #2a34390d underline
+438:5 "[73]"  #000000 underline
+438:9 "Vec::into_raw_parts_with_allocator"  #000000 on #2a34390d underline
 440:3 "* "  #000000
-440:5 "[70]"  #000000 underline
-440:9 "Vec::with_capacity_in"  #000000 on #2a34390d underline
+440:5 "[74]"  #000000 underline
+440:9 "Vec::into_parts_with_allocator"  #000000 on #2a34390d underline
 442:3 "* "  #000000
-442:5 "[71]"  #000000 underline
-442:9 "Vec::from_raw_parts_in"  #000000 on #2a34390d underline
+442:5 "[75]"  #000000 underline
+442:9 "Vec::allocator"  #000000 on #2a34390d underline
 444:3 "* "  #000000
-444:5 "[72]"  #000000 underline
-444:9 "Vec::from_parts_in"  #000000 on #2a34390d underline
+444:5 "[76]"  #000000 underline
+444:9 "Child::main_thread_handle"  #000000 on #2a34390d underline
 446:3 "* "  #000000
-446:5 "[73]"  #000000 underline
-446:9 "Vec::into_raw_parts_with_allocator"  #000000 on #2a34390d underline
+446:5 "[77]"  #000000 underline
+446:9 "impl Default for std::sync::Once"  #000000 on #2a34390d underline
 448:3 "* "  #000000
-448:5 "[74]"  #000000 underline
-448:9 "Vec::into_parts_with_allocator"  #000000 on #2a34390d underline
+448:5 "[78]"  #000000 underline
+448:9 "bool::toggle"  #000000 on #2a34390d underline
 450:3 "* "  #000000
-450:5 "[75]"  #000000 underline
-450:9 "Vec::allocator"  #000000 on #2a34390d underline
+450:5 "[79]"  #000000 underline
+450:9 "Box::take"  #000000 on #2a34390d underline
 452:3 "* "  #000000
-452:5 "[76]"  #000000 underline
-452:9 "Child::main_thread_handle"  #000000 on #2a34390d underline
+452:5 "[80]"  #000000 underline
+452:9 "Box::map"  #000000 on #2a34390d underline
 454:3 "* "  #000000
-454:5 "[77]"  #000000 underline
-454:9 "impl Default for std::sync::Once"  #000000 on #2a34390d underline
+454:5 "[81]"  #000000 underline
+454:9 "Rc::map"  #000000 on #2a34390d underline
 456:3 "* "  #000000
-456:5 "[78]"  #000000 underline
-456:9 "bool::toggle"  #000000 on #2a34390d underline
+456:5 "[82]"  #000000 underline
+456:9 "Arc::map"  #000000 on #2a34390d underline
 458:3 "* "  #000000
-458:5 "[79]"  #000000 underline
-458:9 "Box::take"  #000000 on #2a34390d underline
+458:5 "[83]"  #000000 underline
+458:9 "impl AsRef<T> for !"  #000000 on #2a34390d underline
 460:3 "* "  #000000
-460:5 "[80]"  #000000 underline
-460:9 "Box::map"  #000000 on #2a34390d underline
+460:5 "[84]"  #000000 underline
+460:9 "impl AsMut<T> for !"  #000000 on #2a34390d underline
 462:3 "* "  #000000
-462:5 "[81]"  #000000 underline
-462:9 "Rc::map"  #000000 on #2a34390d underline
+462:5 "[85]"  #000000 underline
+462:9 "core::mem::DropGuard"  #000000 on #2a34390d underline
 464:3 "* "  #000000
-464:5 "[82]"  #000000 underline
-464:9 "Arc::map"  #000000 on #2a34390d underline
+464:5 "[86]"  #000000 underline
+464:9 "core::mem::conjure_zst"  #000000 on #2a34390d underline
 466:3 "* "  #000000
-466:5 "[83]"  #000000 underline
-466:9 "impl AsRef<T> for !"  #000000 on #2a34390d underline
+466:5 "[87]"  #000000 underline
+466:9 "UnsafeCell::replace"  #000000 on #2a34390d underline
 468:3 "* "  #000000
-468:5 "[84]"  #000000 underline
-468:9 "impl AsMut<T> for !"  #000000 on #2a34390d underline
+468:5 "[88]"  #000000 underline
+468:9 "UnsafeCell::as_ref_unchecked"  #000000 on #2a34390d underline
 470:3 "* "  #000000
-470:5 "[85]"  #000000 underline
-470:9 "core::mem::DropGuard"  #000000 on #2a34390d underline
+470:5 "[89]"  #000000 underline
+470:9 "UnsafeCell::as_mut_unchecked"  #000000 on #2a34390d underline
 472:3 "* "  #000000
-472:5 "[86]"  #000000 underline
-472:9 "core::mem::conjure_zst"  #000000 on #2a34390d underline
+472:5 "[90]"  #000000 underline
+472:9 "str::trim_prefix"  #000000 on #2a34390d underline
 474:3 "* "  #000000
-474:5 "[87]"  #000000 underline
-474:9 "UnsafeCell::replace"  #000000 on #2a34390d underline
+474:5 "[91]"  #000000 underline
+474:9 "str::trim_suffix"  #000000 on #2a34390d underline
 476:3 "* "  #000000
-476:5 "[88]"  #000000 underline
-476:9 "UnsafeCell::as_ref_unchecked"  #000000 on #2a34390d underline
+476:5 "[92]"  #000000 underline
+476:9 "[T]::trim_prefix"  #000000 on #2a34390d underline
 478:3 "* "  #000000
-478:5 "[89]"  #000000 underline
-478:9 "UnsafeCell::as_mut_unchecked"  #000000 on #2a34390d underline
+478:5 "[93]"  #000000 underline
+478:9 "[T]::trim_suffix"  #000000 on #2a34390d underline
 480:3 "* "  #000000
-480:5 "[90]"  #000000 underline
-480:9 "str::trim_prefix"  #000000 on #2a34390d underline
+480:5 "[94]"  #000000 underline
+480:9 "Path::trim_prefix"  #000000 on #2a34390d underline
 482:3 "* "  #000000
-482:5 "[91]"  #000000 underline
-482:9 "str::trim_suffix"  #000000 on #2a34390d underline
+482:5 "[95]"  #000000 underline
+482:9 "Vec::from_fn"  #000000 on #2a34390d underline
 484:3 "* "  #000000
-484:5 "[92]"  #000000 underline
-484:9 "[T]::trim_prefix"  #000000 on #2a34390d underline
-486:3 "* "  #000000
-486:5 "[93]"  #000000 underline
-486:9 "[T]::trim_suffix"  #000000 on #2a34390d underline
-488:3 "* "  #000000
-488:5 "[94]"  #000000 underline
-488:9 "Path::trim_prefix"  #000000 on #2a34390d underline
-490:3 "* "  #000000
-490:5 "[95]"  #000000 underline
-490:9 "Vec::from_fn"  #000000 on #2a34390d underline
-492:3 "* "  #000000
-492:5 "[96]"  #000000 underline
-492:9 "os::windows::process::CommandExt::show_window"  #000000 on #2a34390d underline
-495:3 "[97]"  #000000 bold underline
-495:7 " Other changes"  #000000 bold
-498:3 "Check out everything that changed in "  #000000
-498:40 "[98]Rust"  #000000 underline
-498:48 ", "  #000000
-498:50 "[99]Cargo"  #000000 underline
-498:59 ", and "  #000000
-498:65 "[100]Clippy"  #000000 underline
-498:76 "."  #000000
-502:3 "[101] Contributors to 1.100.0"  #000000 bold underline
-503:3 "Many people came together to create Rust 1.100.0. We couldn't have done it"  #000000
-504:3 "without all of you. "  #000000
-504:23 "[102]Thanks!"  #000000 underline
-509:2 "1. it has deliberately been chosen not to be a method to avoid name"  #000000
-510:5 "collisions with the "  #000000
-510:25 "DerefMut"  #000000 on #2a34390d
-510:33 "-enabled method resolution on the inner type."  #000000
-511:5 "[103]↩"  #000000 underline
-522:1 "                                                                                "  on #000000
-523:1 "                                                                                "  on #000000
+484:5 "[96]"  #000000 underline
+484:9 "os::windows::process::CommandExt::show_window"  #000000 on #2a34390d underline
+487:3 "[97]"  #000000 bold underline
+487:7 " Other changes"  #000000 bold
+490:3 "Check out everything that changed in "  #000000
+490:40 "[98]Rust"  #000000 underline
+490:48 ", "  #000000
+490:50 "[99]Cargo"  #000000 underline
+490:59 ", and "  #000000
+490:65 "[100]Clippy"  #000000 underline
+490:76 "."  #000000
+494:3 "[101] Contributors to 1.100.0"  #000000 bold underline
+495:3 "Many people came together to create Rust 1.100.0. We couldn't have done it"  #000000
+496:3 "without all of you. "  #000000
+496:23 "[102]Thanks!"  #000000 underline
+501:2 "1. it has deliberately been chosen not to be a method to avoid name"  #000000
+502:5 "collisions with the "  #000000
+502:25 "DerefMut"  #000000 on #2a34390d
+502:33 "-enabled method resolution on the inner type."  #000000
+503:5 "[103]↩"  #000000 underline
+514:1 "                                                                                "  on #000000
+515:1 "                                                                                "  on #000000
+516:1 "                                                                                "  on #000000
+517:1 "  "  on #000000
+517:3 "Get help!"  #cccccc on #000000 bold
+517:12 "                                                                     "  on #000000
+518:1 "                                                                                "  on #000000
+519:1 "                                                                                "  on #000000
+520:1 "* "  #cccccc on #000000
+520:3 "[104]Documentation"  #ffc832 on #000000
+520:21 "                                                            "  on #000000
+521:1 "                                                                                "  on #000000
+522:1 "* "  #cccccc on #000000
+522:3 "[105]Contact the Rust"  #ffc832 on #000000
+522:24 "                                                         "  on #000000
+523:1 "  "  on #000000
+523:3 "Team"  #ffc832 on #000000
+523:7 "                                                                          "  on #000000
 524:1 "                                                                                "  on #000000
-525:1 "  "  on #000000
-525:3 "Get help!"  #cccccc on #000000 bold
-525:12 "                                                                     "  on #000000
-526:1 "                                                                                "  on #000000
+525:1 "                                                                                "  on #000000
+526:1 "     "  on #000000
+526:6 "Terms and policies"  #cccccc on #000000 bold
+526:24 "                                                         "  on #000000
 527:1 "                                                                                "  on #000000
-528:1 "* "  #cccccc on #000000
-528:3 "[104]Documentation"  #ffc832 on #000000
-528:21 "                                                            "  on #000000
-529:1 "                                                                                "  on #000000
-530:1 "* "  #cccccc on #000000
-530:3 "[105]Contact the Rust"  #ffc832 on #000000
-530:24 "                                                         "  on #000000
-531:1 "  "  on #000000
-531:3 "Team"  #ffc832 on #000000
-531:7 "                                                                          "  on #000000
+528:1 "                                                                                "  on #000000
+529:1 "   "  on #000000
+529:4 "* "  #cccccc on #000000
+529:6 "[106]Code of Conduct"  #ffc832 on #000000
+529:26 "                                                       "  on #000000
+530:1 "                                                                                "  on #000000
+531:1 "   "  on #000000
+531:4 "* "  #cccccc on #000000
+531:6 "[107]Licenses"  #ffc832 on #000000
+531:19 "                                                              "  on #000000
 532:1 "                                                                                "  on #000000
-533:1 "                                                                                "  on #000000
+533:1 "   "  on #000000
+533:4 "* "  #cccccc on #000000
+533:6 "[108]Logo Policy and"  #ffc832 on #000000
+533:26 "                                                       "  on #000000
 534:1 "     "  on #000000
-534:6 "Terms and policies"  #cccccc on #000000 bold
-534:24 "                                                         "  on #000000
+534:6 "Media Guide"  #ffc832 on #000000
+534:17 "                                                                "  on #000000
 535:1 "                                                                                "  on #000000
-536:1 "                                                                                "  on #000000
-537:1 "   "  on #000000
-537:4 "* "  #cccccc on #000000
-537:6 "[106]Code of Conduct"  #ffc832 on #000000
-537:26 "                                                       "  on #000000
+536:1 "   "  on #000000
+536:4 "* "  #cccccc on #000000
+536:6 "[109]Security"  #ffc832 on #000000
+536:19 "                                                              "  on #000000
+537:1 "     "  on #000000
+537:6 "Disclosures"  #ffc832 on #000000
+537:17 "                                                                "  on #000000
 538:1 "                                                                                "  on #000000
 539:1 "   "  on #000000
 539:4 "* "  #cccccc on #000000
-539:6 "[107]Licenses"  #ffc832 on #000000
-539:19 "                                                              "  on #000000
+539:6 "[110]All Policies"  #ffc832 on #000000
+539:23 "                                                          "  on #000000
 540:1 "                                                                                "  on #000000
-541:1 "   "  on #000000
-541:4 "* "  #cccccc on #000000
-541:6 "[108]Logo Policy and"  #ffc832 on #000000
-541:26 "                                                       "  on #000000
-542:1 "     "  on #000000
-542:6 "Media Guide"  #ffc832 on #000000
-542:17 "                                                                "  on #000000
-543:1 "                                                                                "  on #000000
-544:1 "   "  on #000000
-544:4 "* "  #cccccc on #000000
-544:6 "[109]Security"  #ffc832 on #000000
-544:19 "                                                              "  on #000000
-545:1 "     "  on #000000
-545:6 "Disclosures"  #ffc832 on #000000
-545:17 "                                                                "  on #000000
-546:1 "                                                                                "  on #000000
-547:1 "   "  on #000000
-547:4 "* "  #cccccc on #000000
-547:6 "[110]All Policies"  #ffc832 on #000000
-547:23 "                                                          "  on #000000
-548:1 "                                                                                "  on #000000
-549:1 "                                                                                "  on #000000
+541:1 "                                                                                "  on #000000
+542:1 "                                                                                "  on #000000
+543:1 "     "  on #000000
+543:6 "Social"  #cccccc on #000000 bold
+543:12 "                                                                     "  on #000000
+544:1 "                                                                                "  on #000000
+545:1 "                                                                                "  on #000000
+546:1 "     "  on #000000
+546:6 "[111]Mastodon"  #ffc832 on #000000
+546:19 "                                                              "  on #000000
+547:1 "     "  on #000000
+547:6 "[112]Bluesky"  #ffc832 on #000000
+547:18 "                                                               "  on #000000
+548:1 "     "  on #000000
+548:6 "[113]YouTube"  #ffc832 on #000000
+548:18 "                                                               "  on #000000
+549:1 "     "  on #000000
+549:6 "[114]Discord[115]GitHub"  #ffc832 on #000000
+549:29 "                                                    "  on #000000
 550:1 "                                                                                "  on #000000
-551:1 "     "  on #000000
-551:6 "Social"  #cccccc on #000000 bold
-551:12 "                                                                     "  on #000000
-552:1 "                                                                                "  on #000000
+551:1 "                                                                                "  on #000000
+552:1 "     "  on #000000
+552:6 "RSS"  #cccccc on #000000 bold
+552:9 "                                                                        "  on #000000
 553:1 "                                                                                "  on #000000
-554:1 "     "  on #000000
-554:6 "[111]Mastodon"  #ffc832 on #000000
-554:19 "                                                              "  on #000000
-555:1 "     "  on #000000
-555:6 "[112]Bluesky"  #ffc832 on #000000
-555:18 "                                                               "  on #000000
-556:1 "     "  on #000000
-556:6 "[113]YouTube"  #ffc832 on #000000
-556:18 "                                                               "  on #000000
-557:1 "     "  on #000000
-557:6 "[114]Discord"  #ffc832 on #000000
-557:18 "                                                               "  on #000000
-558:1 "     "  on #000000
-558:6 "[115]GitHub"  #ffc832 on #000000
-558:17 "                                                                "  on #000000
+554:1 "   "  on #000000
+554:4 "* "  #cccccc on #000000
+554:6 "[116]Main Blog"  #ffc832 on #000000
+554:20 "                                                             "  on #000000
+555:1 "                                                                                "  on #000000
+556:1 "   "  on #000000
+556:4 "* "  #cccccc on #000000
+556:6 "[117]\"Inside Rust\" Blog"  #ffc832 on #000000
+556:29 "                                                    "  on #000000
+557:1 "                                                                                "  on #000000
+558:1 "                                                                                "  on #000000
 559:1 "                                                                                "  on #000000
 560:1 "                                                                                "  on #000000
-561:1 "     "  on #000000
-561:6 "RSS"  #cccccc on #000000 bold
-561:9 "                                                                        "  on #000000
+561:1 "         "  on #000000
+561:10 "Maintained by the Rust Team. See a typo? "  #cccccc on #000000
+561:51 "[118]Send a fix here"  #ffc832 on #000000
+561:71 "!"  #cccccc on #000000
+561:72 "         "  on #000000
 562:1 "                                                                                "  on #000000
-563:1 "   "  on #000000
-563:4 "* "  #cccccc on #000000
-563:6 "[116]Main Blog"  #ffc832 on #000000
-563:20 "                                                             "  on #000000
+563:1 "                                                                                "  on #000000
 564:1 "                                                                                "  on #000000
-565:1 "   "  on #000000
-565:4 "* "  #cccccc on #000000
-565:6 "[117]\"Inside Rust\" Blog"  #ffc832 on #000000
-565:29 "                                                    "  on #000000
-566:1 "                                                                                "  on #000000
-567:1 "                                                                                "  on #000000
-568:1 "                                                                                "  on #000000
-569:1 "                                                                                "  on #000000
-570:1 "         "  on #000000
-570:10 "Maintained by the Rust Team. See a typo? "  #cccccc on #000000
-570:51 "[118]Send a fix here"  #ffc832 on #000000
-570:71 "!"  #cccccc on #000000
-570:72 "         "  on #000000
-571:1 "                                                                                "  on #000000
-572:1 "                                                                                "  on #000000
-573:1 "                                                                                "  on #000000
