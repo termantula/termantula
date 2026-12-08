@@ -42,6 +42,8 @@ pub(crate) enum LoadKind {
     New,
     /// A page in the history that is no longer kept in memory.
     History(Position),
+    /// A page for a new tab, which the browser makes.
+    NewTab,
 }
 
 /// One page on screen and its history.
@@ -108,7 +110,8 @@ impl Tab {
     /// on screen; a page from the history goes back to its place there.
     pub(crate) fn loaded(&mut self, kind: LoadKind, content: Page) -> Outcome {
         match kind {
-            LoadKind::New => self.open(content),
+            // (The browser makes new tabs; one handed to a tab replaces its page.)
+            LoadKind::New | LoadKind::NewTab => self.open(content),
             LoadKind::History(position) => match self.history.place_at(position) {
                 Some(place) => {
                     let place = place.clone();
@@ -350,12 +353,9 @@ impl Tab {
 
     /// Enter: follows the selected link.
     pub(crate) fn follow_selected(&mut self) -> Outcome {
-        let Some(selected) = self.selected else {
-            return Outcome::Message("Press Tab to select a link".to_string());
-        };
-        let address = &self.page.links[selected].url;
-        let Ok(target) = Url::parse(address) else {
-            return Outcome::Message(format!("Not a valid address: {address}"));
+        let target = match self.selected_link() {
+            Ok(target) => target,
+            Err(message) => return Outcome::Message(message),
         };
 
         // A link to another place on this page (`#history`) just scrolls.
@@ -370,6 +370,20 @@ impl Tab {
             address: target.to_string(),
             kind: LoadKind::New,
         })
+    }
+
+    /// The selected link's address, or a message saying why there is none.
+    pub(crate) fn selected_link(&self) -> Result<Url, String> {
+        let Some(selected) = self.selected else {
+            return Err("Press Tab to select a link".to_string());
+        };
+        let address = &self.page.links[selected].url;
+        Url::parse(address).map_err(|_| format!("Not a valid address: {address}"))
+    }
+
+    /// The page's title, or its address if it has none.
+    pub(crate) fn title(&self) -> String {
+        self.content.title().unwrap_or_else(|| self.url.to_string())
     }
 
     /// Scrolls to the element named by the URL's `#fragment`, if it has one.

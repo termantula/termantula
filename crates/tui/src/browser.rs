@@ -1,12 +1,13 @@
-//! The browser: the tab on screen, the status bar, and what keys do.
+//! The browser: its tabs, the tab bar and status bar, and what keys do.
 
 use engine::Page;
 use ratatui::Frame;
 use ratatui::crossterm::event::{KeyCode, KeyEvent, KeyModifiers};
-use ratatui::layout::{Alignment, Constraint, Layout};
+use ratatui::layout::{Alignment, Constraint, Layout, Rect};
 use ratatui::style::{Modifier, Style};
+use ratatui::text::{Line, Span};
 use ratatui::widgets::Paragraph;
-use unicode_width::UnicodeWidthStr;
+use unicode_width::{UnicodeWidthChar, UnicodeWidthStr};
 
 use crate::colors::Background;
 use crate::history::Direction;
@@ -14,10 +15,18 @@ use crate::prompt::{Prompt, PromptResult};
 use crate::tab::{LoadKind, Outcome, Request, Tab};
 
 /// The keys, as shown in the status bar.
-const KEY_HELP: &str = "tab/enter links  o open  H/L back/fwd  q quit";
+const KEY_HELP: &str = "tab/enter links  o open  t tab  H/L back/fwd  q quit";
 
 /// The URL bar's label.
 const OPEN_LABEL: &str = "Open: ";
+/// The URL bar's label when it opens a new tab.
+const NEW_TAB_LABEL: &str = "Open in new tab: ";
+
+/// How the status bar and the tab bar look.
+const BAR_STYLE: Style = Style::new().add_modifier(Modifier::REVERSED);
+/// How the tab on screen looks in the tab bar: unlike the others, not
+/// reversed, so it stands out.
+const ACTIVE_TAB_STYLE: Style = Style::new().add_modifier(Modifier::BOLD);
 
 /// What the event loop should do after a key press.
 #[derive(Debug, Clone, PartialEq, Eq)]
@@ -28,13 +37,24 @@ pub(crate) enum Action {
     Load(Request),
 }
 
-/// The whole screen: a tab, and a status bar on the bottom row (or the URL
-/// bar, while it is open).
+/// The URL bar, and where what is typed in it opens.
+struct UrlBar {
+    prompt: Prompt,
+    new_tab: bool,
+}
+
+/// The whole screen: the tab bar on the top row (once there are two tabs),
+/// the tab on screen, and the status bar on the bottom row (or the URL bar,
+/// while it is open).
 pub(crate) struct Browser {
-    /// The tab on screen.
-    tab: Tab,
+    /// The open tabs, in the order shown in the tab bar. Never empty.
+    tabs: Vec<Tab>,
+    /// The index in `tabs` of the tab on screen.
+    active: usize,
     /// The URL bar, while it is open. It takes the status bar's place.
-    prompt: Option<Prompt>,
+    url_bar: Option<UrlBar>,
+    /// Whether `g` was pressed, waiting for the key after it (`gg`, `gt`).
+    pending_g: bool,
     /// Whether the terminal is dark or light, which page colours are
     /// adjusted for.
     background: Background,
@@ -46,13 +66,20 @@ pub(crate) struct Browser {
 }
 
 impl Browser {
-    /// Creates a browser showing `content`, for a terminal of the given size
-    /// and background.
+    /// Creates a browser showing `content` in one tab, for a terminal of the
+    /// given size and background.
     pub(crate) fn new(content: Page, width: u16, height: u16, background: Background) -> Browser {
-        let (tab, outcome) = Tab::new(content, width, page_height(height), viewport(width, height));
+        let (tab, outcome) = Tab::new(
+            content,
+            width,
+            page_height(height, 1),
+            viewport(width, height),
+        );
         let mut browser = Browser {
-            tab,
-            prompt: None,
+            tabs: vec![tab],
+            active: 0,
+            url_bar: None,
+            pending_g: false,
             background,
             message: None,
             width,
@@ -62,10 +89,31 @@ impl Browser {
         browser
     }
 
-    /// Shows a page loaded for a [`Request`] of the given kind.
+    /// The tab on screen.
+    fn tab(&mut self) -> &mut Tab {
+        &mut self.tabs[self.active]
+    }
+
+    /// Shows a page loaded for a [`Request`] of the given kind: in a new tab
+    /// after the one on screen, or in the tab on screen.
     pub(crate) fn loaded(&mut self, kind: LoadKind, content: Page) {
         self.message = None;
-        let outcome = self.tab.loaded(kind, content);
+        let outcome = if kind == LoadKind::NewTab {
+            let tab_count = self.tabs.len() + 1;
+            let (tab, outcome) = Tab::new(
+                content,
+                self.width,
+                page_height(self.height, tab_count),
+                viewport(self.width, self.height),
+            );
+            self.active += 1;
+            self.tabs.insert(self.active, tab);
+            // With a second tab, the tab bar takes a row from the page.
+            self.fit_active_tab();
+            outcome
+        } else {
+            self.tab().loaded(kind, content)
+        };
         self.apply(outcome);
     }
 
@@ -77,27 +125,25 @@ impl Browser {
     /// Handles one key press.
     pub(crate) fn handle_key(&mut self, key: KeyEvent) -> Action {
         self.message = None;
-        if let Some(prompt) = &mut self.prompt {
-            return match prompt.handle_key(key) {
-                PromptResult::Editing => Action::Continue,
-                PromptResult::Cancelled => {
-                    self.prompt = None;
-                    Action::Continue
-                }
-                PromptResult::Submitted(text) => {
-                    self.prompt = None;
-                    if text.trim().is_empty() {
-                        return Action::Continue;
-                    }
-                    Action::Load(Request {
-                        address: engine::address_from_input(&text),
-                        kind: LoadKind::New,
-                    })
-                }
-            };
+        if self.url_bar.is_some() {
+            return self.url_bar_key(key);
         }
         let control = key.modifiers.contains(KeyModifiers::CONTROL);
-        let tab = &mut self.tab;
+        let shift = key.modifiers.contains(KeyModifiers::SHIFT);
+
+        // The second key of `gg`, `gt` or `gT`. Any other key just cancels
+        // the `g`.
+        if std::mem::take(&mut self.pending_g) {
+            match key.code {
+                KeyCode::Char('g') => self.tab().scroll_to_top(),
+                KeyCode::Char('t') => self.switch_tab(1),
+                KeyCode::Char('T') => self.switch_tab(self.tabs.len() - 1),
+                _ => {}
+            }
+            return Action::Continue;
+        }
+
+        let tab = &mut self.tabs[self.active];
         let outcome = match key.code {
             // Raw mode turns off the usual Ctrl-C, so handle it ourselves.
             KeyCode::Char('c') if control => return Action::Quit,
@@ -127,25 +173,114 @@ impl Browser {
                 tab.scroll_to_bottom();
                 Outcome::Done
             }
+            KeyCode::Char('g') => {
+                self.pending_g = true;
+                Outcome::Done
+            }
 
             KeyCode::Tab => tab.select_next(),
             KeyCode::BackTab => tab.select_previous(),
+            // Most terminals send Shift-Enter as plain Enter, so `T` does the
+            // same.
+            KeyCode::Enter if shift => self.open_link_in_new_tab(),
+            KeyCode::Char('T') => self.open_link_in_new_tab(),
             KeyCode::Enter => tab.follow_selected(),
             KeyCode::Char('H') | KeyCode::Backspace => tab.go(Direction::Back),
             KeyCode::Char('L') => tab.go(Direction::Forward),
 
             // The URL bar: empty, or holding this page's address to edit.
-            KeyCode::Char('o') => {
-                self.prompt = Some(Prompt::new(OPEN_LABEL, String::new()));
-                Outcome::Done
-            }
+            KeyCode::Char('o') => self.open_url_bar(String::new(), false),
             KeyCode::Char('O') => {
-                self.prompt = Some(Prompt::new(OPEN_LABEL, tab.url.to_string()));
-                Outcome::Done
+                let address = tab.url.to_string();
+                self.open_url_bar(address, false)
             }
+            KeyCode::Char('t') => self.open_url_bar(String::new(), true),
+            KeyCode::Char('x') => self.close_tab(),
             _ => Outcome::Done,
         };
         self.apply(outcome)
+    }
+
+    /// Handles a key while the URL bar is open.
+    fn url_bar_key(&mut self, key: KeyEvent) -> Action {
+        let Some(bar) = &mut self.url_bar else {
+            return Action::Continue;
+        };
+        match bar.prompt.handle_key(key) {
+            PromptResult::Editing => Action::Continue,
+            PromptResult::Cancelled => {
+                self.url_bar = None;
+                Action::Continue
+            }
+            PromptResult::Submitted(text) => {
+                let new_tab = bar.new_tab;
+                self.url_bar = None;
+                if text.trim().is_empty() {
+                    return Action::Continue;
+                }
+                Action::Load(Request {
+                    address: engine::address_from_input(&text),
+                    kind: if new_tab {
+                        LoadKind::NewTab
+                    } else {
+                        LoadKind::New
+                    },
+                })
+            }
+        }
+    }
+
+    /// Opens the URL bar holding `text`, to load what is typed in this tab
+    /// or a new one.
+    fn open_url_bar(&mut self, text: String, new_tab: bool) -> Outcome {
+        let label = if new_tab { NEW_TAB_LABEL } else { OPEN_LABEL };
+        self.url_bar = Some(UrlBar {
+            prompt: Prompt::new(label, text),
+            new_tab,
+        });
+        Outcome::Done
+    }
+
+    /// `T`: opens the selected link in a new tab.
+    fn open_link_in_new_tab(&mut self) -> Outcome {
+        match self.tab().selected_link() {
+            Ok(url) => Outcome::Load(Request {
+                address: url.to_string(),
+                kind: LoadKind::NewTab,
+            }),
+            Err(message) => Outcome::Message(message),
+        }
+    }
+
+    /// `x`: closes the tab on screen, unless it is the last one.
+    fn close_tab(&mut self) -> Outcome {
+        if self.tabs.len() == 1 {
+            return Outcome::Message("This is the last tab (q quits)".to_string());
+        }
+        self.tabs.remove(self.active);
+        // The tab after it takes its place, or the one before at the end.
+        self.active = self.active.min(self.tabs.len() - 1);
+        self.fit_active_tab();
+        Outcome::Done
+    }
+
+    /// Moves `steps` tabs to the right, wrapping around.
+    fn switch_tab(&mut self, steps: usize) {
+        self.active = (self.active + steps) % self.tabs.len();
+        self.fit_active_tab();
+    }
+
+    /// Fits the tab on screen to the room it has, which changes with the
+    /// terminal's size and when the tab bar comes or goes. (Tabs not on
+    /// screen are fitted when they come on screen, to save repainting
+    /// them all.)
+    fn fit_active_tab(&mut self) {
+        let (width, height, tab_count) = (self.width, self.height, self.tabs.len());
+        self.tab().resize(
+            width,
+            page_height(height, tab_count),
+            viewport(width, height),
+        );
     }
 
     /// Acts on what a tab asked for.
@@ -164,17 +299,26 @@ impl Browser {
     pub(crate) fn resize(&mut self, width: u16, height: u16) {
         self.width = width;
         self.height = height;
-        self.tab
-            .resize(width, page_height(height), viewport(width, height));
+        self.fit_active_tab();
     }
 
-    /// Draws the tab and, on the bottom row, the URL bar or the status bar.
+    /// Draws the tab bar (with two tabs or more), the tab on screen and, on
+    /// the bottom row, the URL bar or the status bar.
     pub(crate) fn draw(&self, frame: &mut Frame) {
-        let [page_area, status_area] =
-            Layout::vertical([Constraint::Min(0), Constraint::Length(1)]).areas(frame.area());
-        self.tab.draw(frame, page_area, self.background);
-        if let Some(prompt) = &self.prompt {
-            prompt.draw(frame, status_area);
+        let tab_bar_height = u16::from(self.tabs.len() > 1);
+        let [tab_bar_area, page_area, status_area] = Layout::vertical([
+            Constraint::Length(tab_bar_height),
+            Constraint::Min(0),
+            Constraint::Length(1),
+        ])
+        .areas(frame.area());
+        if tab_bar_height > 0 {
+            self.draw_tab_bar(frame, tab_bar_area);
+        }
+        let tab = &self.tabs[self.active];
+        tab.draw(frame, page_area, self.background);
+        if let Some(bar) = &self.url_bar {
+            bar.prompt.draw(frame, status_area);
             return;
         }
 
@@ -182,32 +326,77 @@ impl Browser {
         // address, or else the page's.
         let left = match &self.message {
             Some(message) => message.clone(),
-            None => self.tab.status_address(),
+            None => tab.status_address(),
         };
         // The key help goes when there isn't room for it and the address.
-        let mut right = format!(" {}  {} ", self.tab.position(), KEY_HELP);
+        let mut right = format!(" {}  {} ", tab.position(), KEY_HELP);
         if left.width() + 1 + right.width() > usize::from(status_area.width) {
-            right = format!(" {} ", self.tab.position());
+            right = format!(" {} ", tab.position());
         }
-        let status_style = Style::new().add_modifier(Modifier::REVERSED);
         frame.render_widget(
-            Paragraph::new(format!(" {left}")).style(status_style),
+            Paragraph::new(format!(" {left}")).style(BAR_STYLE),
             status_area,
         );
         // Drawn second, so if the left part is long the right-hand side wins.
         frame.render_widget(
             Paragraph::new(right)
-                .style(status_style)
+                .style(BAR_STYLE)
                 .alignment(Alignment::Right),
             status_area,
         );
     }
+
+    /// Draws the tab bar: each tab's number and title, sharing the width.
+    fn draw_tab_bar(&self, frame: &mut Frame, area: Rect) {
+        let each = usize::from(area.width) / self.tabs.len();
+        let spans: Vec<Span> = self
+            .tabs
+            .iter()
+            .enumerate()
+            .map(|(index, tab)| {
+                let label = fit(&format!(" {} {} ", index + 1, tab.title()), each);
+                let style = if index == self.active {
+                    ACTIVE_TAB_STYLE
+                } else {
+                    BAR_STYLE
+                };
+                Span::styled(label, style)
+            })
+            .collect();
+        frame.render_widget(Paragraph::new(Line::from(spans)).style(BAR_STYLE), area);
+    }
+}
+
+/// `text` cut to at most `width` columns, ending in `…` if it was cut, and
+/// padded with spaces to `width`.
+fn fit(text: &str, width: usize) -> String {
+    let mut fitted = String::new();
+    let mut used = 0;
+    if text.width() <= width {
+        fitted.push_str(text);
+        used = text.width();
+    } else if width > 0 {
+        for c in text.chars() {
+            let char_width = c.width().unwrap_or(0);
+            // Leave room for the `…` and a space after it.
+            if used + char_width + 2 > width {
+                break;
+            }
+            fitted.push(c);
+            used += char_width;
+        }
+        fitted.push('…');
+        used += 1;
+    }
+    fitted.extend(std::iter::repeat_n(' ', width.saturating_sub(used)));
+    fitted
 }
 
 /// How many rows of a terminal `height` rows high show the page: all but
-/// the status bar.
-fn page_height(height: u16) -> usize {
-    usize::from(height.saturating_sub(1))
+/// the status bar, and the tab bar when there is more than one tab.
+fn page_height(height: u16, tab_count: usize) -> usize {
+    let bars = if tab_count > 1 { 2 } else { 1 };
+    usize::from(height).saturating_sub(bars)
 }
 
 /// The viewport for a terminal of this size, which `@media` rules are
@@ -305,7 +494,7 @@ mod tests {
         let mut viewer = Browser::new(lines_page(10), 100, 5, Background::Dark);
 
         press(&mut viewer, KeyCode::Up);
-        assert_eq!(viewer.tab.scroll, 0);
+        assert_eq!(viewer.tabs[viewer.active].scroll, 0);
 
         // 10 lines on 4 rows: the furthest we can go shows lines 7 to 10.
         for _ in 0..20 {
@@ -345,7 +534,7 @@ mod tests {
     fn short_pages_do_not_scroll() {
         let mut viewer = Browser::new(lines_page(2), 100, 5, Background::Dark);
         press(&mut viewer, KeyCode::Char(' '));
-        assert_eq!(viewer.tab.scroll, 0);
+        assert_eq!(viewer.tabs[viewer.active].scroll, 0);
         assert!(screen(&viewer)[4].contains("All"));
     }
 
@@ -512,16 +701,16 @@ mod tests {
     #[test]
     fn tab_selects_links_in_turn_and_wraps_around() {
         let mut viewer = viewer(LINKS);
-        assert_eq!(viewer.tab.selected, None);
+        assert_eq!(viewer.tabs[viewer.active].selected, None);
 
         press(&mut viewer, KeyCode::Tab);
-        assert_eq!(viewer.tab.selected, Some(0));
+        assert_eq!(viewer.tabs[viewer.active].selected, Some(0));
         press(&mut viewer, KeyCode::Tab);
-        assert_eq!(viewer.tab.selected, Some(1));
+        assert_eq!(viewer.tabs[viewer.active].selected, Some(1));
         press(&mut viewer, KeyCode::Tab);
-        assert_eq!(viewer.tab.selected, Some(0));
+        assert_eq!(viewer.tabs[viewer.active].selected, Some(0));
         press(&mut viewer, KeyCode::BackTab);
-        assert_eq!(viewer.tab.selected, Some(1));
+        assert_eq!(viewer.tabs[viewer.active].selected, Some(1));
     }
 
     #[test]
@@ -557,14 +746,14 @@ mod tests {
         press(&mut viewer, KeyCode::End);
         press(&mut viewer, KeyCode::Tab);
         // Lines 17 to 20 are on screen, so Tab picks link 17.
-        assert_eq!(viewer.tab.selected, Some(16));
+        assert_eq!(viewer.tabs[viewer.active].selected, Some(16));
 
         // Going past the last link wraps to the first and scrolls up to it.
         for _ in 0..4 {
             press(&mut viewer, KeyCode::Tab);
         }
-        assert_eq!(viewer.tab.selected, Some(0));
-        assert_eq!(viewer.tab.scroll, 0);
+        assert_eq!(viewer.tabs[viewer.active].selected, Some(0));
+        assert_eq!(viewer.tabs[viewer.active].scroll, 0);
     }
 
     #[test]
@@ -596,7 +785,7 @@ mod tests {
 
         press(&mut viewer, KeyCode::Backspace);
         assert_eq!(screen(&viewer)[0], "Line 4");
-        assert_eq!(viewer.tab.url, url());
+        assert_eq!(viewer.tabs[viewer.active].url, url());
 
         press(&mut viewer, KeyCode::Backspace);
         assert!(viewer.message.is_some(), "nothing more to go back to");
@@ -623,7 +812,7 @@ mod tests {
         assert_eq!(screen(&viewer)[0], "Line 4", "back where we were");
         press(&mut viewer, KeyCode::Char('L'));
         assert_eq!(screen(&viewer)[0], "Other page");
-        assert_eq!(viewer.tab.url.path(), "/other");
+        assert_eq!(viewer.tabs[viewer.active].url.path(), "/other");
 
         press(&mut viewer, KeyCode::Char('L'));
         assert!(screen(&viewer)[4].contains("Nothing to go forward to"));
@@ -733,6 +922,152 @@ mod tests {
         );
     }
 
+    /// Opens a page titled `title` in a new tab, with lines "Line 1" to
+    /// "Line <count>".
+    fn open_tab(viewer: &mut Browser, title: &str, count: usize) {
+        let mut html = format!("<title>{title}</title>");
+        html += &(1..=count)
+            .map(|n| format!("<div>{title} {n}</div>"))
+            .collect::<String>();
+        viewer.loaded(
+            LoadKind::NewTab,
+            Page::from_html(&html, url(), engine::Viewport::default()),
+        );
+    }
+
+    #[test]
+    fn t_opens_an_address_in_a_new_tab() {
+        let mut viewer = Browser::new(lines_page(2), 100, 5, Background::Dark);
+        press(&mut viewer, KeyCode::Char('t'));
+        type_text(&mut viewer, "example.com");
+        assert_eq!(screen(&viewer)[4], "Open in new tab: example.com");
+        assert_eq!(
+            press(&mut viewer, KeyCode::Enter),
+            Action::Load(Request {
+                address: "https://example.com".to_string(),
+                kind: LoadKind::NewTab
+            })
+        );
+    }
+
+    #[test]
+    fn new_tabs_show_a_tab_bar_and_keep_their_own_history() {
+        let mut viewer = Browser::new(lines_page(20), 100, 6, Background::Dark);
+        press(&mut viewer, KeyCode::Char('j'));
+        open_tab(&mut viewer, "Second", 20);
+
+        let rows = screen(&viewer);
+        // The tab bar shares the width: 50 columns each. The page loses a
+        // row to it.
+        assert_eq!(&rows[0][..50].trim_end(), &" 1 https://example.com/page");
+        assert_eq!(rows[0][50..].trim_end(), " 2 Second");
+        assert_eq!(rows[1..5], ["Second 1", "Second 2", "Second 3", "Second 4"]);
+        // The new tab has a history of its own.
+        press(&mut viewer, KeyCode::Char('H'));
+        assert!(screen(&viewer)[5].contains("Nothing to go back to"));
+    }
+
+    #[test]
+    fn gt_and_shift_gt_switch_tabs_and_each_keeps_its_place() {
+        let mut viewer = Browser::new(lines_page(20), 100, 6, Background::Dark);
+        press(&mut viewer, KeyCode::Char('j'));
+        open_tab(&mut viewer, "Second", 2);
+        open_tab(&mut viewer, "Third", 2);
+        assert_eq!(viewer.active, 2);
+
+        press(&mut viewer, KeyCode::Char('g'));
+        press(&mut viewer, KeyCode::Char('t'));
+        assert_eq!(viewer.active, 0, "wraps around to the first");
+        // The first tab is still scrolled one line down.
+        assert_eq!(screen(&viewer)[1], "Line 2");
+
+        press(&mut viewer, KeyCode::Char('g'));
+        press(&mut viewer, KeyCode::Char('T'));
+        assert_eq!(viewer.active, 2, "and back to the last");
+        assert_eq!(screen(&viewer)[1], "Third 1");
+    }
+
+    #[test]
+    fn new_tabs_open_after_the_one_on_screen() {
+        let mut viewer = Browser::new(lines_page(2), 100, 6, Background::Dark);
+        open_tab(&mut viewer, "Second", 2);
+        press(&mut viewer, KeyCode::Char('g'));
+        press(&mut viewer, KeyCode::Char('t'));
+        open_tab(&mut viewer, "Between", 2);
+        assert_eq!(viewer.active, 1);
+        let titles: Vec<String> = viewer.tabs.iter().map(Tab::title).collect();
+        assert_eq!(titles, ["https://example.com/page", "Between", "Second"]);
+    }
+
+    #[test]
+    fn x_closes_a_tab_but_not_the_last() {
+        let mut viewer = Browser::new(lines_page(20), 100, 6, Background::Dark);
+        open_tab(&mut viewer, "Second", 2);
+        press(&mut viewer, KeyCode::Char('x'));
+        assert_eq!(viewer.tabs.len(), 1);
+        // The tab bar is gone and the page has its row back.
+        assert_eq!(
+            screen(&viewer)[..5],
+            ["Line 1", "Line 2", "Line 3", "Line 4", "Line 5"]
+        );
+
+        press(&mut viewer, KeyCode::Char('x'));
+        assert_eq!(viewer.tabs.len(), 1);
+        assert!(screen(&viewer)[5].contains("last tab"));
+    }
+
+    #[test]
+    fn closing_the_last_tab_in_the_bar_shows_the_one_before() {
+        let mut viewer = Browser::new(lines_page(2), 100, 6, Background::Dark);
+        open_tab(&mut viewer, "Second", 2);
+        open_tab(&mut viewer, "Third", 2);
+        press(&mut viewer, KeyCode::Char('x'));
+        assert_eq!(viewer.active, 1);
+        assert_eq!(screen(&viewer)[1], "Second 1");
+    }
+
+    #[test]
+    fn shift_t_opens_the_selected_link_in_a_new_tab() {
+        let mut viewer = viewer(LINKS);
+        press(&mut viewer, KeyCode::Char('T'));
+        assert!(screen(&viewer)[4].contains("Press Tab to select a link"));
+
+        press(&mut viewer, KeyCode::Tab);
+        let new_tab = Action::Load(Request {
+            address: "https://example.com/one".to_string(),
+            kind: LoadKind::NewTab,
+        });
+        assert_eq!(press(&mut viewer, KeyCode::Char('T')), new_tab);
+        // Shift-Enter too, in terminals that report it.
+        let shift_enter = KeyEvent::new(KeyCode::Enter, KeyModifiers::SHIFT);
+        assert_eq!(viewer.handle_key(shift_enter), new_tab);
+    }
+
+    #[test]
+    fn gg_goes_to_the_top_and_g_with_another_key_does_nothing() {
+        let mut viewer = Browser::new(lines_page(20), 100, 5, Background::Dark);
+        press(&mut viewer, KeyCode::End);
+        press(&mut viewer, KeyCode::Char('g'));
+        press(&mut viewer, KeyCode::Char('g'));
+        assert_eq!(screen(&viewer)[0], "Line 1");
+
+        press(&mut viewer, KeyCode::Char('g'));
+        press(&mut viewer, KeyCode::Char('j'));
+        assert_eq!(screen(&viewer)[0], "Line 1", "the j only cancels the g");
+        press(&mut viewer, KeyCode::Char('j'));
+        assert_eq!(screen(&viewer)[0], "Line 2");
+    }
+
+    #[test]
+    fn long_tab_titles_are_cut_to_fit() {
+        assert_eq!(fit(" 1 Title ", 12), " 1 Title    ");
+        assert_eq!(fit(" 1 A long title ", 10), " 1 A lon… ");
+        // 日本語 takes 6 columns: only 日 fits before the `…` and its space.
+        // (That is 7 columns, padded to 8.)
+        assert_eq!(fit(" 1 日本語 ", 8), " 1 日…  ");
+        assert_eq!(fit(" 1 Title ", 0), "");
+    }
+
     #[test]
     fn links_within_the_page_scroll_without_loading() {
         let mut html = r##"<p><a href="#end">Skip to the end</a></p>"##.to_string();
@@ -748,13 +1083,13 @@ mod tests {
 
         // Backspace returns to the link.
         press(&mut viewer, KeyCode::Backspace);
-        assert_eq!(viewer.tab.scroll, 0);
-        assert_eq!(viewer.tab.selected, Some(0));
+        assert_eq!(viewer.tabs[viewer.active].scroll, 0);
+        assert_eq!(viewer.tabs[viewer.active].selected, Some(0));
 
         // And forward goes to the end again.
         press(&mut viewer, KeyCode::Char('L'));
         assert!(screen(&viewer).iter().any(|row| row == "The end"));
-        assert_eq!(viewer.tab.url.fragment(), Some("end"));
+        assert_eq!(viewer.tabs[viewer.active].url.fragment(), Some("end"));
     }
 
     #[test]

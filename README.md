@@ -39,11 +39,15 @@ In the viewer:
 | --- | --- |
 | `j` / `k`, Down / Up | Scroll by a line |
 | Space / `b`, Page Down / Page Up | Scroll by a screen |
-| Home, End or `G` | Jump to the top or bottom |
+| Home or `gg`, End or `G` | Jump to the top or bottom |
 | Tab / Shift-Tab | Select the next or previous link |
 | Enter | Follow the selected link |
+| `T` (or Shift-Enter, in terminals that report it) | Open the selected link in a new tab |
 | `H` or Backspace / `L` | Go back / forward (the last 10 pages stay in memory; older ones are loaded again) |
 | `o` / `O` | Open the URL bar, empty or holding the page's address. Type an address (`example.com`, a URL or a file path) and press Enter, or Esc to cancel. ←/→, Home/End (or Ctrl-A/Ctrl-E), Backspace, Delete and Ctrl-U edit it. |
+| `t` | Open the URL bar to load an address in a new tab |
+| `gt` / `gT` | Go to the next / previous tab. With two tabs or more, a tab bar on the top row shows each tab's title. |
+| `x` | Close the tab (not the last one) |
 | `q`, Esc or Ctrl-C | Quit |
 
 ## Tests
