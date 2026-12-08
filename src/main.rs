@@ -33,7 +33,8 @@ struct Args {
     dump_layout: bool,
 
     /// Run the page's scripts and print what they write to the console,
-    /// and the errors they don't catch, and exit (for debugging).
+    /// and the errors they don't catch, and exit (for debugging). Scripts
+    /// run unless --js off.
     #[arg(long, conflicts_with_all = ["dump", "dump_dom", "dump_styles", "dump_layout"])]
     dump_console: bool,
 
@@ -67,6 +68,13 @@ struct Args {
     /// COLORTERM variable says so, else 256.
     #[arg(long, value_name = "HOW", default_value = "auto", value_parser = ["auto", "truecolor", "256"])]
     colors: String,
+
+    /// Whether pages' scripts run. In the viewer, this is for sites you
+    /// haven't chosen for with the J key; your choices are kept in
+    /// javascript.txt in the user data folder. A dump uses this alone, and
+    /// runs no scripts unless asked. [default: off]
+    #[arg(long, value_name = "HOW", value_parser = ["on", "off"])]
+    js: Option<String>,
 }
 
 fn main() -> anyhow::Result<()> {
@@ -96,16 +104,27 @@ fn main() -> anyhow::Result<()> {
     // print the text.
     let dumping =
         args.dump || args.dump_dom || args.dump_styles || args.dump_layout || args.dump_console;
+    let js_default = args.js.as_deref().map(|js| js == "on");
     if !dumping && std::io::stdout().is_terminal() {
         // The viewer keeps cookies between runs, so you stay logged in.
-        let (client, warning) = match engine::default_cookie_file() {
+        let (client, cookie_warning) = match engine::default_cookie_file() {
             Some(file) => engine::Client::with_cookie_file(file)?,
             None => (
                 engine::Client::new()?,
                 Some("cookies will not be kept: no folder for them (set HOME)".to_string()),
             ),
         };
-        let page = engine::load(&client, &address, &engine::Initiator::User, viewport)
+        // And which sites' scripts you chose to run.
+        let js_default = js_default.unwrap_or(false);
+        let (js, js_warning) = match engine::JsSettings::default_file() {
+            Some(file) => engine::JsSettings::from_file(file, js_default),
+            None => (engine::JsSettings::new(js_default), None),
+        };
+        let warning = match (cookie_warning, js_warning) {
+            (Some(first), Some(second)) => Some(format!("{first}; {second}")),
+            (first, second) => first.or(second),
+        };
+        let page = engine::load(&client, &address, &engine::Initiator::User, viewport, &js)
             .with_context(|| format!("could not load {address}"))?;
         let background = if args.light_background {
             tui::Background::Light
@@ -127,17 +146,18 @@ fn main() -> anyhow::Result<()> {
             search_url,
             images,
             colors,
+            js,
         };
         return tui::run(page, client, warning, settings).context("terminal error");
     }
 
-    // A dump keeps cookies only while the page loads.
+    // A dump keeps cookies only while the page loads, and doesn't use the
+    // viewer's choices of sites to run scripts on, so it is the same
+    // wherever it runs: scripts run if --js says so, or for --dump-console.
     let client = engine::Client::new()?;
-    let mut page = engine::load(&client, &address, &engine::Initiator::User, viewport)
+    let js = engine::JsSettings::new(js_default.unwrap_or(args.dump_console));
+    let page = engine::load(&client, &address, &engine::Initiator::User, viewport, &js)
         .with_context(|| format!("could not load {address}"))?;
-    if args.dump_console {
-        page.run_scripts();
-    }
 
     for warning in &page.warnings {
         eprintln!("warning: {warning}");

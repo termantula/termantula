@@ -216,6 +216,8 @@ impl Tab {
         self.save_place();
         // The terminal may have been resized since.
         content.resize(self.viewport);
+        // A page loaded again has its images hidden, as every new page does.
+        content.set_images_shown(self.images_shown);
         let old = std::mem::replace(&mut self.content, content);
         self.history.go(position, Some(old));
         self.url = place.url;
@@ -226,6 +228,29 @@ impl Tab {
         self.scroll = place.scroll.min(self.max_scroll());
         self.selected = place.selected.filter(|&link| link < self.page.links.len());
         Outcome::Done
+    }
+
+    /// Loads the page on screen again, to show in its place, at the same
+    /// place in it. A page that answers a form is not: loading it again
+    /// would not send the form.
+    pub(crate) fn reload(&mut self) -> Outcome {
+        if self.content.posted {
+            return Outcome::Message(
+                "This page is the answer to a form, so it can't be loaded again".to_string(),
+            );
+        }
+        self.save_place();
+        Outcome::Load(Request {
+            address: self.content.url.to_string(),
+            post: None,
+            initiator: engine::Initiator::User,
+            kind: LoadKind::History(self.history.position()),
+        })
+    }
+
+    /// Whether the page on screen ran its scripts.
+    pub(crate) fn scripting(&self) -> bool {
+        self.content.scripting()
     }
 
     /// Back or Forward: goes to the previous or next place in the history.

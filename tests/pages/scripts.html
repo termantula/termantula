@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<!-- termantula-fixture js=on -->
+<html class="no-js">
+<head>
+<title>Scripts</title>
+<style>
+  .no-js .needs-js { display: none }
+  .js .needs-js { color: green }
+  .collapsed { display: none }
+  @media (scripting) { .plain-version { font-style: italic } }
+</style>
+<noscript><p>Without scripts, this moves from the head to the body, where a p belongs.</p></noscript>
+<script>
+  // As many sites do: say scripts run, so the CSS can tell.
+  document.documentElement.classList.replace('no-js', 'js');
+</script>
+</head>
+<body>
+<h1>Pages changed by their scripts</h1>
+<noscript><p>You have JavaScript turned off.</p></noscript>
+<p class="needs-js">Only shown when scripts run.</p>
+<p class="plain-version">Italic, as <code>@media (scripting)</code> matches.</p>
+<ul id="list"></ul>
+<p id="count">Counting...</p>
+<div id="more">A section the script collapses.</div>
+<script>
+  const list = document.getElementById('list');
+  for (const fruit of ['Apples', 'Pears', 'Plums']) {
+    const item = document.createElement('li');
+    item.textContent = fruit;
+    list.appendChild(item);
+  }
+  document.getElementById('count').textContent =
+    `${document.querySelectorAll('li').length} items, made by a script.`;
+  document.getElementById('more').classList.add('collapsed');
+  const link = document.createElement('a');
+  link.setAttribute('href', '/elsewhere');
+  link.append('A link made by a script');
+  document.body.append(link);
+</script>
+</body>
+</html>

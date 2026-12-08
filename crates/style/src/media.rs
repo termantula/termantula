@@ -8,14 +8,18 @@ use cssparser::{Parser, Token};
 
 use crate::selector::Error;
 
-/// The size of the area the page is shown in, in CSS pixels, which media
-/// queries such as `(min-width: 600px)` are tested against.
+/// What media queries such as `(min-width: 600px)` are tested against: the
+/// size of the area the page is shown in, in CSS pixels, and whether the
+/// page's scripts run.
 #[derive(Debug, Clone, Copy, PartialEq)]
 pub struct Viewport {
     /// The width, in CSS pixels.
     pub width: f32,
     /// The height, in CSS pixels.
     pub height: f32,
+    /// Whether the page's scripts run, for `@media (scripting)` and to hide
+    /// `<noscript>`.
+    pub scripting: bool,
 }
 
 impl Default for Viewport {
@@ -24,6 +28,7 @@ impl Default for Viewport {
         Viewport {
             width: 640.0,
             height: 384.0,
+            scripting: false,
         }
     }
 }
@@ -260,7 +265,8 @@ fn viewport_value(name: &str, viewport: &Viewport) -> Option<Value> {
         // pointer, which keeps sites from switching to touch layouts.
         "hover" | "any-hover" => keyword("hover"),
         "pointer" | "any-pointer" => keyword("fine"),
-        // No JavaScript yet.
+        // Scripts run once, as the page loads: they don't update it later.
+        "scripting" if viewport.scripting => keyword("initial-only"),
         "scripting" => keyword("none"),
         // Until we show colours, the page's light scheme is as good as any.
         "prefers-color-scheme" => keyword("light"),

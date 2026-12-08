@@ -951,7 +951,8 @@ mod tests {
                 .map_or("", |(_, after)| after);
         }
         css.push_str(rest);
-        let blocks = css.matches('{').count();
+        // An `@media` block holds rules, but isn't one.
+        let blocks = css.matches('{').count() - css.matches("@media").count();
         assert_eq!(sheet.rules.len(), blocks, "a rule failed to parse");
         let declarations: usize = sheet.rules.iter().map(|rule| rule.declarations.len()).sum();
         assert_eq!(

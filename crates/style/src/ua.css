@@ -22,6 +22,11 @@ param, rp, script, style, template, title {
 [hidden], dialog:not([open]) {
   display: none;
 }
+@media (scripting) {
+  noscript {
+    display: none !important;
+  }
+}
 
 /* The page (15.3.2) and flow content (15.3.3) */
 html, body {

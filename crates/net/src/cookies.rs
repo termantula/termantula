@@ -255,11 +255,13 @@ fn allowed_domain(header: &str, url: &Url) -> bool {
 /// Writes `contents` to `file`, readable and writable only by you (on
 /// Unix), creating its folder if needed. The file is written under another
 /// name, then renamed, so a crash never leaves half a file.
-fn write_privately(file: &Path, contents: &[u8]) -> io::Result<()> {
+pub fn write_privately(file: &Path, contents: &[u8]) -> io::Result<()> {
     if let Some(folder) = file.parent() {
         create_private_folder(folder)?;
     }
-    let temporary = file.with_extension("json.new");
+    let mut temporary = file.as_os_str().to_owned();
+    temporary.push(".new");
+    let temporary = PathBuf::from(temporary);
     let mut options = fs::OpenOptions::new();
     options.write(true).create(true).truncate(true);
     #[cfg(unix)]
@@ -286,11 +288,16 @@ fn create_private_folder(folder: &Path) -> io::Result<()> {
     builder.create(folder)
 }
 
-/// Where the viewer keeps its cookies: `termantula/cookies.json` in the
-/// folder for user data, `$XDG_DATA_HOME` (`~/.local/share` if not set).
-/// On Windows, without those, it is under `%APPDATA%`. `None` if none of
-/// these is known.
+/// Where the viewer keeps its cookies: `cookies.json` in [`data_folder`].
 pub fn default_cookie_file() -> Option<PathBuf> {
+    Some(data_folder()?.join("cookies.json"))
+}
+
+/// The folder the viewer keeps what it remembers in, such as cookies:
+/// `termantula` in the folder for user data, `$XDG_DATA_HOME`
+/// (`~/.local/share` if not set). On Windows, without those, it is under
+/// `%APPDATA%`. `None` if none of these is known.
+pub fn data_folder() -> Option<PathBuf> {
     let absolute = |name: &str| {
         std::env::var_os(name)
             .map(PathBuf::from)
@@ -299,7 +306,7 @@ pub fn default_cookie_file() -> Option<PathBuf> {
     let data = absolute("XDG_DATA_HOME")
         .or_else(|| absolute("HOME").map(|home| home.join(".local/share")))
         .or_else(|| absolute("APPDATA"))?;
-    Some(data.join("termantula").join("cookies.json"))
+    Some(data.join("termantula"))
 }
 
 #[cfg(test)]

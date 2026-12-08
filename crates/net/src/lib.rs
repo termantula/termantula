@@ -12,7 +12,7 @@ use std::time::Duration;
 
 use url::Url;
 
-pub use cookies::{Initiator, default_cookie_file};
+pub use cookies::{Initiator, data_folder, default_cookie_file, write_privately};
 
 /// How many redirects in a row are followed, as in Firefox and Chrome
 /// (which follow 20).

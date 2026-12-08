@@ -7,6 +7,7 @@ fn wide(width: f32) -> Viewport {
     Viewport {
         width,
         height: 400.0,
+        scripting: false,
     }
 }
 
@@ -127,6 +128,20 @@ fn other_features() {
     assert!(!check("(monochrome)"));
     assert!(check("(min-resolution: 1dppx)"));
     assert!(!check("(min-resolution: 2dppx)"));
+}
+
+#[test]
+fn scripting_says_whether_scripts_run() {
+    let viewport = Viewport {
+        scripting: true,
+        ..wide(640.0)
+    };
+    let check = |query: &str| MediaQueryList::parse(query).matches(&viewport);
+    // They run as the page loads, and not after.
+    assert!(check("(scripting)"));
+    assert!(check("(scripting: initial-only)"));
+    assert!(!check("(scripting: enabled)"));
+    assert!(!check("(scripting: none)"));
 }
 
 #[test]

@@ -6,6 +6,7 @@
 //! putting the stages together themselves. It never touches the terminal.
 
 mod form;
+mod js;
 mod loader;
 
 use std::sync::atomic::{AtomicUsize, Ordering};
@@ -18,6 +19,7 @@ use style::{StyleSource, Styles, Stylesheet};
 
 pub use dom::{ButtonKind, Control, NodeId};
 pub use form::{Submission, SubmitError};
+pub use js::JsSettings;
 pub use loader::{Load, Loaded, Loader, Ticket};
 pub use net::{Client, Initiator, Post};
 pub use net::{DEFAULT_SEARCH_URL, address_from_input, default_cookie_file};
@@ -37,6 +39,7 @@ pub fn viewport_for_cells(columns: usize, rows: usize) -> Viewport {
     Viewport {
         width: columns as f32 * CELL_WIDTH,
         height: rows as f32 * CELL_HEIGHT,
+        scripting: false,
     }
 }
 
@@ -64,13 +67,15 @@ pub struct Page {
     /// Whether images are shown, and the sizes of those loaded.
     images: layout::Images,
     /// What the page's scripts wrote to the console, and the errors they
-    /// didn't catch, oldest first, once [`Page::run_scripts`] has run them.
+    /// didn't catch, oldest first, if they ran.
     pub console: Vec<script::Message>,
 }
 
 /// Loads the page at `address` (a URL or a local file path) with `client`,
 /// with its linked stylesheets, and styles it for `viewport`. `initiator`
-/// is who asked for it: you, or a page with a link to it.
+/// is who asked for it: you, or a page with a link to it. If `js` allows
+/// it for the page's site (after any redirects), the page's scripts run
+/// once it is styled: those in the page itself, not those with a `src`.
 ///
 /// Fails only if the page itself cannot be fetched. A stylesheet that cannot
 /// be loaded is skipped, as browsers do, and noted in [`Page::warnings`].
@@ -79,22 +84,25 @@ pub fn load(
     address: &str,
     initiator: &Initiator,
     viewport: Viewport,
+    js: &JsSettings,
 ) -> Result<Page, FetchError> {
     let fetched = fetch(client, &Load::Address(address.to_string()), initiator)?;
-    Ok(finish_loading(client, fetched, viewport))
+    Ok(finish_loading(client, fetched, viewport, js))
 }
 
 /// Sends a form, as worked out by [`Page::submit`], with `client`, and
 /// loads the page the server answers with, styled for `viewport`.
-/// `initiator` is the page the form is on.
+/// `initiator` is the page the form is on. Its scripts run if `js` allows,
+/// as for [`load`].
 pub fn load_submission(
     client: &Client,
     submission: &Submission,
     initiator: &Initiator,
     viewport: Viewport,
+    js: &JsSettings,
 ) -> Result<Page, FetchError> {
     let fetched = fetch(client, &Load::Submission(submission.clone()), initiator)?;
-    Ok(finish_loading(client, fetched, viewport))
+    Ok(finish_loading(client, fetched, viewport, js))
 }
 
 /// A page fetched but not yet parsed: the first half of loading.
@@ -120,10 +128,15 @@ fn fetch(client: &Client, load: &Load, initiator: &Initiator) -> Result<Fetched,
 }
 
 /// Makes a page from a fetched document, loading its stylesheets with
-/// `client`: the second half of loading.
-fn finish_loading(client: &Client, fetched: Fetched, viewport: Viewport) -> Page {
+/// `client`, and running its scripts if `js` allows: the second half of
+/// loading.
+fn finish_loading(client: &Client, fetched: Fetched, viewport: Viewport, js: &JsSettings) -> Page {
     let Fetched { document, posted } = fetched;
     let page_url = document.url.clone();
+    let viewport = Viewport {
+        scripting: js.allows(&page_url),
+        ..viewport
+    };
     let mut page = Page::new(&document.body, document.url, viewport, |url| {
         client
             .fetch_resource(url, &page_url)
@@ -138,6 +151,7 @@ impl Page {
     /// Makes a page from HTML that is already at hand, such as a test page,
     /// styled for `viewport`. Only its `<style>` elements and `style`
     /// attributes are used: `<link rel=stylesheet>` files are not fetched.
+    /// Its scripts run if `viewport.scripting` says so.
     pub fn from_html(html: &str, url: Url, viewport: Viewport) -> Page {
         Page::new(html, url, viewport, |_| {
             Err("linked stylesheets are not loaded here".to_string())
@@ -147,7 +161,13 @@ impl Page {
     /// Restyles the page for a new viewport, such as after the terminal was
     /// resized. This is quick when no `@media` rule changes its answer,
     /// which is the usual case: then the styles stay as they are.
+    /// Whether the page runs scripts is the page's own, so `viewport`'s
+    /// `scripting` is not used.
     pub fn resize(&mut self, viewport: Viewport) {
+        let viewport = Viewport {
+            scripting: self.viewport.scripting,
+            ..viewport
+        };
         let changed = style::media_state(&self.sheets, &viewport)
             != style::media_state(&self.sheets, &self.viewport);
         self.viewport = viewport;
@@ -189,14 +209,15 @@ impl Page {
     }
 
     /// Parses `html` and styles it, using `fetch` to get the text of each
-    /// linked stylesheet from its URL.
+    /// linked stylesheet from its URL, and runs its scripts if
+    /// `viewport.scripting` says so.
     fn new(
         html: &str,
         url: Url,
         viewport: Viewport,
         fetch: impl Fn(&Url) -> Result<String, String> + Sync,
     ) -> Page {
-        let document = Document::parse(html);
+        let document = Document::parse_with_scripting(html, viewport.scripting);
         // Relative stylesheet links resolve like other links: against the
         // page's <base href>, if it has one.
         let base = paint::document_base_url(&document, &url);
@@ -247,7 +268,7 @@ impl Page {
         }
 
         let styles = style::compute_styles(&document, &sheets, &viewport);
-        Page {
+        let mut page = Page {
             url,
             document,
             styles,
@@ -257,7 +278,11 @@ impl Page {
             viewport,
             images: layout::Images::default(),
             console: Vec::new(),
+        };
+        if viewport.scripting {
+            page.run_scripts();
         }
+        page
     }
 
     /// Runs the page's scripts, in document order, keeping what they write
@@ -265,7 +290,7 @@ impl Page {
     /// page itself run (not those with a `src`). Scripts see the document
     /// through the DOM, and if they change it the page is styled again. An
     /// error in one script doesn't stop the next.
-    pub fn run_scripts(&mut self) {
+    fn run_scripts(&mut self) {
         let scripts = inline_scripts(&self.document);
         if scripts.is_empty() {
             return;
@@ -287,6 +312,13 @@ impl Page {
         if engine.take_changed() {
             self.restyle();
         }
+    }
+
+    /// Whether the page's scripts ran: whether [`JsSettings`] allowed them
+    /// for its site when it loaded. If so, `<noscript>` is hidden and
+    /// `@media (scripting)` matches.
+    pub fn scripting(&self) -> bool {
+        self.viewport.scripting
     }
 
     /// Shows the page's images (`shown`), or their `alt` text. They are
@@ -889,9 +921,17 @@ mod tests {
         assert_eq!(rows, [0]);
     }
 
+    /// The default viewport, for a page whose scripts run.
+    fn scripted() -> Viewport {
+        Viewport {
+            scripting: true,
+            ..Viewport::default()
+        }
+    }
+
     #[test]
     fn the_pages_scripts_run_in_order() {
-        let mut page = Page::from_html(
+        let page = Page::from_html(
             "<script>var seen = ['head']</script>\
              <p>Text<script type=text/javascript>seen.push('body'); missing()</script>\
              <script type=module>console.log('a module')</script>\
@@ -899,10 +939,8 @@ mod tests {
              <script src=elsewhere.js>console.log('has a src')</script>\
              <script TYPE=' Text/JavaScript '>console.log(seen.join(' '))</script>",
             url("https://example.com/"),
-            Viewport::default(),
+            scripted(),
         );
-        assert!(page.console.is_empty());
-        page.run_scripts();
         let console: Vec<(Level, &str)> = page
             .console
             .iter()
@@ -919,7 +957,7 @@ mod tests {
 
     #[test]
     fn a_script_changes_what_the_page_shows() {
-        let mut page = Page::from_html(
+        let page = Page::from_html(
             "<style>.gone { display: none }</style>\
              <p id=old>Old text</p><p id=hide>Hidden soon</p>\
              <script>\
@@ -930,9 +968,8 @@ mod tests {
                document.body.prepend(added);\
              </script>",
             url("https://example.com/"),
-            Viewport::default(),
+            scripted(),
         );
-        page.run_scripts();
         assert!(page.console.is_empty(), "{:?}", page.console);
         let text = page.paint(80).dump();
         assert!(text.contains("New text"), "{text}");
@@ -941,6 +978,28 @@ mod tests {
         // A new element is styled too: a heading, above the rest.
         let added = text.find("Added by a script").expect("the new heading");
         assert!(added < text.find("New text").expect("the changed text"));
+    }
+
+    #[test]
+    fn noscript_is_shown_only_without_scripts() {
+        let html = "<style>@media (scripting) { .plain { display: none } }</style>\
+                    <noscript>Turn on JavaScript</noscript><p class=plain>Plain version</p><p>Text";
+        let page = Page::from_html(html, url("https://example.com/"), Viewport::default());
+        assert!(!page.scripting());
+        let text = page.paint(80).dump();
+        assert!(text.contains("Turn on JavaScript"), "{text}");
+        assert!(text.contains("Plain version"), "{text}");
+
+        // A page with scripts, even with none to run.
+        let mut page = Page::from_html(html, url("https://example.com/"), scripted());
+        assert!(page.scripting());
+        // Resizing keeps that, whatever the new viewport says.
+        page.resize(viewport_for_cells(100, 30));
+        assert!(page.scripting());
+        let text = page.paint(100).dump();
+        assert!(!text.contains("Turn on JavaScript"), "{text}");
+        assert!(!text.contains("Plain version"), "{text}");
+        assert!(text.contains("Text"), "{text}");
     }
 
     #[test]

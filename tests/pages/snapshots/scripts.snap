@@ -1,0 +1,22 @@
+---
+source: tests/pages.rs
+expression: text
+input_file: tests/pages/scripts.html
+---
+Pages changed by their scripts
+
+Only shown when scripts run.
+
+Italic, as @media (scripting) matches.
+
+   * Apples
+   * Pears
+   * Plums
+
+3 items, made by a script.
+
+[1]A link made by a script
+
+References
+
+  1. https://example.com/elsewhere

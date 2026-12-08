@@ -1,6 +1,6 @@
 //! The browser: its tabs, the tab bar and status bar, and what keys do.
 
-use engine::Page;
+use engine::{JsSettings, Page};
 use ratatui::Frame;
 use ratatui::crossterm::event::{KeyCode, KeyEvent, KeyModifiers};
 use ratatui::layout::{Alignment, Constraint, Layout, Rect};
@@ -128,6 +128,8 @@ pub(crate) struct Browser {
     images: Images,
     /// How many colours the terminal shows.
     color_depth: ColorDepth,
+    /// Which sites' scripts run.
+    js: JsSettings,
 }
 
 impl Browser {
@@ -175,6 +177,7 @@ impl Browser {
             next_tab_id: 1,
             images,
             color_depth: ColorDepth::TrueColor,
+            js: JsSettings::default(),
         };
         browser.apply(outcome);
         browser
@@ -303,6 +306,16 @@ impl Browser {
         self.color_depth = depth;
     }
 
+    /// Sets which sites' scripts run, for pages loaded from now on.
+    pub(crate) fn set_js(&mut self, js: JsSettings) {
+        self.js = js;
+    }
+
+    /// Which sites' scripts run, for the page loads the browser asks for.
+    pub(crate) fn js(&self) -> &JsSettings {
+        &self.js
+    }
+
     /// Sets the status bar message, until the next key press.
     pub(crate) fn set_message(&mut self, message: String) {
         self.message = Some(message);
@@ -428,9 +441,35 @@ impl Browser {
             KeyCode::Char('N') => tab.next_match(false),
             KeyCode::Char('f') => self.show_hints(false),
             KeyCode::Char('F') => self.show_hints(true),
+            KeyCode::Char('r') => tab.reload(),
+            KeyCode::Char('J') => return self.toggle_js(),
             _ => Outcome::Done,
         };
         self.apply(outcome)
+    }
+
+    /// Turns the scripts of the site on screen on or off, remembering the
+    /// choice, and loads the page again to show the difference.
+    fn toggle_js(&mut self) -> Action {
+        let tab = &mut self.tabs[self.active];
+        let url = tab.url.clone();
+        let run = !tab.scripting();
+        let outcome = tab.reload();
+        self.js.set(&url, run);
+        let site = match url.host_str() {
+            Some(host) => host.to_string(),
+            None => "local files".to_string(),
+        };
+        let mut message = format!("JavaScript {} for {site}", if run { "on" } else { "off" });
+        if let Err(error) = self.js.save() {
+            message.push_str(&format!(" (not saved for next time: {error})"));
+        }
+        // A page that can't be loaded again says why instead.
+        let action = self.apply(outcome);
+        if self.message.is_none() {
+            self.message = Some(message);
+        }
+        action
     }
 
     /// Handles a key while the URL bar or search prompt is open.
@@ -707,9 +746,10 @@ impl Browser {
             },
         };
         // The key help goes when there isn't room for it and the address.
-        let mut right = format!(" {}  {} ", tab.position(), KEY_HELP);
+        let js = if tab.scripting() { "JS  " } else { "" };
+        let mut right = format!(" {js}{}  {} ", tab.position(), KEY_HELP);
         if left.width() + 1 + right.width() > usize::from(status_area.width) {
-            right = format!(" {} ", tab.position());
+            right = format!(" {js}{} ", tab.position());
         }
         frame.render_widget(
             Paragraph::new(format!(" {left}")).style(BAR_STYLE),
@@ -2011,6 +2051,75 @@ mod tests {
     }
 
     const TWO_LINKS: &str = r#"<p><a href="/a">A</a> <a href="/b">B</a></p>"#;
+
+    #[test]
+    fn r_loads_the_page_again_at_the_same_place() {
+        let mut viewer = Browser::new(lines_page(20), 100, 5, Background::Dark);
+        for _ in 0..5 {
+            command(&mut viewer, KeyCode::Char('j'));
+        }
+        let Command::Load(ticket, request) = command(&mut viewer, KeyCode::Char('r')) else {
+            panic!("expected a load");
+        };
+        assert_eq!(request.address, "https://example.com/page");
+        assert!(matches!(request.kind, LoadKind::History(_)));
+
+        let html: String = (1..=20).map(|n| format!("<div>New {n}</div>")).collect();
+        let again = Page::from_html(&html, url(), engine::Viewport::default());
+        viewer.finished(ticket, Ok(again));
+        assert_eq!(screen(&viewer)[0], "New 6");
+        // In place of the old page, not after it in the history.
+        command(&mut viewer, KeyCode::Char('H'));
+        assert!(screen(&viewer)[4].contains("Nothing to go back to"));
+    }
+
+    #[test]
+    fn the_answer_to_a_form_is_not_loaded_again() {
+        let mut page = lines_page(1);
+        page.posted = true;
+        let mut viewer = Browser::new(page, 100, 5, Background::Dark);
+        assert!(matches!(
+            command(&mut viewer, KeyCode::Char('r')),
+            Command::Continue
+        ));
+        assert!(screen(&viewer)[4].contains("answer to a form"));
+    }
+
+    #[test]
+    fn j_turns_the_sites_scripts_on_and_off() {
+        let html =
+            "<noscript>No scripts</noscript><script>document.body.append('Scripts ran')</script>";
+        let mut viewer = viewer(html);
+        assert_eq!(screen(&viewer)[0], "No scripts");
+        assert!(!screen(&viewer)[4].contains("JS"));
+
+        let Command::Load(ticket, request) = command(&mut viewer, KeyCode::Char('J')) else {
+            panic!("expected a load");
+        };
+        assert!(viewer.js().allows(&url()));
+        assert!(screen(&viewer)[4].contains("JavaScript on for example.com"));
+        // The event loop loads it with `viewer.js()`, so its scripts run.
+        assert_eq!(request.address, url().as_str());
+        let scripted = engine::Viewport {
+            scripting: true,
+            ..engine::Viewport::default()
+        };
+        viewer.finished(ticket, Ok(Page::from_html(html, url(), scripted)));
+        assert_eq!(screen(&viewer)[0], "Scripts ran");
+        command(&mut viewer, KeyCode::Char('j'));
+        assert!(
+            screen(&viewer)[4].contains(" JS  All"),
+            "{:?}",
+            screen(&viewer)[4]
+        );
+
+        command(&mut viewer, KeyCode::Char('J'));
+        assert!(!viewer.js().allows(&url()));
+        // Other sites keep the default.
+        let other = Url::parse("https://example.org/").expect("valid URL");
+        assert!(!viewer.js().allows(&other));
+        assert!(screen(&viewer)[4].contains("JavaScript off for example.com"));
+    }
 
     #[test]
     fn loads_finish_in_the_background() {

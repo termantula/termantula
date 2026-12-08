@@ -32,8 +32,8 @@ deep are flattened into text.
 | `dialog` | partial | Shown only with `open` (`dialog:not([open]) { display: none }`). |
 | `img` | partial | `--dump` shows its `alt` text. The viewer draws images with the terminal's graphics protocol (Kitty, Sixel or iTerm2, found by asking the terminal), or with coloured half blocks (`▀`) where there is none; `--images blocks` always uses half blocks and `--images off` shows `alt` text. The page appears at once: images are fetched (at most 16 MiB each) and decoded on four background threads, and each is drawn as it arrives. An image whose size is known (from `width`/`height` attributes or CSS, or from the image once it has loaded) is laid out as a box of that size: a block of its own, beside the text if floated, or in the line if it is inline and no taller than a line and a half. Its size is rounded to whole cells. Until its size is known an image shows its `alt` text, and the page is laid out again when it loads; if that is above the screen, what is on screen stays there. An image that can't be loaded or decoded shows its `alt` text. PNG, JPEG, GIF (its first frame), WebP, BMP and ICO are decoded; SVG and AVIF are not. A web page can't show local (`file:`) images, and `data:` URLs aren't supported yet. An image smaller than half a cell (a tracking pixel) is left out. `srcset`, `sizes`, `<picture>` and `loading=lazy` are ignored. |
 | `table`, `thead`, `tbody`, `tfoot`, `tr`, `td`, `th`, `caption` | partial | Laid out as a grid (see `display` below), with `colspan` and `rowspan`. The header group comes first and the footer group last. A caption's unwrapped width counts toward the table's (browsers count only its longest word), as figures laid out as tables would otherwise squeeze their captions. Cells are separated by a line where the page's CSS gives them a border (see `border` below), otherwise by one blank column. `border` (non-zero) draws lines around the table and every cell; `border="0"` none. `align`, `valign`, `width` (pixels or a percentage), `bgcolor` and `cellpadding` work (see presentational attributes below), and `<table align=center>` centres the table. A column whose cells have a percentage width gets that share of the table, if its content fits, and no spare room. Cells are in the middle of their row by default (`vertical-align: middle` on rows, as in the HTML standard). Cell and row backgrounds are drawn. `col` and `colgroup` are ignored, as are the `height`, `frame`, `rules` and `cellspacing` attributes. |
-| `noscript` | supported | Shown, as JavaScript is off in the viewer and `--dump`. |
-| `script` | partial | Not shown, and not run, except by `--dump-console`, which runs the page's inline scripts in order (with QuickJS) and prints what they write to the console (`console.log`, `info`, `debug`, `warn`, `error`) and the errors they don't catch, including rejected promises nothing handles. An error in one script doesn't stop the next. Each script may run for 2 seconds, use 256 MiB in all, and recurse so far; past that it is stopped. Scripts with a `src`, modules and data blocks (`type="application/ld+json"`) are not run. Scripts see the page through the DOM (see [JavaScript](#javascript) below), and the page is styled and laid out again after they change it. |
+| `noscript` | supported | Shown where scripts don't run; hidden where they do, its content then being text, as browsers parse it. |
+| `script` | partial | Not shown. Run, on sites where JavaScript is on (see [JavaScript](#javascript) below), as the page loads, after its stylesheets: the page's inline scripts, in order, with QuickJS. `--dump-console` prints what they write to the console (`console.log`, `info`, `debug`, `warn`, `error`) and the errors they don't catch, including rejected promises nothing handles. An error in one script doesn't stop the next. Each script may run for 2 seconds, use 256 MiB in all, and recurse so far; past that it is stopped. Scripts with a `src`, modules and data blocks (`type="application/ld+json"`) are not run. Scripts see the page through the DOM, and the page is styled and laid out again after they change it; but a `<style>` or `<link rel=stylesheet>` they add is not used. |
 | `base` | supported | `<base href>` changes how relative links resolve. |
 | `math` (MathML) | partial | Its text is shown. |
 | `svg` | ignored | |
@@ -98,7 +98,7 @@ The viewport is the terminal size in CSS pixels: 8 per column and 16 per row, so
 | `color` | computed | Reported as 8 bits per channel. `monochrome`, `color-index` and `grid` are 0. |
 | `resolution` | computed | 1dppx. |
 | `hover`, `any-hover`, `pointer`, `any-pointer` | computed | `hover` and `fine`, since the terminal has a mouse. |
-| `scripting` | computed | `none`, until we run JavaScript. |
+| `scripting` | computed | `initial-only` where scripts run (they run once, as the page loads), else `none`. |
 | `prefers-color-scheme` | computed | `light`. |
 | `prefers-reduced-motion`, `prefers-contrast` and similar | computed | `no-preference`. |
 | Other features | ignored | Unknown, so the query does not match. |
@@ -177,8 +177,16 @@ Grid containers are laid out by `taffy` too, in the same way as flex containers:
 
 ## JavaScript
 
-Scripts run with QuickJS, only with `--dump-console` for now (see `script`
-above). What they can use of the DOM:
+JavaScript is off unless turned on for a site: `J` in the viewer turns it
+on or off for the page's site (its host; local files count as one site)
+and loads the page again. Choices are kept in `javascript.txt` in the user
+data folder, next to `cookies.json`. `--js on` makes it on for sites with no
+choice. A dump uses neither the file nor the key: it runs scripts with
+`--js on` or `--dump-console` (unless `--js off`). Scripts run once, as the
+page loads (so `@media (scripting)` is `initial-only`). Where they run,
+`<noscript>` is hidden, and the status bar says `JS`.
+
+What scripts can use of the DOM:
 
 | Feature | Status | Notes |
 | --- | --- | --- |

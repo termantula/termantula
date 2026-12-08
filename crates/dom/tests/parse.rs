@@ -272,3 +272,19 @@ fn node_indexes_are_below_len() {
         stack.extend(document.node(id).children());
     }
 }
+
+#[test]
+fn noscript_depends_on_whether_scripts_run() {
+    let html = "<head><noscript><p>Hi</p></noscript></head><body><noscript><b>Yo</b></noscript>";
+    // Without scripts, its content is HTML. In `<head>`, a `<p>` doesn't
+    // belong, so it ends the head and goes in the body.
+    assert_eq!(
+        Document::parse_with_scripting(html, false).dump(),
+        "#document\n  <html>\n    <head>\n      <noscript>\n    <body>\n      <p>\n        \"Hi\"\n      <noscript>\n        <b>\n          \"Yo\"\n"
+    );
+    // With scripts, it is text.
+    assert_eq!(
+        Document::parse_with_scripting(html, true).dump(),
+        "#document\n  <html>\n    <head>\n      <noscript>\n        \"<p>Hi</p>\"\n    <body>\n      <noscript>\n        \"<b>Yo</b>\"\n"
+    );
+}

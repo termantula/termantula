@@ -115,13 +115,22 @@ impl Document {
     /// This never fails: like a browser, the parser repairs broken markup
     /// (unclosed tags, misnested tags, stray text) following the
     /// [WHATWG parsing rules](https://html.spec.whatwg.org/multipage/parsing.html).
+    ///
+    /// It is parsed as for a browser with scripts turned off: see
+    /// [`Document::parse_with_scripting`].
     pub fn parse(html: &str) -> Document {
+        Document::parse_with_scripting(html, false)
+    }
+
+    /// Parses an HTML document, as [`Document::parse`] does, for a page
+    /// whose scripts run (`scripting`) or not. The difference is
+    /// `<noscript>`: with scripts, its content is one piece of text, never
+    /// shown; without, it is parsed as HTML, to be shown. See
+    /// https://html.spec.whatwg.org/multipage/parsing.html#scripting-flag
+    pub fn parse_with_scripting(html: &str, scripting: bool) -> Document {
         let options = html5ever::ParseOpts {
             tree_builder: html5ever::tree_builder::TreeBuilderOpts {
-                // We do not run JavaScript (yet), so parse the page the way a
-                // browser with scripting turned off would. The visible effect:
-                // `<noscript>` content is parsed as normal HTML, not as text.
-                scripting_enabled: false,
+                scripting_enabled: scripting,
                 ..Default::default()
             },
             ..Default::default()

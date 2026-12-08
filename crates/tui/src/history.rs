@@ -91,6 +91,14 @@ impl History {
         &visit.places[visit.at]
     }
 
+    /// Where in the history the place on screen is.
+    pub(crate) fn position(&self) -> Position {
+        Position {
+            visit: self.current,
+            place: self.visits[self.current].at,
+        }
+    }
+
     /// Records how the page on screen is scrolled, before moving away.
     pub(crate) fn save(&mut self, place: Place) {
         let visit = &mut self.visits[self.current];

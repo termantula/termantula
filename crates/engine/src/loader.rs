@@ -12,7 +12,7 @@ use std::thread;
 
 use net::FetchError;
 
-use crate::{Client, Initiator, Page, Submission, Viewport, fetch, finish_loading};
+use crate::{Client, Initiator, JsSettings, Page, Submission, Viewport, fetch, finish_loading};
 
 /// How much stack a load's thread gets. Parsing and styling recurse down
 /// the document tree, so this matches a program's main thread (8 MiB on
@@ -78,13 +78,22 @@ impl Loader {
 
     /// Starts loading, styled for `viewport`, and returns at once. The
     /// result goes to the deliver function with `ticket`. `initiator` is
-    /// who asked for it, as for [`crate::load`].
-    pub fn start(&self, ticket: Ticket, load: Load, initiator: Initiator, viewport: Viewport) {
+    /// who asked for it, as for [`crate::load`]. The page's scripts run if
+    /// `js` allows it.
+    pub fn start(
+        &self,
+        ticket: Ticket,
+        load: Load,
+        initiator: Initiator,
+        viewport: Viewport,
+        js: JsSettings,
+    ) {
         let job = Arc::new(Job {
             ticket,
             load,
             initiator,
             viewport,
+            js,
             client: Arc::clone(&self.client),
             deliver: Arc::clone(&self.deliver),
             cancelled: Arc::clone(&self.cancelled),
@@ -114,6 +123,7 @@ struct Job {
     load: Load,
     initiator: Initiator,
     viewport: Viewport,
+    js: JsSettings,
     client: Arc<Client>,
     deliver: Arc<Deliver>,
     cancelled: Arc<Mutex<HashSet<Ticket>>>,
@@ -131,6 +141,7 @@ impl Job {
                 &self.client,
                 fetched,
                 self.viewport,
+                &self.js,
             ))),
         };
         let loaded = if self.take_cancelled() {
@@ -193,6 +204,7 @@ mod tests {
             Load::Address(path),
             Initiator::User,
             Viewport::default(),
+            JsSettings::default(),
         );
         let (ticket, loaded) = results.recv().expect("a result");
         assert_eq!(ticket, Ticket(7));
@@ -203,6 +215,31 @@ mod tests {
     }
 
     #[test]
+    fn scripts_run_where_allowed() {
+        let (loader, results) = loader();
+        let path = page_file(
+            "scripted.html",
+            "<title>Before</title><script>document.title = 'After'</script>",
+        );
+        for (ticket, run) in [(1, false), (2, true)] {
+            loader.start(
+                Ticket(ticket),
+                Load::Address(path.clone()),
+                Initiator::User,
+                Viewport::default(),
+                JsSettings::new(run),
+            );
+            let (_, loaded) = results.recv().expect("a result");
+            let Loaded::Page(page) = loaded else {
+                panic!("expected a page, got {loaded:?}");
+            };
+            assert_eq!(page.scripting(), run);
+            let title = if run { "After" } else { "Before" };
+            assert_eq!(page.title().as_deref(), Some(title));
+        }
+    }
+
+    #[test]
     fn failures_are_delivered() {
         let (loader, results) = loader();
         loader.start(
@@ -210,6 +247,7 @@ mod tests {
             Load::Address("/no/such/termantula/page.html".to_string()),
             Initiator::User,
             Viewport::default(),
+            JsSettings::default(),
         );
         let (ticket, loaded) = results.recv().expect("a result");
         assert_eq!(ticket, Ticket(1));
@@ -228,6 +266,7 @@ mod tests {
             Load::Address(path.clone()),
             Initiator::User,
             Viewport::default(),
+            JsSettings::default(),
         );
         let (ticket, loaded) = results.recv().expect("a result");
         assert_eq!(ticket, Ticket(3));
@@ -239,6 +278,7 @@ mod tests {
             Load::Address(path),
             Initiator::User,
             Viewport::default(),
+            JsSettings::default(),
         );
         let (_, loaded) = results.recv().expect("a result");
         assert!(matches!(loaded, Loaded::Page(_)), "got {loaded:?}");

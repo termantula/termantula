@@ -1,0 +1,24 @@
+---
+source: tests/pages.rs
+expression: layout
+input_file: tests/pages/scripts.html
+---
+block <html> at 0,16 size 640x208
+  block <body> at 0,16 size 640x208
+    block <h1> at 0,16 size 640x16
+      line at y 16: "Pages changed by their scripts"
+    block <p> at 0,48 size 640x16
+      line at y 48: "Only shown when scripts run."
+    block <p> at 0,80 size 640x16
+      line at y 80: "Italic, as @media (scripting) matches."
+    block <ul#list> at 0,112 size 640x48
+      block <li> marker "* " at 40,112 size 600x16
+        line at y 112: "   * Apples"
+      block <li> marker "* " at 40,128 size 600x16
+        line at y 128: "   * Pears"
+      block <li> marker "* " at 40,144 size 600x16
+        line at y 144: "   * Plums"
+    block <p#count> at 0,176 size 640x16
+      line at y 176: "3 items, made by a script."
+    anonymous block at 0,208 size 640x16
+      line at y 208: "[1]A link made by a script"

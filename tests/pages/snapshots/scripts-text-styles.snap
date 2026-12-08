@@ -1,0 +1,9 @@
+---
+source: tests/pages.rs
+expression: text_styles
+input_file: tests/pages/scripts.html
+---
+1:1 "Pages changed by their scripts"  bold underline
+3:1 "Only shown when scripts run."  #008000
+5:1 "Italic, as @media (scripting) matches."  italic
+13:1 "[1]A link made by a script"  #0000ee underline

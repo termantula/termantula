@@ -28,6 +28,7 @@ cargo run -- --dump-dom https://example.com      # print the parsed tree
 cargo run -- --dump-styles https://example.com   # print each element's computed style
 cargo run -- --dump-layout https://example.com   # print the CSS box tree
 cargo run -- --dump-console page.html            # run the page's scripts, print their console
+cargo run -- --dump --js on page.html            # the page as its scripts leave it
 cargo run -- --light-background https://example.com  # for a terminal with a light background
 ```
 
@@ -49,6 +50,15 @@ expiry date are saved in `$XDG_DATA_HOME/termantula/cookies.json`
 which only you can read; cookies that end when the browser closes are not
 saved. Delete the file to forget them all. `--dump` keeps cookies only while
 it loads the page, and never reads or writes the file.
+
+JavaScript is off unless you turn it on for a site: press `J` in the
+viewer, and the page loads again with its scripts running (`JS` in the
+status bar says they ran). Your choices are saved in
+`javascript.txt`, next to the cookies, and `--js on` runs scripts on every
+other site too. Scripts run once, as the page loads; events, timers and
+`fetch` are not there yet, so many sites still work better without them.
+A dump runs scripts only with `--js on` (or `--dump-console`), whatever the
+file says.
 
 Searches use [DuckDuckGo Lite](https://lite.duckduckgo.com/lite/). To
 use another search engine, give its search URL with `%s` where the query
@@ -74,6 +84,8 @@ In the viewer:
 | `t` | Open the URL bar to load an address in a new tab |
 | `gt` / `gT` | Go to the next / previous tab. With two tabs or more, a tab bar on the top row shows each tab's title. |
 | `x` | Close the tab (not the last one) |
+| `r` | Load the page again, staying at the same place in it |
+| `J` | Turn JavaScript on or off for the page's site (remembered), and load the page again |
 | Esc | Stop loading, while the tab on screen is loading a page |
 | `q`, Esc or Ctrl-C | Quit |
 

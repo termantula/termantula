@@ -22,7 +22,7 @@ use std::io;
 use std::sync::{Arc, mpsc};
 use std::thread;
 
-use engine::{Client, Load, Loaded, Loader, Page, Ticket};
+use engine::{Client, JsSettings, Load, Loaded, Loader, Page, Ticket};
 use ratatui::crossterm::event::{self, Event, KeyEventKind};
 use ratatui_image::picker::Picker;
 
@@ -42,6 +42,9 @@ pub struct Settings {
     pub images: ImageMode,
     /// How many colours the terminal shows.
     pub colors: ColorDepth,
+    /// Which sites' scripts run. The `J` key changes the page's site's
+    /// choice, and saves it.
+    pub js: JsSettings,
 }
 
 /// How the viewer draws images.
@@ -154,6 +157,7 @@ fn start_browser(
         Browser::with_images(page, size.width, size.height, settings.background, picker);
     browser.set_search_url(settings.search_url);
     browser.set_color_depth(settings.colors);
+    browser.set_js(settings.js);
     if let Some(message) = message {
         browser.set_message(message);
     }
@@ -216,7 +220,8 @@ fn handle(
                     Command::Continue => {}
                     Command::Quit => return Ok(Flow::Quit),
                     Command::Load(ticket, request) => {
-                        start_load(terminal, loader, ticket, request)?;
+                        let js = browser.js().clone();
+                        start_load(terminal, loader, ticket, request, js)?;
                     }
                 }
                 for ticket in browser.take_cancelled() {
@@ -240,12 +245,14 @@ fn handle(
     Ok(Flow::Continue)
 }
 
-/// Starts loading what `request` asks for, styled for the terminal's size.
+/// Starts loading what `request` asks for, styled for the terminal's size,
+/// running its scripts if `js` allows.
 fn start_load(
     terminal: &ratatui::DefaultTerminal,
     loader: &Loader,
     ticket: Ticket,
     request: tab::Request,
+    js: JsSettings,
 ) -> io::Result<()> {
     let size = terminal.size()?;
     let viewport = engine::viewport_for_cells(usize::from(size.width), usize::from(size.height));
@@ -256,7 +263,7 @@ fn start_load(
         }),
         _ => Load::Address(request.address),
     };
-    loader.start(ticket, load, request.initiator, viewport);
+    loader.start(ticket, load, request.initiator, viewport, js);
     Ok(())
 }
 
@@ -295,6 +302,7 @@ mod tests {
             url.as_str(),
             &engine::Initiator::User,
             engine::Viewport::default(),
+            &JsSettings::default(),
         )
         .expect_err("mailto: cannot be loaded");
         assert_eq!(error_message(&error), "unsupported URL scheme `mailto:`");
@@ -305,6 +313,7 @@ mod tests {
             url.as_str(),
             &engine::Initiator::User,
             engine::Viewport::default(),
+            &JsSettings::default(),
         )
         .expect_err("missing file");
         let message = error_message(&error);
