@@ -35,6 +35,12 @@ pub struct DisplayList {
     /// The row each element `id` (and `<a name>`) is on, for links to a
     /// place in the page such as `#history`.
     pub anchors: HashMap<String, usize>,
+    /// The page's own background colour, which CSS paints across the whole
+    /// canvas, or `None` if the page sets none (browsers then use white).
+    /// It is not among the items: a frontend draws its own background
+    /// there, and can draw the other backgrounds by how much they stand out
+    /// from this one.
+    pub canvas: Option<Rgba>,
 }
 
 /// One thing to draw.
@@ -110,6 +116,10 @@ pub fn paint(layout: &PageLayout, document: &Document, page_url: &Url) -> Displa
     // before children, so a child's background covers its parent's.
     // See https://www.w3.org/TR/CSS2/zindex.html (steps 1 to 4)
     let canvas = canvas_boxes(layout, document);
+    let canvas_color = canvas
+        .iter()
+        .map(|&id| tree.get(id).style.background_color)
+        .find(|color| color.alpha > 0);
     for id in boxes_in_order(layout) {
         let layout_box = tree.get(id);
         let color = layout_box.style.background_color;
@@ -208,6 +218,7 @@ pub fn paint(layout: &PageLayout, document: &Document, page_url: &Url) -> Displa
         columns: (layout.width / CELL_WIDTH).floor().max(0.0) as usize,
         links,
         anchors: anchors(layout, document, top),
+        canvas: canvas_color,
     }
 }
 

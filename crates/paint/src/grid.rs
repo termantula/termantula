@@ -307,6 +307,7 @@ mod tests {
             columns: 10,
             links: Vec::new(),
             anchors: Default::default(),
+            canvas: None,
         }
     }
 

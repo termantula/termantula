@@ -252,14 +252,18 @@ fn backgrounds_come_before_text_and_children_cover_parents() {
 #[test]
 fn the_page_background_is_left_to_the_terminal() {
     // The <body>'s background is the canvas's when <html> has none.
-    let body = paint_at("<body style='background: white'><p>x</p>", 20);
+    let body = paint_at("<body style='background: #fafafa'><p>x</p>", 20);
     assert_eq!(fills(&body), []);
+    assert_eq!(body.canvas.map(|color| color.red), Some(0xfa));
     // When <html> has one, that is the canvas's, and the body is a box.
     let both = paint_at(
         "<html style='background: grey'><body style='background: white; margin: 0'><div>x</div>",
         20,
     );
     assert_eq!(fills(&both), [((0, 0, 20, 1), "#ffffff".to_string())]);
+    assert_eq!(both.canvas.map(|color| color.red), Some(0x80));
+    // With no background anywhere, the page sets none.
+    assert_eq!(paint_at("<p>x</p>", 20).canvas, None);
 }
 
 #[test]

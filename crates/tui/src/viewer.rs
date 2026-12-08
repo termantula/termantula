@@ -10,7 +10,7 @@ use ratatui::text::{Line, Span};
 use ratatui::widgets::Paragraph;
 use url::Url;
 
-use crate::colors::{Background, terminal_style};
+use crate::colors::{Background, DEFAULT_PAGE_BACKGROUND, terminal_style};
 
 /// The keys, as shown in the status bar.
 const KEY_HELP: &str = "tab/enter links  bksp back  q quit";
@@ -224,6 +224,7 @@ impl Viewer {
             .map_or(0, |last| last + 1);
 
         let is_selected = |cell: &paint::Cell| cell.link.is_some() && cell.link == self.selected;
+        let page_background = self.page.canvas.unwrap_or(DEFAULT_PAGE_BACKGROUND);
 
         // Runs of cells that look the same become one span.
         let mut spans = Vec::new();
@@ -240,7 +241,7 @@ impl Viewer {
                 text.push_str(&cells[end].symbol);
                 end += 1;
             }
-            let mut style = terminal_style(&first.style, self.background);
+            let mut style = terminal_style(&first.style, self.background, page_background);
             if selected {
                 style = style.patch(SELECTED_STYLE);
             }
@@ -720,6 +721,24 @@ mod tests {
             buffer[(0, 0)].style().fg,
             Some(ratatui::style::Color::Rgb(0x00, 0x11, 0x22))
         );
+    }
+
+    #[test]
+    fn panels_in_the_page_colour_are_not_drawn() {
+        use ratatui::style::Color;
+        // A white content panel on a white page, as on many sites. The
+        // terminal's background stands in for the page's, so the panel
+        // has none.
+        let viewer = viewer(
+            "<style>body { background: white } main { background: #fff }</style>\
+             <main>Article</main>",
+        );
+        let buffer = draw(&viewer);
+        // Cells with no background of their own say `Reset`.
+        let drawn = |x: u16| matches!(buffer[(x, 0)].style().bg, Some(Color::Rgb(..)));
+        assert_eq!(buffer[(0, 0)].symbol(), "A");
+        assert!(!drawn(0));
+        assert!(!drawn(20));
     }
 
     #[test]
