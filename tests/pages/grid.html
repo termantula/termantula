@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<title>Grid</title>
+<!-- Grid layout: a page laid out with named areas, a gallery that fits as
+     many columns as there is room for, a definition list as two columns,
+     placement by line number and span, and alignment in cells. -->
+<style>
+.page { display: grid; grid-template-columns: 120px 1fr; gap: 0 16px;
+        grid-template-areas: "head head" "side main" "foot foot" }
+header { grid-area: head; background: #222; color: white; padding: 0 8px }
+nav { grid-area: side } main { grid-area: main } footer { grid-area: foot }
+nav ul { margin: 0; padding: 0 }
+.gallery { display: grid; grid-template-columns: repeat(auto-fill, minmax(144px, 1fr)); gap: 16px 8px }
+.gallery div { border: 1px solid; padding: 0 8px }
+dl { display: grid; grid-template-columns: max-content 1fr; column-gap: 16px }
+dd { margin: 0 }
+.board { display: grid; grid-template-columns: repeat(4, 1fr); grid-auto-rows: 16px }
+.wide { grid-column: span 3 } .corner { grid-column: -2; grid-row: 1 }
+.cells { display: grid; grid-template-columns: repeat(3, 1fr); justify-items: center }
+.cells .end { justify-self: end }
+</style>
+<div class=page>
+ <footer>Last updated today</footer>
+ <main>
+  <h2>Gallery</h2>
+  <div class=gallery>
+   <div>Tarantula</div><div>Wolf spider</div><div>Jumping spider</div>
+   <div>Orb weaver</div><div>Huntsman</div>
+  </div>
+  <h2>Facts</h2>
+  <dl>
+   <dt>Legs</dt><dd>Eight</dd>
+   <dt>Eyes</dt><dd>Usually eight, sometimes six, four or two</dd>
+   <dt>Silk</dt><dd>All spiders make it</dd>
+  </dl>
+ </main>
+ <nav><ul><li><a href=/>Home</a><li><a href=/species>Species</a><li><a href=/about>About</a></ul></nav>
+ <header><b>Termantula</b> spiders</header>
+</div>
+<div class=board>
+ <span>First</span><span class=wide>Spans three columns</span><span class=corner>Corner</span>
+ <span>Next row</span>
+</div>
+<div class=cells><span>Left</span><span>Middle</span><span class=end>Right</span></div>

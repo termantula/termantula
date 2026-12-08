@@ -44,10 +44,10 @@ impl Page {
     }
 
     fn style(&self, wanted: &str) -> ComputedStyle {
-        *self
-            .styles
+        self.styles
             .get(self.find(wanted))
             .unwrap_or_else(|| panic!("{wanted:?} has no style"))
+            .clone()
     }
 }
 

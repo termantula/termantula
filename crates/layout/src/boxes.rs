@@ -319,7 +319,7 @@ impl Builder<'_> {
                 NodeData::Text(text) => {
                     let parent = self.document.node(node).parent();
                     if let Some(style) = parent.and_then(|parent| self.styles.get(parent)) {
-                        let style = *style;
+                        let style = style.clone();
                         boxes.push(self.new_box(BoxKind::Text(text.clone()), Some(node), style));
                     }
                 }
@@ -363,7 +363,7 @@ impl Builder<'_> {
 
     /// Makes the box for an element, if it has one, but not its children.
     fn start_element(&mut self, id: NodeId, element: &Element) -> Start {
-        let Some(style) = self.styles.get(id).copied() else {
+        let Some(style) = self.styles.get(id).cloned() else {
             return Start::Done(Vec::new());
         };
         let name = element.name();
@@ -416,7 +416,7 @@ impl Builder<'_> {
                 let Some(alt) = element.attribute("alt").filter(|alt| !alt.is_empty()) else {
                     return Start::Done(Vec::new());
                 };
-                let inline = self.new_box(BoxKind::Inline, Some(id), style);
+                let inline = self.new_box(BoxKind::Inline, Some(id), style.clone());
                 let text = self.new_box(BoxKind::Text(alt.to_string()), None, style);
                 self.boxes[inline.0].children.push(text);
                 return Start::Done(vec![inline]);
@@ -436,7 +436,7 @@ impl Builder<'_> {
             // Inline, and for now the atomic inlines (`inline-block`...).
             BoxKind::Inline
         };
-        let new = self.new_box(kind, Some(id), style);
+        let new = self.new_box(kind, Some(id), style.clone());
 
         if matches!(name, "td" | "th") {
             self.set_spans(new, element);
@@ -506,7 +506,7 @@ impl Builder<'_> {
 
     /// A box of generated `text`, in the style of box `parent`.
     fn text_in(&mut self, parent: BoxId, text: &str) -> BoxId {
-        let style = self.boxes[parent.0].style;
+        let style = self.boxes[parent.0].style.clone();
         self.generated(text, style)
     }
 
@@ -523,7 +523,7 @@ impl Builder<'_> {
             });
             self.boxes[new.0].link = Some(self.links.len() - 1);
             let number = format!("[{}]", self.link_count);
-            let style = self.boxes[new.0].style;
+            let style = self.boxes[new.0].style.clone();
             return vec![self.new_box(BoxKind::Generated(number), None, style)];
         }
         Vec::new()
@@ -531,7 +531,7 @@ impl Builder<'_> {
 
     /// Gives box `new` its `children`, in anonymous boxes where needed.
     fn finish(&mut self, new: BoxId, children: Vec<BoxId>) {
-        let style = self.boxes[new.0].style;
+        let style = self.boxes[new.0].style.clone();
         let children = self.wrap_table_parts(children, &style);
 
         // An inline box that holds blocks is treated as a block. (CSS
@@ -546,7 +546,7 @@ impl Builder<'_> {
 
         let children = if !self.boxes[new.0].kind.is_block_level() {
             children
-        } else if style.display == Display::Flex {
+        } else if matches!(style.display, Display::Flex | Display::Grid) {
             self.flex_items(children, &style)
         } else {
             self.wrap_inline_runs(children, &style)
@@ -581,7 +581,7 @@ impl Builder<'_> {
 
     /// The box for text node `node`, in element `parent`.
     fn text_box(&mut self, text: &str, node: NodeId, parent: NodeId) -> Option<BoxId> {
-        let style = *self.styles.get(parent)?;
+        let style = self.styles.get(parent)?.clone();
         Some(self.new_box(BoxKind::Text(text.to_string()), Some(node), style))
     }
 
@@ -641,7 +641,7 @@ impl Builder<'_> {
                 display: Display::Table,
                 ..anonymous_style(parent)
             };
-            let table = self.new_box(BoxKind::AnonymousBlock, None, style);
+            let table = self.new_box(BoxKind::AnonymousBlock, None, style.clone());
             let children = self.wrap_inline_runs(run, &style);
             self.boxes[table.0].children = children;
             result.push(table);
@@ -675,10 +675,11 @@ impl Builder<'_> {
         result
     }
 
-    /// Makes the children of a flex container into flex items: each element
-    /// becomes block-level, and each run of text between them is wrapped in
+    /// Makes the children of a flex or grid container into its items: each
+    /// element becomes block-level, and each run of text between them is wrapped in
     /// an anonymous block, unless it is only spaces.
-    /// See https://www.w3.org/TR/css-flexbox-1/#flex-items
+    /// See https://www.w3.org/TR/css-flexbox-1/#flex-items and
+    /// https://www.w3.org/TR/css-grid-1/#grid-items
     fn flex_items(&mut self, mut children: Vec<BoxId>, parent: &ComputedStyle) -> Vec<BoxId> {
         // A link's number (`[3]`) would be an item of its own, beside the
         // link's text rather than before it, so it goes into the first

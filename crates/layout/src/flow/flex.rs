@@ -1,5 +1,6 @@
-//! Flex layout: places the items of a flex container in rows or columns,
-//! growing and shrinking them to fit, with the `taffy` crate.
+//! Flex and grid layout: places the items of a flex container in rows or
+//! columns, growing and shrinking them to fit, and those of a grid
+//! container in its grid, with the `taffy` crate.
 //!
 //! `taffy` works out where each item goes and how big it is. It knows
 //! nothing about text, so it asks us how big an item's content is: how
@@ -7,7 +8,7 @@
 //! how tall it is at a given width. We answer by laying the item out and
 //! throwing the result away. Once `taffy` is done, each item is laid out
 //! for real where it said.
-//! See https://www.w3.org/TR/css-flexbox-1/
+//! See https://www.w3.org/TR/css-flexbox-1/ and `grid.rs`.
 
 use style::{
     BoxSizing, ComputedStyle, ContentAlign, Display, FlexBasis, FlexDirection, FlexWrap, ItemAlign,
@@ -18,25 +19,27 @@ use taffy::{
     TaffyTree, compute_leaf_layout,
 };
 
+use super::grid;
 use super::table::Sizes;
 use super::{CELL_WIDTH, Flow, TextStyle, resolve};
 use crate::boxes::BoxId;
 
-/// How deeply flex containers may nest before the ones inside are laid
-/// out as plain blocks. Each level of flex layout takes much more stack
+/// How deeply flex and grid containers may nest before the ones inside
+/// are laid out as plain blocks. Each level of flex layout takes much more stack
 /// than a block (our layout calls `taffy`, which calls back to measure the
 /// items, which may be flex containers...), so a page nesting hundreds
 /// could run out of it. Real pages nest a handful.
-const MAX_FLEX_DEPTH: usize = 32;
+const MAX_FLEX_DEPTH: usize = 16;
 
 impl Flow<'_> {
-    /// Whether box `id` is laid out as a flex container.
-    pub(super) fn is_flex(&self, id: BoxId) -> bool {
+    /// Whether box `id` is laid out as a flex or grid container.
+    pub(super) fn is_flex_or_grid(&self, id: BoxId) -> bool {
         let layout_box = self.tree.get(id);
-        layout_box.style.display == Display::Flex && !layout_box.children.is_empty()
+        matches!(layout_box.style.display, Display::Flex | Display::Grid)
+            && !layout_box.children.is_empty()
     }
 
-    /// Lays out the items of flex container `id`, whose content box starts
+    /// Lays out the items of flex or grid container `id`, whose content box starts
     /// at `x` and `y` and is `width` pixels wide, and returns the height
     /// they take.
     pub(super) fn flex(
@@ -57,7 +60,7 @@ impl Flow<'_> {
         height
     }
 
-    /// Lays out the items of flex container `id`, as [`Flow::flex`] says.
+    /// Lays out the items of container `id`, as [`Flow::flex`] says.
     fn flex_items(
         &mut self,
         id: BoxId,
@@ -67,60 +70,26 @@ impl Flow<'_> {
         text: TextStyle,
         link: Option<usize>,
     ) -> f32 {
-        let tree = self.tree;
-        let container = tree.get(id);
-        // Items go in `order`, and in document order where that is the
-        // same (a stable sort keeps it).
-        let mut items = container.children.clone();
-        items.sort_by_key(|&item| tree.get(item).style.flex.order);
-        for &item in &items {
-            self.independent[item.index()] = true;
-        }
-
-        let mut taffy: TaffyTree<BoxId> = TaffyTree::new();
-        let nodes: Option<Vec<_>> = items
-            .iter()
-            .map(|&item| {
-                taffy
-                    .new_leaf_with_context(item_style(&tree.get(item).style), item)
-                    .ok()
-            })
-            .collect();
-        let root = nodes.and_then(|nodes| {
-            let root = taffy
-                .new_with_children(container_style(&container.style, width), &nodes)
-                .ok()?;
-            Some((root, nodes))
-        });
-        let Some((root, nodes)) = root else {
+        let Some(container) = self.taffy_tree(id, Some(width)) else {
             // `taffy` only fails for nodes it doesn't know, which can't
             // happen here; but if it does, stack the items instead.
             return self.block_children(id, x, width, y, text, link);
         };
+        let TaffyContainer {
+            mut taffy,
+            root,
+            items,
+            nodes,
+        } = container;
+        for &item in &items {
+            self.independent[item.index()] = true;
+        }
 
         // Text in an item is wrapped at the item's width, however narrow:
         // `taffy` has already made it as wide as its longest word, if it
         // could.
         let outer_min_columns = std::mem::replace(&mut self.min_columns, 1);
-        let available = Size {
-            width: AvailableSpace::Definite(width),
-            height: AvailableSpace::MaxContent,
-        };
-        let computed =
-            taffy.compute_layout_with_measure(root, available, |inputs, _node, context, style| {
-                match context {
-                    Some(item) => {
-                        let item = *item;
-                        compute_leaf_layout(
-                            inputs,
-                            style,
-                            |_, _| 0.0,
-                            |known, available| self.measure(item, known, available),
-                        )
-                    }
-                    None => LayoutOutput::HIDDEN,
-                }
-            });
+        let computed = self.compute(&mut taffy, root, AvailableSpace::Definite(width));
         let height = match computed {
             Ok(()) => {
                 for (&item, &node) in items.iter().zip(&nodes) {
@@ -145,6 +114,63 @@ impl Flow<'_> {
         height
     }
 
+    /// A `taffy` tree for container `id` and its items, with its content
+    /// box `width` pixels wide, or as wide as its content if `None`.
+    fn taffy_tree(&self, id: BoxId, width: Option<f32>) -> Option<TaffyContainer> {
+        let tree = self.tree;
+        let container = tree.get(id);
+        // Items go in `order`, and in document order where that is the
+        // same (a stable sort keeps it).
+        let mut items = container.children.clone();
+        items.sort_by_key(|&item| tree.get(item).style.flex.order);
+        let mut taffy: TaffyTree<BoxId> = TaffyTree::new();
+        let nodes = items
+            .iter()
+            .map(|&item| {
+                taffy
+                    .new_leaf_with_context(item_style(&tree.get(item).style), item)
+                    .ok()
+            })
+            .collect::<Option<Vec<_>>>()?;
+        let root = taffy
+            .new_with_children(container_style(&container.style, width), &nodes)
+            .ok()?;
+        Some(TaffyContainer {
+            taffy,
+            root,
+            items,
+            nodes,
+        })
+    }
+
+    /// Has `taffy` lay out `root` and its items `width` wide, measuring
+    /// their content with [`Flow::measure`].
+    fn compute(
+        &mut self,
+        taffy: &mut TaffyTree<BoxId>,
+        root: taffy::NodeId,
+        width: AvailableSpace,
+    ) -> taffy::TaffyResult<()> {
+        let available = Size {
+            width,
+            height: AvailableSpace::MaxContent,
+        };
+        taffy.compute_layout_with_measure(root, available, |inputs, _node, context, style| {
+            match context {
+                Some(item) => {
+                    let item = *item;
+                    compute_leaf_layout(
+                        inputs,
+                        style,
+                        |_, _| 0.0,
+                        |known, available| self.measure(item, known, available),
+                    )
+                }
+                None => LayoutOutput::HIDDEN,
+            }
+        })
+    }
+
     /// Lays out flex item `id` with its border box at `x` and `y` and as
     /// big as `size`, in a container `containing` pixels wide.
     #[allow(clippy::too_many_arguments)]
@@ -161,7 +187,7 @@ impl Flow<'_> {
         // The width `taffy` chose, as if set on the item. Its padding is
         // fixed first, as percentages are of the container's width, not
         // the item's.
-        let mut style = self.tree.get(id).style;
+        let mut style = self.tree.get(id).style.clone();
         style.padding = style
             .padding
             .map(|padding| LengthPercentage::Px(resolve(padding, containing)));
@@ -226,6 +252,35 @@ impl Flow<'_> {
         height
     }
 
+    /// The narrowest and widest grid container `id`'s content can be, in
+    /// columns, found by having `taffy` lay it out as narrow and as wide
+    /// as it can be.
+    pub(super) fn grid_sizes(&mut self, id: BoxId) -> Sizes {
+        let mut sizes = Sizes::default();
+        if self.flex_depth >= MAX_FLEX_DEPTH {
+            return sizes;
+        }
+        self.flex_depth += 1;
+        let outer_min_columns = std::mem::replace(&mut self.min_columns, 1);
+        for (space, size) in [
+            (AvailableSpace::MinContent, &mut sizes.min),
+            (AvailableSpace::MaxContent, &mut sizes.max),
+        ] {
+            if let Some(mut container) = self.taffy_tree(id, None)
+                && self
+                    .compute(&mut container.taffy, container.root, space)
+                    .is_ok()
+                && let Ok(placed) = container.taffy.layout(container.root)
+            {
+                *size = (placed.size.width / CELL_WIDTH).ceil().max(0.0) as usize;
+            }
+        }
+        self.min_columns = outer_min_columns;
+        self.flex_depth -= 1;
+        sizes.max = sizes.max.max(sizes.min);
+        sizes
+    }
+
     /// The narrowest and widest flex container `id`'s content can be: for a
     /// row, its items side by side (or, if they wrap, its widest item at
     /// the narrowest); for a column, its widest item.
@@ -261,15 +316,32 @@ impl Flow<'_> {
     }
 }
 
-/// The `taffy` style for a flex container whose content box is `width`
-/// pixels wide. Its own margins and padding are left out: we place its
-/// content box, and `taffy` lays out what is inside.
-fn container_style(style: &ComputedStyle, width: f32) -> taffy::Style {
+/// A container's `taffy` tree.
+struct TaffyContainer {
+    /// The tree.
+    taffy: TaffyTree<BoxId>,
+    /// The container's node.
+    root: taffy::NodeId,
+    /// The items, in the order they are laid out.
+    items: Vec<BoxId>,
+    /// Each item's node.
+    nodes: Vec<taffy::NodeId>,
+}
+
+/// The `taffy` style for a flex or grid container whose content box is
+/// `width` pixels wide (or as wide as its content). Its own margins and
+/// padding are left out: we place its content box, and `taffy` lays out
+/// what is inside.
+fn container_style(style: &ComputedStyle, width: Option<f32>) -> taffy::Style {
     let flex = &style.flex;
-    taffy::Style {
-        display: taffy::Display::Flex,
+    let mut taffy_style = taffy::Style {
+        display: if style.display == Display::Grid {
+            taffy::Display::Grid
+        } else {
+            taffy::Display::Flex
+        },
         size: Size {
-            width: Dimension::length(width),
+            width: width.map_or(Dimension::auto(), Dimension::length),
             height: Dimension::auto(),
         },
         flex_direction: match flex.direction {
@@ -286,15 +358,20 @@ fn container_style(style: &ComputedStyle, width: f32) -> taffy::Style {
         justify_content: content_align(flex.justify_content),
         align_content: content_align(flex.align_content),
         align_items: item_align(flex.align_items),
+        justify_items: item_align(flex.justify_items),
         gap: Size {
             width: length(flex.column_gap),
             height: length(flex.row_gap),
         },
         ..taffy::Style::default()
+    };
+    if style.display == Display::Grid {
+        grid::container_style(style.grid(), &mut taffy_style);
     }
+    taffy_style
 }
 
-/// The `taffy` style for a flex item.
+/// The `taffy` style for a flex or grid item.
 fn item_style(style: &ComputedStyle) -> taffy::Style {
     let flex = &style.flex;
     let [top, right, bottom, left] = style.margin.map(length_auto);
@@ -308,7 +385,7 @@ fn item_style(style: &ComputedStyle) -> taffy::Style {
         LengthPercentage::Px(0.0) => taffy::LengthPercentageAuto::auto(),
         other => length(other).into(),
     };
-    taffy::Style {
+    let mut taffy_style = taffy::Style {
         margin: Sides {
             left,
             right,
@@ -348,8 +425,11 @@ fn item_style(style: &ComputedStyle) -> taffy::Style {
             FlexBasis::Length(basis) => taffy::LengthPercentageAuto::from(length(basis)).into(),
         },
         align_self: flex.align_self.map(item_align),
+        justify_self: flex.justify_self.map(item_align),
         ..taffy::Style::default()
-    }
+    };
+    grid::item_style(style.grid(), &mut taffy_style);
+    taffy_style
 }
 
 /// A length or percentage, for `taffy`.

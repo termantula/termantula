@@ -1,83 +1,8 @@
 //! Tests for flex layout.
 
-use std::collections::BTreeMap;
+mod common;
 
-use dom::{Document, NodeId};
-use style::{StyleSource, Stylesheet, Viewport, compute_styles, style_sources};
-use termantula_layout::{BoxId, PageLayout, Rect, layout_page};
-
-/// `html` laid out `width` pixels wide.
-fn lay_out(html: &str, width: f32) -> (Document, PageLayout) {
-    let document = Document::parse(html);
-    let sheets: Vec<Stylesheet> = style_sources(&document)
-        .into_iter()
-        .filter_map(|source| match source {
-            StyleSource::Inline { css, media } => Some(Stylesheet::parse_for_media(&css, &media)),
-            StyleSource::Link { .. } => None,
-        })
-        .collect();
-    let styles = compute_styles(&document, &sheets, &Viewport::default());
-    let layout = layout_page(&document, &styles, width);
-    (document, layout)
-}
-
-/// The page as rows of text, `width` pixels wide: every line's runs put
-/// in place, whichever box they are in.
-fn screen(html: &str, width: f32) -> Vec<String> {
-    let (_, layout) = lay_out(html, width);
-    let mut rows: BTreeMap<i64, Vec<char>> = BTreeMap::new();
-    for line in &layout.lines {
-        let row = rows.entry((line.rect.y / 16.0).round() as i64).or_default();
-        for run in &line.runs {
-            let start = (run.x / 8.0).round().max(0.0) as usize;
-            for (column, ch) in (start..).zip(run.text.chars()) {
-                if row.len() <= column {
-                    row.resize(column + 1, ' ');
-                }
-                row[column] = ch;
-            }
-        }
-    }
-    let last = rows.keys().last().copied().unwrap_or(0);
-    (0..=last)
-        .map(|row| {
-            rows.get(&row)
-                .map(|chars| chars.iter().collect::<String>().trim_end().to_string())
-                .unwrap_or_default()
-        })
-        .collect()
-}
-
-/// The rectangle of the element with this `id` attribute.
-fn rect(html: &str, width: f32, id: &str) -> Rect {
-    let (document, layout) = lay_out(html, width);
-    let node = find(&document, id);
-    let mut stack: Vec<BoxId> = layout.tree.root().into_iter().collect();
-    while let Some(box_id) = stack.pop() {
-        if layout.tree.get(box_id).node == Some(node) {
-            return layout
-                .rect(box_id)
-                .unwrap_or_else(|| panic!("#{id} was not placed"));
-        }
-        stack.extend(layout.tree.get(box_id).children.iter().copied());
-    }
-    panic!("no box for #{id}")
-}
-
-fn find(document: &Document, wanted: &str) -> NodeId {
-    let mut stack = vec![document.root()];
-    while let Some(id) = stack.pop() {
-        let node = document.node(id);
-        if node
-            .as_element()
-            .is_some_and(|element| element.attribute("id") == Some(wanted))
-        {
-            return id;
-        }
-        stack.extend(node.children().iter().rev());
-    }
-    panic!("no element #{wanted}");
-}
+use common::{rect, screen};
 
 #[test]
 fn items_go_side_by_side_as_wide_as_their_content() {

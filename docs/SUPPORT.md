@@ -120,7 +120,7 @@ The viewport is the terminal size in CSS pixels: 8 per column and 16 per row, so
 
 | Property | Status | Notes |
 | --- | --- | --- |
-| `display` | partial | Used: `none` hides; `block`, `flow-root`, `list-item`, `flex`, `grid` start a new line; `flex` lays out its children as flex items (see *Flexbox* below); `list-item` gets a marker; `inline-block`, `inline-flex`, `inline-grid` and `contents` flow like `inline` (so an `inline-flex` element's children stay in its line of text). `grid` is laid out as a block for now. `table` (and `inline-table`, as a block) lays out its rows and cells in a grid, with CSS's automatic table layout, simplified: each column is as wide as its content when there is room, and otherwise gets at least its longest word, sharing the rest; a table is never narrower than that, even if it overflows. Rows are as tall as their tallest cell, and cell content is at the top. Rows and cells outside a table get an anonymous one. `table-column` and `table-column-group` make no boxes. Two-keyword syntax is not parsed. The root element is always a block. |
+| `display` | partial | Used: `none` hides; `block`, `flow-root`, `list-item`, `flex`, `grid` start a new line; `flex` lays out its children as flex items (see *Flexbox* below), and `grid` as grid items (see *Grid* below); `list-item` gets a marker; `inline-block`, `inline-flex`, `inline-grid` and `contents` flow like `inline` (so an `inline-flex` element's children stay in its line of text). `table` (and `inline-table`, as a block) lays out its rows and cells in a grid, with CSS's automatic table layout, simplified: each column is as wide as its content when there is room, and otherwise gets at least its longest word, sharing the rest; a table is never narrower than that, even if it overflows. Rows are as tall as their tallest cell, and cell content is at the top. Rows and cells outside a table get an anonymous one. `table-column` and `table-column-group` make no boxes. Two-keyword syntax is not parsed. The root element is always a block. |
 | `white-space` | supported | `normal`, `pre`, `nowrap`, `pre-wrap`, `pre-line`; `break-spaces` acts like `pre-wrap`. Within one block, line wrapping follows the block's own `white-space`. |
 | `color` | supported | Hex, named colours, `transparent`, `currentColor`, `rgb()`/`rgba()`, `hsl()`/`hsla()` (comma and space syntax, hue as a number or an angle, `none`). Not yet `hwb()`, `lab()`, `oklch()`, `color()` or `color-mix()`. The default text colour is the terminal's own. In the viewer, a colour that would be hard to read on the terminal's background (WCAG contrast below 4.5) is lightened, or darkened on a light terminal, keeping its hue; a grey becomes the terminal's own text colour. The terminal is assumed dark unless `COLORFGBG` says otherwise or `--light-background` is given. Drawn in 24-bit colour; a 256-colour fallback comes in milestone 4. |
 | `background-color` | partial | Drawn behind block boxes (their content and padding) and behind the text of inline elements (`<code>`, `<mark>`). The page's own background (on `<html>`, or on `<body>` if `<html>` has none; white if neither has one) is the terminal's, and other backgrounds are drawn by how much they stand out from it, toned down so none glares: a white panel on a white page is not drawn, a dark header bar is. A background that is only a little lighter or darker than the page's (contrast below 1.1) is not drawn; one of another colour, such as a yellow `<mark>`, always shows. Table cells' and rows' backgrounds are drawn, with a gap between cells. |
@@ -140,12 +140,12 @@ The viewport is the terminal size in CSS pixels: 8 per column and 16 per row, so
 
 ### Flexbox
 
-Flex containers are laid out by the [`taffy`](https://crates.io/crates/taffy) crate, which asks Termantula's own layout how wide an item's text can be and how tall it is at a width. Each child element of a flex container becomes a flex item, laid out as a block; runs of text between them become anonymous items (spaces between items are dropped). A link's number (`[3]`) goes into the link's first item. Margins inside an item don't collapse with the item's own. Flex containers nested more than 32 deep are laid out as blocks.
+Flex containers are laid out by the [`taffy`](https://crates.io/crates/taffy) crate, which asks Termantula's own layout how wide an item's text can be and how tall it is at a width. Each child element of a flex container becomes a flex item, laid out as a block; runs of text between them become anonymous items (spaces between items are dropped). A link's number (`[3]`) goes into the link's first item. Margins inside an item don't collapse with the item's own. Flex and grid containers nested more than 16 deep are laid out as blocks.
 
 | Property | Status | Notes |
 | --- | --- | --- |
 | `flex-direction`, `flex-wrap`, `flex-flow` | supported | |
-| `justify-content`, `align-content` | supported | `flex-start` and `start` are the same (as are `left`), and so are `flex-end`, `end` and `right`; `safe` and `unsafe` are accepted and ignored. |
+| `justify-content`, `align-content`, `place-content` | supported | `flex-start` and `start` are the same (as are `left`), and so are `flex-end`, `end` and `right`; `safe` and `unsafe` are accepted and ignored. |
 | `align-items`, `align-self` | partial | `baseline` lines up items' tops, as every line of text is the same height. |
 | `flex-grow`, `flex-shrink`, `flex-basis`, `flex` | supported | `flex-basis: content` is treated as `auto`. |
 | `order` | supported | |
@@ -153,6 +153,19 @@ Flex containers are laid out by the [`taffy`](https://crates.io/crates/taffy) cr
 | `min-width` on flex items | partial | `0` is treated as `auto`: an item never shrinks narrower than its longest word, as its text would otherwise run into the next item. |
 | List items | partial | A list item that is a flex item has no marker: lists laid out as rows are menus, nearly always with `list-style: none`, which isn't read yet. |
 | `height`, `min-height`, `max-height` | ignored | Items are as tall as their content, or stretched to their line. |
+
+### Grid
+
+Grid containers are laid out by `taffy` too, in the same way as flex containers: each child element becomes a grid item, laid out as a block, and runs of text between them become anonymous items. The gaps and `align-*` properties above work for grids as well. Rows may be any number of pixels tall (`grid-template-rows: 25px`), but text is drawn in whole rows of cells, so a row that isn't a whole number of lines can move what follows it up or down a line.
+
+| Property | Status | Notes |
+| --- | --- | --- |
+| `grid-template-columns`, `grid-template-rows` | partial | Lengths, percentages, `fr`, `auto`, `min-content`, `max-content`, `minmax()`, `fit-content()` and `repeat()` (a number, `auto-fill` or `auto-fit`; at most 1000 times). Line names (`[sidebar-start]`) are skipped, so items can't be placed by them yet. Percentages of rows are of the grid's height, which is never set, so they act as `auto`. `subgrid` and `masonry` are not supported. |
+| `grid-template-areas` | supported | An item placed with `grid-area: name` (or `grid-row: name`...) goes in that area. |
+| `grid-template`, `grid` | ignored | The shorthands; the longhands above work. |
+| `grid-auto-columns`, `grid-auto-rows`, `grid-auto-flow` | supported | |
+| `grid-column`, `grid-row`, `grid-area`, `grid-column-start`... | supported | Line numbers (negative from the end), `span`, area names, and named lines from areas (`main-start`). |
+| `justify-items`, `justify-self`, `place-items`, `place-self` | supported | `legacy` is taken as `normal`. |
 
 ## Networking
 

@@ -16,6 +16,7 @@
 mod cascade;
 mod custom;
 mod flex;
+mod grid;
 mod hints;
 mod matching;
 mod media;
@@ -25,6 +26,10 @@ mod values;
 pub use cascade::{ComputedStyle, StyleSource, Styles, compute_styles, style_sources};
 pub use flex::{
     ContentAlign, FlexBasis, FlexDirection, FlexProperty, FlexStyle, FlexValue, FlexWrap, ItemAlign,
+};
+pub use grid::{
+    GridArea, GridAreas, GridAutoFlow, GridLine, GridProperty, GridStyle, GridValue, Repeat,
+    TrackBreadth, TrackListItem, TrackSize,
 };
 pub use matching::Specificity;
 pub use media::{MediaQueryList, Viewport};

@@ -1,0 +1,65 @@
+---
+source: tests/pages.rs
+expression: layout
+input_file: tests/pages/grid.html
+---
+block <html> at 0,0 size 640x288
+  block <body> at 0,0 size 640x288
+    block <div> at 0,0 size 640x240
+      block <footer> at 0,224 size 640x16
+        line at y 224: "Last updated today"
+      block <main> at 136,16 size 504x208
+        block <h2> at 136,32 size 504x16
+          line at y 32: "                 Gallery"
+        block <div> at 136,64 size 504x48
+          block <div> at 136,64 size 163x16
+            line at y 64: "                  Tarantula"
+          block <div> at 307,64 size 162x16
+            line at y 64: "                                       Wolf spider"
+          block <div> at 477,64 size 163x16
+            line at y 64: "                                                             Jumping spider"
+          block <div> at 136,96 size 163x16
+            line at y 96: "                  Orb weaver"
+          block <div> at 307,96 size 162x16
+            line at y 96: "                                       Huntsman"
+        block <h2> at 136,128 size 504x16
+          line at y 128: "                 Facts"
+        block <dl> at 136,160 size 504x48
+          block <dt> at 136,160 size 32x16
+            line at y 160: "                 Legs"
+          block <dd> at 184,160 size 456x16
+            line at y 160: "                       Eight"
+          block <dt> at 136,176 size 32x16
+            line at y 176: "                 Eyes"
+          block <dd> at 184,176 size 456x16
+            line at y 176: "                       Usually eight, sometimes six, four or two"
+          block <dt> at 136,192 size 32x16
+            line at y 192: "                 Silk"
+          block <dd> at 184,192 size 456x16
+            line at y 192: "                       All spiders make it"
+      block <nav> at 0,16 size 120x208
+        block <ul> at 0,16 size 120x48
+          block <li> marker "* " at 0,16 size 120x16
+            line at y 16: "* [1]Home"
+          block <li> marker "* " at 0,32 size 120x16
+            line at y 32: "* [2]Species"
+          block <li> marker "* " at 0,48 size 120x16
+            line at y 48: "* [3]About"
+      block <header> at 0,0 size 640x16
+        line at y 0: " Termantula spiders"
+    block <div> at 0,240 size 640x32
+      block <span> at 0,240 size 160x16
+        line at y 240: "First"
+      block <span> at 0,256 size 480x16
+        line at y 256: "Spans three columns"
+      block <span> at 480,240 size 160x16
+        line at y 240: "                                                            Corner"
+      block <span> at 480,256 size 160x16
+        line at y 256: "                                                            Next row"
+    block <div> at 0,272 size 640x16
+      block <span> at 91,272 size 32x16
+        line at y 272: "           Left"
+      block <span> at 296,272 size 48x16
+        line at y 272: "                                     Middle"
+      block <span> at 600,272 size 40x16
+        line at y 272: "                                                                           Right"

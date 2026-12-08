@@ -4,6 +4,7 @@
 use cssparser::{Parser, Token};
 
 use crate::flex::{FlexProperty, FlexValue};
+use crate::grid::{GridProperty, GridValue};
 use crate::selector::Error;
 
 /// One `property: value` pair from a rule or a `style` attribute.
@@ -62,6 +63,9 @@ pub enum Value {
     Border(BorderValue),
     /// Any of the flexbox properties: the parts it sets.
     Flex(FlexValue),
+    /// Any of the grid properties: the parts it sets. Boxed, as it is
+    /// much bigger than the other values.
+    Grid(Box<GridValue>),
     /// `inherit`, `initial` or `unset`, which any property can take.
     Keyword(Property, CssWideKeyword),
     /// A custom property, such as `--accent: #36c`, which `var()` can use
@@ -130,6 +134,8 @@ pub enum Property {
     Border(BorderProperty),
     /// One of the flexbox properties, such as `flex-grow` or `gap`.
     Flex(FlexProperty),
+    /// One of the grid properties, such as `grid-template-columns`.
+    Grid(GridProperty),
 }
 
 /// Which sides and parts a `border` property sets. `border` sets every
@@ -595,7 +601,8 @@ pub(crate) fn property_for_name(name: &str) -> Option<Property> {
         _ => {
             return BorderProperty::from_name(name)
                 .map(Property::Border)
-                .or_else(|| FlexProperty::from_name(name).map(Property::Flex));
+                .or_else(|| FlexProperty::from_name(name).map(Property::Flex))
+                .or_else(|| GridProperty::from_name(name).map(Property::Grid));
         }
     })
 }
@@ -640,6 +647,7 @@ pub(crate) fn parse_value(name: &str, input: &mut Parser) -> Result<Value, Error
             Property::VerticalAlign => Value::VerticalAlign(parse_vertical_align(input)?),
             Property::Border(property) => Value::Border(parse_border(property, input)?),
             Property::Flex(property) => Value::Flex(crate::flex::parse(property, input)?),
+            Property::Grid(property) => Value::Grid(Box::new(crate::grid::parse(property, input)?)),
             _ => return Err(input.new_error_for_next_token()),
         },
     };

@@ -7,6 +7,7 @@ use dom::{Document, NodeData, NodeId};
 
 use crate::custom::{self, CustomProperties};
 use crate::flex::FlexStyle;
+use crate::grid::GridStyle;
 
 use crate::{
     BorderStyle, BoxSizing, CaptionSide, Color, CssWideKeyword, Declaration, Display, FontStyle,
@@ -23,7 +24,7 @@ const USER_AGENT_CSS: &str = include_str!("ua.css");
 ///
 /// It is `PartialEq` but not `Eq`, as lengths are `f32`s, and a
 /// floating-point NaN is not equal to itself.
-#[derive(Debug, Clone, Copy, PartialEq)]
+#[derive(Debug, Clone, PartialEq)]
 pub struct ComputedStyle {
     /// How the element is laid out. Not inherited.
     pub display: Display,
@@ -75,9 +76,28 @@ pub struct ComputedStyle {
     pub border_color: [Color; 4],
     /// The flexbox properties, and the gaps. Not inherited.
     pub flex: FlexStyle,
+    /// The grid properties, or `None` if they all have their initial
+    /// value, as they do for nearly every element. They take a lot of
+    /// room, so they are kept apart (in a `Box`); [`ComputedStyle::grid`]
+    /// reads them either way. Not inherited.
+    pub grid: Option<Box<GridStyle>>,
 }
 
+/// The grid properties' initial values, to borrow.
+static INITIAL_GRID: GridStyle = GridStyle::INITIAL;
+
 impl ComputedStyle {
+    /// The grid properties.
+    pub fn grid(&self) -> &GridStyle {
+        self.grid.as_deref().unwrap_or(&INITIAL_GRID)
+    }
+
+    /// The grid properties, to change.
+    fn grid_mut(&mut self) -> &mut GridStyle {
+        self.grid
+            .get_or_insert_with(|| Box::new(GridStyle::INITIAL))
+    }
+
     /// Whether the border on `side` (0 to 3: top, right, bottom, left) is
     /// drawn: it has a style and some width.
     pub fn has_border(&self, side: usize) -> bool {
@@ -123,6 +143,7 @@ impl ComputedStyle {
         border_width: [MEDIUM_BORDER; 4],
         border_color: [Color::CurrentColor; 4],
         flex: FlexStyle::INITIAL,
+        grid: None,
     };
 }
 
@@ -253,6 +274,7 @@ fn describe(style: &ComputedStyle) -> String {
         }
     }
     parts.extend(style.flex.describe());
+    parts.extend(style.grid().describe());
     parts.join("; ")
 }
 
@@ -380,16 +402,20 @@ pub fn compute_styles(document: &Document, author: &[Stylesheet], viewport: &Vie
         .filter(|(rule, _)| rule.media_matches(viewport))
         .collect();
 
+    // The root element's parent's style.
+    let initial = ComputedStyle::INITIAL;
     // Parents come before their children, so each parent's style is ready
     // when its children need to inherit from it.
     for id in elements_in_order(document) {
         let parent_id = document.node(id).parent();
-        let parent = parent_id.and_then(|parent| styles.get(parent.index()).copied().flatten());
+        // Borrowed, not copied: the borrow ends before this element's
+        // style is stored below.
+        let parent = parent_id.and_then(|parent| styles.get(parent.index())?.as_ref());
         let parent_set = parent_id
             .and_then(|parent| custom_set_of.get(parent.index()).copied())
             .unwrap_or(0);
         let is_root = parent.is_none();
-        let parent = parent.unwrap_or(ComputedStyle::INITIAL);
+        let parent = parent.unwrap_or(&initial);
 
         let style_attribute = document
             .node(id)
@@ -420,7 +446,7 @@ pub fn compute_styles(document: &Document, author: &[Stylesheet], viewport: &Vie
         let empty = CustomProperties::new();
         let custom = custom_sets.get(set).unwrap_or(&empty);
 
-        let mut style = compute(&declarations, &parent, custom);
+        let mut style = compute(&declarations, parent, custom);
         if is_root {
             // The root element is always a block box.
             // See https://www.w3.org/TR/css-display-3/#transformations
@@ -638,6 +664,7 @@ fn apply(style: &mut ComputedStyle, value: &Value, parent: &ComputedStyle) {
             }
         }
         Value::Flex(flex) => flex.apply_to(&mut style.flex),
+        Value::Grid(grid) => grid.apply_to(style.grid_mut()),
         Value::Keyword(property, keyword) => {
             apply_keyword(style, *property, *keyword, parent);
         }
@@ -708,6 +735,7 @@ fn apply_keyword(
         Property::Visibility => style.visibility = from.visibility,
         Property::VerticalAlign => style.vertical_align = from.vertical_align,
         Property::Flex(property) => property.copy_from(&from.flex).apply_to(&mut style.flex),
+        Property::Grid(property) => property.copy_from(from.grid()).apply_to(style.grid_mut()),
         Property::Border(border) => {
             for side in (0..4).filter(|&side| border.sides[side]) {
                 if border.style {

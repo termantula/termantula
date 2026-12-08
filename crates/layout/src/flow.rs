@@ -35,6 +35,7 @@ pub const LINE_HEIGHT: f32 = 16.0;
 const MIN_TEXT_COLUMNS: usize = 10;
 
 mod flex;
+mod grid;
 mod table;
 
 /// A straight line of a table's border, a cell thick. It runs along a row
@@ -419,7 +420,7 @@ impl Flow<'_> {
         parent_text: TextStyle,
         parent_link: Option<usize>,
     ) -> f32 {
-        let mut style = self.tree.get(id).style;
+        let mut style = self.tree.get(id).style.clone();
         // A table is as wide as its columns need, if it can be.
         if self.is_table(id) {
             style = self.table_style(id, style, containing);
@@ -508,7 +509,7 @@ impl Flow<'_> {
         match layout_box.kind {
             BoxKind::Rule => LINE_HEIGHT,
             _ if self.is_table(id) => self.table(id, x, width, y, text, link),
-            _ if self.is_flex(id) => self.flex(id, x, width, y, text, link),
+            _ if self.is_flex_or_grid(id) => self.flex(id, x, width, y, text, link),
             _ if layout_box
                 .children
                 .iter()
@@ -764,6 +765,7 @@ fn margins_collapse_into(display: Display) -> bool {
             | Display::TableCell
             | Display::TableCaption
             | Display::Flex
+            | Display::Grid
     )
 }
 

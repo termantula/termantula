@@ -1,6 +1,7 @@
 //! The flexbox properties: how a flex container lays out its items, and
 //! how each item grows, shrinks and lines up. The gaps (`gap`, `row-gap`,
-//! `column-gap`) are here too; grid layout will use them as well.
+//! `column-gap`) and the other alignment properties (`justify-items`,
+//! `place-items` and so on) are here too, as grid layout shares them.
 //! See https://www.w3.org/TR/css-flexbox-1/ and
 //! https://www.w3.org/TR/css-align-3/
 
@@ -27,6 +28,12 @@ pub struct FlexStyle {
     /// `align-self`: where this item goes across its line. `None` is
     /// `auto`: as its container's `align-items` says.
     pub align_self: Option<ItemAlign>,
+    /// `justify-items`: where grid items go across their cell, by
+    /// default.
+    pub justify_items: ItemAlign,
+    /// `justify-self`: where this grid item goes across its cell. `None`
+    /// is `auto`: as its container's `justify-items` says.
+    pub justify_self: Option<ItemAlign>,
     /// `flex-grow`: its share of spare room.
     pub grow: f32,
     /// `flex-shrink`: how much it gives up when there is too little room.
@@ -52,6 +59,8 @@ impl FlexStyle {
         align_content: ContentAlign::Normal,
         align_items: ItemAlign::Normal,
         align_self: None,
+        justify_items: ItemAlign::Normal,
+        justify_self: None,
         grow: 0.0,
         shrink: 1.0,
         basis: FlexBasis::Auto,
@@ -83,6 +92,12 @@ impl FlexStyle {
         }
         if let Some(align_self) = self.align_self {
             parts.push(format!("align-self: {}", align_self.as_css()));
+        }
+        if self.justify_items != initial.justify_items {
+            parts.push(format!("justify-items: {}", self.justify_items.as_css()));
+        }
+        if let Some(justify_self) = self.justify_self {
+            parts.push(format!("justify-self: {}", justify_self.as_css()));
         }
         if self.grow != initial.grow {
             parts.push(format!("flex-grow: {}", self.grow));
@@ -206,7 +221,7 @@ impl ContentAlign {
 /// goes across its line.
 #[derive(Debug, Clone, Copy, PartialEq, Eq)]
 pub enum ItemAlign {
-    /// `normal`: `stretch`, for flex items.
+    /// `normal`: `stretch`, for flex and grid items (but those with a size of their own).
     Normal,
     /// `stretch`: as big as there is room for.
     Stretch,
@@ -274,6 +289,16 @@ pub enum FlexProperty {
     AlignItems,
     /// `align-self`.
     AlignSelf,
+    /// `justify-items`.
+    JustifyItems,
+    /// `justify-self`.
+    JustifySelf,
+    /// `place-content`: `align-content` and `justify-content`.
+    PlaceContent,
+    /// `place-items`: `align-items` and `justify-items`.
+    PlaceItems,
+    /// `place-self`: `align-self` and `justify-self`.
+    PlaceSelf,
     /// `flex-grow`.
     Grow,
     /// `flex-shrink`.
@@ -303,6 +328,11 @@ impl FlexProperty {
             "align-content" => FlexProperty::AlignContent,
             "align-items" => FlexProperty::AlignItems,
             "align-self" => FlexProperty::AlignSelf,
+            "justify-items" => FlexProperty::JustifyItems,
+            "justify-self" => FlexProperty::JustifySelf,
+            "place-content" => FlexProperty::PlaceContent,
+            "place-items" => FlexProperty::PlaceItems,
+            "place-self" => FlexProperty::PlaceSelf,
             "flex-grow" => FlexProperty::Grow,
             "flex-shrink" => FlexProperty::Shrink,
             "flex-basis" => FlexProperty::Basis,
@@ -330,6 +360,20 @@ impl FlexProperty {
             FlexProperty::AlignContent => value.align_content = Some(from.align_content),
             FlexProperty::AlignItems => value.align_items = Some(from.align_items),
             FlexProperty::AlignSelf => value.align_self = Some(from.align_self),
+            FlexProperty::JustifyItems => value.justify_items = Some(from.justify_items),
+            FlexProperty::JustifySelf => value.justify_self = Some(from.justify_self),
+            FlexProperty::PlaceContent => {
+                value.align_content = Some(from.align_content);
+                value.justify_content = Some(from.justify_content);
+            }
+            FlexProperty::PlaceItems => {
+                value.align_items = Some(from.align_items);
+                value.justify_items = Some(from.justify_items);
+            }
+            FlexProperty::PlaceSelf => {
+                value.align_self = Some(from.align_self);
+                value.justify_self = Some(from.justify_self);
+            }
             FlexProperty::Grow => value.grow = Some(from.grow),
             FlexProperty::Shrink => value.shrink = Some(from.shrink),
             FlexProperty::Basis => value.basis = Some(from.basis),
@@ -366,6 +410,10 @@ pub struct FlexValue {
     pub align_items: Option<ItemAlign>,
     /// `Some(None)` sets `align-self: auto`.
     pub align_self: Option<Option<ItemAlign>>,
+    /// `justify-items`.
+    pub justify_items: Option<ItemAlign>,
+    /// `Some(None)` sets `justify-self: auto`.
+    pub justify_self: Option<Option<ItemAlign>>,
     /// `flex-grow`.
     pub grow: Option<f32>,
     /// `flex-shrink`.
@@ -390,6 +438,8 @@ impl FlexValue {
             align_content,
             align_items,
             align_self,
+            justify_items,
+            justify_self,
             grow,
             shrink,
             basis,
@@ -403,6 +453,8 @@ impl FlexValue {
         set(&mut style.align_content, align_content);
         set(&mut style.align_items, align_items);
         set(&mut style.align_self, align_self);
+        set(&mut style.justify_items, justify_items);
+        set(&mut style.justify_self, justify_self);
         set(&mut style.grow, grow);
         set(&mut style.shrink, shrink);
         set(&mut style.basis, basis);
@@ -447,17 +499,40 @@ pub(crate) fn parse(property: FlexProperty, input: &mut Parser) -> Result<FlexVa
         FlexProperty::JustifyContent => value.justify_content = Some(parse_content(input)?),
         FlexProperty::AlignContent => value.align_content = Some(parse_content(input)?),
         FlexProperty::AlignItems => value.align_items = Some(parse_item(input)?),
-        FlexProperty::AlignSelf => {
-            value.align_self = Some(
-                if input
-                    .try_parse(|input| input.expect_ident_matching("auto"))
-                    .is_ok()
-                {
-                    None
-                } else {
-                    Some(parse_item(input)?)
-                },
-            );
+        FlexProperty::AlignSelf => value.align_self = Some(parse_self(input)?),
+        FlexProperty::JustifyItems => value.justify_items = Some(parse_justify_items(input)?),
+        FlexProperty::JustifySelf => value.justify_self = Some(parse_self(input)?),
+        // The second value, for `justify-*`, is the first if left out.
+        // See https://www.w3.org/TR/css-align-3/#place-content
+        FlexProperty::PlaceContent => {
+            let align = parse_content(input)?;
+            let justify = if input.is_exhausted() {
+                align
+            } else {
+                parse_content(input)?
+            };
+            value.align_content = Some(align);
+            value.justify_content = Some(justify);
+        }
+        FlexProperty::PlaceItems => {
+            let align = parse_item(input)?;
+            let justify = if input.is_exhausted() {
+                align
+            } else {
+                parse_justify_items(input)?
+            };
+            value.align_items = Some(align);
+            value.justify_items = Some(justify);
+        }
+        FlexProperty::PlaceSelf => {
+            let align = parse_self(input)?;
+            let justify = if input.is_exhausted() {
+                align
+            } else {
+                parse_self(input)?
+            };
+            value.align_self = Some(align);
+            value.justify_self = Some(justify);
         }
         FlexProperty::Grow => value.grow = Some(parse_factor(input)?),
         FlexProperty::Shrink => value.shrink = Some(parse_factor(input)?),
@@ -551,6 +626,31 @@ fn parse_item(input: &mut Parser) -> Result<ItemAlign, Error> {
         }
         _ => return Err(input.new_error_for_next_token()),
     })
+}
+
+/// Parses `align-self` or `justify-self`: `auto` (`None`) or a position.
+fn parse_self(input: &mut Parser) -> Result<Option<ItemAlign>, Error> {
+    if input
+        .try_parse(|input| input.expect_ident_matching("auto"))
+        .is_ok()
+    {
+        return Ok(None);
+    }
+    Ok(Some(parse_item(input)?))
+}
+
+/// Parses `justify-items`, which may also be `legacy`, alone or with a
+/// position. That is for the old `<center>` element and `align`
+/// attributes, so it is taken as `normal`.
+fn parse_justify_items(input: &mut Parser) -> Result<ItemAlign, Error> {
+    let legacy = |input: &mut Parser| input.expect_ident_matching("legacy");
+    if input.try_parse(legacy).is_ok() {
+        let _ = input.try_parse(parse_item);
+        return Ok(ItemAlign::Normal);
+    }
+    let item = parse_item(input)?;
+    let _ = input.try_parse(legacy);
+    Ok(item)
 }
 
 /// Parses `flex-grow` or `flex-shrink`: a number that is not negative.

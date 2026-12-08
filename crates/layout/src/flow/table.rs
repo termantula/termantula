@@ -430,8 +430,12 @@ impl Flow<'_> {
             Sizes { min: 1, max: 1 }
         } else if self.is_table(id) {
             self.table_sizes(id)
-        } else if self.is_flex(id) {
-            self.flex_sizes(id)
+        } else if self.is_flex_or_grid(id) {
+            if layout_box.style.display == Display::Grid {
+                self.grid_sizes(id)
+            } else {
+                self.flex_sizes(id)
+            }
         } else if layout_box
             .children
             .iter()
@@ -455,7 +459,7 @@ impl Flow<'_> {
     /// padding and margins, and with any fixed width it is given.
     pub(super) fn outer_sizes(&mut self, id: BoxId) -> Sizes {
         let mut sizes = self.content_sizes(id);
-        let style = self.tree.get(id).style;
+        let style = &self.tree.get(id).style;
         let padding = columns_for(fixed(style.padding[1]) + fixed(style.padding[3]));
         let content = |px: f32| match style.box_sizing {
             BoxSizing::ContentBox => columns_for(px),
@@ -847,7 +851,7 @@ impl Flow<'_> {
         text: TextStyle,
         link: Option<usize>,
     ) -> f32 {
-        let style = self.tree.get(id).style;
+        let style = &self.tree.get(id).style;
         let [top, right, bottom, left] = [0, 1, 2, 3].map(|side| style.has_border(side));
         let line = |drawn: bool, size: f32| if drawn { size } else { 0.0 };
         let inner_x = x + line(left, CELL_WIDTH);

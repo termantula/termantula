@@ -21,9 +21,10 @@ fn styles_of(html: &str, ids: &[&str]) -> Vec<ComputedStyle> {
     ids.iter()
         .map(|id| {
             let node = find(&document, id);
-            *styles
+            styles
                 .get(node)
                 .unwrap_or_else(|| panic!("{id:?} has no style"))
+                .clone()
         })
         .collect()
 }

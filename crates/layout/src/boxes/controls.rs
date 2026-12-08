@@ -35,7 +35,7 @@ impl Builder<'_> {
         if control == Control::Hidden {
             return Vec::new();
         }
-        let control_box = self.new_box(BoxKind::Inline, Some(id), style);
+        let control_box = self.new_box(BoxKind::Inline, Some(id), style.clone());
         self.add_control(control_box, id);
         let mut children = Vec::new();
         match control {
@@ -66,15 +66,15 @@ impl Builder<'_> {
                     (value, false)
                 };
                 // The inside of the field: underlined, its text cut to fit.
-                let mut inside = style;
+                let mut inside = style.clone();
                 inside.text_decoration_line.underline = true;
                 if placeholder {
                     inside.font_style = FontStyle::Italic;
                 }
-                let field = self.new_box(BoxKind::Inline, None, inside);
+                let field = self.new_box(BoxKind::Inline, None, inside.clone());
                 let text = self.new_box(BoxKind::Generated(fit(&text, width)), None, inside);
                 self.boxes[field.0].children.push(text);
-                children.push(self.generated("[", style));
+                children.push(self.generated("[", style.clone()));
                 children.push(field);
                 children.push(self.generated("]", style));
             }
