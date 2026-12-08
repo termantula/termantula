@@ -1,0 +1,23 @@
+---
+source: tests/pages.rs
+expression: layout
+input_file: tests/pages/images.html
+---
+block <html> at 0,16 size 640x192
+  block <body> at 0,16 size 640x192
+    block <h1> at 0,16 size 640x16
+      line at y 16: "Images"
+    block <p> at 0,48 size 640x16
+      line at y 48: "A gradient whose size the page gives, so it has room from the start:"
+    anonymous block at 0,80 size 640x16
+      line at y 80: "A gradient from orange to blue"
+    block <p> at 0,112 size 640x16
+      line at y 112: "A [icon] small icon in a line of text."
+    anonymous block at 0,144 size 640x0
+      float <img> at 0,144 size 88x16
+        line at y 144: "A green dot"
+    block <p> at 0,144 size 640x32
+      line at y 144: "           A dot whose size is only known once it has loaded, floated left so"
+      line at y 160: "this text wraps beside it. Until then, its alt text is shown instead."
+    block <p> at 0,192 size 640x16
+      line at y 192: "A missing image keeps its alt text: (no such image)."

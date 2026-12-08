@@ -250,7 +250,8 @@ fn other_typed_text_is_searched_for() {
 /// then `Cookie: ...` if cookies were sent.
 /// A POST to `/redirect` is answered with a 303 redirect to `/after`, and
 /// anything to `/redirect307` with a 307 to `/after`. `/login` sets a
-/// cookie, `session=abc`.
+/// cookie, `session=abc`. `/accept` is answered with the `Accept` header
+/// sent.
 fn serve_echo(requests: usize) -> String {
     let listener = TcpListener::bind("127.0.0.1:0").expect("bind test server");
     let base = format!("http://{}", listener.local_addr().expect("local addr"));
@@ -261,6 +262,7 @@ fn serve_echo(requests: usize) -> String {
             let mut request_line = String::new();
             reader.read_line(&mut request_line).expect("read request");
             let (mut length, mut content_type, mut cookie) = (0, String::new(), None);
+            let mut accept = String::new();
             let mut line = String::new();
             while reader.read_line(&mut line).expect("read header") > 2 {
                 if let Some((name, value)) = line.trim_end().split_once(": ") {
@@ -270,6 +272,8 @@ fn serve_echo(requests: usize) -> String {
                         content_type = value.to_string();
                     } else if name.eq_ignore_ascii_case("cookie") {
                         cookie = Some(value.to_string());
+                    } else if name.eq_ignore_ascii_case("accept") {
+                        accept = value.to_string();
                     }
                 }
                 line.clear();
@@ -284,6 +288,8 @@ fn serve_echo(requests: usize) -> String {
                 response(303, "Location: /after\r\n", b"")
             } else if path == "/redirect307" {
                 response(307, "Location: /after\r\n", b"")
+            } else if path == "/accept" {
+                response(200, "", accept.as_bytes())
             } else if path == "/login" {
                 response(200, "Set-Cookie: session=abc; Path=/\r\n", b"welcome")
             } else {
@@ -443,5 +449,63 @@ fn redirects_to_other_schemes_are_an_error() {
     assert!(
         matches!(result, Err(FetchError::BadRedirect { .. })),
         "{result:?}"
+    );
+}
+
+#[test]
+fn fetches_an_image_as_bytes() {
+    // Bytes that are not UTF-8 come back as they were sent.
+    let png = [0x89, b'P', b'N', b'G', 0xff, 0x00];
+    let base = serve(
+        vec![("/a.png", response(200, "Content-Type: image/png\r\n", &png))],
+        1,
+    );
+    let url = url::Url::parse(&format!("{base}/a.png")).expect("URL");
+    let page = url::Url::parse(&format!("{base}/page")).expect("URL");
+    let bytes = Client::new()
+        .expect("client")
+        .fetch_image(&url, &page)
+        .expect("image");
+    assert_eq!(bytes, png);
+}
+
+#[test]
+fn images_are_asked_for_in_formats_that_can_be_shown() {
+    let base = serve_echo(1);
+    let url = url::Url::parse(&format!("{base}/accept")).expect("URL");
+    let bytes = Client::new()
+        .expect("client")
+        .fetch_image(&url, &url)
+        .expect("image");
+    let accept = String::from_utf8_lossy(&bytes).into_owned();
+    assert!(
+        accept.starts_with("image/png,image/jpeg,image/gif,image/webp"),
+        "{accept}"
+    );
+    assert!(!accept.contains("avif"), "{accept}");
+}
+
+#[test]
+fn reads_a_local_image_file() {
+    let path = data_file("latin1.html");
+    let url = url::Url::from_file_path(&path).expect("file URL");
+    let bytes = Client::new()
+        .expect("client")
+        .fetch_image(&url, &url)
+        .expect("file");
+    assert_eq!(bytes, std::fs::read(&path).expect("read"));
+}
+
+#[test]
+fn an_image_that_fails_to_fetch_is_an_error() {
+    let base = serve(vec![], 1);
+    let url = url::Url::parse(&format!("{base}/missing.png")).expect("URL");
+    let error = Client::new()
+        .expect("client")
+        .fetch_image(&url, &url)
+        .expect_err("404");
+    assert!(
+        matches!(error, FetchError::Status { status: 404, .. }),
+        "{error:?}"
     );
 }

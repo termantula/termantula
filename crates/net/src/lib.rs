@@ -18,6 +18,15 @@ pub use cookies::{Initiator, default_cookie_file};
 /// (which follow 20).
 pub const MAX_REDIRECTS: usize = 20;
 
+/// The most bytes of an image that are read: 16 MiB. A larger one is not
+/// shown.
+pub const MAX_IMAGE_BYTES: u64 = 16 * 1024 * 1024;
+
+/// The image formats Termantula can decode, for the `Accept` header, so
+/// servers that can choose send one of them (not AVIF, say).
+const IMAGE_TYPES: &str =
+    "image/png,image/jpeg,image/gif,image/webp,image/bmp,image/x-icon;q=0.9,*/*;q=0.5";
+
 /// How long to wait for a server before giving up.
 const TIMEOUT: Duration = Duration::from_secs(30);
 
@@ -93,6 +102,14 @@ pub enum FetchError {
     /// The HTTP client could not be set up.
     #[error("could not start the HTTP client")]
     Setup(#[source] reqwest::Error),
+
+    /// What was fetched was larger than the most that is read (see
+    /// [`MAX_IMAGE_BYTES`]).
+    #[error("{url} is too large")]
+    TooLarge {
+        /// The URL fetched, after any redirects.
+        url: String,
+    },
 
     /// The server answered with an error status such as 404 or 500.
     #[error("{url} returned HTTP {status}")]
@@ -183,6 +200,35 @@ impl Client {
         )
     }
 
+    /// Fetches an image the page at `page` shows, as bytes: at most
+    /// [`MAX_IMAGE_BYTES`] of them, or else [`FetchError::TooLarge`].
+    pub fn fetch_image(&self, url: &Url, page: &Url) -> Result<Vec<u8>, FetchError> {
+        let initiator = Initiator::Page(page.clone());
+        let context = cookies::Context {
+            initiator: &initiator,
+            navigation: false,
+            safe_method: true,
+        };
+        match url.scheme() {
+            "http" | "https" => {
+                let (url, response) =
+                    self.fetch_http_response(url.clone(), None, Some(IMAGE_TYPES), &context)?;
+                read_at_most(response, MAX_IMAGE_BYTES, url.as_str())
+            }
+            "file" => {
+                let path = url
+                    .to_file_path()
+                    .map_err(|()| FetchError::InvalidAddress(url.to_string()))?;
+                let file = std::fs::File::open(&path).map_err(|source| FetchError::File {
+                    path: path.display().to_string(),
+                    source,
+                })?;
+                read_at_most(file, MAX_IMAGE_BYTES, url.as_str())
+            }
+            scheme => Err(FetchError::UnsupportedScheme(scheme.to_string())),
+        }
+    }
+
     /// Sends `post` to `url`, for a form on the page `initiator` names (or
     /// for you), and fetches the page the server answers with, following
     /// redirects. A redirect after a POST is fetched with GET, as browsers
@@ -252,9 +298,29 @@ impl Client {
     fn fetch_http(
         &self,
         first: Url,
-        mut post: Option<&Post>,
+        post: Option<&Post>,
         context: &cookies::Context,
     ) -> Result<Document, FetchError> {
+        let (url, response) = self.fetch_http_response(first, post, None, context)?;
+        // `text()` decodes the body using the charset in the Content-Type
+        // header, falling back to UTF-8. Invalid bytes become U+FFFD (�).
+        let body = response.text().map_err(|source| FetchError::Http {
+            url: url.to_string(),
+            source,
+        })?;
+        Ok(Document { url, body })
+    }
+
+    /// Sends a request as [`Client::fetch_http`] does, with `accept` as
+    /// its `Accept` header if given, and returns the final URL and the
+    /// successful response, whose body is still to be read.
+    fn fetch_http_response(
+        &self,
+        first: Url,
+        mut post: Option<&Post>,
+        accept: Option<&str>,
+        context: &cookies::Context,
+    ) -> Result<(Url, reqwest::blocking::Response), FetchError> {
         let mut url = first.clone();
         let mut redirects = 0;
         let response = loop {
@@ -276,6 +342,9 @@ impl Client {
                     .body(post.body.clone()),
                 None => self.http.get(url.clone()),
             };
+            if let Some(accept) = accept {
+                request = request.header(reqwest::header::ACCEPT, accept);
+            }
             if let Some(cookies) = self.cookies.header(&url, &hop) {
                 request = request.header(reqwest::header::COOKIE, cookies);
             }
@@ -326,13 +395,7 @@ impl Client {
                 status: status.as_u16(),
             });
         }
-        // `text()` decodes the body using the charset in the Content-Type
-        // header, falling back to UTF-8. Invalid bytes become U+FFFD (�).
-        let body = response.text().map_err(|source| FetchError::Http {
-            url: url.to_string(),
-            source,
-        })?;
-        Ok(Document { url, body })
+        Ok((url, response))
     }
 }
 
@@ -405,6 +468,28 @@ fn is_host_and_port(input: &str) -> bool {
         && rest.starts_with(|c: char| c.is_ascii_digit())
 }
 
+/// Reads all of `source`, if it is no more than `limit` bytes. `url` is
+/// what it came from, for errors.
+fn read_at_most(source: impl std::io::Read, limit: u64, url: &str) -> Result<Vec<u8>, FetchError> {
+    use std::io::Read;
+    let mut bytes = Vec::new();
+    // Read one byte more than allowed, to tell "exactly the limit" from
+    // "more than the limit".
+    source
+        .take(limit + 1)
+        .read_to_end(&mut bytes)
+        .map_err(|source| FetchError::File {
+            path: url.to_string(),
+            source,
+        })?;
+    if bytes.len() as u64 > limit {
+        return Err(FetchError::TooLarge {
+            url: url.to_string(),
+        });
+    }
+    Ok(bytes)
+}
+
 /// Reads a document from a local file.
 fn fetch_file(path: &Path) -> Result<Document, FetchError> {
     let file_error = |source| FetchError::File {
@@ -423,4 +508,20 @@ fn fetch_file(path: &Path) -> Result<Document, FetchError> {
         .map_err(|()| FetchError::InvalidAddress(path.display().to_string()))?;
 
     Ok(Document { url, body })
+}
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+
+    #[test]
+    fn reads_up_to_the_limit_and_no_more() {
+        let read = |bytes: &[u8], limit| read_at_most(bytes, limit, "test");
+        assert_eq!(read(b"abc", 3).expect("at the limit"), b"abc");
+        assert_eq!(read(b"", 3).expect("empty"), b"");
+        assert!(matches!(
+            read(b"abcd", 3),
+            Err(FetchError::TooLarge { url }) if url == "test"
+        ));
+    }
 }

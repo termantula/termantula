@@ -49,6 +49,13 @@ struct Args {
     /// otherwise.)
     #[arg(long)]
     light_background: bool,
+
+    /// How the viewer draws images: with the terminal's graphics protocol
+    /// (Kitty, Sixel or iTerm2) if it has one, else half blocks (auto);
+    /// always with half blocks (blocks); or not at all, showing their alt
+    /// text (off).
+    #[arg(long, value_name = "HOW", default_value = "auto", value_parser = ["auto", "blocks", "off"])]
+    images: String,
 }
 
 fn main() -> anyhow::Result<()> {
@@ -93,9 +100,15 @@ fn main() -> anyhow::Result<()> {
         } else {
             tui::Background::from_environment()
         };
+        let images = match args.images.as_str() {
+            "blocks" => tui::ImageMode::HalfBlocks,
+            "off" => tui::ImageMode::Off,
+            _ => tui::ImageMode::Auto,
+        };
         let settings = tui::Settings {
             background,
             search_url,
+            images,
         };
         return tui::run(page, client, warning, settings).context("terminal error");
     }

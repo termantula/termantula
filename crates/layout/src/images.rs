@@ -2,7 +2,7 @@
 //! address of what to draw in them. Fetching and decoding them, and
 //! drawing them, are for whoever shows the page.
 
-use std::collections::HashMap;
+use std::collections::{HashMap, HashSet};
 
 use style::{ComputedStyle, LengthPercentageAuto};
 
@@ -17,6 +17,9 @@ pub struct Images {
     /// The natural size, in CSS pixels across and down, of each image that
     /// has loaded, by its `src` as written in the page.
     pub sizes: HashMap<String, (f32, f32)>,
+    /// The `src` of each image that could not be loaded or decoded. Each
+    /// is shown as its `alt` text, as if images weren't shown.
+    pub failed: HashSet<String>,
 }
 
 /// An image in the box tree.

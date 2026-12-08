@@ -12,6 +12,7 @@ use url::Url;
 
 use crate::colors::{Background, DEFAULT_PAGE_BACKGROUND, terminal_style};
 use crate::history::{Direction, History, Place, Position};
+use crate::images::{Images, Key, Status};
 use crate::search::{self, Match};
 
 mod controls;
@@ -122,20 +123,31 @@ pub(crate) struct Tab {
     height: usize,
     /// The size media queries are tested against.
     viewport: engine::Viewport,
+    /// Whether the page's images are shown.
+    images_shown: bool,
+    /// The images the page waits for, to lay it out again when each has
+    /// loaded (or failed to).
+    waiting_images: Vec<Url>,
+    /// The images in `page`: each at a size, and its top-left corner's row
+    /// and column.
+    image_places: Vec<(Key, usize, usize)>,
 }
 
 impl Tab {
     /// A tab named `id` showing `content`, painted `width` cells wide with
-    /// `height` rows on screen, and styled for `viewport`. The [`Outcome`]
-    /// says if the URL's `#fragment` could not be found.
+    /// `height` rows on screen, and styled for `viewport`, with its images
+    /// if `images_shown`. The [`Outcome`] says if the URL's `#fragment`
+    /// could not be found.
     pub(crate) fn new(
         id: u64,
         mut content: Page,
         width: u16,
         height: usize,
         viewport: engine::Viewport,
+        images_shown: bool,
     ) -> (Tab, Outcome) {
         content.resize(viewport);
+        content.set_images_shown(images_shown);
         let page = content.paint(usize::from(width));
         let grid = Grid::new(&page);
         let url = content.url.clone();
@@ -153,7 +165,12 @@ impl Tab {
             width,
             height,
             viewport,
+            images_shown,
+            waiting_images: Vec::new(),
+            image_places: Vec::new(),
         };
+        tab.wait_for_images();
+        tab.image_places = image_places(&tab.page);
         let outcome = tab.jump_to_fragment();
         (tab, outcome)
     }
@@ -179,6 +196,7 @@ impl Tab {
     fn open(&mut self, mut content: Page) -> Outcome {
         self.save_place();
         content.resize(self.viewport);
+        content.set_images_shown(self.images_shown);
         let url = content.url.clone();
         let old = std::mem::replace(&mut self.content, content);
         self.history.push_page(Place::top(url.clone()), old);
@@ -187,6 +205,7 @@ impl Tab {
         self.selected = None;
         // A search belongs to the page it was made on.
         self.search = None;
+        self.wait_for_images();
         self.rerender();
         self.jump_to_fragment()
     }
@@ -201,6 +220,8 @@ impl Tab {
         self.history.go(position, Some(old));
         self.url = place.url;
         self.search = None;
+        // It was in the history: some of its images may have loaded since.
+        self.wait_for_images();
         self.rerender();
         self.scroll = place.scroll.min(self.max_scroll());
         self.selected = place.selected.filter(|&link| link < self.page.links.len());
@@ -272,12 +293,95 @@ impl Tab {
 
     /// Draws the page's visible lines in `area`, with colours adjusted for
     /// a terminal with `background`.
-    pub(crate) fn draw(&self, frame: &mut Frame, area: Rect, background: Background) {
+    pub(crate) fn draw(
+        &self,
+        frame: &mut Frame,
+        area: Rect,
+        background: Background,
+        images: &Images,
+    ) {
         let visible: Vec<Line> = (self.scroll..self.rows)
             .take(usize::from(area.height))
             .map(|index| self.styled_line(index, background))
             .collect();
         frame.render_widget(Paragraph::new(visible), area);
+        // Over the blank cells left for them.
+        for (key, row, column) in self.visible_images() {
+            images.draw(frame, area, key, *row as i64 - self.scroll as i64, *column);
+        }
+    }
+
+    /// The images on screen (if any part of them is), with their top-left
+    /// corners on the page.
+    pub(crate) fn visible_images(&self) -> impl Iterator<Item = &(Key, usize, usize)> {
+        let screen = self.scroll..self.scroll + self.height;
+        self.image_places.iter().filter(move |(key, row, _)| {
+            *row < screen.end && row + usize::from(key.rows) > screen.start
+        })
+    }
+
+    /// The images in the page, at the sizes they are drawn at.
+    pub(crate) fn image_keys(&self) -> impl Iterator<Item = &Key> {
+        self.image_places.iter().map(|(key, _, _)| key)
+    }
+
+    /// Notes that the page's images are all still to come (if they are
+    /// shown), when the page changes.
+    fn wait_for_images(&mut self) {
+        self.waiting_images = if self.images_shown {
+            self.content.image_sources()
+        } else {
+            Vec::new()
+        };
+    }
+
+    /// Lays the page out again with the images that have loaded (or failed
+    /// to) since the last time, if there are any. Ones never asked for are
+    /// fetched. The part of the page on screen stays there, even if images
+    /// above it change size.
+    pub(crate) fn update_images(&mut self, images: &mut Images) {
+        if self.waiting_images.is_empty() {
+            return;
+        }
+        let page_url = self.content.url.clone();
+        let mut changed = Vec::new();
+        for url in std::mem::take(&mut self.waiting_images) {
+            let changes = match images.status(&url, &page_url) {
+                Status::Waiting => {
+                    self.waiting_images.push(url);
+                    continue;
+                }
+                Status::Failed => self.content.image_failed(&url),
+                Status::Loaded(width, height) => self.content.image_loaded(&url, width, height),
+            };
+            if changes {
+                changed.push(url);
+            }
+        }
+        if changed.is_empty() {
+            return;
+        }
+        let first_row = |places: &[(Key, usize, usize)]| {
+            places
+                .iter()
+                .filter(|(key, _, _)| changed.contains(&key.url))
+                .map(|(_, row, _)| *row)
+                .min()
+        };
+        // The rows above the first changed image are the same before and
+        // after; it is in the new page if it loaded, the old if it failed.
+        let before = first_row(&self.image_places);
+        let (old_rows, old_scroll) = (self.rows, self.scroll);
+        self.rerender();
+        let first = before
+            .into_iter()
+            .chain(first_row(&self.image_places))
+            .min();
+        if first.is_some_and(|row| row < old_scroll) {
+            // It changed above the screen: move with what is on screen.
+            let moved = (old_scroll + self.rows).saturating_sub(old_rows);
+            self.scroll = moved.min(self.max_scroll());
+        }
     }
 
     /// What to show in the status bar: the selected link's address, or
@@ -381,6 +485,7 @@ impl Tab {
     /// Lays out and paints the current document at the current width.
     fn rerender(&mut self) {
         self.page = self.content.paint(usize::from(self.width));
+        self.image_places = image_places(&self.page);
         self.grid = Grid::new(&self.page);
         self.rows = self.grid.lines().len();
         self.scroll = self.scroll.min(self.max_scroll());
@@ -630,6 +735,26 @@ impl Tab {
     pub(crate) fn scroll_to_bottom(&mut self) {
         self.scroll = self.max_scroll();
     }
+}
+
+/// The images in `page`, each at its size in cells, with its top-left
+/// corner's row and column. Those with addresses that aren't URLs are left
+/// out.
+fn image_places(page: &DisplayList) -> Vec<(Key, usize, usize)> {
+    page.items
+        .iter()
+        .filter_map(|item| match item {
+            paint::Item::Image { area, url } => {
+                let key = Key {
+                    url: Url::parse(url).ok()?,
+                    columns: u16::try_from(area.width).ok()?,
+                    rows: u16::try_from(area.height).ok()?,
+                };
+                Some((key, area.row, area.column))
+            }
+            _ => None,
+        })
+        .collect()
 }
 
 /// Whether two URLs are the same document, ignoring their `#fragment`s.

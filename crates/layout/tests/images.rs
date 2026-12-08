@@ -13,6 +13,7 @@ fn shown(sizes: &[(&str, (f32, f32))]) -> Images {
             .iter()
             .map(|&(src, size)| (src.to_string(), size))
             .collect(),
+        ..Images::default()
     }
 }
 

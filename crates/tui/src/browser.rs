@@ -12,6 +12,7 @@ use unicode_width::{UnicodeWidthChar, UnicodeWidthStr};
 use crate::colors::Background;
 use crate::hints::{Hints, Typed};
 use crate::history::Direction;
+use crate::images::{Done, Images, Job};
 use crate::menu::{Menu, MenuResult};
 use crate::prompt::{Prompt, PromptResult};
 use crate::tab::{LoadKind, Outcome, Request, Tab};
@@ -122,18 +123,36 @@ pub(crate) struct Browser {
     next_ticket: u64,
     /// The next new tab's [`Tab::id`].
     next_tab_id: u64,
+    /// The images of the pages in the tabs.
+    images: Images,
 }
 
 impl Browser {
     /// Creates a browser showing `content` in one tab, for a terminal of the
-    /// given size and background.
+    /// given size and background, without images.
+    #[cfg(test)]
     pub(crate) fn new(content: Page, width: u16, height: u16, background: Background) -> Browser {
+        Browser::with_images(content, width, height, background, None)
+    }
+
+    /// Creates a browser showing `content` in one tab, for a terminal of the
+    /// given size and background, drawing images with `picker` (or showing
+    /// their `alt` text, if it is `None`).
+    pub(crate) fn with_images(
+        content: Page,
+        width: u16,
+        height: u16,
+        background: Background,
+        picker: Option<ratatui_image::picker::Picker>,
+    ) -> Browser {
+        let images = Images::new(picker);
         let (tab, outcome) = Tab::new(
             0,
             content,
             width,
             page_height(height, 1),
             viewport(width, height),
+            images.shown(),
         );
         let mut browser = Browser {
             tabs: vec![tab],
@@ -151,6 +170,7 @@ impl Browser {
             cancelled: Vec::new(),
             next_ticket: 0,
             next_tab_id: 1,
+            images,
         };
         browser.apply(outcome);
         browser
@@ -191,6 +211,7 @@ impl Browser {
                 self.width,
                 page_height(self.height, tab_count),
                 viewport(self.width, self.height),
+                self.images.shown(),
             );
             self.next_tab_id += 1;
             self.tabs.insert(index + 1, tab);
@@ -579,6 +600,42 @@ impl Browser {
         }
     }
 
+    /// Lays out again the pages whose images have loaded, and asks for
+    /// the images on screen to be made ready to draw. The work this makes
+    /// is in [`Browser::take_image_jobs`].
+    pub(crate) fn update_images(&mut self) {
+        if !self.images.shown() {
+            return;
+        }
+        for tab in &mut self.tabs {
+            tab.update_images(&mut self.images);
+        }
+        let tab = &self.tabs[self.active];
+        for (key, _, _) in tab.visible_images() {
+            self.images.want(key);
+        }
+        // Only the sizes the tabs' pages are drawn at are kept.
+        let wanted = self
+            .tabs
+            .iter()
+            .flat_map(Tab::image_keys)
+            .cloned()
+            .collect();
+        self.images.keep_encoded(&wanted);
+    }
+
+    /// Images to fetch, decode or encode, for the event loop to hand to
+    /// the workers.
+    pub(crate) fn take_image_jobs(&mut self) -> Vec<Job> {
+        self.images.take_jobs()
+    }
+
+    /// Notes an image job the workers have done. (Pages are laid out with
+    /// it by the next [`Browser::update_images`].)
+    pub(crate) fn image_done(&mut self, done: Done) {
+        self.images.done(done);
+    }
+
     /// Repaints for a new terminal size.
     pub(crate) fn resize(&mut self, width: u16, height: u16) {
         self.width = width;
@@ -600,7 +657,7 @@ impl Browser {
             self.draw_tab_bar(frame, tab_bar_area);
         }
         let tab = &self.tabs[self.active];
-        tab.draw(frame, page_area, self.background);
+        tab.draw(frame, page_area, self.background, &self.images);
         if let Some(hints) = &self.hints {
             draw_hints(frame, page_area, hints);
         }

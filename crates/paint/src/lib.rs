@@ -617,7 +617,8 @@ fn on_page(line: &LineBox, width: f32) -> bool {
         })
 }
 
-/// Where the painted page starts: at its first row of text. Blank rows
+/// Where the painted page starts: at its first row of text (or rule, or
+/// image). Blank rows
 /// above it are left out, as in a terminal they only waste room. (They come
 /// from margins: the first paragraph's top margin collapses through
 /// `<body>` to the top of the page.)
@@ -629,10 +630,14 @@ struct Top {
 
 impl Top {
     fn of(layout: &PageLayout) -> Top {
+        // Rules and images are drawn, as text is.
         let rules = boxes_in_order(layout)
             .into_iter()
             .map(|(id, _)| id)
-            .filter(|&id| layout.tree.get(id).kind == BoxKind::Rule)
+            .filter(|&id| {
+                let layout_box = layout.tree.get(id);
+                layout_box.kind == BoxKind::Rule || layout_box.image.is_some()
+            })
             .filter_map(|id| layout.rect(id))
             .map(|rect| snap_row(rect.y));
         let lines = layout

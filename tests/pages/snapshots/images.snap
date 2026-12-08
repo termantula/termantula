@@ -1,0 +1,17 @@
+---
+source: tests/pages.rs
+expression: text
+input_file: tests/pages/images.html
+---
+Images
+
+A gradient whose size the page gives, so it has room from the start:
+
+A gradient from orange to blue
+
+A [icon] small icon in a line of text.
+
+A green dotA dot whose size is only known once it has loaded, floated left so
+this text wraps beside it. Until then, its alt text is shown instead.
+
+A missing image keeps its alt text: (no such image).

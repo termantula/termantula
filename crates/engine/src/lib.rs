@@ -264,7 +264,9 @@ impl Page {
     }
 
     /// The addresses of the images the page shows, in the order they
-    /// appear, each once: those to fetch. (Hidden images are left out.)
+    /// appear, each once: those to fetch. (Hidden images are left out, and
+    /// so are those the page may not load, such as local files on a web
+    /// page.)
     pub fn image_sources(&self) -> Vec<Url> {
         let shown = layout::Images {
             shown: true,
@@ -278,6 +280,7 @@ impl Page {
             let layout_box = tree.get(id);
             if let Some(image) = &layout_box.image
                 && let Ok(url) = base.join(&image.src)
+                && may_load(&self.url, &url)
                 && !sources.contains(&url)
             {
                 sources.push(url);
@@ -289,10 +292,34 @@ impl Page {
     }
 
     /// Notes that the image at `url` has loaded, and is `width` by
-    /// `height` pixels: the page is laid out with it from now on.
-    pub fn image_loaded(&mut self, url: &Url, width: u32, height: u32) {
+    /// `height` pixels: the page is laid out with it from now on. Returns
+    /// whether that changes anything (it doesn't if this was known).
+    pub fn image_loaded(&mut self, url: &Url, width: u32, height: u32) -> bool {
+        let size = (width as f32, height as f32);
+        let mut changed = false;
+        for src in self.image_srcs(url) {
+            self.images.failed.remove(&src);
+            changed |= self.images.sizes.insert(src, size) != Some(size);
+        }
+        changed
+    }
+
+    /// Notes that the image at `url` could not be loaded: it is shown as
+    /// its `alt` text. Returns whether that changes anything.
+    pub fn image_failed(&mut self, url: &Url) -> bool {
+        let mut changed = false;
+        for src in self.image_srcs(url) {
+            changed |= self.images.failed.insert(src);
+        }
+        changed
+    }
+
+    /// The `src` attributes, as written, of the page's images whose address
+    /// is `url`.
+    fn image_srcs(&self, url: &Url) -> Vec<String> {
         let base = paint::document_base_url(&self.document, &self.url);
         let document = &self.document;
+        let mut srcs: Vec<String> = Vec::new();
         let mut stack = vec![document.root()];
         while let Some(id) = stack.pop() {
             let node = document.node(id);
@@ -300,13 +327,13 @@ impl Page {
                 && element.name() == "img"
                 && let Some(src) = element.attribute("src").map(str::trim)
                 && base.join(src).as_ref() == Ok(url)
+                && !srcs.iter().any(|known| known == src)
             {
-                self.images
-                    .sizes
-                    .insert(src.to_string(), (width as f32, height as f32));
+                srcs.push(src.to_string());
             }
             stack.extend(node.children().iter().rev());
         }
+        srcs
     }
 
     /// The page's title: the text of its first `<title>` element, with
@@ -719,9 +746,65 @@ mod tests {
             )]
         );
 
-        page.image_loaded(&url("https://img.example.com/pics/spider.png"), 80, 32);
+        let spider = url("https://img.example.com/pics/spider.png");
+        assert!(page.image_loaded(&spider, 80, 32));
         assert_eq!(images(&page).len(), 3);
         assert_eq!(images(&page)[0].0, (1, 0, 10, 2));
+        // Told again: nothing changes.
+        assert!(!page.image_loaded(&spider, 80, 32));
+    }
+
+    #[test]
+    fn an_image_that_fails_to_load_is_its_alt_text() {
+        let mut page = Page::from_html(
+            "<p>Before <img src=a.png width=160 height=32 alt=Broken> after",
+            url("https://example.com/"),
+            Viewport::default(),
+        );
+        page.set_images_shown(true);
+        assert_eq!(lines(&page, 40), ["Before", "", "", "after"]);
+        let image = url("https://example.com/a.png");
+        assert!(page.image_failed(&image));
+        assert!(!page.image_failed(&image));
+        assert_eq!(lines(&page, 40), ["Before Broken after"]);
+        // Loaded after all (say, on a reload): drawn.
+        assert!(page.image_loaded(&image, 160, 32));
+        assert_eq!(lines(&page, 40), ["Before", "", "", "after"]);
+    }
+
+    #[test]
+    fn an_image_at_the_top_of_the_page_is_not_cut_off() {
+        // The blank rows above the first text are left out, but an image is
+        // drawn in them.
+        let mut page = Page::from_html(
+            "<img src=a.png width=80 height=32><p>Text",
+            url("https://example.com/"),
+            Viewport::default(),
+        );
+        page.set_images_shown(true);
+        assert_eq!(lines(&page, 40), ["", "", "", "Text"]);
+        let rows: Vec<usize> = page
+            .paint(40)
+            .items
+            .iter()
+            .filter_map(|item| match item {
+                paint::Item::Image { area, .. } => Some(area.row),
+                _ => None,
+            })
+            .collect();
+        assert_eq!(rows, [0]);
+    }
+
+    #[test]
+    fn a_web_page_cannot_show_local_images() {
+        let mut page = Page::from_html(
+            "<img src=file:///etc/secret.png><img src=data:image/png;base64,AA><img src=b.png>",
+            url("https://example.com/"),
+            Viewport::default(),
+        );
+        page.set_images_shown(true);
+        let sources: Vec<String> = page.image_sources().iter().map(Url::to_string).collect();
+        assert_eq!(sources, ["https://example.com/b.png"]);
     }
 
     /// A cell rectangle's row, column, width and height.

@@ -13,7 +13,7 @@ All paths are relative to the repository root. Run everything from there.
 
 ## Prerequisites
 
-`cargo` (stable, plus the `1.88` toolchain for the MSRV check), `tmux`,
+`cargo` (stable, plus the `1.90` toolchain for the MSRV check), `tmux`,
 `python3`, and `node` with Playwright and its Chromium. All were already in
 the cloud container; nothing had to be installed.
 
@@ -123,7 +123,7 @@ cargo build
 cargo test --workspace
 cargo clippy --workspace --all-targets -- -D warnings
 cargo fmt --all --check
-cargo +1.88 check --workspace --all-targets
+cargo +1.90 check --workspace --all-targets
 ```
 
 Page snapshots are in `tests/pages/snapshots`. After an intended change:

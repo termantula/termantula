@@ -7,6 +7,7 @@ mod browser;
 mod colors;
 mod hints;
 mod history;
+mod images;
 mod menu;
 mod prompt;
 mod search;
@@ -21,6 +22,7 @@ use std::thread;
 
 use engine::{Client, Load, Loaded, Loader, Page, Ticket};
 use ratatui::crossterm::event::{self, Event, KeyEventKind};
+use ratatui_image::picker::Picker;
 
 use browser::{Browser, Command};
 
@@ -34,6 +36,21 @@ pub struct Settings {
     /// with: a URL with `%s` where the query goes, such as
     /// [`engine::DEFAULT_SEARCH_URL`].
     pub search_url: String,
+    /// How images are drawn.
+    pub images: ImageMode,
+}
+
+/// How the viewer draws images.
+#[derive(Debug, Clone, Copy, PartialEq, Eq, Default)]
+pub enum ImageMode {
+    /// With the terminal's graphics protocol (Kitty, Sixel or iTerm2), if
+    /// it has one, or else with coloured half blocks (`▀`).
+    #[default]
+    Auto,
+    /// With coloured half blocks, whatever the terminal.
+    HalfBlocks,
+    /// Not at all: each image is shown as its `alt` text.
+    Off,
 }
 
 /// Something for the event loop to handle.
@@ -42,6 +59,8 @@ enum AppEvent {
     Input(io::Result<Event>),
     /// A page finished loading in the background.
     Loaded(Ticket, Loaded),
+    /// An image was fetched and decoded, or encoded, in the background.
+    Image(images::Done),
 }
 
 /// Shows `page` in a full-screen browser until the user quits. Links the
@@ -58,17 +77,27 @@ pub fn run(
     // waits for whichever comes first.
     let (sender, events) = mpsc::channel();
     let loads = sender.clone();
-    let loader = Loader::new(Arc::new(client), move |ticket, loaded| {
+    let client = Arc::new(client);
+    let loader = Loader::new(Arc::clone(&client), move |ticket, loaded| {
         // Sending fails only once the viewer has quit, when no one wants
         // the page any more.
         let _ = loads.send(AppEvent::Loaded(ticket, loaded));
+    });
+    let images = sender.clone();
+    let workers = images::Workers::new(client, move |done| {
+        let _ = images.send(AppEvent::Image(done));
     });
     // Switch the terminal to "raw mode" (keys arrive one at a time, not a
     // line at a time) and to the alternate screen (a blank screen that
     // disappears on exit, leaving the shell as it was).
     let mut terminal = ratatui::try_init()?;
-    let result = read_input(sender)
-        .and_then(|()| event_loop(&mut terminal, page, &loader, &events, message, settings));
+    // Asking the terminal how it draws images reads its answer from the
+    // keyboard input, so this comes before the input thread starts.
+    let picker = picker(settings.images);
+    let result = read_input(sender).and_then(|()| {
+        let browser = start_browser(&terminal, page, message, settings, picker)?;
+        event_loop(&mut terminal, browser, &loader, &workers, &events)
+    });
     // Put the terminal back the way it was, even if the loop failed.
     let restored = ratatui::try_restore();
     // Report the loop's error first, if there was one.
@@ -95,26 +124,58 @@ fn read_input(sender: mpsc::Sender<AppEvent>) -> io::Result<()> {
     Ok(())
 }
 
-/// Draws the page and handles key presses and finished loads until the
-/// user quits.
-fn event_loop(
-    terminal: &mut ratatui::DefaultTerminal,
+/// How the terminal draws images, for `mode`: `None` if they aren't drawn.
+fn picker(mode: ImageMode) -> Option<Picker> {
+    match mode {
+        ImageMode::Off => None,
+        ImageMode::HalfBlocks => Some(Picker::halfblocks()),
+        // A terminal that doesn't answer gets half blocks.
+        ImageMode::Auto => {
+            Some(Picker::from_query_stdio().unwrap_or_else(|_| Picker::halfblocks()))
+        }
+    }
+}
+
+/// The browser, showing `page` and set up as `settings` asks, for the
+/// terminal's size.
+fn start_browser(
+    terminal: &ratatui::DefaultTerminal,
     page: Page,
-    loader: &Loader,
-    events: &mpsc::Receiver<AppEvent>,
     message: Option<String>,
     settings: Settings,
-) -> io::Result<()> {
+    picker: Option<Picker>,
+) -> io::Result<Browser> {
     let size = terminal.size()?;
-    let mut browser = Browser::new(page, size.width, size.height, settings.background);
+    let mut browser =
+        Browser::with_images(page, size.width, size.height, settings.background, picker);
     browser.set_search_url(settings.search_url);
     if let Some(message) = message {
         browser.set_message(message);
     }
-    save_cookies(loader.client(), &mut browser);
+    Ok(browser)
+}
 
+/// Whether the event loop goes on after an event.
+enum Flow {
+    Continue,
+    Quit,
+}
+
+/// Draws the page and handles key presses, finished loads and images until
+/// the user quits.
+fn event_loop(
+    terminal: &mut ratatui::DefaultTerminal,
+    mut browser: Browser,
+    loader: &Loader,
+    workers: &images::Workers,
+    events: &mpsc::Receiver<AppEvent>,
+) -> io::Result<()> {
+    save_cookies(loader.client(), &mut browser);
     loop {
+        browser.update_images();
         terminal.draw(|frame| browser.draw(frame))?;
+        // Drawing asks for the images on screen to be encoded.
+        workers.start(browser.take_image_jobs());
 
         // Wait for the next key press, resize, finished load and so on.
         let Ok(event) = events.recv() else {
@@ -122,35 +183,56 @@ fn event_loop(
             // happen.
             return Ok(());
         };
-        match event {
-            AppEvent::Input(input) => match input? {
-                // Only react to presses. (Some terminals also report releases.)
-                Event::Key(key) if key.kind == KeyEventKind::Press => {
-                    match browser.handle_key(key) {
-                        Command::Continue => {}
-                        Command::Quit => return Ok(()),
-                        Command::Load(ticket, request) => {
-                            start_load(terminal, loader, ticket, request)?;
-                        }
-                    }
-                    for ticket in browser.take_cancelled() {
-                        loader.cancel(ticket);
-                    }
-                }
-                Event::Resize(width, height) => browser.resize(width, height),
-                _ => {}
-            },
-            AppEvent::Loaded(ticket, loaded) => {
-                match loaded {
-                    Loaded::Page(page) => browser.finished(ticket, Ok(*page)),
-                    Loaded::Failed(error) => browser.finished(ticket, Err(error_message(&error))),
-                    Loaded::Cancelled => {}
-                }
-                // Even a failed or cancelled load can have set cookies.
-                save_cookies(loader.client(), &mut browser);
+        if let Flow::Quit = handle(event, terminal, &mut browser, loader)? {
+            return Ok(());
+        }
+        // Then everything else that has arrived (such as a page's images,
+        // which often come together), before drawing again.
+        while let Ok(event) = events.try_recv() {
+            if let Flow::Quit = handle(event, terminal, &mut browser, loader)? {
+                return Ok(());
             }
         }
     }
+}
+
+/// Handles one event.
+fn handle(
+    event: AppEvent,
+    terminal: &ratatui::DefaultTerminal,
+    browser: &mut Browser,
+    loader: &Loader,
+) -> io::Result<Flow> {
+    match event {
+        AppEvent::Input(input) => match input? {
+            // Only react to presses. (Some terminals also report releases.)
+            Event::Key(key) if key.kind == KeyEventKind::Press => {
+                match browser.handle_key(key) {
+                    Command::Continue => {}
+                    Command::Quit => return Ok(Flow::Quit),
+                    Command::Load(ticket, request) => {
+                        start_load(terminal, loader, ticket, request)?;
+                    }
+                }
+                for ticket in browser.take_cancelled() {
+                    loader.cancel(ticket);
+                }
+            }
+            Event::Resize(width, height) => browser.resize(width, height),
+            _ => {}
+        },
+        AppEvent::Loaded(ticket, loaded) => {
+            match loaded {
+                Loaded::Page(page) => browser.finished(ticket, Ok(*page)),
+                Loaded::Failed(error) => browser.finished(ticket, Err(error_message(&error))),
+                Loaded::Cancelled => {}
+            }
+            // Even a failed or cancelled load can have set cookies.
+            save_cookies(loader.client(), browser);
+        }
+        AppEvent::Image(done) => browser.image_done(done),
+    }
+    Ok(Flow::Continue)
 }
 
 /// Starts loading what `request` asks for, styled for the terminal's size.

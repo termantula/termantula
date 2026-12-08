@@ -13,7 +13,7 @@ what is supported.
 
 ## Building
 
-You need a stable Rust toolchain (1.88 or newer).
+You need a stable Rust toolchain (1.90 or newer).
 
 ```sh
 cargo build
@@ -33,6 +33,11 @@ In the viewer, pages are shown in their own colours, made readable on the
 terminal's background (assumed dark, unless `COLORFGBG` says otherwise or
 `--light-background` is given), with bold, italic, underline and
 strikethrough.
+
+Images are drawn with your terminal's graphics protocol (Kitty, Sixel or
+iTerm2) if it has one, or with coloured half blocks if not. They load in the
+background, so the page is there at once. `--images blocks` always uses
+half blocks, and `--images off` shows each image's description instead.
 
 The viewer keeps cookies, so logins last between runs. Cookies with an
 expiry date are saved in `$XDG_DATA_HOME/termantula/cookies.json`

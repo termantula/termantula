@@ -525,10 +525,12 @@ impl Builder<'_> {
             .attribute("src")
             .map(str::trim)
             .filter(|src| !src.is_empty());
-        let image = src.filter(|_| self.images.shown).map(|src| ImageBox {
-            src: src.to_string(),
-            size: image_size(&style, self.images.sizes.get(src).copied()),
-        });
+        let image = src
+            .filter(|src| self.images.shown && !self.images.failed.contains(*src))
+            .map(|src| ImageBox {
+                src: src.to_string(),
+                size: image_size(&style, self.images.sizes.get(src).copied()),
+            });
         let floats = style.float != Float::None;
         if let Some(image) = image.clone()
             && let Some((width, height)) = image.size
