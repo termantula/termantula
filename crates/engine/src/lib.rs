@@ -14,8 +14,8 @@ use style::{StyleSource, Styles, Stylesheet};
 
 pub use dom::{ButtonKind, Control, NodeId};
 pub use form::{Submission, SubmitError};
-pub use net::Post;
-pub use net::address_from_input;
+pub use net::{Client, Post};
+pub use net::{address_from_input, default_cookie_file};
 pub use style::Viewport;
 use url::Url;
 
@@ -57,33 +57,43 @@ pub struct Page {
     viewport: Viewport,
 }
 
-/// Loads the page at `address` (a URL or a local file path), with its
-/// linked stylesheets, and styles it for `viewport`.
+/// Loads the page at `address` (a URL or a local file path) with `client`,
+/// with its linked stylesheets, and styles it for `viewport`.
 ///
 /// Fails only if the page itself cannot be fetched. A stylesheet that cannot
 /// be loaded is skipped, as browsers do, and noted in [`Page::warnings`].
-pub fn load(address: &str, viewport: Viewport) -> Result<Page, FetchError> {
-    let fetched = net::fetch(address)?;
-    Ok(Page::new(
-        &fetched.body,
-        fetched.url,
-        viewport,
-        fetch_stylesheet,
-    ))
+pub fn load(client: &Client, address: &str, viewport: Viewport) -> Result<Page, FetchError> {
+    let fetched = client.fetch(address)?;
+    Ok(finish_loading(client, fetched, viewport))
 }
 
-/// Sends a form, as worked out by [`Page::submit`], and loads the page
-/// the server answers with, styled for `viewport`.
-pub fn load_submission(submission: &Submission, viewport: Viewport) -> Result<Page, FetchError> {
+/// Sends a form, as worked out by [`Page::submit`], with `client`, and
+/// loads the page the server answers with, styled for `viewport`.
+pub fn load_submission(
+    client: &Client,
+    submission: &Submission,
+    viewport: Viewport,
+) -> Result<Page, FetchError> {
     match &submission.post {
-        None => load(submission.url.as_str(), viewport),
+        None => load(client, submission.url.as_str(), viewport),
         Some(post) => {
-            let fetched = net::post(&submission.url, post)?;
-            let mut page = Page::new(&fetched.body, fetched.url, viewport, fetch_stylesheet);
+            let fetched = client.post(&submission.url, post)?;
+            let mut page = finish_loading(client, fetched, viewport);
             page.posted = true;
             Ok(page)
         }
     }
+}
+
+/// Makes a page from a fetched document, loading its stylesheets with
+/// `client`.
+fn finish_loading(client: &Client, fetched: net::Document, viewport: Viewport) -> Page {
+    Page::new(&fetched.body, fetched.url, viewport, |url| {
+        client
+            .fetch(url.as_str())
+            .map(|stylesheet| stylesheet.body)
+            .map_err(|error| error_chain(&error))
+    })
 }
 
 impl Page {
@@ -228,14 +238,6 @@ impl Page {
     /// to draw, with its links and `#id` targets.
     pub fn paint(&self, columns: usize) -> DisplayList {
         paint::paint(&self.layout(columns), &self.document, &self.url)
-    }
-}
-
-/// Fetches a linked stylesheet's text.
-fn fetch_stylesheet(url: &Url) -> Result<String, String> {
-    match net::fetch(url.as_str()) {
-        Ok(fetched) => Ok(fetched.body),
-        Err(error) => Err(error_chain(&error)),
     }
 }
 

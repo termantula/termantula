@@ -6,7 +6,7 @@ use std::net::TcpListener;
 use std::path::PathBuf;
 use std::thread;
 
-use termantula_net::{FetchError, Post, fetch, post};
+use termantula_net::{Client, FetchError, Post, fetch};
 
 /// A file in this crate's `tests/data` folder.
 fn data_file(name: &str) -> PathBuf {
@@ -220,7 +220,8 @@ fn typed_addresses_are_made_into_urls() {
 }
 
 /// Starts a server that answers each of `requests` requests with what it
-/// was sent: `METHOD /path`, the Content-Type and the body, one per line.
+/// was sent: `METHOD /path`, the Content-Type and the body, one per line,
+/// then `Cookie: ...` if cookies were sent.
 /// A POST to `/redirect` is answered with a 303 redirect to `/after`.
 fn serve_echo(requests: usize) -> String {
     let listener = TcpListener::bind("127.0.0.1:0").expect("bind test server");
@@ -231,7 +232,7 @@ fn serve_echo(requests: usize) -> String {
             let mut reader = BufReader::new(&stream);
             let mut request_line = String::new();
             reader.read_line(&mut request_line).expect("read request");
-            let (mut length, mut content_type) = (0, String::new());
+            let (mut length, mut content_type, mut cookie) = (0, String::new(), None);
             let mut line = String::new();
             while reader.read_line(&mut line).expect("read header") > 2 {
                 if let Some((name, value)) = line.trim_end().split_once(": ") {
@@ -239,6 +240,8 @@ fn serve_echo(requests: usize) -> String {
                         length = value.parse().unwrap_or(0);
                     } else if name.eq_ignore_ascii_case("content-type") {
                         content_type = value.to_string();
+                    } else if name.eq_ignore_ascii_case("cookie") {
+                        cookie = Some(value.to_string());
                     }
                 }
                 line.clear();
@@ -252,10 +255,13 @@ fn serve_echo(requests: usize) -> String {
             let reply = if method == "POST" && path == "/redirect" {
                 response(303, "Location: /after\r\n", b"")
             } else {
-                let echo = format!(
+                let mut echo = format!(
                     "{method} {path}\n{content_type}\n{}",
                     String::from_utf8_lossy(&body)
                 );
+                if let Some(cookie) = cookie {
+                    echo.push_str(&format!("\nCookie: {cookie}"));
+                }
                 response(200, "", echo.as_bytes())
             };
             stream.write_all(&reply).expect("write response");
@@ -268,14 +274,16 @@ fn serve_echo(requests: usize) -> String {
 fn posts_a_body() {
     let base = serve_echo(1);
     let url = url::Url::parse(&format!("{base}/search#results")).expect("URL");
-    let document = post(
-        &url,
-        &Post {
-            body: b"q=spiders&n=8".to_vec(),
-            content_type: "application/x-www-form-urlencoded".to_string(),
-        },
-    )
-    .expect("post");
+    let document = Client::new()
+        .expect("client")
+        .post(
+            &url,
+            &Post {
+                body: b"q=spiders&n=8".to_vec(),
+                content_type: "application/x-www-form-urlencoded".to_string(),
+            },
+        )
+        .expect("post");
     assert_eq!(
         document.body,
         "POST /search\napplication/x-www-form-urlencoded\nq=spiders&n=8"
@@ -287,18 +295,41 @@ fn posts_a_body() {
 fn a_redirect_after_a_post_is_fetched_with_get() {
     let base = serve_echo(2);
     let url = url::Url::parse(&format!("{base}/redirect")).expect("URL");
-    let document = post(
-        &url,
-        &Post {
-            body: b"a=1".to_vec(),
-            content_type: "application/x-www-form-urlencoded".to_string(),
-        },
-    )
-    .expect("post");
+    let document = Client::new()
+        .expect("client")
+        .post(
+            &url,
+            &Post {
+                body: b"a=1".to_vec(),
+                content_type: "application/x-www-form-urlencoded".to_string(),
+            },
+        )
+        .expect("post");
     assert!(
         document.body.starts_with("GET /after\n"),
         "{}",
         document.body
     );
     assert_eq!(document.url.path(), "/after");
+}
+
+#[test]
+fn a_client_sends_back_the_cookies_it_was_given() {
+    let login = serve(
+        vec![(
+            "/login",
+            response(200, "Set-Cookie: session=abc; Path=/\r\n", b"welcome"),
+        )],
+        1,
+    );
+    // Another server on the same host: cookies are per host, not per port.
+    let echo = serve_echo(2);
+    let client = Client::new().expect("client");
+    client.fetch(&format!("{login}/login")).expect("login");
+    let body = client.fetch(&format!("{echo}/page")).expect("echo").body;
+    assert!(body.contains("Cookie: session=abc"), "{body}");
+
+    // A client of its own has no cookies.
+    let body = fetch(&format!("{echo}/page")).expect("echo").body;
+    assert!(!body.contains("Cookie"), "{body}");
 }

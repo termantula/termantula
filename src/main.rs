@@ -53,21 +53,34 @@ fn main() -> anyhow::Result<()> {
     // Like a browser's address bar, accept `example.com` for
     // `https://example.com`.
     let address = engine::address_from_input(&args.address);
-    let page =
-        engine::load(&address, viewport).with_context(|| format!("could not load {address}"))?;
 
     // Open the full-screen viewer, unless asked for a dump, or the output is
     // going to a file or another program (`termantula <url> | less`): then
     // print the text.
     let dumping = args.dump || args.dump_dom || args.dump_styles || args.dump_layout;
     if !dumping && std::io::stdout().is_terminal() {
+        // The viewer keeps cookies between runs, so you stay logged in.
+        let (client, warning) = match engine::default_cookie_file() {
+            Some(file) => engine::Client::with_cookie_file(file)?,
+            None => (
+                engine::Client::new()?,
+                Some("cookies will not be kept: no folder for them (set HOME)".to_string()),
+            ),
+        };
+        let page = engine::load(&client, &address, viewport)
+            .with_context(|| format!("could not load {address}"))?;
         let background = if args.light_background {
             tui::Background::Light
         } else {
             tui::Background::from_environment()
         };
-        return tui::run(page, background).context("terminal error");
+        return tui::run(page, client, warning, background).context("terminal error");
     }
+
+    // A dump keeps cookies only while the page loads.
+    let client = engine::Client::new()?;
+    let page = engine::load(&client, &address, viewport)
+        .with_context(|| format!("could not load {address}"))?;
 
     for warning in &page.warnings {
         eprintln!("warning: {warning}");

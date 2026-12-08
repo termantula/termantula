@@ -17,20 +17,27 @@ pub use colors::Background;
 use std::error::Error;
 use std::io;
 
-use engine::Page;
+use engine::{Client, Page};
 use ratatui::crossterm::event::{self, Event, KeyEventKind};
 
 use browser::{Action, Browser};
 
 /// Shows `page` in a full-screen browser until the user quits. Links the
-/// user follows are loaded and shown in the same view. Page colours are
-/// adjusted to be readable on `background`, the terminal's.
-pub fn run(page: Page, background: Background) -> io::Result<()> {
+/// user follows are loaded with `client`, which saves its cookies after
+/// each page, and shown in the same view. `message`, if any, is shown in
+/// the status bar to start with. Page colours are adjusted to be readable
+/// on `background`, the terminal's.
+pub fn run(
+    page: Page,
+    client: Client,
+    message: Option<String>,
+    background: Background,
+) -> io::Result<()> {
     // Switch the terminal to "raw mode" (keys arrive one at a time, not a
     // line at a time) and to the alternate screen (a blank screen that
     // disappears on exit, leaving the shell as it was).
     let mut terminal = ratatui::try_init()?;
-    let result = event_loop(&mut terminal, page, background);
+    let result = event_loop(&mut terminal, page, &client, message, background);
     // Put the terminal back the way it was, even if the loop failed.
     let restored = ratatui::try_restore();
     // Report the loop's error first, if there was one.
@@ -41,10 +48,16 @@ pub fn run(page: Page, background: Background) -> io::Result<()> {
 fn event_loop(
     terminal: &mut ratatui::DefaultTerminal,
     page: Page,
+    client: &Client,
+    message: Option<String>,
     background: Background,
 ) -> io::Result<()> {
     let size = terminal.size()?;
     let mut browser = Browser::new(page, size.width, size.height, background);
+    if let Some(message) = message {
+        browser.set_message(message);
+    }
+    save_cookies(client, &mut browser);
 
     loop {
         terminal.draw(|frame| browser.draw(frame))?;
@@ -70,23 +83,34 @@ fn event_loop(
                     );
                     let loaded = match (&request.post, url::Url::parse(address)) {
                         (Some(post), Ok(url)) => engine::load_submission(
+                            client,
                             &engine::Submission {
                                 url,
                                 post: Some(post.clone()),
                             },
                             viewport,
                         ),
-                        _ => engine::load(address, viewport),
+                        _ => engine::load(client, address, viewport),
                     };
                     match loaded {
                         Ok(page) => browser.loaded(request.kind, page),
                         Err(error) => browser.set_message(error_message(&error)),
                     }
+                    // Even a failed load can have set cookies, on a redirect.
+                    save_cookies(client, &mut browser);
                 }
             },
             Event::Resize(width, height) => browser.resize(width, height),
             _ => {}
         }
+    }
+}
+
+/// Saves the cookies servers have set, so they are there next time.
+/// If that fails, says so in the status bar.
+fn save_cookies(client: &Client, browser: &mut Browser) {
+    if let Err(error) = client.save_cookies() {
+        browser.set_message(format!("could not save cookies: {error}"));
     }
 }
 
@@ -110,14 +134,15 @@ mod tests {
 
     #[test]
     fn errors_are_explained_on_one_line() {
+        let client = Client::new().expect("client");
         let url = Url::parse("mailto:someone@example.com").expect("valid URL");
-        let error = engine::load(url.as_str(), engine::Viewport::default())
+        let error = engine::load(&client, url.as_str(), engine::Viewport::default())
             .expect_err("mailto: cannot be loaded");
         assert_eq!(error_message(&error), "unsupported URL scheme `mailto:`");
 
         let url = Url::parse("file:///no/such/file.html").expect("valid URL");
-        let error =
-            engine::load(url.as_str(), engine::Viewport::default()).expect_err("missing file");
+        let error = engine::load(&client, url.as_str(), engine::Viewport::default())
+            .expect_err("missing file");
         let message = error_message(&error);
         assert!(
             message.starts_with("could not read /no/such/file.html: "),

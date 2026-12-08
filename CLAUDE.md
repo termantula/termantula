@@ -40,6 +40,7 @@ Rust (stable, 2024 edition) throughout. Use existing crates for solved problems 
 | Area | Choice | Notes |
 | --- | --- | --- |
 | HTTP + TLS | `reqwest` (with `rustls`) | Start with the blocking client; move to async later if needed |
+| Cookies | `reqwest` `cookies` feature + `cookie_store` | Persisted as JSON in the user data folder |
 | URLs | `url` | Resolving relative links |
 | HTML parsing | `html5ever` | Spec-compliant, handles broken markup |
 | CSS parsing | `cssparser` | Low-level tokenizer from Servo; we write the cascade |

@@ -33,6 +33,13 @@ terminal's background (assumed dark, unless `COLORFGBG` says otherwise or
 `--light-background` is given), with bold, italic, underline and
 strikethrough.
 
+The viewer keeps cookies, so logins last between runs. Cookies with an
+expiry date are saved in `$XDG_DATA_HOME/termantula/cookies.json`
+(`~/.local/share/termantula/cookies.json` if `XDG_DATA_HOME` is not set),
+which only you can read; cookies that end when the browser closes are not
+saved. Delete the file to forget them all. `--dump` keeps cookies only while
+it loads the page, and never reads or writes the file.
+
 In the viewer:
 
 | Keys | Action |

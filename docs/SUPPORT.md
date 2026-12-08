@@ -137,6 +137,13 @@ The viewport is the terminal size in CSS pixels: 8 per column and 16 per row, so
 | `vertical-align` | partial | Used by table cells: `top`, `middle` and `bottom` place the content in its row, in whole lines (rounded towards the top). `baseline` (the initial value) is the top, since every line in a terminal is the same height. `sub`, `super`, `text-top`, `text-bottom` and lengths are accepted and act as `baseline`; inline content is never moved. |
 | Everything else | ignored | |
 
+## Networking
+
+| Feature | Status | Notes |
+| --- | --- | --- |
+| `http:`, `https:`, `file:` | supported | Redirects are followed (up to 10). A web page can't load local files. A page is decoded by the `charset` in its `Content-Type`, else as UTF-8. |
+| Cookies | supported | Set by `Set-Cookie` headers and sent back with each request (page, stylesheets, forms) as RFC 6265 says: by domain and path, `Secure` only over HTTPS, `Expires` and `Max-Age`. Cookies with an expiry date are kept between runs of the viewer in `cookies.json` in `$XDG_DATA_HOME/termantula` (or `~/.local/share/termantula`), readable only by you; a file that can't be read is moved aside to `cookies.json.broken`. Cookies for a whole top-level domain (`Domain=com`) are refused, but other public suffixes (`co.uk`, `github.io`) are not checked, as no public suffix list is used. `SameSite` is not used: a form on one site that sends to another gets that site's cookies, which browsers hold back for `SameSite=Lax` and `Strict` cookies when the form uses POST. `--dump` keeps cookies only while loading the page. `document.cookie` comes with JavaScript. |
+
 ## Roadmap
 
 Planned changes to how something already listed above works.
