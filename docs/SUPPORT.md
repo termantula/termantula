@@ -10,8 +10,11 @@ built-in stylesheet (`crates/style/src/ua.css`) and the page's own. So a
 page's CSS can change the "Element" rows below. Blank lines, indents and
 heading underlines are still decided by tag name, until margins and padding
 are supported. `termantula --dump-styles <page>` shows every element's
-computed style, and `--dump-layout` the CSS box tree that will replace
-the text renderer (block, inline and anonymous boxes; not positioned yet).
+computed style, and `--dump-layout` the new layout that will replace the
+text renderer: the CSS box tree laid out in pixels (8 per column, 16 per
+line), with margins, padding, `width`, `max-width` and `text-align`
+applied and vertical margins collapsing. Elements nested more than 512
+deep are flattened into text.
 
 ## HTML elements
 
@@ -125,7 +128,7 @@ The viewport is the terminal size in CSS pixels: 8 per column and 16 per row, so
 | `font-weight` | supported | `normal`, `bold`, `bolder`, `lighter` (relative to the parent, per CSS Fonts 4), 1–1000. 600 and over is drawn bold; there are no lighter weights in a terminal. |
 | `font-style` | supported | `oblique` is treated as `italic`. Drawn in italics, where the terminal can. |
 | `text-decoration-line`, `text-decoration` | partial | `underline` and `line-through` are drawn, through the text of descendants too. `overline` is computed but cannot be drawn in a terminal. Line style, colour and thickness are ignored. |
-| `margin`, `margin-top`/`-right`/`-bottom`/`-left` | computed | Lengths (`px`, `em` and `rem` as 16px, `ch` and `ex` as 8px, `in`, `cm`, `mm`, `pt`, `pc`), percentages and `auto`. Not yet `vw`/`vh`, `calc()`, or logical properties (`margin-inline`, `margin-block`). Not used by the text renderer; the box tree's layout will. |
+| `margin`, `margin-top`/`-right`/`-bottom`/`-left` | computed | Lengths (`px`, `em` and `rem` as 16px, `ch` and `ex` as 8px, `in`, `cm`, `mm`, `pt`, `pc`), percentages and `auto`. Not yet `vw`/`vh`, `calc()`, or logical properties (`margin-inline`, `margin-block`). Used by `--dump-layout`; the viewer and `--dump` switch to it next. |
 | `padding`, `padding-top`/`-right`/`-bottom`/`-left` | computed | As for `margin`, but not negative or `auto`. |
 | `width`, `max-width` | computed | `auto`/`none`, lengths and percentages. `min-width`, `height` and `box-sizing` are ignored. |
 | `text-align` | computed | `left`/`start`, `right`/`end`, `center`, `justify`. |

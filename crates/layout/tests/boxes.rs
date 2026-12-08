@@ -171,3 +171,26 @@ fn anonymous_boxes_inherit_what_inherits() {
 fn an_empty_document_still_has_html_and_body() {
     assert_eq!(boxes(""), "");
 }
+
+#[test]
+fn very_deep_nesting_is_flattened() {
+    let depth = 20_000;
+    let html = format!(
+        "{}deep <b>text</b>{}",
+        "<div>".repeat(depth),
+        "</div>".repeat(depth)
+    );
+    let document = Document::parse(&html);
+    let styles = compute_styles(&document, &[], &Viewport::default());
+    let tree = build_box_tree(&document, &styles);
+    // Walk down: the tree stops getting deeper at the cap.
+    let mut depth_reached = 0;
+    let mut current = tree.root();
+    while let Some(id) = current {
+        depth_reached += 1;
+        current = tree.get(id).children.first().copied();
+    }
+    assert!(depth_reached < 600, "{depth_reached}");
+    let dump = tree.dump(&document);
+    assert!(dump.contains("text \"deep \"") && dump.contains("text \"text\""));
+}

@@ -7,10 +7,12 @@
 //! CSS box tree, which will be laid out in CSS pixels.
 
 mod boxes;
+mod flow;
 mod text;
 mod wrap;
 
 pub use boxes::{BoxId, BoxKind, BoxTree, LayoutBox, build_box_tree};
+pub use flow::{CELL_WIDTH, LINE_HEIGHT, LineBox, PageLayout, Rect, TextRun, layout, layout_page};
 pub use text::{Link, Span, StyledSpan, TextPage, TextStyle, document_base_url, render_text};
 pub use wrap::{display_width, wrap};
 

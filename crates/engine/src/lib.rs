@@ -16,9 +16,9 @@ use url::Url;
 /// How wide one terminal cell is, in CSS pixels. Pages are laid out in
 /// CSS pixels, and `@media (min-width: ...)` is tested in them, so a
 /// terminal 80 columns wide is a 640 pixel viewport.
-pub const CELL_WIDTH: f32 = 8.0;
-/// How tall one terminal cell is, in CSS pixels.
-pub const CELL_HEIGHT: f32 = 16.0;
+pub const CELL_WIDTH: f32 = layout::CELL_WIDTH;
+/// How tall one terminal cell is, in CSS pixels: one line of text.
+pub const CELL_HEIGHT: f32 = layout::LINE_HEIGHT;
 
 /// The viewport for a terminal area of `columns` × `rows` cells.
 pub fn viewport_for_cells(columns: usize, rows: usize) -> Viewport {
@@ -134,9 +134,10 @@ impl Page {
         }
     }
 
-    /// The page's CSS box tree, as shown by `termantula --dump-layout`.
-    pub fn box_tree(&self) -> layout::BoxTree {
-        layout::build_box_tree(&self.document, &self.styles)
+    /// The page laid out `columns` character cells wide, as shown by
+    /// `termantula --dump-layout`.
+    pub fn layout(&self, columns: usize) -> layout::PageLayout {
+        layout::layout_page(&self.document, &self.styles, columns as f32 * CELL_WIDTH)
     }
 
     /// Renders the page as text wrapped to `width` columns.

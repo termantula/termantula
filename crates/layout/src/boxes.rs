@@ -15,6 +15,12 @@
 use std::fmt::Write;
 
 use dom::{Document, Element, NodeData, NodeId};
+
+/// How deeply elements may nest before the ones inside are flattened into
+/// plain text. Layout works through the tree recursively, so a page nesting
+/// thousands of elements could otherwise run out of stack. Chrome caps the
+/// depth of its tree at 512 too.
+const MAX_DEPTH: usize = 512;
 use style::{ComputedStyle, Display, Styles, WhiteSpace};
 
 /// The address of a box in a [`BoxTree`].
@@ -135,7 +141,7 @@ impl BoxTree {
     }
 
     /// One box as a line of text, like `block <p#intro>`.
-    fn describe(&self, layout_box: &LayoutBox, document: &Document) -> String {
+    pub(crate) fn describe(&self, layout_box: &LayoutBox, document: &Document) -> String {
         let element = layout_box
             .node
             .and_then(|node| document.node(node).as_element())
@@ -182,6 +188,7 @@ pub fn build_box_tree(document: &Document, styles: &Styles) -> BoxTree {
         boxes: Vec::new(),
         links: Vec::new(),
         lists: Vec::new(),
+        depth: 0,
     };
     // The root element is the document's first element child.
     let root_element = document
@@ -215,6 +222,8 @@ struct Builder<'a> {
     links: Vec<String>,
     /// The lists we are inside, innermost last.
     lists: Vec<List>,
+    /// How many elements deep we are.
+    depth: usize,
 }
 
 impl Builder<'_> {
@@ -240,6 +249,47 @@ impl Builder<'_> {
     /// shown, usually one, and for `display: contents` those of its
     /// children.
     fn element(&mut self, id: NodeId) -> Vec<BoxId> {
+        self.depth += 1;
+        let boxes = if self.depth > MAX_DEPTH {
+            self.flattened(id)
+        } else {
+            self.element_boxes(id)
+        };
+        self.depth -= 1;
+        boxes
+    }
+
+    /// The text inside an element nested too deeply, as text boxes, found
+    /// without recursion. Hidden elements are still left out.
+    fn flattened(&mut self, id: NodeId) -> Vec<BoxId> {
+        let mut boxes = Vec::new();
+        let mut stack = vec![id];
+        while let Some(node) = stack.pop() {
+            match self.document.node(node).data() {
+                NodeData::Text(text) => {
+                    let parent = self.document.node(node).parent();
+                    if let Some(style) = parent.and_then(|parent| self.styles.get(parent)) {
+                        let style = *style;
+                        boxes.push(self.new_box(BoxKind::Text(text.clone()), Some(node), style));
+                    }
+                }
+                NodeData::Element(_) => {
+                    let shown = self
+                        .styles
+                        .get(node)
+                        .is_some_and(|style| style.display != Display::None);
+                    if shown {
+                        stack.extend(self.document.node(node).children().iter().rev());
+                    }
+                }
+                _ => {}
+            }
+        }
+        boxes
+    }
+
+    /// The boxes for an element that is not nested too deeply.
+    fn element_boxes(&mut self, id: NodeId) -> Vec<BoxId> {
         let Some(element) = self.document.node(id).as_element() else {
             return Vec::new();
         };

@@ -16,6 +16,7 @@ use style::{ComputedStyle, Display, Rgba, Styles, WhiteSpace};
 use url::Url;
 
 use crate::boxes::{is_block_level, not_rendered_yet};
+use crate::flow::{expand_tabs, keeps_spaces, text_style};
 use crate::wrap::{display_width, wrap_ranges};
 
 /// How many columns a `<blockquote>` or `<dd>` is indented by.
@@ -906,58 +907,6 @@ impl<'a> Renderer<'a> {
         self.lines.push(line);
         (self.lines.len() - 1, prefix_width)
     }
-}
-
-/// The text style of an element with computed style `style`, whose parent's
-/// text is in `parent`.
-fn text_style(style: &ComputedStyle, parent: &TextStyle) -> TextStyle {
-    let visible = |color: Rgba| color.alpha > 0;
-    // A background is drawn behind an inline element's text, and the text
-    // of the inline elements in it. Block backgrounds need the box tree.
-    let background = if is_block_level(style.display) || style.display == Display::TableCell {
-        None
-    } else {
-        Some(style.background_color)
-            .filter(|color| visible(*color))
-            .or(parent.background)
-    };
-    let line = style.text_decoration_line;
-    TextStyle {
-        color: style.color,
-        background,
-        bold: style.font_weight >= 600,
-        italic: style.font_style == style::FontStyle::Italic,
-        // Lines go through the text of every descendant too.
-        // See https://www.w3.org/TR/css-text-decor-3/#line-decoration
-        underline: parent.underline || line.underline,
-        line_through: parent.line_through || line.line_through,
-    }
-}
-
-/// Replaces tabs with spaces, to the next multiple of 8 columns.
-fn expand_tabs(line: &str) -> String {
-    let mut out = String::new();
-    let mut column = 0;
-    for ch in line.chars() {
-        if ch == '\t' {
-            let spaces = 8 - column % 8;
-            out.push_str(&" ".repeat(spaces));
-            column += spaces;
-        } else {
-            out.push(ch);
-            column += display_width(ch.encode_utf8(&mut [0; 4]));
-        }
-    }
-    out
-}
-
-/// Whether `white-space` keeps spaces as they are (rather than collapsing
-/// them).
-fn keeps_spaces(white_space: WhiteSpace) -> bool {
-    matches!(
-        white_space,
-        WhiteSpace::Pre | WhiteSpace::PreWrap | WhiteSpace::BreakSpaces
-    )
 }
 
 /// Whether a block element has blank lines around it (in CSS terms, a

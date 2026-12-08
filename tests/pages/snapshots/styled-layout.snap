@@ -3,51 +3,24 @@ source: tests/pages.rs
 expression: layout
 input_file: tests/pages/styled.html
 ---
-block <html>
-  block <body>
-    block <nav>
-      inline <a> link 1 "/"
-        generated "[1]"
-        text "Home"
-      text " "
-      inline <a> link 2 "/about"
-        generated "[2]"
-        text "About"
-    block <h1>
-      text "Styled "
-      inline <em>
-        text "page"
-    block <p>
-      text "An intro that the "
-      inline <code>
-        text "!important"
-      text " rule keeps upright."
-    block <p>
-      text "This one is italic, with "
-      inline <strong>
-        text "bold"
-      text " and "
-      inline <a> link 3 "#x"
-        generated "[3]"
-        text "a link"
-      text "."
-    block <p#warning>
-      text "The style attribute wins over the id."
-    block <div>
-      text "Danger, "
-      inline <span>
-        text "inherited"
-      text "."
-    block <div>
-      text "A "
-      inline <a> link 4 "/green"
-        generated "[4]"
-        text "themed link"
-      text "."
-    block <ul>
-      block <li> marker "* "
-        text "One"
-      block <li> marker "* "
-        text "Two "
-        inline <b>
-          text "bolder"
+block <html> at 0,0 size 640x240
+  block <body> at 0,0 size 640x240
+    block <nav> at 0,0 size 640x16
+      line at y 0: "[1]Home [2]About"
+    block <h1> at 0,32 size 640x16
+      line at y 32: "Styled page"
+    block <p> at 0,64 size 640x16
+      line at y 64: "An intro that the !important rule keeps upright."
+    block <p> at 0,96 size 640x16
+      line at y 96: "This one is italic, with bold and [3]a link."
+    block <p#warning> at 0,128 size 640x16
+      line at y 128: "The style attribute wins over the id."
+    block <div> at 0,160 size 640x16
+      line at y 160: "Danger, inherited."
+    block <div> at 0,176 size 640x16
+      line at y 176: "A [4]themed link."
+    block <ul> at 0,208 size 640x32
+      block <li> marker "* " at 40,208 size 600x16
+        line at y 208: "   * One"
+      block <li> marker "* " at 40,224 size 600x16
+        line at y 224: "   * Two bolder"

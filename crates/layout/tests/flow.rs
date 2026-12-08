@@ -1,0 +1,319 @@
+//! Tests for normal flow layout: block widths and positions, margin
+//! collapsing, lines of text, alignment and list markers.
+
+use dom::{Document, NodeId};
+use style::{StyleSource, Stylesheet, Viewport, compute_styles, style_sources};
+use termantula_layout::{BoxId, PageLayout, Rect, layout_page};
+
+/// `html` laid out 640 pixels (80 columns) wide.
+fn lay_out(html: &str) -> (Document, PageLayout) {
+    lay_out_at(html, 640.0)
+}
+
+fn lay_out_at(html: &str, width: f32) -> (Document, PageLayout) {
+    let document = Document::parse(html);
+    let sheets: Vec<Stylesheet> = style_sources(&document)
+        .into_iter()
+        .filter_map(|source| match source {
+            StyleSource::Inline { css, media } => Some(Stylesheet::parse_for_media(&css, &media)),
+            StyleSource::Link { .. } => None,
+        })
+        .collect();
+    let styles = compute_styles(&document, &sheets, &Viewport::default());
+    let layout = layout_page(&document, &styles, width);
+    (document, layout)
+}
+
+/// The box made for the element with this `id` attribute.
+fn box_of(document: &Document, layout: &PageLayout, id: &str) -> BoxId {
+    let node = find(document, id);
+    let mut stack: Vec<BoxId> = layout.tree.root().into_iter().collect();
+    while let Some(box_id) = stack.pop() {
+        if layout.tree.get(box_id).node == Some(node) {
+            return box_id;
+        }
+        stack.extend(layout.tree.get(box_id).children.iter().copied());
+    }
+    panic!("no box for #{id}")
+}
+
+fn find(document: &Document, wanted: &str) -> NodeId {
+    let mut stack = vec![document.root()];
+    while let Some(id) = stack.pop() {
+        let node = document.node(id);
+        if node
+            .as_element()
+            .is_some_and(|element| element.attribute("id") == Some(wanted))
+        {
+            return id;
+        }
+        stack.extend(node.children().iter().rev());
+    }
+    panic!("no element #{wanted}");
+}
+
+/// The rectangle of the element with this `id`, as (x, y, width, height).
+fn rect(html: &str, id: &str) -> (f32, f32, f32, f32) {
+    let (document, layout) = lay_out(html);
+    let Rect {
+        x,
+        y,
+        width,
+        height,
+    } = layout
+        .rect(box_of(&document, &layout, id))
+        .unwrap_or_else(|| panic!("#{id} was not placed"));
+    (x, y, width, height)
+}
+
+/// The page's lines, as text from the left edge, with their y positions.
+fn lines(html: &str) -> Vec<(f32, String)> {
+    lines_at(html, 640.0)
+}
+
+fn lines_at(html: &str, width: f32) -> Vec<(f32, String)> {
+    let (_, layout) = lay_out_at(html, width);
+    layout
+        .lines
+        .iter()
+        .map(|line| {
+            let mut text = String::new();
+            for run in &line.runs {
+                let column = (run.x / 8.0) as usize;
+                while text.chars().count() < column {
+                    text.push(' ');
+                }
+                text.push_str(&run.text);
+            }
+            (line.rect.y, text.trim_end().to_string())
+        })
+        .collect()
+}
+
+#[test]
+fn blocks_fill_the_width_and_stack() {
+    let html = "<div id=a>one</div><div id=b>two<br>lines</div>";
+    assert_eq!(rect(html, "a"), (0.0, 0.0, 640.0, 16.0));
+    assert_eq!(rect(html, "b"), (0.0, 16.0, 640.0, 32.0));
+}
+
+#[test]
+fn margins_and_padding_take_room() {
+    let html = "<div id=a style='margin: 16px 80px; padding: 16px 8px'>text</div>";
+    assert_eq!(rect(html, "a"), (80.0, 16.0, 480.0, 48.0));
+    assert_eq!(lines(html), [(32.0, format!("{}text", " ".repeat(11)))]);
+}
+
+#[test]
+fn widths_and_auto_margins() {
+    assert_eq!(
+        rect(
+            "<div id=a style='width: 320px; margin: 0 auto'>x</div>",
+            "a"
+        ),
+        (160.0, 0.0, 320.0, 16.0),
+        "auto margins centre the box"
+    );
+    assert_eq!(
+        rect(
+            "<div id=a style='width: 50%; margin-left: auto'>x</div>",
+            "a"
+        ),
+        (320.0, 0.0, 320.0, 16.0)
+    );
+    assert_eq!(
+        rect(
+            "<div id=a style='width: 100px; margin-left: 10px; margin-right: 10px'>x</div>",
+            "a"
+        ),
+        (10.0, 0.0, 100.0, 16.0),
+        "over-constrained: the right margin gives way"
+    );
+    assert_eq!(
+        rect(
+            "<div id=a style='max-width: 400px; margin: 0 auto'>x</div>",
+            "a"
+        ),
+        (120.0, 0.0, 400.0, 16.0),
+        "max-width limits an auto width"
+    );
+    assert_eq!(
+        rect("<div id=a style='width: 50%; padding: 0 10%'>x</div>", "a"),
+        (0.0, 0.0, 448.0, 16.0),
+        "percentages are of the container's width; width is the content box"
+    );
+}
+
+#[test]
+fn sibling_margins_collapse() {
+    let html = "<p id=a>a</p><p id=b style='margin-top: 32px'>b</p><div id=c style='margin-top: -8px'>c</div>";
+    assert_eq!(rect(html, "a").1, 16.0, "the first p's top margin");
+    assert_eq!(rect(html, "b").1, 64.0, "max(16, 32) between them, not 48");
+    assert_eq!(rect(html, "c").1, 80.0 + 8.0, "16 and -8 make 8");
+}
+
+#[test]
+fn parent_and_child_margins_collapse_unless_padding_separates_them() {
+    let html = "<div id=outer style='margin-top: 8px'><p id=inner>x</p></div>";
+    assert_eq!(
+        rect(html, "outer").1,
+        16.0,
+        "the child's 16px margin joins the parent's 8px"
+    );
+    assert_eq!(rect(html, "inner").1, 16.0);
+
+    let html = "<div id=outer style='margin-top: 8px; padding-top: 1px'><p id=inner>x</p></div>";
+    assert_eq!(rect(html, "outer").1, 8.0);
+    assert_eq!(rect(html, "inner").1, 8.0 + 1.0 + 16.0);
+}
+
+#[test]
+fn empty_blocks_let_margins_through() {
+    let html = "<p id=a>a</p><div style='margin: 24px 0'></div><p id=b>b</p>";
+    assert_eq!(
+        rect(html, "b").1,
+        16.0 + 16.0 + 24.0,
+        "16, 24, 24 and 16 make 24"
+    );
+}
+
+#[test]
+fn text_wraps_at_the_content_width() {
+    assert_eq!(
+        lines("<div style='width: 120px'>one two three four</div>"),
+        [
+            (0.0, "one two three".to_string()),
+            (16.0, "four".to_string())
+        ]
+    );
+    // Never narrower than 10 columns, so the text stays readable.
+    assert_eq!(
+        lines("<div style='width: 8px'>abc defghi jklm</div>"),
+        [(0.0, "abc defghi".to_string()), (16.0, "jklm".to_string())]
+    );
+}
+
+#[test]
+fn spaces_collapse_across_inline_boxes() {
+    assert_eq!(
+        lines("<p>  a  <b> bold </b> <i> c</i>  </p>"),
+        [(16.0, "a bold c".to_string())]
+    );
+}
+
+#[test]
+fn preformatted_text() {
+    assert_eq!(
+        lines("<pre>a\tb\n  c  \n\n</pre>"),
+        [
+            (16.0, "a       b".to_string()),
+            (32.0, "  c".to_string()),
+            (48.0, String::new()),
+        ]
+    );
+}
+
+#[test]
+fn line_breaks() {
+    assert_eq!(
+        lines("<div>a<br><br>b<br></div>"),
+        [
+            (0.0, "a".to_string()),
+            (16.0, String::new()),
+            (32.0, "b".to_string())
+        ]
+    );
+}
+
+#[test]
+fn text_align() {
+    assert_eq!(
+        lines("<div style='text-align: center; width: 80px'>abcd</div>"),
+        [(0.0, "   abcd".to_string())],
+        "10 columns, 4 used: 3 on the left"
+    );
+    assert_eq!(
+        lines("<div style='text-align: right; width: 80px'>abcd</div>"),
+        [(0.0, "      abcd".to_string())]
+    );
+    assert_eq!(
+        lines("<center>ab</center>")[0].1.len(),
+        39 + 2,
+        "the built-in stylesheet centres <center>"
+    );
+}
+
+#[test]
+fn list_markers_hang_before_the_first_line() {
+    assert_eq!(
+        lines("<ul><li>one</li><li><p>para</p></li><li></li></ul><ol start=9><li>nine<li>ten</ol>"),
+        [
+            (16.0, "   * one".to_string()),
+            (48.0, "   * para".to_string()),
+            (80.0, "   *".to_string()),
+            (112.0, "  9. nine".to_string()),
+            (128.0, " 10. ten".to_string()),
+        ]
+    );
+    // A nested list's first item shares a line with its parent's marker.
+    assert_eq!(
+        lines("<ul><li><ul><li>inner</li></ul></li></ul>"),
+        [(16.0, "   *    * inner".to_string())]
+    );
+}
+
+#[test]
+fn runs_keep_styles_and_links() {
+    let (_, layout) = lay_out("<p>a <a href=/x><b>bold</b> link</a></p>");
+    let runs: Vec<(f32, &str, bool, Option<usize>)> = layout.lines[0]
+        .runs
+        .iter()
+        .map(|run| (run.x, run.text.as_str(), run.style.bold, run.link))
+        .collect();
+    assert_eq!(
+        runs,
+        [
+            (0.0, "a ", false, None),
+            (16.0, "[1]", false, Some(0)),
+            (40.0, "bold", true, Some(0)),
+            (72.0, " link", false, Some(0)),
+        ]
+    );
+}
+
+#[test]
+fn inline_boxes_know_where_they_start() {
+    let html = "<p>first line text that wraps <span id=s>here</span></p>";
+    let (document, layout) = lay_out_at(html, 160.0);
+    let span = layout
+        .rect(box_of(&document, &layout, "s"))
+        .expect("placed");
+    // "first line text that" fills the first line's 20 columns, and
+    // "wraps here" is on the second.
+    assert_eq!(
+        (span.x, span.y),
+        (48.0, 32.0),
+        "column 6 of the second line"
+    );
+}
+
+#[test]
+fn rules_take_a_line() {
+    let html = "<p>a</p><hr id=r><p>b</p>";
+    assert_eq!(rect(html, "r"), (0.0, 48.0, 640.0, 16.0));
+}
+
+#[test]
+fn page_height_includes_the_last_margin() {
+    let (_, layout) = lay_out("<p>a</p>");
+    assert_eq!(layout.height, 48.0);
+    let (_, layout) = lay_out("");
+    assert_eq!(layout.height, 0.0);
+}
+
+#[test]
+fn wide_characters_take_two_columns() {
+    let (_, layout) = lay_out("<p>日本 <b>語</b></p>");
+    let bold = &layout.lines[0].runs[1];
+    assert_eq!((bold.x, bold.text.as_str()), (40.0, "語"));
+}

@@ -3,114 +3,81 @@ source: tests/pages.rs
 expression: layout
 input_file: tests/pages/basic.html
 ---
-block <html>
-  block <body>
-    block <header>
-      block <nav>
-        inline <a> link 1 "/"
-          generated "[1]"
-          text "Home"
-        text " | "
-        inline <a> link 2 "/blog/"
-          generated "[2]"
-          text "Blog"
-        text " | "
-        inline <a> link 3 "about.html"
-          generated "[3]"
-          text "About"
-    block <main>
-      block <h1>
-        text "Termantula test page"
-      block <p>
-        text "This page is the first "
-        inline <em>
-          text "snapshot test"
-        text " fixture. It has a little of\n       everything the milestone"...
-        inline <a> link 4 "https://www.rust-lang.org/"
-          generated "[4]"
-          text "link\n       to the Rust website"
-        text ", a "
-        inline <a> link 5 "#section-two"
-          generated "[5]"
-          text "link within the page"
-        text "\n       and some "
-        inline <code>
-          text "inline code"
-        text "."
-      block <p>
-        text "Entities: fish & chips, 3\u{a0}km, <tags>, © 2026."
-        line break
-        text "\n       This line follows a line break."
-      block <h2#section-two>
-        text "Lists"
-      block <ul>
-        block <li> marker "* "
-          text "An item in a bulleted list."
-        block <li> marker "* "
-          text "An item long enough to wrap onto a second line, to check tha"...
-        block <li> marker "* "
-          anonymous block
-            text "An item with a nested list:\n        "
-          block <ol>
-            block <li> marker "1. "
-              text "First"
-            block <li> marker "2. "
-              text "Second"
-      block <ol>
-        block <li> marker "8. "
-          text "Eight"
-        block <li> marker "9. "
-          text "Nine"
-        block <li> marker "10. "
-          text "Ten"
-      block <h3>
-        text "Code"
-      block <pre>
-        text "fn main() {\n    println!(\"Hello, world!\");\n}"
-      block <h3>
-        text "Quotes and rules"
-      block <blockquote>
-        block <p>
-          text "A quotation, indented from the text around it, which is long"...
-      rule
-      block <p>
-        inline <img>
-          text "A picture of a cat"
-        text " and an image without alt\n       text: "
-        text " (nothing shown)."
-      block <h3>
-        text "A table"
-      block <table>
-        block <tbody>
-          block <tr>
-            inline <th>
-              text "Name"
-            inline <th>
-              text "Legs"
-          block <tr>
-            inline <td>
-              text "Spider"
-            inline <td>
-              text "8"
-          block <tr>
-            inline <td>
-              text "Cat"
-            inline <td>
-              text "4"
-      block <h3>
-        text "Other scripts"
-      block <p>
-        text "日本語のテキストは、単語の間にスペースがなくても、正しい位置で折り返す必要があります。「かぎ括弧」や句読点の扱いも確認し"...
-      block <noscript>
-        block <p>
-          text "JavaScript is off, so this is shown."
-      block <details>
-        block <summary>
-          text "A closed details element: only this summary is shown"
-    block <footer>
-      block <p>
-        text "Footer text with an "
-        inline <a> link 6 "mailto:someone@example.com"
-          generated "[6]"
-          text "email link"
-        text "."
+block <html> at 0,0 size 640x896
+  block <body> at 0,0 size 640x896
+    block <header> at 0,0 size 640x16
+      block <nav> at 0,0 size 640x16
+        line at y 0: "[1]Home | [2]Blog | [3]About"
+    block <main> at 0,32 size 640x832
+      block <h1> at 0,32 size 640x16
+        line at y 32: "Termantula test page"
+      block <p> at 0,64 size 640x64
+        line at y 64: "This page is the first snapshot test fixture. It has a little of everything the"
+        line at y 80: "milestone 1 renderer knows about, so that any change to the output shows up as a"
+        line at y 96: "diff. Here is a [4]link to the Rust website, a [5]link within the page and some"
+        line at y 112: "inline code."
+      block <p> at 0,144 size 640x32
+        line at y 144: "Entities: fish & chips, 3 km, <tags>, © 2026."
+        line at y 160: "This line follows a line break."
+      block <h2#section-two> at 0,192 size 640x16
+        line at y 192: "Lists"
+      block <ul> at 0,224 size 640x96
+        block <li> marker "* " at 40,224 size 600x16
+          line at y 224: "   * An item in a bulleted list."
+        block <li> marker "* " at 40,240 size 600x32
+          line at y 240: "   * An item long enough to wrap onto a second line, to check that the wrapped"
+          line at y 256: "     text lines up under the first word and not under the bullet."
+        block <li> marker "* " at 40,272 size 600x48
+          anonymous block at 40,272 size 600x16
+            line at y 272: "   * An item with a nested list:"
+          block <ol> at 40,288 size 600x32
+            block <li> marker "1. " at 80,288 size 560x16
+              line at y 288: "       1. First"
+            block <li> marker "2. " at 80,304 size 560x16
+              line at y 304: "       2. Second"
+      block <ol> at 0,336 size 640x48
+        block <li> marker "8. " at 40,336 size 600x16
+          line at y 336: "  8. Eight"
+        block <li> marker "9. " at 40,352 size 600x16
+          line at y 352: "  9. Nine"
+        block <li> marker "10. " at 40,368 size 600x16
+          line at y 368: " 10. Ten"
+      block <h3> at 0,400 size 640x16
+        line at y 400: "Code"
+      block <pre> at 0,432 size 640x48
+        line at y 432: "fn main() {"
+        line at y 448: "    println!(\"Hello, world!\");"
+        line at y 464: "}"
+      block <h3> at 0,496 size 640x16
+        line at y 496: "Quotes and rules"
+      block <blockquote> at 40,528 size 560x32
+        block <p> at 40,528 size 560x32
+          line at y 528: "     A quotation, indented from the text around it, which is long enough to"
+          line at y 544: "     wrap."
+      rule at 0,576 size 640x16
+      block <p> at 0,608 size 640x16
+        line at y 608: "A picture of a cat and an image without alt text: (nothing shown)."
+      block <h3> at 0,640 size 640x16
+        line at y 640: "A table"
+      block <table> at 0,672 size 640x48
+        block <tbody> at 0,672 size 640x48
+          block <tr> at 0,672 size 640x16
+            line at y 672: "Name Legs"
+          block <tr> at 0,688 size 640x16
+            line at y 688: "Spider 8"
+          block <tr> at 0,704 size 640x16
+            line at y 704: "Cat 4"
+      block <h3> at 0,736 size 640x16
+        line at y 736: "Other scripts"
+      block <p> at 0,768 size 640x32
+        line at y 768: "日本語のテキストは、単語の間にスペースがなくても、正しい位置で折り返す必要があり"
+        line at y 784: "ます。「かぎ括弧」や句読点の扱いも確認します。"
+      block <noscript> at 0,816 size 640x16
+        block <p> at 0,816 size 640x16
+          line at y 816: "JavaScript is off, so this is shown."
+      block <details> at 0,848 size 640x16
+        block <summary> at 0,848 size 640x16
+          line at y 848: "A closed details element: only this summary is shown"
+    block <footer> at 0,880 size 640x16
+      block <p> at 0,880 size 640x16
+        line at y 880: "Footer text with an [6]email link."

@@ -26,7 +26,9 @@ struct Args {
     #[arg(long, conflicts_with_all = ["dump", "dump_dom"])]
     dump_styles: bool,
 
-    /// Print the page's box tree and exit (for debugging).
+    /// Print the page's boxes with their positions in CSS pixels (8 per
+    /// column, 16 per line), and its lines of text, and exit (for
+    /// debugging).
     #[arg(long, conflicts_with_all = ["dump", "dump_dom", "dump_styles"])]
     dump_layout: bool,
 
@@ -74,7 +76,7 @@ fn main() -> anyhow::Result<()> {
         return print_output(&page.styles.dump(&page.document));
     }
     if args.dump_layout {
-        return print_output(&page.box_tree().dump(&page.document));
+        return print_output(&page.layout(args.width).dump(&page.document));
     }
     print_output(&page.render_text(args.width).dump())
 }

@@ -1,0 +1,882 @@
+//! Normal flow layout: gives the boxes of a [`BoxTree`] positions and sizes
+//! in CSS pixels.
+//!
+//! Block-level boxes stack from top to bottom, each as wide as its
+//! container allows (CSS 2.1 section 10.3.3), with vertical margins that
+//! collapse together (section 8.3.1). The inline content of a block, its
+//! text and inline boxes, is broken into lines (section 9.4.2).
+//!
+//! A terminal has one size of text, so every line is [`LINE_HEIGHT`] pixels
+//! high and every character [`CELL_WIDTH`] pixels wide (two for wide
+//! characters). Positions are kept in pixels here; whoever draws the page
+//! snaps them to cells.
+
+use std::fmt::Write;
+use std::ops::Range;
+
+use dom::Document;
+use style::{
+    ComputedStyle, Display, LengthPercentage, LengthPercentageAuto, Rgba, Styles, TextAlign,
+    WhiteSpace,
+};
+
+use crate::boxes::{BoxId, BoxKind, BoxTree, build_box_tree, is_block_level};
+use crate::text::TextStyle;
+use crate::wrap::{display_width, wrap_ranges};
+
+/// The width of a character cell, in CSS pixels.
+pub const CELL_WIDTH: f32 = 8.0;
+/// The height of a line of text (a row of cells), in CSS pixels.
+pub const LINE_HEIGHT: f32 = 16.0;
+/// Text is never wrapped narrower than this many columns, however narrow
+/// its box, so that deeply nested text stays readable.
+const MIN_TEXT_COLUMNS: usize = 10;
+
+/// A rectangle, in CSS pixels from the top left of the page.
+#[derive(Debug, Clone, Copy, Default, PartialEq)]
+pub struct Rect {
+    /// The left edge.
+    pub x: f32,
+    /// The top edge.
+    pub y: f32,
+    /// The width.
+    pub width: f32,
+    /// The height.
+    pub height: f32,
+}
+
+/// A laid-out page: its box tree, where each box is, and its lines of text.
+#[derive(Debug, Clone)]
+pub struct PageLayout {
+    /// The boxes.
+    pub tree: BoxTree,
+    /// Where each box is, indexed by [`BoxId::index`]. For a block-level
+    /// box, its border box. For an inline box, where its content starts:
+    /// a zero-width rectangle on its first line. `None` for text, and for
+    /// boxes with nothing in them to place.
+    rects: Vec<Option<Rect>>,
+    /// Every line of text, from top to bottom.
+    pub lines: Vec<LineBox>,
+    /// The width the page was laid out at.
+    pub width: f32,
+    /// The height of the whole page.
+    pub height: f32,
+}
+
+/// One line of text.
+#[derive(Debug, Clone, PartialEq)]
+pub struct LineBox {
+    /// The block box whose inline content it is part of.
+    pub container: BoxId,
+    /// Where it is. Its width is the container's content width.
+    pub rect: Rect,
+    /// Its text, in stretches of one style, from left to right.
+    pub runs: Vec<TextRun>,
+}
+
+/// A stretch of text on a line, all in one style.
+#[derive(Debug, Clone, PartialEq)]
+pub struct TextRun {
+    /// The left edge, in CSS pixels.
+    pub x: f32,
+    /// The text, with tabs expanded and non-breaking spaces as spaces.
+    pub text: String,
+    /// How it looks.
+    pub style: TextStyle,
+    /// The link it is part of, as an index in [`BoxTree::links`].
+    pub link: Option<usize>,
+}
+
+impl PageLayout {
+    /// Where box `id` is, if it was placed: see [`PageLayout`].
+    pub fn rect(&self, id: BoxId) -> Option<Rect> {
+        self.rects.get(id.index()).copied().flatten()
+    }
+
+    /// The layout as indented text, for debugging and tests, as printed by
+    /// `termantula --dump-layout`: each block-level box with its position
+    /// and size, and the lines of text inside it.
+    pub fn dump(&self, document: &Document) -> String {
+        let mut out = String::new();
+        let Some(root) = self.tree.root() else {
+            return out;
+        };
+        let mut lines_by_container: Vec<Vec<&LineBox>> = vec![Vec::new(); self.tree.len()];
+        for line in &self.lines {
+            if let Some(lines) = lines_by_container.get_mut(line.container.index()) {
+                lines.push(line);
+            }
+        }
+        let mut stack = vec![(root, 0)];
+        while let Some((id, depth)) = stack.pop() {
+            let layout_box = self.tree.get(id);
+            if !layout_box.kind.is_block_level() {
+                continue;
+            }
+            let indent = "  ".repeat(depth);
+            let name = self.tree.describe(layout_box, document);
+            match self.rect(id) {
+                Some(rect) => {
+                    let _ = writeln!(
+                        out,
+                        "{indent}{name} at {},{} size {}x{}",
+                        number(rect.x),
+                        number(rect.y),
+                        number(rect.width),
+                        number(rect.height)
+                    );
+                }
+                None => {
+                    let _ = writeln!(out, "{indent}{name}");
+                }
+            }
+            for line in &lines_by_container[id.index()] {
+                let _ = writeln!(
+                    out,
+                    "{indent}  line at y {}: {:?}",
+                    number(line.rect.y),
+                    line_text(line)
+                );
+            }
+            for &child in layout_box.children.iter().rev() {
+                stack.push((child, depth + 1));
+            }
+        }
+        out
+    }
+}
+
+/// A number of pixels, without a fraction if it is whole.
+fn number(value: f32) -> String {
+    if value.fract() == 0.0 {
+        format!("{value}")
+    } else {
+        format!("{value:.2}")
+    }
+}
+
+/// A line's text, from the left edge of the page, with spaces before and
+/// between its runs.
+fn line_text(line: &LineBox) -> String {
+    let mut text = String::new();
+    let mut column = 0;
+    for run in &line.runs {
+        let run_column = (run.x / CELL_WIDTH).round().max(0.0) as usize;
+        while column < run_column {
+            text.push(' ');
+            column += 1;
+        }
+        text.push_str(&run.text);
+        column += display_width(&run.text);
+    }
+    text
+}
+
+/// Builds the box tree for `document` and lays it out at `width` CSS
+/// pixels.
+pub fn layout_page(document: &Document, styles: &Styles, width: f32) -> PageLayout {
+    let tree = build_box_tree(document, styles);
+    layout(tree, width)
+}
+
+/// Lays out `tree` at `width` CSS pixels.
+pub fn layout(tree: BoxTree, width: f32) -> PageLayout {
+    let mut flow = Flow {
+        tree: &tree,
+        rects: vec![None; tree.len()],
+        lines: Vec::new(),
+        markers: Vec::new(),
+    };
+    let height = match tree.root() {
+        Some(root) => {
+            let top = flow.collapsed_top(root, width).value();
+            let height = flow.block(root, 0.0, width, top, TextStyle::default());
+            top + height + flow.collapsed_bottom(root, width).value()
+        }
+        None => 0.0,
+    };
+    let Flow { rects, lines, .. } = flow;
+    PageLayout {
+        tree,
+        rects,
+        lines,
+        width,
+        height,
+    }
+}
+
+/// Collapsing margins: the largest positive margin and the most negative
+/// one of a set of adjoining margins. Together they make one margin.
+/// See https://www.w3.org/TR/CSS2/box.html#collapsing-margins
+#[derive(Debug, Clone, Copy, Default)]
+struct Strut {
+    positive: f32,
+    negative: f32,
+}
+
+impl Strut {
+    fn of(margin: f32) -> Strut {
+        Strut::default().with(margin)
+    }
+
+    /// The set with one more margin in it.
+    fn with(self, margin: f32) -> Strut {
+        Strut {
+            positive: self.positive.max(margin),
+            negative: self.negative.min(margin),
+        }
+    }
+
+    /// The set with another set's margins in it.
+    fn join(self, other: Strut) -> Strut {
+        self.with(other.positive).with(other.negative)
+    }
+
+    /// The size of the collapsed margin.
+    fn value(self) -> f32 {
+        self.positive + self.negative
+    }
+}
+
+/// A list marker waiting for its item's first line: the text, and the left
+/// edge of the item's content (the marker goes just before it).
+struct Marker {
+    text: String,
+    content_x: f32,
+    style: TextStyle,
+}
+
+/// The state of laying out one tree. The `'a` is the lifetime of the
+/// borrowed tree.
+struct Flow<'a> {
+    tree: &'a BoxTree,
+    rects: Vec<Option<Rect>>,
+    lines: Vec<LineBox>,
+    /// List markers for the next line, outermost first.
+    markers: Vec<Marker>,
+}
+
+/// The used size of a length or percentage, given the containing block's
+/// width.
+fn resolve(value: LengthPercentage, containing: f32) -> f32 {
+    match value {
+        LengthPercentage::Px(px) => px,
+        LengthPercentage::Percent(percent) => containing * percent / 100.0,
+    }
+}
+
+/// As [`resolve`], or `None` for `auto`.
+fn resolve_auto(value: LengthPercentageAuto, containing: f32) -> Option<f32> {
+    match value {
+        LengthPercentageAuto::Auto => None,
+        LengthPercentageAuto::Px(px) => Some(px),
+        LengthPercentageAuto::Percent(percent) => Some(containing * percent / 100.0),
+    }
+}
+
+/// The widths across a block box, from CSS 2.1 section 10.3.3.
+struct Widths {
+    margin_left: f32,
+    padding_left: f32,
+    content: f32,
+}
+
+/// Works out a block box's horizontal margins and content width in a
+/// container `containing` pixels wide.
+/// See https://www.w3.org/TR/CSS2/visudet.html#blockwidth
+fn block_widths(style: &ComputedStyle, containing: f32) -> Widths {
+    let [_, margin_right, _, margin_left] = style.margin;
+    let mut margin_left = resolve_auto(margin_left, containing);
+    let margin_right = resolve_auto(margin_right, containing);
+    let padding_left = resolve(style.padding[3], containing);
+    let padding_right = resolve(style.padding[1], containing);
+    let mut width = resolve_auto(style.width, containing);
+
+    // `max-width` limits the width, whether it was set or worked out.
+    let max_width = style.max_width.map(|max| resolve(max, containing));
+    if let Some(max) = max_width {
+        let auto_width = containing
+            - margin_left.unwrap_or(0.0)
+            - margin_right.unwrap_or(0.0)
+            - padding_left
+            - padding_right;
+        let wanted = width.unwrap_or(auto_width);
+        if wanted > max {
+            width = Some(max);
+        }
+    }
+
+    let content = match width {
+        // The width fills what the margins and padding leave.
+        None => {
+            containing
+                - margin_left.unwrap_or(0.0)
+                - margin_right.unwrap_or(0.0)
+                - padding_left
+                - padding_right
+        }
+        Some(width) => {
+            // The margins take up what is left: both `auto` centres the
+            // box. If neither is `auto`, the right margin gives way.
+            let rest = containing - width - padding_left - padding_right;
+            match (margin_left, margin_right) {
+                (None, None) => margin_left = Some((rest / 2.0).max(0.0)),
+                (None, Some(right)) => margin_left = Some(rest - right),
+                (Some(_), _) => {}
+            }
+            width
+        }
+    };
+    Widths {
+        margin_left: margin_left.unwrap_or(0.0),
+        padding_left,
+        content: content.max(0.0),
+    }
+}
+
+impl Flow<'_> {
+    /// Lays out block-level box `id`, whose container's content box starts
+    /// at `x` and is `containing` pixels wide, with its border box's top at
+    /// `y`. Its text is inside text in `parent_text`. Returns its border
+    /// box's height.
+    fn block(&mut self, id: BoxId, x: f32, containing: f32, y: f32, parent_text: TextStyle) -> f32 {
+        let tree = self.tree;
+        let layout_box = tree.get(id);
+        let style = layout_box.style;
+        let widths = block_widths(&style, containing);
+        let border_x = x + widths.margin_left;
+        let content_x = border_x + widths.padding_left;
+        let padding_top = resolve(style.padding[0], containing);
+        let padding_bottom = resolve(style.padding[2], containing);
+        let padding_right = resolve(style.padding[1], containing);
+        let content_y = y + padding_top;
+        let text = text_style(&style, &parent_text);
+
+        let markers_before = self.markers.len();
+        if let Some(marker) = &layout_box.marker {
+            let marker_style = TextStyle {
+                underline: false,
+                line_through: false,
+                background: None,
+                ..text
+            };
+            self.markers.push(Marker {
+                text: marker.clone(),
+                content_x,
+                style: marker_style,
+            });
+        }
+
+        let mut content_height = match layout_box.kind {
+            BoxKind::Rule => LINE_HEIGHT,
+            _ if layout_box
+                .children
+                .iter()
+                .any(|&child| tree.get(child).kind.is_block_level()) =>
+            {
+                self.block_children(id, content_x, widths.content, content_y, text)
+            }
+            _ => self.inline_content(id, content_x, widths.content, content_y, text),
+        };
+
+        // A list item whose marker found no line: if it is empty, the
+        // marker gets a line of its own; otherwise (an item holding only a
+        // rule, say) it is dropped, rather than land on a later line.
+        if self.markers.len() > markers_before {
+            if content_height == 0.0 {
+                self.line(id, content_x, widths.content, content_y, Vec::new());
+                content_height = LINE_HEIGHT;
+            } else {
+                self.markers.truncate(markers_before);
+            }
+        }
+
+        let height = padding_top + content_height + padding_bottom;
+        self.rects[id.index()] = Some(Rect {
+            x: border_x,
+            y,
+            width: widths.padding_left + widths.content + padding_right,
+            height,
+        });
+        height
+    }
+
+    /// Lays out the block-level children of `parent`, from `y` down, and
+    /// returns the height they take, with the margins between them.
+    fn block_children(
+        &mut self,
+        parent: BoxId,
+        x: f32,
+        width: f32,
+        y: f32,
+        text: TextStyle,
+    ) -> f32 {
+        let tree = self.tree;
+        let children = &tree.get(parent).children;
+        let top_through = self.top_collapses_through(parent);
+        let bottom_through = self.bottom_collapses_through(parent);
+
+        let mut cursor = y;
+        let mut pending = Strut::default();
+        for (index, &child) in children.iter().enumerate() {
+            // The first child's top margin may have joined the parent's.
+            if !(index == 0 && top_through) {
+                pending = pending.join(self.collapsed_top(child, width));
+            }
+            let child_y = cursor + pending.value();
+            let height = self.block(child, x, width, child_y, text);
+            if height == 0.0 && self.is_collapse_through(child) {
+                // An empty box: its margins collapse with those after it.
+                pending = pending.join(self.collapsed_bottom(child, width));
+                continue;
+            }
+            cursor = child_y + height;
+            pending = self.collapsed_bottom(child, width);
+        }
+        // The last child's bottom margin may join the parent's.
+        if !bottom_through {
+            cursor += pending.value();
+        }
+        cursor - y
+    }
+
+    /// Whether a box's top margin adjoins its first child's: it has no top
+    /// padding, and its content is blocks.
+    fn top_collapses_through(&self, id: BoxId) -> bool {
+        let layout_box = self.tree.get(id);
+        is_zero(layout_box.style.padding[0])
+            && layout_box
+                .children
+                .first()
+                .is_some_and(|&child| self.tree.get(child).kind.is_block_level())
+    }
+
+    /// Whether a box's bottom margin adjoins its last child's.
+    fn bottom_collapses_through(&self, id: BoxId) -> bool {
+        let layout_box = self.tree.get(id);
+        is_zero(layout_box.style.padding[2])
+            && layout_box
+                .children
+                .last()
+                .is_some_and(|&child| self.tree.get(child).kind.is_block_level())
+    }
+
+    /// Whether an empty box lets margins collapse through it: it has no
+    /// padding above or below.
+    fn is_collapse_through(&self, id: BoxId) -> bool {
+        let style = &self.tree.get(id).style;
+        is_zero(style.padding[0]) && is_zero(style.padding[2])
+    }
+
+    /// A box's top margin, with those of its first descendants that adjoin
+    /// it.
+    fn collapsed_top(&self, id: BoxId, containing: f32) -> Strut {
+        let layout_box = self.tree.get(id);
+        let own = resolve_auto(layout_box.style.margin[0], containing).unwrap_or(0.0);
+        let mut strut = Strut::of(own);
+        if self.top_collapses_through(id)
+            && let Some(&first) = layout_box.children.first()
+        {
+            strut = strut.join(self.collapsed_top(first, containing));
+        }
+        strut
+    }
+
+    /// A box's bottom margin, with those of its last descendants that
+    /// adjoin it.
+    fn collapsed_bottom(&self, id: BoxId, containing: f32) -> Strut {
+        let layout_box = self.tree.get(id);
+        let own = resolve_auto(layout_box.style.margin[2], containing).unwrap_or(0.0);
+        let mut strut = Strut::of(own);
+        if self.bottom_collapses_through(id)
+            && let Some(&last) = layout_box.children.last()
+        {
+            strut = strut.join(self.collapsed_bottom(last, containing));
+        }
+        strut
+    }
+
+    /// Lays out the inline content of block box `id` (its text and inline
+    /// boxes) in lines from `y` down, in a content box starting at `x` and
+    /// `width` pixels wide. Returns the height of the lines.
+    fn inline_content(&mut self, id: BoxId, x: f32, width: f32, y: f32, text: TextStyle) -> f32 {
+        let tree = self.tree;
+        let layout_box = tree.get(id);
+        let mut collector = InlineCollector::new(text);
+        for &child in &layout_box.children {
+            collector.add_box(tree, child, text, None);
+        }
+        let InlineCollector {
+            text: content,
+            runs,
+            inline_starts,
+            ..
+        } = collector;
+
+        let columns = ((width / CELL_WIDTH).floor() as usize).max(MIN_TEXT_COLUMNS);
+        let ranges = line_ranges(&content, layout_box.style.white_space, columns);
+        if ranges.is_empty() {
+            return 0.0;
+        }
+
+        let mut line_y = y;
+        let mut placed = Vec::new();
+        for range in ranges {
+            let line_runs = runs_on_line(&content, &runs, range.clone());
+            let used: usize = line_runs
+                .last()
+                .map_or(0, |(column, run)| column + display_width(&run.text));
+            // `text-align` moves the line along by the room left over.
+            let room = columns.saturating_sub(used) as f32 * CELL_WIDTH;
+            let offset = match layout_box.style.text_align {
+                TextAlign::Start | TextAlign::Justify => 0.0,
+                TextAlign::End => room,
+                TextAlign::Center => (room / CELL_WIDTH / 2.0).floor() * CELL_WIDTH,
+            };
+            let text_runs: Vec<TextRun> = line_runs
+                .into_iter()
+                .map(|(column, run)| TextRun {
+                    x: x + offset + column as f32 * CELL_WIDTH,
+                    ..run
+                })
+                .collect();
+            self.line(id, x, width, line_y, text_runs);
+            placed.push((range, line_y, offset));
+            line_y += LINE_HEIGHT;
+        }
+
+        // Where each inline box's content starts.
+        for (inline, offset) in inline_starts {
+            let found = placed
+                .iter()
+                .find(|(range, _, _)| offset < range.end)
+                .or(placed.last());
+            if let Some((range, line_y, align)) = found {
+                let before = &content[range.start..offset.clamp(range.start, range.end)];
+                let column = display_width(&expand_tabs(before));
+                self.rects[inline.index()] = Some(Rect {
+                    x: x + align + column as f32 * CELL_WIDTH,
+                    y: *line_y,
+                    width: 0.0,
+                    height: LINE_HEIGHT,
+                });
+            }
+        }
+        line_y - y
+    }
+
+    /// Adds a line, with any list markers waiting for one.
+    fn line(&mut self, container: BoxId, x: f32, width: f32, y: f32, mut runs: Vec<TextRun>) {
+        let markers: Vec<TextRun> = std::mem::take(&mut self.markers)
+            .into_iter()
+            .map(|marker| {
+                // The marker hangs just before the item's content.
+                let marker_width = display_width(&marker.text) as f32 * CELL_WIDTH;
+                TextRun {
+                    x: (marker.content_x - marker_width).max(0.0),
+                    text: marker.text,
+                    style: marker.style,
+                    link: None,
+                }
+            })
+            .collect();
+        if !markers.is_empty() {
+            let mut all = markers;
+            all.append(&mut runs);
+            runs = all;
+        }
+        self.lines.push(LineBox {
+            container,
+            rect: Rect {
+                x,
+                y,
+                width,
+                height: LINE_HEIGHT,
+            },
+            runs,
+        });
+    }
+}
+
+/// Whether a padding is zero.
+fn is_zero(value: LengthPercentage) -> bool {
+    match value {
+        LengthPercentage::Px(amount) | LengthPercentage::Percent(amount) => amount == 0.0,
+    }
+}
+
+/// A style and link that apply from a place in the collected text.
+#[derive(Debug, Clone, Copy, PartialEq)]
+struct RunStart {
+    start: usize,
+    style: TextStyle,
+    link: Option<usize>,
+}
+
+/// Collects the inline content of a block into one string, with spaces
+/// collapsed as `white-space` says, and notes where each style and link
+/// starts in it.
+struct InlineCollector {
+    text: String,
+    /// In order; the first starts at 0.
+    runs: Vec<RunStart>,
+    /// Whether a space should go before the next text. Runs of whitespace
+    /// in HTML collapse into one space.
+    pending_space: bool,
+    /// The style and link of the whitespace that `pending_space` stands for.
+    pending_space_style: (TextStyle, Option<usize>),
+    /// Where each inline box's content starts in `text`.
+    inline_starts: Vec<(BoxId, usize)>,
+}
+
+impl InlineCollector {
+    fn new(style: TextStyle) -> InlineCollector {
+        InlineCollector {
+            text: String::new(),
+            runs: vec![RunStart {
+                start: 0,
+                style,
+                link: None,
+            }],
+            pending_space: false,
+            pending_space_style: (style, None),
+            inline_starts: Vec::new(),
+        }
+    }
+
+    /// Adds an inline-level box and what is inside it. `text` is the style
+    /// of the text around it and `link` the link it is in, if any.
+    fn add_box(&mut self, tree: &BoxTree, id: BoxId, text: TextStyle, link: Option<usize>) {
+        let layout_box = tree.get(id);
+        match &layout_box.kind {
+            BoxKind::Text(content) => {
+                self.add_text(content, layout_box.style.white_space, text, link);
+            }
+            BoxKind::Generated(content) => {
+                self.add_text(content, WhiteSpace::Normal, text, link);
+            }
+            BoxKind::LineBreak => {
+                self.pending_space = false;
+                self.text.push('\n');
+            }
+            BoxKind::Inline => {
+                let style = text_style(&layout_box.style, &text);
+                let link = layout_box.link.or(link);
+                // Table cells are spaced apart, until tables come in
+                // milestone 3.
+                let cell = layout_box.style.display == Display::TableCell;
+                if cell {
+                    self.collapsible_space(style, link);
+                }
+                // If a collapsed space is waiting, it will go before the
+                // box's content, so the content starts after it.
+                let space = usize::from(self.pending_space && !self.text.is_empty());
+                self.inline_starts.push((id, self.text.len() + space));
+                for &child in &layout_box.children {
+                    self.add_box(tree, child, style, link);
+                }
+                if cell {
+                    self.collapsible_space(style, link);
+                }
+            }
+            // Block-level boxes are never inside inline content.
+            BoxKind::Block | BoxKind::AnonymousBlock | BoxKind::Rule => {}
+        }
+    }
+
+    /// Notes some whitespace that collapses: one space will go before the
+    /// next text, unless it starts a line. The first whitespace in a run is
+    /// the one kept, with its style.
+    fn collapsible_space(&mut self, style: TextStyle, link: Option<usize>) {
+        if !self.pending_space {
+            self.pending_space = true;
+            self.pending_space_style = (style, link);
+        }
+    }
+
+    /// Notes that what comes next is in `style`, in `link`.
+    fn mark(&mut self, style: TextStyle, link: Option<usize>) {
+        let start = self.text.len();
+        let next = RunStart { start, style, link };
+        match self.runs.last_mut() {
+            Some(last) if last.style == style && last.link == link => {}
+            // Nothing was added in the last style: replace it.
+            Some(last) if last.start == start => *last = next,
+            _ => self.runs.push(next),
+        }
+    }
+
+    /// Adds text, following `white-space`.
+    /// See https://www.w3.org/TR/css-text-3/#white-space-phase-1
+    fn add_text(
+        &mut self,
+        content: &str,
+        white_space: WhiteSpace,
+        style: TextStyle,
+        link: Option<usize>,
+    ) {
+        let keep_spaces = keeps_spaces(white_space);
+        let keep_newlines = keep_spaces || white_space == WhiteSpace::PreLine;
+        for ch in content.chars() {
+            if keep_spaces {
+                match ch {
+                    '\n' => self.text.push(ch),
+                    // Drop control characters (including \r), so a page
+                    // cannot send escape sequences to the terminal.
+                    _ if ch.is_control() && ch != '\t' => {}
+                    _ => {
+                        self.mark(style, link);
+                        self.text.push(ch);
+                    }
+                }
+                continue;
+            }
+            if ch == '\n' && keep_newlines {
+                // `pre-line`: the line break stays, and spaces around it go.
+                self.pending_space = false;
+                self.text.push('\n');
+                continue;
+            }
+            // Collapse runs of HTML whitespace into one space.
+            // See https://html.spec.whatwg.org/multipage/infrastructure.html#space-characters
+            if matches!(ch, ' ' | '\t' | '\n' | '\r' | '\u{c}') {
+                self.collapsible_space(style, link);
+                continue;
+            }
+            if ch.is_control() {
+                continue;
+            }
+            // No space at the start of a block or of a line. The space
+            // keeps the style of the text it was in.
+            if self.pending_space && !self.text.is_empty() && !self.text.ends_with('\n') {
+                let (space_style, space_link) = self.pending_space_style;
+                self.mark(space_style, space_link);
+                self.text.push(' ');
+            }
+            self.pending_space = false;
+            self.mark(style, link);
+            self.text.push(ch);
+        }
+    }
+}
+
+/// Where each line of a block's collected `text` is: it is split at line
+/// breaks (ignoring one at the very end), and each part is wrapped to
+/// `columns` unless `white-space` says not to.
+fn line_ranges(text: &str, white_space: WhiteSpace, columns: usize) -> Vec<Range<usize>> {
+    if text.is_empty() {
+        return Vec::new();
+    }
+    let wraps = !matches!(white_space, WhiteSpace::Pre | WhiteSpace::Nowrap);
+    let text = text.strip_suffix('\n').unwrap_or(text);
+    let mut ranges = Vec::new();
+    let mut start = 0;
+    for part in text.split('\n') {
+        let part_range = start..start + part.len();
+        start = part_range.end + 1;
+        if !wraps {
+            ranges.push(part_range);
+            continue;
+        }
+        // Collapsed text has single spaces only, which `keep_spaces`
+        // treats just the same, so it can always be on.
+        let wrapped = wrap_ranges(part, columns, true);
+        if wrapped.is_empty() {
+            // An empty line, or one with only spaces.
+            ranges.push(part_range.start..part_range.start);
+        }
+        for line in wrapped {
+            ranges.push(part_range.start + line.start..part_range.start + line.end);
+        }
+    }
+    ranges
+}
+
+/// The runs of text on the line `range` of `text`, each with the column it
+/// starts at. Spaces at the end of the line are left out.
+fn runs_on_line(text: &str, runs: &[RunStart], range: Range<usize>) -> Vec<(usize, TextRun)> {
+    let line = &text[range.clone()];
+    // Tabs expand to the next multiple of 8 columns from the line's start;
+    // expanding a beginning of the line gives a beginning of the expanded
+    // line, so byte positions can be found by expanding prefixes.
+    let expanded = expand_tabs(line).replace('\u{a0}', " ");
+    let visible = expanded.trim_end().len();
+    let expanded_position = |to: usize| expand_tabs(&line[..to - range.start]).len().min(visible);
+
+    let mut result = Vec::new();
+    for (index, run) in runs.iter().enumerate() {
+        let end = runs.get(index + 1).map_or(text.len(), |next| next.start);
+        let start = run.start.max(range.start);
+        let end = end.min(range.end);
+        if start >= end {
+            continue;
+        }
+        let (from, to) = (expanded_position(start), expanded_position(end));
+        if from >= to {
+            continue;
+        }
+        let column = display_width(&expanded[..from]);
+        result.push((
+            column,
+            TextRun {
+                x: 0.0,
+                text: expanded[from..to].to_string(),
+                style: run.style,
+                link: run.link,
+            },
+        ));
+    }
+    result
+}
+
+/// The text style of a box with computed style `style`, whose parent's text
+/// is in `parent`.
+pub(crate) fn text_style(style: &ComputedStyle, parent: &TextStyle) -> TextStyle {
+    let visible = |color: Rgba| color.alpha > 0;
+    // A background is drawn behind an inline element's text, and the text
+    // of the inline elements in it. Block backgrounds are drawn as boxes.
+    let background = if is_block_level(style.display) || style.display == Display::TableCell {
+        None
+    } else {
+        Some(style.background_color)
+            .filter(|color| visible(*color))
+            .or(parent.background)
+    };
+    let line = style.text_decoration_line;
+    TextStyle {
+        color: style.color,
+        background,
+        bold: style.font_weight >= 600,
+        italic: style.font_style == style::FontStyle::Italic,
+        // Lines go through the text of every descendant too.
+        // See https://www.w3.org/TR/css-text-decor-3/#line-decoration
+        underline: parent.underline || line.underline,
+        line_through: parent.line_through || line.line_through,
+    }
+}
+
+/// Replaces tabs with spaces, to the next multiple of 8 columns.
+pub(crate) fn expand_tabs(line: &str) -> String {
+    let mut out = String::new();
+    let mut column = 0;
+    for ch in line.chars() {
+        if ch == '\t' {
+            let spaces = 8 - column % 8;
+            out.push_str(&" ".repeat(spaces));
+            column += spaces;
+        } else {
+            out.push(ch);
+            column += display_width(ch.encode_utf8(&mut [0; 4]));
+        }
+    }
+    out
+}
+
+/// Whether `white-space` keeps spaces as they are (rather than collapsing
+/// them).
+pub(crate) fn keeps_spaces(white_space: WhiteSpace) -> bool {
+    matches!(
+        white_space,
+        WhiteSpace::Pre | WhiteSpace::PreWrap | WhiteSpace::BreakSpaces
+    )
+}
