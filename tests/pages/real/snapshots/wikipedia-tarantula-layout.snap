@@ -2200,7 +2200,7 @@ block <html> at 0,0 size 640x27269.80
                                         block <tbody> at 27,23394.80 size 584x2624
                                           block <tr> at 27,23394.80 size 584x368
                                             block <th> at 27,23394.80 size 176x368
-                                              line at y 23394.80: "     [877]Mygalomorphae"
+                                              line at y 23570.80: "     [877]Mygalomorphae"
                                             block <td> at 211,23394.80 size 400x368
                                               block <div> at 211,23394.80 size 400x0
                                               block <table> at 211,23394.80 size 400x368
@@ -2234,14 +2234,14 @@ block <html> at 0,0 size 640x27269.80
                                               block <div> at 211,23762.80 size 400x0
                                           block <tr> at 27,23778.80 size 584x2240
                                             block <th> at 27,23778.80 size 176x2240
-                                              line at y 23778.80: "     [909]Araneomorphae"
+                                              line at y 24882.80: "     [909]Araneomorphae"
                                             block <td> at 211,23778.80 size 400x2240
                                               block <div> at 211,23778.80 size 400x0
                                               block <table> at 211,23778.80 size 400x2240
                                                 block <tbody> at 211,23778.80 size 400x2240
                                                   block <tr> at 211,23778.80 size 400x656
                                                     block <th> at 211,23778.80 size 160x656
-                                                      line at y 23778.80: "                            Non-entelegynes"
+                                                      line at y 24098.80: "                            Non-entelegynes"
                                                     block <td> at 379,23778.80 size 232x656
                                                       block <div> at 379,23778.80 size 232x0
                                                       block <table> at 379,23778.80 size 232x656
@@ -2293,7 +2293,7 @@ block <html> at 0,0 size 640x27269.80
                                                       block <div> at 379,24434.80 size 232x0
                                                   block <tr> at 211,24450.80 size 400x1568
                                                     block <th> at 211,24450.80 size 160x1568
-                                                      line at y 24450.80: "                            [939]Entelegynae"
+                                                      line at y 25218.80: "                            [939]Entelegynae"
                                                     block <td> at 379,24450.80 size 232x1568
                                                       block <div> at 379,24450.80 size 232x0
                                                       block <table> at 379,24450.80 size 232x1568
@@ -2418,7 +2418,7 @@ block <html> at 0,0 size 640x27269.80
                                 line at y 26071.80: "                            [1017]Taxon identifiers"
                           block <tr> at 27,26103.80 size 586x272
                             block <th> at 27,26103.80 size 136x272
-                              line at y 26103.80: "     Theraphosidae"
+                              line at y 26231.80: "     Theraphosidae"
                             block <td> at 171,26103.80 size 440x272
                               block <div> at 171,26103.80 size 440x260
                                 block <ul> at 175,26103.80 size 432x260
@@ -2448,26 +2448,26 @@ block <html> at 0,0 size 640x27269.80
                                 line at y 26380.80: "             [1060]Authority control databases [1061]Edit this at"
                                 line at y 26396.80: "                                   Wikidata"
                           block <tr> at 27,26428.80 size 586x32
-                            block <th> at 27,26428.80 size 192x32
-                              line at y 26428.80: "            International"
-                            block <td> at 227,26428.80 size 384x32
-                              block <div> at 227,26428.80 size 384x20
-                                block <ul> at 231,26428.80 size 376x20
-                                  line at y 26430.80: "                             [1062]GND"
+                            block <th> at 27,26428.80 size 136x32
+                              line at y 26428.80: "     International"
+                            block <td> at 171,26428.80 size 440x32
+                              block <div> at 171,26428.80 size 440x20
+                                block <ul> at 175,26428.80 size 432x20
+                                  line at y 26430.80: "                      [1062]GND"
                           block <tr> at 27,26476.80 size 586x32
-                            block <th> at 27,26476.80 size 192x32
-                              line at y 26476.80: "                 National"
-                            block <td> at 227,26476.80 size 384x32
-                              block <div> at 227,26476.80 size 384x20
-                                block <ul> at 231,26476.80 size 376x20
-                                  line at y 26478.80: "                             [1063]Czech Republic[1064]Latvia[1065]Israel"
+                            block <th> at 27,26476.80 size 136x32
+                              line at y 26476.80: "          National"
+                            block <td> at 171,26476.80 size 440x32
+                              block <div> at 171,26476.80 size 440x20
+                                block <ul> at 175,26476.80 size 432x20
+                                  line at y 26478.80: "                      [1063]Czech Republic[1064]Latvia[1065]Israel"
                           block <tr> at 27,26524.80 size 586x32
-                            block <th> at 27,26524.80 size 192x32
-                              line at y 26524.80: "                    Other"
-                            block <td> at 227,26524.80 size 384x32
-                              block <div> at 227,26524.80 size 384x20
-                                block <ul> at 231,26524.80 size 376x20
-                                  line at y 26526.80: "                             [1066]Yale LUX"
+                            block <th> at 27,26524.80 size 136x32
+                              line at y 26524.80: "             Other"
+                            block <td> at 171,26524.80 size 440x32
+                              block <div> at 171,26524.80 size 440x20
+                                block <ul> at 175,26524.80 size 432x20
+                                  line at y 26526.80: "                      [1066]Yale LUX"
                 anonymous block at 24,26559.80 size 592x0
               block <div#catlinks> at 24,26575.80 size 592x26
                 block <div#mw-normal-catlinks> at 29,26580.80 size 582x16

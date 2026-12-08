@@ -295,12 +295,13 @@ fn table_lines_join_at_corners_and_junctions() {
         // "wide" needs 4 columns, so the first column grows to 2.
         ["┌──┬─┐", "│a │b│", "├──┴─┤", "│wide│", "└────┘"]
     );
-    // A cell spanning rows: the line between the rows stops at it.
+    // A cell spanning rows: the line between the rows stops at it. (Its
+    // content is in the middle, as cells' is by default.)
     assert_eq!(
         lines(&format!(
             "{style}<table><tr><td rowspan=2>a<td>b<tr><td>c</table>"
         )),
-        ["┌─┬─┐", "│a│b│", "│ ├─┤", "│ │c│", "└─┴─┘"]
+        ["┌─┬─┐", "│ │b│", "│a├─┤", "│ │c│", "└─┴─┘"]
     );
 }
 
@@ -347,5 +348,32 @@ fn table_lines_take_the_border_colour() {
             blue: 0,
             alpha: 255
         }))
+    );
+}
+
+#[test]
+fn table_cells_and_rows_fill_their_background() {
+    let list = paint_at(
+        "<table><tr bgcolor=yellow><td>ab<td bgcolor=red>c</table>",
+        40,
+    );
+    let fills: Vec<(termantula_paint::CellRect, (u8, u8, u8))> = list
+        .items
+        .iter()
+        .filter_map(|item| match item {
+            Item::Fill { area, color } => Some((*area, (color.red, color.green, color.blue))),
+            _ => None,
+        })
+        .collect();
+    let area = |column, width| termantula_paint::CellRect {
+        column,
+        row: 0,
+        width,
+        height: 1,
+    };
+    // The row's, across the gap between cells, then the red cell's on it.
+    assert_eq!(
+        fills,
+        [(area(0, 4), (255, 255, 0)), (area(3, 1), (255, 0, 0))]
     );
 }

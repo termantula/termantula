@@ -22,4 +22,72 @@ input_file: tests/pages/tables.html
 37:1 "│"  #808080
 37:9 "│"  #808080
 38:1 "└───────┘"  #808080
-44:7 "[1][a picture]"  #0000ee underline
+44:16 " "  on #eeeeee
+44:17 "┌─────────────────┬──────────┬──────┬──────────┐"  #808080 on #eeeeee
+45:16 " "  on #eeeeee
+45:17 "│"  #808080 on #eeeeee
+45:18 "                 "  on #eeeeee
+45:35 "│"  #808080 on #eeeeee
+45:36 "          "  on #eeeeee
+45:46 "│"  #808080 on #eeeeee
+45:47 "      "  on #eeeeee
+45:53 "│"  #808080 on #eeeeee
+45:54 "          "  on #eeeeee
+45:64 "│"  #808080 on #eeeeee
+46:16 " "  on #eeeeee
+46:17 "│"  #808080 on #eeeeee
+46:18 "      "  on #eeeeee
+46:24 "Tall"  on #eeeeee bold
+46:28 "       "  on #eeeeee
+46:35 "│"  #808080 on #eeeeee
+46:36 " middle   "  on #eeeeee
+46:46 "│"  #808080 on #eeeeee
+46:47 " top  "  on #eeeeee
+46:53 "│"  #808080 on #eeeeee
+46:54 "          "  on #eeeeee
+46:64 "│"  #808080 on #eeeeee
+47:16 " "  on #eeeeee
+47:17 "│"  #808080 on #eeeeee
+47:18 "      "  on #eeeeee
+47:24 "cell"  on #eeeeee bold
+47:28 "       "  on #eeeeee
+47:35 "│"  #808080 on #eeeeee
+47:36 "          "  on #eeeeee
+47:46 "│"  #808080 on #eeeeee
+47:47 "      "  on #eeeeee
+47:53 "│"  #808080 on #eeeeee
+47:54 " bottom   "  on #eeeeee
+47:64 "│"  #808080 on #eeeeee
+48:16 " "  on #eeeeee
+48:17 "│"  #808080 on #eeeeee
+48:18 "                 "  on #eeeeee
+48:35 "│"  #808080 on #eeeeee
+48:36 "          "  on #eeeeee
+48:46 "│"  #808080 on #eeeeee
+48:47 "      "  on #eeeeee
+48:53 "│"  #808080 on #eeeeee
+48:54 "          "  on #eeeeee
+48:64 "│"  #808080 on #eeeeee
+49:16 " "  on #eeeeee
+49:17 "├─────────────────┼──────────┴──────┴──────────┤"  #808080 on #eeeeee
+50:16 " "  on #ffff00
+50:17 "│"  #808080 on #ffff00
+50:18 "                 "  on #ffff00
+50:35 "│"  #808080 on #ffff00
+50:36 "                            "  on #ffff00
+50:64 "│"  #808080 on #ffff00
+51:16 " "  on #ffff00
+51:17 "│"  #808080 on #ffff00
+51:18 "           right "  on #ffff00
+51:35 "│"  #808080 on #ffff00
+51:36 "           centre           "  on #ffff00
+51:64 "│"  #808080 on #ffff00
+52:16 " "  on #ffff00
+52:17 "│"  #808080 on #ffff00
+52:18 "                 "  on #ffff00
+52:35 "│"  #808080 on #ffff00
+52:36 "                            "  on #ffff00
+52:64 "│"  #808080 on #ffff00
+53:16 " "  on #eeeeee
+53:17 "└─────────────────┴────────────────────────────┘"  #808080 on #eeeeee
+58:7 "[1][a picture]"  #0000ee underline

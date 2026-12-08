@@ -3,8 +3,8 @@ source: tests/pages.rs
 expression: layout
 input_file: tests/pages/tables.html
 ---
-block <html> at 0,16 size 640x848
-  block <body> at 0,16 size 640x848
+block <html> at 0,16 size 640x1072
+  block <body> at 0,16 size 640x1072
     block <h1> at 0,16 size 640x16
       line at y 16: "Tables"
     block <p> at 0,48 size 640x32
@@ -28,7 +28,7 @@ block <html> at 0,16 size 640x848
       block <tbody> at 0,160 size 640x96
         block <tr> at 0,160 size 640x32
           block <td> rowspan 2 at 8,160 size 48x64
-            line at y 160: " Spider"
+            line at y 176: " Spider"
           block <td> at 64,160 size 32x32
             line at y 160: "        8"
           block <td> at 104,160 size 528x32
@@ -86,31 +86,51 @@ block <html> at 0,16 size 640x848
             line at y 624: "no"
           block <td> at 24,624 size 40x16
             line at y 624: "   lines"
-    block <p> at 0,656 size 640x16
-      line at y 656: "A figure laid out as a table, with its caption's border carrying on the table's:"
-    block <figure> at 40,688 size 128x64
-      anonymous block at 48,704 size 112x16
-        line at y 704: "      [1][a picture]"
-      block <figcaption> at 48,720 size 112x16
-        line at y 720: "      A cat, sitting"
-    block <p> at 0,768 size 640x16
-      line at y 768: "Table parts outside a table, and nested tables:"
-    block <div> at 0,800 size 640x16
-      anonymous table at 0,800 size 88x16
-        block <span> at 0,800 size 40x16
-          line at y 800: "loose"
-        block <span> at 48,800 size 40x16
-          line at y 800: "      cells"
-    block <table> at 0,816 size 112x48
-      block <tbody> at 0,816 size 112x48
-        block <tr> at 0,816 size 112x48
-          block <td> at 0,816 size 40x48
-            line at y 816: "outer"
-          block <td> at 48,816 size 64x48
-            block <table> at 48,816 size 64x48
-              block <tbody> at 48,832 size 64x16
-                block <tr> at 48,832 size 64x16
-                  block <td> at 56,832 size 16x16
-                    line at y 832: "       in"
-                  block <td> at 80,832 size 24x16
-                    line at y 832: "          ner"
+    block <p> at 0,656 size 640x32
+      line at y 656: "HTML attributes: align, valign, width, bgcolor and cellpadding, on a centred"
+      line at y 672: "table. Cells are in the middle of their row unless they say otherwise."
+    block <table> at 128.00,704 size 384.00x160
+      block <tbody> at 128.00,720 size 384.00x128
+        block <tr> at 128.00,720 size 384.00x64
+          block <th> at 136.00,720 size 136x64
+            line at y 736: "                       Tall"
+            line at y 752: "                       cell"
+          block <td> at 280,720 size 80x64
+            line at y 736: "                                    middle"
+          block <td> at 368,720 size 48x64
+            line at y 736: "                                               top"
+          block <td> at 424,720 size 80x64
+            line at y 752: "                                                      bottom"
+        block <tr> at 128.00,800 size 384.00x48
+          block <td> at 136.00,800 size 136x48
+            line at y 816: "                            right"
+          block <td> colspan 3 at 280,800 size 224x48
+            line at y 816: "                                              centre"
+    block <p> at 0,880 size 640x16
+      line at y 880: "A figure laid out as a table, with its caption's border carrying on the table's:"
+    block <figure> at 40,912 size 128x64
+      anonymous block at 48,928 size 112x16
+        line at y 928: "      [1][a picture]"
+      block <figcaption> at 48,944 size 112x16
+        line at y 944: "      A cat, sitting"
+    block <p> at 0,992 size 640x16
+      line at y 992: "Table parts outside a table, and nested tables:"
+    block <div> at 0,1024 size 640x16
+      anonymous table at 0,1024 size 88x16
+        block <span> at 0,1024 size 40x16
+          line at y 1024: "loose"
+        block <span> at 48,1024 size 40x16
+          line at y 1024: "      cells"
+    block <table> at 0,1040 size 112x48
+      block <tbody> at 0,1040 size 112x48
+        block <tr> at 0,1040 size 112x48
+          block <td> at 0,1040 size 40x48
+            line at y 1056: "outer"
+          block <td> at 48,1040 size 64x48
+            block <table> at 48,1040 size 64x48
+              block <tbody> at 48,1056 size 64x16
+                block <tr> at 48,1056 size 64x16
+                  block <td> at 56,1056 size 16x16
+                    line at y 1056: "       in"
+                  block <td> at 80,1056 size 24x16
+                    line at y 1056: "          ner"

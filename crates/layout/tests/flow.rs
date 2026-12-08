@@ -696,3 +696,42 @@ fn very_deep_nesting_lays_out() {
         Some("deep")
     );
 }
+
+#[test]
+fn table_cells_are_aligned_vertically_in_their_row() {
+    let html = "<table><tr><td>1<br>2<br>3<br>4<br>5\
+                <td>middle<td valign=top>top<td style='vertical-align: bottom'>bottom\
+                <td valign=baseline>baseline</table>";
+    let lines = lines(html);
+    let y_of = |text: &str| {
+        lines
+            .iter()
+            .find(|(_, line)| line.trim() == text)
+            .map(|(y, _)| *y)
+    };
+    // Five lines: the middle is the third (two lines of room above).
+    assert_eq!(y_of("middle"), Some(32.0));
+    assert_eq!(y_of("top"), Some(0.0));
+    assert_eq!(y_of("bottom"), Some(64.0));
+    assert_eq!(y_of("baseline"), Some(0.0));
+}
+
+#[test]
+fn table_cells_with_percentage_widths_get_that_share() {
+    let html = "<table width=100%><tr><td id=a width=25%>a<td id=b>b</table>";
+    // 79 columns after the gap: a quarter is 20 (19.75, rounded).
+    assert_eq!(rect(html, "a").2, 20.0 * 8.0);
+    assert_eq!(rect(html, "b").2, 59.0 * 8.0);
+}
+
+#[test]
+fn centred_tables_and_cell_alignment() {
+    let html = "<table align=center><tr><td align=right>wide cell<tr><td align=right>x</table>";
+    assert_eq!(
+        text_at(html, 640.0),
+        [
+            "                                   wide cell",
+            "                                           x"
+        ]
+    );
+}

@@ -53,6 +53,8 @@ pub enum Value {
     TextAlign(TextAlign),
     /// `caption-side`.
     CaptionSide(CaptionSide),
+    /// `vertical-align`.
+    VerticalAlign(VerticalAlign),
     /// Any of the `border` properties: the parts of each side it sets.
     Border(BorderValue),
     /// `inherit`, `initial` or `unset`, which any property can take.
@@ -115,6 +117,8 @@ pub enum Property {
     TextAlign,
     /// `caption-side`.
     CaptionSide,
+    /// `vertical-align`.
+    VerticalAlign,
     /// One of the `border` properties, such as `border-top-color`.
     Border(BorderProperty),
 }
@@ -344,6 +348,36 @@ impl CaptionSide {
     }
 }
 
+/// Values of `vertical-align`, as they affect table cells: where a cell's
+/// content goes in a row taller than it.
+/// See https://www.w3.org/TR/CSS2/tables.html#height-layout
+#[derive(Debug, Clone, Copy, PartialEq, Eq)]
+pub enum VerticalAlign {
+    /// `baseline`: the first lines of the row's cells line up, which in a
+    /// terminal, where every line is the same height, is the top. Also
+    /// `sub`, `super`, `text-top`, `text-bottom` and lengths, which only
+    /// move inline content.
+    Baseline,
+    /// `top`.
+    Top,
+    /// `middle`.
+    Middle,
+    /// `bottom`.
+    Bottom,
+}
+
+impl VerticalAlign {
+    /// The value as written in CSS, such as `middle`.
+    pub fn as_css(self) -> &'static str {
+        match self {
+            VerticalAlign::Baseline => "baseline",
+            VerticalAlign::Top => "top",
+            VerticalAlign::Middle => "middle",
+            VerticalAlign::Bottom => "bottom",
+        }
+    }
+}
+
 /// The keywords any property can take.
 /// See https://www.w3.org/TR/css-cascade-4/#defaulting-keywords
 #[derive(Debug, Clone, Copy, PartialEq, Eq)]
@@ -524,6 +558,7 @@ pub(crate) fn property_for_name(name: &str) -> Option<Property> {
         "box-sizing" => Property::BoxSizing,
         "text-align" => Property::TextAlign,
         "caption-side" => Property::CaptionSide,
+        "vertical-align" => Property::VerticalAlign,
         _ => return BorderProperty::from_name(name).map(Property::Border),
     })
 }
@@ -564,6 +599,7 @@ pub(crate) fn parse_value(name: &str, input: &mut Parser) -> Result<Value, Error
             Property::BoxSizing => Value::BoxSizing(parse_box_sizing(input)?),
             Property::TextAlign => Value::TextAlign(parse_text_align(input)?),
             Property::CaptionSide => Value::CaptionSide(parse_caption_side(input)?),
+            Property::VerticalAlign => Value::VerticalAlign(parse_vertical_align(input)?),
             Property::Border(property) => Value::Border(parse_border(property, input)?),
             _ => return Err(input.new_error_for_next_token()),
         },
@@ -805,6 +841,20 @@ fn parse_text_align(input: &mut Parser) -> Result<TextAlign, Error> {
         "-webkit-center" | "-moz-center" => TextAlign::Center,
         _ => return Err(input.new_error_for_next_token()),
     })
+}
+
+fn parse_vertical_align(input: &mut Parser) -> Result<VerticalAlign, Error> {
+    if let Ok(ident) = input.try_parse(|input| input.expect_ident_cloned()) {
+        return Ok(match ident.to_ascii_lowercase().as_str() {
+            "baseline" | "sub" | "super" | "text-top" | "text-bottom" => VerticalAlign::Baseline,
+            "top" => VerticalAlign::Top,
+            "middle" => VerticalAlign::Middle,
+            "bottom" => VerticalAlign::Bottom,
+            _ => return Err(input.new_error_for_next_token()),
+        });
+    }
+    // A length or percentage raises or lowers inline content.
+    parse_length_percentage(input).map(|_| VerticalAlign::Baseline)
 }
 
 fn parse_caption_side(input: &mut Parser) -> Result<CaptionSide, Error> {

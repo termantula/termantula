@@ -12,55 +12,72 @@ html  display: block
     p  display: block; margin: 16px 0px 16px 0px
     table  display: table; border-top: 1px solid currentcolor; border-right: 1px solid currentcolor; border-bottom: 1px solid currentcolor; border-left: 1px solid currentcolor
       caption  display: table-caption; text-align: center
-      thead  display: table-header-group
-        tr  display: table-row
-          th  display: table-cell; font-weight: 700; text-align: center; border-top: 1px solid currentcolor; border-right: 1px solid currentcolor; border-bottom: 1px solid currentcolor; border-left: 1px solid currentcolor
-          th  display: table-cell; font-weight: 700; text-align: center; border-top: 1px solid currentcolor; border-right: 1px solid currentcolor; border-bottom: 1px solid currentcolor; border-left: 1px solid currentcolor
-          th  display: table-cell; font-weight: 700; text-align: center; border-top: 1px solid currentcolor; border-right: 1px solid currentcolor; border-bottom: 1px solid currentcolor; border-left: 1px solid currentcolor
-      tfoot  display: table-footer-group
-        tr  display: table-row
-          td  display: table-cell; border-top: 1px solid currentcolor; border-right: 1px solid currentcolor; border-bottom: 1px solid currentcolor; border-left: 1px solid currentcolor
-      tbody  display: table-row-group
-        tr  display: table-row
-          td  display: table-cell; border-top: 1px solid currentcolor; border-right: 1px solid currentcolor; border-bottom: 1px solid currentcolor; border-left: 1px solid currentcolor
-          td  display: table-cell; border-top: 1px solid currentcolor; border-right: 1px solid currentcolor; border-bottom: 1px solid currentcolor; border-left: 1px solid currentcolor
-          td  display: table-cell; border-top: 1px solid currentcolor; border-right: 1px solid currentcolor; border-bottom: 1px solid currentcolor; border-left: 1px solid currentcolor
-        tr  display: table-row
-          td  display: table-cell; border-top: 1px solid currentcolor; border-right: 1px solid currentcolor; border-bottom: 1px solid currentcolor; border-left: 1px solid currentcolor
-        tr  display: table-row
-          td  display: table-cell; border-top: 1px solid currentcolor; border-right: 1px solid currentcolor; border-bottom: 1px solid currentcolor; border-left: 1px solid currentcolor
-          td  display: table-cell; border-top: 1px solid currentcolor; border-right: 1px solid currentcolor; border-bottom: 1px solid currentcolor; border-left: 1px solid currentcolor
-          td  display: table-cell; border-top: 1px solid currentcolor; border-right: 1px solid currentcolor; border-bottom: 1px solid currentcolor; border-left: 1px solid currentcolor
+      thead  display: table-header-group; vertical-align: middle
+        tr  display: table-row; vertical-align: middle
+          th  display: table-cell; font-weight: 700; text-align: center; vertical-align: middle; border-top: 1px solid currentcolor; border-right: 1px solid currentcolor; border-bottom: 1px solid currentcolor; border-left: 1px solid currentcolor
+          th  display: table-cell; font-weight: 700; text-align: center; vertical-align: middle; border-top: 1px solid currentcolor; border-right: 1px solid currentcolor; border-bottom: 1px solid currentcolor; border-left: 1px solid currentcolor
+          th  display: table-cell; font-weight: 700; text-align: center; vertical-align: middle; border-top: 1px solid currentcolor; border-right: 1px solid currentcolor; border-bottom: 1px solid currentcolor; border-left: 1px solid currentcolor
+      tfoot  display: table-footer-group; vertical-align: middle
+        tr  display: table-row; vertical-align: middle
+          td  display: table-cell; vertical-align: middle; border-top: 1px solid currentcolor; border-right: 1px solid currentcolor; border-bottom: 1px solid currentcolor; border-left: 1px solid currentcolor
+      tbody  display: table-row-group; vertical-align: middle
+        tr  display: table-row; vertical-align: middle
+          td  display: table-cell; vertical-align: middle; border-top: 1px solid currentcolor; border-right: 1px solid currentcolor; border-bottom: 1px solid currentcolor; border-left: 1px solid currentcolor
+          td  display: table-cell; vertical-align: middle; border-top: 1px solid currentcolor; border-right: 1px solid currentcolor; border-bottom: 1px solid currentcolor; border-left: 1px solid currentcolor
+          td  display: table-cell; vertical-align: middle; border-top: 1px solid currentcolor; border-right: 1px solid currentcolor; border-bottom: 1px solid currentcolor; border-left: 1px solid currentcolor
+        tr  display: table-row; vertical-align: middle
+          td  display: table-cell; vertical-align: middle; border-top: 1px solid currentcolor; border-right: 1px solid currentcolor; border-bottom: 1px solid currentcolor; border-left: 1px solid currentcolor
+        tr  display: table-row; vertical-align: middle
+          td  display: table-cell; vertical-align: middle; border-top: 1px solid currentcolor; border-right: 1px solid currentcolor; border-bottom: 1px solid currentcolor; border-left: 1px solid currentcolor
+          td  display: table-cell; vertical-align: middle; border-top: 1px solid currentcolor; border-right: 1px solid currentcolor; border-bottom: 1px solid currentcolor; border-left: 1px solid currentcolor
+          td  display: table-cell; vertical-align: middle; border-top: 1px solid currentcolor; border-right: 1px solid currentcolor; border-bottom: 1px solid currentcolor; border-left: 1px solid currentcolor
     p  display: block; margin: 16px 0px 16px 0px
     table  display: table
-      tbody  display: table-row-group
-        tr  display: table-row
-          th  display: table-cell; font-weight: 700; text-align: center; border-bottom: 1px solid #888888
-          th  display: table-cell; font-weight: 700; text-align: center; border-bottom: 1px solid #888888
-        tr  display: table-row
-          td  display: table-cell
-          td  display: table-cell
+      tbody  display: table-row-group; vertical-align: middle
+        tr  display: table-row; vertical-align: middle
+          th  display: table-cell; font-weight: 700; text-align: center; vertical-align: middle; border-bottom: 1px solid #888888
+          th  display: table-cell; font-weight: 700; text-align: center; vertical-align: middle; border-bottom: 1px solid #888888
+        tr  display: table-row; vertical-align: middle
+          td  display: table-cell; vertical-align: middle
+          td  display: table-cell; vertical-align: middle
     p  display: block; margin: 16px 0px 16px 0px
     table  display: table; width: 100%; border-top: 2px solid #008000; border-right: 2px solid #008000; border-bottom: 2px solid #008000; border-left: 2px solid #008000
-      tbody  display: table-row-group
-        tr  display: table-row
-          td  display: table-cell
-          td  display: table-cell
+      tbody  display: table-row-group; vertical-align: middle
+        tr  display: table-row; vertical-align: middle
+          td  display: table-cell; vertical-align: middle
+          td  display: table-cell; vertical-align: middle
     p  display: block; margin: 16px 0px 16px 0px
       code  display: inline
       code  display: inline
     table  display: table; border-top: 1px outset #808080; border-right: 1px outset #808080; border-bottom: 1px outset #808080; border-left: 1px outset #808080
-      tbody  display: table-row-group
-        tr  display: table-row
-          td  display: table-cell; border-top: 1px inset #808080; border-right: 1px inset #808080; border-bottom: 1px inset #808080; border-left: 1px inset #808080
-          td  display: table-cell; border-top: 1px inset #808080; border-right: 1px inset #808080; border-bottom: 1px inset #808080; border-left: 1px inset #808080
-        tr  display: table-row
-          td  display: table-cell; border-top: 1px inset #808080; border-right: 1px inset #808080; border-bottom: 1px inset #808080; border-left: 1px inset #808080
+      tbody  display: table-row-group; vertical-align: middle
+        tr  display: table-row; vertical-align: middle
+          td  display: table-cell; vertical-align: middle; border-top: 1px inset #808080; border-right: 1px inset #808080; border-bottom: 1px inset #808080; border-left: 1px inset #808080
+          td  display: table-cell; vertical-align: middle; border-top: 1px inset #808080; border-right: 1px inset #808080; border-bottom: 1px inset #808080; border-left: 1px inset #808080
+        tr  display: table-row; vertical-align: middle
+          td  display: table-cell; vertical-align: middle; border-top: 1px inset #808080; border-right: 1px inset #808080; border-bottom: 1px inset #808080; border-left: 1px inset #808080
     table  display: table
-      tbody  display: table-row-group
-        tr  display: table-row
-          td  display: table-cell
-          td  display: table-cell
+      tbody  display: table-row-group; vertical-align: middle
+        tr  display: table-row; vertical-align: middle
+          td  display: table-cell; vertical-align: middle
+          td  display: table-cell; vertical-align: middle
+    p  display: block; margin: 16px 0px 16px 0px
+      code  display: inline
+      code  display: inline
+      code  display: inline
+      code  display: inline
+      code  display: inline
+    table  display: table; background-color: #eeeeee; margin: 0px auto 0px auto; width: 60.000004%; border-top: 1px outset #808080; border-right: 1px outset #808080; border-bottom: 1px outset #808080; border-left: 1px outset #808080
+      tbody  display: table-row-group; vertical-align: middle
+        tr  display: table-row; vertical-align: middle
+          th  display: table-cell; font-weight: 700; padding: 8px 8px 8px 8px; text-align: center; vertical-align: middle; border-top: 1px inset #808080; border-right: 1px inset #808080; border-bottom: 1px inset #808080; border-left: 1px inset #808080
+            br  display: inline; font-weight: 700; text-align: center
+          td  display: table-cell; padding: 8px 8px 8px 8px; vertical-align: middle; border-top: 1px inset #808080; border-right: 1px inset #808080; border-bottom: 1px inset #808080; border-left: 1px inset #808080
+          td  display: table-cell; padding: 8px 8px 8px 8px; vertical-align: top; border-top: 1px inset #808080; border-right: 1px inset #808080; border-bottom: 1px inset #808080; border-left: 1px inset #808080
+          td  display: table-cell; padding: 8px 8px 8px 8px; vertical-align: bottom; border-top: 1px inset #808080; border-right: 1px inset #808080; border-bottom: 1px inset #808080; border-left: 1px inset #808080
+        tr  display: table-row; background-color: #ffff00; vertical-align: middle
+          td  display: table-cell; padding: 8px 8px 8px 8px; width: 40%; text-align: end; vertical-align: middle; border-top: 1px inset #808080; border-right: 1px inset #808080; border-bottom: 1px inset #808080; border-left: 1px inset #808080
+          td  display: table-cell; padding: 8px 8px 8px 8px; text-align: center; vertical-align: middle; border-top: 1px inset #808080; border-right: 1px inset #808080; border-bottom: 1px inset #808080; border-left: 1px inset #808080
     p  display: block; margin: 16px 0px 16px 0px
     figure  display: table; margin: 16px 40px 16px 40px; border-top: 1px solid currentcolor; border-right: 1px solid currentcolor; border-left: 1px solid currentcolor
       a  display: inline; color: #0000ee; text-decoration-line: underline
@@ -70,12 +87,12 @@ html  display: block
       span  display: table-cell
       span  display: table-cell
     table  display: table
-      tbody  display: table-row-group
-        tr  display: table-row
-          td  display: table-cell
-          td  display: table-cell
+      tbody  display: table-row-group; vertical-align: middle
+        tr  display: table-row; vertical-align: middle
+          td  display: table-cell; vertical-align: middle
+          td  display: table-cell; vertical-align: middle
             table  display: table; border-top: 1px solid currentcolor; border-right: 1px solid currentcolor; border-bottom: 1px solid currentcolor; border-left: 1px solid currentcolor
-              tbody  display: table-row-group
-                tr  display: table-row
-                  td  display: table-cell; border-top: 1px solid currentcolor; border-right: 1px solid currentcolor; border-bottom: 1px solid currentcolor; border-left: 1px solid currentcolor
-                  td  display: table-cell; border-top: 1px solid currentcolor; border-right: 1px solid currentcolor; border-bottom: 1px solid currentcolor; border-left: 1px solid currentcolor
+              tbody  display: table-row-group; vertical-align: middle
+                tr  display: table-row; vertical-align: middle
+                  td  display: table-cell; vertical-align: middle; border-top: 1px solid currentcolor; border-right: 1px solid currentcolor; border-bottom: 1px solid currentcolor; border-left: 1px solid currentcolor
+                  td  display: table-cell; vertical-align: middle; border-top: 1px solid currentcolor; border-right: 1px solid currentcolor; border-bottom: 1px solid currentcolor; border-left: 1px solid currentcolor

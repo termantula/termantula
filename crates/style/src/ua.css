@@ -133,6 +133,8 @@ tbody { display: table-row-group; }
 tfoot { display: table-footer-group; }
 tr { display: table-row; }
 td, th { display: table-cell; }
+thead, tbody, tfoot, tr { vertical-align: middle; }
+td, th { vertical-align: inherit; }
 th {
   font-weight: bold;
 }

@@ -1465,7 +1465,7 @@ content
    ─────────────────────────────────────────────────────────────────────────
                           Suborder [876]Opisthothelae
    ─────────────────────────────────────────────────────────────────────────
-     [877]Mygalomorphae  │ [878]Actinopodidae (mouse spiders and relatives)
+                         │ [878]Actinopodidae (mouse spiders and relatives)
                          │ [879]Anamidae [880]Antrodiaetidae (folding
                          │ trapdoor spiders) [881]Atracidae (Australian
                          │ funnel-web spiders) [882]Atypidae (atypical
@@ -1476,7 +1476,7 @@ content
                          │ [887]Dipluridae (funnel-web tarantulas)
                          │ [888]Entypesidae [889]Euagridae [890]Euctenizidae
                          │ [891]Halonoproctidae [892]Hexathelidae
-                         │ (funnel-webs or venomous funnel-web tarantulas)
+     [877]Mygalomorphae  │ (funnel-webs or venomous funnel-web tarantulas)
                          │ [893]Hexurellidae [894]Idiopidae
                          │ [895]Ischnothelidae [896]Macrothelidae
                          │ [897]Mecicobothriidae (dwarf tarantulas)
@@ -1489,7 +1489,7 @@ content
                          │ [908]Theraphosidae (true tarantulas)
                          │
    ──────────────────────┼──────────────────────────────────────────────────
-     [909]Araneomorphae  │  Non-entelegynes   │ [910]Archaeidae (pelican
+                         │                    │ [910]Archaeidae (pelican
                          │                    │ spiders)
                          │                    │ [911]Archoleptonetidae
                          │                    │ [912]Austrochilidae
@@ -1509,7 +1509,7 @@ content
                          │                    │ [923]Ochyroceratidae (midget
                          │                    │ ground weavers)
                          │                    │ [924]Oonopidae (goblin
-                         │                    │ spiders) [925]Orsolobidae
+                         │  Non-entelegynes   │ spiders) [925]Orsolobidae
                          │                    │ [926]Pacullidae
                          │                    │ [927]Palpimanidae
                          │                    │ (palp-footed spiders)
@@ -1531,7 +1531,7 @@ content
                          │                    │ (Trogloraptor marchingtoni)
                          │                    │
                          │────────────────────┼─────────────────────────────
-                         │  [939]Entelegynae  │ [940]Agelenidae (araneomorph
+                         │                    │ [940]Agelenidae (araneomorph
                          │                    │ funnel weavers)
                          │                    │ [941]Amaurobiidae (tangled
                          │                    │ nest spiders) [942]Anapidae
@@ -1558,7 +1558,7 @@ content
                          │                    │ [959]Dolomedidae
                          │                    │ [960]Eresidae (velvet
                          │                    │ spiders) [961]Fonteferreidae
-                         │                    │ [962]Gallieniellidae
+     [909]Araneomorphae  │                    │ [962]Gallieniellidae
                          │                    │ [963]Gnaphosidae
                          │                    │ (flat-bellied ground
                          │                    │ spiders) [964]Hahniidae
@@ -1579,7 +1579,7 @@ content
                          │                    │ spiders) [975]Miturgidae
                          │                    │ [976]Myrmecicultoridae
                          │                    │ [977]Mysmenidae (spurred
-                         │                    │ orb-weavers) [978]Nesticidae
+                         │  [939]Entelegynae  │ orb-weavers) [978]Nesticidae
                          │                    │ (cave cobweb spiders)
                          │                    │ [979]Nicodamidae (red and
                          │                    │ black spiders)
@@ -1634,7 +1634,7 @@ content
 
                             [1017]Taxon identifiers
    ─────────────────┬───────────────────────────────────────────────────────
-     Theraphosidae  │
+                    │
                     │ [1018]Wikidata: [1019]Q213383 [1020]Wikispecies:
                     │ [1021]Theraphosidae [1022]ADW: [1023]Theraphosidae
                     │ [1024]AFD: [1025]Theraphosidae BioLib: [1026]133493
@@ -1642,7 +1642,7 @@ content
                     │ [1031]CoL: [1032]H6K [1033]EoL: [1034]170 [1035]EPPO:
                     │ [1036]1THPSF [1037]Fauna Europaea: [1038]10635
                     │ [1039]Fauna Europaea (new):
-                    │ [1040]84a219d3-b640-4b64-aee0-d308a7a54cff [1041]GBIF
+     Theraphosidae  │ [1040]84a219d3-b640-4b64-aee0-d308a7a54cff [1041]GBIF
                     │ (old): [1042]5650 [1043]iNaturalist: [1044]47424
                     │ [1045]IRMNG: [1046]101227 [1047]ITIS: [1048]847765
                     │ [1049]NCBI: [1050]6895 NZOR:
@@ -1654,15 +1654,15 @@ content
 
              [1060]Authority control databases [1061]Edit this at
                                    Wikidata
-   ────────────────────────┬────────────────────────────────────────────────
-            International  │ [1062]GND
-                           │
-   ────────────────────────┼────────────────────────────────────────────────
-                 National  │ [1063]Czech Republic[1064]Latvia[1065]Israel
-                           │
-   ────────────────────────┼────────────────────────────────────────────────
-                    Other  │ [1066]Yale LUX
-                           │
+   ─────────────────┬───────────────────────────────────────────────────────
+     International  │ [1062]GND
+                    │
+   ─────────────────┼───────────────────────────────────────────────────────
+          National  │ [1063]Czech Republic[1064]Latvia[1065]Israel
+                    │
+   ─────────────────┼───────────────────────────────────────────────────────
+             Other  │ [1066]Yale LUX
+                    │
 
     [1067]Categories: [1068]Extant Miocene first appearances[1069]Tarantulas
 

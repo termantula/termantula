@@ -12,8 +12,8 @@ spanning rows and columns, and a footer written before the body.
 ┌──────┬────┬──────────────────────────────────────────────────────────────────┐
 │ Name │Legs│                              Notes                               │
 ├──────┼────┼──────────────────────────────────────────────────────────────────┤
-│Spider│8   │Eight eyes too, and a note long enough that it has to wrap onto a │
-│      │    │second line                                                       │
+│      │8   │Eight eyes too, and a note long enough that it has to wrap onto a │
+│Spider│    │second line                                                       │
 │      ├────┴──────────────────────────────────────────────────────────────────┤
 │      │Spans the last two columns                                             │
 ├──────┼────┬──────────────────────────────────────────────────────────────────┤
@@ -43,6 +43,20 @@ The border attribute, and border=0:
 └───────┘
 no lines
 
+HTML attributes: align, valign, width, bgcolor and cellpadding, on a centred
+table. Cells are in the middle of their row unless they say otherwise.
+
+                ┌─────────────────┬──────────┬──────┬──────────┐
+                │                 │          │      │          │
+                │      Tall       │ middle   │ top  │          │
+                │      cell       │          │      │ bottom   │
+                │                 │          │      │          │
+                ├─────────────────┼──────────┴──────┴──────────┤
+                │                 │                            │
+                │           right │           centre           │
+                │                 │                            │
+                └─────────────────┴────────────────────────────┘
+
 A figure laid out as a table, with its caption's border carrying on the table's:
 
      ┌──────────────┐
@@ -53,8 +67,8 @@ A figure laid out as a table, with its caption's border carrying on the table's:
 Table parts outside a table, and nested tables:
 
 loose cells
-outer ┌──┬───┐
-      │in│ner│
+      ┌──┬───┐
+outer │in│ner│
       └──┴───┘
 
 References

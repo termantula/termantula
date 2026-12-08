@@ -297,3 +297,50 @@ fn cascade_inheritance_and_variables() {
         "{dump}"
     );
 }
+
+#[test]
+fn html_attributes_are_hints_that_css_beats() {
+    let document = Document::parse(
+        "<style>td.css { text-align: left; background-color: white }</style>\
+         <table width=50% bgcolor=eee cellpadding=4 align=center>\
+         <tr align=right valign=top>\
+         <td width=100 valign=bottom>a<td class=css align=center bgcolor=red>b\
+         </table><p align=justify>text</p><font color=green>x</font>",
+    );
+    let styles = compute_styles(&document, &sheets(&document), &Viewport::default());
+    let dump = styles.dump(&document);
+    for expected in [
+        "table  display: table; background-color: #eeeeee; margin: 0px auto 0px auto; width: 50%",
+        "tr  display: table-row; text-align: end; vertical-align: top",
+        // The cell's own `valign` beats the row's, and `cellpadding` pads it.
+        "td  display: table-cell; padding: 4px 4px 4px 4px; width: 100px; text-align: end; \
+         vertical-align: bottom",
+        // CSS beats the attributes; the row's alignment is inherited.
+        "td  display: table-cell; background-color: #ffffff; padding: 4px 4px 4px 4px; \
+         vertical-align: top",
+        "p  display: block; margin: 16px 0px 16px 0px; text-align: justify",
+        "font  display: inline; color: #008000",
+    ] {
+        assert!(dump.contains(expected), "{expected}\n{dump}");
+    }
+}
+
+#[test]
+fn vertical_align() {
+    use termantula_style::VerticalAlign;
+    for (css, expected) in [
+        ("top", VerticalAlign::Top),
+        ("Middle", VerticalAlign::Middle),
+        ("bottom", VerticalAlign::Bottom),
+        ("baseline", VerticalAlign::Baseline),
+        ("super", VerticalAlign::Baseline),
+        ("-2px", VerticalAlign::Baseline),
+    ] {
+        assert_eq!(
+            value(&format!("vertical-align: {css}")),
+            Some(Value::VerticalAlign(expected)),
+            "{css}"
+        );
+    }
+    assert_eq!(value("vertical-align: center"), None);
+}

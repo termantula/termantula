@@ -32,15 +32,15 @@ html  display: block; color: #000000; background-color: #ffffff
         h2  display: block; color: #000000; font-weight: 700; text-decoration-line: underline; margin: 10px 10px 10px 10px; text-align: center
         div  display: block; color: #000000
           p  display: block; color: #000000; margin: 16px 0px 16px 0px
-            kbd  display: inline-block; color: #000000; background-color: #f2f2f2; padding: 4px 5px 4px 5px; border-top: 1px solid #cccccc; border-right: 1px solid #cccccc; border-bottom: 1px solid #cccccc; border-left: 1px solid #cccccc
-            kbd  display: inline-block; color: #000000; background-color: #f2f2f2; padding: 4px 5px 4px 5px; border-top: 1px solid #cccccc; border-right: 1px solid #cccccc; border-bottom: 1px solid #cccccc; border-left: 1px solid #cccccc
+            kbd  display: inline-block; color: #000000; background-color: #f2f2f2; padding: 4px 5px 4px 5px; vertical-align: middle; border-top: 1px solid #cccccc; border-right: 1px solid #cccccc; border-bottom: 1px solid #cccccc; border-left: 1px solid #cccccc
+            kbd  display: inline-block; color: #000000; background-color: #f2f2f2; padding: 4px 5px 4px 5px; vertical-align: middle; border-top: 1px solid #cccccc; border-right: 1px solid #cccccc; border-bottom: 1px solid #cccccc; border-left: 1px solid #cccccc
           p  display: block; color: #000000; margin: 16px 0px 16px 0px
-            kbd  display: inline-block; color: #000000; background-color: #f2f2f2; padding: 4px 5px 4px 5px; border-top: 1px solid #cccccc; border-right: 1px solid #cccccc; border-bottom: 1px solid #cccccc; border-left: 1px solid #cccccc
-            kbd  display: inline-block; color: #000000; background-color: #f2f2f2; padding: 4px 5px 4px 5px; border-top: 1px solid #cccccc; border-right: 1px solid #cccccc; border-bottom: 1px solid #cccccc; border-left: 1px solid #cccccc
+            kbd  display: inline-block; color: #000000; background-color: #f2f2f2; padding: 4px 5px 4px 5px; vertical-align: middle; border-top: 1px solid #cccccc; border-right: 1px solid #cccccc; border-bottom: 1px solid #cccccc; border-left: 1px solid #cccccc
+            kbd  display: inline-block; color: #000000; background-color: #f2f2f2; padding: 4px 5px 4px 5px; vertical-align: middle; border-top: 1px solid #cccccc; border-right: 1px solid #cccccc; border-bottom: 1px solid #cccccc; border-left: 1px solid #cccccc
           p  display: block; color: #000000; margin: 16px 0px 16px 0px
-            kbd  display: inline-block; color: #000000; background-color: #f2f2f2; padding: 4px 5px 4px 5px; border-top: 1px solid #cccccc; border-right: 1px solid #cccccc; border-bottom: 1px solid #cccccc; border-left: 1px solid #cccccc
+            kbd  display: inline-block; color: #000000; background-color: #f2f2f2; padding: 4px 5px 4px 5px; vertical-align: middle; border-top: 1px solid #cccccc; border-right: 1px solid #cccccc; border-bottom: 1px solid #cccccc; border-left: 1px solid #cccccc
           p  display: block; color: #000000; margin: 16px 0px 16px 0px
-            kbd  display: inline-block; color: #000000; background-color: #f2f2f2; padding: 4px 5px 4px 5px; border-top: 1px solid #cccccc; border-right: 1px solid #cccccc; border-bottom: 1px solid #cccccc; border-left: 1px solid #cccccc
+            kbd  display: inline-block; color: #000000; background-color: #f2f2f2; padding: 4px 5px 4px 5px; vertical-align: middle; border-top: 1px solid #cccccc; border-right: 1px solid #cccccc; border-bottom: 1px solid #cccccc; border-left: 1px solid #cccccc
     div#mdbook-body-container  display: block; color: #000000
       script  display: none; color: #000000
       script  display: none; color: #000000

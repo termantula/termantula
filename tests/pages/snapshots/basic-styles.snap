@@ -47,16 +47,16 @@ html  display: block
         img  display: inline
       h3  display: block; font-weight: 700; margin: 16px 0px 16px 0px
       table  display: table
-        tbody  display: table-row-group
-          tr  display: table-row
-            th  display: table-cell; font-weight: 700; text-align: center
-            th  display: table-cell; font-weight: 700; text-align: center
-          tr  display: table-row
-            td  display: table-cell
-            td  display: table-cell
-          tr  display: table-row
-            td  display: table-cell
-            td  display: table-cell
+        tbody  display: table-row-group; vertical-align: middle
+          tr  display: table-row; vertical-align: middle
+            th  display: table-cell; font-weight: 700; text-align: center; vertical-align: middle
+            th  display: table-cell; font-weight: 700; text-align: center; vertical-align: middle
+          tr  display: table-row; vertical-align: middle
+            td  display: table-cell; vertical-align: middle
+            td  display: table-cell; vertical-align: middle
+          tr  display: table-row; vertical-align: middle
+            td  display: table-cell; vertical-align: middle
+            td  display: table-cell; vertical-align: middle
       h3  display: block; font-weight: 700; margin: 16px 0px 16px 0px
       p  display: block; margin: 16px 0px 16px 0px
       p  display: none; margin: 16px 0px 16px 0px

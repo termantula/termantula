@@ -8,8 +8,11 @@
 //! column between them. Each row is as tall as its tallest cell.
 //! See https://www.w3.org/TR/CSS2/tables.html#auto-table-layout
 
+use std::ops::Range;
+
 use style::{
     BoxSizing, CaptionSide, ComputedStyle, Display, LengthPercentage, LengthPercentageAuto,
+    VerticalAlign,
 };
 
 use super::{
@@ -246,6 +249,19 @@ impl Grid {
     }
 }
 
+/// The percentage width each column of `grid` asks for, if any: the
+/// largest its cells (those in it alone) ask for.
+fn column_percents(tree: &BoxTree, grid: &Grid) -> Vec<Option<f32>> {
+    let mut percents = vec![None; grid.columns];
+    for cell in grid.cells.iter().filter(|cell| cell.columns == 1) {
+        if let LengthPercentageAuto::Percent(percent) = tree.get(cell.id).style.width {
+            let wanted: &mut Option<f32> = &mut percents[cell.column];
+            *wanted = Some(wanted.map_or(percent, |other| other.max(percent)));
+        }
+    }
+    percents
+}
+
 /// Puts cells that were not in a row into a row of their own.
 fn end_loose(
     loose: &mut Vec<BoxId>,
@@ -315,8 +331,9 @@ fn share(amount: usize, weights: &[usize]) -> Vec<usize> {
 /// The widths of columns whose narrowest and widest widths are `min` and
 /// `max`, sharing `room` columns. Each column gets at least its narrowest
 /// width; room beyond that goes to the columns that can use it, in
-/// proportion to how much more they could use.
-fn distribute(min: &[usize], max: &[usize], room: usize) -> Vec<usize> {
+/// proportion to how much more they could use. Room beyond their widest
+/// goes to the columns not `fixed` (by a percentage width), if any.
+fn distribute(min: &[usize], max: &[usize], fixed: &[bool], room: usize) -> Vec<usize> {
     let total_min: usize = min.iter().sum();
     let total_max: usize = max.iter().sum();
     if room <= total_min {
@@ -324,7 +341,14 @@ fn distribute(min: &[usize], max: &[usize], room: usize) -> Vec<usize> {
     }
     let (base, weights, amount) = if room >= total_max {
         // Everything fits unwrapped; wider columns get more of the rest.
-        let weights = if total_max == 0 {
+        let free: Vec<usize> = max
+            .iter()
+            .zip(fixed)
+            .map(|(&max, &fixed)| if fixed { 0 } else { max.max(1) })
+            .collect();
+        let weights = if free.iter().any(|&weight| weight > 0) {
+            free
+        } else if total_max == 0 {
             vec![1; max.len()]
         } else {
             max.to_vec()
@@ -536,7 +560,19 @@ impl Flow<'_> {
         let lines = grid.lines(tree, id);
         let (min, max) = self.column_sizes(&grid);
         let room = ((width / CELL_WIDTH).floor() as usize).saturating_sub(lines.across());
-        let widths = distribute(&min, &max, room);
+        // A column with a percentage width (from its cells, as with
+        // `<td width="30%">`) wants that share of the room, if its content
+        // fits in it, rather than its content's width.
+        let mut max = max;
+        let percents = column_percents(tree, &grid);
+        for (column, percent) in percents.iter().enumerate() {
+            if let Some(percent) = percent {
+                let share = (room as f32 * percent / 100.0).round() as usize;
+                max[column] = share.max(min[column]);
+            }
+        }
+        let fixed: Vec<bool> = percents.iter().map(Option::is_some).collect();
+        let widths = distribute(&min, &max, &fixed, room);
         // Where each column starts, in columns from `x`, and where each
         // vertical line (or the gap between columns) is: `before[c]` is
         // just before column `c`, and the last just after the last column.
@@ -592,6 +628,9 @@ impl Flow<'_> {
         // The cells spanning more than one row, and their heights, by the
         // row they end in.
         let mut spans_ending: Vec<Vec<(usize, f32)>> = vec![Vec::new(); grid.rows.len()];
+        // For each cell, the text and border lines it made, and its height,
+        // to move it down within its row once the row's height is known.
+        let mut made = Vec::with_capacity(grid.cells.len());
         let mut next = 0;
         for (index, row) in grid.rows.iter().enumerate() {
             if lines.horizontal[index] {
@@ -604,6 +643,7 @@ impl Flow<'_> {
             while let Some(cell) = grid.cells.get(next)
                 && cell.row == index
             {
+                let (lines_before, borders_before) = (self.lines.len(), self.borders.len());
                 let cell_height = self.cell(
                     cell.id,
                     px(starts[cell.column]),
@@ -612,6 +652,11 @@ impl Flow<'_> {
                     cell_text,
                     link,
                 );
+                made.push((
+                    lines_before..self.lines.len(),
+                    borders_before..self.borders.len(),
+                    cell_height,
+                ));
                 if cell.rows == 1 {
                     height = height.max(cell_height);
                 } else {
@@ -661,6 +706,20 @@ impl Flow<'_> {
                 width,
                 height: bottom - top,
             });
+        }
+        // `vertical-align`: content goes down by half the room left in its
+        // rows (`middle`) or all of it (`bottom`), in whole lines.
+        // See https://www.w3.org/TR/CSS2/tables.html#height-layout
+        for (cell, (lines_made, borders_made, cell_height)) in grid.cells.iter().zip(made) {
+            let room = bottoms[cell.row + cell.rows - 1] - tops[cell.row] - cell_height;
+            let down = match tree.get(cell.id).style.vertical_align {
+                VerticalAlign::Baseline | VerticalAlign::Top => 0.0,
+                VerticalAlign::Middle => (room / 2.0 / LINE_HEIGHT).floor() * LINE_HEIGHT,
+                VerticalAlign::Bottom => (room / LINE_HEIGHT).floor() * LINE_HEIGHT,
+            };
+            if down > 0.0 {
+                self.move_down(cell.id, lines_made, borders_made, down);
+            }
         }
         for cell in &grid.cells {
             let top = tops[cell.row];
@@ -752,6 +811,25 @@ impl Flow<'_> {
             self.borders = borders;
         }
         cursor - y
+    }
+
+    /// Moves what is inside box `id` down by `down` pixels: the boxes in
+    /// it, and the text and border lines it made, which are these ranges
+    /// of [`Flow::lines`] and [`Flow::borders`].
+    fn move_down(&mut self, id: BoxId, lines: Range<usize>, borders: Range<usize>, down: f32) {
+        for line in &mut self.lines[lines] {
+            line.rect.y += down;
+        }
+        for border in &mut self.borders[borders] {
+            border.y += down;
+        }
+        let mut stack = self.tree.get(id).children.clone();
+        while let Some(inside) = stack.pop() {
+            if let Some(rect) = &mut self.rects[inside.index()] {
+                rect.y += down;
+            }
+            stack.extend(self.tree.get(inside).children.iter().copied());
+        }
     }
 
     /// Lays out table caption `id` at `x` and `y`, `width` pixels wide,
@@ -884,18 +962,31 @@ mod tests {
 
     #[test]
     fn columns_get_what_they_want_when_it_fits() {
-        assert_eq!(distribute(&[3, 4], &[10, 20], 30), [10, 20]);
+        assert_eq!(
+            distribute(&[3, 4], &[10, 20], &[false, false], 30),
+            [10, 20]
+        );
         // More room: wider columns get more of it.
-        assert_eq!(distribute(&[3, 4], &[10, 20], 33), [11, 22]);
+        assert_eq!(
+            distribute(&[3, 4], &[10, 20], &[false, false], 33),
+            [11, 22]
+        );
     }
 
     #[test]
     fn columns_share_what_room_there_is() {
         // Each gets its narrowest, plus room in proportion to what more it
         // could use (7 and 16 here).
-        assert_eq!(distribute(&[3, 4], &[10, 20], 14), [5, 9]);
+        assert_eq!(distribute(&[3, 4], &[10, 20], &[false, false], 14), [5, 9]);
         // Too little room: the narrowest widths, which overflow.
-        assert_eq!(distribute(&[3, 4], &[10, 20], 5), [3, 4]);
+        assert_eq!(distribute(&[3, 4], &[10, 20], &[false, false], 5), [3, 4]);
+    }
+
+    #[test]
+    fn spare_room_skips_columns_with_percentage_widths() {
+        assert_eq!(distribute(&[1, 1], &[20, 1], &[true, false], 79), [20, 59]);
+        // Unless they all have one.
+        assert_eq!(distribute(&[1, 1], &[20, 20], &[true, true], 80), [40, 40]);
     }
 
     #[test]

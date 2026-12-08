@@ -39,6 +39,15 @@ cells spanning rows and columns, and a footer written before the body.</p>
 <table border=1><tr><td>one</td><td>two</td></tr><tr><td colspan=2>both</td></tr></table>
 <table border=0><tr><td>no</td><td>lines</td></tr></table>
 
+<p>HTML attributes: <code>align</code>, <code>valign</code>,
+<code>width</code>, <code>bgcolor</code> and <code>cellpadding</code>, on a
+centred table. Cells are in the middle of their row unless they say
+otherwise.</p>
+<table border=1 align=center width=60% cellpadding=8 bgcolor="#eeeeee">
+  <tr><th>Tall<br>cell</th><td>middle</td><td valign=top>top</td><td valign=bottom>bottom</td></tr>
+  <tr bgcolor=yellow><td align=right width=40%>right</td><td align=center colspan=3>centre</td></tr>
+</table>
+
 <p>A figure laid out as a table, with its caption's border carrying on the
 table's:</p>
 <figure><a href="cat.png">[a picture]</a><figcaption>A cat, sitting</figcaption></figure>

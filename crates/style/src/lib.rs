@@ -15,6 +15,7 @@
 
 mod cascade;
 mod custom;
+mod hints;
 mod matching;
 mod media;
 mod selector;
@@ -31,7 +32,7 @@ pub use values::{
     BorderProperty, BorderStyle, BorderValue, BoxSizing, CaptionSide, Color, CssWideKeyword,
     Declaration, Display, FontStyle, FontWeight, LengthPercentage, LengthPercentageAuto,
     MEDIUM_BORDER, Property, Rgba, Side, TRANSPARENT, TextAlign, TextDecorationLine, Value,
-    WhiteSpace,
+    VerticalAlign, WhiteSpace,
 };
 
 use cssparser::{

@@ -10,8 +10,8 @@ use crate::custom::{self, CustomProperties};
 use crate::{
     BorderStyle, BoxSizing, CaptionSide, Color, CssWideKeyword, Declaration, Display, FontStyle,
     FontWeight, LengthPercentage, LengthPercentageAuto, MEDIUM_BORDER, Property, Rgba, Rule,
-    Specificity, Stylesheet, TRANSPARENT, TextAlign, TextDecorationLine, Value, Viewport,
-    WhiteSpace, parse_declarations,
+    Specificity, Stylesheet, TRANSPARENT, TextAlign, TextDecorationLine, Value, VerticalAlign,
+    Viewport, WhiteSpace, parse_declarations,
 };
 
 /// The built-in stylesheet every page starts with.
@@ -62,6 +62,8 @@ pub struct ComputedStyle {
     pub text_align: TextAlign,
     /// Which side of its table a caption goes on. Inherited.
     pub caption_side: CaptionSide,
+    /// Where a table cell's content goes in its row. Not inherited.
+    pub vertical_align: VerticalAlign,
     /// Each border's style: top, right, bottom and left. Not inherited.
     pub border_style: [BorderStyle; 4],
     /// Each border's width, in pixels. Not inherited.
@@ -110,6 +112,7 @@ impl ComputedStyle {
         box_sizing: BoxSizing::ContentBox,
         text_align: TextAlign::Start,
         caption_side: CaptionSide::Top,
+        vertical_align: VerticalAlign::Baseline,
         border_style: [BorderStyle::None; 4],
         border_width: [MEDIUM_BORDER; 4],
         border_color: [Color::CurrentColor; 4],
@@ -221,6 +224,9 @@ fn describe(style: &ComputedStyle) -> String {
     }
     if style.caption_side != initial.caption_side {
         parts.push(format!("caption-side: {}", style.caption_side.as_css()));
+    }
+    if style.vertical_align != initial.vertical_align {
+        parts.push(format!("vertical-align: {}", style.vertical_align.as_css()));
     }
     // Only the borders that are drawn.
     for (side, name) in ["top", "right", "bottom", "left"].into_iter().enumerate() {
@@ -380,7 +386,8 @@ pub fn compute_styles(document: &Document, author: &[Stylesheet], viewport: &Vie
             .and_then(|element| element.attribute("style"))
             .map(parse_declarations)
             .unwrap_or_default();
-        let declarations = cascade(document, id, &rules, &style_attribute);
+        let hints = crate::hints::hints(document, id);
+        let declarations = cascade(document, id, &rules, &hints, &style_attribute);
 
         let declared: Vec<(&str, &str)> = declarations
             .iter()
@@ -421,6 +428,10 @@ pub fn compute_styles(document: &Document, author: &[Stylesheet], viewport: &Vie
 enum Origin {
     /// Normal declarations of the browser's own stylesheet.
     UserAgent,
+    /// The page's presentational hints, such as `<td align="right">`:
+    /// the page's, but beaten by any of its rules.
+    /// See https://www.w3.org/TR/css-cascade-4/#preshint
+    PresentationalHint,
     /// Normal declarations of the page.
     Author,
     /// `!important` declarations of the page.
@@ -444,8 +455,9 @@ struct Precedence {
 /// The declarations that apply to `element`, sorted from lowest to highest
 /// precedence, so that applying them in order leaves the winner in place.
 /// `rules` are the rules that apply at this viewport, in order, each with
-/// whether it is the page's; `style_attribute` holds the declarations from
-/// the element's `style` attribute.
+/// whether it is the page's; `hints` holds the declarations its HTML
+/// attributes stand for, and `style_attribute` those of its `style`
+/// attribute.
 ///
 /// The `'a` says that the declarations returned are borrowed from the
 /// rules and the attribute's declarations passed in.
@@ -453,9 +465,21 @@ fn cascade<'a>(
     document: &Document,
     element: NodeId,
     rules: &[(&'a Rule, bool)],
+    hints: &'a [Declaration],
     style_attribute: &'a [Declaration],
 ) -> Vec<&'a Declaration> {
-    let mut found: Vec<(Precedence, &Declaration)> = Vec::new();
+    let mut found: Vec<(Precedence, &Declaration)> = hints
+        .iter()
+        .map(|declaration| {
+            let precedence = Precedence {
+                origin: Origin::PresentationalHint,
+                style_attribute: false,
+                specificity: Specificity::default(),
+                order: 0,
+            };
+            (precedence, declaration)
+        })
+        .collect();
     let mut order = 0;
 
     for &(rule, is_author) in rules {
@@ -586,6 +610,7 @@ fn apply(style: &mut ComputedStyle, value: &Value, parent: &ComputedStyle) {
         Value::BoxSizing(box_sizing) => style.box_sizing = *box_sizing,
         Value::TextAlign(text_align) => style.text_align = *text_align,
         Value::CaptionSide(side) => style.caption_side = *side,
+        Value::VerticalAlign(align) => style.vertical_align = *align,
         Value::Border(border) => {
             for side in 0..4 {
                 if let Some(border_style) = border.styles[side] {
@@ -665,6 +690,7 @@ fn apply_keyword(
         Property::BoxSizing => style.box_sizing = from.box_sizing,
         Property::TextAlign => style.text_align = from.text_align,
         Property::CaptionSide => style.caption_side = from.caption_side,
+        Property::VerticalAlign => style.vertical_align = from.vertical_align,
         Property::Border(border) => {
             for side in (0..4).filter(|&side| border.sides[side]) {
                 if border.style {
