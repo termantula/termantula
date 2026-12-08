@@ -1,0 +1,15 @@
+[package]
+name = "termantula-script"
+description = "Termantula's JavaScript: runs a page's scripts"
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+license.workspace = true
+repository.workspace = true
+
+[dependencies]
+rquickjs = { version = "0.15.0", features = ["parallel"] }
+thiserror = "2.0.21"
+
+[lints]
+workspace = true

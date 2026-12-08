@@ -32,6 +32,11 @@ struct Args {
     #[arg(long, conflicts_with_all = ["dump", "dump_dom", "dump_styles"])]
     dump_layout: bool,
 
+    /// Run the page's scripts and print what they write to the console,
+    /// and the errors they don't catch, and exit (for debugging).
+    #[arg(long, conflicts_with_all = ["dump", "dump_dom", "dump_styles", "dump_layout"])]
+    dump_console: bool,
+
     /// The width to wrap text to with --dump, in columns. (The viewer uses
     /// the terminal's width.)
     #[arg(long, default_value_t = 80)]
@@ -89,7 +94,8 @@ fn main() -> anyhow::Result<()> {
     // Open the full-screen viewer, unless asked for a dump, or the output is
     // going to a file or another program (`termantula <url> | less`): then
     // print the text.
-    let dumping = args.dump || args.dump_dom || args.dump_styles || args.dump_layout;
+    let dumping =
+        args.dump || args.dump_dom || args.dump_styles || args.dump_layout || args.dump_console;
     if !dumping && std::io::stdout().is_terminal() {
         // The viewer keeps cookies between runs, so you stay logged in.
         let (client, warning) = match engine::default_cookie_file() {
@@ -127,8 +133,11 @@ fn main() -> anyhow::Result<()> {
 
     // A dump keeps cookies only while the page loads.
     let client = engine::Client::new()?;
-    let page = engine::load(&client, &address, &engine::Initiator::User, viewport)
+    let mut page = engine::load(&client, &address, &engine::Initiator::User, viewport)
         .with_context(|| format!("could not load {address}"))?;
+    if args.dump_console {
+        page.run_scripts();
+    }
 
     for warning in &page.warnings {
         eprintln!("warning: {warning}");
@@ -138,6 +147,21 @@ fn main() -> anyhow::Result<()> {
     }
     if args.dump_styles {
         return print_output(&page.styles.dump(&page.document));
+    }
+    if args.dump_console {
+        let lines: String = page
+            .console
+            .iter()
+            .map(|message| {
+                let level = match message.level {
+                    engine::Level::Log => "log",
+                    engine::Level::Warn => "warn",
+                    engine::Level::Error => "error",
+                };
+                format!("{level}: {}\n", message.text)
+            })
+            .collect();
+        return print_output(&lines);
     }
     if args.dump_layout {
         return print_output(&page.layout(args.width).dump(&page.document));

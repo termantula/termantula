@@ -21,6 +21,7 @@ pub use form::{Submission, SubmitError};
 pub use loader::{Load, Loaded, Loader, Ticket};
 pub use net::{Client, Initiator, Post};
 pub use net::{DEFAULT_SEARCH_URL, address_from_input, default_cookie_file};
+pub use script::{Level, Message};
 pub use style::Viewport;
 use url::Url;
 
@@ -62,6 +63,9 @@ pub struct Page {
     viewport: Viewport,
     /// Whether images are shown, and the sizes of those loaded.
     images: layout::Images,
+    /// What the page's scripts wrote to the console, and the errors they
+    /// didn't catch, oldest first, once [`Page::run_scripts`] has run them.
+    pub console: Vec<script::Message>,
 }
 
 /// Loads the page at `address` (a URL or a local file path) with `client`,
@@ -252,7 +256,32 @@ impl Page {
             sheets,
             viewport,
             images: layout::Images::default(),
+            console: Vec::new(),
         }
+    }
+
+    /// Runs the page's scripts, in document order, keeping what they write
+    /// to the console in [`Page::console`]. For now, only scripts in the
+    /// page itself run (not those with a `src`), and they can't yet see the
+    /// document. An error in one script doesn't stop the next.
+    pub fn run_scripts(&mut self) {
+        let scripts = inline_scripts(&self.document);
+        if scripts.is_empty() {
+            return;
+        }
+        let mut engine = match script::Scripts::new() {
+            Ok(engine) => engine,
+            Err(error) => {
+                self.warnings.push(error.to_string());
+                return;
+            }
+        };
+        let name = self.url.to_string();
+        for source in scripts {
+            // An error is on the console already.
+            let _ = engine.run(&source, &name);
+        }
+        self.console.extend(engine.take_messages());
     }
 
     /// Shows the page's images (`shown`), or their `alt` text. They are
@@ -447,6 +476,66 @@ fn fetch_all<T: Send>(urls: &[Url], fetch: &(impl Fn(&Url) -> T + Sync)) -> Vec<
 /// Whether a page at `page_url` may load a resource from `url`. A page from
 /// the web must not read files on this computer: only a local page may load
 /// local files.
+/// The text of each of the document's `<script>` elements to run, in
+/// document order: classic scripts in the page itself. Scripts with a
+/// `src`, modules, and data blocks (such as `type="application/ld+json"`)
+/// are left out.
+/// See https://html.spec.whatwg.org/multipage/scripting.html#prepare-the-script-element
+fn inline_scripts(document: &Document) -> Vec<String> {
+    let mut scripts = Vec::new();
+    let mut stack = vec![document.root()];
+    while let Some(id) = stack.pop() {
+        let node = document.node(id);
+        if let Some(element) = node.as_element()
+            && element.name() == "script"
+            && element.is_html()
+        {
+            if element.attribute("src").is_none() && is_classic_script(element.attribute("type")) {
+                let text: String = node
+                    .children()
+                    .iter()
+                    .filter_map(|&child| document.node(child).as_text())
+                    .collect();
+                scripts.push(text);
+            }
+            continue;
+        }
+        stack.extend(node.children().iter().rev());
+    }
+    scripts
+}
+
+/// Whether a `<script>` with this `type` attribute is a classic script: no
+/// type, an empty one, or a JavaScript MIME type.
+/// See https://mimesniff.spec.whatwg.org/#javascript-mime-type
+fn is_classic_script(kind: Option<&str>) -> bool {
+    let Some(kind) = kind.map(str::trim) else {
+        return true;
+    };
+    const JAVASCRIPT: [&str; 16] = [
+        "application/ecmascript",
+        "application/javascript",
+        "application/x-ecmascript",
+        "application/x-javascript",
+        "text/ecmascript",
+        "text/javascript",
+        "text/javascript1.0",
+        "text/javascript1.1",
+        "text/javascript1.2",
+        "text/javascript1.3",
+        "text/javascript1.4",
+        "text/javascript1.5",
+        "text/jscript",
+        "text/livescript",
+        "text/x-ecmascript",
+        "text/x-javascript",
+    ];
+    kind.is_empty()
+        || JAVASCRIPT
+            .iter()
+            .any(|known| known.eq_ignore_ascii_case(kind))
+}
+
 fn may_load(page_url: &Url, url: &Url) -> bool {
     match url.scheme() {
         "http" | "https" => true,
@@ -793,6 +882,34 @@ mod tests {
             })
             .collect();
         assert_eq!(rows, [0]);
+    }
+
+    #[test]
+    fn the_pages_scripts_run_in_order() {
+        let mut page = Page::from_html(
+            "<script>var seen = ['head']</script>\
+             <p>Text<script type=text/javascript>seen.push('body'); missing()</script>\
+             <script type=module>console.log('a module')</script>\
+             <script type=application/ld+json>{\"not\": \"run\"}</script>\
+             <script src=elsewhere.js>console.log('has a src')</script>\
+             <script TYPE=' Text/JavaScript '>console.log(seen.join(' '))</script>",
+            url("https://example.com/"),
+            Viewport::default(),
+        );
+        assert!(page.console.is_empty());
+        page.run_scripts();
+        let console: Vec<(Level, &str)> = page
+            .console
+            .iter()
+            .map(|message| (message.level, message.text.as_str()))
+            .collect();
+        assert_eq!(
+            console,
+            [
+                (Level::Error, "ReferenceError: missing is not defined"),
+                (Level::Log, "head body"),
+            ]
+        );
     }
 
     #[test]

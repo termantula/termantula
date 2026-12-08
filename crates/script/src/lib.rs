@@ -1,0 +1,466 @@
+//! JavaScript for Termantula: runs a page's scripts.
+//!
+//! The rest of Termantula sees only the types here ([`Scripts`],
+//! [`Message`], [`ScriptError`]), never the JavaScript engine underneath
+//! (QuickJS, through the `rquickjs` crate). Changing engines means
+//! changing this crate alone.
+//!
+//! Scripts from the web are untrusted, so each run has limits: on memory,
+//! on how deep calls go, and on time, so an endless loop is stopped
+//! rather than freezing the browser.
+
+use std::sync::{Arc, Mutex, PoisonError};
+use std::time::{Duration, Instant};
+
+use rquickjs::{CatchResultExt, CaughtError, Context, Function, Runtime, context::EvalOptions};
+
+/// The most memory a page's scripts may use together: 256 MiB.
+const MEMORY_LIMIT: usize = 256 * 1024 * 1024;
+
+/// How much stack the engine may use for calls in scripts: enough for
+/// deep recursion in real code, well within the thread's stack.
+const STACK_LIMIT: usize = 1024 * 1024;
+
+/// How long one script may run before it is stopped.
+const TIME_LIMIT: Duration = Duration::from_secs(2);
+
+/// The property a rejected promise is marked with, to know it again if a
+/// handler is added later.
+const REJECTION_MARK: &str = "__termantula_rejection";
+
+/// How many messages a page's console keeps; older ones are dropped.
+const MAX_MESSAGES: usize = 1000;
+
+/// What the console is told, with the global functions it is told through.
+/// The page can't see these: they are taken off the global object once
+/// `console` has them.
+const PRELUDE: &str = r#"
+(() => {
+    const send = globalThis.__termantula_console;
+    delete globalThis.__termantula_console;
+    const text = (values) => values.map((value) => {
+        if (typeof value === "string") return value;
+        if (value instanceof Error) return String(value);
+        try {
+            const json = JSON.stringify(value);
+            return json === undefined ? String(value) : json;
+        } catch (_) {
+            return String(value);
+        }
+    }).join(" ");
+    const console = {};
+    for (const [name, level] of [
+        ["log", 0], ["info", 0], ["debug", 0], ["warn", 1], ["error", 2],
+    ]) {
+        console[name] = (...values) => send(level, text(values));
+    }
+    globalThis.console = console;
+    globalThis.window = globalThis;
+    globalThis.self = globalThis;
+})();
+"#;
+
+/// How serious a console message is.
+#[derive(Debug, Clone, Copy, PartialEq, Eq)]
+pub enum Level {
+    /// `console.log`, `console.info` and `console.debug`.
+    Log,
+    /// `console.warn`.
+    Warn,
+    /// `console.error`, and errors scripts don't catch.
+    Error,
+}
+
+/// A message on the page's console.
+#[derive(Debug, Clone, PartialEq, Eq)]
+pub struct Message {
+    /// How serious it is.
+    pub level: Level,
+    /// What it says.
+    pub text: String,
+}
+
+/// Why a script did not run to the end.
+#[derive(Debug, Clone, PartialEq, Eq, thiserror::Error)]
+pub enum ScriptError {
+    /// The engine could not be started.
+    #[error("could not start JavaScript: {0}")]
+    Setup(String),
+    /// The script threw an error it did not catch, or could not be parsed.
+    /// The message is as the engine gives it, such as
+    /// `ReferenceError: x is not defined`.
+    #[error("{0}")]
+    Uncaught(String),
+    /// The script ran for longer than allowed, and was stopped.
+    #[error("stopped: ran for longer than {} seconds", TIME_LIMIT.as_secs())]
+    TooSlow,
+}
+
+/// A page's JavaScript: the global environment its scripts share, and what
+/// they have written to the console.
+pub struct Scripts {
+    // The context is dropped before the runtime it belongs to: fields are
+    // dropped in the order they are declared.
+    context: Context,
+    /// Kept for as long as the context: it is what the context runs in.
+    _runtime: Runtime,
+    /// When the script running now must stop by, read by the engine's
+    /// interrupt handler.
+    deadline: Arc<Mutex<Instant>>,
+    /// What scripts have written to the console, oldest first.
+    messages: Arc<Mutex<Vec<Message>>>,
+    /// Promises rejected with nothing yet to handle them: a number each is
+    /// marked with, and what to log for it.
+    rejections: Arc<Mutex<Vec<(u64, String)>>>,
+}
+
+impl Scripts {
+    /// A fresh environment for a page's scripts.
+    pub fn new() -> Result<Scripts, ScriptError> {
+        let setup = |error: rquickjs::Error| ScriptError::Setup(error.to_string());
+        let runtime = Runtime::new().map_err(setup)?;
+        runtime.set_memory_limit(MEMORY_LIMIT);
+        runtime.set_max_stack_size(STACK_LIMIT);
+        let deadline = Arc::new(Mutex::new(Instant::now() + TIME_LIMIT));
+        let handler_deadline = Arc::clone(&deadline);
+        // The engine calls this now and then while a script runs; `true`
+        // stops it.
+        runtime.set_interrupt_handler(Some(Box::new(move || {
+            Instant::now() > *lock(&handler_deadline)
+        })));
+        let messages: Arc<Mutex<Vec<Message>>> = Arc::new(Mutex::new(Vec::new()));
+        // A promise rejected with nothing to handle it is noted, and
+        // forgotten if a handler is added later on. Those still unhandled
+        // when the script's callbacks have run are logged (see `run`).
+        // Each is marked with a number, to know it again.
+        let rejections: Arc<Mutex<Vec<(u64, String)>>> = Arc::new(Mutex::new(Vec::new()));
+        let tracked = Arc::clone(&rejections);
+        let next = Mutex::new(0u64);
+        runtime.set_host_promise_rejection_tracker(Some(Box::new(
+            move |_ctx, promise, reason, handled| {
+                let Some(promise) = promise.as_object() else {
+                    return;
+                };
+                if handled {
+                    if let Ok(id) = promise.get::<_, u64>(REJECTION_MARK) {
+                        lock(&tracked).retain(|(known, _)| *known != id);
+                    }
+                    return;
+                }
+                let id = {
+                    let mut next = lock(&next);
+                    *next += 1;
+                    *next
+                };
+                if promise.set(REJECTION_MARK, id).is_ok() {
+                    let text = describe_value(reason).to_string();
+                    let value = text.strip_prefix("uncaught ").unwrap_or(&text);
+                    lock(&tracked).push((id, format!("uncaught (in promise) {value}")));
+                }
+            },
+        )));
+        let context = Context::full(&runtime).map_err(setup)?;
+        let console_messages = Arc::clone(&messages);
+        context
+            .with(|ctx| {
+                let send = Function::new(ctx.clone(), move |level: i32, text: String| {
+                    let level = match level {
+                        1 => Level::Warn,
+                        2 => Level::Error,
+                        _ => Level::Log,
+                    };
+                    push(&console_messages, Message { level, text });
+                })?;
+                ctx.globals().set("__termantula_console", send)?;
+                ctx.eval::<(), _>(PRELUDE)
+            })
+            .map_err(setup)?;
+        Ok(Scripts {
+            context,
+            _runtime: runtime,
+            deadline,
+            messages,
+            rejections,
+        })
+    }
+
+    /// Runs a script, `name` being where it came from (for error
+    /// messages), such as the page's address. An error it doesn't catch
+    /// is returned, and also written to the console, as browsers do.
+    pub fn run(&mut self, source: &str, name: &str) -> Result<(), ScriptError> {
+        *lock(&self.deadline) = Instant::now() + TIME_LIMIT;
+        let deadline = Arc::clone(&self.deadline);
+        let messages = Arc::clone(&self.messages);
+        let result = self.context.with(|ctx| {
+            let mut options = EvalOptions::default();
+            // Scripts on web pages are not strict unless they ask to be.
+            options.strict = false;
+            options.filename = Some(name.to_string());
+            let result = match ctx.eval_with_options::<(), _>(source, options).catch(&ctx) {
+                Ok(()) => Ok(()),
+                // The interrupt handler stopped it.
+                Err(_) if Instant::now() > *lock(&deadline) => Err(ScriptError::TooSlow),
+                Err(error) => Err(describe(error)),
+            };
+            // Reported at once, before what the script left waiting runs.
+            if let Err(error) = &result {
+                push(
+                    &messages,
+                    Message {
+                        level: Level::Error,
+                        text: error.to_string(),
+                    },
+                );
+            }
+            // Then what it left waiting, such as promise callbacks. One
+            // that throws is logged, and the rest still run.
+            while let Err(failed) = ctx.drain_jobs() {
+                if Instant::now() > *lock(&deadline) {
+                    break;
+                }
+                let text = match failed.into_value(&ctx) {
+                    Ok(value) => describe_value(value).to_string(),
+                    Err(error) => error.to_string(),
+                };
+                push(
+                    &messages,
+                    Message {
+                        level: Level::Error,
+                        text,
+                    },
+                );
+            }
+            result
+        });
+        for (_, text) in std::mem::take(&mut *lock(&self.rejections)) {
+            push(
+                &self.messages,
+                Message {
+                    level: Level::Error,
+                    text,
+                },
+            );
+        }
+        result
+    }
+
+    /// The console's messages since the last time, oldest first.
+    pub fn take_messages(&mut self) -> Vec<Message> {
+        std::mem::take(&mut *lock(&self.messages))
+    }
+}
+
+/// A caught error as one line, such as `TypeError: x is not a function`.
+fn describe(error: CaughtError<'_>) -> ScriptError {
+    match error {
+        CaughtError::Exception(exception) => describe_value(exception.into_value()),
+        CaughtError::Value(value) => describe_value(value),
+        CaughtError::Error(error) => ScriptError::Uncaught(error.to_string()),
+    }
+}
+
+/// A thrown value as one line: an error's name and message, or the value.
+fn describe_value(value: rquickjs::Value<'_>) -> ScriptError {
+    let text = match value.as_exception() {
+        Some(exception) => {
+            let message = exception.message().unwrap_or_default();
+            let name: Option<String> = exception.get("name").ok();
+            match name {
+                Some(name) if !name.is_empty() => format!("{name}: {message}"),
+                _ => message,
+            }
+        }
+        None => format!(
+            "uncaught {}",
+            value
+                .as_string()
+                .and_then(|text| text.to_string().ok())
+                .unwrap_or_else(|| value.type_name().to_string())
+        ),
+    };
+    ScriptError::Uncaught(text)
+}
+
+/// Adds a message to the console, dropping the oldest if it is full.
+fn push(messages: &Mutex<Vec<Message>>, message: Message) {
+    let mut messages = lock(messages);
+    if messages.len() >= MAX_MESSAGES {
+        messages.remove(0);
+    }
+    messages.push(message);
+}
+
+/// Locks a mutex. One whose holder panicked is used as it is: what it holds
+/// is a time or a list, never left half-changed.
+fn lock<T>(mutex: &Mutex<T>) -> std::sync::MutexGuard<'_, T> {
+    mutex.lock().unwrap_or_else(PoisonError::into_inner)
+}
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+
+    fn run(source: &str) -> (Result<(), ScriptError>, Vec<Message>) {
+        let mut scripts = Scripts::new().expect("engine");
+        let result = scripts.run(source, "test.js");
+        (result, scripts.take_messages())
+    }
+
+    fn log(text: &str) -> Message {
+        Message {
+            level: Level::Log,
+            text: text.to_string(),
+        }
+    }
+
+    #[test]
+    fn console_messages_are_kept() {
+        let (result, messages) = run(
+            "console.log('hello', 1 + 1, {a: [1]}); console.warn('careful'); \
+             console.error(new TypeError('bad'))",
+        );
+        assert_eq!(result, Ok(()));
+        assert_eq!(
+            messages,
+            [
+                log("hello 2 {\"a\":[1]}"),
+                Message {
+                    level: Level::Warn,
+                    text: "careful".to_string()
+                },
+                Message {
+                    level: Level::Error,
+                    text: "TypeError: bad".to_string()
+                },
+            ]
+        );
+    }
+
+    #[test]
+    fn scripts_share_their_globals() {
+        let mut scripts = Scripts::new().expect("engine");
+        scripts
+            .run("var count = 1; function more() { count++ }", "a.js")
+            .expect("first");
+        scripts
+            .run("more(); console.log(count, window.count)", "b.js")
+            .expect("second");
+        assert_eq!(scripts.take_messages(), [log("2 2")]);
+        // The console's own plumbing is out of sight.
+        scripts
+            .run("console.log(typeof __termantula_console)", "c.js")
+            .expect("third");
+        assert_eq!(scripts.take_messages(), [log("undefined")]);
+    }
+
+    #[test]
+    fn uncaught_errors_are_returned_and_logged() {
+        let (result, messages) = run("console.log('before'); missing(); console.log('after')");
+        let expected = "ReferenceError: missing is not defined";
+        assert_eq!(result, Err(ScriptError::Uncaught(expected.to_string())));
+        assert_eq!(messages[0], log("before"));
+        assert_eq!(messages[1].text, expected);
+        assert_eq!(messages.len(), 2);
+
+        let (result, _) = run("throw 'just a string'");
+        assert_eq!(
+            result,
+            Err(ScriptError::Uncaught("uncaught just a string".to_string()))
+        );
+        let (result, _) = run("this is not JavaScript");
+        assert!(
+            matches!(result, Err(ScriptError::Uncaught(message)) if message.starts_with("SyntaxError"))
+        );
+    }
+
+    #[test]
+    fn scripts_are_not_strict() {
+        // Assigning to an undeclared name makes a global, outside strict
+        // mode.
+        let (result, messages) = run("undeclared = 5; console.log(undeclared)");
+        assert_eq!(result, Ok(()));
+        assert_eq!(messages, [log("5")]);
+    }
+
+    #[test]
+    fn promise_callbacks_run() {
+        let (_, messages) = run("Promise.resolve(3).then((n) => console.log('then', n)); \
+             Promise.resolve().then(() => { throw new Error('in a callback') }); \
+             Promise.resolve().then(() => console.log('still runs'))");
+        // The rejection is reported once the callbacks have all run.
+        assert_eq!(messages[0], log("then 3"));
+        assert_eq!(messages[1], log("still runs"));
+        assert_eq!(
+            messages[2].text,
+            "uncaught (in promise) Error: in a callback"
+        );
+        assert_eq!(messages[2].level, Level::Error);
+    }
+
+    #[test]
+    fn an_uncaught_error_is_logged_before_promise_callbacks() {
+        let (_, messages) = run("Promise.resolve().then(() => console.log('later')); missing()");
+        let texts: Vec<&str> = messages
+            .iter()
+            .map(|message| message.text.as_str())
+            .collect();
+        assert_eq!(texts, ["ReferenceError: missing is not defined", "later"]);
+    }
+
+    #[test]
+    fn rejections_nothing_handles_are_logged() {
+        let (_, messages) =
+            run("Promise.reject('no'); Promise.reject(new RangeError('handled')).catch(() => {})");
+        assert_eq!(
+            messages,
+            [Message {
+                level: Level::Error,
+                text: "uncaught (in promise) no".to_string()
+            }]
+        );
+    }
+
+    #[test]
+    fn scripts_can_move_between_threads() {
+        // A page is loaded on one thread and shown on another.
+        fn is_send<T: Send>(_: &T) {}
+        let scripts = Scripts::new().expect("engine");
+        is_send(&scripts);
+    }
+
+    #[test]
+    fn endless_loops_are_stopped() {
+        let start = Instant::now();
+        let mut scripts = Scripts::new().expect("engine");
+        assert_eq!(
+            scripts.run("while (true) {}", "loop.js"),
+            Err(ScriptError::TooSlow)
+        );
+        assert!(start.elapsed() < TIME_LIMIT * 3);
+        // The next script gets its own time.
+        scripts.run("console.log('next')", "next.js").expect("runs");
+        assert_eq!(scripts.take_messages().last(), Some(&log("next")));
+    }
+
+    #[test]
+    fn deep_recursion_is_an_error_not_a_crash() {
+        let (result, _) = run("function down(n) { return down(n + 1) + 1 } down(0)");
+        assert!(
+            matches!(&result, Err(ScriptError::Uncaught(message)) if message.contains("RangeError") || message.contains("stack")),
+            "{result:?}"
+        );
+    }
+
+    #[test]
+    fn memory_is_limited() {
+        let (result, _) = run("let a = []; while (true) a.push(new Array(100000).fill(1))");
+        assert!(result.is_err());
+    }
+
+    #[test]
+    fn the_console_keeps_the_newest_messages() {
+        let (_, messages) = run("for (let i = 0; i < 1500; i++) console.log(i)");
+        assert_eq!(messages.len(), MAX_MESSAGES);
+        assert_eq!(messages[0], log("500"));
+    }
+}
