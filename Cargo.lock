@@ -2013,7 +2013,7 @@ dependencies = [
 
 [[package]]
 name = "termantula"
-version = "0.1.0"
+version = "0.2.0"
 dependencies = [
  "anyhow",
  "clap",
@@ -2025,14 +2025,14 @@ dependencies = [
 
 [[package]]
 name = "termantula-dom"
-version = "0.1.0"
+version = "0.2.0"
 dependencies = [
  "html5ever",
 ]
 
 [[package]]
 name = "termantula-engine"
-version = "0.1.0"
+version = "0.2.0"
 dependencies = [
  "termantula-dom",
  "termantula-layout",
@@ -2044,7 +2044,7 @@ dependencies = [
 
 [[package]]
 name = "termantula-layout"
-version = "0.1.0"
+version = "0.2.0"
 dependencies = [
  "termantula-dom",
  "termantula-style",
@@ -2054,7 +2054,7 @@ dependencies = [
 
 [[package]]
 name = "termantula-net"
-version = "0.1.0"
+version = "0.2.0"
 dependencies = [
  "reqwest",
  "thiserror",
@@ -2063,7 +2063,7 @@ dependencies = [
 
 [[package]]
 name = "termantula-paint"
-version = "0.1.0"
+version = "0.2.0"
 dependencies = [
  "termantula-dom",
  "termantula-layout",
@@ -2074,7 +2074,7 @@ dependencies = [
 
 [[package]]
 name = "termantula-style"
-version = "0.1.0"
+version = "0.2.0"
 dependencies = [
  "cssparser",
  "termantula-dom",
@@ -2082,7 +2082,7 @@ dependencies = [
 
 [[package]]
 name = "termantula-tui"
-version = "0.1.0"
+version = "0.2.0"
 dependencies = [
  "ratatui",
  "termantula-engine",

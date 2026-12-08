@@ -82,8 +82,9 @@ All crates share one version, set in `[workspace.package]` in the root
 `Cargo.toml`. To release:
 
 1. Bump `version` in `[workspace.package]`, and the matching `version` on
-   every internal dependency (search for `version = "0.1.0"` in the
-   `Cargo.toml` files). Run `cargo build` to update `Cargo.lock`.
+   every internal dependency (search the `Cargo.toml` files for the current
+   version, e.g. `version = "0.2.0"`). Run `cargo build` to update
+   `Cargo.lock`.
 2. Check that it packages: `cargo publish --workspace --dry-run`.
 3. Merge the change into `main`.
 4. Either push a tag (`git tag v0.2.0 && git push origin v0.2.0`), or open

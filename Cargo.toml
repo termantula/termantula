@@ -24,8 +24,8 @@ clap = { version = "4.6.10", features = ["derive"] }
 # global), but `package = ...` lets the code call it by its short name. The
 # `version` is what crates.io uses; `path` is used when building from git.
 # Keep the versions in step with [workspace.package] below.
-engine = { package = "termantula-engine", path = "crates/engine", version = "0.1.0" }
-tui = { package = "termantula-tui", path = "crates/tui", version = "0.1.0" }
+engine = { package = "termantula-engine", path = "crates/engine", version = "0.2.0" }
+tui = { package = "termantula-tui", path = "crates/tui", version = "0.2.0" }
 
 [dev-dependencies]
 insta = "1.49.0"
@@ -40,7 +40,7 @@ resolver = "3"
 
 # Shared settings that each crate opts into with `<key>.workspace = true`.
 [workspace.package]
-version = "0.1.0"
+version = "0.2.0"
 edition = "2024"
 rust-version = "1.88"
 license = "MIT OR Apache-2.0"
