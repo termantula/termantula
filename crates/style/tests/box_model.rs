@@ -3,8 +3,8 @@
 
 use dom::Document;
 use termantula_style::{
-    LengthPercentage as Lp, LengthPercentageAuto as Lpa, Side, StyleSource, Stylesheet, TextAlign,
-    Value, Viewport, compute_styles, parse_declarations, style_sources,
+    BoxSizing, LengthPercentage as Lp, LengthPercentageAuto as Lpa, Side, StyleSource, Stylesheet,
+    TextAlign, Value, Viewport, compute_styles, parse_declarations, style_sources,
 };
 
 /// Parses a single declaration's value, or `None` if it was rejected.
@@ -89,6 +89,19 @@ fn padding_and_widths_cannot_be_negative_or_auto() {
     assert_eq!(value("min-width: auto"), Some(Value::MinWidth(Lp::Px(0.0))));
     assert_eq!(value("min-width: -1px"), None);
     assert_eq!(value("min-width: none"), None);
+}
+
+#[test]
+fn box_sizing() {
+    assert_eq!(
+        value("box-sizing: border-box"),
+        Some(Value::BoxSizing(BoxSizing::BorderBox))
+    );
+    assert_eq!(
+        value("box-sizing: Content-Box"),
+        Some(Value::BoxSizing(BoxSizing::ContentBox))
+    );
+    assert_eq!(value("box-sizing: padding-box"), None);
 }
 
 #[test]

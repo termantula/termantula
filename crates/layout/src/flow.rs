@@ -16,8 +16,8 @@ use std::ops::Range;
 
 use dom::Document;
 use style::{
-    ComputedStyle, Display, LengthPercentage, LengthPercentageAuto, Rgba, Styles, TextAlign,
-    WhiteSpace,
+    BoxSizing, ComputedStyle, Display, LengthPercentage, LengthPercentageAuto, Rgba, Styles,
+    TextAlign, WhiteSpace,
 };
 
 use crate::boxes::{BoxId, BoxKind, BoxTree, build_box_tree, is_block_level};
@@ -291,7 +291,14 @@ fn block_widths(style: &ComputedStyle, containing: f32) -> Widths {
     let margin_right = resolve_auto(margin_right, containing);
     let padding_left = resolve(style.padding[3], containing);
     let padding_right = resolve(style.padding[1], containing);
-    let mut width = resolve_auto(style.width, containing);
+    // With `box-sizing: border-box`, the widths include the padding (and
+    // the border, which we don't draw yet), so take it off to get the
+    // content width. It can't go below 0.
+    let content_width = |width: f32| match style.box_sizing {
+        BoxSizing::ContentBox => width,
+        BoxSizing::BorderBox => (width - padding_left - padding_right).max(0.0),
+    };
+    let mut width = resolve_auto(style.width, containing).map(content_width);
 
     // `max-width` and then `min-width` limit the width, whether it was set
     // or worked out; `min-width` wins if they disagree. A limited width
@@ -302,14 +309,16 @@ fn block_widths(style: &ComputedStyle, containing: f32) -> Widths {
         - margin_right.unwrap_or(0.0)
         - padding_left
         - padding_right;
-    if let Some(max) = style.max_width.map(|max| resolve(max, containing))
+    if let Some(max) = style
+        .max_width
+        .map(|max| content_width(resolve(max, containing)))
         && width.unwrap_or(auto_width) > max
     {
         width = Some(max);
     }
     // (The default minimum, 0, changes nothing, even where padding leaves
     // a negative width to fill.)
-    let min = resolve(style.min_width, containing);
+    let min = content_width(resolve(style.min_width, containing));
     if min > 0.0 && width.unwrap_or(auto_width) < min {
         width = Some(min);
     }

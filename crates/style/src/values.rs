@@ -47,6 +47,8 @@ pub enum Value {
     MaxWidth(Option<LengthPercentage>),
     /// `min-width` (`auto` is 0).
     MinWidth(LengthPercentage),
+    /// `box-sizing`.
+    BoxSizing(BoxSizing),
     /// `text-align`.
     TextAlign(TextAlign),
     /// `inherit`, `initial` or `unset`, which any property can take.
@@ -103,6 +105,8 @@ pub enum Property {
     MaxWidth,
     /// `min-width`.
     MinWidth,
+    /// `box-sizing`.
+    BoxSizing,
     /// `text-align`.
     TextAlign,
 }
@@ -152,6 +156,26 @@ pub enum LengthPercentageAuto {
     Px(f32),
     /// A percentage, such as 50.0 for `50%`.
     Percent(f32),
+}
+
+/// Values of `box-sizing`: which box `width`, `min-width` and `max-width`
+/// measure. See https://www.w3.org/TR/css-sizing-3/#box-sizing
+#[derive(Debug, Clone, Copy, PartialEq, Eq)]
+pub enum BoxSizing {
+    /// `content-box`: the content only.
+    ContentBox,
+    /// `border-box`: the content, padding and border.
+    BorderBox,
+}
+
+impl BoxSizing {
+    /// The value as written in CSS, such as `border-box`.
+    pub fn as_css(self) -> &'static str {
+        match self {
+            BoxSizing::ContentBox => "content-box",
+            BoxSizing::BorderBox => "border-box",
+        }
+    }
 }
 
 /// Values of `text-align`. See https://www.w3.org/TR/css-text-3/#text-align-property
@@ -356,6 +380,7 @@ pub(crate) fn property_for_name(name: &str) -> Option<Property> {
         "width" => Property::Width,
         "max-width" => Property::MaxWidth,
         "min-width" => Property::MinWidth,
+        "box-sizing" => Property::BoxSizing,
         "text-align" => Property::TextAlign,
         _ => return None,
     })
@@ -394,6 +419,7 @@ pub(crate) fn parse_value(name: &str, input: &mut Parser) -> Result<Value, Error
             Property::Width => Value::Width(parse_size(input)?),
             Property::MaxWidth => Value::MaxWidth(parse_max_width(input)?),
             Property::MinWidth => Value::MinWidth(parse_min_width(input)?),
+            Property::BoxSizing => Value::BoxSizing(parse_box_sizing(input)?),
             Property::TextAlign => Value::TextAlign(parse_text_align(input)?),
             _ => return Err(input.new_error_for_next_token()),
         },
@@ -513,6 +539,15 @@ fn parse_text_align(input: &mut Parser) -> Result<TextAlign, Error> {
         "justify" => TextAlign::Justify,
         // `-webkit-center` and the like, which some sites use.
         "-webkit-center" | "-moz-center" => TextAlign::Center,
+        _ => return Err(input.new_error_for_next_token()),
+    })
+}
+
+fn parse_box_sizing(input: &mut Parser) -> Result<BoxSizing, Error> {
+    let ident = input.expect_ident_cloned()?;
+    Ok(match ident.to_ascii_lowercase().as_str() {
+        "content-box" => BoxSizing::ContentBox,
+        "border-box" => BoxSizing::BorderBox,
         _ => return Err(input.new_error_for_next_token()),
     })
 }

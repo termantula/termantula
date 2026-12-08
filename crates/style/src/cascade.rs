@@ -8,9 +8,9 @@ use dom::{Document, NodeData, NodeId};
 use crate::custom::{self, CustomProperties};
 
 use crate::{
-    Color, CssWideKeyword, Declaration, Display, FontStyle, FontWeight, LengthPercentage,
-    LengthPercentageAuto, Property, Rgba, Rule, Specificity, Stylesheet, TRANSPARENT, TextAlign,
-    TextDecorationLine, Value, Viewport, WhiteSpace, parse_declarations,
+    BoxSizing, Color, CssWideKeyword, Declaration, Display, FontStyle, FontWeight,
+    LengthPercentage, LengthPercentageAuto, Property, Rgba, Rule, Specificity, Stylesheet,
+    TRANSPARENT, TextAlign, TextDecorationLine, Value, Viewport, WhiteSpace, parse_declarations,
 };
 
 /// The built-in stylesheet every page starts with.
@@ -54,6 +54,9 @@ pub struct ComputedStyle {
     pub max_width: Option<LengthPercentage>,
     /// The smallest the content box's width may be. Not inherited.
     pub min_width: LengthPercentage,
+    /// Whether the widths above include the padding and border. Not
+    /// inherited.
+    pub box_sizing: BoxSizing,
     /// How lines of text line up. Inherited.
     pub text_align: TextAlign,
 }
@@ -78,6 +81,7 @@ impl ComputedStyle {
         width: LengthPercentageAuto::Auto,
         max_width: None,
         min_width: LengthPercentage::Px(0.0),
+        box_sizing: BoxSizing::ContentBox,
         text_align: TextAlign::Start,
     };
 }
@@ -178,6 +182,9 @@ fn describe(style: &ComputedStyle) -> String {
     }
     if style.min_width != initial.min_width {
         parts.push(format!("min-width: {}", length_css(style.min_width)));
+    }
+    if style.box_sizing != initial.box_sizing {
+        parts.push(format!("box-sizing: {}", style.box_sizing.as_css()));
     }
     if style.text_align != initial.text_align {
         parts.push(format!("text-align: {}", style.text_align.as_css()));
@@ -528,6 +535,7 @@ fn apply(style: &mut ComputedStyle, value: &Value, parent: &ComputedStyle) {
         Value::Width(width) => style.width = *width,
         Value::MaxWidth(max_width) => style.max_width = *max_width,
         Value::MinWidth(min_width) => style.min_width = *min_width,
+        Value::BoxSizing(box_sizing) => style.box_sizing = *box_sizing,
         Value::TextAlign(text_align) => style.text_align = *text_align,
         Value::Keyword(property, keyword) => {
             apply_keyword(style, *property, *keyword, parent);
@@ -591,6 +599,7 @@ fn apply_keyword(
         Property::Width => style.width = from.width,
         Property::MaxWidth => style.max_width = from.max_width,
         Property::MinWidth => style.min_width = from.min_width,
+        Property::BoxSizing => style.box_sizing = from.box_sizing,
         Property::TextAlign => style.text_align = from.text_align,
     }
 }

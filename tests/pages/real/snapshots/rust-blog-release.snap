@@ -5,17 +5,17 @@ input_file: tests/pages/real/rust-blog-release.html
 ---
                                 [1] Rust Blog
 
-        *                              [2]Rust
+        *                          [2]Rust
 
-        *                             [3]Install
+        *                         [3]Install
 
-        *                              [4]Learn
+        *                          [4]Learn
 
-        *                              [5]Tools
+        *                          [5]Tools
 
-        *                           [6]Governance
+        *                       [6]Governance
 
-        *                            [7]Community
+        *                        [7]Community
 
 
 
@@ -33,8 +33,8 @@ input_file: tests/pages/real/rust-blog-release.html
   software.
 
 
-  If you have a previous version of Rust installed via rustup, you can get 1.100.0
-  with:
+  If you have a previous version of Rust installed via rustup, you can get
+  1.100.0 with:
 
 
 
@@ -43,15 +43,16 @@ input_file: tests/pages/real/rust-blog-release.html
 
 
 
-  If you don't have it already, you can get [8]rustup from the appropriate page on
-  our website, and check out the [9]detailed release notes for 1.100.0.
+  If you don't have it already, you can get [8]rustup from the appropriate
+  page on our website, and check out the [9]detailed release notes for
+  1.100.0.
 
 
 
   If you'd like to help us out by testing future releases, you might consider
-  updating locally to use the beta channel (rustup default beta) or the nightly
-  channel (rustup default nightly). Please [10]report any bugs you might come
-  across!
+  updating locally to use the beta channel (rustup default beta) or the
+  nightly channel (rustup default nightly). Please [10]report any bugs you
+  might come across!
 
 
   [11] What's in 1.100.0 stable
@@ -81,10 +82,10 @@ input_file: tests/pages/real/rust-blog-release.html
 
 
   The never type, spelled ! in code, is the canonical uninhabited type. It
-  represents the type of diverging computations – computations which never resolve
-  to any value – where any code that follows is unreachable. Expressions that
-  terminate control flow, such as return, break, and [23]std::process::exit, also
-  have the type !.
+  represents the type of diverging computations – computations which never
+  resolve to any value – where any code that follows is unreachable.
+  Expressions that terminate control flow, such as return, break, and
+  [23]std::process::exit, also have the type !.
 
 
 
@@ -109,9 +110,9 @@ input_file: tests/pages/real/rust-blog-release.html
 
 
 
-  While the never type could already be used and observed this way, and even named
-  in the return type of functions (-> !), this release allows naming the never
-  type anywhere:
+  While the never type could already be used and observed this way, and even
+  named in the return type of functions (-> !), this release allows naming the
+  never type anywhere:
 
 
 
@@ -125,72 +126,72 @@ input_file: tests/pages/real/rust-blog-release.html
 
 
   Additionally this release changes [24]Infallible to be an alias to the never
-  type. That makes all old APIs that used Infallible be compatible with using !.
-  This was the plan ever since the introduction of Infallible and is one of the
-  reasons why the never type stabilization was so hard (waffle gave a [25]talk
-  about some of the troubles of the stabilization).
+  type. That makes all old APIs that used Infallible be compatible with using
+  !. This was the plan ever since the introduction of Infallible and is one of
+  the reasons why the never type stabilization was so hard (waffle gave a
+  [25]talk about some of the troubles of the stabilization).
 
 
   Unfortunately, to allow changing Infallible, we had to introduce a breaking
-  change. This release changes the "never type fallback" from () to ! in editions
-  before 2024 (i.e. 2015, 2018, and 2021), similarly to what has [26]already been
-  done in edition 2024. This should largely be unnoticeable, but can affect code
-  in some rare cases (for example when ignoring a result of a function returning a
-  generic parameter). Note that this change might also make the compiler detect
-  more code as unreachable.
+  change. This release changes the "never type fallback" from () to ! in
+  editions before 2024 (i.e. 2015, 2018, and 2021), similarly to what has
+  [26]already been done in edition 2024. This should largely be unnoticeable,
+  but can affect code in some rare cases (for example when ignoring a result
+  of a function returning a generic parameter). Note that this change might
+  also make the compiler detect more code as unreachable.
 
 
 
-  We tried to minimize the impact of this breaking change as much as possible, by
-  providing future compatibility warnings far in advance and releasing fixes to
-  public crates that have been broken by this. If a dependency is failing due to
-  issues with the never type, consider updating it, as a fix might have already
-  been released for it.
+  We tried to minimize the impact of this breaking change as much as possible,
+  by providing future compatibility warnings far in advance and releasing
+  fixes to public crates that have been broken by this. If a dependency is
+  failing due to issues with the never type, consider updating it, as a fix
+  might have already been released for it.
 
 
   [27] Allocator API
 
 
   This release brings about the stabilization of the core parts of
-  [28]allocator_api, enabling library authors to define custom allocators that can
-  be used together with certain standard library types - currently Vec and Box.
-  These are enabled through the newly-stabilized [29]Allocator trait.
+  [28]allocator_api, enabling library authors to define custom allocators that
+  can be used together with certain standard library types - currently Vec and
+  Box. These are enabled through the newly-stabilized [29]Allocator trait.
 
 
 
-  This is the foundation of the [30]Allocators 1.0 project goal. A lot remains to
-  be done still, including expanding the API surface usable with custom allocators
-  and stabilizing their use on more collections and pointer types; with the core
-  trait and design out of the way though, expect to see more being stabilized
-  soon!
+  This is the foundation of the [30]Allocators 1.0 project goal. A lot remains
+  to be done still, including expanding the API surface usable with custom
+  allocators and stabilizing their use on more collections and pointer types;
+  with the core trait and design out of the way though, expect to see more
+  being stabilized soon!
 
 
   [31] DropGuard: run a closure on every exit path
 
 
-  The Drop trait in Rust makes it possible to run code when a variable goes out of
-  scope, regardless of whether we return, ?, or panic. Drop being a part of types
-  means that [32]in Rust you never have to close a socket.
+  The Drop trait in Rust makes it possible to run code when a variable goes
+  out of scope, regardless of whether we return, ?, or panic. Drop being a
+  part of types means that [32]in Rust you never have to close a socket.
 
 
 
-  Implementing Drop can however feel a little inconvenient when all you want is to
-  run some code unconditionally when a function exits. This is why we’re
+  Implementing Drop can however feel a little inconvenient when all you want
+  is to run some code unconditionally when a function exits. This is why we’re
   introducing core::mem::DropGuard: a new helper type that runs a closure when
   dropped.
 
 
-  DropGuard takes two arguments: a variable and a closure. It implements Deref and
-  DerefMut so you can keep working with the variable as normal. But when dropped
-  it runs the closure and consumes the variable.
+  DropGuard takes two arguments: a variable and a closure. It implements Deref
+  and DerefMut so you can keep working with the variable as normal. But when
+  dropped it runs the closure and consumes the variable.
 
 
 
-  DropGuard also implements a dismiss associated function[33][1] which returns the
-  variable from the guard without running the destructor. This makes it possible
-  to quickly implement all-or-nothing transaction-like APIs with a rollback. Here
-  is an example implementing a parser which uses a guard to roll back mutations in
-  case of failure:
+  DropGuard also implements a dismiss associated function[33][1] which returns
+  the variable from the guard without running the destructor. This makes it
+  possible to quickly implement all-or-nothing transaction-like APIs with a
+  rollback. Here is an example implementing a parser which uses a guard to
+  roll back mutations in case of failure:
 
 
 
@@ -219,10 +220,10 @@ input_file: tests/pages/real/rust-blog-release.html
   [34] Conjuring zero-sized types
 
 
-  As Rust's [35]unsafe code guidelines are still being decided, it became clear
-  that it would be very useful to decide what exactly it means to create
-  zero-sized types in an unsafe way, and what we should recommend for people to do
-  this.
+  As Rust's [35]unsafe code guidelines are still being decided, it became
+  clear that it would be very useful to decide what exactly it means to create
+  zero-sized types in an unsafe way, and what we should recommend for people
+  to do this.
 
 
   This question is answered in Rust 1.100 with a single function:
@@ -230,29 +231,30 @@ input_file: tests/pages/real/rust-blog-release.html
 
 
 
-  Instead of transmuting (), MaybeUninit::uninit().assume_init(), or various other
-  incantations, this is the dedicated way to create a value of a zero-sized type
-  when you know that doing so is safe to do. If an inhabited type has no size, we
-  know exactly what value it must be: nothing.
+  Instead of transmuting (), MaybeUninit::uninit().assume_init(), or various
+  other incantations, this is the dedicated way to create a value of a
+  zero-sized type when you know that doing so is safe to do. If an inhabited
+  type has no size, we know exactly what value it must be: nothing.
 
 
-  Of course, APIs often rely on the inability to construct such types for safety,
-  and that's why this function is unsafe. For example, PyO3's [37]Python<'py> is a
-  zero-sized marker token that represents holding the Python GIL (global
-  interpreter lock). Many of Python's APIs require holding this lock to be safe,
-  but conjuring a token from thin air would allow safe PyO3 calls to violate that
-  precondition.
+  Of course, APIs often rely on the inability to construct such types for
+  safety, and that's why this function is unsafe. For example, PyO3's
+  [37]Python<'py> is a zero-sized marker token that represents holding the
+  Python GIL (global interpreter lock). Many of Python's APIs require holding
+  this lock to be safe, but conjuring a token from thin air would allow safe
+  PyO3 calls to violate that precondition.
 
 
 
   [38] Reporting unused dependencies in Cargo
 
 
-  Building dependencies that are no longer used or are only needed for specific
-  platforms can slow down builds. Rustc has the unused_crate_dependencies lint for
-  this but it has false positives when used with Cargo because dependencies may be
-  shared between multiple build targets, e.g. dependencies.tracing-subscriber
-  being available for every bin in a package when only some may use it.
+  Building dependencies that are no longer used or are only needed for
+  specific platforms can slow down builds. Rustc has the
+  unused_crate_dependencies lint for this but it has false positives when used
+  with Cargo because dependencies may be shared between multiple build
+  targets, e.g. dependencies.tracing-subscriber being available for every bin
+  in a package when only some may use it.
 
 
   Cargo now reports unused dependencies to users, e.g.
@@ -272,60 +274,63 @@ input_file: tests/pages/real/rust-blog-release.html
 
 
   A limitation of this warning is that it will only appear when building every
-  build target that may use an entry in a dependencies table. For example, running
-  cargo check --bin foo won't show warnings for unused [dependencies] because
-  another bin may be present that uses them. No warning will be shown for unused
-  dev-dependencies because there isn't a way to ensure every development build
-  target is built.
+  build target that may use an entry in a dependencies table. For example,
+  running cargo check --bin foo won't show warnings for unused [dependencies]
+  because another bin may be present that uses them. No warning will be shown
+  for unused dev-dependencies because there isn't a way to ensure every
+  development build target is built.
 
 
 
   This warning is being introduced as part of a new linting system for Cargo,
-  controlled by the [lints.cargo] table in Cargo.toml, completing this [39]project
-  goal. See also the [40]other lints that have been introduced.
+  controlled by the [lints.cargo] table in Cargo.toml, completing this
+  [39]project goal. See also the [40]other lints that have been introduced.
 
 
   [41] Reducing Cargo cache collisions
 
 
-  Cargo builds all libraries and binaries in the build-dir and then uplifts final
-  artifacts to the target-dir. At this time, these share a common parent
+  Cargo builds all libraries and binaries in the build-dir and then uplifts
+  final artifacts to the target-dir. At this time, these share a common parent
   directory. Different build configurations, like --features, can lead to
-  different copies of libraries and binaries in the build-dir. These copies are
-  kept unique by a build-configuration hash but this hash was not always applied
-  due to platform constraints. This can lead to extra rebuilds, missed rebuilds,
-  confusion over what binaries or libraries are used, and so on. These problems
-  get exacerbated when sharing a build-dir across git worktrees.
+  different copies of libraries and binaries in the build-dir. These copies
+  are kept unique by a build-configuration hash but this hash was not always
+  applied due to platform constraints. This can lead to extra rebuilds, missed
+  rebuilds, confusion over what binaries or libraries are used, and so on.
+  These problems get exacerbated when sharing a build-dir across git
+  worktrees.
 
 
 
   The build-dir now consistently applies the build-configuration hash to all
-  content by organizing the directories around their build step, rather than their
-  file type, and moving the hash from a file's name to the parent directory.
+  content by organizing the directories around their build step, rather than
+  their file type, and moving the hash from a file's name to the parent
+  directory.
 
 
-  This work began with the [42]build directory layout project goal in 2025, and
-  its stabilization is a milestone toward a new [43]project goal, unblocking
-  future improvements such as cache garbage collection, cross-workspace cache
-  de-duplication, cross-workspace caching, and fine grain locking.
+  This work began with the [42]build directory layout project goal in 2025,
+  and its stabilization is a milestone toward a new [43]project goal,
+  unblocking future improvements such as cache garbage collection,
+  cross-workspace cache de-duplication, cross-workspace caching, and fine
+  grain locking.
 
 
 
   We previously published a [44]call for testing for the changes that are now
-  taking effect. While this is an internal change, this may break build processes
-  and tests that had workarounds for missing or incomplete features. In some
-  cases, the workaround is no longer needed. See [45]cargo#17287 for possible
-  solutions and to add any new use cases.
+  taking effect. While this is an internal change, this may break build
+  processes and tests that had workarounds for missing or incomplete features.
+  In some cases, the workaround is no longer needed. See [45]cargo#17287 for
+  possible solutions and to add any new use cases.
 
 
   [46] Cargo min-publish-age a.k.a. dependency cooldowns
 
 
-  Malicious versions of packages are often caught within hours or days after being
-  published, by either automated scanners or by the community. Rust 1.100
-  stabilizes Cargo's min-publish-age aware dependency resolution, which lets you
-  wait for that window before it picks up newly published versions. This practice
-  is also known as dependency cooldowns.
+  Malicious versions of packages are often caught within hours or days after
+  being published, by either automated scanners or by the community. Rust
+  1.100 stabilizes Cargo's min-publish-age aware dependency resolution, which
+  lets you wait for that window before it picks up newly published versions.
+  This practice is also known as dependency cooldowns.
 
 
 
@@ -353,8 +358,8 @@ input_file: tests/pages/real/rust-blog-release.html
 
 
 
-  When a new version is needed right away, you can override the check for a single
-  update:
+  When a new version is needed right away, you can override the check for a
+  single update:
 
 
 
@@ -365,8 +370,8 @@ input_file: tests/pages/real/rust-blog-release.html
 
 
 
-  The newer version will be recorded in Cargo.lock and kept from then on until a
-  later cargo update re-resolves it.
+  The newer version will be recorded in Cargo.lock and kept from then on until
+  a later cargo update re-resolves it.
 
 
   A few things to keep in mind:
@@ -377,19 +382,20 @@ input_file: tests/pages/real/rust-blog-release.html
     Versions without a pubtime field in the index are never held back.
 
 
-  * cargo install ignores the minimum publish age, for both the installed crate
-    and its dependencies. Pin a version with cargo install foo@1.2.3 if needed.
+  * cargo install ignores the minimum publish age, for both the installed
+    crate and its dependencies. Pin a version with cargo install foo@1.2.3 if
+    needed.
 
 
 
   * Cooldowns reduce the risk from some supply chain attacks but are not a
-    complete defense on their own. Please keep reviewing dependency updates as
-    you otherwise would.
+    complete defense on their own. Please keep reviewing dependency updates
+    as you otherwise would.
 
 
-  Further work to protect the ecosystem is planned under the [48]crates.io supply
-  chain hardening project goal, including quarantine support and automated
-  detection of suspicious releases.
+  Further work to protect the ecosystem is planned under the [48]crates.io
+  supply chain hardening project goal, including quarantine support and
+  automated detection of suspicious releases.
 
 
 
@@ -505,8 +511,9 @@ input_file: tests/pages/real/rust-blog-release.html
 
 
 
- 1. it has deliberately been chosen not to be a method to avoid name collisions
-    with the DerefMut-enabled method resolution on the inner type. [103]↩
+ 1. it has deliberately been chosen not to be a method to avoid name
+    collisions with the DerefMut-enabled method resolution on the inner type.
+    [103]↩
 
 
 
@@ -552,7 +559,8 @@ input_file: tests/pages/real/rust-blog-release.html
      [111]Mastodon
      [112]Bluesky
      [113]YouTube
-     [114]Discord [115]GitHub
+     [114]Discord
+     [115]GitHub
 
 
      RSS
@@ -564,7 +572,7 @@ input_file: tests/pages/real/rust-blog-release.html
 
 
 
-           Maintained by the Rust Team. See a typo? [118]Send a fix here!
+         Maintained by the Rust Team. See a typo? [118]Send a fix here!
 
 References
 

@@ -28,7 +28,7 @@ html  display: block; color: #000000; background-color: #ffffff
     script  display: none; color: #000000
   body  display: block; color: #000000
     div#mdbook-help-container  display: none; color: #000000; background-color: #c8c8cd66
-      div#mdbook-help-popup  display: flex; color: #000000; background-color: #ffffff; padding: 10px 10px 10px 10px; width: 100%; max-width: 500px; min-width: 300px
+      div#mdbook-help-popup  display: flex; color: #000000; background-color: #ffffff; padding: 10px 10px 10px 10px; width: 100%; max-width: 500px; min-width: 300px; box-sizing: border-box
         h2  display: block; color: #000000; font-weight: 700; text-decoration-line: underline; margin: 10px 10px 10px 10px; text-align: center
         div  display: block; color: #000000
           p  display: block; color: #000000; margin: 16px 0px 16px 0px
@@ -46,13 +46,13 @@ html  display: block; color: #000000; background-color: #ffffff
       script  display: none; color: #000000
       input#mdbook-sidebar-toggle-anchor  display: none; color: #000000
       script  display: none; color: #000000
-      nav#mdbook-sidebar  display: block; color: #000000; background-color: #fafafa
+      nav#mdbook-sidebar  display: block; color: #000000; background-color: #fafafa; box-sizing: border-box
         mdbook-sidebar-scrollbox  display: inline; color: #000000; padding: 10px 10px 10px 10px
         noscript  display: inline; color: #000000
           iframe  display: inline; color: #000000
         div#mdbook-sidebar-resize-handle  display: none; color: #000000; width: 0px
           div  display: flex; color: #747474; width: 100%
-      div#mdbook-page-wrapper  display: block; color: #000000; background-color: #ffffff
+      div#mdbook-page-wrapper  display: block; color: #000000; background-color: #ffffff; box-sizing: border-box
         div  display: block; color: #000000; padding: 0px 15px 0px 15px
           div#mdbook-menu-bar-hover-placeholder  display: block; color: #000000
           div#mdbook-menu-bar  display: flex; color: #747474; background-color: #ffffff

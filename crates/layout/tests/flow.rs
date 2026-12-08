@@ -178,6 +178,49 @@ fn widths_and_auto_margins() {
 }
 
 #[test]
+fn border_box_widths_include_the_padding() {
+    assert_eq!(
+        rect(
+            "<div id=a style='box-sizing: border-box; width: 50%; padding: 0 10%'>x</div>",
+            "a"
+        ),
+        (0.0, 0.0, 320.0, 16.0)
+    );
+    assert_eq!(
+        rect(
+            "<div id=a style='box-sizing: border-box; width: 100px; padding: 0 80px'>x</div>",
+            "a"
+        ),
+        (0.0, 0.0, 160.0, 16.0),
+        "the content can't be narrower than nothing"
+    );
+    assert_eq!(
+        rect(
+            "<div id=a style='box-sizing: border-box; max-width: 400px; padding: 0 40px; margin: 0 auto'>x</div>",
+            "a"
+        ),
+        (120.0, 0.0, 400.0, 16.0),
+        "max-width measures the border box too"
+    );
+    assert_eq!(
+        rect(
+            "<div id=a style='box-sizing: border-box; min-width: 800px; padding: 0 100px'>x</div>",
+            "a"
+        ),
+        (0.0, 0.0, 800.0, 16.0),
+        "and so does min-width"
+    );
+    assert_eq!(
+        rect(
+            "<div id=a style='box-sizing: border-box; padding: 0 40px'>x</div>",
+            "a"
+        ),
+        (0.0, 0.0, 640.0, 16.0),
+        "an auto width fills the container either way"
+    );
+}
+
+#[test]
 fn sibling_margins_collapse() {
     let html = "<p id=a>a</p><p id=b style='margin-top: 32px'>b</p><div id=c style='margin-top: -8px'>c</div>";
     assert_eq!(rect(html, "a").1, 16.0, "the first p's top margin");
