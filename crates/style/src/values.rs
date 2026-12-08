@@ -688,7 +688,7 @@ pub const TRANSPARENT: Rgba = Rgba {
 };
 
 /// Parses a colour: a name (`red`), `#rgb`, `#rrggbb` (with optional alpha),
-/// `rgb()`/`rgba()`, `transparent` or `currentcolor`.
+/// `rgb()`/`rgba()`, `hsl()`/`hsla()`, `transparent` or `currentcolor`.
 /// See https://www.w3.org/TR/css-color-4/
 pub(crate) fn parse_color(input: &mut Parser) -> Result<Color, Error> {
     let token = input.next()?.clone();
@@ -706,6 +706,9 @@ pub(crate) fn parse_color(input: &mut Parser) -> Result<Color, Error> {
         Token::Function(name) if matches!(name.to_ascii_lowercase().as_str(), "rgb" | "rgba") => {
             input.parse_nested_block(parse_rgb_arguments)
         }
+        Token::Function(name) if matches!(name.to_ascii_lowercase().as_str(), "hsl" | "hsla") => {
+            input.parse_nested_block(parse_hsl_arguments)
+        }
         _ => Err(input.new_error_for_next_token()),
     }
 }
@@ -721,22 +724,94 @@ fn parse_rgb_arguments(input: &mut Parser) -> Result<Color, Error> {
     }
     let blue = parse_channel(input)?;
 
+    let alpha = parse_alpha(input, commas)?;
+    input.expect_exhausted()?;
+    Ok(rgba(red, green, blue, alpha))
+}
+
+/// Parses the optional alpha at the end of `rgb()` or `hsl()`: `, 0.5` in
+/// the comma syntax, `/ 50%` in the space syntax. Without one, the colour
+/// is opaque (1.0).
+fn parse_alpha(input: &mut Parser, commas: bool) -> Result<f32, Error> {
     let has_alpha = if commas {
         input.try_parse(|input| input.expect_comma()).is_ok()
     } else {
         input.try_parse(|input| input.expect_delim('/')).is_ok()
     };
-    let alpha = if has_alpha {
-        match input.next()?.clone() {
-            Token::Number { value, .. } => value,
-            Token::Percentage { unit_value, .. } => unit_value,
-            _ => return Err(input.new_error_for_next_token()),
-        }
-    } else {
-        1.0
-    };
+    if !has_alpha {
+        return Ok(1.0);
+    }
+    match input.next()?.clone() {
+        Token::Number { value, .. } => Ok(value),
+        Token::Percentage { unit_value, .. } => Ok(unit_value),
+        _ => Err(input.new_error_for_next_token()),
+    }
+}
+
+/// Parses the inside of `hsl(...)`: a hue, then saturation and lightness,
+/// in either the old comma syntax (`120, 100%, 50%, 0.5`) or the new space
+/// syntax (`120deg 100% 50% / 50%`, where `none` means 0 and plain numbers
+/// are percentages).
+/// See https://www.w3.org/TR/css-color-4/#the-hsl-notation
+fn parse_hsl_arguments(input: &mut Parser) -> Result<Color, Error> {
+    let hue = parse_hue(input)?;
+    let commas = input.try_parse(|input| input.expect_comma()).is_ok();
+    let saturation = parse_hsl_percentage(input, commas)?;
+    if commas {
+        input.expect_comma()?;
+    }
+    let lightness = parse_hsl_percentage(input, commas)?;
+    let alpha = parse_alpha(input, commas)?;
     input.expect_exhausted()?;
+    let (red, green, blue) = hsl_to_rgb(hue, saturation, lightness);
     Ok(rgba(red, green, blue, alpha))
+}
+
+/// Parses a hue, in degrees: a number, an angle (`deg`, `grad`, `rad`,
+/// `turn`) or `none`.
+fn parse_hue(input: &mut Parser) -> Result<f32, Error> {
+    let token = input.next()?.clone();
+    match token {
+        Token::Number { value, .. } => Ok(value),
+        Token::Dimension { value, unit, .. } => match unit.to_ascii_lowercase().as_str() {
+            "deg" => Ok(value),
+            "grad" => Ok(value * 360.0 / 400.0),
+            "rad" => Ok(value.to_degrees()),
+            "turn" => Ok(value * 360.0),
+            _ => Err(input.new_error_for_next_token()),
+        },
+        Token::Ident(name) if name.eq_ignore_ascii_case("none") => Ok(0.0),
+        _ => Err(input.new_error_for_next_token()),
+    }
+}
+
+/// Parses `hsl()`'s saturation or lightness, from 0 to 100. The comma
+/// syntax takes only percentages; the space syntax also takes plain
+/// numbers and `none`.
+fn parse_hsl_percentage(input: &mut Parser, commas: bool) -> Result<f32, Error> {
+    let token = input.next()?.clone();
+    match token {
+        Token::Percentage { unit_value, .. } => Ok(unit_value * 100.0),
+        Token::Number { value, .. } if !commas => Ok(value),
+        Token::Ident(name) if !commas && name.eq_ignore_ascii_case("none") => Ok(0.0),
+        _ => Err(input.new_error_for_next_token()),
+    }
+}
+
+/// Converts a hue in degrees and a saturation and lightness from 0 to 100
+/// to 0–255 red, green and blue, as the spec's sample code does.
+/// See https://www.w3.org/TR/css-color-4/#hsl-to-rgb
+fn hsl_to_rgb(hue: f32, saturation: f32, lightness: f32) -> (u8, u8, u8) {
+    let hue = hue.rem_euclid(360.0);
+    let saturation = saturation.clamp(0.0, 100.0) / 100.0;
+    let lightness = lightness.clamp(0.0, 100.0) / 100.0;
+    let channel = |n: f32| {
+        let k = (n + hue / 30.0) % 12.0;
+        let a = saturation * lightness.min(1.0 - lightness);
+        let value = lightness - a * (k - 3.0).min(9.0 - k).clamp(-1.0, 1.0);
+        (value * 255.0).round().clamp(0.0, 255.0) as u8
+    };
+    (channel(0.0), channel(8.0), channel(4.0))
 }
 
 /// Parses one of `rgb()`'s colour channels: a number from 0 to 255 or a

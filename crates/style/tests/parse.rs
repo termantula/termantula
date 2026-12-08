@@ -209,13 +209,46 @@ fn parses_colours() {
         }))
     );
     assert_eq!(colour("rgb(300, -5, 0)"), Some(rgb(255, 0, 0)));
+    assert_eq!(colour("hsl(0, 100%, 50%)"), Some(rgb(255, 0, 0)));
+    assert_eq!(colour("hsl(120 100% 25%)"), Some(rgb(0, 128, 0)));
+    assert_eq!(colour("HSL(240deg 100 50)"), Some(rgb(0, 0, 255)));
+    assert_eq!(colour("hsl(0.5turn 100% 50%)"), Some(rgb(0, 255, 255)));
+    assert_eq!(colour("hsl(-60 100% 50%)"), Some(rgb(255, 0, 255)));
+    assert_eq!(
+        colour("hsl(210 20% 96%)"),
+        Some(rgb(243, 245, 247)),
+        "a typical pale panel"
+    );
+    assert_eq!(colour("hsl(none none 50%)"), Some(rgb(128, 128, 128)));
+    assert_eq!(colour("hsl(0, 150%, 120%)"), Some(rgb(255, 255, 255)));
+    assert_eq!(
+        colour("hsla(60, 100%, 50%, 0.5)"),
+        Some(Color::Rgba(Rgba {
+            red: 255,
+            green: 255,
+            blue: 0,
+            alpha: 128
+        }))
+    );
+    assert_eq!(
+        colour("hsl(60 100% 50% / 25%)"),
+        Some(Color::Rgba(Rgba {
+            red: 255,
+            green: 255,
+            blue: 0,
+            alpha: 64
+        }))
+    );
     for invalid in [
         "#ff",
         "#ggg",
         "notacolour",
         "rgb(1, 2)",
         "rgb(1 2, 3)",
-        "hsl(0 0% 0%)",
+        "hsl(0, 0, 0)",
+        "hsl(0, 50% 50%)",
+        "hsl(10px 50% 50%)",
+        "hsl(0 50%)",
         "12px",
     ] {
         assert_eq!(colour(invalid), None, "{invalid}");
