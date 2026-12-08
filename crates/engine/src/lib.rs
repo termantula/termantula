@@ -135,6 +135,33 @@ impl Page {
         }
     }
 
+    /// The page's title: the text of its first `<title>` element, with
+    /// runs of whitespace made single spaces. `None` if there is no title
+    /// or it is blank.
+    /// See https://html.spec.whatwg.org/multipage/dom.html#document.title
+    pub fn title(&self) -> Option<String> {
+        let document = &self.document;
+        let mut stack = vec![document.root()];
+        while let Some(id) = stack.pop() {
+            let node = document.node(id);
+            if let Some(element) = node.as_element()
+                && element.is_html()
+                && element.name() == "title"
+            {
+                // Only the title's own text nodes count, as the spec says.
+                let text: String = node
+                    .children()
+                    .iter()
+                    .filter_map(|&child| document.node(child).as_text())
+                    .collect();
+                let title = text.split_ascii_whitespace().collect::<Vec<_>>().join(" ");
+                return if title.is_empty() { None } else { Some(title) };
+            }
+            stack.extend(node.children().iter().rev());
+        }
+        None
+    }
+
     /// The page laid out `columns` character cells wide, as shown by
     /// `termantula --dump-layout`.
     pub fn layout(&self, columns: usize) -> layout::PageLayout {
@@ -190,6 +217,24 @@ mod tests {
 
     fn url(address: &str) -> Url {
         Url::parse(address).expect("valid test URL")
+    }
+
+    #[test]
+    fn titles() {
+        let title = |html: &str| {
+            Page::from_html(html, url("https://example.com/"), Viewport::default()).title()
+        };
+        assert_eq!(
+            title("<title>\n  Tarantula -\tWikipedia </title><title>Second</title>"),
+            Some("Tarantula - Wikipedia".to_string())
+        );
+        assert_eq!(title("<title>  </title>"), None);
+        assert_eq!(title("<p>No title</p>"), None);
+        assert_eq!(
+            title("<svg><title>A picture</title></svg><title>Page</title>"),
+            Some("Page".to_string()),
+            "an SVG title is not the page's"
+        );
     }
 
     fn allowed(page: &str, resource: &str) -> bool {
