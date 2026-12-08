@@ -32,7 +32,9 @@ cargo run -- --light-background https://example.com  # for a terminal with a lig
 In the viewer, pages are shown in their own colours, made readable on the
 terminal's background (assumed dark, unless `COLORFGBG` says otherwise or
 `--light-background` is given), with bold, italic, underline and
-strikethrough.
+strikethrough. Colours are 24-bit if your terminal says it shows them (by
+setting `COLORTERM=truecolor`), and otherwise the nearest of the 256 every
+terminal has; `--colors truecolor` or `--colors 256` chooses.
 
 Images are drawn with your terminal's graphics protocol (Kitty, Sixel or
 iTerm2) if it has one, or with coloured half blocks if not. They load in the

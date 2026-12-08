@@ -9,11 +9,13 @@ mod hints;
 mod history;
 mod images;
 mod menu;
+mod palette;
 mod prompt;
 mod search;
 mod tab;
 
 pub use colors::Background;
+pub use palette::ColorDepth;
 
 use std::error::Error;
 use std::io;
@@ -38,6 +40,8 @@ pub struct Settings {
     pub search_url: String,
     /// How images are drawn.
     pub images: ImageMode,
+    /// How many colours the terminal shows.
+    pub colors: ColorDepth,
 }
 
 /// How the viewer draws images.
@@ -149,6 +153,7 @@ fn start_browser(
     let mut browser =
         Browser::with_images(page, size.width, size.height, settings.background, picker);
     browser.set_search_url(settings.search_url);
+    browser.set_color_depth(settings.colors);
     if let Some(message) = message {
         browser.set_message(message);
     }

@@ -14,6 +14,7 @@ use crate::hints::{Hints, Typed};
 use crate::history::Direction;
 use crate::images::{Done, Images, Job};
 use crate::menu::{Menu, MenuResult};
+use crate::palette::{self, ColorDepth};
 use crate::prompt::{Prompt, PromptResult};
 use crate::tab::{LoadKind, Outcome, Request, Tab};
 
@@ -125,6 +126,8 @@ pub(crate) struct Browser {
     next_tab_id: u64,
     /// The images of the pages in the tabs.
     images: Images,
+    /// How many colours the terminal shows.
+    color_depth: ColorDepth,
 }
 
 impl Browser {
@@ -171,6 +174,7 @@ impl Browser {
             next_ticket: 0,
             next_tab_id: 1,
             images,
+            color_depth: ColorDepth::TrueColor,
         };
         browser.apply(outcome);
         browser
@@ -291,6 +295,12 @@ impl Browser {
     /// searched with: a URL with `%s` for the query.
     pub(crate) fn set_search_url(&mut self, search_url: String) {
         self.search_url = search_url;
+    }
+
+    /// Sets how many colours the terminal shows. With fewer than all, each
+    /// is drawn as the nearest it does show.
+    pub(crate) fn set_color_depth(&mut self, depth: ColorDepth) {
+        self.color_depth = depth;
     }
 
     /// Sets the status bar message, until the next key press.
@@ -646,6 +656,14 @@ impl Browser {
     /// Draws the tab bar (with two tabs or more), the tab on screen and, on
     /// the bottom row, the URL bar or the status bar.
     pub(crate) fn draw(&self, frame: &mut Frame) {
+        self.draw_screen(frame);
+        if self.color_depth == ColorDepth::Palette256 {
+            palette::reduce_to_256(frame.buffer_mut());
+        }
+    }
+
+    /// Draws everything [`Browser::draw`] does, in 24-bit colour.
+    fn draw_screen(&self, frame: &mut Frame) {
         let tab_bar_height = u16::from(self.tabs.len() > 1);
         let [tab_bar_area, page_area, status_area] = Layout::vertical([
             Constraint::Length(tab_bar_height),
@@ -1008,6 +1026,35 @@ mod tests {
         assert!(style(18).add_modifier.contains(Modifier::CROSSED_OUT));
         assert!(style(20).add_modifier.contains(Modifier::CROSSED_OUT));
         assert!(!style(21).add_modifier.contains(Modifier::CROSSED_OUT));
+    }
+
+    #[test]
+    fn a_256_colour_terminal_gets_the_nearest_colours() {
+        let mut viewer = viewer(
+            "<style>em { color: #ff8800 } code { background: #333366 }</style>\
+             <p>a <em>orange</em> <code>x</code></p>",
+        );
+        viewer.set_color_depth(ColorDepth::Palette256);
+        let buffer = draw(&viewer);
+        let style = |x: u16| buffer[(x, 0)].style();
+        // #ff8800 is nearest (255, 135, 0), 208 in the palette.
+        assert_eq!(style(2).fg, Some(ratatui::style::Color::Indexed(208)));
+        assert!(style(2).add_modifier.contains(Modifier::ITALIC));
+        // Backgrounds and the status bar too: no 24-bit colour is left.
+        let rgb = buffer
+            .content
+            .iter()
+            .filter(|cell| {
+                [cell.fg, cell.bg]
+                    .iter()
+                    .any(|c| matches!(c, ratatui::style::Color::Rgb(..)))
+            })
+            .count();
+        assert_eq!(rgb, 0);
+        assert!(matches!(
+            style(9).bg,
+            Some(ratatui::style::Color::Indexed(_))
+        ));
     }
 
     #[test]

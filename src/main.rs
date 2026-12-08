@@ -56,6 +56,12 @@ struct Args {
     /// text (off).
     #[arg(long, value_name = "HOW", default_value = "auto", value_parser = ["auto", "blocks", "off"])]
     images: String,
+
+    /// How many colours the terminal shows: any 24-bit colour (truecolor),
+    /// or the 256 of xterm's palette (256). By default, truecolor if the
+    /// COLORTERM variable says so, else 256.
+    #[arg(long, value_name = "HOW", default_value = "auto", value_parser = ["auto", "truecolor", "256"])]
+    colors: String,
 }
 
 fn main() -> anyhow::Result<()> {
@@ -105,10 +111,16 @@ fn main() -> anyhow::Result<()> {
             "off" => tui::ImageMode::Off,
             _ => tui::ImageMode::Auto,
         };
+        let colors = match args.colors.as_str() {
+            "truecolor" => tui::ColorDepth::TrueColor,
+            "256" => tui::ColorDepth::Palette256,
+            _ => tui::ColorDepth::from_environment(),
+        };
         let settings = tui::Settings {
             background,
             search_url,
             images,
+            colors,
         };
         return tui::run(page, client, warning, settings).context("terminal error");
     }
