@@ -139,6 +139,19 @@ th {
 td[nowrap], th[nowrap] {
   white-space: nowrap;
 }
+/* `<table border>`: lines around the table and each cell. */
+table[border] {
+  border: 1px outset gray;
+}
+table[border] > tr > td, table[border] > tr > th,
+table[border] > * > tr > td, table[border] > * > tr > th {
+  border: 1px inset gray;
+}
+table[border="0"],
+table[border="0"] > tr > td, table[border="0"] > tr > th,
+table[border="0"] > * > tr > td, table[border="0"] > * > tr > th {
+  border-style: none;
+}
 
 /* Form controls (15.3.10) */
 fieldset {

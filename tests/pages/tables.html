@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>Tables</title>
+<style>
+  table.grid, .grid td, .grid th { border: 1px solid }
+  table.rule th { border-bottom: 1px solid #888 }
+  table.frame { border: 2px solid green; width: 100% }
+  figure { display: table; border: 1px solid; border-bottom: 0 }
+  figcaption { display: table-caption; caption-side: bottom; border: 1px solid; border-top: 0 }
+</style>
+</head>
+<body>
+<h1>Tables</h1>
+
+<p>A data table with lines between every cell, a caption, a header row,
+cells spanning rows and columns, and a footer written before the body.</p>
+<table class=grid>
+  <caption>Animals and their legs</caption>
+  <thead><tr><th>Name</th><th>Legs</th><th>Notes</th></tr></thead>
+  <tfoot><tr><td colspan=3>Footer: counted by hand</td></tr></tfoot>
+  <tbody>
+    <tr><td rowspan=2>Spider</td><td>8</td><td>Eight eyes too, and a note long enough that it has to wrap onto a second line</td></tr>
+    <tr><td colspan=2>Spans the last two columns</td></tr>
+    <tr><td>Cat</td><td>4</td><td>Whiskers</td></tr>
+  </tbody>
+</table>
+
+<p>A rule under the header only:</p>
+<table class=rule>
+  <tr><th>Header</th><th>Other header</th></tr>
+  <tr><td>a</td><td>b</td></tr>
+</table>
+
+<p>A table with a frame and a width, sharing the room out:</p>
+<table class=frame><tr><td>short</td><td>a little longer</td></tr></table>
+
+<p>The <code>border</code> attribute, and <code>border=0</code>:</p>
+<table border=1><tr><td>one</td><td>two</td></tr><tr><td colspan=2>both</td></tr></table>
+<table border=0><tr><td>no</td><td>lines</td></tr></table>
+
+<p>A figure laid out as a table, with its caption's border carrying on the
+table's:</p>
+<figure><a href="cat.png">[a picture]</a><figcaption>A cat, sitting</figcaption></figure>
+
+<p>Table parts outside a table, and nested tables:</p>
+<div><span style="display: table-cell">loose</span> <span style="display: table-cell">cells</span></div>
+<table><tr><td>outer</td><td><table class=grid><tr><td>in</td><td>ner</td></tr></table></td></tr></table>
+</body>
+</html>

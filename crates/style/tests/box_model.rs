@@ -1,10 +1,11 @@
-//! Tests for the box model properties: margin, padding, width, max-width,
-//! and text-align.
+//! Tests for the box model properties: margin, padding, borders, width,
+//! max-width, and text-align.
 
 use dom::Document;
 use termantula_style::{
-    BoxSizing, CaptionSide, LengthPercentage as Lp, LengthPercentageAuto as Lpa, Side, StyleSource,
-    Stylesheet, TextAlign, Value, Viewport, compute_styles, parse_declarations, style_sources,
+    BorderStyle, BorderValue, BoxSizing, CaptionSide, Color, LengthPercentage as Lp,
+    LengthPercentageAuto as Lpa, Rgba, Side, StyleSource, Stylesheet, TextAlign, Value, Viewport,
+    compute_styles, parse_declarations, style_sources,
 };
 
 /// Parses a single declaration's value, or `None` if it was rejected.
@@ -135,6 +136,126 @@ fn caption_side() {
         Some(Value::CaptionSide(CaptionSide::Top))
     );
     assert_eq!(value("caption-side: left"), None);
+}
+
+/// A border value that sets nothing.
+const NO_BORDER: BorderValue = BorderValue {
+    styles: [None; 4],
+    widths: [None; 4],
+    colors: [None; 4],
+};
+
+#[test]
+fn border_shorthands_set_every_part() {
+    let red = Color::Rgba(Rgba {
+        red: 255,
+        green: 0,
+        blue: 0,
+        alpha: 255,
+    });
+    // Any order; each side gets all three parts.
+    assert_eq!(
+        value("border: red 1px solid"),
+        Some(Value::Border(BorderValue {
+            styles: [Some(BorderStyle::Solid); 4],
+            widths: [Some(1.0); 4],
+            colors: [Some(red); 4],
+        }))
+    );
+    // Parts left out go back to their initial values, on one side only.
+    assert_eq!(
+        value("border-top: dashed"),
+        Some(Value::Border(BorderValue {
+            styles: [Some(BorderStyle::Dashed), None, None, None],
+            widths: [Some(3.0), None, None, None],
+            colors: [Some(Color::CurrentColor), None, None, None],
+        }))
+    );
+    for bad in [
+        "border: 1px 2px",
+        "border: solid dotted",
+        "border: 10%",
+        "border: wavy",
+    ] {
+        assert_eq!(value(bad), None, "{bad}");
+    }
+}
+
+#[test]
+fn border_longhands_set_one_part() {
+    assert_eq!(
+        value("border-style: solid none"),
+        Some(Value::Border(BorderValue {
+            styles: [
+                Some(BorderStyle::Solid),
+                Some(BorderStyle::None),
+                Some(BorderStyle::Solid),
+                Some(BorderStyle::None),
+            ],
+            ..NO_BORDER
+        }))
+    );
+    assert_eq!(
+        value("border-left-width: thick"),
+        Some(Value::Border(BorderValue {
+            widths: [None, None, None, Some(5.0)],
+            ..NO_BORDER
+        }))
+    );
+    assert_eq!(
+        value("border-bottom-color: currentColor"),
+        Some(Value::Border(BorderValue {
+            colors: [None, None, Some(Color::CurrentColor), None],
+            ..NO_BORDER
+        }))
+    );
+    for bad in [
+        "border-width: -1px",
+        "border-top-style: solid solid",
+        "border-middle: solid",
+        "border-top-radius: 2px",
+    ] {
+        assert_eq!(value(bad), None, "{bad}");
+    }
+}
+
+#[test]
+fn borders_cascade_side_by_side() {
+    let document = Document::parse(
+        "<style>
+           div { border: 1px solid #ff0000; border-left: none; color: blue }
+           p { border-top: inherit; border-bottom-style: hidden }
+         </style>
+         <div><p>x</p></div>",
+    );
+    let styles = compute_styles(&document, &sheets(&document), &Viewport::default());
+    let dump = styles.dump(&document);
+    // Only the borders that are drawn are listed.
+    assert!(
+        dump.contains(
+            "border-top: 1px solid #ff0000; border-right: 1px solid #ff0000; \
+             border-bottom: 1px solid #ff0000\n"
+        ),
+        "{dump}"
+    );
+    assert!(
+        dump.contains(
+            "p  display: block; color: #0000ff; margin: 16px 0px 16px 0px; \
+             border-top: 1px solid #ff0000\n"
+        ),
+        "{dump}"
+    );
+}
+
+/// The stylesheets in `document`'s `<style>` elements.
+fn sheets(document: &Document) -> Vec<Stylesheet> {
+    style_sources(document)
+        .into_iter()
+        .filter_map(|source| match source {
+            StyleSource::Inline { css, media } => Some(Stylesheet::parse_for_media(&css, &media)),
+            StyleSource::Link { .. } => None,
+        })
+        .collect()
 }
 
 #[test]

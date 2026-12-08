@@ -1,0 +1,116 @@
+---
+source: tests/pages.rs
+expression: layout
+input_file: tests/pages/tables.html
+---
+block <html> at 0,16 size 640x848
+  block <body> at 0,16 size 640x848
+    block <h1> at 0,16 size 640x16
+      line at y 16: "Tables"
+    block <p> at 0,48 size 640x32
+      line at y 48: "A data table with lines between every cell, a caption, a header row, cells"
+      line at y 64: "spanning rows and columns, and a footer written before the body."
+    block <table> at 0,96 size 640x208
+      block <caption> at 0,96 size 640x16
+        line at y 96: "                             Animals and their legs"
+      block <thead> at 0,128 size 640x16
+        block <tr> at 0,128 size 640x16
+          block <th> at 8,128 size 48x16
+            line at y 128: "  Name"
+          block <th> at 64,128 size 32x16
+            line at y 128: "        Legs"
+          block <th> at 104,128 size 528x16
+            line at y 128: "                                           Notes"
+      block <tfoot> at 0,272 size 640x16
+        block <tr> at 0,272 size 640x16
+          block <td> colspan 3 at 8,272 size 624x16
+            line at y 272: " Footer: counted by hand"
+      block <tbody> at 0,160 size 640x96
+        block <tr> at 0,160 size 640x32
+          block <td> rowspan 2 at 8,160 size 48x64
+            line at y 160: " Spider"
+          block <td> at 64,160 size 32x32
+            line at y 160: "        8"
+          block <td> at 104,160 size 528x32
+            line at y 160: "             Eight eyes too, and a note long enough that it has to wrap onto a"
+            line at y 176: "             second line"
+        block <tr> at 0,208 size 640x16
+          block <td> colspan 2 at 64,208 size 568x16
+            line at y 208: "        Spans the last two columns"
+        block <tr> at 0,240 size 640x16
+          block <td> at 8,240 size 48x16
+            line at y 240: " Cat"
+          block <td> at 64,240 size 32x16
+            line at y 240: "        4"
+          block <td> at 104,240 size 528x16
+            line at y 240: "             Whiskers"
+    block <p> at 0,320 size 640x16
+      line at y 320: "A rule under the header only:"
+    block <table> at 0,352 size 152x48
+      block <tbody> at 0,352 size 152x48
+        block <tr> at 0,352 size 152x16
+          block <th> at 0,352 size 48x16
+            line at y 352: "Header"
+          block <th> at 56,352 size 96x16
+            line at y 352: "       Other header"
+        block <tr> at 0,384 size 152x16
+          block <td> at 0,384 size 48x16
+            line at y 384: "a"
+          block <td> at 56,384 size 96x16
+            line at y 384: "       b"
+    block <p> at 0,416 size 640x16
+      line at y 416: "A table with a frame and a width, sharing the room out:"
+    block <table> at 0,448 size 640x48
+      block <tbody> at 0,464 size 640x16
+        block <tr> at 0,464 size 640x16
+          block <td> at 8,464 size 152x16
+            line at y 464: " short"
+          block <td> at 168,464 size 464x16
+            line at y 464: "                     a little longer"
+    block <p> at 0,512 size 640x16
+      line at y 512: "The border attribute, and border=0:"
+    block <table> at 0,544 size 72x80
+      block <tbody> at 0,560 size 72x48
+        block <tr> at 0,560 size 72x16
+          block <td> at 8,560 size 24x16
+            line at y 560: " one"
+          block <td> at 40,560 size 24x16
+            line at y 560: "     two"
+        block <tr> at 0,592 size 72x16
+          block <td> colspan 2 at 8,592 size 56x16
+            line at y 592: " both"
+    block <table> at 0,624 size 64x16
+      block <tbody> at 0,624 size 64x16
+        block <tr> at 0,624 size 64x16
+          block <td> at 0,624 size 16x16
+            line at y 624: "no"
+          block <td> at 24,624 size 40x16
+            line at y 624: "   lines"
+    block <p> at 0,656 size 640x16
+      line at y 656: "A figure laid out as a table, with its caption's border carrying on the table's:"
+    block <figure> at 40,688 size 128x64
+      anonymous block at 48,704 size 112x16
+        line at y 704: "      [1][a picture]"
+      block <figcaption> at 48,720 size 112x16
+        line at y 720: "      A cat, sitting"
+    block <p> at 0,768 size 640x16
+      line at y 768: "Table parts outside a table, and nested tables:"
+    block <div> at 0,800 size 640x16
+      anonymous table at 0,800 size 88x16
+        block <span> at 0,800 size 40x16
+          line at y 800: "loose"
+        block <span> at 48,800 size 40x16
+          line at y 800: "      cells"
+    block <table> at 0,816 size 112x48
+      block <tbody> at 0,816 size 112x48
+        block <tr> at 0,816 size 112x48
+          block <td> at 0,816 size 40x48
+            line at y 816: "outer"
+          block <td> at 48,816 size 64x48
+            block <table> at 48,816 size 64x48
+              block <tbody> at 48,832 size 64x16
+                block <tr> at 48,832 size 64x16
+                  block <td> at 56,832 size 16x16
+                    line at y 832: "       in"
+                  block <td> at 80,832 size 24x16
+                    line at y 832: "          ner"

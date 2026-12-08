@@ -35,6 +35,24 @@ const MIN_TEXT_COLUMNS: usize = 10;
 
 mod table;
 
+/// A straight line of a table's border, a cell thick. It runs along a row
+/// of cells (if horizontal) or a column (if vertical), from the cell at
+/// `x` and `y`. Where lines meet, they join.
+#[derive(Debug, Clone, Copy, PartialEq)]
+pub struct BorderLine {
+    /// The left edge of its first cell.
+    pub x: f32,
+    /// The top edge of its first cell.
+    pub y: f32,
+    /// How far it goes, to the far edge of its last cell: a whole number
+    /// of cells.
+    pub length: f32,
+    /// Whether it runs down rather than across.
+    pub vertical: bool,
+    /// Its colour, or `None` for the default text colour.
+    pub color: Option<Rgba>,
+}
+
 /// A rectangle, in CSS pixels from the top left of the page.
 #[derive(Debug, Clone, Copy, Default, PartialEq)]
 pub struct Rect {
@@ -60,6 +78,8 @@ pub struct PageLayout {
     rects: Vec<Option<Rect>>,
     /// Every line of text, from top to bottom.
     pub lines: Vec<LineBox>,
+    /// The lines of tables' borders.
+    pub borders: Vec<BorderLine>,
     /// The width the page was laid out at.
     pub width: f32,
     /// The height of the whole page.
@@ -190,6 +210,7 @@ pub fn layout(tree: BoxTree, width: f32) -> PageLayout {
         rects: vec![None; tree.len()],
         lines: Vec::new(),
         markers: Vec::new(),
+        borders: Vec::new(),
         sizes: vec![None; tree.len()],
         min_columns: MIN_TEXT_COLUMNS,
     };
@@ -201,11 +222,17 @@ pub fn layout(tree: BoxTree, width: f32) -> PageLayout {
         }
         None => 0.0,
     };
-    let Flow { rects, lines, .. } = flow;
+    let Flow {
+        rects,
+        lines,
+        borders,
+        ..
+    } = flow;
     PageLayout {
         tree,
         rects,
         lines,
+        borders,
         width,
         height,
     }
@@ -260,6 +287,8 @@ struct Flow<'a> {
     lines: Vec<LineBox>,
     /// List markers for the next line, outermost first.
     markers: Vec<Marker>,
+    /// The lines of tables' borders.
+    borders: Vec<BorderLine>,
     /// The narrowest and widest each box's content can be, worked out
     /// when first needed. See [`Flow::content_sizes`].
     sizes: Vec<Option<table::Sizes>>,

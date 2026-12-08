@@ -12,7 +12,9 @@ mod text_style;
 mod wrap;
 
 pub use boxes::{BoxId, BoxKind, BoxTree, LayoutBox, build_box_tree};
-pub use flow::{CELL_WIDTH, LINE_HEIGHT, LineBox, PageLayout, Rect, TextRun, layout, layout_page};
+pub use flow::{
+    BorderLine, CELL_WIDTH, LINE_HEIGHT, LineBox, PageLayout, Rect, TextRun, layout, layout_page,
+};
 pub use text_style::TextStyle;
 pub use wrap::{display_width, wrap};
 

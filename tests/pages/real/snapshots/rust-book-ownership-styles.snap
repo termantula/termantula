@@ -28,19 +28,19 @@ html  display: block; color: #000000; background-color: #ffffff
     script  display: none; color: #000000
   body  display: block; color: #000000
     div#mdbook-help-container  display: none; color: #000000; background-color: #c8c8cd66
-      div#mdbook-help-popup  display: flex; color: #000000; background-color: #ffffff; padding: 10px 10px 10px 10px; width: 100%; max-width: 500px; min-width: 300px; box-sizing: border-box
+      div#mdbook-help-popup  display: flex; color: #000000; background-color: #ffffff; padding: 10px 10px 10px 10px; width: 100%; max-width: 500px; min-width: 300px; box-sizing: border-box; border-top: 1px solid #cccccc; border-right: 1px solid #cccccc; border-bottom: 1px solid #cccccc; border-left: 1px solid #cccccc
         h2  display: block; color: #000000; font-weight: 700; text-decoration-line: underline; margin: 10px 10px 10px 10px; text-align: center
         div  display: block; color: #000000
           p  display: block; color: #000000; margin: 16px 0px 16px 0px
-            kbd  display: inline-block; color: #000000; background-color: #f2f2f2; padding: 4px 5px 4px 5px
-            kbd  display: inline-block; color: #000000; background-color: #f2f2f2; padding: 4px 5px 4px 5px
+            kbd  display: inline-block; color: #000000; background-color: #f2f2f2; padding: 4px 5px 4px 5px; border-top: 1px solid #cccccc; border-right: 1px solid #cccccc; border-bottom: 1px solid #cccccc; border-left: 1px solid #cccccc
+            kbd  display: inline-block; color: #000000; background-color: #f2f2f2; padding: 4px 5px 4px 5px; border-top: 1px solid #cccccc; border-right: 1px solid #cccccc; border-bottom: 1px solid #cccccc; border-left: 1px solid #cccccc
           p  display: block; color: #000000; margin: 16px 0px 16px 0px
-            kbd  display: inline-block; color: #000000; background-color: #f2f2f2; padding: 4px 5px 4px 5px
-            kbd  display: inline-block; color: #000000; background-color: #f2f2f2; padding: 4px 5px 4px 5px
+            kbd  display: inline-block; color: #000000; background-color: #f2f2f2; padding: 4px 5px 4px 5px; border-top: 1px solid #cccccc; border-right: 1px solid #cccccc; border-bottom: 1px solid #cccccc; border-left: 1px solid #cccccc
+            kbd  display: inline-block; color: #000000; background-color: #f2f2f2; padding: 4px 5px 4px 5px; border-top: 1px solid #cccccc; border-right: 1px solid #cccccc; border-bottom: 1px solid #cccccc; border-left: 1px solid #cccccc
           p  display: block; color: #000000; margin: 16px 0px 16px 0px
-            kbd  display: inline-block; color: #000000; background-color: #f2f2f2; padding: 4px 5px 4px 5px
+            kbd  display: inline-block; color: #000000; background-color: #f2f2f2; padding: 4px 5px 4px 5px; border-top: 1px solid #cccccc; border-right: 1px solid #cccccc; border-bottom: 1px solid #cccccc; border-left: 1px solid #cccccc
           p  display: block; color: #000000; margin: 16px 0px 16px 0px
-            kbd  display: inline-block; color: #000000; background-color: #f2f2f2; padding: 4px 5px 4px 5px
+            kbd  display: inline-block; color: #000000; background-color: #f2f2f2; padding: 4px 5px 4px 5px; border-top: 1px solid #cccccc; border-right: 1px solid #cccccc; border-bottom: 1px solid #cccccc; border-left: 1px solid #cccccc
     div#mdbook-body-container  display: block; color: #000000
       script  display: none; color: #000000
       script  display: none; color: #000000
@@ -65,7 +65,7 @@ html  display: block; color: #000000; background-color: #ffffff
                 span  display: inline; color: #747474; padding: 0px 8px 0px 8px
                   svg  display: inline; color: #747474; margin: 0px 0px -1.6px 0px; width: 16px
                     path  display: inline; color: #747474
-              ul#mdbook-theme-list  display: none; color: #000000; background-color: #fafafa
+              ul#mdbook-theme-list  display: none; color: #000000; background-color: #fafafa; border-top: 1px solid #cccccc; border-right: 1px solid #cccccc; border-bottom: 1px solid #cccccc; border-left: 1px solid #cccccc
                 li  display: list-item; color: #000000
                   button#mdbook-theme-default_theme  display: none; white-space: nowrap; color: #000000; padding: 2px 20px 2px 20px; width: 100%
                 li  display: list-item; color: #000000
@@ -95,7 +95,7 @@ html  display: block; color: #000000; background-color: #ffffff
           div#mdbook-search-wrapper  display: none; color: #000000
             form#mdbook-searchbar-outer  display: block; color: #000000; max-width: 750px
               div  display: block; color: #000000
-                input#mdbook-searchbar  display: inline-block; color: #000000; background-color: #fafafa; padding: 10px 16px 10px 16px; width: 100%
+                input#mdbook-searchbar  display: inline-block; color: #000000; background-color: #fafafa; padding: 10px 16px 10px 16px; width: 100%; border-top: 1px solid #aaaaaa; border-right: 1px solid #aaaaaa; border-bottom: 1px solid #aaaaaa; border-left: 1px solid #aaaaaa
                 div  display: none; color: #000000; background-color: #ffffff; padding: 6px 6px 6px 6px
                   span#fa-spin  display: inline-block; color: #000000
                     svg  display: inline; color: #000000; margin: 0px 0px -1.6px 0px; width: 16px

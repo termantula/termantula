@@ -665,3 +665,19 @@ fn table_columns_that_no_cell_starts_in_are_dropped() {
     assert_eq!(rect(html, "t").2, 3.0 * 8.0);
     assert_eq!(text_at(html, 640.0), ["all", "a", "  b"]);
 }
+
+#[test]
+fn table_lines_take_a_column_or_a_line() {
+    let html = "<table id=t border=1><tr><td id=a>a<td id=b>b\
+                <tr><td id=c>c<td>d</table>";
+    // A frame line on each side, and one between the columns.
+    assert_eq!(rect(html, "a"), (8.0, 16.0, 8.0, 16.0));
+    assert_eq!(rect(html, "b"), (24.0, 16.0, 8.0, 16.0));
+    // A line between the rows.
+    assert_eq!(rect(html, "c"), (8.0, 48.0, 8.0, 16.0));
+    assert_eq!(rect(html, "t"), (0.0, 0.0, 40.0, 80.0));
+    let (_, layout) = lay_out(html);
+    // The frame's four sides, then each cell's.
+    assert_eq!(layout.borders.len(), 4 + 4 * 4);
+    assert!(layout.borders.iter().all(|line| line.length >= 16.0));
+}

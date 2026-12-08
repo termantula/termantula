@@ -1,0 +1,62 @@
+---
+source: tests/pages.rs
+expression: text
+input_file: tests/pages/tables.html
+---
+Tables
+
+A data table with lines between every cell, a caption, a header row, cells
+spanning rows and columns, and a footer written before the body.
+
+                             Animals and their legs
+┌──────┬────┬──────────────────────────────────────────────────────────────────┐
+│ Name │Legs│                              Notes                               │
+├──────┼────┼──────────────────────────────────────────────────────────────────┤
+│Spider│8   │Eight eyes too, and a note long enough that it has to wrap onto a │
+│      │    │second line                                                       │
+│      ├────┴──────────────────────────────────────────────────────────────────┤
+│      │Spans the last two columns                                             │
+├──────┼────┬──────────────────────────────────────────────────────────────────┤
+│Cat   │4   │Whiskers                                                          │
+├──────┴────┴──────────────────────────────────────────────────────────────────┤
+│Footer: counted by hand                                                       │
+└──────────────────────────────────────────────────────────────────────────────┘
+
+A rule under the header only:
+
+Header Other header
+───────────────────
+a      b
+
+A table with a frame and a width, sharing the room out:
+
+┌──────────────────────────────────────────────────────────────────────────────┐
+│short               a little longer                                           │
+└──────────────────────────────────────────────────────────────────────────────┘
+
+The border attribute, and border=0:
+
+┌───┬───┐
+│one│two│
+├───┴───┤
+│both   │
+└───────┘
+no lines
+
+A figure laid out as a table, with its caption's border carrying on the table's:
+
+     ┌──────────────┐
+     │[1][a picture]│
+     │A cat, sitting│
+     └──────────────┘
+
+Table parts outside a table, and nested tables:
+
+loose cells
+outer ┌──┬───┐
+      │in│ner│
+      └──┴───┘
+
+References
+
+  1. https://example.com/pages/cat.png

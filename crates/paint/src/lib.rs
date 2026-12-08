@@ -157,6 +157,9 @@ pub fn paint(layout: &PageLayout, document: &Document, page_url: &Url) -> Displa
         }
     }
 
+    // Tables' lines.
+    items.extend(border_items(layout, top));
+
     // The text.
     for line in &layout.lines {
         let row = top.row(line.rect.y);
@@ -220,6 +223,75 @@ pub fn paint(layout: &PageLayout, document: &Document, page_url: &Url) -> Displa
         anchors: anchors(layout, document, top),
         canvas: canvas_color,
     }
+}
+
+/// Which ways a line goes from the middle of a cell.
+const UP: u8 = 1;
+const DOWN: u8 = 2;
+const LEFT: u8 = 4;
+const RIGHT: u8 = 8;
+
+/// The box-drawing character for a cell with lines going the ways in
+/// `arms`, which indexes this table: `arms` 10 is `DOWN | RIGHT`, a top
+/// left corner. A line that goes only one way is drawn straight through.
+const BOX_CHARS: [char; 16] = [
+    ' ', '│', '│', '│', '─', '┘', '┐', '┤', '─', '└', '┌', '├', '─', '┴', '┬', '┼',
+];
+
+/// The text items that draw tables' lines. Each cell a line passes
+/// through gets the character for the ways lines go from it, so lines
+/// that meet make a corner or a junction.
+fn border_items(layout: &PageLayout, top: Top) -> Vec<Item> {
+    // For each cell: the ways lines go, and the colour of the last line.
+    let mut cells: HashMap<(usize, usize), (u8, Option<Rgba>)> = HashMap::new();
+    for border in &layout.borders {
+        let row = top.row(border.y);
+        let column = snap_column(border.x);
+        // Where its last cell is, snapped as its first is.
+        let length = if border.vertical {
+            top.row(border.y + border.length - LINE_HEIGHT) + 1 - row
+        } else {
+            snap_column(border.x + border.length - CELL_WIDTH) + 1 - column
+        };
+        let length = length.max(1);
+        for step in 0..length {
+            let (at, before, after) = if border.vertical {
+                ((row + step, column), UP, DOWN)
+            } else {
+                ((row, column + step), LEFT, RIGHT)
+            };
+            let mut arms = 0;
+            if step > 0 {
+                arms |= before;
+            }
+            if step + 1 < length {
+                arms |= after;
+            }
+            // A line one cell long (the side of an empty row) points
+            // down or right, into what comes after it.
+            if length == 1 {
+                arms = after;
+            }
+            let cell = cells.entry(at).or_insert((0, None));
+            cell.0 |= arms;
+            cell.1 = border.color;
+        }
+    }
+    let mut cells: Vec<_> = cells.into_iter().collect();
+    cells.sort_by_key(|&(at, _)| at);
+    cells
+        .into_iter()
+        .map(|((row, column), (arms, color))| Item::Text {
+            row,
+            column,
+            text: BOX_CHARS[usize::from(arms & 15)].to_string(),
+            style: TextStyle {
+                color,
+                ..TextStyle::default()
+            },
+            link: None,
+        })
+        .collect()
 }
 
 /// The URL that relative links are resolved against: the `href` of the
@@ -340,8 +412,9 @@ impl Top {
             .filter_map(|id| layout.rect(id))
             .map(|rect| snap_row(rect.y));
         let lines = layout.lines.iter().map(|line| snap_row(line.rect.y));
+        let borders = layout.borders.iter().map(|border| snap_row(border.y));
         Top {
-            skipped: rules.chain(lines).min().unwrap_or(0),
+            skipped: rules.chain(lines).chain(borders).min().unwrap_or(0),
         }
     }
 

@@ -284,3 +284,68 @@ fn backgrounds_above_the_first_text_are_cut_with_the_rows() {
     );
     assert_eq!(fills(&list), [((0, 0, 10, 1), "#333333".to_string())]);
 }
+
+#[test]
+fn table_lines_join_at_corners_and_junctions() {
+    let style = "<style>td { border: 1px solid }</style>";
+    assert_eq!(
+        lines(&format!(
+            "{style}<table><tr><td>a<td>b<tr><td colspan=2>wide</table>"
+        )),
+        // "wide" needs 4 columns, so the first column grows to 2.
+        ["┌──┬─┐", "│a │b│", "├──┴─┤", "│wide│", "└────┘"]
+    );
+    // A cell spanning rows: the line between the rows stops at it.
+    assert_eq!(
+        lines(&format!(
+            "{style}<table><tr><td rowspan=2>a<td>b<tr><td>c</table>"
+        )),
+        ["┌─┬─┐", "│a│b│", "│ ├─┤", "│ │c│", "└─┴─┘"]
+    );
+}
+
+#[test]
+fn table_lines_go_where_borders_are() {
+    // Only under the header: the line crosses the gap between columns.
+    assert_eq!(
+        lines(
+            "<style>th { border-bottom: 1px solid }</style>\
+             <table><tr><th>a<th>b<tr><td>c<td>d</table>"
+        ),
+        ["a b", "───", "c d"]
+    );
+    // Only a frame.
+    assert_eq!(
+        lines("<table style='border: 1px solid'><tr><td>a<td>b</table>"),
+        ["┌───┐", "│a b│", "└───┘"]
+    );
+}
+
+#[test]
+fn table_border_attribute_draws_lines() {
+    assert_eq!(
+        lines("<table border=1><tr><td>a<td>b</table><table border=0><tr><td>c</table>"),
+        ["┌─┬─┐", "│a│b│", "└─┴─┘", "c"]
+    );
+}
+
+#[test]
+fn table_lines_take_the_border_colour() {
+    let list = paint_at(
+        "<table><tr><td style='border: 1px solid #ff0000; color: blue'>a</table>",
+        40,
+    );
+    let corner = list.items.iter().find_map(|item| match item {
+        Item::Text { text, style, .. } if text == "┌" => Some(style.color),
+        _ => None,
+    });
+    assert_eq!(
+        corner,
+        Some(Some(layout::Rgba {
+            red: 255,
+            green: 0,
+            blue: 0,
+            alpha: 255
+        }))
+    );
+}

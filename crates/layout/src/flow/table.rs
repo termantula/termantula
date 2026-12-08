@@ -13,8 +13,8 @@ use style::{
 };
 
 use super::{
-    CELL_WIDTH, Flow, InlineCollector, LINE_HEIGHT, Rect, TextStyle, block_widths, expand_tabs,
-    resolve, resolve_auto, text_style,
+    BorderLine, CELL_WIDTH, Flow, InlineCollector, LINE_HEIGHT, Rect, TextStyle, block_widths,
+    expand_tabs, resolve, resolve_auto, text_style,
 };
 use crate::boxes::{BoxId, BoxKind, BoxTree};
 use crate::wrap::{display_width, min_content_width};
@@ -190,6 +190,59 @@ impl Grid {
             .map(|(id, group, _)| Row { id, group })
             .collect();
         grid
+    }
+}
+
+/// Where a table has lines (from its borders and its cells'): one for
+/// each boundary between columns, and between rows, including the outer
+/// edges.
+struct Lines {
+    /// For each boundary between columns, from the left edge to the right.
+    vertical: Vec<bool>,
+    /// For each boundary between rows, from the top edge to the bottom.
+    horizontal: Vec<bool>,
+}
+
+impl Lines {
+    /// How many columns the lines and gaps take across a table: one
+    /// between each pair of columns, line or not, and one for each line on
+    /// the outside.
+    fn across(&self) -> usize {
+        let columns = self.vertical.len() - 1;
+        if columns == 0 {
+            return 0;
+        }
+        (columns - 1) * GAP
+            + usize::from(self.vertical[0]) * GAP
+            + usize::from(self.vertical[columns]) * GAP
+    }
+}
+
+impl Grid {
+    /// Where table `table`, with this grid, has lines. Borders are always
+    /// "collapsed": a cell's border and its neighbour's are one line.
+    /// See https://www.w3.org/TR/CSS2/tables.html#collapsing-borders
+    fn lines(&self, tree: &BoxTree, table: BoxId) -> Lines {
+        let mut vertical = vec![false; self.columns + 1];
+        let mut horizontal = vec![false; self.rows.len() + 1];
+        if self.columns > 0 && !self.rows.is_empty() {
+            let style = &tree.get(table).style;
+            horizontal[0] |= style.has_border(0);
+            vertical[self.columns] |= style.has_border(1);
+            horizontal[self.rows.len()] |= style.has_border(2);
+            vertical[0] |= style.has_border(3);
+        }
+        for cell in &self.cells {
+            let style = &tree.get(cell.id).style;
+            horizontal[cell.row] |= style.has_border(0);
+            vertical[cell.column + cell.columns] |= style.has_border(1);
+            horizontal[cell.row + cell.rows] |= style.has_border(2);
+            vertical[cell.column] |= style.has_border(3);
+        }
+        Lines {
+            vertical,
+            horizontal,
+        }
     }
 }
 
@@ -410,7 +463,7 @@ impl Flow<'_> {
     fn table_sizes(&mut self, id: BoxId) -> Sizes {
         let grid = Grid::new(self.tree, id);
         let (min, max) = self.column_sizes(&grid);
-        let gaps = grid.columns.saturating_sub(1) * GAP;
+        let gaps = grid.lines(self.tree, id).across();
         let mut sizes = Sizes {
             min: min.iter().sum::<usize>() + gaps,
             max: max.iter().sum::<usize>() + gaps,
@@ -420,7 +473,12 @@ impl Flow<'_> {
         // laid out as a table (as on Wikipedia) would otherwise squeeze
         // its caption into a narrow column.
         for &caption in &grid.captions {
-            let caption_sizes = self.outer_sizes(caption);
+            let mut caption_sizes = self.outer_sizes(caption);
+            // Its own border lines, if it has any.
+            let style = &self.tree.get(caption).style;
+            let lines = usize::from(style.has_border(1)) + usize::from(style.has_border(3));
+            caption_sizes.min += lines * GAP;
+            caption_sizes.max += lines * GAP;
             sizes.min = sizes.min.max(caption_sizes.min);
             sizes.max = sizes.max.max(caption_sizes.max);
         }
@@ -475,26 +533,42 @@ impl Flow<'_> {
             .captions
             .iter()
             .partition(|&&caption| tree.get(caption).style.caption_side == CaptionSide::Top);
-        for caption in top_captions {
-            cursor += self.block(caption, x, width, cursor, text, link);
-        }
-
+        let lines = grid.lines(tree, id);
         let (min, max) = self.column_sizes(&grid);
-        let gaps = grid.columns.saturating_sub(1) * GAP;
-        let room = ((width / CELL_WIDTH).floor() as usize).saturating_sub(gaps);
+        let room = ((width / CELL_WIDTH).floor() as usize).saturating_sub(lines.across());
         let widths = distribute(&min, &max, room);
-        // Where each column starts, in columns from `x`, and where the
-        // next would.
-        let mut starts = Vec::with_capacity(grid.columns + 1);
-        let mut start = 0;
-        for column_width in &widths {
-            starts.push(start);
-            start += column_width + GAP;
+        // Where each column starts, in columns from `x`, and where each
+        // vertical line (or the gap between columns) is: `before[c]` is
+        // just before column `c`, and the last just after the last column.
+        let mut starts = Vec::with_capacity(grid.columns);
+        let mut before = Vec::with_capacity(grid.columns + 1);
+        let mut at = 0;
+        for (column, column_width) in widths.iter().enumerate() {
+            before.push(at);
+            if column > 0 || lines.vertical[0] {
+                at += GAP;
+            }
+            starts.push(at);
+            at += column_width;
         }
-        starts.push(start);
-        let column_x = |column: usize| x + starts[column] as f32 * CELL_WIDTH;
+        before.push(at);
+        if lines.vertical[grid.columns] && grid.columns > 0 {
+            at += GAP;
+        }
+        let px = |column: usize| x + column as f32 * CELL_WIDTH;
+
+        // Captions are as wide as the columns and lines.
+        let caption_width = if grid.columns > 0 {
+            at as f32 * CELL_WIDTH
+        } else {
+            width
+        };
+        for caption in top_captions {
+            cursor += self.caption(caption, x, caption_width, cursor, text, link);
+        }
         let span_width = |cell: &Cell| {
-            (starts[cell.column + cell.columns] - starts[cell.column] - GAP) as f32 * CELL_WIDTH
+            let last = cell.column + cell.columns - 1;
+            (starts[last] + widths[last] - starts[cell.column]) as f32 * CELL_WIDTH
         };
 
         // The text style of each row's cells.
@@ -508,14 +582,22 @@ impl Flow<'_> {
 
         // Lay the rows out from top to bottom. A row is as tall as its
         // tallest cell; a cell spanning rows makes its last row taller if
-        // the rows are not tall enough for it.
+        // the rows are not tall enough for it. A line between rows, where
+        // there is one, takes a line of its own.
         let outer_min_columns = std::mem::replace(&mut self.min_columns, 1);
-        let mut tops = Vec::with_capacity(grid.rows.len() + 1);
+        let mut tops = Vec::with_capacity(grid.rows.len());
+        let mut bottoms = Vec::with_capacity(grid.rows.len());
+        // Where each horizontal line is: above each row, and below the last.
+        let mut line_ys = vec![None; grid.rows.len() + 1];
         // The cells spanning more than one row, and their heights, by the
         // row they end in.
         let mut spans_ending: Vec<Vec<(usize, f32)>> = vec![Vec::new(); grid.rows.len()];
         let mut next = 0;
         for (index, row) in grid.rows.iter().enumerate() {
+            if lines.horizontal[index] {
+                line_ys[index] = Some(cursor);
+                cursor += LINE_HEIGHT;
+            }
             tops.push(cursor);
             let cell_text = row_text(row);
             let mut height: f32 = 0.0;
@@ -524,7 +606,7 @@ impl Flow<'_> {
             {
                 let cell_height = self.cell(
                     cell.id,
-                    column_x(cell.column),
+                    px(starts[cell.column]),
                     span_width(cell),
                     cursor,
                     cell_text,
@@ -540,18 +622,24 @@ impl Flow<'_> {
             for &(first_row, cell_height) in &spans_ending[index] {
                 height = height.max(tops[first_row] + cell_height - cursor);
             }
-            cursor += height;
+            // A whole number of lines, so lines between rows stay in step
+            // with the text. (Cells with margins inside can be any height.)
+            cursor += (height / LINE_HEIGHT - 0.001).ceil().max(0.0) * LINE_HEIGHT;
+            bottoms.push(cursor);
         }
-        tops.push(cursor);
+        if lines.horizontal[grid.rows.len()] && !grid.rows.is_empty() {
+            line_ys[grid.rows.len()] = Some(cursor);
+            cursor += LINE_HEIGHT;
+        }
         self.min_columns = outer_min_columns;
         for caption in bottom_captions {
-            cursor += self.block(caption, x, width, cursor, text, link);
+            cursor += self.caption(caption, x, caption_width, cursor, text, link);
         }
 
         // Where the rows, row groups and cells are.
         let mut groups: Vec<(BoxId, f32, f32)> = Vec::new();
         for (index, row) in grid.rows.iter().enumerate() {
-            let (top, bottom) = (tops[index], tops[index + 1]);
+            let (top, bottom) = (tops[index], bottoms[index]);
             if let Some(row) = row.id {
                 self.rects[row.index()] = Some(Rect {
                     x,
@@ -577,13 +665,146 @@ impl Flow<'_> {
         for cell in &grid.cells {
             let top = tops[cell.row];
             self.rects[cell.id.index()] = Some(Rect {
-                x: column_x(cell.column),
+                x: px(starts[cell.column]),
                 y: top,
                 width: span_width(cell),
-                height: tops[cell.row + cell.rows] - top,
+                height: bottoms[cell.row + cell.rows - 1] - top,
             });
         }
+
+        // The lines: each side of each cell with a border, from corner to
+        // corner, and the table's own border around them all. Where there
+        // is no line to meet, a line ends at the cell's edge; between
+        // columns, it goes on across the gap.
+        if !grid.rows.is_empty() && grid.columns > 0 {
+            let last_column = grid.columns;
+            let last_row = grid.rows.len();
+            // The first and last column a horizontal line between
+            // boundaries `left` and `right` covers.
+            let across = |left: usize, right: usize| {
+                let first = if left > 0 || lines.vertical[0] {
+                    before[left]
+                } else {
+                    starts[0]
+                };
+                let last = if right < last_column || lines.vertical[last_column] {
+                    before[right]
+                } else {
+                    before[right] - 1
+                };
+                (first, last)
+            };
+            // The top and bottom of a vertical line between row boundaries
+            // `top` and `bottom`. If the rows are empty and there is no
+            // line below, it is only the cell where it meets the line
+            // above, if there is one.
+            let down = |top: usize, bottom: usize| {
+                let first = line_ys[top].unwrap_or(tops[top]);
+                let empty = bottoms[bottom - 1] - tops[top] < LINE_HEIGHT;
+                match line_ys[bottom] {
+                    Some(last) => Some((first, last)),
+                    None if empty => line_ys[top].map(|first| (first, first)),
+                    None => Some((first, bottoms[bottom - 1] - LINE_HEIGHT)),
+                }
+            };
+            let add = |borders: &mut Vec<BorderLine>, style: &ComputedStyle, edges: [usize; 4]| {
+                let [top, right, bottom, left] = edges;
+                for side in (0..4).filter(|&side| style.has_border(side)) {
+                    let color = style.border_color(side);
+                    let line = if side % 2 == 0 {
+                        let row = if side == 0 { top } else { bottom };
+                        let (first, last) = across(left, right);
+                        line_ys[row].map(|y| BorderLine {
+                            x: px(first),
+                            y,
+                            length: (last + 1).saturating_sub(first) as f32 * CELL_WIDTH,
+                            vertical: false,
+                            color,
+                        })
+                    } else {
+                        let column = if side == 3 { left } else { right };
+                        down(top, bottom).map(|(first, last)| BorderLine {
+                            x: px(before[column]),
+                            y: first,
+                            length: last - first + LINE_HEIGHT,
+                            vertical: true,
+                            color,
+                        })
+                    };
+                    borders.extend(line);
+                }
+            };
+            let mut borders = std::mem::take(&mut self.borders);
+            add(
+                &mut borders,
+                &tree.get(id).style,
+                [0, last_column, last_row, 0],
+            );
+            for cell in &grid.cells {
+                let edges = [
+                    cell.row,
+                    cell.column + cell.columns,
+                    cell.row + cell.rows,
+                    cell.column,
+                ];
+                add(&mut borders, &tree.get(cell.id).style, edges);
+            }
+            self.borders = borders;
+        }
         cursor - y
+    }
+
+    /// Lays out table caption `id` at `x` and `y`, `width` pixels wide,
+    /// inside its border lines if it has any, and returns the height it
+    /// takes. (Wikipedia's figures are tables whose caption's border
+    /// carries on the table's.)
+    fn caption(
+        &mut self,
+        id: BoxId,
+        x: f32,
+        width: f32,
+        y: f32,
+        text: TextStyle,
+        link: Option<usize>,
+    ) -> f32 {
+        let style = self.tree.get(id).style;
+        let [top, right, bottom, left] = [0, 1, 2, 3].map(|side| style.has_border(side));
+        let line = |drawn: bool, size: f32| if drawn { size } else { 0.0 };
+        let inner_x = x + line(left, CELL_WIDTH);
+        let inner_width = (width - line(left, CELL_WIDTH) - line(right, CELL_WIDTH)).max(0.0);
+        let content_y = y + line(top, LINE_HEIGHT);
+        let content_height = self.block(id, inner_x, inner_width, content_y, text, link);
+        let height = line(top, LINE_HEIGHT) + content_height + line(bottom, LINE_HEIGHT);
+        if height == 0.0 {
+            return 0.0;
+        }
+        let across = |y: f32, side: usize| BorderLine {
+            x,
+            y,
+            length: width,
+            vertical: false,
+            color: style.border_color(side),
+        };
+        let down = |x: f32, side: usize| BorderLine {
+            x,
+            y,
+            length: height,
+            vertical: true,
+            color: style.border_color(side),
+        };
+        if top {
+            self.borders.push(across(y, 0));
+        }
+        if right {
+            self.borders.push(down(x + width - CELL_WIDTH, 1));
+        }
+        if bottom {
+            self.borders.push(across(y + height - LINE_HEIGHT, 2));
+        }
+        if left {
+            self.borders.push(down(x, 3));
+        }
+        height
     }
 
     /// Lays out the content of table cell `id`, at `x` and `y`, `width`

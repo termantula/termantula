@@ -8,9 +8,10 @@ use dom::{Document, NodeData, NodeId};
 use crate::custom::{self, CustomProperties};
 
 use crate::{
-    BoxSizing, CaptionSide, Color, CssWideKeyword, Declaration, Display, FontStyle, FontWeight,
-    LengthPercentage, LengthPercentageAuto, Property, Rgba, Rule, Specificity, Stylesheet,
-    TRANSPARENT, TextAlign, TextDecorationLine, Value, Viewport, WhiteSpace, parse_declarations,
+    BorderStyle, BoxSizing, CaptionSide, Color, CssWideKeyword, Declaration, Display, FontStyle,
+    FontWeight, LengthPercentage, LengthPercentageAuto, MEDIUM_BORDER, Property, Rgba, Rule,
+    Specificity, Stylesheet, TRANSPARENT, TextAlign, TextDecorationLine, Value, Viewport,
+    WhiteSpace, parse_declarations,
 };
 
 /// The built-in stylesheet every page starts with.
@@ -61,6 +62,29 @@ pub struct ComputedStyle {
     pub text_align: TextAlign,
     /// Which side of its table a caption goes on. Inherited.
     pub caption_side: CaptionSide,
+    /// Each border's style: top, right, bottom and left. Not inherited.
+    pub border_style: [BorderStyle; 4],
+    /// Each border's width, in pixels. Not inherited.
+    pub border_width: [f32; 4],
+    /// Each border's colour. Not inherited.
+    pub border_color: [Color; 4],
+}
+
+impl ComputedStyle {
+    /// Whether the border on `side` (0 to 3: top, right, bottom, left) is
+    /// drawn: it has a style and some width.
+    pub fn has_border(&self, side: usize) -> bool {
+        self.border_style[side].is_drawn() && self.border_width[side] > 0.0
+    }
+
+    /// The colour of the border on `side`, or `None` for the default text
+    /// colour.
+    pub fn border_color(&self, side: usize) -> Option<Rgba> {
+        match self.border_color[side] {
+            Color::Rgba(rgba) => Some(rgba),
+            Color::CurrentColor => self.color,
+        }
+    }
 }
 
 impl ComputedStyle {
@@ -86,6 +110,9 @@ impl ComputedStyle {
         box_sizing: BoxSizing::ContentBox,
         text_align: TextAlign::Start,
         caption_side: CaptionSide::Top,
+        border_style: [BorderStyle::None; 4],
+        border_width: [MEDIUM_BORDER; 4],
+        border_color: [Color::CurrentColor; 4],
     };
 }
 
@@ -194,6 +221,20 @@ fn describe(style: &ComputedStyle) -> String {
     }
     if style.caption_side != initial.caption_side {
         parts.push(format!("caption-side: {}", style.caption_side.as_css()));
+    }
+    // Only the borders that are drawn.
+    for (side, name) in ["top", "right", "bottom", "left"].into_iter().enumerate() {
+        if style.has_border(side) {
+            let color = match style.border_color[side] {
+                Color::Rgba(rgba) => hex(rgba),
+                Color::CurrentColor => "currentcolor".to_string(),
+            };
+            parts.push(format!(
+                "border-{name}: {} {} {color}",
+                length_css(LengthPercentage::Px(style.border_width[side])),
+                style.border_style[side].as_css(),
+            ));
+        }
     }
     parts.join("; ")
 }
@@ -545,6 +586,19 @@ fn apply(style: &mut ComputedStyle, value: &Value, parent: &ComputedStyle) {
         Value::BoxSizing(box_sizing) => style.box_sizing = *box_sizing,
         Value::TextAlign(text_align) => style.text_align = *text_align,
         Value::CaptionSide(side) => style.caption_side = *side,
+        Value::Border(border) => {
+            for side in 0..4 {
+                if let Some(border_style) = border.styles[side] {
+                    style.border_style[side] = border_style;
+                }
+                if let Some(width) = border.widths[side] {
+                    style.border_width[side] = width;
+                }
+                if let Some(color) = border.colors[side] {
+                    style.border_color[side] = color;
+                }
+            }
+        }
         Value::Keyword(property, keyword) => {
             apply_keyword(style, *property, *keyword, parent);
         }
@@ -611,6 +665,19 @@ fn apply_keyword(
         Property::BoxSizing => style.box_sizing = from.box_sizing,
         Property::TextAlign => style.text_align = from.text_align,
         Property::CaptionSide => style.caption_side = from.caption_side,
+        Property::Border(border) => {
+            for side in (0..4).filter(|&side| border.sides[side]) {
+                if border.style {
+                    style.border_style[side] = from.border_style[side];
+                }
+                if border.width {
+                    style.border_width[side] = from.border_width[side];
+                }
+                if border.color {
+                    style.border_color[side] = from.border_color[side];
+                }
+            }
+        }
     }
 }
 
