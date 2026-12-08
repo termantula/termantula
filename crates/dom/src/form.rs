@@ -41,6 +41,20 @@ pub enum ButtonKind {
     Plain,
 }
 
+/// One entry of the data a form sends: a control's name and value.
+/// See https://html.spec.whatwg.org/multipage/form-control-infrastructure.html#form-entry-list
+#[derive(Debug, Clone, PartialEq, Eq)]
+pub struct FormEntry {
+    /// The control's `name`.
+    pub name: String,
+    /// The value. For a file input, the file's name (always empty, as
+    /// choosing files is not supported).
+    pub value: String,
+    /// Whether this is a file input's entry, sent as a file in a
+    /// `multipart/form-data` form.
+    pub file: bool,
+}
+
 /// One `<option>` of a `<select>`.
 #[derive(Debug, Clone, PartialEq, Eq)]
 pub struct SelectOption {
@@ -498,5 +512,96 @@ impl Document {
             }
             None
         })
+    }
+
+    /// The data form `form` sends: the name and value of each of its
+    /// controls that has a name and is not disabled, in document order.
+    /// Unchecked checkboxes and radio buttons, and buttons other than
+    /// `submitter` (the button that sends the form, if any), send nothing.
+    /// See https://html.spec.whatwg.org/multipage/form-control-infrastructure.html#constructing-the-form-data-set
+    pub fn form_data(&self, form: NodeId, submitter: Option<NodeId>) -> Vec<FormEntry> {
+        let mut entries = Vec::new();
+        for id in self.form_controls(form) {
+            let Some(element) = self.node(id).as_element() else {
+                continue;
+            };
+            let Some(control) = self.control(id) else {
+                continue;
+            };
+            if self.is_disabled(id) || self.in_datalist(id) {
+                continue;
+            }
+            let name = element.attribute("name").unwrap_or_default();
+            let mut entry = |name: &str, value: String, file: bool| {
+                entries.push(FormEntry {
+                    name: name.to_string(),
+                    value,
+                    file,
+                });
+            };
+            let kind = element.attribute("type").unwrap_or_default();
+            match control {
+                Control::Button(_) if Some(id) != submitter => {}
+                // An image button sends where it was clicked, which is
+                // the top left corner here.
+                Control::Button(_) if kind.trim().eq_ignore_ascii_case("image") => {
+                    let (x, y) = if name.is_empty() {
+                        ("x".to_string(), "y".to_string())
+                    } else {
+                        (format!("{name}.x"), format!("{name}.y"))
+                    };
+                    entry(&x, "0".to_string(), false);
+                    entry(&y, "0".to_string(), false);
+                }
+                _ if name.is_empty() => {}
+                Control::Checkbox | Control::Radio => {
+                    if self.checked(id) {
+                        let value = element.attribute("value").unwrap_or("on");
+                        entry(name, value.to_string(), false);
+                    }
+                }
+                Control::Select => {
+                    for option in self.select_options(id) {
+                        if option.selected && !option.disabled {
+                            entry(name, option.value, false);
+                        }
+                    }
+                }
+                Control::File => entry(name, String::new(), true),
+                Control::Hidden if name.eq_ignore_ascii_case("_charset_") => {
+                    entry(name, "UTF-8".to_string(), false);
+                }
+                Control::Text | Control::Password | Control::TextArea => {
+                    entry(name, self.value(id), false);
+                }
+                Control::Hidden | Control::Button(_) => {
+                    let value = element.attribute("value").unwrap_or_default();
+                    entry(name, value.to_string(), false);
+                }
+            }
+        }
+        entries
+    }
+
+    /// The button that Enter in a field of form `form` presses: its first
+    /// submit button, if it has one.
+    /// See https://html.spec.whatwg.org/multipage/form-control-infrastructure.html#default-button
+    pub fn default_button(&self, form: NodeId) -> Option<NodeId> {
+        self.form_controls(form)
+            .into_iter()
+            .find(|&id| self.control(id) == Some(Control::Button(ButtonKind::Submit)))
+    }
+
+    /// Whether control `id` is inside a `<datalist>`, whose controls are
+    /// never sent.
+    fn in_datalist(&self, id: NodeId) -> bool {
+        let mut ancestor = self.node(id).parent();
+        while let Some(node) = ancestor {
+            if self.is_html_element(node, "datalist") {
+                return true;
+            }
+            ancestor = self.node(node).parent();
+        }
+        false
     }
 }

@@ -43,7 +43,7 @@ In the viewer:
 | `/` | Find text on the page: type it and press Enter (an empty search repeats the last). Lower case ignores case; a capital letter makes it match case exactly. The match is shown on yellow, and others on screen reversed. |
 | `n` / `N` | Go to the next / previous match, wrapping around at the ends |
 | Tab / Shift-Tab | Select the next or previous link or form field |
-| Enter | Follow the selected link, or use the selected form field: edit a text field (in a prompt on the bottom row), check a checkbox, choose a radio button, or open a select's menu (↑/↓ or j/k and Enter to choose, Esc to cancel) |
+| Enter | Follow the selected link, or use the selected form field: edit a text field (in a prompt on the bottom row; Enter there also sends a form with only that field, like a search box), press a submit button to send its form, check a checkbox, choose a radio button, or open a select's menu (↑/↓ or j/k and Enter to choose, Esc to cancel) |
 | `f` / `F` | Link hints: label the links on screen with letters (`s`, `a`, `d`, …, or two letters when there are many); type a label to follow its link (with `F`, in a new tab). Backspace takes back a letter, Esc cancels. |
 | `T` (or Shift-Enter, in terminals that report it) | Open the selected link in a new tab |
 | `H` or Backspace / `L` | Go back / forward (the last 10 pages stay in memory; older ones are loaded again) |

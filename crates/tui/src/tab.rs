@@ -69,6 +69,8 @@ pub(crate) enum Outcome {
 pub(crate) struct Request {
     /// A URL, or a local file's path, as `engine::load` takes.
     pub(crate) address: String,
+    /// For a form sent with POST, what to send.
+    pub(crate) post: Option<engine::Post>,
     pub(crate) kind: LoadKind,
 }
 
@@ -222,6 +224,7 @@ impl Tab {
             Some(content) => self.show_page(content, place, target),
             None => Outcome::Load(Request {
                 address: place.url.to_string(),
+                post: None,
                 kind: LoadKind::History(target),
             }),
         }
@@ -523,6 +526,7 @@ impl Tab {
         }
         Outcome::Load(Request {
             address: target.to_string(),
+            post: None,
             kind: LoadKind::New,
         })
     }

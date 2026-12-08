@@ -22,6 +22,16 @@ pub struct Document {
     pub body: String,
 }
 
+/// A body to send with a POST request, such as a form's data.
+#[derive(Debug, Clone, PartialEq, Eq)]
+pub struct Post {
+    /// The bytes to send.
+    pub body: Vec<u8>,
+    /// What they are, for the `Content-Type` header, such as
+    /// `application/x-www-form-urlencoded`.
+    pub content_type: String,
+}
+
 /// Everything that can go wrong while fetching a document.
 #[derive(Debug, thiserror::Error)]
 pub enum FetchError {
@@ -74,10 +84,19 @@ pub fn fetch(address: &str) -> Result<Document, FetchError> {
     match Url::parse(address) {
         // A Windows path such as `C:\page.html` also parses as a URL, with
         // the one-letter scheme `c`. No real URL scheme is one letter long.
-        Ok(url) if url.scheme().len() > 1 => fetch_url(url),
+        Ok(url) if url.scheme().len() > 1 => fetch_url(url, None),
         // Not a URL, so treat it as a path to a local file.
         _ => fetch_file(Path::new(address)),
     }
+}
+
+/// Sends `post` to `url` and fetches the document the server answers
+/// with, following redirects. (A redirect after a POST is fetched with
+/// GET, as browsers do.)
+///
+/// A `file:` URL can't take a POST: the file is read as with [`fetch`].
+pub fn post(url: &Url, post: &Post) -> Result<Document, FetchError> {
+    fetch_url(url.clone(), Some(post))
 }
 
 /// Turns an address as a person types it into one [`fetch`] understands,
@@ -123,10 +142,11 @@ fn is_host_and_port(input: &str) -> bool {
         && rest.starts_with(|c: char| c.is_ascii_digit())
 }
 
-/// Fetches a document from a parsed URL, choosing how by its scheme.
-fn fetch_url(url: Url) -> Result<Document, FetchError> {
+/// Fetches a document from a parsed URL, choosing how by its scheme, and
+/// sending `post` if there is one.
+fn fetch_url(url: Url, post: Option<&Post>) -> Result<Document, FetchError> {
     let fragment = url.fragment().map(str::to_string);
-    let mut document = fetch_by_scheme(url)?;
+    let mut document = fetch_by_scheme(url, post)?;
 
     // The `#fragment` is never sent to the server, so the final URL does not
     // have it. Keep the one we were asked for, as browsers do, so the page
@@ -139,9 +159,9 @@ fn fetch_url(url: Url) -> Result<Document, FetchError> {
 }
 
 /// Fetches a document from a parsed URL, choosing how by its scheme.
-fn fetch_by_scheme(url: Url) -> Result<Document, FetchError> {
+fn fetch_by_scheme(url: Url, post: Option<&Post>) -> Result<Document, FetchError> {
     match url.scheme() {
-        "http" | "https" => fetch_http(url),
+        "http" | "https" => fetch_http(url, post),
         "file" => match url.to_file_path() {
             Ok(path) => fetch_file(&path),
             Err(()) => Err(FetchError::InvalidAddress(url.to_string())),
@@ -150,8 +170,9 @@ fn fetch_by_scheme(url: Url) -> Result<Document, FetchError> {
     }
 }
 
-/// Fetches a document over HTTP(S), following redirects.
-fn fetch_http(url: Url) -> Result<Document, FetchError> {
+/// Fetches a document over HTTP(S), following redirects, with a GET
+/// request, or a POST if there is a `post` to send.
+fn fetch_http(url: Url, post: Option<&Post>) -> Result<Document, FetchError> {
     // Turns a `reqwest::Error` into our own error type, remembering the URL.
     let http_error = |source| FetchError::Http {
         url: url.to_string(),
@@ -165,7 +186,14 @@ fn fetch_http(url: Url) -> Result<Document, FetchError> {
         .build()
         .map_err(http_error)?;
 
-    let response = client.get(url.clone()).send().map_err(http_error)?;
+    let request = match post {
+        Some(post) => client
+            .post(url.clone())
+            .header(reqwest::header::CONTENT_TYPE, &post.content_type)
+            .body(post.body.clone()),
+        None => client.get(url.clone()),
+    };
+    let response = request.send().map_err(http_error)?;
 
     let status = response.status();
     if !status.is_success() {

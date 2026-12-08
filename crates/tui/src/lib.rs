@@ -58,14 +58,27 @@ fn event_loop(
                 Action::Load(request) => {
                     // Show that something is happening while we fetch.
                     let address = &request.address;
-                    browser.set_message(format!("Loading {address} ..."));
+                    browser.set_message(match request.post {
+                        Some(_) => format!("Sending form to {address} ..."),
+                        None => format!("Loading {address} ..."),
+                    });
                     terminal.draw(|frame| browser.draw(frame))?;
                     let size = terminal.size()?;
                     let viewport = engine::viewport_for_cells(
                         usize::from(size.width),
                         usize::from(size.height),
                     );
-                    match engine::load(address, viewport) {
+                    let loaded = match (&request.post, url::Url::parse(address)) {
+                        (Some(post), Ok(url)) => engine::load_submission(
+                            &engine::Submission {
+                                url,
+                                post: Some(post.clone()),
+                            },
+                            viewport,
+                        ),
+                        _ => engine::load(address, viewport),
+                    };
+                    match loaded {
                         Ok(page) => browser.loaded(request.kind, page),
                         Err(error) => browser.set_message(error_message(&error)),
                     }

@@ -271,12 +271,13 @@ impl Browser {
                 self.prompt = None;
                 match purpose {
                     Purpose::Edit { node } => {
-                        self.tab().set_value(node, &text);
-                        Action::Continue
+                        let outcome = self.tab().set_value(node, &text);
+                        self.apply(outcome)
                     }
                     Purpose::Open { .. } if text.trim().is_empty() => Action::Continue,
                     Purpose::Open { new_tab } => Action::Load(Request {
                         address: engine::address_from_input(&text),
+                        post: None,
                         kind: if new_tab {
                             LoadKind::NewTab
                         } else {
@@ -357,6 +358,7 @@ impl Browser {
         match self.tab().selected_link() {
             Ok(url) => Outcome::Load(Request {
                 address: url.to_string(),
+                post: None,
                 kind: LoadKind::NewTab,
             }),
             Err(message) => Outcome::Message(message),
@@ -932,6 +934,7 @@ mod tests {
             press(&mut viewer, KeyCode::Enter),
             Action::Load(Request {
                 address: "https://example.com/one".to_string(),
+                post: None,
                 kind: LoadKind::New
             })
         );
@@ -1043,6 +1046,7 @@ mod tests {
             press(&mut viewer, KeyCode::Enter),
             Action::Load(Request {
                 address: "https://example.com/a".to_string(),
+                post: None,
                 kind: LoadKind::New
             })
         );
@@ -1060,6 +1064,7 @@ mod tests {
             press(&mut viewer, KeyCode::Enter),
             Action::Load(Request {
                 address: "https://example.com/pags".to_string(),
+                post: None,
                 kind: LoadKind::New
             })
         );
@@ -1110,6 +1115,7 @@ mod tests {
             press(&mut viewer, KeyCode::Enter),
             Action::Load(Request {
                 address: "https://example.com".to_string(),
+                post: None,
                 kind: LoadKind::NewTab
             })
         );
@@ -1200,6 +1206,7 @@ mod tests {
         press(&mut viewer, KeyCode::Tab);
         let new_tab = Action::Load(Request {
             address: "https://example.com/one".to_string(),
+            post: None,
             kind: LoadKind::NewTab,
         });
         assert_eq!(press(&mut viewer, KeyCode::Char('T')), new_tab);
@@ -1250,6 +1257,7 @@ mod tests {
             press(&mut viewer, KeyCode::Char('a')),
             Action::Load(Request {
                 address: "https://example.com/two".to_string(),
+                post: None,
                 kind: LoadKind::New
             })
         );
@@ -1267,6 +1275,7 @@ mod tests {
             press(&mut viewer, KeyCode::Char('S')),
             Action::Load(Request {
                 address: "https://example.com/one".to_string(),
+                post: None,
                 kind: LoadKind::NewTab
             })
         );
@@ -1297,6 +1306,7 @@ mod tests {
             press(&mut viewer, KeyCode::Char('d')),
             Action::Load(Request {
                 address: "https://example.com/19".to_string(),
+                post: None,
                 kind: LoadKind::New
             })
         );
@@ -1602,12 +1612,77 @@ mod tests {
 
         press(&mut viewer, KeyCode::Tab);
         assert!(screen(&viewer)[4].contains("Send: sends the form"));
-        press(&mut viewer, KeyCode::Enter);
-        assert!(screen(&viewer)[4].contains("Sending forms is not supported yet"));
+        assert_eq!(
+            press(&mut viewer, KeyCode::Enter),
+            Action::Load(Request {
+                address: "https://example.com/page?go=Send".to_string(),
+                post: None,
+                kind: LoadKind::New,
+            })
+        );
         press(&mut viewer, KeyCode::Tab);
         press(&mut viewer, KeyCode::Enter);
         assert!(screen(&viewer)[4].contains("needs JavaScript"));
         press(&mut viewer, KeyCode::Char('T'));
         assert!(screen(&viewer)[4].contains("That is a form field, not a link"));
+    }
+
+    #[test]
+    fn submit_buttons_send_their_form() {
+        let mut viewer = viewer(
+            "<form method=post action=/login><input name=user value=me>\
+             <input type=submit value=Log&#32;in></form>",
+        );
+        press(&mut viewer, KeyCode::Tab);
+        press(&mut viewer, KeyCode::Tab);
+        assert_eq!(
+            press(&mut viewer, KeyCode::Enter),
+            Action::Load(Request {
+                address: "https://example.com/login".to_string(),
+                post: Some(engine::Post {
+                    body: b"user=me".to_vec(),
+                    content_type: "application/x-www-form-urlencoded".to_string(),
+                }),
+                kind: LoadKind::New,
+            })
+        );
+    }
+
+    #[test]
+    fn enter_in_a_search_box_sends_it() {
+        let mut viewer = viewer("<form action=/find><input name=q></form>");
+        press(&mut viewer, KeyCode::Tab);
+        press(&mut viewer, KeyCode::Enter);
+        type_text(&mut viewer, "tarantula");
+        assert_eq!(
+            press(&mut viewer, KeyCode::Enter),
+            Action::Load(Request {
+                address: "https://example.com/find?q=tarantula".to_string(),
+                post: None,
+                kind: LoadKind::New,
+            })
+        );
+    }
+
+    #[test]
+    fn enter_in_a_form_with_more_fields_only_saves() {
+        let mut viewer = viewer("<form><input name=user> <input type=password name=pw></form>");
+        press(&mut viewer, KeyCode::Tab);
+        press(&mut viewer, KeyCode::Enter);
+        type_text(&mut viewer, "me");
+        assert_eq!(press(&mut viewer, KeyCode::Enter), Action::Continue);
+    }
+
+    #[test]
+    fn an_empty_required_field_is_selected_with_a_message() {
+        let mut viewer = viewer(
+            "<form><input name=a value=x> <input name=b required> <button>Go</button></form>",
+        );
+        for _ in 0..3 {
+            press(&mut viewer, KeyCode::Tab);
+        }
+        assert_eq!(press(&mut viewer, KeyCode::Enter), Action::Continue);
+        assert!(screen(&viewer)[4].contains("Fill in b first"));
+        assert_eq!(viewer.tabs[viewer.active].selected, Some(1));
     }
 }

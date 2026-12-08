@@ -1,6 +1,8 @@
 //! Using form controls: what Enter does when one is selected.
 
-use engine::{ButtonKind, Control, NodeId};
+use engine::{ButtonKind, Control, NodeId, Submission, SubmitError};
+
+use super::{LoadKind, Request};
 
 use super::{Outcome, Tab};
 
@@ -112,9 +114,10 @@ impl Tab {
                 }
                 Outcome::Done
             }
-            Control::Button(ButtonKind::Submit) => {
-                Outcome::Message("Sending forms is not supported yet".to_string())
-            }
+            Control::Button(ButtonKind::Submit) => match self.content.submit(node) {
+                Some(result) => self.send(result),
+                None => Outcome::Message("This button is not in a form".to_string()),
+            },
             Control::Button(ButtonKind::Plain) => {
                 Outcome::Message("This button needs JavaScript, which is not supported".to_string())
             }
@@ -126,9 +129,39 @@ impl Tab {
     }
 
     /// Sets the value of text field or textarea `node` to what was typed.
-    pub(crate) fn set_value(&mut self, node: NodeId, value: &str) {
+    /// Then, in a form with no other text field (a search box), sends the
+    /// form, as Enter does in other browsers.
+    pub(crate) fn set_value(&mut self, node: NodeId, value: &str) -> Outcome {
         self.content.set_value(node, value);
         self.rerender();
+        match self.content.submit_from_field(node) {
+            Some(result) => self.send(result),
+            None => Outcome::Done,
+        }
+    }
+
+    /// Loads the page a form sends to, or says why it can't be sent. A
+    /// `required` field left empty is selected.
+    fn send(&mut self, result: Result<Submission, SubmitError>) -> Outcome {
+        match result {
+            Ok(Submission { url, post }) => Outcome::Load(Request {
+                address: url.to_string(),
+                post,
+                kind: LoadKind::New,
+            }),
+            Err(SubmitError::Required(node)) => {
+                let index = self
+                    .page
+                    .links
+                    .iter()
+                    .position(|link| link.target == paint::Target::Control(node));
+                if index.is_some() {
+                    let _ = self.select(index);
+                }
+                Outcome::Message(format!("Fill in {} first", self.control_name(node)))
+            }
+            Err(SubmitError::Unsupported(message)) => Outcome::Message(message),
+        }
     }
 
     /// Chooses `option` in `<select>` `select`.

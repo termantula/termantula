@@ -6,7 +6,7 @@ use std::net::TcpListener;
 use std::path::PathBuf;
 use std::thread;
 
-use termantula_net::{FetchError, fetch};
+use termantula_net::{FetchError, Post, fetch, post};
 
 /// A file in this crate's `tests/data` folder.
 fn data_file(name: &str) -> PathBuf {
@@ -217,4 +217,88 @@ fn typed_addresses_are_made_into_urls() {
     // Anything else is left for `fetch` to report.
     assert_eq!(address("no such thing"), "no such thing");
     assert_eq!(address("nosuchfile"), "nosuchfile");
+}
+
+/// Starts a server that answers each of `requests` requests with what it
+/// was sent: `METHOD /path`, the Content-Type and the body, one per line.
+/// A POST to `/redirect` is answered with a 303 redirect to `/after`.
+fn serve_echo(requests: usize) -> String {
+    let listener = TcpListener::bind("127.0.0.1:0").expect("bind test server");
+    let base = format!("http://{}", listener.local_addr().expect("local addr"));
+    thread::spawn(move || {
+        for stream in listener.incoming().take(requests) {
+            let mut stream = stream.expect("accept connection");
+            let mut reader = BufReader::new(&stream);
+            let mut request_line = String::new();
+            reader.read_line(&mut request_line).expect("read request");
+            let (mut length, mut content_type) = (0, String::new());
+            let mut line = String::new();
+            while reader.read_line(&mut line).expect("read header") > 2 {
+                if let Some((name, value)) = line.trim_end().split_once(": ") {
+                    if name.eq_ignore_ascii_case("content-length") {
+                        length = value.parse().unwrap_or(0);
+                    } else if name.eq_ignore_ascii_case("content-type") {
+                        content_type = value.to_string();
+                    }
+                }
+                line.clear();
+            }
+            let mut body = vec![0; length];
+            std::io::Read::read_exact(&mut reader, &mut body).expect("read body");
+
+            let mut words = request_line.split(' ');
+            let method = words.next().unwrap_or_default().to_string();
+            let path = words.next().unwrap_or_default().to_string();
+            let reply = if method == "POST" && path == "/redirect" {
+                response(303, "Location: /after\r\n", b"")
+            } else {
+                let echo = format!(
+                    "{method} {path}\n{content_type}\n{}",
+                    String::from_utf8_lossy(&body)
+                );
+                response(200, "", echo.as_bytes())
+            };
+            stream.write_all(&reply).expect("write response");
+        }
+    });
+    base
+}
+
+#[test]
+fn posts_a_body() {
+    let base = serve_echo(1);
+    let url = url::Url::parse(&format!("{base}/search#results")).expect("URL");
+    let document = post(
+        &url,
+        &Post {
+            body: b"q=spiders&n=8".to_vec(),
+            content_type: "application/x-www-form-urlencoded".to_string(),
+        },
+    )
+    .expect("post");
+    assert_eq!(
+        document.body,
+        "POST /search\napplication/x-www-form-urlencoded\nq=spiders&n=8"
+    );
+    assert_eq!(document.url.fragment(), Some("results"));
+}
+
+#[test]
+fn a_redirect_after_a_post_is_fetched_with_get() {
+    let base = serve_echo(2);
+    let url = url::Url::parse(&format!("{base}/redirect")).expect("URL");
+    let document = post(
+        &url,
+        &Post {
+            body: b"a=1".to_vec(),
+            content_type: "application/x-www-form-urlencoded".to_string(),
+        },
+    )
+    .expect("post");
+    assert!(
+        document.body.starts_with("GET /after\n"),
+        "{}",
+        document.body
+    );
+    assert_eq!(document.url.path(), "/after");
 }

@@ -5,12 +5,16 @@
 //! Frontends (the terminal viewer, `--dump`) use this crate rather than
 //! putting the stages together themselves. It never touches the terminal.
 
+mod form;
+
 use dom::Document;
 use net::FetchError;
 use paint::DisplayList;
 use style::{StyleSource, Styles, Stylesheet};
 
 pub use dom::{ButtonKind, Control, NodeId};
+pub use form::{Submission, SubmitError};
+pub use net::Post;
 pub use net::address_from_input;
 pub use style::Viewport;
 use url::Url;
@@ -42,6 +46,10 @@ pub struct Page {
     /// Problems that did not stop the page loading, such as a stylesheet
     /// that could not be fetched.
     pub warnings: Vec<String>,
+    /// Whether the page is the answer to a form sent with POST. Loading
+    /// its address again would not send the form, so such a page can't be
+    /// loaded again the way others can.
+    pub posted: bool,
     /// The page's stylesheets, kept to restyle the page when the viewport
     /// changes.
     sheets: Vec<Stylesheet>,
@@ -62,6 +70,20 @@ pub fn load(address: &str, viewport: Viewport) -> Result<Page, FetchError> {
         viewport,
         fetch_stylesheet,
     ))
+}
+
+/// Sends a form, as worked out by [`Page::submit`], and loads the page
+/// the server answers with, styled for `viewport`.
+pub fn load_submission(submission: &Submission, viewport: Viewport) -> Result<Page, FetchError> {
+    match &submission.post {
+        None => load(submission.url.as_str(), viewport),
+        Some(post) => {
+            let fetched = net::post(&submission.url, post)?;
+            let mut page = Page::new(&fetched.body, fetched.url, viewport, fetch_stylesheet);
+            page.posted = true;
+            Ok(page)
+        }
+    }
 }
 
 impl Page {
@@ -163,6 +185,7 @@ impl Page {
             document,
             styles,
             warnings,
+            posted: false,
             sheets,
             viewport,
         }

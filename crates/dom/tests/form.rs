@@ -1,6 +1,6 @@
 //! Tests for form controls: their kinds, starting values, and changes.
 
-use termantula_dom::{ButtonKind, Control, Document, NodeId};
+use termantula_dom::{ButtonKind, Control, Document, FormEntry, NodeId};
 
 /// The first element named `name` in `document`.
 fn find(document: &Document, name: &str) -> NodeId {
@@ -270,4 +270,86 @@ fn disabled_and_read_only_controls() {
     assert_eq!(disabled, [true, false, false, true]);
     assert!(document.is_read_only(inputs[1]));
     assert!(document.is_disabled(find(&document, "option")));
+}
+
+/// Form `form`'s data, as `name=value` strings (`name=@value` for a file).
+fn data(document: &Document, form: NodeId, submitter: Option<NodeId>) -> Vec<String> {
+    document
+        .form_data(form, submitter)
+        .into_iter()
+        .map(|FormEntry { name, value, file }| {
+            format!("{name}={}{value}", if file { "@" } else { "" })
+        })
+        .collect()
+}
+
+#[test]
+fn form_data_lists_named_enabled_controls_in_order() {
+    let document = Document::parse(
+        "<form><input name=q value=spiders><input value=no-name>\
+         <input type=checkbox name=a checked><input type=checkbox name=b>\
+         <input type=checkbox name=c value=yes checked>\
+         <input type=radio name=r value=1><input type=radio name=r value=2 checked>\
+         <select name=s multiple><option selected>x<option value=y selected disabled>Y\
+         <option value=z selected>Z</select>\
+         <textarea name=t>two\nlines</textarea><input name=off disabled value=x>\
+         <input type=hidden name=_charset_><input type=hidden name=h value=v>\
+         <input type=file name=f><datalist><input name=d></datalist>\
+         <input type=submit name=go value=Go><button name=other>Other</button></form>",
+    );
+    let form = find(&document, "form");
+    assert_eq!(
+        data(&document, form, None),
+        [
+            "q=spiders",
+            "a=on",
+            "c=yes",
+            "r=2",
+            "s=x",
+            "s=z",
+            "t=two\nlines",
+            "_charset_=UTF-8",
+            "h=v",
+            "f=@"
+        ]
+    );
+    let go = find_all(&document, "input")
+        .into_iter()
+        .find(|&id| {
+            document
+                .node(id)
+                .as_element()
+                .and_then(|e| e.attribute("name"))
+                == Some("go")
+        })
+        .expect("go button");
+    assert_eq!(
+        data(&document, form, Some(go)).last().map(String::as_str),
+        Some("go=Go"),
+        "only the button that sends the form is sent"
+    );
+}
+
+#[test]
+fn image_buttons_send_a_position() {
+    let document = Document::parse("<form><input type=image name=map><input type=image></form>");
+    let form = find(&document, "form");
+    let buttons = find_all(&document, "input");
+    assert_eq!(
+        data(&document, form, Some(buttons[0])),
+        ["map.x=0", "map.y=0"]
+    );
+    assert_eq!(data(&document, form, Some(buttons[1])), ["x=0", "y=0"]);
+}
+
+#[test]
+fn the_default_button_is_the_first_submit_button() {
+    let document = Document::parse(
+        "<form><button type=button>No</button><input type=reset>\
+         <input type=submit value=First><button>Second</button></form><form><input></form>",
+    );
+    let forms = find_all(&document, "form");
+    let inputs = find_all(&document, "input");
+    assert_eq!(document.default_button(forms[0]), Some(inputs[1]));
+    assert_eq!(document.default_button(forms[1]), None);
 }

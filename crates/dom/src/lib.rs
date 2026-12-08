@@ -9,7 +9,7 @@
 mod form;
 mod sink;
 
-pub use form::{ButtonKind, Control, SelectOption};
+pub use form::{ButtonKind, Control, FormEntry, SelectOption};
 
 use std::fmt::Write;
 

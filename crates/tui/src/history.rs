@@ -10,7 +10,8 @@
 //!
 //! The history keeps the parsed pages of the [`KEPT_PAGES`] visits nearest
 //! to the one on screen, so going back to them is instant. Pages further
-//! away are dropped to save memory, and loaded again if you go back to them.
+//! away are dropped to save memory, and loaded again if you go back to them,
+//! except pages that answered a form sent with POST, which are always kept.
 
 use engine::Page;
 use url::Url;
@@ -193,8 +194,16 @@ impl History {
     /// most [`KEPT_PAGES`] are left, counting the one on screen.
     fn drop_far_pages(&mut self) {
         let current = self.current;
+        // A page from sending a form with POST is always kept: loading its
+        // address again wouldn't send the form, and sending it again
+        // could, say, buy something twice.
         let mut kept: Vec<usize> = (0..self.visits.len())
-            .filter(|&index| self.visits[index].page.is_some())
+            .filter(|&index| {
+                self.visits[index]
+                    .page
+                    .as_ref()
+                    .is_some_and(|page| !page.posted)
+            })
             .collect();
         // Nearest first.
         kept.sort_by_key(|&index| index.abs_diff(current));
@@ -323,6 +332,25 @@ mod tests {
         assert!(history.is_on_this_page(target));
         history.go(target, None);
         assert_eq!(history.place().url.fragment(), Some("notes"));
+    }
+
+    #[test]
+    fn pages_from_a_post_are_always_kept() {
+        let mut history = History::new(Place::top(url("/0")));
+        for n in 1..=15 {
+            let mut left = page(&format!("/{}", n - 1));
+            left.posted = n == 2;
+            history.push_page(Place::top(url(&format!("/{n}"))), left);
+        }
+        assert_eq!(history.kept_pages(), KEPT_PAGES, "the nearest, and /1");
+        for _ in 0..13 {
+            step(&mut history, Direction::Back);
+        }
+        assert_eq!(
+            step(&mut history, Direction::Back),
+            Some(("/1".into(), true)),
+            "the form is not sent again"
+        );
     }
 
     #[test]
