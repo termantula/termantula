@@ -8,6 +8,7 @@ mod colors;
 mod hints;
 mod history;
 mod prompt;
+mod search;
 mod tab;
 
 pub use colors::Background;

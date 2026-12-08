@@ -49,7 +49,7 @@ $D/driver.sh stop
 | `stop` | Quits and closes the tmux session. |
 
 Viewer keys: `o`/`O` open the URL bar (empty, or with the address), `j`/`k` or arrows scroll, `Space`/`b` page, `Home`/`End`/`G`,
-`f`/`F` show link hints (then `keys s` etc. types a label), `Tab`/`Shift-Tab` select links, `Enter` follows, `T` follows in a new tab, `H`/`Backspace` goes back, `L` forward,
+`/` finds text (`keys /`, then `keys -l "text"` and `keys Enter`), `n`/`N` next/previous match, `f`/`F` show link hints (then `keys s` etc. types a label), `Tab`/`Shift-Tab` select links, `Enter` follows, `T` follows in a new tab, `H`/`Backspace` goes back, `L` forward,
 `t` opens the URL bar for a new tab, `gt`/`gT` switch tabs (send `keys g t`), `x` closes one,
 `q`/`Esc`/`Ctrl-C` quit.
 

@@ -12,9 +12,36 @@ use url::Url;
 
 use crate::colors::{Background, DEFAULT_PAGE_BACKGROUND, terminal_style};
 use crate::history::{Direction, History, Place, Position};
+use crate::search::{self, Match};
 
 /// How the selected link looks, on top of its own style.
 const SELECTED_STYLE: Style = Style::new().add_modifier(Modifier::REVERSED);
+
+/// How the current search match looks: dark on yellow, like link hints.
+const CURRENT_MATCH_STYLE: Style = Style::new()
+    .fg(ratatui::style::Color::Black)
+    .bg(ratatui::style::Color::Yellow);
+
+/// How the other search matches look, on top of their own style.
+const MATCH_STYLE: Style = Style::new().add_modifier(Modifier::REVERSED);
+
+/// A search on the page (`/`).
+struct Search {
+    query: String,
+    /// Where it is found, top to bottom.
+    matches: Vec<Match>,
+    /// The match `n` and `N` move from, as an index in `matches`.
+    current: Option<usize>,
+}
+
+/// How a cell is highlighted, besides its own style.
+#[derive(Debug, Clone, Copy, PartialEq, Eq)]
+enum Highlight {
+    None,
+    SelectedLink,
+    Match,
+    CurrentMatch,
+}
 
 /// What a tab asks the browser to do after an action.
 #[derive(Debug, Clone, PartialEq, Eq)]
@@ -67,6 +94,8 @@ pub(crate) struct Tab {
     pub(crate) selected: Option<usize>,
     /// Where Back and Forward go.
     history: History,
+    /// The last search on this page, if any.
+    search: Option<Search>,
     /// The width the page is painted at, in cells.
     width: u16,
     /// How many rows of the page fit on screen.
@@ -94,6 +123,7 @@ impl Tab {
             page,
             grid,
             history: History::new(Place::top(url.clone())),
+            search: None,
             url,
             content,
             scroll: 0,
@@ -133,6 +163,8 @@ impl Tab {
         self.url = url;
         self.scroll = 0;
         self.selected = None;
+        // A search belongs to the page it was made on.
+        self.search = None;
         self.rerender();
         self.jump_to_fragment()
     }
@@ -146,6 +178,7 @@ impl Tab {
         let old = std::mem::replace(&mut self.content, content);
         self.history.go(position, Some(old));
         self.url = place.url;
+        self.search = None;
         self.rerender();
         self.scroll = place.scroll.min(self.max_scroll());
         self.selected = place.selected.filter(|&link| link < self.page.links.len());
@@ -242,7 +275,39 @@ impl Tab {
             .rposition(|cell| cell.symbol != " " || cell.style != Default::default())
             .map_or(0, |last| last + 1);
 
-        let is_selected = |cell: &paint::Cell| cell.link.is_some() && cell.link == self.selected;
+        // The search matches on this row, and which is current.
+        let (matches, current): (&[Match], Option<Match>) = match &self.search {
+            Some(search) => (
+                &search.matches,
+                search
+                    .current
+                    .and_then(|index| search.matches.get(index).copied()),
+            ),
+            None => (&[], None),
+        };
+        let row_matches: Vec<Match> = matches
+            .iter()
+            .filter(|found| found.row == index)
+            .copied()
+            .collect();
+        let highlight = |column: usize| {
+            let in_match =
+                |found: &Match| found.row == index && (found.start..found.end).contains(&column);
+            if current.as_ref().is_some_and(in_match) {
+                Highlight::CurrentMatch
+            } else if row_matches.iter().any(in_match) {
+                Highlight::Match
+            } else if cells[column].link.is_some() && cells[column].link == self.selected {
+                Highlight::SelectedLink
+            } else {
+                Highlight::None
+            }
+        };
+        // Matches can run past the trailing blanks, so draw up to their end.
+        let used = row_matches
+            .iter()
+            .map(|found| found.end.min(cells.len()))
+            .fold(used, usize::max);
         let page_background = self.page.canvas.unwrap_or(DEFAULT_PAGE_BACKGROUND);
 
         // Runs of cells that look the same become one span.
@@ -250,20 +315,20 @@ impl Tab {
         let mut start = 0;
         while start < used {
             let first = &cells[start];
-            let selected = is_selected(first);
+            let kind = highlight(start);
             let mut end = start;
             let mut text = String::new();
-            while end < used
-                && cells[end].style == first.style
-                && is_selected(&cells[end]) == selected
-            {
+            while end < used && cells[end].style == first.style && highlight(end) == kind {
                 text.push_str(&cells[end].symbol);
                 end += 1;
             }
-            let mut style = terminal_style(&first.style, background, page_background);
-            if selected {
-                style = style.patch(SELECTED_STYLE);
-            }
+            let style = terminal_style(&first.style, background, page_background);
+            let style = match kind {
+                Highlight::None => style,
+                Highlight::SelectedLink => style.patch(SELECTED_STYLE),
+                Highlight::Match => style.patch(MATCH_STYLE),
+                Highlight::CurrentMatch => style.patch(CURRENT_MATCH_STYLE),
+            };
             spans.push(Span::styled(text, style));
             start = end;
         }
@@ -289,6 +354,74 @@ impl Tab {
         self.grid = Grid::new(&self.page);
         self.rows = self.grid.lines().len();
         self.scroll = self.scroll.min(self.max_scroll());
+        // The text may have wrapped differently: find the matches again.
+        if let Some(search) = &mut self.search {
+            search.matches = search::find(&self.grid, self.rows, &search.query);
+            search.current = search
+                .current
+                .map(|index| index.min(search.matches.len().saturating_sub(1)))
+                .filter(|_| !search.matches.is_empty());
+        }
+    }
+
+    /// `/`: finds `query` on the page and shows the first match at or
+    /// below the top of the screen (or the first on the page, if none is).
+    pub(crate) fn search(&mut self, query: &str) -> Outcome {
+        let matches = search::find(&self.grid, self.rows, query);
+        let first = matches
+            .iter()
+            .position(|found| found.row >= self.scroll)
+            .or(if matches.is_empty() { None } else { Some(0) });
+        self.search = Some(Search {
+            query: query.to_string(),
+            matches,
+            current: None,
+        });
+        match first {
+            Some(index) => self.show_match(index, false),
+            None => Outcome::Message(format!("Not found: {query}")),
+        }
+    }
+
+    /// The last search's text, for `/` then Enter to search again.
+    pub(crate) fn last_search(&self) -> Option<&str> {
+        self.search.as_ref().map(|search| search.query.as_str())
+    }
+
+    /// `n` and `N`: moves to the next or previous match, wrapping around
+    /// at the ends.
+    pub(crate) fn next_match(&mut self, forward: bool) -> Outcome {
+        let Some(search) = &self.search else {
+            return Outcome::Message("Press / to search".to_string());
+        };
+        let count = search.matches.len();
+        if count == 0 {
+            return Outcome::Message(format!("Not found: {}", search.query));
+        }
+        let (index, wrapped) = match (search.current, forward) {
+            (None, _) => (0, false),
+            (Some(current), true) => ((current + 1) % count, current + 1 == count),
+            (Some(current), false) => ((current + count - 1) % count, current == 0),
+        };
+        self.show_match(index, wrapped)
+    }
+
+    /// Makes match `index` the current one and scrolls it into view, a
+    /// couple of lines down from the top if it was off screen.
+    fn show_match(&mut self, index: usize, wrapped: bool) -> Outcome {
+        let Some(search) = &mut self.search else {
+            return Outcome::Done;
+        };
+        let Some(found) = search.matches.get(index).copied() else {
+            return Outcome::Done;
+        };
+        search.current = Some(index);
+        let count = search.matches.len();
+        if found.row < self.scroll || found.row >= self.scroll + self.height {
+            self.scroll = found.row.saturating_sub(2).min(self.max_scroll());
+        }
+        let wrapped = if wrapped { " (wrapped around)" } else { "" };
+        Outcome::Message(format!("Match {} of {count}{wrapped}", index + 1))
     }
 
     /// The first line a link is on, if it is shown at all.

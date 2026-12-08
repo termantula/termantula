@@ -16,7 +16,7 @@ use crate::prompt::{Prompt, PromptResult};
 use crate::tab::{LoadKind, Outcome, Request, Tab};
 
 /// The keys, as shown in the status bar.
-const KEY_HELP: &str = "f/tab/enter links  o open  t tab  H/L back/fwd  q quit";
+const KEY_HELP: &str = "f/tab/enter links  / find  o open  t tab  H/L back/fwd  q quit";
 
 /// The URL bar's label.
 const OPEN_LABEL: &str = "Open: ";
@@ -44,10 +44,22 @@ pub(crate) enum Action {
     Load(Request),
 }
 
-/// The URL bar, and where what is typed in it opens.
-struct UrlBar {
+/// The search prompt's label.
+const SEARCH_LABEL: &str = "/";
+
+/// A prompt on the bottom row, and what it is for.
+struct BottomPrompt {
     prompt: Prompt,
-    new_tab: bool,
+    purpose: Purpose,
+}
+
+/// What a bottom-row prompt is for.
+#[derive(Debug, Clone, Copy, PartialEq, Eq)]
+enum Purpose {
+    /// The URL bar: load the address typed, in this tab or a new one.
+    Open { new_tab: bool },
+    /// `/`: find the text typed on the page.
+    Search,
 }
 
 /// The whole screen: the tab bar on the top row (once there are two tabs),
@@ -58,8 +70,9 @@ pub(crate) struct Browser {
     tabs: Vec<Tab>,
     /// The index in `tabs` of the tab on screen.
     active: usize,
-    /// The URL bar, while it is open. It takes the status bar's place.
-    url_bar: Option<UrlBar>,
+    /// The URL bar or search prompt, while it is open. It takes the status
+    /// bar's place.
+    prompt: Option<BottomPrompt>,
     /// The link hints, while they are on screen (after `f` or `F`).
     hints: Option<Hints>,
     /// Whether `g` was pressed, waiting for the key after it (`gg`, `gt`).
@@ -87,7 +100,7 @@ impl Browser {
         let mut browser = Browser {
             tabs: vec![tab],
             active: 0,
-            url_bar: None,
+            prompt: None,
             hints: None,
             pending_g: false,
             background,
@@ -135,8 +148,8 @@ impl Browser {
     /// Handles one key press.
     pub(crate) fn handle_key(&mut self, key: KeyEvent) -> Action {
         self.message = None;
-        if self.url_bar.is_some() {
-            return self.url_bar_key(key);
+        if self.prompt.is_some() {
+            return self.prompt_key(key);
         }
         if self.hints.is_some() {
             return self.hint_key(key);
@@ -209,6 +222,15 @@ impl Browser {
             }
             KeyCode::Char('t') => self.open_url_bar(String::new(), true),
             KeyCode::Char('x') => self.close_tab(),
+            KeyCode::Char('/') => {
+                self.prompt = Some(BottomPrompt {
+                    prompt: Prompt::new(SEARCH_LABEL, String::new()),
+                    purpose: Purpose::Search,
+                });
+                Outcome::Done
+            }
+            KeyCode::Char('n') => tab.next_match(true),
+            KeyCode::Char('N') => tab.next_match(false),
             KeyCode::Char('f') => self.show_hints(false),
             KeyCode::Char('F') => self.show_hints(true),
             _ => Outcome::Done,
@@ -216,31 +238,43 @@ impl Browser {
         self.apply(outcome)
     }
 
-    /// Handles a key while the URL bar is open.
-    fn url_bar_key(&mut self, key: KeyEvent) -> Action {
-        let Some(bar) = &mut self.url_bar else {
+    /// Handles a key while the URL bar or search prompt is open.
+    fn prompt_key(&mut self, key: KeyEvent) -> Action {
+        let Some(bar) = &mut self.prompt else {
             return Action::Continue;
         };
         match bar.prompt.handle_key(key) {
             PromptResult::Editing => Action::Continue,
             PromptResult::Cancelled => {
-                self.url_bar = None;
+                self.prompt = None;
                 Action::Continue
             }
             PromptResult::Submitted(text) => {
-                let new_tab = bar.new_tab;
-                self.url_bar = None;
-                if text.trim().is_empty() {
-                    return Action::Continue;
+                let purpose = bar.purpose;
+                self.prompt = None;
+                match purpose {
+                    Purpose::Open { .. } if text.trim().is_empty() => Action::Continue,
+                    Purpose::Open { new_tab } => Action::Load(Request {
+                        address: engine::address_from_input(&text),
+                        kind: if new_tab {
+                            LoadKind::NewTab
+                        } else {
+                            LoadKind::New
+                        },
+                    }),
+                    Purpose::Search => {
+                        // An empty search repeats the last one, as in vim.
+                        let query = match self.tab().last_search() {
+                            Some(last) if text.is_empty() => last.to_string(),
+                            _ => text,
+                        };
+                        if query.is_empty() {
+                            return Action::Continue;
+                        }
+                        let outcome = self.tab().search(&query);
+                        self.apply(outcome)
+                    }
                 }
-                Action::Load(Request {
-                    address: engine::address_from_input(&text),
-                    kind: if new_tab {
-                        LoadKind::NewTab
-                    } else {
-                        LoadKind::New
-                    },
-                })
             }
         }
     }
@@ -290,9 +324,9 @@ impl Browser {
     /// or a new one.
     fn open_url_bar(&mut self, text: String, new_tab: bool) -> Outcome {
         let label = if new_tab { NEW_TAB_LABEL } else { OPEN_LABEL };
-        self.url_bar = Some(UrlBar {
+        self.prompt = Some(BottomPrompt {
             prompt: Prompt::new(label, text),
-            new_tab,
+            purpose: Purpose::Open { new_tab },
         });
         Outcome::Done
     }
@@ -376,7 +410,7 @@ impl Browser {
         if let Some(hints) = &self.hints {
             draw_hints(frame, page_area, hints);
         }
-        if let Some(bar) = &self.url_bar {
+        if let Some(bar) = &self.prompt {
             bar.prompt.draw(frame, status_area);
             return;
         }
@@ -1223,6 +1257,88 @@ mod tests {
         let mut viewer = Browser::new(lines_page(2), 100, 5, Background::Dark);
         press(&mut viewer, KeyCode::Char('f'));
         assert!(screen(&viewer)[4].contains("No links on screen"));
+    }
+
+    /// Searches for `query` with `/`.
+    fn search(viewer: &mut Browser, query: &str) {
+        press(viewer, KeyCode::Char('/'));
+        type_text(viewer, query);
+        press(viewer, KeyCode::Enter);
+    }
+
+    #[test]
+    fn slash_finds_text_and_n_moves_between_matches() {
+        use ratatui::style::Color;
+        let mut viewer = Browser::new(lines_page(20), 100, 5, Background::Dark);
+        press(&mut viewer, KeyCode::Char('/'));
+        type_text(&mut viewer, "line 1");
+        assert!(screen(&viewer)[4].starts_with("/line 1"));
+        press(&mut viewer, KeyCode::Enter);
+
+        // "Line 1" and "Line 10" to "Line 19": lower case ignores case.
+        assert!(screen(&viewer)[4].contains("Match 1 of 11"));
+        let buffer = draw(&viewer);
+        assert_eq!(buffer[(0, 0)].style().bg, Some(Color::Yellow));
+        assert_eq!(buffer[(5, 0)].style().bg, Some(Color::Yellow));
+        assert_ne!(buffer[(6, 0)].style().bg, Some(Color::Yellow));
+
+        // n goes to "Line 10", scrolling it on screen two lines down.
+        press(&mut viewer, KeyCode::Char('n'));
+        assert!(screen(&viewer)[4].contains("Match 2 of 11"));
+        assert_eq!(screen(&viewer)[2], "Line 10");
+        let buffer = draw(&viewer);
+        assert_eq!(buffer[(0, 2)].style().bg, Some(Color::Yellow));
+        // The other matches on screen are reversed.
+        let reversed = |row: u16| {
+            buffer[(0, row)]
+                .style()
+                .add_modifier
+                .contains(Modifier::REVERSED)
+        };
+        assert!(reversed(3), "Line 11");
+        assert!(!reversed(1), "Line 9 is not a match");
+
+        // N goes back, and past the first wraps around to the last.
+        press(&mut viewer, KeyCode::Char('N'));
+        assert!(screen(&viewer)[4].contains("Match 1 of 11"));
+        assert_eq!(screen(&viewer)[0], "Line 1");
+        press(&mut viewer, KeyCode::Char('N'));
+        assert!(screen(&viewer)[4].contains("Match 11 of 11 (wrapped around)"));
+        assert!(screen(&viewer).iter().any(|row| row == "Line 19"));
+    }
+
+    #[test]
+    fn search_starts_from_the_top_of_the_screen() {
+        let mut viewer = Browser::new(lines_page(20), 100, 5, Background::Dark);
+        press(&mut viewer, KeyCode::Char(' '));
+        press(&mut viewer, KeyCode::Char(' '));
+        // Lines 7 to 10 are on screen: the first match from there is 10.
+        search(&mut viewer, "Line 1");
+        assert!(screen(&viewer)[4].contains("Match 2 of 11"));
+        // "LINE" has capitals, so it matches case exactly: the page says "Line".
+        search(&mut viewer, "LINE");
+        assert!(screen(&viewer)[4].contains("Not found: LINE"));
+    }
+
+    #[test]
+    fn an_empty_search_repeats_the_last_one() {
+        let mut viewer = Browser::new(lines_page(20), 100, 5, Background::Dark);
+        press(&mut viewer, KeyCode::Char('n'));
+        assert!(screen(&viewer)[4].contains("Press / to search"));
+        search(&mut viewer, "line 2");
+        press(&mut viewer, KeyCode::End);
+        search(&mut viewer, "");
+        // From the bottom (lines 17 to 20 on screen), "Line 20" is next.
+        assert!(screen(&viewer)[4].contains("Match 2 of 2"));
+    }
+
+    #[test]
+    fn a_new_page_forgets_the_search() {
+        let mut viewer = Browser::new(lines_page(20), 100, 5, Background::Dark);
+        search(&mut viewer, "line");
+        open(&mut viewer, "/other", "Other line");
+        press(&mut viewer, KeyCode::Char('n'));
+        assert!(screen(&viewer)[4].contains("Press / to search"));
     }
 
     #[test]
