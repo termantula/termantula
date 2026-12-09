@@ -447,6 +447,11 @@ impl Builder<'_> {
         if style.opacity == 0.0 {
             return Start::Done(Vec::new());
         }
+        // So is a menu moved off the screen, until it slides in. (Other
+        // transforms aren't applied.)
+        if style.translated_away {
+            return Start::Done(Vec::new());
+        }
         if !element.is_html() {
             // An SVG drawing is an image, drawn from its markup. (With
             // images not shown, it is left out: it has no `alt` text.)

@@ -122,6 +122,16 @@ pub struct ComputedStyle {
     /// `position` and `width` are then put back to normal, for when it is
     /// shown (see layout). Not inherited.
     pub visually_hidden: bool,
+    /// Whether `clip` cuts the element down to nothing (it does only if
+    /// it is absolutely positioned). Not inherited.
+    pub clip_empty: bool,
+    /// Whether `clip-path` cuts the element down to nothing. Not
+    /// inherited.
+    pub clip_path_empty: bool,
+    /// Whether the element is positioned (`absolute` or `fixed`) and
+    /// moved out of its place by a `transform` of its whole width or
+    /// height: an off-screen menu, waiting to slide in. Not inherited.
+    pub translated_away: bool,
     /// Where a table cell's content goes in its row. Not inherited.
     pub vertical_align: VerticalAlign,
     /// Each border's style: top, right, bottom and left. Not inherited.
@@ -207,6 +217,9 @@ impl ComputedStyle {
         before: None,
         after: None,
         visually_hidden: false,
+        clip_empty: false,
+        clip_path_empty: false,
+        translated_away: false,
         vertical_align: VerticalAlign::Baseline,
         border_style: [BorderStyle::None; 4],
         border_width: [MEDIUM_BORDER; 4],
@@ -915,20 +928,29 @@ fn compute(
             value => apply(&mut style, value, parent),
         }
     }
-    // An absolutely positioned element a pixel wide or high is "visually
-    // hidden": there for screen readers, cut down to nothing with
-    // `overflow` and `clip`. Its text often says what an icon means, which
-    // we can't draw, so where layout shows it, it is in the normal flow,
-    // as wide as it needs.
+    // An element is "visually hidden", there for screen readers, when it
+    // is absolutely positioned and cut down to a pixel wide or high (with
+    // `overflow`), or to nothing with `clip`, or when `clip-path` cuts it
+    // down to nothing. Its text often says what an icon means, which we
+    // can't draw, so where layout shows it, it is in the normal flow, as
+    // wide as it needs.
     let tiny =
         |length: LengthPercentageAuto| matches!(length, LengthPercentageAuto::Px(px) if px <= 1.0);
-    if style.position.is_out_of_flow()
+    let out_of_flow = style.position.is_out_of_flow();
+    // A `transform` matters here only on a positioned box: one in the flow
+    // moved by its size is still on the page, just elsewhere.
+    style.translated_away &= out_of_flow;
+    if (out_of_flow
         && (tiny(style.width)
-            || (tiny(style.height) && style.overflow.iter().any(|o| *o != Overflow::Visible)))
+            || (tiny(style.height) && style.overflow.iter().any(|o| *o != Overflow::Visible))
+            || style.clip_empty))
+        || style.clip_path_empty
     {
         style.visually_hidden = true;
-        style.position = Position::Static;
-        style.width = LengthPercentageAuto::Auto;
+        if out_of_flow {
+            style.position = Position::Static;
+            style.width = LengthPercentageAuto::Auto;
+        }
     }
     // An absolutely positioned box is block-level, whatever its
     // `display`.
@@ -986,6 +1008,9 @@ fn apply(style: &mut ComputedStyle, value: &Value, parent: &ComputedStyle) {
         Value::OverflowY(overflow) => style.overflow[1] = *overflow,
         Value::Overflows(overflow) => style.overflow = *overflow,
         Value::Opacity(opacity) => style.opacity = *opacity,
+        Value::Clip(empty) => style.clip_empty = *empty,
+        Value::ClipPath(empty) => style.clip_path_empty = *empty,
+        Value::Transform(away) => style.translated_away = *away,
         Value::Inset(side, value) => style.inset[side.index()] = *value,
         Value::Insets(values) => style.inset = *values,
         Value::VerticalAlign(align) => style.vertical_align = *align,
@@ -1083,6 +1108,9 @@ fn apply_keyword(
         Property::OverflowY => style.overflow[1] = from.overflow[1],
         Property::Overflows => style.overflow = from.overflow,
         Property::Opacity => style.opacity = from.opacity,
+        Property::Clip => style.clip_empty = from.clip_empty,
+        Property::ClipPath => style.clip_path_empty = from.clip_path_empty,
+        Property::Transform => style.translated_away = from.translated_away,
         Property::Inset(side) => style.inset[side.index()] = from.inset[side.index()],
         Property::Insets => style.inset = from.inset,
         Property::VerticalAlign => style.vertical_align = from.vertical_align,

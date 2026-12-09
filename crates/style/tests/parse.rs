@@ -393,3 +393,62 @@ fn list_style_types() {
     );
     assert_eq!(kind("list-style-type: 12px"), None);
 }
+
+#[test]
+fn parses_whether_clip_and_clip_path_hide_everything() {
+    let clip = |css: &str| value(&format!("clip: {css}"));
+    assert_eq!(clip("rect(0 0 0 0)"), Some(Value::Clip(true)));
+    assert_eq!(clip("rect(1px, 1px, 1px, 1px)"), Some(Value::Clip(true)));
+    assert_eq!(clip("rect(0, 40px, 16px, 0)"), Some(Value::Clip(false)));
+    assert_eq!(clip("rect(auto auto auto auto)"), Some(Value::Clip(false)));
+    assert_eq!(clip("auto"), Some(Value::Clip(false)));
+    assert_eq!(clip("rect(0 0 0)"), None);
+
+    let path = |css: &str| value(&format!("clip-path: {css}"));
+    assert_eq!(path("inset(50%)"), Some(Value::ClipPath(true)));
+    assert_eq!(path("inset(100% 0 0)"), Some(Value::ClipPath(true)));
+    assert_eq!(
+        path("inset(0 50% 0 50% round 4px)"),
+        Some(Value::ClipPath(true))
+    );
+    assert_eq!(path("inset(10%)"), Some(Value::ClipPath(false)));
+    assert_eq!(path("circle(0)"), Some(Value::ClipPath(true)));
+    assert_eq!(path("circle(0 at 50% 50%)"), Some(Value::ClipPath(true)));
+    assert_eq!(path("circle(40%)"), Some(Value::ClipPath(false)));
+    assert_eq!(path("polygon(0 0, 0 0, 0 0)"), Some(Value::ClipPath(true)));
+    assert_eq!(
+        path("polygon(0 0, 100% 0, 50% 100%)"),
+        Some(Value::ClipPath(false))
+    );
+    assert_eq!(path("none"), Some(Value::ClipPath(false)));
+    assert_eq!(path("url(#mask) border-box"), Some(Value::ClipPath(false)));
+    assert_eq!(
+        value("-webkit-clip-path: inset(50%)"),
+        Some(Value::ClipPath(true))
+    );
+}
+
+#[test]
+fn parses_whether_a_transform_moves_an_element_away() {
+    let transform = |css: &str| value(&format!("transform: {css}"));
+    assert_eq!(transform("translateX(100%)"), Some(Value::Transform(true)));
+    assert_eq!(
+        transform("translate(-100%, 0)"),
+        Some(Value::Transform(true))
+    );
+    assert_eq!(
+        transform("rotate(45deg) translate3d(0, -120%, 0)"),
+        Some(Value::Transform(true))
+    );
+    assert_eq!(
+        transform("translate(-50%, -50%)"),
+        Some(Value::Transform(false))
+    );
+    assert_eq!(transform("translateX(0)"), Some(Value::Transform(false)));
+    assert_eq!(transform("scale(100%)"), Some(Value::Transform(false)));
+    assert_eq!(transform("none"), Some(Value::Transform(false)));
+    assert_eq!(
+        value("-webkit-transform: translateY(-100%)"),
+        Some(Value::Transform(true))
+    );
+}

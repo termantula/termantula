@@ -766,6 +766,52 @@ fn visually_hidden_links_are_left_out_but_hidden_text_is_kept() {
 }
 
 #[test]
+fn links_clipped_away_are_left_out() {
+    // go.dev hides its skip link with `clip` alone; others use
+    // `clip-path`. A clip that leaves something shows it.
+    let html = "<style>.go { position: absolute; top: 12px; overflow: hidden; clip: rect(0 0 0 0) }\
+                .inset { position: absolute; clip-path: inset(50%) }\
+                .circle { clip-path: circle(0) } .poly { clip-path: polygon(0 0, 0 0, 0 0) }\
+                .shown { position: absolute; clip: rect(0, 40px, 16px, 0) }</style>\
+                <a class=go href=#main> Skip to Main Content </a>\
+                <a class=inset href=#nav>Skip to navigation</a>\
+                <p><a class=circle href=/a>A</a> <span class=poly>hidden text</span> \
+                <a class=shown href=/b>B</a></p>";
+    assert_eq!(
+        lines(html),
+        [
+            (16.0, "hidden text".to_string()),
+            (16.0, "[1]B".to_string())
+        ]
+    );
+}
+
+#[test]
+fn a_menu_moved_off_the_screen_is_left_out() {
+    // go.dev's navigation drawer, until its button slides it in. A box in
+    // the flow, or one moved by less than its size, stays.
+    let html = "<style>.drawer { position: fixed; right: 0; transform: translateX(100%) }\
+                .open { transform: translateX(0) }\
+                .modal { position: absolute; top: 32px; transform: translate(-50%, -50%) }</style>\
+                <aside class=drawer><a href=/learn>Learn</a></aside>\
+                <p style='transform: translateY(-100%)'>In the flow</p>\
+                <div class=modal>Centred</div>";
+    assert_eq!(
+        lines(html),
+        [
+            (16.0, "In the flow".to_string()),
+            (32.0, "Centred".to_string())
+        ]
+    );
+    let opened = html.replace("class=drawer", "class='drawer open'");
+    let opened = lines(&opened);
+    assert!(
+        opened.iter().any(|(_, line)| line.trim() == "[1]Learn"),
+        "{opened:?}"
+    );
+}
+
+#[test]
 fn before_and_after_boxes_hold_their_content() {
     let html = "<style>\
         .cs li { display: inline } .cs li::after { content: ', ' }\

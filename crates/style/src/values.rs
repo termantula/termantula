@@ -68,6 +68,13 @@ pub enum Value {
     Position(Position),
     /// `opacity`, from 0 to 1.
     Opacity(f32),
+    /// `clip`: whether its rectangle is empty, hiding the element.
+    Clip(bool),
+    /// `clip-path`: whether its shape is empty, hiding the element.
+    ClipPath(bool),
+    /// `transform`: whether it moves the element by its own width or
+    /// height, or more.
+    Transform(bool),
     /// `float`.
     Float(Float),
     /// `clear`.
@@ -164,6 +171,12 @@ pub enum Property {
     Position,
     /// `opacity`.
     Opacity,
+    /// `clip`.
+    Clip,
+    /// `clip-path`.
+    ClipPath,
+    /// `transform`.
+    Transform,
     /// `float`.
     Float,
     /// `clear`.
@@ -931,6 +944,9 @@ pub(crate) fn property_for_name(name: &str) -> Option<Property> {
         "visibility" => Property::Visibility,
         "position" => Property::Position,
         "opacity" => Property::Opacity,
+        "clip" => Property::Clip,
+        "clip-path" | "-webkit-clip-path" => Property::ClipPath,
+        "transform" | "-webkit-transform" => Property::Transform,
         "float" => Property::Float,
         "clear" => Property::Clear,
         "overflow-x" => Property::OverflowX,
@@ -994,6 +1010,9 @@ pub(crate) fn parse_value(name: &str, input: &mut Parser) -> Result<Value, Error
             Property::Visibility => Value::Visibility(parse_visibility(input)?),
             Property::Position => Value::Position(parse_position(input)?),
             Property::Opacity => Value::Opacity(parse_opacity(input)?),
+            Property::Clip => Value::Clip(parse_clip(input)?),
+            Property::ClipPath => Value::ClipPath(parse_clip_path(input)?),
+            Property::Transform => Value::Transform(parse_transform(input)?),
             Property::Float => Value::Float(parse_float(input)?),
             Property::Clear => Value::Clear(parse_clear(input)?),
             Property::OverflowX => Value::OverflowX(parse_overflow(input)?),
@@ -1437,6 +1456,147 @@ fn parse_opacity(input: &mut Parser) -> Result<f32, Error> {
         _ => return Err(input.new_error_for_next_token()),
     };
     Ok(opacity.clamp(0.0, 1.0))
+}
+
+/// Parses `clip`, into whether it clips the element away: `rect()` with
+/// its top and bottom, or its left and right, at most a pixel apart, as
+/// in `rect(0 0 0 0)` or `rect(1px, 1px, 1px, 1px)`.
+/// See https://www.w3.org/TR/css-masking-1/#clip-property
+fn parse_clip(input: &mut Parser) -> Result<bool, Error> {
+    if input
+        .try_parse(|input| input.expect_ident_matching("auto"))
+        .is_ok()
+    {
+        return Ok(false);
+    }
+    input.expect_function_matching("rect")?;
+    input.parse_nested_block(|input| {
+        // Each side, `None` for `auto`.
+        let mut sides = Vec::new();
+        while !input.is_exhausted() {
+            if !sides.is_empty() {
+                let _ = input.try_parse(|input| input.expect_comma());
+            }
+            match parse_length_percentage_auto(input)? {
+                LengthPercentageAuto::Px(px) => sides.push(Some(px)),
+                LengthPercentageAuto::Auto => sides.push(None),
+                LengthPercentageAuto::Percent(_) => return Err(input.new_error_for_next_token()),
+            }
+        }
+        let [top, right, bottom, left] = sides[..] else {
+            return Err(input.new_error_for_next_token());
+        };
+        let empty = |start: Option<f32>, end: Option<f32>| {
+            matches!((start, end), (Some(start), Some(end)) if end - start <= 1.0)
+        };
+        Ok(empty(top, bottom) || empty(left, right))
+    })
+}
+
+/// Parses `clip-path`, into whether it clips the element away: an
+/// `inset()` of 50% or more from both sides, a `circle()` or `ellipse()`
+/// of radius 0, or a `polygon()` whose points are all the same. Other
+/// shapes, and paths and URLs, are taken to show the element.
+/// See https://www.w3.org/TR/css-masking-1/#the-clip-path
+fn parse_clip_path(input: &mut Parser) -> Result<bool, Error> {
+    let token = input.next()?.clone();
+    let Token::Function(name) = token else {
+        // `none`, a box such as `border-box`, or `url(...)`.
+        while input.next().is_ok() {}
+        return Ok(false);
+    };
+    let empty = input.parse_nested_block(|input| {
+        let empty = match name.to_ascii_lowercase().as_str() {
+            "inset" => {
+                let mut sides = Vec::new();
+                while let Ok(side) = input.try_parse(parse_length_percentage) {
+                    sides.push(side);
+                }
+                let percent = |side: Option<&LengthPercentage>| match side {
+                    Some(LengthPercentage::Percent(percent)) => Some(*percent),
+                    _ => None,
+                };
+                // Missing sides copy their opposite, as with `margin`.
+                let top = percent(sides.first());
+                let right = percent(sides.get(1)).or(top);
+                let bottom = percent(sides.get(2)).or(top);
+                let left = percent(sides.get(3)).or(right);
+                let meet = |a: Option<f32>, b: Option<f32>| {
+                    matches!((a, b), (Some(a), Some(b)) if a + b >= 100.0)
+                };
+                !sides.is_empty() && (meet(top, bottom) || meet(left, right))
+            }
+            "circle" | "ellipse" => {
+                let mut radii = 0;
+                let mut zero = true;
+                while let Ok(radius) = input.try_parse(parse_length_percentage) {
+                    radii += 1;
+                    zero &= matches!(radius, LengthPercentage::Px(0.0) | LengthPercentage::Percent(0.0));
+                }
+                radii > 0 && zero
+            }
+            "polygon" => {
+                let mut points = Vec::new();
+                let _ = input.try_parse(|input| {
+                    input.expect_ident()?;
+                    input.expect_comma()
+                });
+                loop {
+                    let x = input.try_parse(parse_length_percentage);
+                    let y = input.try_parse(parse_length_percentage);
+                    match (x, y) {
+                        (Ok(x), Ok(y)) => points.push((x, y)),
+                        _ => break,
+                    }
+                    if input.try_parse(|input| input.expect_comma()).is_err() {
+                        break;
+                    }
+                }
+                points.len() >= 3 && points.iter().all(|point| *point == points[0])
+            }
+            _ => false,
+        };
+        while input.next().is_ok() {}
+        Ok::<bool, Error>(empty)
+    })?;
+    // A box (`border-box`) can follow the shape.
+    while input.next().is_ok() {}
+    Ok(empty)
+}
+
+/// Parses `transform`, into whether it moves the element by 100% of its
+/// own size or more, with `translate()`, `translateX()`, `translateY()`
+/// or `translate3d()`. Other transforms aren't applied.
+/// See https://www.w3.org/TR/css-transforms-1/#transform-property
+fn parse_transform(input: &mut Parser) -> Result<bool, Error> {
+    let mut away = false;
+    while !input.is_exhausted() {
+        let token = input.next()?.clone();
+        let Token::Function(name) = token else {
+            // `none`, or what isn't a transform: ignored.
+            continue;
+        };
+        let translate = matches!(
+            name.to_ascii_lowercase().as_str(),
+            "translate" | "translatex" | "translatey" | "translate3d"
+        );
+        away |= input.parse_nested_block(|input| {
+            let mut away = false;
+            while !input.is_exhausted() {
+                match input.try_parse(parse_length_percentage) {
+                    Ok(LengthPercentage::Percent(percent)) => {
+                        away |= translate && percent.abs() >= 100.0;
+                    }
+                    Ok(LengthPercentage::Px(_)) => {}
+                    Err(_) => {
+                        input.next()?;
+                    }
+                }
+            }
+            Ok::<bool, Error>(away)
+        })?;
+    }
+    Ok(away)
 }
 
 fn parse_position(input: &mut Parser) -> Result<Position, Error> {
