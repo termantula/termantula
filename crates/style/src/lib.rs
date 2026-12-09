@@ -19,6 +19,7 @@ mod custom;
 mod flex;
 mod grid;
 mod hints;
+mod index;
 mod matching;
 mod media;
 mod selector;

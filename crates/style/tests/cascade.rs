@@ -409,3 +409,35 @@ fn tables_in_quirks_mode_dont_inherit_text_alignment() {
         LengthPercentageAuto::Px(0.0)
     );
 }
+
+#[test]
+fn indexed_selectors_match_as_they_did() {
+    // Rules are filed by what their last compound needs, and skipped when
+    // an element's ancestors lack what the others need: these must still
+    // match exactly as before.
+    let page = Page::new(
+        "<style>\
+         .a + .b .c { font-weight: 700 }\
+         .a ~ div > p#d.e { font-style: italic }\
+         .twice { color: #010101 }\
+         foreignObject { color: #020202 }\
+         svg foreignObject p { font-weight: 700 }\
+         p, .low, #high { color: #030303 }\
+         .low { color: #040404 }\
+         </style>\
+         <div class=a></div><div class=b><span class=c id=c>x</span></div>\
+         <div><p id=d class=e>y</p></div>\
+         <p id=twice class='twice twice'>z</p>\
+         <svg><foreignObject id=fo><p id=inside>w</p></foreignObject></svg>\
+         <span id=high class=low>v</span>",
+    );
+    // The sibling's class isn't one of the ancestors'.
+    assert_eq!(page.style("c").font_weight, 700);
+    assert_eq!(page.style("d").font_style, FontStyle::Italic);
+    assert_eq!(page.style("twice").color, rgb(1, 1, 1));
+    assert_eq!(page.style("fo").color, rgb(2, 2, 2));
+    assert_eq!(page.style("inside").font_weight, 700);
+    // In a list, the most specific selector that matches counts: `#high`
+    // beats the later `.low`.
+    assert_eq!(page.style("high").color, rgb(3, 3, 3));
+}

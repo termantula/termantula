@@ -3,11 +3,14 @@
 //!
 //! See https://www.w3.org/TR/css-cascade-4/
 
+use std::rc::Rc;
+
 use dom::{Document, NodeData, NodeId};
 
 use crate::custom::{self, CustomProperties};
 use crate::flex::FlexStyle;
 use crate::grid::GridStyle;
+use crate::index::{AncestorKeys, SelectorIndex};
 
 use crate::{
     BorderStyle, BoxSizing, CaptionSide, Clear, Color, ContentPart, CssWideKeyword, Declaration,
@@ -496,6 +499,11 @@ pub fn compute_styles(document: &Document, author: &[Stylesheet], viewport: &Vie
     // empty set, for the root element's parent.
     let mut custom_sets: Vec<CustomProperties> = vec![CustomProperties::new()];
     let mut custom_set_of: Vec<usize> = vec![0; document.len()];
+    // The ancestors' ids, classes and tags that each element's children
+    // have (see `AncestorKeys`), for elements with children: shared by
+    // them, and made from the parent's.
+    let mut child_keys: Vec<Option<Rc<AncestorKeys>>> = vec![None; document.len()];
+    let no_ancestors = Rc::new(AncestorKeys::default());
 
     // Parents come before their children, so each parent's style is ready
     // when its children need to inherit from it.
@@ -509,7 +517,16 @@ pub fn compute_styles(document: &Document, author: &[Stylesheet], viewport: &Vie
             .unwrap_or(0);
         let empty = CustomProperties::new();
         let inherited = custom_sets.get(parent_set).unwrap_or(&empty);
-        let (style, declared) = cascade.style_of(document, id, parent, inherited);
+        let ancestors = parent_id
+            .and_then(|parent| child_keys.get(parent.index())?.clone())
+            .unwrap_or_else(|| Rc::clone(&no_ancestors));
+        let (style, declared) = cascade.style_of(document, id, parent, inherited, &ancestors);
+        if let Some(element) = document.node(id).as_element()
+            && !document.node(id).children().is_empty()
+            && let Some(slot) = child_keys.get_mut(id.index())
+        {
+            *slot = Some(Rc::new(ancestors.with(element)));
+        }
         let set = match declared {
             Some(custom) => {
                 custom_sets.push(custom);
@@ -554,8 +571,13 @@ pub fn compute_style(
     let cascade = Cascade::new(document, author, viewport);
     let mut parent: Option<ComputedStyle> = None;
     let mut custom = CustomProperties::new();
+    let mut ancestors = AncestorKeys::default();
     for &id in chain.iter().rev() {
-        let (style, declared) = cascade.style_of(document, id, parent.as_ref(), &custom);
+        let (style, declared) =
+            cascade.style_of(document, id, parent.as_ref(), &custom, &ancestors);
+        if let Some(element) = document.node(id).as_element() {
+            ancestors = ancestors.with(element);
+        }
         if let Some(declared) = declared {
             custom = declared;
         }
@@ -581,10 +603,12 @@ struct Cascade<'a> {
     /// Every rule that applies, with whether it is the page's, in order.
     /// Worked out once, not for every element.
     rules: Vec<(&'a Rule, bool)>,
+    /// Their selectors for elements, filed by what they require.
+    index: SelectorIndex<'a>,
     /// Those for `::before` boxes.
-    before_rules: Vec<(&'a Rule, bool)>,
+    before_index: SelectorIndex<'a>,
     /// Those for `::after` boxes.
-    after_rules: Vec<(&'a Rule, bool)>,
+    after_index: SelectorIndex<'a>,
 }
 
 impl<'a> Cascade<'a> {
@@ -601,36 +625,26 @@ impl<'a> Cascade<'a> {
             .flat_map(|(sheet, is_author)| sheet.rules.iter().map(move |rule| (rule, is_author)))
             .filter(|(rule, _)| rule.media_matches(viewport))
             .collect();
-        let for_pseudo = |name: &str| {
-            rules
-                .iter()
-                .copied()
-                .filter(|(rule, _)| {
-                    rule.selectors
-                        .iter()
-                        .any(|selector| selector.pseudo_element.as_deref() == Some(name))
-                })
-                .collect()
-        };
-        let before_rules = for_pseudo("before");
-        let after_rules = for_pseudo("after");
         Cascade {
+            index: SelectorIndex::new(&rules, None),
+            before_index: SelectorIndex::new(&rules, Some("before")),
+            after_index: SelectorIndex::new(&rules, Some("after")),
             rules,
-            before_rules,
-            after_rules,
         }
     }
 
     /// The style of element `id`, whose parent's style is `parent` (`None`
     /// for the root element) and who inherits the custom properties
     /// `inherited`; and the custom properties it has, if it declares any
-    /// (else it has those it inherits).
+    /// (else it has those it inherits). `ancestors` are its ancestors' ids,
+    /// classes and tags, to rule out selectors quickly.
     fn style_of(
         &self,
         document: &Document,
         id: NodeId,
         parent: Option<&ComputedStyle>,
         inherited: &CustomProperties,
+        ancestors: &AncestorKeys,
     ) -> (ComputedStyle, Option<CustomProperties>) {
         let initial = ComputedStyle::INITIAL;
         let is_root = parent.is_none();
@@ -643,7 +657,14 @@ impl<'a> Cascade<'a> {
             .map(parse_declarations)
             .unwrap_or_default();
         let hints = crate::hints::hints(document, id);
-        let declarations = cascade(document, id, &self.rules, &hints, &style_attribute, None);
+        let declarations = cascade(
+            document,
+            id,
+            (&self.rules, &self.index, ancestors),
+            &hints,
+            &style_attribute,
+            None,
+        );
 
         let declared: Vec<(&str, &str)> = declarations
             .iter()
@@ -661,8 +682,8 @@ impl<'a> Cascade<'a> {
             // See https://www.w3.org/TR/css-display-3/#transformations
             style.display = blockify(style.display);
         }
-        let before = self.pseudo_style(document, id, &style, custom, "before");
-        let after = self.pseudo_style(document, id, &style, custom, "after");
+        let before = self.pseudo_style(document, id, ancestors, &style, custom, "before");
+        let after = self.pseudo_style(document, id, ancestors, &style, custom, "after");
         if let Some(after) = &after
             && after.display != Display::None
         {
@@ -682,19 +703,27 @@ impl<'a> Cascade<'a> {
         &self,
         document: &Document,
         id: NodeId,
+        ancestors: &AncestorKeys,
         style: &ComputedStyle,
         custom: &CustomProperties,
         name: &str,
     ) -> Option<ComputedStyle> {
-        let rules = if name == "before" {
-            &self.before_rules
+        let index = if name == "before" {
+            &self.before_index
         } else {
-            &self.after_rules
+            &self.after_index
         };
-        if rules.is_empty() {
+        if index.is_empty() {
             return None;
         }
-        let declarations = cascade(document, id, rules, &[], &[], Some(name));
+        let declarations = cascade(
+            document,
+            id,
+            (&self.rules, index, ancestors),
+            &[],
+            &[],
+            Some(name),
+        );
         if declarations.is_empty() {
             return None;
         }
@@ -751,7 +780,7 @@ struct Precedence {
 fn cascade<'a>(
     document: &Document,
     element: NodeId,
-    rules: &[(&'a Rule, bool)],
+    (rules, index, ancestors): (&[(&'a Rule, bool)], &SelectorIndex, &AncestorKeys),
     hints: &'a [Declaration],
     style_attribute: &'a [Declaration],
     pseudo_element: Option<&str>,
@@ -768,15 +797,30 @@ fn cascade<'a>(
             (precedence, declaration)
         })
         .collect();
-    let mut order = 0;
-
-    for &(rule, is_author) in rules {
-        order += 1;
+    let candidates = document
+        .node(element)
+        .as_element()
+        .map(|data| index.candidates(data))
+        .unwrap_or_default();
+    // The candidates come rule by rule; each rule's matching selectors are
+    // next to each other.
+    let mut rest = candidates.as_slice();
+    while let Some(&(rule_index, _)) = rest.first() {
+        let count = rest
+            .iter()
+            .take_while(|(other, _)| *other == rule_index)
+            .count();
+        let (same_rule, after) = rest.split_at(count);
+        rest = after;
+        let Some(&(rule, is_author)) = rules.get(rule_index as usize) else {
+            continue;
+        };
         // If several selectors in the list match, the most specific
         // one counts.
-        let Some(specificity) = rule
-            .selectors
+        let Some(specificity) = same_rule
             .iter()
+            .filter(|&&entry| index.may_match(entry, ancestors))
+            .filter_map(|&(_, selector)| rule.selectors.get(selector as usize))
             .filter(|selector| match pseudo_element {
                 None => selector.matches(document, element),
                 Some(name) => selector.matches_pseudo_element(document, element, name),
@@ -791,7 +835,7 @@ fn cascade<'a>(
                 origin: origin(is_author, declaration.important),
                 style_attribute: false,
                 specificity,
-                order,
+                order: rule_index as usize + 1,
             };
             found.push((precedence, declaration));
         }
@@ -801,7 +845,7 @@ fn cascade<'a>(
             origin: origin(true, declaration.important),
             style_attribute: true,
             specificity: Specificity::default(),
-            order,
+            order: rules.len(),
         };
         found.push((precedence, declaration));
     }
