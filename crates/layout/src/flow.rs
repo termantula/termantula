@@ -1013,6 +1013,18 @@ impl InlineCollector {
         }
     }
 
+    /// Adds the collapsed space that is waiting, if any, before more text.
+    /// There is no space at the start of a block or of a line. The space
+    /// keeps the style of the text it was in.
+    fn push_pending_space(&mut self) {
+        if self.pending_space && !self.text.is_empty() && !self.text.ends_with('\n') {
+            let (space_style, space_link) = self.pending_space_style;
+            self.mark(space_style, space_link);
+            self.text.push(' ');
+        }
+        self.pending_space = false;
+    }
+
     /// Notes that what comes next is in `style`, in `link`.
     fn mark(&mut self, style: TextStyle, link: Option<usize>) {
         let start = self.text.len();
@@ -1039,11 +1051,16 @@ impl InlineCollector {
         for ch in content.chars() {
             if keep_spaces {
                 match ch {
-                    '\n' => self.text.push(ch),
+                    '\n' => {
+                        // A collapsed space would end the line: it goes.
+                        self.pending_space = false;
+                        self.text.push(ch);
+                    }
                     // Drop control characters (including \r), so a page
                     // cannot send escape sequences to the terminal.
                     _ if ch.is_control() && ch != '\t' => {}
                     _ => {
+                        self.push_pending_space();
                         self.mark(style, link);
                         self.text.push(ch);
                     }
@@ -1065,14 +1082,7 @@ impl InlineCollector {
             if ch.is_control() {
                 continue;
             }
-            // No space at the start of a block or of a line. The space
-            // keeps the style of the text it was in.
-            if self.pending_space && !self.text.is_empty() && !self.text.ends_with('\n') {
-                let (space_style, space_link) = self.pending_space_style;
-                self.mark(space_style, space_link);
-                self.text.push(' ');
-            }
-            self.pending_space = false;
+            self.push_pending_space();
             self.mark(style, link);
             self.text.push(ch);
         }

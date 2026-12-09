@@ -31,13 +31,14 @@ input_file: tests/pages/real/docs-rs-serde.html
      Where many other languages rely on runtime reflection for serializing
      data, Serde is instead built on Rust’s powerful trait system. A data
      structure that knows how to serialize and deserialize itself is one that
-     implements Serde’sSerialize andDeserialize traits (or uses Serde’s derive
-     attribute to automatically generate implementations at compile time).
-     This avoids any overhead of reflection or runtime type information. In
-     fact in many situations the interaction between data structure and data
-     format can be completely optimized away by the Rust compiler, leaving
-     Serde serialization to perform the same speed as a handwritten serializer
-     for the specific selection of data structure and data format.
+     implements Serde’s Serialize and Deserialize traits (or uses Serde’s
+     derive attribute to automatically generate implementations at compile
+     time). This avoids any overhead of reflection or runtime type
+     information. In fact in many situations the interaction between data
+     structure and data format can be completely optimized away by the Rust
+     compiler, leaving Serde serialization to perform the same speed as a
+     handwritten serializer for the specific selection of data structure and
+     data format.
 
      Data formats
 
@@ -104,8 +105,8 @@ input_file: tests/pages/real/docs-rs-serde.html
   Macros
 
   [50]forward_to_deserialize_anydocsrs
-      Helper macro when implementing theDeserializer part of a new data format
-      for Serde.
+      Helper macro when implementing the Deserializer part of a new data
+      format for Serde.
 
 
   Traits
@@ -127,9 +128,9 @@ input_file: tests/pages/real/docs-rs-serde.html
 
 
   [55]Deserializederive
-      Derive macro available if serde is built withfeatures = ["derive"] .
+      Derive macro available if serde is built with features = ["derive"].
   [56]Serializederive
-      Derive macro available if serde is built withfeatures = ["derive"] .
+      Derive macro available if serde is built with features = ["derive"].
 
 References
 

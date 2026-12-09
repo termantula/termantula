@@ -3,23 +3,23 @@ source: tests/pages.rs
 expression: layout
 input_file: tests/pages/real/docs-rs-serde.html
 ---
-block <html> at 0,0 size 640x2064.80
-  block <body> at 0,0 size 640x2064.80
-    block <div#rustdoc_body_wrapper> at 0,0 size 640x2064.80
+block <html> at 0,0 size 640x2080.80
+  block <body> at 0,0 size 640x2080.80
+    block <div#rustdoc_body_wrapper> at 0,0 size 640x2080.80
       block <rustdoc-topbar> at 0,32 size 640x19
         block <h2> at 264,32 size 112x19
           line at y 35: "                                 [8]Crate serde"
-      block <main> at 0,51 size 640x2013.80
-        block <div> at 15,51 size 610x1973.80
-          block <section#main-content> at 15,51 size 610x1973.80
+      block <main> at 0,51 size 640x2029.80
+        block <div> at 15,51 size 610x1989.80
+          block <section#main-content> at 15,51 size 610x1989.80
             block <div> at 15,51 size 610x67
               block <h1> at 15,76 size 610x16
                 line at y 76: "  Crate serde"
               block <rustdoc-toolbar> at 625,41 size 0x71
               block <span> at 15,92 size 610x20
                 line at y 92: "  [20]Source"
-            block <details> at 15,133 size 610x1267.80
-              block <div> at 39,133 size 586x1267.80
+            block <details> at 15,133 size 610x1283.80
+              block <div> at 39,133 size 586x1283.80
                 block <h2#serde> at 39,133 size 586x28
                   line at y 136: "     Serde"
                 block <p> at 39,176 size 586x32
@@ -37,139 +37,140 @@ block <html> at 0,0 size 640x2064.80
                   line at y 344: "     and usage examples."
                 block <h3#design> at 39,375 size 586x22
                   line at y 375: "     Design"
-                block <p> at 39,402 size 586x160
+                block <p> at 39,402 size 586x176
                   line at y 402: "     Where many other languages rely on runtime reflection for serializing"
                   line at y 418: "     data, Serde is instead built on Rust’s powerful trait system. A data"
                   line at y 434: "     structure that knows how to serialize and deserialize itself is one that"
-                  line at y 450: "     implements Serde’sSerialize andDeserialize traits (or uses Serde’s derive"
-                  line at y 466: "     attribute to automatically generate implementations at compile time)."
-                  line at y 482: "     This avoids any overhead of reflection or runtime type information. In"
-                  line at y 498: "     fact in many situations the interaction between data structure and data"
-                  line at y 514: "     format can be completely optimized away by the Rust compiler, leaving"
-                  line at y 530: "     Serde serialization to perform the same speed as a handwritten serializer"
-                  line at y 546: "     for the specific selection of data structure and data format."
-                block <h3#data-formats> at 39,577 size 586x22
-                  line at y 577: "     Data formats"
-                block <p> at 39,604 size 586x32
-                  line at y 604: "     The following is a partial list of data formats that have been"
-                  line at y 620: "     implemented for Serde by the community."
-                block <ul> at 39,652 size 586x748.80
-                  block <li> marker "* " at 63,652 size 562x32
-                    line at y 652: "      * [22]JSON, the ubiquitous JavaScript Object Notation used by many HTTP"
-                    line at y 668: "        APIs."
-                  block <li> marker "* " at 63,690.40 size 562x32
-                    line at y 690.40: "      * [23]Postcard, a no_std and embedded-systems friendly compact binary"
-                    line at y 706.40: "        format."
-                  block <li> marker "* " at 63,728.80 size 562x32
-                    line at y 728.80: "      * [24]CBOR, a Concise Binary Object Representation designed for small"
-                    line at y 744.80: "        message size without the need for version negotiation."
-                  block <li> marker "* " at 63,767.20 size 562x32
-                    line at y 767.20: "      * [25]YAML, a self-proclaimed human-friendly configuration language that"
-                    line at y 783.20: "        ain’t markup language."
-                  block <li> marker "* " at 63,805.60 size 562x32
-                    line at y 805.60: "      * [26]MessagePack, an efficient binary format that resembles a compact"
-                    line at y 821.60: "        JSON."
-                  block <li> marker "* " at 63,844.00 size 562x16
-                    line at y 844.00: "      * [27]TOML, a minimal configuration format used by [28]Cargo."
-                  block <li> marker "* " at 63,866.40 size 562x16
-                    line at y 866.40: "      * [29]Pickle, a format common in the Python world."
-                  block <li> marker "* " at 63,888.80 size 562x16
-                    line at y 888.80: "      * [30]RON, a Rusty Object Notation."
-                  block <li> marker "* " at 63,911.20 size 562x32
-                    line at y 911.20: "      * [31]BSON, the data storage and network transfer format used by"
-                    line at y 927.20: "        MongoDB."
-                  block <li> marker "* " at 63,949.60 size 562x32
-                    line at y 949.60: "      * [32]Avro, a binary format used within Apache Hadoop, with support for"
-                    line at y 965.60: "        schema definition."
-                  block <li> marker "* " at 63,988.00 size 562x16
-                    line at y 988.00: "      * [33]JSON5, a superset of JSON including some productions from ES5."
-                  block <li> marker "* " at 63,1010.40 size 562x16
-                    line at y 1010.40: "      * [34]URL query strings, in the x-www-form-urlencoded format."
-                  block <li> marker "* " at 63,1032.80 size 562x32
-                    line at y 1032.80: "      * [35]Starlark, the format used for describing build targets by the"
-                    line at y 1048.80: "        Bazel and Buck build systems. (serialization only)"
-                  block <li> marker "* " at 63,1071.20 size 562x32
-                    line at y 1071.20: "      * [36]Envy, a way to deserialize environment variables into Rust"
-                    line at y 1087.20: "        structs. (deserialization only)"
-                  block <li> marker "* " at 63,1109.60 size 562x32
-                    line at y 1109.60: "      * [37]Envy Store, a way to deserialize [38]AWS Parameter Store"
-                    line at y 1125.60: "        parameters into Rust structs. (deserialization only)"
-                  block <li> marker "* " at 63,1148.00 size 562x32
-                    line at y 1148.00: "      * [39]S-expressions, the textual representation of code and data used by"
-                    line at y 1164.00: "        the Lisp language family."
-                  block <li> marker "* " at 63,1186.40 size 562x16
-                    line at y 1186.40: "      * [40]D-Bus’s binary wire format."
-                  block <li> marker "* " at 63,1208.80 size 562x32
-                    line at y 1208.80: "      * [41]FlexBuffers, the schemaless cousin of Google’s FlatBuffers"
-                    line at y 1224.80: "        zero-copy serialization format."
-                  block <li> marker "* " at 63,1247.20 size 562x16
-                    line at y 1247.20: "      * [42]Bencode, a simple binary format used in the BitTorrent protocol."
-                  block <li> marker "* " at 63,1269.60 size 562x32
-                    line at y 1269.60: "      * [43]Token streams, for processing Rust procedural macro input."
-                    line at y 1285.60: "        (deserialization only)"
-                  block <li> marker "* " at 63,1308.00 size 562x32
-                    line at y 1308.00: "      * [44]DynamoDB Items, the format used by [45]rusoto_dynamodb to transfer"
-                    line at y 1324.00: "        data to and from DynamoDB."
-                  block <li> marker "* " at 63,1346.40 size 562x32
-                    line at y 1346.40: "      * [46]Hjson, a syntax extension to JSON designed around human reading"
-                    line at y 1362.40: "        and editing. (deserialization only)"
-                  block <li> marker "* " at 63,1384.80 size 562x16
-                    line at y 1384.80: "      * [47]CSV, Comma-separated values is a tabular text file format."
+                  line at y 450: "     implements Serde’s Serialize and Deserialize traits (or uses Serde’s"
+                  line at y 466: "     derive attribute to automatically generate implementations at compile"
+                  line at y 482: "     time). This avoids any overhead of reflection or runtime type"
+                  line at y 498: "     information. In fact in many situations the interaction between data"
+                  line at y 514: "     structure and data format can be completely optimized away by the Rust"
+                  line at y 530: "     compiler, leaving Serde serialization to perform the same speed as a"
+                  line at y 546: "     handwritten serializer for the specific selection of data structure and"
+                  line at y 562: "     data format."
+                block <h3#data-formats> at 39,593 size 586x22
+                  line at y 593: "     Data formats"
+                block <p> at 39,620 size 586x32
+                  line at y 620: "     The following is a partial list of data formats that have been"
+                  line at y 636: "     implemented for Serde by the community."
+                block <ul> at 39,668 size 586x748.80
+                  block <li> marker "* " at 63,668 size 562x32
+                    line at y 668: "      * [22]JSON, the ubiquitous JavaScript Object Notation used by many HTTP"
+                    line at y 684: "        APIs."
+                  block <li> marker "* " at 63,706.40 size 562x32
+                    line at y 706.40: "      * [23]Postcard, a no_std and embedded-systems friendly compact binary"
+                    line at y 722.40: "        format."
+                  block <li> marker "* " at 63,744.80 size 562x32
+                    line at y 744.80: "      * [24]CBOR, a Concise Binary Object Representation designed for small"
+                    line at y 760.80: "        message size without the need for version negotiation."
+                  block <li> marker "* " at 63,783.20 size 562x32
+                    line at y 783.20: "      * [25]YAML, a self-proclaimed human-friendly configuration language that"
+                    line at y 799.20: "        ain’t markup language."
+                  block <li> marker "* " at 63,821.60 size 562x32
+                    line at y 821.60: "      * [26]MessagePack, an efficient binary format that resembles a compact"
+                    line at y 837.60: "        JSON."
+                  block <li> marker "* " at 63,860.00 size 562x16
+                    line at y 860.00: "      * [27]TOML, a minimal configuration format used by [28]Cargo."
+                  block <li> marker "* " at 63,882.40 size 562x16
+                    line at y 882.40: "      * [29]Pickle, a format common in the Python world."
+                  block <li> marker "* " at 63,904.80 size 562x16
+                    line at y 904.80: "      * [30]RON, a Rusty Object Notation."
+                  block <li> marker "* " at 63,927.20 size 562x32
+                    line at y 927.20: "      * [31]BSON, the data storage and network transfer format used by"
+                    line at y 943.20: "        MongoDB."
+                  block <li> marker "* " at 63,965.60 size 562x32
+                    line at y 965.60: "      * [32]Avro, a binary format used within Apache Hadoop, with support for"
+                    line at y 981.60: "        schema definition."
+                  block <li> marker "* " at 63,1004.00 size 562x16
+                    line at y 1004.00: "      * [33]JSON5, a superset of JSON including some productions from ES5."
+                  block <li> marker "* " at 63,1026.40 size 562x16
+                    line at y 1026.40: "      * [34]URL query strings, in the x-www-form-urlencoded format."
+                  block <li> marker "* " at 63,1048.80 size 562x32
+                    line at y 1048.80: "      * [35]Starlark, the format used for describing build targets by the"
+                    line at y 1064.80: "        Bazel and Buck build systems. (serialization only)"
+                  block <li> marker "* " at 63,1087.20 size 562x32
+                    line at y 1087.20: "      * [36]Envy, a way to deserialize environment variables into Rust"
+                    line at y 1103.20: "        structs. (deserialization only)"
+                  block <li> marker "* " at 63,1125.60 size 562x32
+                    line at y 1125.60: "      * [37]Envy Store, a way to deserialize [38]AWS Parameter Store"
+                    line at y 1141.60: "        parameters into Rust structs. (deserialization only)"
+                  block <li> marker "* " at 63,1164.00 size 562x32
+                    line at y 1164.00: "      * [39]S-expressions, the textual representation of code and data used by"
+                    line at y 1180.00: "        the Lisp language family."
+                  block <li> marker "* " at 63,1202.40 size 562x16
+                    line at y 1202.40: "      * [40]D-Bus’s binary wire format."
+                  block <li> marker "* " at 63,1224.80 size 562x32
+                    line at y 1224.80: "      * [41]FlexBuffers, the schemaless cousin of Google’s FlatBuffers"
+                    line at y 1240.80: "        zero-copy serialization format."
+                  block <li> marker "* " at 63,1263.20 size 562x16
+                    line at y 1263.20: "      * [42]Bencode, a simple binary format used in the BitTorrent protocol."
+                  block <li> marker "* " at 63,1285.60 size 562x32
+                    line at y 1285.60: "      * [43]Token streams, for processing Rust procedural macro input."
+                    line at y 1301.60: "        (deserialization only)"
+                  block <li> marker "* " at 63,1324.00 size 562x32
+                    line at y 1324.00: "      * [44]DynamoDB Items, the format used by [45]rusoto_dynamodb to transfer"
+                    line at y 1340.00: "        data to and from DynamoDB."
+                  block <li> marker "* " at 63,1362.40 size 562x32
+                    line at y 1362.40: "      * [46]Hjson, a syntax extension to JSON designed around human reading"
+                    line at y 1378.40: "        and editing. (deserialization only)"
+                  block <li> marker "* " at 63,1400.80 size 562x16
+                    line at y 1400.80: "      * [47]CSV, Comma-separated values is a tabular text file format."
               block <summary> at 15,133 size 0x0
-            block <h2#modules> at 15,1425.80 size 610x28
-              line at y 1428.80: "  Modules"
-            block <dl> at 15,1468.80 size 610x64
-              block <dt> at 15,1468.80 size 610x16
-                line at y 1468.80: "  [48]de"
-              block <dd> at 15,1484.80 size 610x16
-                line at y 1484.80: "      Generic data structure deserialization framework."
-              block <dt> at 15,1500.80 size 610x16
-                line at y 1500.80: "  [49]ser"
-              block <dd> at 15,1516.80 size 610x16
-                line at y 1516.80: "      Generic data structure serialization framework."
-            block <h2#macros> at 15,1557.80 size 610x28
-              line at y 1560.80: "  Macros"
-            block <dl> at 15,1600.80 size 610x48
-              block <dt> at 15,1600.80 size 610x16
-                line at y 1600.80: "  [50]forward_to_deserialize_anydocsrs"
-              block <dd> at 15,1616.80 size 610x32
-                line at y 1616.80: "      Helper macro when implementing theDeserializer part of a new data format"
-                line at y 1632.80: "      for Serde."
-            block <h2#traits> at 15,1673.80 size 610x28
-              line at y 1676.80: "  Traits"
-            block <dl> at 15,1716.80 size 610x176
-              block <dt> at 15,1716.80 size 610x16
-                line at y 1716.80: "  [51]Deserialize"
-              block <dd> at 15,1732.80 size 610x32
-                line at y 1732.80: "      A data structure that can be deserialized from any data format supported"
-                line at y 1748.80: "      by Serde."
-              block <dt> at 15,1764.80 size 610x16
-                line at y 1764.80: "  [52]Deserializer"
-              block <dd> at 15,1780.80 size 610x32
-                line at y 1780.80: "      A data format that can deserialize any data structure supported by"
-                line at y 1796.80: "      Serde."
-              block <dt> at 15,1812.80 size 610x16
-                line at y 1812.80: "  [53]Serialize"
-              block <dd> at 15,1828.80 size 610x32
-                line at y 1828.80: "      A data structure that can be serialized into any data format supported"
-                line at y 1844.80: "      by Serde."
-              block <dt> at 15,1860.80 size 610x16
-                line at y 1860.80: "  [54]Serializer"
-              block <dd> at 15,1876.80 size 610x16
-                line at y 1876.80: "      A data format that can serialize any data structure supported by Serde."
-            block <h2#derives> at 15,1917.80 size 610x28
-              line at y 1920.80: "  Derive Macros"
-            block <dl> at 15,1960.80 size 610x64
-              block <dt> at 15,1960.80 size 610x16
-                line at y 1960.80: "  [55]Deserializederive"
-              block <dd> at 15,1976.80 size 610x16
-                line at y 1976.80: "      Derive macro available if serde is built withfeatures = [\"derive\"] ."
-              block <dt> at 15,1992.80 size 610x16
-                line at y 1992.80: "  [56]Serializederive"
-              block <dd> at 15,2008.80 size 610x16
-                line at y 2008.80: "      Derive macro available if serde is built withfeatures = [\"derive\"] ."
-      block <a> link 7 "#main-content" at 0,-2064.80 size 216x32
-        line at y -2056.80: "  [7]Skip to main content"
+            block <h2#modules> at 15,1441.80 size 610x28
+              line at y 1444.80: "  Modules"
+            block <dl> at 15,1484.80 size 610x64
+              block <dt> at 15,1484.80 size 610x16
+                line at y 1484.80: "  [48]de"
+              block <dd> at 15,1500.80 size 610x16
+                line at y 1500.80: "      Generic data structure deserialization framework."
+              block <dt> at 15,1516.80 size 610x16
+                line at y 1516.80: "  [49]ser"
+              block <dd> at 15,1532.80 size 610x16
+                line at y 1532.80: "      Generic data structure serialization framework."
+            block <h2#macros> at 15,1573.80 size 610x28
+              line at y 1576.80: "  Macros"
+            block <dl> at 15,1616.80 size 610x48
+              block <dt> at 15,1616.80 size 610x16
+                line at y 1616.80: "  [50]forward_to_deserialize_anydocsrs"
+              block <dd> at 15,1632.80 size 610x32
+                line at y 1632.80: "      Helper macro when implementing the Deserializer part of a new data"
+                line at y 1648.80: "      format for Serde."
+            block <h2#traits> at 15,1689.80 size 610x28
+              line at y 1692.80: "  Traits"
+            block <dl> at 15,1732.80 size 610x176
+              block <dt> at 15,1732.80 size 610x16
+                line at y 1732.80: "  [51]Deserialize"
+              block <dd> at 15,1748.80 size 610x32
+                line at y 1748.80: "      A data structure that can be deserialized from any data format supported"
+                line at y 1764.80: "      by Serde."
+              block <dt> at 15,1780.80 size 610x16
+                line at y 1780.80: "  [52]Deserializer"
+              block <dd> at 15,1796.80 size 610x32
+                line at y 1796.80: "      A data format that can deserialize any data structure supported by"
+                line at y 1812.80: "      Serde."
+              block <dt> at 15,1828.80 size 610x16
+                line at y 1828.80: "  [53]Serialize"
+              block <dd> at 15,1844.80 size 610x32
+                line at y 1844.80: "      A data structure that can be serialized into any data format supported"
+                line at y 1860.80: "      by Serde."
+              block <dt> at 15,1876.80 size 610x16
+                line at y 1876.80: "  [54]Serializer"
+              block <dd> at 15,1892.80 size 610x16
+                line at y 1892.80: "      A data format that can serialize any data structure supported by Serde."
+            block <h2#derives> at 15,1933.80 size 610x28
+              line at y 1936.80: "  Derive Macros"
+            block <dl> at 15,1976.80 size 610x64
+              block <dt> at 15,1976.80 size 610x16
+                line at y 1976.80: "  [55]Deserializederive"
+              block <dd> at 15,1992.80 size 610x16
+                line at y 1992.80: "      Derive macro available if serde is built with features = [\"derive\"]."
+              block <dt> at 15,2008.80 size 610x16
+                line at y 2008.80: "  [56]Serializederive"
+              block <dd> at 15,2024.80 size 610x16
+                line at y 2024.80: "      Derive macro available if serde is built with features = [\"derive\"]."
+      block <a> link 7 "#main-content" at 0,-2080.80 size 216x32
+        line at y -2072.80: "  [7]Skip to main content"
       block <nav> at -1000,32 size 640x366
         block <div> at -968,46 size 576x32
           block <h2> at -976,46 size 592x32

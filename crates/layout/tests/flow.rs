@@ -278,6 +278,23 @@ fn spaces_collapse_across_inline_boxes() {
 }
 
 #[test]
+fn a_collapsed_space_stays_before_preformatted_text() {
+    // As rustdoc styles inline code: `white-space: pre-wrap`.
+    assert_eq!(
+        lines(
+            "<p>Serde's <code style='white-space: pre-wrap'>Serialize</code> and \
+             <span style='white-space: pre'>  two</span></p>"
+        ),
+        [(16.0, "Serde's Serialize and   two".to_string())]
+    );
+    // A collapsed space before a kept line break would end the line: it goes.
+    assert_eq!(
+        lines("<p>a <span style='white-space: pre-line'>\nb</span></p>"),
+        [(16.0, "a".to_string()), (32.0, "b".to_string())]
+    );
+}
+
+#[test]
 fn preformatted_text() {
     assert_eq!(
         lines("<pre>a\tb\n  c  \n\n</pre>"),
