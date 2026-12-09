@@ -1,10 +1,12 @@
 //! Networking for Termantula: fetching documents over HTTP(S), following
-//! redirects, and reading local files for tests.
+//! redirects, and reading local files for tests; and the requests pages'
+//! scripts make, with CORS.
 //!
 //! This is the first stage of the pipeline: `net → dom → style → layout →
 //! paint → tui`. It depends on no other Termantula crate.
 
 mod cookies;
+mod request;
 
 use std::path::{Path, PathBuf};
 use std::sync::Arc;
@@ -13,6 +15,10 @@ use std::time::Duration;
 use url::Url;
 
 pub use cookies::{Initiator, data_folder, default_cookie_file, write_privately};
+pub use request::{
+    Credentials, MAX_RESPONSE_BYTES, Mode, Redirect, Request, Response, ResponseType,
+    forbidden_header, origin_of,
+};
 
 /// How many redirects in a row are followed, as in Firefox and Chrome
 /// (which follow 20).
@@ -109,6 +115,16 @@ pub enum FetchError {
     TooLarge {
         /// The URL fetched, after any redirects.
         url: String,
+    },
+
+    /// A page's script may not make this request, or not read its answer,
+    /// for the reason given (see [`Client::send`]).
+    #[error("{url} was blocked: {reason}")]
+    Blocked {
+        /// The URL asked for, or redirected to.
+        url: String,
+        /// Why.
+        reason: String,
     },
 
     /// The server answered with an error status such as 404 or 500.
