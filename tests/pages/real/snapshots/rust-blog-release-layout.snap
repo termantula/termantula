@@ -440,27 +440,27 @@ block <html> at 0,0 size 640x8595
             block <h4> at 16,8255 size 186.45x16
               line at y 8255: "  Get help!"
             block <ul> at 16,8303 size 186.45x64
-              block <li> marker "* " at 16,8303 size 186.45x16
-                line at y 8303: "* [104]Documentation"
-              block <li> marker "* " at 16,8335 size 186.45x32
-                line at y 8335: "* [105]Contact the Rust"
+              block <li> at 16,8303 size 186.45x16
+                line at y 8303: "  [104]Documentation"
+              block <li> at 16,8335 size 186.45x32
+                line at y 8335: "  [105]Contact the Rust"
                 line at y 8351: "  Team"
           float <div> at 226.77,8255 size 186.45x264
             block <h4> at 226.77,8255 size 186.45x16
               line at y 8255: "                            Terms and policies"
             block <ul> at 226.77,8303 size 186.45x176
-              block <li> marker "* " at 226.77,8303 size 186.45x16
-                line at y 8303: "                          * [106]Code of Conduct"
-              block <li> marker "* " at 226.77,8335 size 186.45x16
-                line at y 8335: "                          * [107]Licenses"
-              block <li> marker "* " at 226.77,8367 size 186.45x32
-                line at y 8367: "                          * [108]Logo Policy and"
+              block <li> at 226.77,8303 size 186.45x16
+                line at y 8303: "                            [106]Code of Conduct"
+              block <li> at 226.77,8335 size 186.45x16
+                line at y 8335: "                            [107]Licenses"
+              block <li> at 226.77,8367 size 186.45x32
+                line at y 8367: "                            [108]Logo Policy and"
                 line at y 8383: "                            Media Guide"
-              block <li> marker "* " at 226.77,8415 size 186.45x32
-                line at y 8415: "                          * [109]Security"
+              block <li> at 226.77,8415 size 186.45x32
+                line at y 8415: "                            [109]Security"
                 line at y 8431: "                            Disclosures"
-              block <li> marker "* " at 226.77,8463 size 186.45x16
-                line at y 8463: "                          * [110]All Policies"
+              block <li> at 226.77,8463 size 186.45x16
+                line at y 8463: "                            [110]All Policies"
           float <div> at 437.55,8255 size 186.45x264
             block <h4> at 437.55,8255 size 186.45x16
               line at y 8255: "                                                       Social"
@@ -478,9 +478,9 @@ block <html> at 0,0 size 640x8595
             block <h4> at 437.55,8399 size 186.45x16
               line at y 8399: "                                                       RSS"
             block <ul> at 437.55,8431 size 186.45x48
-              block <li> marker "* " at 437.55,8431 size 186.45x16
-                line at y 8431: "                                                     * [116]Main Blog"
-              block <li> marker "* " at 437.55,8463 size 186.45x16
-                line at y 8463: "                                                     * [117]\"Inside Rust\" Blog"
+              block <li> at 437.55,8431 size 186.45x16
+                line at y 8431: "                                                       [116]Main Blog"
+              block <li> at 437.55,8463 size 186.45x16
+                line at y 8463: "                                                       [117]\"Inside Rust\" Blog"
         block <div> at 16,8519 size 608x46
           line at y 8549: "         Maintained by the Rust Team. See a typo? [118]Send a fix here!"

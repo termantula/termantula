@@ -29,13 +29,13 @@ html  display: block
         li  display: list-item
         li  display: list-item
         li  display: list-item
-          ol  display: block; padding: 0px 0px 0px 40px
-            li  display: list-item
-            li  display: list-item
-      ol  display: block; margin: 16px 0px 16px 0px; padding: 0px 0px 0px 40px
-        li  display: list-item
-        li  display: list-item
-        li  display: list-item
+          ol  display: block; padding: 0px 0px 0px 40px; list-style-type: decimal
+            li  display: list-item; list-style-type: decimal
+            li  display: list-item; list-style-type: decimal
+      ol  display: block; margin: 16px 0px 16px 0px; padding: 0px 0px 0px 40px; list-style-type: decimal
+        li  display: list-item; list-style-type: decimal
+        li  display: list-item; list-style-type: decimal
+        li  display: list-item; list-style-type: decimal
       h3  display: block; font-weight: 700; margin: 16px 0px 16px 0px
       pre  display: block; white-space: pre; margin: 16px 0px 16px 0px
       h3  display: block; font-weight: 700; margin: 16px 0px 16px 0px

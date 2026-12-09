@@ -28,10 +28,10 @@ html  display: block
     div  display: flex; justify-content: space-between
       span  display: inline
       span  display: inline
-    ul  display: flex; margin: 16px 0px 16px 0px; padding: 0px 0px 0px 40px; row-gap: 8px; column-gap: 8px
-      li  display: list-item
-      li  display: list-item
-      li  display: list-item
+    ul  display: flex; margin: 16px 0px 16px 0px; padding: 0px 0px 0px 40px; list-style-type: none; row-gap: 8px; column-gap: 8px
+      li  display: list-item; list-style-type: none
+      li  display: list-item; list-style-type: none
+      li  display: list-item; list-style-type: none
     div  display: flex; width: 200px; flex-wrap: wrap; column-gap: 16px
       span  display: inline
       span  display: inline

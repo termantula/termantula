@@ -5,9 +5,9 @@ input_file: tests/pages/real/rust-book-ownership.html
 ---
 1:1 "                     "  on #ffffff
 1:22 "The Rust Programming Language"  #747474 on #ffffff underline
-1:51 "                   "  on #ffffff
-1:70 "[1] [2]"  #0000ee on #ffffff
-1:77 "    "  on #ffffff
+1:51 "                     "  on #ffffff
+1:72 "[1] [2]"  #0000ee on #ffffff
+1:79 "  "  on #ffffff
 2:1 "                                                                                "  on #ffffff
 3:1 "   "  on #ffffff
 3:4 "[3]What Is Ownership?"  #000000 on #ffffff bold underline

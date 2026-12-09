@@ -11,8 +11,8 @@ use crate::grid::GridStyle;
 
 use crate::{
     BorderStyle, BoxSizing, CaptionSide, Clear, Color, CssWideKeyword, Declaration, Display, Float,
-    FontStyle, FontWeight, LengthPercentage, LengthPercentageAuto, MEDIUM_BORDER, Overflow,
-    Position, Property, Rgba, Rule, Specificity, Stylesheet, TRANSPARENT, TextAlign,
+    FontStyle, FontWeight, LengthPercentage, LengthPercentageAuto, ListStyleType, MEDIUM_BORDER,
+    Overflow, Position, Property, Rgba, Rule, Specificity, Stylesheet, TRANSPARENT, TextAlign,
     TextDecorationLine, Value, VerticalAlign, Viewport, Visibility, WhiteSpace, parse_declarations,
 };
 
@@ -82,6 +82,8 @@ pub struct ComputedStyle {
     pub text_align: TextAlign,
     /// Which side of its table a caption goes on. Inherited.
     pub caption_side: CaptionSide,
+    /// The marker before a list item. Inherited.
+    pub list_style_type: ListStyleType,
     /// Whether the element is shown. Inherited.
     pub visibility: Visibility,
     /// How the box is placed. Not inherited.
@@ -103,6 +105,11 @@ pub struct ComputedStyle {
     /// element grows to hold the floats in it. (`::after` boxes aren't
     /// made yet, but this is what that one does.)
     pub clear_after: Clear,
+    /// Whether the element is "visually hidden": absolutely positioned
+    /// and cut down to a pixel, there only for screen readers. Its
+    /// `position` and `width` are then put back to normal, for when it is
+    /// shown (see layout). Not inherited.
+    pub visually_hidden: bool,
     /// Where a table cell's content goes in its row. Not inherited.
     pub vertical_align: VerticalAlign,
     /// Each border's style: top, right, bottom and left. Not inherited.
@@ -175,6 +182,7 @@ impl ComputedStyle {
         box_sizing: BoxSizing::ContentBox,
         text_align: TextAlign::Start,
         caption_side: CaptionSide::Top,
+        list_style_type: ListStyleType::Disc,
         visibility: Visibility::Visible,
         position: Position::Static,
         opacity: 1.0,
@@ -183,6 +191,7 @@ impl ComputedStyle {
         clear: Clear::None,
         overflow: [Overflow::Visible; 2],
         clear_after: Clear::None,
+        visually_hidden: false,
         vertical_align: VerticalAlign::Baseline,
         border_style: [BorderStyle::None; 4],
         border_width: [MEDIUM_BORDER; 4],
@@ -300,6 +309,12 @@ fn describe(style: &ComputedStyle) -> String {
     }
     if style.caption_side != initial.caption_side {
         parts.push(format!("caption-side: {}", style.caption_side.as_css()));
+    }
+    if style.list_style_type != initial.list_style_type {
+        parts.push(format!(
+            "list-style-type: {}",
+            style.list_style_type.as_css()
+        ));
     }
     if style.visibility != initial.visibility {
         parts.push(format!("visibility: {}", style.visibility.as_css()));
@@ -766,6 +781,7 @@ fn compute(
         font_style: parent.font_style,
         text_align: parent.text_align,
         caption_side: parent.caption_side,
+        list_style_type: parent.list_style_type,
         visibility: parent.visibility,
         ..initial
     };
@@ -793,14 +809,18 @@ fn compute(
             value => apply(&mut style, value, parent),
         }
     }
-    // An absolutely positioned element a pixel wide is "visually hidden":
-    // there for screen readers, cut down to nothing with `height`,
+    // An absolutely positioned element a pixel wide or high is "visually
+    // hidden": there for screen readers, cut down to nothing with
     // `overflow` and `clip`. Its text often says what an icon means, which
-    // we can't draw, so it is kept, in the normal flow, as wide as it
-    // needs.
+    // we can't draw, so where layout shows it, it is in the normal flow,
+    // as wide as it needs.
+    let tiny =
+        |length: LengthPercentageAuto| matches!(length, LengthPercentageAuto::Px(px) if px <= 1.0);
     if style.position.is_out_of_flow()
-        && matches!(style.width, LengthPercentageAuto::Px(width) if width <= 1.0)
+        && (tiny(style.width)
+            || (tiny(style.height) && style.overflow.iter().any(|o| *o != Overflow::Visible)))
     {
+        style.visually_hidden = true;
         style.position = Position::Static;
         style.width = LengthPercentageAuto::Auto;
     }
@@ -850,6 +870,7 @@ fn apply(style: &mut ComputedStyle, value: &Value, parent: &ComputedStyle) {
         Value::BoxSizing(box_sizing) => style.box_sizing = *box_sizing,
         Value::TextAlign(text_align) => style.text_align = *text_align,
         Value::CaptionSide(side) => style.caption_side = *side,
+        Value::ListStyleType(kind) => style.list_style_type = *kind,
         Value::Visibility(visibility) => style.visibility = *visibility,
         Value::Position(position) => style.position = *position,
         Value::Float(float) => style.float = *float,
@@ -913,6 +934,7 @@ fn apply_keyword(
             | Property::FontStyle
             | Property::TextAlign
             | Property::CaptionSide
+            | Property::ListStyleType
             | Property::Visibility
     );
     let inherit = match keyword {
@@ -944,6 +966,7 @@ fn apply_keyword(
         Property::BoxSizing => style.box_sizing = from.box_sizing,
         Property::TextAlign => style.text_align = from.text_align,
         Property::CaptionSide => style.caption_side = from.caption_side,
+        Property::ListStyleType => style.list_style_type = from.list_style_type,
         Property::Visibility => style.visibility = from.visibility,
         Property::Position => style.position = from.position,
         Property::Float => style.float = from.float,

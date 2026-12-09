@@ -293,10 +293,12 @@ enum Start {
     Fill { new: BoxId, is_list: bool },
 }
 
-/// The kind of list we are inside, and for numbered lists the next number.
-enum List {
-    Unordered,
-    Ordered { next: i64 },
+/// A list we are inside: the number of its next item. Every list counts
+/// its items, whatever its markers; `list-style-type` says how a number
+/// is shown, if it is.
+/// See https://www.w3.org/TR/css-lists-3/#list-item-counter
+struct List {
+    next: i64,
 }
 
 /// Builds the tree. The `'a` is the lifetime of the borrowed document and
@@ -428,6 +430,15 @@ impl Builder<'_> {
         if style.visibility != Visibility::Visible {
             return Start::Done(Vec::new());
         }
+        // So is a visually hidden one (see `ComputedStyle::visually_hidden`)
+        // that is a link or control, or holds one: skip links, and menus
+        // for screen readers, which browsers don't show either. Hidden
+        // text is kept: it often says what an icon means, or stands for
+        // what we can't draw (the `+` in Wikipedia's "1+1/2", which is
+        // set as a small fraction).
+        if style.visually_hidden && self.holds_controls(id) {
+            return Start::Done(Vec::new());
+        }
         // So is an invisible one. Sites lay invisible checkboxes over
         // their menu buttons, to open the menus without JavaScript.
         if style.opacity == 0.0 {
@@ -490,27 +501,31 @@ impl Builder<'_> {
         // A `<summary>` is a list item only to show a disclosure triangle,
         // which we do not draw yet.
         if style.display == Display::ListItem && name != "summary" {
-            let marker = match self.lists.last_mut() {
-                Some(List::Ordered { next }) => {
-                    let marker = format!("{next}. ");
-                    *next += 1;
-                    marker
+            // `<li value="5">` is number 5, and those after it count on.
+            let value = element
+                .attribute("value")
+                .and_then(|value| value.trim().parse::<i64>().ok());
+            let number = match self.lists.last_mut() {
+                Some(list) => {
+                    let number = value.unwrap_or(list.next);
+                    list.next = number.saturating_add(1);
+                    number
                 }
-                _ => "* ".to_string(),
+                None => value.unwrap_or(1),
             };
-            self.boxes[new.0].marker = Some(marker);
+            self.boxes[new.0].marker = style.list_style_type.marker(number);
         }
 
         // The list its children are in, until it is popped.
         let list = match name {
-            "ol" => Some(List::Ordered {
+            "ol" => Some(List {
                 // `<ol start="5">` starts counting at 5. A bad value means 1.
                 next: element
                     .attribute("start")
                     .and_then(|start| start.trim().parse().ok())
                     .unwrap_or(1),
             }),
-            "ul" | "menu" | "dir" => Some(List::Unordered),
+            "ul" | "menu" | "dir" => Some(List { next: 1 }),
             _ => None,
         };
         let is_list = list.is_some();
@@ -600,6 +615,26 @@ impl Builder<'_> {
         };
         self.boxes[new.0].colspan = span("colspan").unwrap_or(1).clamp(1, 1000);
         self.boxes[new.0].rowspan = span("rowspan").unwrap_or(1).min(65534);
+    }
+
+    /// Whether element `id` is, or holds, a link or form control.
+    fn holds_controls(&self, id: NodeId) -> bool {
+        let document = self.document;
+        let mut stack = vec![id];
+        while let Some(node) = stack.pop() {
+            if let Some(element) = document.node(node).as_element() {
+                let control = match element.name() {
+                    "a" => element.attribute("href").is_some(),
+                    "button" | "input" | "select" | "textarea" => true,
+                    _ => false,
+                };
+                if control && element.is_html() {
+                    return true;
+                }
+            }
+            stack.extend(document.node(node).children());
+        }
+        false
     }
 
     /// Fills in the children of box `new`, made for `element`.

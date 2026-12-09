@@ -497,6 +497,7 @@ fn parse_value(input: &mut Parser) -> Result<Value, Error> {
             match input.parse_nested_block(parse_sum)? {
                 Calc::Number(value) => Value::Number(value),
                 Calc::Length(value) => Value::Length(value),
+                Calc::Percent(_) => return Err(input.new_error_for_next_token()),
             }
         }
         _ => return Err(input.new_error_for_next_token()),
@@ -524,15 +525,19 @@ pub(crate) fn length_in_pixels(value: f32, unit: &str) -> Option<f32> {
     Some(value * pixels_per_unit)
 }
 
-/// A value inside `calc()`: a number or a length.
-#[derive(Debug, Clone, Copy)]
-enum Calc {
+/// A value inside `calc()`: a number, a length in pixels or a percentage.
+/// (Lengths and percentages can't be added together yet: that needs both
+/// kept apart until layout knows what the percentage is of.)
+#[derive(Debug, Clone, Copy, PartialEq)]
+pub(crate) enum Calc {
     Number(f32),
     Length(f32),
+    Percent(f32),
 }
 
-/// Parses `a + b - c ...` inside `calc()`.
-fn parse_sum(input: &mut Parser) -> Result<Calc, Error> {
+/// Parses `a + b - c ...` inside `calc()`: the contents of the brackets.
+/// See https://www.w3.org/TR/css-values-4/#calc-func
+pub(crate) fn parse_sum(input: &mut Parser) -> Result<Calc, Error> {
     let mut total = parse_product(input)?;
     while let Ok(sign) = input.try_parse(|input| match input.next()? {
         Token::Delim('+') => Ok(1.0),
@@ -543,6 +548,7 @@ fn parse_sum(input: &mut Parser) -> Result<Calc, Error> {
         total = match (total, term) {
             (Calc::Number(a), Calc::Number(b)) => Calc::Number(a + sign * b),
             (Calc::Length(a), Calc::Length(b)) => Calc::Length(a + sign * b),
+            (Calc::Percent(a), Calc::Percent(b)) => Calc::Percent(a + sign * b),
             // A number and a length cannot be added.
             _ => return Err(input.new_error_for_next_token()),
         };
@@ -565,8 +571,11 @@ fn parse_product(input: &mut Parser) -> Result<Calc, Error> {
             (Calc::Length(a), Calc::Number(b), true) | (Calc::Number(b), Calc::Length(a), true) => {
                 Calc::Length(a * b)
             }
+            (Calc::Percent(a), Calc::Number(b), true)
+            | (Calc::Number(b), Calc::Percent(a), true) => Calc::Percent(a * b),
             (Calc::Number(a), Calc::Number(b), false) if b != 0.0 => Calc::Number(a / b),
             (Calc::Length(a), Calc::Number(b), false) if b != 0.0 => Calc::Length(a / b),
+            (Calc::Percent(a), Calc::Number(b), false) if b != 0.0 => Calc::Percent(a / b),
             // Lengths cannot be multiplied together, or divide; nothing can
             // be divided by zero.
             _ => return Err(input.new_error_for_next_token()),
@@ -579,6 +588,7 @@ fn parse_product(input: &mut Parser) -> Result<Calc, Error> {
 fn parse_calc_value(input: &mut Parser) -> Result<Calc, Error> {
     match input.next()?.clone() {
         Token::Number { value, .. } => Ok(Calc::Number(value)),
+        Token::Percentage { unit_value, .. } => Ok(Calc::Percent(unit_value * 100.0)),
         Token::Dimension { value, unit, .. } => {
             match length_in_pixels(value, &unit.to_ascii_lowercase()) {
                 Some(pixels) => Ok(Calc::Length(pixels)),

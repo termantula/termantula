@@ -106,8 +106,34 @@ fn list_items_get_markers() {
          \x20   anonymous block\n\
          \x20     text \"b\"\n\
          \x20   block <ul>\n\
-         \x20     block <li> marker \"* \"\n\
+         \x20     block <li> marker \"o \"\n\
          \x20       text \"c\"\n"
+    );
+}
+
+#[test]
+fn list_style_types_change_the_markers() {
+    let html = "<style>.n { list-style: none } .r { list-style: upper-roman inside }</style>\
+                <ul class=n><li>a</ul><ol type=a><li>b<li value=5>c<li>d</ol>\
+                <ol class=r start=3><li>e</ol><ul><li>f<ul><li>g<ul><li>h</ul></ul></ul>";
+    let markers: Vec<String> = boxes(html)
+        .lines()
+        .filter_map(|line| {
+            line.split_once("marker ")
+                .map(|(_, marker)| marker.to_string())
+        })
+        .collect();
+    assert_eq!(
+        markers,
+        [
+            "\"a. \"",
+            "\"e. \"",
+            "\"f. \"",
+            "\"III. \"",
+            "\"* \"",
+            "\"o \"",
+            "\"+ \""
+        ]
     );
 }
 

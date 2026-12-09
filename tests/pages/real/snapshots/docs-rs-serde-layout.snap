@@ -171,50 +171,50 @@ block <html> at 0,0 size 640x2080.80
                 line at y 2024.80: "      Derive macro available if serde is built with features = [\"derive\"]."
       block <a> link 7 "#main-content" at 0,-2080.80 size 216x32
         line at y -2072.80: "  [7]Skip to main content"
-      block <nav> at -1000,32 size 640x366
-        block <div> at -968,46 size 576x32
-          block <h2> at -976,46 size 592x32
-            block <a> link 9 "../serde/index.html" at -976,46 size 592x16
-              line at y 46: "[9]serde"
-            block <span> at -976,62 size 592x16
-              line at y 62: "1.0.229"
-        block <div> at -1000,94 size 640x304
-          block <ul> at -976,94 size 616x24
-            block <li> marker "* " at -976,94 size 616x24
-              block <a#all-types> link 10 "all.html" at -976,94 size 612x24
-                line at y 98: "* [10]All Items"
-          block <section#rustdoc-toc> at -976,150 size 616x248
-            block <h3> at -976,150 size 616x24
-              block <a> link 11 "#" at -976,150 size 612x24
-                line at y 154: "[11]Sections"
-            block <ul> at -976,174 size 616x72
-              block <li> marker "* " at -976,174 size 616x72
-                block <a> link 12 "#serde" at -976,174 size 612x24
-                  line at y 178: "* [12]Serde"
-                block <ul> at -976,198 size 616x48
-                  block <li> marker "* " at -976,198 size 616x24
-                    block <a> link 13 "#design" at -976,198 size 612x24
-                      line at y 202: "* [13]Design"
-                  block <li> marker "* " at -976,222 size 616x24
-                    block <a> link 14 "#data-formats" at -976,222 size 612x24
-                      line at y 226: "* [14]Data formats"
-            block <h3> at -976,278 size 616x24
-              block <a> link 15 "#modules" at -976,278 size 612x24
-                line at y 282: "[15]Crate Items"
-            block <ul> at -976,302 size 616x96
-              block <li> marker "* " at -976,302 size 616x24
-                block <a> link 16 "#modules" at -976,302 size 612x24
-                  line at y 306: "* [16]Modules"
-              block <li> marker "* " at -976,326 size 616x24
-                block <a> link 17 "#macros" at -976,326 size 612x24
-                  line at y 330: "* [17]Macros"
-              block <li> marker "* " at -976,350 size 616x24
-                block <a> link 18 "#traits" at -976,350 size 612x24
-                  line at y 354: "* [18]Traits"
-              block <li> marker "* " at -976,374 size 616x24
-                block <a> link 19 "#derives" at -976,374 size 612x24
-                  line at y 378: "* [19]Derive Macros"
-          block <div#rustdoc-modnav> at -976,430 size 616x0
+      block <nav> at -1000,32 size 640x372.88
+        block <div> at -968,46 size 576x38.88
+          block <h2> at -976,46 size 592x38.88
+            block <a> link 9 "../serde/index.html" at -1003.20,46 size 639.20x22.88
+              line at y 49.44: "[9]serde"
+            block <span> at -976,68.88 size 592x16
+              line at y 68.88: "1.0.229"
+        block <div> at -1000,100.88 size 640x304
+          block <ul> at -976,100.88 size 616x24
+            block <li> at -976,100.88 size 616x24
+              block <a#all-types> link 10 "all.html" at -1004,100.88 size 640x24
+                line at y 104.88: "[10]All Items"
+          block <section#rustdoc-toc> at -976,156.88 size 616x248
+            block <h3> at -976,156.88 size 616x24
+              block <a> link 11 "#" at -1004,156.88 size 640x24
+                line at y 160.88: "[11]Sections"
+            block <ul> at -976,180.88 size 616x72
+              block <li> at -976,180.88 size 616x72
+                block <a> link 12 "#serde" at -1004,180.88 size 640x24
+                  line at y 184.88: "[12]Serde"
+                block <ul> at -976,204.88 size 616x48
+                  block <li> at -976,204.88 size 616x24
+                    block <a> link 13 "#design" at -1004,204.88 size 640x24
+                      line at y 208.88: "[13]Design"
+                  block <li> at -976,228.88 size 616x24
+                    block <a> link 14 "#data-formats" at -1004,228.88 size 640x24
+                      line at y 232.88: "[14]Data formats"
+            block <h3> at -976,284.88 size 616x24
+              block <a> link 15 "#modules" at -1004,284.88 size 640x24
+                line at y 288.88: "[15]Crate Items"
+            block <ul> at -976,308.88 size 616x96
+              block <li> at -976,308.88 size 616x24
+                block <a> link 16 "#modules" at -1004,308.88 size 640x24
+                  line at y 312.88: "[16]Modules"
+              block <li> at -976,332.88 size 616x24
+                block <a> link 17 "#macros" at -1004,332.88 size 640x24
+                  line at y 336.88: "[17]Macros"
+              block <li> at -976,356.88 size 616x24
+                block <a> link 18 "#traits" at -1004,356.88 size 640x24
+                  line at y 360.88: "[18]Traits"
+              block <li> at -976,380.88 size 616x24
+                block <a> link 19 "#derives" at -1004,380.88 size 640x24
+                  line at y 384.88: "[19]Derive Macros"
+          block <div#rustdoc-modnav> at -976,436.88 size 616x0
     block <div> at 0,0 size 640x86.40
       block <div> at 0,0 size 640x86.40
         block <div> at 0,0 size 640x86.40

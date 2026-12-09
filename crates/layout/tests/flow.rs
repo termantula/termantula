@@ -441,7 +441,7 @@ fn list_markers_hang_before_the_first_line() {
     // A nested list's first item shares a line with its parent's marker.
     assert_eq!(
         lines("<ul><li><ul><li>inner</li></ul></li></ul>"),
-        [(16.0, "   *    * inner".to_string())]
+        [(16.0, "   *    o inner".to_string())]
     );
 }
 
@@ -751,4 +751,16 @@ fn centred_tables_and_cell_alignment() {
             "                                           x"
         ]
     );
+}
+
+#[test]
+fn visually_hidden_links_are_left_out_but_hidden_text_is_kept() {
+    let html = "<style>.sr { position: absolute; width: 1px; height: 1px; overflow: hidden; \
+                clip: rect(0 0 0 0) } .h { position: absolute; height: 1px; overflow: hidden }</style>\
+                <a class=sr href=#main>Skip to content</a>\
+                <ul class=h><li><a href=/help>Accessibility help</a></ul>\
+                <p><a href=/><svg></svg><span class=sr>Home</span></a> 1<span class=sr>+</span>1/2</p>";
+    // The skip links go, as in browsers. Hidden text stays: a link's label
+    // (here for an icon we can't draw), and Wikipedia's `+` in fractions.
+    assert_eq!(lines(html), [(16.0, "[1]Home 1+1/2".to_string())]);
 }

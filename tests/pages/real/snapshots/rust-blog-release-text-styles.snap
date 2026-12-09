@@ -695,10 +695,9 @@ input_file: tests/pages/real/rust-blog-release.html
 517:62 "                   "  on #000000
 518:1 "                                                                                "  on #000000
 519:1 "                                                                                "  on #000000
-520:1 "* "  #cccccc on #000000
+520:1 "  "  on #000000
 520:3 "[104]Documentation"  #ffc832 on #000000
-520:21 "      "  on #000000
-520:27 "* "  #cccccc on #000000
+520:21 "        "  on #000000
 520:29 "[106]Code of Conduct"  #ffc832 on #000000
 520:49 "       "  on #000000
 520:56 "[111]Mastodon"  #ffc832 on #000000
@@ -706,10 +705,9 @@ input_file: tests/pages/real/rust-blog-release.html
 521:1 "                                                       "  on #000000
 521:56 "[112]Bluesky"  #ffc832 on #000000
 521:68 "             "  on #000000
-522:1 "* "  #cccccc on #000000
+522:1 "  "  on #000000
 522:3 "[105]Contact the Rust"  #ffc832 on #000000
-522:24 "   "  on #000000
-522:27 "* "  #cccccc on #000000
+522:24 "     "  on #000000
 522:29 "[107]Licenses"  #ffc832 on #000000
 522:42 "              "  on #000000
 522:56 "[113]YouTube"  #ffc832 on #000000
@@ -719,8 +717,7 @@ input_file: tests/pages/real/rust-blog-release.html
 523:7 "                                                 "  on #000000
 523:56 "[114]Discord[115]GitHub"  #ffc832 on #000000
 523:79 "  "  on #000000
-524:1 "                          "  on #000000
-524:27 "* "  #cccccc on #000000
+524:1 "                            "  on #000000
 524:29 "[108]Logo Policy and"  #ffc832 on #000000
 524:49 "                                "  on #000000
 525:1 "                            "  on #000000
@@ -729,22 +726,18 @@ input_file: tests/pages/real/rust-blog-release.html
 526:1 "                                                       "  on #000000
 526:56 "RSS"  #cccccc on #000000 bold
 526:59 "                      "  on #000000
-527:1 "                          "  on #000000
-527:27 "* "  #cccccc on #000000
+527:1 "                            "  on #000000
 527:29 "[109]Security"  #ffc832 on #000000
 527:42 "                                       "  on #000000
 528:1 "                            "  on #000000
 528:29 "Disclosures"  #ffc832 on #000000
-528:40 "              "  on #000000
-528:54 "* "  #cccccc on #000000
+528:40 "                "  on #000000
 528:56 "[116]Main Blog"  #ffc832 on #000000
 528:70 "           "  on #000000
 529:1 "                                                                                "  on #000000
-530:1 "                          "  on #000000
-530:27 "* "  #cccccc on #000000
+530:1 "                            "  on #000000
 530:29 "[110]All Policies"  #ffc832 on #000000
-530:46 "        "  on #000000
-530:54 "* "  #cccccc on #000000
+530:46 "          "  on #000000
 530:56 "[117]\"Inside Rust\" Blog"  #ffc832 on #000000
 530:79 "  "  on #000000
 531:1 "                                                                                "  on #000000

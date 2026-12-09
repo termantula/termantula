@@ -57,6 +57,8 @@ pub enum Value {
     TextAlign(TextAlign),
     /// `caption-side`.
     CaptionSide(CaptionSide),
+    /// `list-style-type`.
+    ListStyleType(ListStyleType),
     /// `visibility`.
     Visibility(Visibility),
     /// `position`.
@@ -148,6 +150,9 @@ pub enum Property {
     TextAlign,
     /// `caption-side`.
     CaptionSide,
+    /// `list-style-type`, and the `list-style` shorthand, of which only the
+    /// type is used.
+    ListStyleType,
     /// `visibility`.
     Visibility,
     /// `position`.
@@ -562,6 +567,123 @@ impl CaptionSide {
     }
 }
 
+/// Values of `list-style-type`: the marker before a list item.
+/// See https://www.w3.org/TR/css-lists-3/#text-markers and
+/// https://www.w3.org/TR/css-counter-styles-3/#predefined-counters
+#[derive(Debug, Clone, Copy, PartialEq, Eq)]
+pub enum ListStyleType {
+    /// `none`: no marker.
+    None,
+    /// `disc`, a filled circle, shown as `*`.
+    Disc,
+    /// `circle`, an empty one, shown as `o`.
+    Circle,
+    /// `square`, shown as `+`.
+    Square,
+    /// `decimal`: 1, 2, 3. Also used for the counter styles we don't know,
+    /// as the spec says.
+    Decimal,
+    /// `decimal-leading-zero`: 01, 02, 03.
+    DecimalLeadingZero,
+    /// `lower-alpha` or `lower-latin`: a, b, c.
+    LowerAlpha,
+    /// `upper-alpha` or `upper-latin`: A, B, C.
+    UpperAlpha,
+    /// `lower-roman`: i, ii, iii.
+    LowerRoman,
+    /// `upper-roman`: I, II, III.
+    UpperRoman,
+}
+
+impl ListStyleType {
+    /// The value as written in CSS, such as `square`.
+    pub fn as_css(self) -> &'static str {
+        match self {
+            ListStyleType::None => "none",
+            ListStyleType::Disc => "disc",
+            ListStyleType::Circle => "circle",
+            ListStyleType::Square => "square",
+            ListStyleType::Decimal => "decimal",
+            ListStyleType::DecimalLeadingZero => "decimal-leading-zero",
+            ListStyleType::LowerAlpha => "lower-alpha",
+            ListStyleType::UpperAlpha => "upper-alpha",
+            ListStyleType::LowerRoman => "lower-roman",
+            ListStyleType::UpperRoman => "upper-roman",
+        }
+    }
+
+    /// The marker for the item numbered `number` (counted from 1), with
+    /// the space after it, such as `* ` or `3. `; `None` for no marker.
+    pub fn marker(self, number: i64) -> Option<String> {
+        let numbered = |text: String| Some(format!("{text}. "));
+        match self {
+            ListStyleType::None => None,
+            ListStyleType::Disc => Some("* ".to_string()),
+            ListStyleType::Circle => Some("o ".to_string()),
+            ListStyleType::Square => Some("+ ".to_string()),
+            ListStyleType::Decimal => numbered(number.to_string()),
+            ListStyleType::DecimalLeadingZero if (0..10).contains(&number) => {
+                numbered(format!("0{number}"))
+            }
+            ListStyleType::DecimalLeadingZero => numbered(number.to_string()),
+            ListStyleType::LowerAlpha => numbered(alphabetic(number)),
+            ListStyleType::UpperAlpha => numbered(alphabetic(number).to_uppercase()),
+            ListStyleType::LowerRoman => numbered(roman(number)),
+            ListStyleType::UpperRoman => numbered(roman(number).to_uppercase()),
+        }
+    }
+}
+
+/// `number` in letters: a to z, then aa, ab... Numbers below 1 have no
+/// letters, so they are written in digits, as the spec's fallback says.
+/// See https://www.w3.org/TR/css-counter-styles-3/#alphabetic-system
+fn alphabetic(number: i64) -> String {
+    if number < 1 {
+        return number.to_string();
+    }
+    let mut letters = Vec::new();
+    let mut rest = number;
+    while rest > 0 {
+        rest -= 1;
+        letters.push(char::from(b'a' + (rest % 26) as u8));
+        rest /= 26;
+    }
+    letters.iter().rev().collect()
+}
+
+/// `number` in lower-case roman numerals, from 1 to 3999; others in
+/// digits, as the spec's fallback says.
+/// See https://www.w3.org/TR/css-counter-styles-3/#simple-numeric
+fn roman(number: i64) -> String {
+    if !(1..=3999).contains(&number) {
+        return number.to_string();
+    }
+    const NUMERALS: [(i64, &str); 13] = [
+        (1000, "m"),
+        (900, "cm"),
+        (500, "d"),
+        (400, "cd"),
+        (100, "c"),
+        (90, "xc"),
+        (50, "l"),
+        (40, "xl"),
+        (10, "x"),
+        (9, "ix"),
+        (5, "v"),
+        (4, "iv"),
+        (1, "i"),
+    ];
+    let mut text = String::new();
+    let mut rest = number;
+    for (value, numeral) in NUMERALS {
+        while rest >= value {
+            text.push_str(numeral);
+            rest -= value;
+        }
+    }
+    text
+}
+
 /// Values of `vertical-align`, as they affect table cells: where a cell's
 /// content goes in a row taller than it.
 /// See https://www.w3.org/TR/CSS2/tables.html#height-layout
@@ -773,6 +895,7 @@ pub(crate) fn property_for_name(name: &str) -> Option<Property> {
         "box-sizing" => Property::BoxSizing,
         "text-align" => Property::TextAlign,
         "caption-side" => Property::CaptionSide,
+        "list-style-type" | "list-style" => Property::ListStyleType,
         "visibility" => Property::Visibility,
         "position" => Property::Position,
         "opacity" => Property::Opacity,
@@ -821,6 +944,7 @@ pub(crate) fn parse_value(name: &str, input: &mut Parser) -> Result<Value, Error
         "font-style" => Value::FontStyle(parse_font_style(input)?),
         "text-decoration-line" => Value::TextDecorationLine(parse_decoration_line(input, false)?),
         "text-decoration" => Value::TextDecorationLine(parse_decoration_line(input, true)?),
+        "list-style" => Value::ListStyleType(parse_list_style(input)?),
         _ => match property {
             Property::Margin(side) => Value::Margin(side, parse_length_percentage_auto(input)?),
             Property::Margins => Value::Margins(parse_four(input, parse_length_percentage_auto)?),
@@ -833,6 +957,7 @@ pub(crate) fn parse_value(name: &str, input: &mut Parser) -> Result<Value, Error
             Property::BoxSizing => Value::BoxSizing(parse_box_sizing(input)?),
             Property::TextAlign => Value::TextAlign(parse_text_align(input)?),
             Property::CaptionSide => Value::CaptionSide(parse_caption_side(input)?),
+            Property::ListStyleType => Value::ListStyleType(parse_list_style_type(input)?),
             Property::Visibility => Value::Visibility(parse_visibility(input)?),
             Property::Position => Value::Position(parse_position(input)?),
             Property::Opacity => Value::Opacity(parse_opacity(input)?),
@@ -872,6 +997,14 @@ pub(crate) fn parse_length_percentage(input: &mut Parser) -> Result<LengthPercen
         Token::Percentage { unit_value, .. } => Ok(LengthPercentage::Percent(unit_value * 100.0)),
         // A unitless length is allowed only for zero.
         Token::Number { value: 0.0, .. } => Ok(LengthPercentage::Px(0.0)),
+        Token::Function(name) if name.eq_ignore_ascii_case("calc") => {
+            match input.parse_nested_block(crate::media::parse_sum)? {
+                crate::media::Calc::Length(px) => Ok(LengthPercentage::Px(px)),
+                crate::media::Calc::Percent(percent) => Ok(LengthPercentage::Percent(percent)),
+                // A number is not a length, even 0.
+                crate::media::Calc::Number(_) => Err(input.new_error_for_next_token()),
+            }
+        }
         _ => Err(input.new_error_for_next_token()),
     }
 }
@@ -1115,6 +1248,75 @@ fn parse_caption_side(input: &mut Parser) -> Result<CaptionSide, Error> {
         "top" | "block-start" => CaptionSide::Top,
         "bottom" | "block-end" => CaptionSide::Bottom,
         _ => return Err(input.new_error_for_next_token()),
+    })
+}
+
+/// Parses `list-style-type`: a keyword, or a string to use as the marker,
+/// which isn't supported (a bullet is used).
+fn parse_list_style_type(input: &mut Parser) -> Result<ListStyleType, Error> {
+    if input
+        .try_parse(|input| input.expect_string_cloned())
+        .is_ok()
+    {
+        return Ok(ListStyleType::Disc);
+    }
+    let ident = input.expect_ident_cloned()?;
+    Ok(list_style_type_named(&ident.to_ascii_lowercase()))
+}
+
+/// The `list-style-type` called `name` (in lower case). A counter style we
+/// don't know (from `@counter-style`, or another script's numbers) counts
+/// in digits, as the spec says.
+/// See https://www.w3.org/TR/css-counter-styles-3/#counter-style-name
+fn list_style_type_named(name: &str) -> ListStyleType {
+    match name {
+        "none" => ListStyleType::None,
+        "disc" => ListStyleType::Disc,
+        "circle" => ListStyleType::Circle,
+        "square" | "disclosure-open" | "disclosure-closed" => ListStyleType::Square,
+        "decimal-leading-zero" => ListStyleType::DecimalLeadingZero,
+        "lower-alpha" | "lower-latin" => ListStyleType::LowerAlpha,
+        "upper-alpha" | "upper-latin" => ListStyleType::UpperAlpha,
+        "lower-roman" => ListStyleType::LowerRoman,
+        "upper-roman" => ListStyleType::UpperRoman,
+        _ => ListStyleType::Decimal,
+    }
+}
+
+/// Parses the `list-style` shorthand, of which only the type is used:
+/// its position and image are skipped. A type left out is `disc`, but
+/// `none` with no type means no marker (`list-style: none` turns off the
+/// image and the type alike).
+/// See https://www.w3.org/TR/css-lists-3/#list-style-property
+fn parse_list_style(input: &mut Parser) -> Result<ListStyleType, Error> {
+    let mut kind = None;
+    let mut none = false;
+    while !input.is_exhausted() {
+        match input.next()?.clone() {
+            Token::Ident(ident) => match ident.to_ascii_lowercase().as_str() {
+                "none" => none = true,
+                "inside" | "outside" => {}
+                name if kind.is_none() => kind = Some(list_style_type_named(name)),
+                _ => return Err(input.new_error_for_next_token()),
+            },
+            // A string marker isn't supported: a bullet is used.
+            Token::QuotedString(_) => kind = Some(ListStyleType::Disc),
+            // `url(...)` or `image-set(...)`: an image, not drawn.
+            Token::UnquotedUrl(_) | Token::Function(_) => {
+                input
+                    .parse_nested_block(|input| {
+                        while input.next().is_ok() {}
+                        Ok::<(), Error>(())
+                    })
+                    .ok();
+            }
+            _ => return Err(input.new_error_for_next_token()),
+        }
+    }
+    Ok(match kind {
+        Some(kind) => kind,
+        None if none => ListStyleType::None,
+        None => ListStyleType::Disc,
     })
 }
 

@@ -49,12 +49,12 @@ html  display: block; color: #000000; background-color: #ffffff
       nav#mdbook-sidebar  display: block; color: #000000; background-color: #fafafa; box-sizing: border-box; position: fixed; inset: 0px auto 0px 0px
         mdbook-sidebar-scrollbox  display: block; color: #000000; padding: 10px 10px 10px 10px; position: absolute; overflow: visible auto; inset: 0px 0px 0px 0px
         noscript  display: none; color: #000000
-        div#mdbook-sidebar-resize-handle  display: none; color: #000000; inset: 0px auto 0px auto; align-items: center
+        div#mdbook-sidebar-resize-handle  display: none; color: #000000; inset: 0px -8px 0px auto; align-items: center
           div  display: flex; color: #747474; width: 100%; height: 16px; justify-content: start; align-items: center
       div#mdbook-page-wrapper  display: block; color: #000000; background-color: #ffffff; box-sizing: border-box
         div  display: block; color: #000000; padding: 0px 15px 0px 15px
-          div#mdbook-menu-bar-hover-placeholder  display: block; color: #000000; height: 50px; position: sticky; inset: 0px auto auto auto
-          div#mdbook-menu-bar  display: flex; color: #747474; background-color: #ffffff; position: sticky; inset: 0px auto auto auto; flex-wrap: wrap
+          div#mdbook-menu-bar-hover-placeholder  display: block; color: #000000; margin: auto -15px auto -15px; height: 50px; position: sticky; inset: 0px auto auto auto
+          div#mdbook-menu-bar  display: flex; color: #747474; background-color: #ffffff; margin: auto -15px auto -15px; position: sticky; inset: 0px auto auto auto; flex-wrap: wrap
             div  display: flex; color: #747474; margin: 0px 5px 0px 5px
               label#mdbook-sidebar-toggle  display: inline; color: #747474; padding: 0px 8px 0px 8px; position: relative
                 span  display: inline; color: #747474; padding: 0px 8px 0px 8px; position: relative
@@ -64,19 +64,19 @@ html  display: block; color: #000000; background-color: #ffffff
                 span  display: inline; color: #747474; padding: 0px 8px 0px 8px; position: relative
                   svg  display: inline; color: #747474; margin: 0px 0px -1.6px 0px; width: 16px; height: 16px
                     path  display: inline; color: #747474
-              ul#mdbook-theme-list  display: none; color: #000000; background-color: #fafafa; position: absolute; overflow: hidden hidden; inset: 50px auto auto 10px; border-top: 1px solid #cccccc; border-right: 1px solid #cccccc; border-bottom: 1px solid #cccccc; border-left: 1px solid #cccccc
-                li  display: list-item; color: #000000
-                  button#mdbook-theme-default_theme  display: none; white-space: nowrap; color: #000000; padding: 2px 20px 2px 20px; width: 100%
-                li  display: list-item; color: #000000
-                  button#mdbook-theme-light  display: none; white-space: nowrap; color: #000000; padding: 2px 20px 2px 20px; width: 100%
-                li  display: list-item; color: #000000
-                  button#mdbook-theme-rust  display: none; white-space: nowrap; color: #000000; padding: 2px 20px 2px 20px; width: 100%
-                li  display: list-item; color: #000000
-                  button#mdbook-theme-coal  display: none; white-space: nowrap; color: #000000; padding: 2px 20px 2px 20px; width: 100%
-                li  display: list-item; color: #000000
-                  button#mdbook-theme-navy  display: none; white-space: nowrap; color: #000000; padding: 2px 20px 2px 20px; width: 100%
-                li  display: list-item; color: #000000
-                  button#mdbook-theme-ayu  display: none; white-space: nowrap; color: #000000; padding: 2px 20px 2px 20px; width: 100%
+              ul#mdbook-theme-list  display: none; color: #000000; background-color: #fafafa; list-style-type: none; position: absolute; overflow: hidden hidden; inset: 50px auto auto 10px; border-top: 1px solid #cccccc; border-right: 1px solid #cccccc; border-bottom: 1px solid #cccccc; border-left: 1px solid #cccccc
+                li  display: list-item; color: #000000; list-style-type: none
+                  button#mdbook-theme-default_theme  display: none; white-space: nowrap; color: #000000; padding: 2px 20px 2px 20px; width: 100%; list-style-type: none
+                li  display: list-item; color: #000000; list-style-type: none
+                  button#mdbook-theme-light  display: none; white-space: nowrap; color: #000000; padding: 2px 20px 2px 20px; width: 100%; list-style-type: none
+                li  display: list-item; color: #000000; list-style-type: none
+                  button#mdbook-theme-rust  display: none; white-space: nowrap; color: #000000; padding: 2px 20px 2px 20px; width: 100%; list-style-type: none
+                li  display: list-item; color: #000000; list-style-type: none
+                  button#mdbook-theme-coal  display: none; white-space: nowrap; color: #000000; padding: 2px 20px 2px 20px; width: 100%; list-style-type: none
+                li  display: list-item; color: #000000; list-style-type: none
+                  button#mdbook-theme-navy  display: none; white-space: nowrap; color: #000000; padding: 2px 20px 2px 20px; width: 100%; list-style-type: none
+                li  display: list-item; color: #000000; list-style-type: none
+                  button#mdbook-theme-ayu  display: none; white-space: nowrap; color: #000000; padding: 2px 20px 2px 20px; width: 100%; list-style-type: none
               button#mdbook-search-toggle  display: none; color: #747474; padding: 0px 8px 0px 8px; position: relative
                 span  display: inline; color: #747474; padding: 0px 8px 0px 8px; position: relative
                   svg  display: inline; color: #747474; margin: 0px 0px -1.6px 0px; width: 16px; height: 16px
@@ -101,7 +101,7 @@ html  display: block; color: #000000; background-color: #ffffff
                       path  display: inline; color: #000000
             div#mdbook-searchresults-outer  display: none; color: #000000; max-width: 750px
               div#mdbook-searchresults-header  display: block; color: #666666; font-weight: 700
-              ul#mdbook-searchresults  display: block; color: #000000; margin: 16px 0px 16px 0px; padding: 0px 0px 0px 40px
+              ul#mdbook-searchresults  display: block; color: #000000; margin: 16px 0px 16px 0px; padding: 0px 0px 0px 40px; list-style-type: none
           script  display: none; color: #000000
           div#mdbook-content  display: block; color: #000000; padding: 0px 5px 50px 5px; overflow: visible auto
             main  display: block; color: #000000; max-width: 750px

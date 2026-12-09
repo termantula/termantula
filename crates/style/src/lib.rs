@@ -44,7 +44,7 @@ pub use selector::{
 pub use values::{
     BorderProperty, BorderStyle, BorderValue, BoxSizing, CaptionSide, Clear, Color, CssWideKeyword,
     Declaration, Display, Float, FontStyle, FontWeight, LengthPercentage, LengthPercentageAuto,
-    MEDIUM_BORDER, Overflow, Position, Property, Rgba, Side, TRANSPARENT, TextAlign,
+    ListStyleType, MEDIUM_BORDER, Overflow, Position, Property, Rgba, Side, TRANSPARENT, TextAlign,
     TextDecorationLine, Value, VerticalAlign, Visibility, WhiteSpace,
 };
 

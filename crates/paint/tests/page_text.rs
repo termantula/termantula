@@ -171,7 +171,7 @@ fn ordered_lists_are_numbered_from_start() {
 fn nested_lists_are_indented() {
     assert_eq!(
         text("<ul><li>Fruit<ul><li>Apple<li>Pear</ul></li><li>Veg</ul>"),
-        "   * Fruit\n        * Apple\n        * Pear\n   * Veg"
+        "   * Fruit\n        o Apple\n        o Pear\n   * Veg"
     );
 }
 

@@ -8,14 +8,14 @@ block <html> at 0,0 size 640x10354
     block <div#mdbook-body-container> at 0,0 size 640x10354
       block <div#mdbook-page-wrapper> at 0,0 size 640x10354
         block <div> at 0,0 size 640x10354
-          block <div#mdbook-menu-bar-hover-placeholder> at 15,0 size 610x0
-          block <div#mdbook-menu-bar> at 15,0 size 610x16
-            block <div> at 20,0 size 16x16
-              block <label#mdbook-sidebar-toggle> control at 20,0 size 16x0
-            block <h1> at 41,0 size 498x16
+          block <div#mdbook-menu-bar-hover-placeholder> at 0,0 size 640x0
+          block <div#mdbook-menu-bar> at 0,0 size 640x16
+            block <div> at 5,0 size 16x16
+              block <label#mdbook-sidebar-toggle> control at 5,0 size 16x0
+            block <h1> at 26,0 size 528x16
               line at y 0: "                     The Rust Programming Language"
-            block <div> at 554,0 size 56x16
-              line at y 0: "                                                                     [1] [2]"
+            block <div> at 569,0 size 56x16
+              line at y 0: "                                                                       [1] [2]"
           block <div#mdbook-content> at 15,32 size 610x10322
             block <main> at 20,32 size 600x10240
               block <h2#what-is-ownership> at 20,32 size 600x16

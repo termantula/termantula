@@ -32,7 +32,30 @@ fn lengths_and_percentages() {
         Some(Value::Margin(Side::Top, Px(-8.0))),
         "margins may be negative"
     );
-    for bad in ["12", "12zz", "red", "1px 2px", "calc(1px + 1em)", ""] {
+    // `calc()` that comes to a length, or to a percentage.
+    assert_eq!(
+        margin("calc(1px + 1em)"),
+        Some(Value::Margin(Side::Top, Px(17.0)))
+    );
+    assert_eq!(
+        margin("calc(20em * -1)"),
+        Some(Value::Margin(Side::Top, Px(-320.0)))
+    );
+    assert_eq!(
+        margin("calc((100% - 50%) / 2)"),
+        Some(Value::Margin(Side::Top, Percent(25.0)))
+    );
+    // Not yet: lengths and percentages together. A number is never a length.
+    for bad in [
+        "12",
+        "12zz",
+        "red",
+        "1px 2px",
+        "calc(100% - 1em)",
+        "calc(0)",
+        "calc(1px * 2px)",
+        "",
+    ] {
         assert_eq!(margin(bad), None, "{bad:?}");
     }
 }
