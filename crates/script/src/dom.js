@@ -500,6 +500,35 @@
         }
     };
 
+    // Whether two nodes are equal, by the DOM's definition: the same kind,
+    // name, attributes and text, with equal children in the same order.
+    // Walks both trees side by side, so deep trees can't overflow the
+    // stack.
+    const equalTrees = (first, second) => {
+        const pairs = [[first, second]];
+        while (pairs.length > 0) {
+            const [a, b] = pairs.pop();
+            if (a === b) continue;
+            const type = native.nodeType(a);
+            if (type !== native.nodeType(b)) return false;
+            if (type === 1) {
+                if (native.name(a) !== native.name(b)) return false;
+                const names = native.attributeNames(a);
+                if (names.length !== native.attributeNames(b).length) return false;
+                for (const name of names) {
+                    if (native.getAttribute(a, name) !== native.getAttribute(b, name)) return false;
+                }
+            } else if (type === 3 || type === 8) {
+                if (native.textContent(a) !== native.textContent(b)) return false;
+            }
+            const left = native.children(a);
+            const right = native.children(b);
+            if (left.length !== right.length) return false;
+            for (let i = 0; i < left.length; i++) pairs.push([left[i], right[i]]);
+        }
+        return true;
+    };
+
     class Node extends EventTarget {
         // Pages can't make nodes with `new`, except fragments.
         constructor() {
@@ -574,6 +603,12 @@
             }
             return wrap(native.cloneNode(this[ID], Boolean(deep)));
         }
+        // See https://dom.spec.whatwg.org/#concept-node-equals
+        isEqualNode(other) {
+            if (other === null || other === undefined) return false;
+            return equalTrees(this[ID], idOf(other));
+        }
+        isSameNode(other) { return other === this; }
         contains(other) {
             if (other === null || other === undefined) return false;
             for (let id = idOf(other); id !== null && id !== undefined; id = native.parent(id)) {

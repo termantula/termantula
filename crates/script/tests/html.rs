@@ -207,3 +207,32 @@ fn other_documents_can_be_made_to_parse_html_in() {
         ["9 5 true", "other page", "true false", "true true 2",]
     );
 }
+
+/// Next.js compares the head's elements with `isEqualNode` to keep the
+/// ones that haven't changed.
+#[test]
+fn nodes_are_equal_when_their_trees_match() {
+    assert_eq!(
+        console(
+            "<div id=a class=x title=t><b>one</b> two<!--c--></div>\
+             <div id=a title=t class=x><b>one</b> two<!--c--></div>\
+             <div id=a class=x title=t><b>one</b> two<!--d--></div>",
+            "const [a, b, c] = document.querySelectorAll('div');
+             console.log(a.isEqualNode(b), b.isEqualNode(a), a.isEqualNode(c));
+             console.log(a.isEqualNode(a.cloneNode(true)), a.isEqualNode(a.cloneNode(false)));
+             console.log(a.isEqualNode(null), a.isSameNode(a), a.isSameNode(b));
+             b.setAttribute('title', 'other');
+             console.log(a.isEqualNode(b));
+             console.log(a.firstChild.firstChild.isEqualNode(c.firstChild.firstChild));
+             console.log(a.firstChild.isEqualNode(document.createTextNode('one')));",
+        ),
+        [
+            "true true false",
+            "true false",
+            "false true false",
+            "false",
+            "true",
+            "false"
+        ]
+    );
+}

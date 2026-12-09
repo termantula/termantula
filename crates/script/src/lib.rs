@@ -67,6 +67,8 @@ const HISTORY_JS: &str = include_str!("history.js");
 
 /// `MutationObserver` (see observe.js).
 const OBSERVE_JS: &str = include_str!("observe.js");
+/// `IntersectionObserver`, an approximation until scripts see layout.
+const INTERSECT_JS: &str = include_str!("intersect.js");
 
 /// How many messages a page's console keeps; older ones are dropped.
 const MAX_MESSAGES: usize = 1000;
@@ -306,6 +308,8 @@ impl Scripts {
                 forms.call::<_, ()>((internals.clone(),))?;
                 let observers: Function = ctx.eval(OBSERVE_JS)?;
                 observers.call::<_, ()>((internals.clone(),))?;
+                let intersections: Function = ctx.eval(INTERSECT_JS)?;
+                intersections.call::<_, ()>((internals.clone(),))?;
                 let addresses: Function = ctx.eval(location::LOCATION_JS)?;
                 addresses.call::<_, ()>((internals.clone(),))?;
                 let history: Function = ctx.eval(HISTORY_JS)?;
