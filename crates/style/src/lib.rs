@@ -42,10 +42,10 @@ pub use selector::{
     AttributeOperator, AttributeSelector, Combinator, Compound, PseudoClass, Selector, Step,
 };
 pub use values::{
-    BorderProperty, BorderStyle, BorderValue, BoxSizing, CaptionSide, Clear, Color, CssWideKeyword,
-    Declaration, Display, Float, FontStyle, FontWeight, LengthPercentage, LengthPercentageAuto,
-    ListStyleType, MEDIUM_BORDER, Overflow, Position, Property, Rgba, Side, TRANSPARENT, TextAlign,
-    TextDecorationLine, Value, VerticalAlign, Visibility, WhiteSpace,
+    BorderProperty, BorderStyle, BorderValue, BoxSizing, CaptionSide, Clear, Color, ContentPart,
+    CssWideKeyword, Declaration, Display, Float, FontStyle, FontWeight, LengthPercentage,
+    LengthPercentageAuto, ListStyleType, MEDIUM_BORDER, Overflow, Position, Property, Rgba, Side,
+    TRANSPARENT, TextAlign, TextDecorationLine, Value, VerticalAlign, Visibility, WhiteSpace,
 };
 
 use cssparser::{

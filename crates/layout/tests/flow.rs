@@ -764,3 +764,45 @@ fn visually_hidden_links_are_left_out_but_hidden_text_is_kept() {
     // (here for an icon we can't draw), and Wikipedia's `+` in fractions.
     assert_eq!(lines(html), [(16.0, "[1]Home 1+1/2".to_string())]);
 }
+
+#[test]
+fn before_and_after_boxes_hold_their_content() {
+    let html = "<style>\
+        .cs li { display: inline } .cs li::after { content: ', ' }\
+        .cs li:last-child::after { content: none }\
+        .icon::before { content: '\\f101' } .t::before { content: attr(title) ': ' }\
+        .b::after { content: '(below)'; display: block }\
+        .abs::after { content: 'x'; position: absolute } .gone::before { content: 'x'; display: none }\
+        input::before { content: 'x' }\
+        </style>\
+        <ul class=cs style='padding: 0'><li>Alef</li><li>BETA</li><li>CLU</li></ul>\
+        <p><span class=icon></span>icon <span class=t title=Note>text</span> <q>quoted</q> \
+        <span class=abs>abs</span><span class=gone>gone</span></p>\
+        <div class=b>above</div>";
+    // An icon font's character, an absolutely positioned decoration and a
+    // replaced element's `::before` give nothing.
+    assert_eq!(
+        lines(html),
+        [
+            (16.0, "Alef, BETA, CLU".to_string()),
+            (48.0, "icon Note: text “quoted” absgone".to_string()),
+            (80.0, "above".to_string()),
+            (96.0, "(below)".to_string()),
+        ]
+    );
+}
+
+#[test]
+fn table_cells_are_as_narrow_as_lists_with_separators_allow() {
+    // As Wikipedia's infobox: its lists are separated by `::after` commas.
+    // Without them, the items would be one long word, too wide for the
+    // table, which would run off the page.
+    let html = "<style>.cs li { display: inline } .cs li::after { content: ', ' }</style>\
+        <table style='float: right; width: 160px'><tr><th>Influenced<td>\
+        <ul class=cs style='padding: 0; margin: 0'><li>Alef</li><li>BETA</li><li>CLU</li>\
+        <li>Haskell</li><li>Erlang</li></ul></table><p>text";
+    let (_, layout) = lay_out_at(html, 640.0);
+    for line in &layout.lines {
+        assert!(line.rect.x + line.rect.width <= 640.0, "{line:?}");
+    }
+}

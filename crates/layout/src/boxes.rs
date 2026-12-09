@@ -21,7 +21,10 @@ use dom::{Document, Element, NodeData, NodeId};
 /// thousands of elements could otherwise run out of stack. Chrome caps the
 /// depth of its tree at 512 too.
 const MAX_DEPTH: usize = 512;
-use style::{ComputedStyle, Display, Float, LengthPercentageAuto, Styles, Visibility, WhiteSpace};
+use style::{
+    ComputedStyle, ContentPart, Display, Float, LengthPercentageAuto, Styles, Visibility,
+    WhiteSpace,
+};
 
 use crate::flow::{CELL_WIDTH, LINE_HEIGHT};
 use crate::images::{ImageBox, Images, image_size};
@@ -645,11 +648,80 @@ impl Builder<'_> {
             self.add_control(new, id);
             children.push(self.text_in(new, "["));
         }
+        children.extend(self.pseudo_box(new, element, true));
         children.extend(self.children_boxes(id, element));
+        children.extend(self.pseudo_box(new, element, false));
         if button {
             children.push(self.text_in(new, "]"));
         }
         self.finish(new, children);
+    }
+
+    /// The box of the `::before` (`before`) or `::after` of `element`, whose
+    /// box is `parent`, if it has one: its `content` as text, in its style.
+    /// Characters from fonts' private areas (icon fonts draw pictures
+    /// there) are left out; one that is absolutely positioned is too, as
+    /// it is nearly always a decoration. Replaced elements such as images
+    /// and form fields have none, as in browsers.
+    /// See https://www.w3.org/TR/css-pseudo-4/#generated-content
+    fn pseudo_box(&mut self, parent: BoxId, element: &Element, before: bool) -> Option<BoxId> {
+        let parent_style = &self.boxes[parent.0].style;
+        let pseudo = if before {
+            parent_style.before.as_deref()
+        } else {
+            parent_style.after.as_deref()
+        }?;
+        if pseudo.visibility != Visibility::Visible
+            || pseudo.opacity == 0.0
+            || pseudo.position.is_out_of_flow()
+            || !element.is_html()
+            || matches!(
+                element.name(),
+                "img"
+                    | "input"
+                    | "textarea"
+                    | "select"
+                    | "br"
+                    | "wbr"
+                    | "iframe"
+                    | "video"
+                    | "audio"
+                    | "canvas"
+                    | "embed"
+                    | "object"
+                    | "meter"
+                    | "progress"
+            )
+        {
+            return None;
+        }
+        let mut text = String::new();
+        for part in pseudo.content.as_deref().unwrap_or_default() {
+            match part {
+                ContentPart::Text(part) => text.push_str(part),
+                ContentPart::Attribute(name) => {
+                    text.push_str(element.attribute(name).unwrap_or(""))
+                }
+                ContentPart::OpenQuote => text.push('“'),
+                ContentPart::CloseQuote => text.push('”'),
+            }
+        }
+        text.retain(|ch| !is_private_use(ch));
+        if text.is_empty() {
+            return None;
+        }
+        let mut style = pseudo.clone();
+        style.before = None;
+        style.after = None;
+        let kind = if is_block_level(style.display) {
+            BoxKind::Block
+        } else {
+            BoxKind::Inline
+        };
+        let text = self.generated(&text, style.clone());
+        let new = self.new_box(kind, None, style);
+        self.finish(new, vec![text]);
+        Some(new)
     }
 
     /// A box of generated `text`, in the style of box `parent`.
@@ -966,6 +1038,12 @@ fn not_rendered_yet(name: &str) -> bool {
 
 /// Whether a `display` value makes a block-level box: one that starts on a
 /// new line, and ends the line after it.
+/// Whether `ch` is in one of Unicode's private use areas, where icon fonts
+/// put their pictures.
+fn is_private_use(ch: char) -> bool {
+    matches!(ch, '\u{E000}'..='\u{F8FF}' | '\u{F0000}'..='\u{FFFFD}' | '\u{100000}'..='\u{10FFFD}')
+}
+
 pub(crate) fn is_block_level(display: Display) -> bool {
     matches!(
         display,

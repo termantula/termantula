@@ -116,7 +116,8 @@ block <html> at 0,0 size 640x2080.80
                     line at y 1378.40: "        and editing. (deserialization only)"
                   block <li> marker "* " at 63,1400.80 size 562x16
                     line at y 1400.80: "      * [47]CSV, Comma-separated values is a tabular text file format."
-              block <summary> at 15,133 size 0x0
+              block <summary> at 15,133 size 64x16
+                line at y 133: "  Collapse"
             block <h2#modules> at 15,1441.80 size 610x28
               line at y 1444.80: "  Modules"
             block <dl> at 15,1484.80 size 610x64
@@ -221,24 +222,24 @@ block <html> at 0,0 size 640x2080.80
           block <form#nav-search-form> at 0,0 size 640x86.40
             block <a> link 1 "/" at 0,0 size 44x86.40
               line at y 6.40: " [1]"
-            block <ul> at 44,0 size 48x86.40
-              block <li> at 44,0 size 48x28.80
-                block <a> link 2 "/crate/serde/latest" at 44,0 size 48x28.80
-                  line at y 6.40: "       [2]"
-              block <li> at 44,28.80 size 48x28.80
-                block <a> link 3 "#" at 44,28.80 size 48x28.80
-                  line at y 35.20: "       [3]"
-              block <li> at 44,57.60 size 48x28.80
-                block <a> link 4 "/crate/serde/latest/features" at 44,57.60 size 48x28.80
+            block <ul> at 44,0 size 64x86.40
+              block <li> at 44,0 size 64x28.80
+                block <a> link 2 "/crate/serde/latest" at 44,0 size 64x28.80
+                  line at y 6.40: "       [2] ▼"
+              block <li> at 44,28.80 size 64x28.80
+                block <a> link 3 "#" at 44,28.80 size 64x28.80
+                  line at y 35.20: "       [3] ▼"
+              block <li> at 44,57.60 size 64x28.80
+                block <a> link 4 "/crate/serde/latest/features" at 44,57.60 size 64x28.80
                   line at y 64: "       [4]"
-            block <div> at 92,0 size 188x86.40
-            block <ul> at 280,0 size 104x86.40
-              block <li> at 280,0 size 104x28.80
-                block <a> link 5 "#" at 280,0 size 104x28.80
-                  line at y 6.40: "                                    [5]docs.rs"
-            block <ul> at 384,0 size 80x86.40
-              block <li> at 384,0 size 80x28.80
-                block <a> link 6 "#" at 384,0 size 80x28.80
-                  line at y 6.40: "                                                 [6]Rust"
+            block <div> at 108,0 size 156x86.40
+            block <ul> at 264,0 size 112x86.40
+              block <li> at 264,0 size 112x28.80
+                block <a> link 5 "#" at 264,0 size 112x28.80
+                  line at y 6.40: "                                  [5]docs.rs▼"
+            block <ul> at 376,0 size 88x86.40
+              block <li> at 376,0 size 88x28.80
+                block <a> link 6 "#" at 376,0 size 88x28.80
+                  line at y 6.40: "                                                [6]Rust▼"
             block <div#search-input-nav> at 464,0 size 176x86.40
               line at y 0: "                                                          [Find crate          ]"

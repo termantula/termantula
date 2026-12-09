@@ -3,15 +3,15 @@ source: tests/pages.rs
 expression: text
 input_file: tests/pages/real/docs-rs-serde.html
 ---
- [1]   [2]                          [5]docs.rs   [6]Rust  [Find crate          ]
+ [1]   [2] ▼                      [5]docs.rs▼   [6]Rust▼  [Find crate          ]
 
-       [3]                       [8]Crate serde
+       [3] ▼                     [8]Crate serde
 
        [4]
   Crate serde
   [20]Source
 
-
+  Collapse
      Serde
 
      Serde is a framework for serializing and deserializing Rust data

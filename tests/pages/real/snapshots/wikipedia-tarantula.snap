@@ -718,45 +718,45 @@ input_file: tests/pages/real/wikipedia-tarantula.html
    the following [351]cladogram.[352][34] The dual placing of Ischnocolinae
    is highlighted.
 
-    Theraphosidae ┌────┌──────[353]Ischnocolinae ([354]Catamiri sp.)
-   ───────────────│    │
+    Theraphosidae             [353]Ischnocolinae ([354]Catamiri sp.)
+   ───────────────┌────┌──────
                   │    │
-                  │    ┌──────[355]Eumenophorinae
+                  │    │      [355]Eumenophorinae
+                  │    └──────
                   │
-                  │
-                  ┌────┌────┌─────────[356]Thrigmopoeinae
+                  │                   [356]Thrigmopoeinae
+                  └────┌────┌─────────
                        │    │
-                       │    │
-                       │    ┌─────────[357]Selenocosmiinae
+                       │    │         [357]Selenocosmiinae
+                       │    └─────────
                        │
-                       │
-                       ┌────┌────┌───────┌───────[358]Poecilotheriinae
+                       │                         [358]Poecilotheriinae
+                       └────┌────┌───────┌───────
                             │    │       │
-                            │    │       │
-                            │    │       ┌───────[359]Ornithoctoninae
+                            │    │       │       [359]Ornithoctoninae
+                            │    │       └───────
                             │    │
-                            │    │
-                            │    ┌───────┌───────[360]Stromatopelminae
+                            │    │               [360]Stromatopelminae
+                            │    └───────┌───────
                             │            │
-                            │            │
-                            │            ┌───────[361]Harpactirinae
+                            │            │       [361]Harpactirinae
+                            │            └───────
                             │
-                            │
-                            ┌────┌────────────────────[362]Ischnocolinae ([363]Trichopelma
-                                 │                    laselva)
+                            │                         [362]Ischnocolinae ([363]Trichopelma
+                            └────┌────────────────────laselva)
                                  │
                                  │
-                                 │ "bombardier clade" ┌────┌────[364]Aviculariinae
-                                 └────────────────────│    │
+                                 │ "bombardier clade"           [364]Aviculariinae
+                                 └────────────────────┌────┌────
                                                       │    │
-                                                      │    ┌────┌────[365]Schismatothelinae
+                                                      │    │         [365]Schismatothelinae
+                                                      │    └────┌────
                                                       │         │
-                                                      │         │
-                                                      │         ┌────[366]Psalmopoeinae
+                                                      │         │    [366]Psalmopoeinae
+                                                      │         └────
                                                       │
-                                                      │
-                                                      ┌────[367]Theraphosinae
-
+                                                      │    [367]Theraphosinae
+                                                      └────
 
 
    All the species that possess [368]urticating hairs and have been seen to
@@ -1055,137 +1055,138 @@ input_file: tests/pages/real/wikipedia-tarantula.html
 
    References
 
-      1. [607] [608] [609]"Family Theraphosidae Thorell, 1869". World Spider
-         Catalog. [610]doi:[611]10.24436/2. Retrieved 22 January 2026.
-      2. [612] Shultz, Stanley; Shultz, Marguerite (2009). The Tarantula
+      1. ^ [607] [608] [609]"Family Theraphosidae Thorell, 1869". World
+         Spider Catalog. [610]doi:[611]10.24436/2. Retrieved 22 January
+         2026.
+      2. [612]^ Shultz, Stanley; Shultz, Marguerite (2009). The Tarantula
          Keeper's Guide. Hauppauge, New York: Barron's. p. 28.
          [613]ISBN [614]978-0-7641-3885-0.
-      3. [615] [616]"Families", World Spider Catalog, Natural History Museum
-         Bern, retrieved 23 January 2026
-      4. [617] [618] Blaikie, Andrew J; John Ellis; Roshini Sanders;
+      3. [615]^ [616]"Families", World Spider Catalog, Natural History
+         Museum Bern, retrieved 23 January 2026
+      4. ^ [617] [618] Blaikie, Andrew J; John Ellis; Roshini Sanders;
          Caroline J. MacEwen (24 May 1997). [619]"Eye disease associated
          with handling pet tarantulas: three case reports". [620]BMJ. 314
          (7093): 1524–5. [621]doi:[622]10.1136/bmj.314.7093.1524.
          [623]PMC [624]2126783. [625]PMID [626]9183200.
-      5. [627] Pomeroy, R. (4 February 2014). Pub. Real Clear Science,
+      5. [627]^ Pomeroy, R. (4 February 2014). Pub. Real Clear Science,
          "Spiders, and Their Amazing Hydraulic Legs and Genitalia".
          Retrieved 13 October 2019, from
          [628]https://www.realclearscience.com/blog/2013/02/spiders-their-am
          azing-hydraulic-legs-and-genitals.html.
-      6. [629] Jovan, Dennis, Kj, & Kenneth. (1 May 2019). Theraphosa
+      6. [629]^ Jovan, Dennis, Kj, & Kenneth. (1 May 2019). Theraphosa
          blondi. Retrieved 13 October 2019, from
          [630]https://www.theraphosidae.be/en/theraphosa-blondi/
          [631]Archived 18 May 2021 at the [632]Wayback Machine.
-      7. [633] [634] Lewis, Tanya (17 October 2014). [635]"Goliath
+      7. ^ [633] [634] Lewis, Tanya (17 October 2014). [635]"Goliath
          Encounter: Puppy-Sized Spider Surprises Scientist in Rainforest".
          LiveScience.com. Live Science. [636]Archived from the original on 4
          December 2014. Retrieved 29 November 2014.
-      8. [637] [638] [639]"Tarantula vs Other Spiders – 7 Key Differences –
-         Fauna Facts". Retrieved 15 July 2022.
-      9. [640] [641] Fabre, Jean-Henri; Translated by Alexander Teixeira de
-         Mattos (1916) [642]The Life of the spider, Dodd, Mead, New York.
+      8. ^ [637] [638] [639]"Tarantula vs Other Spiders – 7 Key Differences
+         – Fauna Facts". Retrieved 15 July 2022.
+      9. ^ [640] [641] Fabre, Jean-Henri; Translated by Alexander Teixeira
+         de Mattos (1916) [642]The Life of the spider, Dodd, Mead, New York.
 
-     10. [643] [644]"Taranto". lifeinitaly. [645]Archived from the original
+     10. [643]^ [644]"Taranto". lifeinitaly. [645]Archived from the original
          on 4 September 2015. Retrieved 29 August 2015.
-     11. [646] [647] [648] [649] [650] Estrada-Alvarez, Julio C. & Cameron,
-         H.D. (2012). [651]"Etymological origins of the generic names of
-         Mexican tarantulas (Araneae:Theraphosidae)". Revista Ibérica de
-         Aracnología (21): 153–160. Retrieved 10 October 2019.
-     12. [652] Koch, C.L. (1850). [653]Übersicht des Arachnidensystems, Heft
-         5 (in German). Nürnberg: J.L. Lotzbeck. p. 73.
+     11. ^ [646] [647] [648] [649] [650] Estrada-Alvarez, Julio C. &
+         Cameron, H.D. (2012). [651]"Etymological origins of the generic
+         names of Mexican tarantulas (Araneae:Theraphosidae)". Revista
+         Ibérica de Aracnología (21): 153–160. Retrieved 10 October 2019.
+     12. [652]^ Koch, C.L. (1850). [653]Übersicht des Arachnidensystems,
+         Heft 5 (in German). Nürnberg: J.L. Lotzbeck. p. 73.
          [654]doi:[655]10.5962/bhl.title.39561.
-     13. [656] Foelix, Rainer F. (1992). Biologie der Spinnen (in German).
+     13. [656]^ Foelix, Rainer F. (1992). Biologie der Spinnen (in German).
          Stuttgart: Georg Thieme. p. 17. [657]ISBN [658]3-13-575802-8.
-     14. [659] Schmerler, Johann Adam (1794). [660]Lateinisch-deutsches und
+     14. [659]^ Schmerler, Johann Adam (1794). [660]Lateinisch-deutsches und
          deutsch lateinisches Wörterbuch 3. Aufl, Volume 2 (in German and
          Latin). Erlangen: J.J. Palm. p. 2402. [661]OCLC [662]669374426.
          Retrieved 10 October 2019.
-     15. [663] Pocock, R.I. (1901). [664]"Some new and old genera of
+     15. [663]^ Pocock, R.I. (1901). [664]"Some new and old genera of
          S.-American Avicularidae". Annals and Magazine of Natural History.
          7th Series. 8 (48): 540–555.
          [665]doi:[666]10.1080/03745480109443359.
-     16. [667] Kovařík, F (2001), Chov sklípkanů (Keeping Tarantulas);
+     16. [667]^ Kovařík, F (2001), Chov sklípkanů (Keeping Tarantulas);
          Madagaskar, [668]Jihlava, p. 23
-     17. [669] Piper, R (2007) Extraordinary Animals: An Encyclopedia of
+     17. [669]^ Piper, R (2007) Extraordinary Animals: An Encyclopedia of
          Curious and Unusual Animals, [670]Greenwood Press,
          [671]ISBN [672]0313339228.
-     18. [673] [674]"Wild or Giant Centipedes versus Other Predators".
+     18. [673]^ [674]"Wild or Giant Centipedes versus Other Predators".
          howtogetridofhousecentipedes. [675]Archived from the original on 4
          March 2016. Retrieved 29 August 2015.
-     19. [676] Murton, Willow. [677]"Tarantula kebab anyone?". BBC Food
+     19. [676]^ Murton, Willow. [677]"Tarantula kebab anyone?". BBC Food
          Blog, with video from [678]Human Planet. BBC. [679]Archived from
          the original on 6 December 2011. Retrieved 7 December 2011.
 
-     20. [680] Cooke, J.A.L.; Roth, V.D.; Miller, F.H. (1972). "The
+     20. [680]^ Cooke, J.A.L.; Roth, V.D.; Miller, F.H. (1972). "The
          urticating hairs of theraphosid spiders". American Museum
          Novitates: 2498. [681]hdl:[682]2246/2705.
-     21. [683] Klátil, Lubomír (1998). [684]Sklípkani: krasavci s chlupatýma
-         nohama. Nakl. Kabourek Zlín. p. 40.
+     21. [683]^ Klátil, Lubomír (1998). [684]Sklípkani: krasavci s
+         chlupatýma nohama. Nakl. Kabourek Zlín. p. 40.
          [685]ISBN [686]978-80-901466-5-5. [687]Archived from the original
          on 31 December 2013.
-     22. [688] [689]Tarantula shoots sharp bristles into owner's
+     22. [688]^ [689]Tarantula shoots sharp bristles into owner's
          eye[[690]dead link] NBC News/LiveScience
-     23. [691] [692]Huntsman Spiders [693]Archived 12 July 2009 at the
+     23. [691]^ [692]Huntsman Spiders [693]Archived 12 July 2009 at the
          [694]Wayback Machine at The Australian Wonder Book of Knowledge
-     24. [695] [696]Bertani, R.; Fukushima, C.S.; Júnior, P.I.S. (2008).
+     24. [695]^ [696]Bertani, R.; Fukushima, C.S.; Júnior, P.I.S. (2008).
          [697]"Mating behavior of Sickius longibulbi (Araneae,
          Theraphosidae, Ischnocolinae), a spider that lacks spermathecae"
          (PDF). The Journal of Arachnology. 36 (2): 331–335.
          [698]doi:[699]10.1636/CSt07-100.1. [700]S2CID [701]55978068.
-     25. [702] Gallon, R. C. (2003). [703]"A new African arboreal genus and
+     25. [702]^ Gallon, R. C. (2003). [703]"A new African arboreal genus and
          species of theraphosid spider (Araneae, Theraphosidae,
          Stromatopelminae) which lacks spermathecae" (PDF). Bulletin of the
          British Arachnological Society. 12 (9): 405–411.
-     26. [704] [705] Schultz, Stanley A.; Schultz, Marguerite J. (1998). The
-         Tarantula Keeper's Guide. Barron's Educational Series. p. 75.
+     26. ^ [704] [705] Schultz, Stanley A.; Schultz, Marguerite J. (1998).
+         The Tarantula Keeper's Guide. Barron's Educational Series. p. 75.
          [706]ISBN [707]0-7641-0076-9.
-     27. [708] Animal-World. [709]"Rose-haired Tarantula". Animal World.
+     27. [708]^ Animal-World. [709]"Rose-haired Tarantula". Animal World.
          Archived from [710]the original on 11 January 2017. Retrieved 13
          February 2017.
-     28. [711] Ferretti, Nelson; Pérez-Miles, Fernando; González, Alda (13
+     28. [711]^ Ferretti, Nelson; Pérez-Miles, Fernando; González, Alda (13
          May 2014). "Historical relationships among Argentinean
          biogeographic provinces based on mygalomorph spider distribution
          data (Araneae: Mygalomorphae)". Studies on Neotropical Fauna and
          Environment. 49 (1): 2. [712]Bibcode:[713]2014SNFE...49....1F.
          [714]doi:[715]10.1080/01650521.2014.903616.
-         [716]hdl:[717]11336/33878. [718]S2CID [719]85259715. Mygalomorph
+         [716]hdl:[717]11336/33878. [718]S2CID [719]85259715. “Mygalomorph
          spiders are well-suited models for biogeographical analysis... They
-         are long-lived and univoltine, and show high local endemicity.
-     29. [720] Punzo, Fred (2007). Spiders: Biology, Ecology, Natural
+         are long-lived and univoltine, and show high local endemicity.”
+     29. [720]^ Punzo, Fred (2007). Spiders: Biology, Ecology, Natural
          History, and Behaviour. Brill. p. 182.
          [721]ISBN [722]978-90-04-15664-7.
 
-     30. [723] Punzo, Fred (1999). "Aspects of the natural history and
+     30. [723]^ Punzo, Fred (1999). "Aspects of the natural history and
          behavioural ecology of the tarantula spider Aphonopelma hentzi
          (Girard, 1854) (Orthognatha, Theraphosidae)". Bulletin of the
          British Arachnological Society. 11 (4): 122.
-     31. [724] [725]"Tarantula Facts". Live Science. [726]Archived from the
+     31. [724]^ [725]"Tarantula Facts". Live Science. [726]Archived from the
          original on 13 February 2017. Retrieved 13 February 2017.
-     32. [727] Thorell, T. (1869), "On European spiders. Part I. Review of
+     32. [727]^ Thorell, T. (1869), "On European spiders. Part I. Review of
          the European genera of spiders, preceded by some observations on
          zoological nomenclature", Nova Acta Regiae Societatis Scientiarum
          Upsaliensis, Series 3, 7: 1–108
-     33. [728] Thorell, T. (1870), "On European spiders", Nova Acta Regiae
+     33. [728]^ Thorell, T. (1870), "On European spiders", Nova Acta Regiae
          Societatis Scientiarum Upsaliensis, Series 3, 7: 109–242
-     34. [729] [730] [731] Foley, Saoirse; Lüddecke, Tim; Cheng, Dong-Qiang;
-         Krehenwinkel, Henrik; Künzel, Sven; Longhorn, Stuart J.; Wendt,
-         Ingo; von Wirth, Volker; Tänzler, Rene; Vences, Miguel & Piel,
-         William H. (2019). "Tarantula phylogenomics: A robust phylogeny of
-         deep theraphosid clades inferred from transcriptome data sheds
-         light on the prickly issue of urticating setae evolution".
-         Molecular Phylogenetics and Evolution. 140 106573.
+     34. ^ [729] [730] [731] Foley, Saoirse; Lüddecke, Tim; Cheng,
+         Dong-Qiang; Krehenwinkel, Henrik; Künzel, Sven; Longhorn, Stuart
+         J.; Wendt, Ingo; von Wirth, Volker; Tänzler, Rene; Vences, Miguel &
+         Piel, William H. (2019). "Tarantula phylogenomics: A robust
+         phylogeny of deep theraphosid clades inferred from transcriptome
+         data sheds light on the prickly issue of urticating setae
+         evolution". Molecular Phylogenetics and Evolution. 140 106573.
          [732]Bibcode:[733]2019MolPE.14006573F.
          [734]doi:[735]10.1016/j.ympev.2019.106573. [736]PMID [737]31374259.
          [738]S2CID [739]199389268.
-     35. [740] Dunlop, J. A., Penney, D. & Jekel, D. (2020). [741]A summary
+     35. [740]^ Dunlop, J. A., Penney, D. & Jekel, D. (2020). [741]A summary
          list of fossil spiders and their relatives (PDF). Natural History
          Museum Bern: World Spider Catalog. p. 142. Archived from [742]the
          original (PDF) on 7 October 2024. Retrieved 20 November 2025.
-     36. [743] Wunderlich, J.; Müller, Patrick (2020). [744]"New and already
-         described fossil spiders (Araneae) of 20 families in mid and late
-         Cretaceous Burmese amber with notes on spider phylogeny, evolution
-         and classification" (PDF). Beiträge zur Araneologie. 13: 22–164.
-         Retrieved 28 March 2024. pp. 43–45.
+     36. [743]^ Wunderlich, J.; Müller, Patrick (2020). [744]"New and
+         already described fossil spiders (Araneae) of 20 families in mid
+         and late Cretaceous Burmese amber with notes on spider phylogeny,
+         evolution and classification" (PDF). Beiträge zur Araneologie. 13:
+         22–164. Retrieved 28 March 2024. pp. 43–45.
 
    Further reading
 
@@ -1211,216 +1212,228 @@ input_file: tests/pages/real/wikipedia-tarantula.html
                                                                    [758]The Life
                                                                    of the Spider
 
-     [759]v[760]t[761]e        Extant [762]Araneae families
+     [759]v · [760]t · [761]e     Extant [762]Araneae families
    ─────────────────────────────────────────────────────────────────────────
-           Kingdom: [763]Animalia Phylum: [764]Arthropoda Subphylum:
-                    [765]Chelicerata Class: [766]Arachnida
+         Kingdom: [763]Animalia · Phylum: [764]Arthropoda · Subphylum:
+                   [765]Chelicerata · Class: [766]Arachnida
 
    ─────────────────────────────────────────────────────────────────────────
                            Suborder [767]Mesothelae
    ─────────────────────────────────────────────────────────────────────────
-    [768]Liphistiidae (segmented spiders) [769]Liphistius [770]Heptathelinae
+            [768]Liphistiidae (segmented spiders) ([769]Liphistius ·
+                              [770]Heptathelinae)
 
    ─────────────────────────────────────────────────────────────────────────
                           Suborder [771]Opisthothelae
    ─────────────────────────────────────────────────────────────────────────
-                         │ [773]Actinopodidae (mouse spiders and relatives)
-                         │ [774]Anamidae [775]Antrodiaetidae (folding
-                         │ trapdoor spiders) [776]Atracidae (Australian
-                         │ funnel-web spiders) [777]Atypidae (atypical
-                         │ tarantulas or purseweb spiders) [778]Barychelidae
-                         │ (brushed trapdoor spiders) [779]Bemmeridae
-                         │ [780]Ctenizidae (cork-lid trapdoor spiders)
-                         │ [781]Cyrtaucheniidae (wafer trapdoor spiders)
-                         │ [782]Dipluridae (funnel-web tarantulas)
-                         │ [783]Entypesidae [784]Euagridae [785]Euctenizidae
-                         │ [786]Halonoproctidae [787]Hexathelidae
-     [772]Mygalomorphae  │ (funnel-webs or venomous funnel-web tarantulas)
-                         │ [788]Hexurellidae [789]Idiopidae
-                         │ [790]Ischnothelidae [791]Macrothelidae
-                         │ [792]Mecicobothriidae (dwarf tarantulas)
-                         │ [793]Megahexuridae [794]Microhexuridae
-                         │ [795]Microstigmatidae [796]Migidae (tree trapdoor
-                         │ spiders) [797]Nemesiidae (funnel-web tarantulas)
-                         │ [798]Paratropididae (bald-legged spiders)
-                         │ [799]Porrhothelidae [800]Pycnothelidae
-                         │ [801]Rhytidicolidae [802]Stasimopidae
+                         │ [773]Actinopodidae (mouse spiders and
+                         │ relatives) · [774]Anamidae · [775]Antrodiaetidae
+                         │ (folding trapdoor spiders) · [776]Atracidae
+                         │ (Australian funnel-web spiders) · [777]Atypidae
+                         │ (atypical tarantulas or purseweb spiders) ·
+                         │ [778]Barychelidae (brushed trapdoor spiders) ·
+                         │ [779]Bemmeridae · [780]Ctenizidae (cork-lid
+                         │ trapdoor spiders) · [781]Cyrtaucheniidae (wafer
+                         │ trapdoor spiders) · [782]Dipluridae (funnel-web
+                         │ tarantulas) · [783]Entypesidae · [784]Euagridae ·
+                         │ [785]Euctenizidae · [786]Halonoproctidae ·
+     [772]Mygalomorphae  │ [787]Hexathelidae (funnel-webs or venomous
+                         │ funnel-web tarantulas) · [788]Hexurellidae ·
+                         │ [789]Idiopidae · [790]Ischnothelidae ·
+                         │ [791]Macrothelidae · [792]Mecicobothriidae (dwarf
+                         │ tarantulas) · [793]Megahexuridae ·
+                         │ [794]Microhexuridae · [795]Microstigmatidae ·
+                         │ [796]Migidae (tree trapdoor spiders) ·
+                         │ [797]Nemesiidae (funnel-web tarantulas) ·
+                         │ [798]Paratropididae (bald-legged spiders) ·
+                         │ [799]Porrhothelidae · [800]Pycnothelidae ·
+                         │ [801]Rhytidicolidae · [802]Stasimopidae ·
                          │ [803]Theraphosidae (true tarantulas)
                          │
    ──────────────────────┼──────────────────────────────────────────────────
                          │                    │ [805]Archaeidae (pelican
-                         │                    │ spiders)
-                         │                    │ [806]Archoleptonetidae
-                         │                    │ [807]Austrochilidae
-                         │                    │ [808]Caponiidae
+                         │                    │ spiders) ·
+                         │                    │ [806]Archoleptonetidae ·
+                         │                    │ [807]Austrochilidae ·
+                         │                    │ [808]Caponiidae ·
                          │                    │ [809]Diguetidae (coneweb
-                         │                    │ spiders) [810]Drymusidae
-                         │                    │ (false violin spiders)
+                         │                    │ spiders) · [810]Drymusidae
+                         │                    │ (false violin spiders) ·
                          │                    │ [811]Dysderidae (woodlouse
-                         │                    │ hunters) [812]Filistatidae
-                         │                    │ (crevice weaver spiders)
+                         │                    │ hunters) · [812]Filistatidae
+                         │                    │ (crevice weaver spiders) ·
                          │                    │ [813]Gradungulidae
-                         │                    │ (large-clawed spiders)
-                         │                    │ [814]Huttoniidae
+                         │                    │ (large-clawed spiders) ·
+                         │                    │ [814]Huttoniidae ·
                          │                    │ [815]Hypochilidae (lampshade
-                         │                    │ spiders) [816]Leptonetidae
-                         │                    │ [817]Mecysmaucheniidae
+                         │                    │ spiders) ·
+                         │                    │ [816]Leptonetidae ·
+                         │                    │ [817]Mecysmaucheniidae ·
                          │                    │ [818]Ochyroceratidae (midget
-                         │                    │ ground weavers)
+                         │                    │ ground weavers) ·
                          │                    │ [819]Oonopidae (goblin
-                         │  Non-entelegynes   │ spiders) [820]Orsolobidae
-                         │                    │ [821]Pacullidae
+                         │  Non-entelegynes   │ spiders) ·
+                         │                    │ [820]Orsolobidae ·
+                         │                    │ [821]Pacullidae ·
                          │                    │ [822]Palpimanidae
-                         │                    │ (palp-footed spiders)
-                         │                    │ [823]Periegopidae
+                         │                    │ (palp-footed spiders) ·
+                         │                    │ [823]Periegopidae ·
                          │                    │ [824]Pholcidae (cellar
-                         │                    │ spiders) [825]Plectreuridae
-                         │                    │ [826]Psilodercidae
+                         │                    │ spiders) ·
+                         │                    │ [825]Plectreuridae ·
+                         │                    │ [826]Psilodercidae ·
                          │                    │ [827]Scytodidae (spitting
-                         │                    │ spiders) [828]Segestriidae
-                         │                    │ (tube-dwelling spiders)
+                         │                    │ spiders) · [828]Segestriidae
+                         │                    │ (tube-dwelling spiders) ·
                          │                    │ [829]Sicariidae (violin
-                         │                    │ spiders, assassin spiders)
-                         │                    │ [830]Stenochilidae
+                         │                    │ spiders, assassin spiders) ·
+                         │                    │ [830]Stenochilidae ·
                          │                    │ [831]Telemidae (long-legged
-                         │                    │ cave spiders)
+                         │                    │ cave spiders) ·
                          │                    │ [832]Tetrablemmidae (armored
-                         │                    │ spiders)
+                         │                    │ spiders) ·
                          │                    │ [833]Trogloraptoridae
                          │                    │ (Trogloraptor marchingtoni)
                          │                    │
                          │────────────────────┼─────────────────────────────
                          │                    │ [835]Agelenidae (araneomorph
-                         │                    │ funnel weavers)
+                         │                    │ funnel weavers) ·
                          │                    │ [836]Amaurobiidae (tangled
-                         │                    │ nest spiders) [837]Anapidae
-                         │                    │ [838]Ancylometidae
+                         │                    │ nest spiders) ·
+                         │                    │ [837]Anapidae ·
+                         │                    │ [838]Ancylometidae ·
                          │                    │ [839]Anyphaenidae
-                         │                    │ (anyphaenid sac spiders)
+                         │                    │ (anyphaenid sac spiders) ·
                          │                    │ [840]Araneidae (orb-weaver
-                         │                    │ spiders) [841]Arkyidae
-                         │                    │ [842]Cheiracanthiidae
-                         │                    │ [843]Cicurinidae
-                         │                    │ [844]Cithaeronidae
+                         │                    │ spiders) · [841]Arkyidae ·
+                         │                    │ [842]Cheiracanthiidae ·
+                         │                    │ [843]Cicurinidae ·
+                         │                    │ [844]Cithaeronidae ·
                          │                    │ [845]Clubionidae (sac
-                         │                    │ spiders) [846]Corinnidae
-                         │                    │ (dark sac spiders)
+                         │                    │ spiders) · [846]Corinnidae
+                         │                    │ (dark sac spiders) ·
                          │                    │ [847]Ctenidae (wandering
                          │                    │ spiders or tropical wolf
-                         │                    │ spiders) [848]Cyatholipidae
-                         │                    │ [849]Cybaeidae
-                         │                    │ [850]Cycloctenidae
+                         │                    │ spiders) ·
+                         │                    │ [848]Cyatholipidae ·
+                         │                    │ [849]Cybaeidae ·
+                         │                    │ [850]Cycloctenidae ·
                          │                    │ [851]Deinopidae (net-casting
-                         │                    │ spiders) [852]Desidae
-                         │                    │ (intertidal spiders)
-                         │                    │ [853]Dictynidae
-                         │                    │ [854]Dolomedidae
+                         │                    │ spiders) · [852]Desidae
+                         │                    │ (intertidal spiders) ·
+                         │                    │ [853]Dictynidae ·
+                         │                    │ [854]Dolomedidae ·
                          │                    │ [855]Eresidae (velvet
-                         │                    │ spiders) [856]Fonteferreidae
-     [804]Araneomorphae  │                    │ [857]Gallieniellidae
+                         │                    │ spiders) ·
+     [804]Araneomorphae  │                    │ [856]Fonteferreidae ·
+                         │                    │ [857]Gallieniellidae ·
                          │                    │ [858]Gnaphosidae
                          │                    │ (flat-bellied ground
-                         │                    │ spiders) [859]Hahniidae
-                         │                    │ (dwarf sheet spiders)
+                         │                    │ spiders) · [859]Hahniidae
+                         │                    │ (dwarf sheet spiders) ·
                          │                    │ [860]Hersiliidae (tree trunk
-                         │                    │ spiders) [861]Homalonychidae
+                         │                    │ spiders) ·
+                         │                    │ [861]Homalonychidae ·
                          │                    │ [862]Lamponidae
-                         │                    │ (white-tailed spiders)
+                         │                    │ (white-tailed spiders) ·
                          │                    │ [863]Linyphiidae (sheet
-                         │                    │ weavers or money spiders)
+                         │                    │ weavers or money spiders) ·
                          │                    │ [864]Liocranidae (liocranid
-                         │                    │ sac spiders) [865]Lycosidae
-                         │                    │ (wolf spiders)
-                         │                    │ [866]Macrobunidae
+                         │                    │ sac spiders) ·
+                         │                    │ [865]Lycosidae (wolf
+                         │                    │ spiders) ·
+                         │                    │ [866]Macrobunidae ·
                          │                    │ [867]Malkaridae (shield
-                         │                    │ spiders) [868]Megadictynidae
+                         │                    │ spiders) ·
+                         │                    │ [868]Megadictynidae ·
                          │                    │ [869]Mimetidae (pirate
-                         │                    │ spiders) [870]Miturgidae
-                         │                    │ [871]Myrmecicultoridae
+                         │                    │ spiders) · [870]Miturgidae ·
+                         │  [834]Entelegynae  │ [871]Myrmecicultoridae ·
                          │                    │ [872]Mysmenidae (spurred
-                         │  [834]Entelegynae  │ orb-weavers) [873]Nesticidae
-                         │                    │ (cave cobweb spiders)
-                         │                    │ [874]Nicodamidae (red and
-                         │                    │ black spiders)
+                         │                    │ orb-weavers) ·
+                         │                    │ [873]Nesticidae (cave cobweb
+                         │                    │ spiders) · [874]Nicodamidae
+                         │                    │ (red and black spiders) ·
                          │                    │ [875]Oecobiidae (disc web
-                         │                    │ spiders) [876]Oxyopidae
-                         │                    │ (lynx spiders)
-                         │                    │ [877]Penestomidae
+                         │                    │ spiders) · [876]Oxyopidae
+                         │                    │ (lynx spiders) ·
+                         │                    │ [877]Penestomidae ·
                          │                    │ [878]Philodromidae (running
-                         │                    │ crab spiders)
-                         │                    │ [879]Phrurolithidae
-                         │                    │ [880]Physoglenidae
-                         │                    │ [881]Phyxelididae
-                         │                    │ [882]Pimoidae
+                         │                    │ crab spiders) ·
+                         │                    │ [879]Phrurolithidae ·
+                         │                    │ [880]Physoglenidae ·
+                         │                    │ [881]Phyxelididae ·
+                         │                    │ [882]Pimoidae ·
                          │                    │ [883]Pisauridae (nursery web
                          │                    │ spiders) (including
-                         │                    │ [884]Halidae)
-                         │                    │ [885]Prodidomidae
-                         │                    │ [886]Psechridae
+                         │                    │ [884]Halidae) ·
+                         │                    │ [885]Prodidomidae ·
+                         │                    │ [886]Psechridae ·
                          │                    │ [887]Salticidae (jumping
-                         │                    │ spiders) [888]Selenopidae
+                         │                    │ spiders) ·
+                         │                    │ [888]Selenopidae ·
                          │                    │ [889]Senoculidae (bark
-                         │                    │ hunters) [890]Sparassidae
-                         │                    │ (huntsman spiders)
-                         │                    │ [891]Stiphidiidae
+                         │                    │ hunters) · [890]Sparassidae
+                         │                    │ (huntsman spiders) ·
+                         │                    │ [891]Stiphidiidae ·
                          │                    │ [892]Symphytognathidae
-                         │                    │ (dwarf orb-weavers)
-                         │                    │ [893]Synaphridae
-                         │                    │ [894]Synotaxidae
+                         │                    │ (dwarf orb-weavers) ·
+                         │                    │ [893]Synaphridae ·
+                         │                    │ [894]Synotaxidae ·
                          │                    │ [895]Tetragnathidae (long
-                         │                    │ jawed orb-weavers)
+                         │                    │ jawed orb-weavers) ·
                          │                    │ [896]Theridiidae (tangle-web
-                         │                    │ spiders)
+                         │                    │ spiders) ·
                          │                    │ [897]Theridiosomatidae (ray
-                         │                    │ spiders) [898]Thomisidae
-                         │                    │ (crab spiders)
-                         │                    │ [899]Titanoecidae
-                         │                    │ [900]Toxopidae
-                         │                    │ [901]Trachelidae
-                         │                    │ [902]Trachycosmidae
-                         │                    │ [903]Trechaleidae
-                         │                    │ [904]Trochanteriidae
-                         │                    │ [905]Udubidae
+                         │                    │ spiders) · [898]Thomisidae
+                         │                    │ (crab spiders) ·
+                         │                    │ [899]Titanoecidae ·
+                         │                    │ [900]Toxopidae ·
+                         │                    │ [901]Trachelidae ·
+                         │                    │ [902]Trachycosmidae ·
+                         │                    │ [903]Trechaleidae ·
+                         │                    │ [904]Trochanteriidae ·
+                         │                    │ [905]Udubidae ·
                          │                    │ [906]Uloboridae (cribellate
-                         │                    │ orb weavers)
-                         │                    │ [907]Viridasiidae
-                         │                    │ [908]Xenoctenidae
+                         │                    │ orb weavers) ·
+                         │                    │ [907]Viridasiidae ·
+                         │                    │ [908]Xenoctenidae ·
                          │                    │ [909]Zodariidae (ant
-                         │                    │ spiders) [910]Zoropsidae
+                         │                    │ spiders) · [910]Zoropsidae
                          │                    │
    ─────────────────────────────────────────────────────────────────────────
-      [911]Spider taxonomy Bold are families with more than 1000 species
+     [911]Spider taxonomy · Bold are families with more than 1000 species
 
                             [912]Taxon identifiers
    ─────────────────┬───────────────────────────────────────────────────────
-                    │ [913]Wikidata: [914]Q213383 [915]Wikispecies:
-                    │ [916]Theraphosidae [917]ADW: [918]Theraphosidae
-                    │ [919]AFD: [920]Theraphosidae BioLib: [921]133493
-                    │ [922]BOLD: [923]1427 [924]BugGuide: [925]1961
-                    │ [926]CoL: [927]H6K [928]EoL: [929]170 [930]EPPO:
-                    │ [931]1THPSF [932]Fauna Europaea: [933]10635 [934]Fauna
-                    │ Europaea (new):
-                    │ [935]84a219d3-b640-4b64-aee0-d308a7a54cff [936]GBIF
-     Theraphosidae  │ (old): [937]5650 [938]iNaturalist: [939]47424
-                    │ [940]IRMNG: [941]101227 [942]ITIS: [943]847765
-                    │ [944]NCBI: [945]6895 NZOR:
-                    │ [946]5653106e-abf3-40fe-b3e5-3b2b9af0ce42 [947]Open
-                    │ Tree of Life: [948]614529 [949]Paleobiology Database:
-                    │ [950]257475 [951]Plazi:
-                    │ [952]A521879F-FFD8-FFA4-B99F-624AFBEDFC84 [953]WSC:
+                    │ [913]Wikidata: [914]Q213383 · [915]Wikispecies:
+                    │ [916]Theraphosidae · [917]ADW: [918]Theraphosidae ·
+                    │ [919]AFD: [920]Theraphosidae · BioLib: [921]133493 ·
+                    │ [922]BOLD: [923]1427 · [924]BugGuide: [925]1961 ·
+                    │ [926]CoL: [927]H6K · [928]EoL: [929]170 · [930]EPPO:
+                    │ [931]1THPSF · [932]Fauna Europaea: [933]10635 ·
+                    │ [934]Fauna Europaea (new):
+                    │ [935]84a219d3-b640-4b64-aee0-d308a7a54cff · [936]GBIF
+     Theraphosidae  │ (old): [937]5650 · [938]iNaturalist: [939]47424 ·
+                    │ [940]IRMNG: [941]101227 · [942]ITIS: [943]847765 ·
+                    │ [944]NCBI: [945]6895 · NZOR:
+                    │ [946]5653106e-abf3-40fe-b3e5-3b2b9af0ce42 · [947]Open
+                    │ Tree of Life: [948]614529 · [949]Paleobiology
+                    │ Database: [950]257475 · [951]Plazi:
+                    │ [952]A521879F-FFD8-FFA4-B99F-624AFBEDFC84 · [953]WSC:
                     │ [954]urn:lsid:nmbe.ch:spiderfam:0010
                     │
               [955]Authority control databases [956]Edit this at
                                    Wikidata
-   ─────────────────┬───────────────────────────────────────────────────────
-     International  │ [957]GND
-                    │
-   ─────────────────┼───────────────────────────────────────────────────────
-          National  │ [958]Czech Republic[959]Latvia[960]Israel
-                    │
-   ─────────────────┼───────────────────────────────────────────────────────
-             Other  │ [961]Yale LUX
-                    │
+   ──────────────────┬──────────────────────────────────────────────────────
+      International  │ [957]GND
+                     │
+   ──────────────────┼──────────────────────────────────────────────────────
+           National  │ [958]Czech Republic · [959]Latvia · [960]Israel
+                     │
+   ──────────────────┼──────────────────────────────────────────────────────
+              Other  │ [961]Yale LUX
+                     │
 
 
     [962]Categories: [963]Extant Miocene first appearances[964]Tarantulas

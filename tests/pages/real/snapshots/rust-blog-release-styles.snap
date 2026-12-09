@@ -693,7 +693,7 @@ html  display: block; box-sizing: border-box
                   a  display: inline; color: #000000; text-decoration-line: underline; box-sizing: border-box; list-style-type: decimal
     footer  display: block; color: #cccccc; background-color: #000000; padding: 30px 0px 30px 0px; box-sizing: border-box
       div  display: block; color: #cccccc; margin: 0px auto 0px auto; padding: 0px 16px 0px 16px; width: 100%; max-width: 1024px; box-sizing: border-box
-        div  display: block; color: #cccccc; box-sizing: border-box; ::after clear: both
+        div  display: block; color: #cccccc; box-sizing: border-box; ::after clear: both; ::after content: ""
           div#get-help  display: block; color: #cccccc; margin: 16px 0px 0px 0px; width: 30.666668%; box-sizing: border-box; float: left
             h4  display: block; color: #cccccc; font-weight: 800; margin: 0px 0px 32px 0px; box-sizing: border-box
             ul  display: block; color: #cccccc; margin: 0px 0px 40px 0px; box-sizing: border-box; list-style-type: none

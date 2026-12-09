@@ -50,7 +50,7 @@ html  display: block; color: #000000; background-color: #ffffff
         mdbook-sidebar-scrollbox  display: block; color: #000000; padding: 10px 10px 10px 10px; position: absolute; overflow: visible auto; inset: 0px 0px 0px 0px
         noscript  display: none; color: #000000
         div#mdbook-sidebar-resize-handle  display: none; color: #000000; inset: 0px -8px 0px auto; align-items: center
-          div  display: flex; color: #747474; width: 100%; height: 16px; justify-content: start; align-items: center
+          div  display: flex; color: #747474; width: 100%; height: 16px; ::before content: ""; ::after content: ""; justify-content: start; align-items: center
       div#mdbook-page-wrapper  display: block; color: #000000; background-color: #ffffff; box-sizing: border-box
         div  display: block; color: #000000; padding: 0px 15px 0px 15px
           div#mdbook-menu-bar-hover-placeholder  display: block; color: #000000; margin: auto -15px auto -15px; height: 50px; position: sticky; inset: 0px auto auto auto

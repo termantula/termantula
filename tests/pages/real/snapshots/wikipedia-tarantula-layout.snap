@@ -3,8 +3,8 @@ source: tests/pages.rs
 expression: layout
 input_file: tests/pages/real/wikipedia-tarantula.html
 ---
-block <html> at 0,0 size 640x23193
-  block <body> at 0,0 size 640x23193
+block <html> at 0,0 size 640x23401
+  block <body> at 0,0 size 640x23401
     block <div#mw-aria-live-region> at 0,0 size 640x0
     block <div> at 0,0 size 640x76
       block <header> at 0,0 size 640x76
@@ -36,8 +36,8 @@ block <html> at 0,0 size 640x23193
                       line at y 52: "                                                  [4]Create account"
                     block <li#pt-login-2> at 540,52 size 72x16
                       line at y 52: "                                                                    [5]Log in"
-    block <div> at 0,76 size 640x23117
-      block <div> at 24,100.05 size 592x23092.95
+    block <div> at 0,76 size 640x23325
+      block <div> at 24,100.05 size 592x23300.95
         block <div> at 24,100.05 size 592x0
           block <div#siteNotice> at 24,100.05 size 592x0
         block <div> at 12,124.05 size 604x0
@@ -45,8 +45,8 @@ block <html> at 0,0 size 640x23193
             block <div#mw-navigation> at 24,124.05 size 592x0
           block <div> at 12,124.05 size 604x0
             block <nav#mw-panel-toc> at 12,124.05 size 604x0
-        block <div> at 24,124.05 size 592x22624.95
-          block <main#content> at 24,124.05 size 592x22624.95
+        block <div> at 24,124.05 size 592x22832.95
+          block <main#content> at 24,124.05 size 592x22832.95
             block <header> at 24,124.05 size 592x16
               block <h1#firstHeading> at 24,124.05 size 508x16
                 line at y 124.05: "   Tarantula"
@@ -82,7 +82,7 @@ block <html> at 0,0 size 640x23193
                           line at y 140.05: "                                                                         Tools"
             block <div> at 24,157.05 size 592x0
               block <div> at 24,157.05 size 592x0
-            block <div#bodyContent> at 24,157.05 size 592x22591.95
+            block <div#bodyContent> at 24,157.05 size 592x22799.95
               block <div> at 24,157.05 size 592x24
                 anonymous block at 24,157.05 size 592x0
                   float <div> at 432,165.05 size 184x16
@@ -93,8 +93,8 @@ block <html> at 0,0 size 640x23193
                   line at y 165.05: "   From Wikipedia, the free encyclopedia"
                 block <div#contentSub> at 24,181.05 size 592x0
                   block <div#mw-content-subtitle> at 24,181.05 size 592x0
-              block <div#mw-content-text> at 24,197.05 size 592x22509.95
-                block <div> at 24,197.05 size 592x22509.95
+              block <div#mw-content-text> at 24,197.05 size 592x22717.95
+                block <div> at 24,197.05 size 592x22717.95
                   block <section#mwAQ> at 24,197.05 size 592x638.15
                     block <div#mwBA> at 24,197.05 size 592x48
                       line at y 197.05: "      This article is about the spider family, Theraphosidae. For the"
@@ -943,194 +943,242 @@ block <html> at 0,0 size 640x23193
                           block <tbody> at 24,11456 size 712x640
                             block <tr> at 24,11456 size 712x16
                               block <td> at 24,11456 size 112x16
-                                line at y 11456: "    Theraphosidae"
+                                line at y 11456: "    \u{2060}Theraphosidae"
                               block <td> rowspan 2 at 144,11456 size 592x640
                                 block <div> at 144,11456 size 592x640
                                   block <table> at 144,11456 size 592x640
                                     block <tbody> at 144,11456 size 592x640
-                                      block <tr> at 144,11456 size 592x0
-                                        block <td> at 152,11456 size 24x0
+                                      block <tr> at 144,11456 size 592x16
+                                        block <td> at 152,11456 size 24x16
+                                          line at y 11456: "                     \u{2060}"
                                         block <td> rowspan 2 at 184,11456 size 552x96
                                           block <div> at 184,11456 size 552x96
                                             block <table> at 184,11456 size 552x96
                                               block <tbody> at 184,11456 size 552x96
-                                                block <tr> at 184,11456 size 552x0
-                                                  block <td> at 192,11456 size 40x0
+                                                block <tr> at 184,11456 size 552x16
+                                                  block <td> at 192,11456 size 40x16
+                                                    line at y 11456: "                           \u{2060}"
                                                   block <td> rowspan 2 at 240,11456 size 496x48
                                                     block <p> at 240,11456 size 496x16
                                                       line at y 11456: "                              [353]Ischnocolinae ([354]Catamiri sp.)"
-                                                block <tr> at 184,11472 size 552x32
-                                                  block <td> at 192,11472 size 40x32
-                                                block <tr> at 184,11504 size 552x0
-                                                  block <td> at 192,11504 size 40x0
+                                                block <tr> at 184,11488 size 552x16
+                                                  block <td> at 192,11488 size 40x16
+                                                    line at y 11488: "                           \u{2060}"
+                                                block <tr> at 184,11504 size 552x16
+                                                  block <td> at 192,11504 size 40x16
+                                                    line at y 11504: "                           \u{2060}"
                                                   block <td> rowspan 2 at 240,11504 size 496x48
                                                     block <p> at 240,11504 size 496x16
                                                       line at y 11504: "                              [355]Eumenophorinae"
-                                                block <tr> at 184,11520 size 552x32
-                                                  block <td> at 192,11520 size 40x32
-                                      block <tr> at 144,11472 size 592x80
-                                        block <td> at 152,11472 size 24x80
-                                      block <tr> at 144,11552 size 592x0
-                                        block <td> at 152,11552 size 24x0
+                                                block <tr> at 184,11536 size 552x16
+                                                  block <td> at 192,11536 size 40x16
+                                                    line at y 11536: "                           \u{2060}"
+                                      block <tr> at 144,11488 size 592x64
+                                        block <td> at 152,11488 size 24x64
+                                          line at y 11488: "                     \u{2060}"
+                                      block <tr> at 144,11552 size 592x16
+                                        block <td> at 152,11552 size 24x16
+                                          line at y 11552: "                     \u{2060}"
                                         block <td> rowspan 2 at 184,11552 size 552x544
                                           block <div> at 184,11552 size 552x544
                                             block <table> at 184,11552 size 552x544
                                               block <tbody> at 184,11552 size 552x544
-                                                block <tr> at 184,11552 size 552x0
-                                                  block <td> at 192,11552 size 24x0
+                                                block <tr> at 184,11552 size 552x16
+                                                  block <td> at 192,11552 size 24x16
+                                                    line at y 11552: "                          \u{2060}"
                                                   block <td> rowspan 2 at 224,11552 size 512x96
                                                     block <div> at 224,11552 size 512x96
                                                       block <table> at 224,11552 size 512x96
                                                         block <tbody> at 224,11552 size 512x96
-                                                          block <tr> at 224,11552 size 512x0
-                                                            block <td> at 232,11552 size 64x0
+                                                          block <tr> at 224,11552 size 512x16
+                                                            block <td> at 232,11552 size 64x16
+                                                              line at y 11552: "                                 \u{2060}"
                                                             block <td> rowspan 2 at 304,11552 size 432x48
                                                               block <p> at 304,11552 size 432x16
                                                                 line at y 11552: "                                      [356]Thrigmopoeinae"
-                                                          block <tr> at 224,11568 size 512x32
-                                                            block <td> at 232,11568 size 64x32
-                                                          block <tr> at 224,11600 size 512x0
-                                                            block <td> at 232,11600 size 64x0
+                                                          block <tr> at 224,11584 size 512x16
+                                                            block <td> at 232,11584 size 64x16
+                                                              line at y 11584: "                                 \u{2060}"
+                                                          block <tr> at 224,11600 size 512x16
+                                                            block <td> at 232,11600 size 64x16
+                                                              line at y 11600: "                                 \u{2060}"
                                                             block <td> rowspan 2 at 304,11600 size 432x48
                                                               block <p> at 304,11600 size 432x16
                                                                 line at y 11600: "                                      [357]Selenocosmiinae"
-                                                          block <tr> at 224,11616 size 512x32
-                                                            block <td> at 232,11616 size 64x32
-                                                block <tr> at 184,11568 size 552x80
-                                                  block <td> at 192,11568 size 24x80
-                                                block <tr> at 184,11648 size 552x0
-                                                  block <td> at 192,11648 size 24x0
+                                                          block <tr> at 224,11632 size 512x16
+                                                            block <td> at 232,11632 size 64x16
+                                                              line at y 11632: "                                 \u{2060}"
+                                                block <tr> at 184,11584 size 552x64
+                                                  block <td> at 192,11584 size 24x64
+                                                    line at y 11584: "                          \u{2060}"
+                                                block <tr> at 184,11648 size 552x16
+                                                  block <td> at 192,11648 size 24x16
+                                                    line at y 11648: "                          \u{2060}"
                                                   block <td> rowspan 2 at 224,11648 size 512x448
                                                     block <div> at 224,11648 size 512x448
                                                       block <table> at 224,11648 size 512x448
                                                         block <tbody> at 224,11648 size 512x448
-                                                          block <tr> at 224,11648 size 512x0
-                                                            block <td> at 232,11648 size 24x0
+                                                          block <tr> at 224,11648 size 512x16
+                                                            block <td> at 232,11648 size 24x16
+                                                              line at y 11648: "                               \u{2060}"
                                                             block <td> rowspan 2 at 264,11648 size 472x192
                                                               block <div> at 264,11648 size 472x192
                                                                 block <table> at 264,11648 size 472x192
                                                                   block <tbody> at 264,11648 size 472x192
-                                                                    block <tr> at 264,11648 size 472x0
-                                                                      block <td> at 272,11648 size 48x0
+                                                                    block <tr> at 264,11648 size 472x16
+                                                                      block <td> at 272,11648 size 48x16
+                                                                        line at y 11648: "                                     \u{2060}"
                                                                       block <td> rowspan 2 at 328,11648 size 408x96
                                                                         block <div> at 328,11648 size 408x96
                                                                           block <table> at 328,11648 size 408x96
                                                                             block <tbody> at 328,11648 size 408x96
-                                                                              block <tr> at 328,11648 size 408x0
-                                                                                block <td> at 336,11648 size 48x0
+                                                                              block <tr> at 328,11648 size 408x16
+                                                                                block <td> at 336,11648 size 48x16
+                                                                                  line at y 11648: "                                             \u{2060}"
                                                                                 block <td> rowspan 2 at 392,11648 size 344x48
                                                                                   block <p> at 392,11648 size 344x16
                                                                                     line at y 11648: "                                                 [358]Poecilotheriinae"
-                                                                              block <tr> at 328,11664 size 408x32
-                                                                                block <td> at 336,11664 size 48x32
-                                                                              block <tr> at 328,11696 size 408x0
-                                                                                block <td> at 336,11696 size 48x0
+                                                                              block <tr> at 328,11680 size 408x16
+                                                                                block <td> at 336,11680 size 48x16
+                                                                                  line at y 11680: "                                             \u{2060}"
+                                                                              block <tr> at 328,11696 size 408x16
+                                                                                block <td> at 336,11696 size 48x16
+                                                                                  line at y 11696: "                                             \u{2060}"
                                                                                 block <td> rowspan 2 at 392,11696 size 344x48
                                                                                   block <p> at 392,11696 size 344x16
                                                                                     line at y 11696: "                                                 [359]Ornithoctoninae"
-                                                                              block <tr> at 328,11712 size 408x32
-                                                                                block <td> at 336,11712 size 48x32
-                                                                    block <tr> at 264,11664 size 472x80
-                                                                      block <td> at 272,11664 size 48x80
-                                                                    block <tr> at 264,11744 size 472x0
-                                                                      block <td> at 272,11744 size 48x0
+                                                                              block <tr> at 328,11728 size 408x16
+                                                                                block <td> at 336,11728 size 48x16
+                                                                                  line at y 11728: "                                             \u{2060}"
+                                                                    block <tr> at 264,11680 size 472x64
+                                                                      block <td> at 272,11680 size 48x64
+                                                                        line at y 11680: "                                     \u{2060}"
+                                                                    block <tr> at 264,11744 size 472x16
+                                                                      block <td> at 272,11744 size 48x16
+                                                                        line at y 11744: "                                     \u{2060}"
                                                                       block <td> rowspan 2 at 328,11744 size 408x96
                                                                         block <div> at 328,11744 size 408x96
                                                                           block <table> at 328,11744 size 408x96
                                                                             block <tbody> at 328,11744 size 408x96
-                                                                              block <tr> at 328,11744 size 408x0
-                                                                                block <td> at 336,11744 size 48x0
+                                                                              block <tr> at 328,11744 size 408x16
+                                                                                block <td> at 336,11744 size 48x16
+                                                                                  line at y 11744: "                                             \u{2060}"
                                                                                 block <td> rowspan 2 at 392,11744 size 344x48
                                                                                   block <p> at 392,11744 size 344x16
                                                                                     line at y 11744: "                                                 [360]Stromatopelminae"
-                                                                              block <tr> at 328,11760 size 408x32
-                                                                                block <td> at 336,11760 size 48x32
-                                                                              block <tr> at 328,11792 size 408x0
-                                                                                block <td> at 336,11792 size 48x0
+                                                                              block <tr> at 328,11776 size 408x16
+                                                                                block <td> at 336,11776 size 48x16
+                                                                                  line at y 11776: "                                             \u{2060}"
+                                                                              block <tr> at 328,11792 size 408x16
+                                                                                block <td> at 336,11792 size 48x16
+                                                                                  line at y 11792: "                                             \u{2060}"
                                                                                 block <td> rowspan 2 at 392,11792 size 344x48
                                                                                   block <p> at 392,11792 size 344x16
                                                                                     line at y 11792: "                                                 [361]Harpactirinae"
-                                                                              block <tr> at 328,11808 size 408x32
-                                                                                block <td> at 336,11808 size 48x32
-                                                                    block <tr> at 264,11760 size 472x80
-                                                                      block <td> at 272,11760 size 48x80
-                                                          block <tr> at 224,11664 size 512x176
-                                                            block <td> at 232,11664 size 24x176
-                                                          block <tr> at 224,11840 size 512x0
-                                                            block <td> at 232,11840 size 24x0
+                                                                              block <tr> at 328,11824 size 408x16
+                                                                                block <td> at 336,11824 size 48x16
+                                                                                  line at y 11824: "                                             \u{2060}"
+                                                                    block <tr> at 264,11776 size 472x64
+                                                                      block <td> at 272,11776 size 48x64
+                                                                        line at y 11776: "                                     \u{2060}"
+                                                          block <tr> at 224,11680 size 512x160
+                                                            block <td> at 232,11680 size 24x160
+                                                              line at y 11680: "                               \u{2060}"
+                                                          block <tr> at 224,11840 size 512x16
+                                                            block <td> at 232,11840 size 24x16
+                                                              line at y 11840: "                               \u{2060}"
                                                             block <td> rowspan 2 at 264,11840 size 472x256
                                                               block <div> at 264,11840 size 472x256
                                                                 block <table> at 264,11840 size 472x256
                                                                   block <tbody> at 264,11840 size 472x256
-                                                                    block <tr> at 264,11840 size 472x0
-                                                                      block <td> at 272,11840 size 152x0
+                                                                    block <tr> at 264,11840 size 472x16
+                                                                      block <td> at 272,11840 size 152x16
+                                                                        line at y 11840: "                                            \u{2060}"
                                                                       block <td> rowspan 2 at 432,11840 size 304x64
                                                                         block <p> at 432,11840 size 304x32
                                                                           line at y 11840: "                                                      [362]Ischnocolinae ([363]Trichopelma"
                                                                           line at y 11856: "                                                      laselva)"
-                                                                    block <tr> at 264,11856 size 472x48
-                                                                      block <td> at 272,11856 size 152x48
+                                                                    block <tr> at 264,11872 size 472x32
+                                                                      block <td> at 272,11872 size 152x32
+                                                                        line at y 11872: "                                            \u{2060}"
                                                                     block <tr> at 264,11904 size 472x16
                                                                       block <td> at 272,11904 size 152x16
-                                                                        line at y 11904: "                                   \"bombardier clade\""
+                                                                        line at y 11904: "                                   \u{2060}\"bombardier clade\""
                                                                       block <td> rowspan 2 at 432,11904 size 304x192
                                                                         block <div> at 432,11904 size 304x192
                                                                           block <table> at 432,11904 size 304x192
                                                                             block <tbody> at 432,11904 size 304x192
-                                                                              block <tr> at 432,11904 size 304x0
-                                                                                block <td> at 440,11904 size 24x0
+                                                                              block <tr> at 432,11904 size 304x16
+                                                                                block <td> at 440,11904 size 24x16
+                                                                                  line at y 11904: "                                                         \u{2060}"
                                                                                 block <td> rowspan 2 at 472,11904 size 264x144
                                                                                   block <div> at 472,11904 size 264x144
                                                                                     block <table> at 472,11904 size 264x144
                                                                                       block <tbody> at 472,11904 size 264x144
-                                                                                        block <tr> at 472,11904 size 264x0
-                                                                                          block <td> at 480,11904 size 24x0
+                                                                                        block <tr> at 472,11904 size 264x16
+                                                                                          block <td> at 480,11904 size 24x16
+                                                                                            line at y 11904: "                                                              \u{2060}"
                                                                                           block <td> rowspan 2 at 512,11904 size 224x48
                                                                                             block <p> at 512,11904 size 224x16
                                                                                               line at y 11904: "                                                                [364]Aviculariinae"
-                                                                                        block <tr> at 472,11920 size 264x32
-                                                                                          block <td> at 480,11920 size 24x32
-                                                                                        block <tr> at 472,11952 size 264x0
-                                                                                          block <td> at 480,11952 size 24x0
+                                                                                        block <tr> at 472,11936 size 264x16
+                                                                                          block <td> at 480,11936 size 24x16
+                                                                                            line at y 11936: "                                                              \u{2060}"
+                                                                                        block <tr> at 472,11952 size 264x16
+                                                                                          block <td> at 480,11952 size 24x16
+                                                                                            line at y 11952: "                                                              \u{2060}"
                                                                                           block <td> rowspan 2 at 512,11952 size 224x96
                                                                                             block <div> at 512,11952 size 224x96
                                                                                               block <table> at 512,11952 size 224x96
                                                                                                 block <tbody> at 512,11952 size 224x96
-                                                                                                  block <tr> at 512,11952 size 224x0
-                                                                                                    block <td> at 520,11952 size 24x0
+                                                                                                  block <tr> at 512,11952 size 224x16
+                                                                                                    block <td> at 520,11952 size 24x16
+                                                                                                      line at y 11952: "                                                                   \u{2060}"
                                                                                                     block <td> rowspan 2 at 552,11952 size 184x48
                                                                                                       block <p> at 552,11952 size 184x16
                                                                                                         line at y 11952: "                                                                     [365]Schismatothelinae"
-                                                                                                  block <tr> at 512,11968 size 224x32
-                                                                                                    block <td> at 520,11968 size 24x32
-                                                                                                  block <tr> at 512,12000 size 224x0
-                                                                                                    block <td> at 520,12000 size 24x0
+                                                                                                  block <tr> at 512,11984 size 224x16
+                                                                                                    block <td> at 520,11984 size 24x16
+                                                                                                      line at y 11984: "                                                                   \u{2060}"
+                                                                                                  block <tr> at 512,12000 size 224x16
+                                                                                                    block <td> at 520,12000 size 24x16
+                                                                                                      line at y 12000: "                                                                   \u{2060}"
                                                                                                     block <td> rowspan 2 at 552,12000 size 184x48
                                                                                                       block <p> at 552,12000 size 184x16
                                                                                                         line at y 12000: "                                                                     [366]Psalmopoeinae"
-                                                                                                  block <tr> at 512,12016 size 224x32
-                                                                                                    block <td> at 520,12016 size 24x32
-                                                                                        block <tr> at 472,11968 size 264x80
-                                                                                          block <td> at 480,11968 size 24x80
-                                                                              block <tr> at 432,11920 size 304x128
-                                                                                block <td> at 440,11920 size 24x128
-                                                                              block <tr> at 432,12048 size 304x0
-                                                                                block <td> at 440,12048 size 24x0
+                                                                                                  block <tr> at 512,12032 size 224x16
+                                                                                                    block <td> at 520,12032 size 24x16
+                                                                                                      line at y 12032: "                                                                   \u{2060}"
+                                                                                        block <tr> at 472,11984 size 264x64
+                                                                                          block <td> at 480,11984 size 24x64
+                                                                                            line at y 11984: "                                                              \u{2060}"
+                                                                              block <tr> at 432,11936 size 304x112
+                                                                                block <td> at 440,11936 size 24x112
+                                                                                  line at y 11936: "                                                         \u{2060}"
+                                                                              block <tr> at 432,12048 size 304x16
+                                                                                block <td> at 440,12048 size 24x16
+                                                                                  line at y 12048: "                                                         \u{2060}"
                                                                                 block <td> rowspan 2 at 472,12048 size 264x48
                                                                                   block <p> at 472,12048 size 264x16
                                                                                     line at y 12048: "                                                           [367]Theraphosinae"
-                                                                              block <tr> at 432,12064 size 304x32
-                                                                                block <td> at 440,12064 size 24x32
+                                                                              block <tr> at 432,12080 size 304x16
+                                                                                block <td> at 440,12080 size 24x16
+                                                                                  line at y 12080: "                                                         \u{2060}"
                                                                     block <tr> at 264,11936 size 472x160
                                                                       block <td> at 272,11936 size 152x160
-                                                          block <tr> at 224,11856 size 512x240
-                                                            block <td> at 232,11856 size 24x240
-                                                block <tr> at 184,11664 size 552x432
-                                                  block <td> at 192,11664 size 24x432
-                                      block <tr> at 144,11568 size 592x528
-                                        block <td> at 152,11568 size 24x528
+                                                                        line at y 11936: "                                            \u{2060}"
+                                                          block <tr> at 224,11872 size 512x224
+                                                            block <td> at 232,11872 size 24x224
+                                                              line at y 11872: "                               \u{2060}"
+                                                block <tr> at 184,11680 size 552x416
+                                                  block <td> at 192,11680 size 24x416
+                                                    line at y 11680: "                          \u{2060}"
+                                      block <tr> at 144,11584 size 592x512
+                                        block <td> at 152,11584 size 24x512
+                                          line at y 11584: "                     \u{2060}"
                             block <tr> at 24,11488 size 712x608
                               block <td> at 24,11488 size 112x608
+                                line at y 11488: "          \u{2060}"
                       block <p#mwArM> at 24,12104 size 592x128
                         line at y 12104: "   All the species that possess [368]urticating hairs and have been seen to"
                         line at y 12120: "   use them in bombardment behavior are placed in the \"bombardier clade\","
@@ -1613,572 +1661,585 @@ block <html> at 0,0 size 640x23193
                         line at y 16772.89: "    * [605]Spider taxonomy"
                       block <li#mwAwo> marker "* " at 49.60,16790.49 size 566.40x16
                         line at y 16790.49: "    * [606]Tarantula Fest"
-                  block <section#mwAww> at 24,16810.49 size 592x2135.51
+                  block <section#mwAww> at 24,16810.49 size 592x2151.51
                     block <div> at 24,16810.49 size 592x26.72
                       line at y 16818.49: "   References"
-                    block <div#mwAw4> at 24,16842.01 size 592x2103.99
-                      block <div#mwAw8> at 24,16842.01 size 592x2103.99
-                        block <ol#mwAxA> at 75.20,16842.01 size 540.80x2103.99
-                          block <li#cite_note-wsc-1> marker "1. " at 75.20,16842.01 size 540.80x32
-                            line at y 16842.01: "      1. [607] [608] [609]\"Family Theraphosidae Thorell, 1869\". World Spider"
-                            line at y 16858.01: "         Catalog. [610]doi:[611]10.24436/2. Retrieved 22 January 2026."
-                          block <li#cite_note-shultz2009-2> marker "2. " at 75.20,16875.61 size 540.80x48
-                            line at y 16875.61: "      2. [612] Shultz, Stanley; Shultz, Marguerite (2009). The Tarantula"
-                            line at y 16891.61: "         Keeper's Guide. Hauppauge, New York: Barron's. p. 28."
-                            line at y 16907.61: "         [613]ISBN [614]978-0-7641-3885-0."
-                          block <li#cite_note-WSC_stats-3> marker "3. " at 75.20,16925.21 size 540.80x32
-                            line at y 16925.21: "      3. [615] [616]\"Families\", World Spider Catalog, Natural History Museum"
-                            line at y 16941.21: "         Bern, retrieved 23 January 2026"
-                          block <li#cite_note-Blaikie97-4> marker "4. " at 75.20,16958.81 size 540.80x80
-                            line at y 16958.81: "      4. [617] [618] Blaikie, Andrew J; John Ellis; Roshini Sanders;"
-                            line at y 16974.81: "         Caroline J. MacEwen (24 May 1997). [619]\"Eye disease associated"
-                            line at y 16990.81: "         with handling pet tarantulas: three case reports\". [620]BMJ. 314"
-                            line at y 17006.81: "         (7093): 1524–5. [621]doi:[622]10.1136/bmj.314.7093.1524."
-                            line at y 17022.81: "         [623]PMC [624]2126783. [625]PMID [626]9183200."
-                          block <li#cite_note-pomeroy2014-5> marker "5. " at 75.20,17040.41 size 540.80x80
-                            line at y 17040.41: "      5. [627] Pomeroy, R. (4 February 2014). Pub. Real Clear Science,"
-                            line at y 17056.41: "         \"Spiders, and Their Amazing Hydraulic Legs and Genitalia\"."
-                            line at y 17072.41: "         Retrieved 13 October 2019, from"
-                            line at y 17088.41: "         [628]https://www.realclearscience.com/blog/2013/02/spiders-their-am"
-                            line at y 17104.41: "         azing-hydraulic-legs-and-genitals.html."
-                          block <li#cite_note-Blondi-6> marker "6. " at 75.20,17122.01 size 540.80x64
-                            line at y 17122.01: "      6. [629] Jovan, Dennis, Kj, & Kenneth. (1 May 2019). Theraphosa"
-                            line at y 17138.01: "         blondi. Retrieved 13 October 2019, from"
-                            line at y 17154.01: "         [630]https://www.theraphosidae.be/en/theraphosa-blondi/"
-                            line at y 17170.01: "         [631]Archived 18 May 2021 at the [632]Wayback Machine."
-                          block <li#cite_note-lewis2014-7> marker "7. " at 75.20,17187.61 size 540.80x64
-                            line at y 17187.61: "      7. [633] [634] Lewis, Tanya (17 October 2014). [635]\"Goliath"
-                            line at y 17203.61: "         Encounter: Puppy-Sized Spider Surprises Scientist in Rainforest\"."
-                            line at y 17219.61: "         LiveScience.com. Live Science. [636]Archived from the original on 4"
-                            line at y 17235.61: "         December 2014. Retrieved 29 November 2014."
-                          block <li#cite_note-faunaf-8> marker "8. " at 75.20,17253.21 size 540.80x32
-                            line at y 17253.21: "      8. [637] [638] [639]\"Tarantula vs Other Spiders – 7 Key Differences –"
-                            line at y 17269.21: "         Fauna Facts\". Retrieved 15 July 2022."
-                          block <li#cite_note-JHFLS-9> marker "9. " at 75.20,17286.80 size 540.80x32
-                            line at y 17286.80: "      9. [640] [641] Fabre, Jean-Henri; Translated by Alexander Teixeira de"
-                            line at y 17302.80: "         Mattos (1916) [642]The Life of the spider, Dodd, Mead, New York."
-                          block <li#cite_note-taranto-10> marker "10. " at 75.20,17320.40 size 540.80x32
-                            line at y 17320.40: "     10. [643] [644]\"Taranto\". lifeinitaly. [645]Archived from the original"
-                            line at y 17336.40: "         on 4 September 2015. Retrieved 29 August 2015."
-                          block <li#cite_note-EstrCame12-11> marker "11. " at 75.20,17354.00 size 540.80x64
-                            line at y 17354.00: "     11. [646] [647] [648] [649] [650] Estrada-Alvarez, Julio C. & Cameron,"
-                            line at y 17370.00: "         H.D. (2012). [651]\"Etymological origins of the generic names of"
-                            line at y 17386.00: "         Mexican tarantulas (Araneae:Theraphosidae)\". Revista Ibérica de"
-                            line at y 17402.00: "         Aracnología (21): 153–160. Retrieved 10 October 2019."
-                          block <li#cite_note-Koch50-12> marker "12. " at 75.20,17419.60 size 540.80x48
-                            line at y 17419.60: "     12. [652] Koch, C.L. (1850). [653]Übersicht des Arachnidensystems, Heft"
-                            line at y 17435.60: "         5 (in German). Nürnberg: J.L. Lotzbeck. p. 73."
-                            line at y 17451.60: "         [654]doi:[655]10.5962/bhl.title.39561."
-                          block <li#cite_note-Foel92-13> marker "13. " at 75.20,17469.20 size 540.80x32
-                            line at y 17469.20: "     13. [656] Foelix, Rainer F. (1992). Biologie der Spinnen (in German)."
-                            line at y 17485.20: "         Stuttgart: Georg Thieme. p. 17. [657]ISBN [658]3-13-575802-8."
-                          block <li#cite_note-Schm94-14> marker "14. " at 75.20,17502.80 size 540.80x64
-                            line at y 17502.80: "     14. [659] Schmerler, Johann Adam (1794). [660]Lateinisch-deutsches und"
-                            line at y 17518.80: "         deutsch lateinisches Wörterbuch 3. Aufl, Volume 2 (in German and"
-                            line at y 17534.80: "         Latin). Erlangen: J.J. Palm. p. 2402. [661]OCLC [662]669374426."
-                            line at y 17550.80: "         Retrieved 10 October 2019."
-                          block <li#cite_note-Poco01-15> marker "15. " at 75.20,17568.40 size 540.80x64
-                            line at y 17568.40: "     15. [663] Pocock, R.I. (1901). [664]\"Some new and old genera of"
-                            line at y 17584.40: "         S.-American Avicularidae\". Annals and Magazine of Natural History."
-                            line at y 17600.40: "         7th Series. 8 (48): 540–555."
-                            line at y 17616.40: "         [665]doi:[666]10.1080/03745480109443359."
-                          block <li#cite_note-kovarik2001-16> marker "16. " at 75.20,17634.00 size 540.80x32
-                            line at y 17634.00: "     16. [667] Kovařík, F (2001), Chov sklípkanů (Keeping Tarantulas);"
-                            line at y 17650.00: "         Madagaskar, [668]Jihlava, p. 23"
-                          block <li#cite_note-piper2007-17> marker "17. " at 75.20,17667.60 size 540.80x48
-                            line at y 17667.60: "     17. [669] Piper, R (2007) Extraordinary Animals: An Encyclopedia of"
-                            line at y 17683.60: "         Curious and Unusual Animals, [670]Greenwood Press,"
-                            line at y 17699.60: "         [671]ISBN [672]0313339228."
-                          block <li#cite_note-centip-18> marker "18. " at 75.20,17717.20 size 540.80x48
-                            line at y 17717.20: "     18. [673] [674]\"Wild or Giant Centipedes versus Other Predators\"."
-                            line at y 17733.20: "         howtogetridofhousecentipedes. [675]Archived from the original on 4"
-                            line at y 17749.20: "         March 2016. Retrieved 29 August 2015."
-                          block <li#cite_note-murtonbbc-19> marker "19. " at 75.20,17766.80 size 540.80x48
-                            line at y 17766.80: "     19. [676] Murton, Willow. [677]\"Tarantula kebab anyone?\". BBC Food"
-                            line at y 17782.80: "         Blog, with video from [678]Human Planet. BBC. [679]Archived from"
-                            line at y 17798.80: "         the original on 6 December 2011. Retrieved 7 December 2011."
-                          block <li#cite_note-Cooke1972-20> marker "20. " at 75.20,17816.40 size 540.80x48
-                            line at y 17816.40: "     20. [680] Cooke, J.A.L.; Roth, V.D.; Miller, F.H. (1972). \"The"
-                            line at y 17832.40: "         urticating hairs of theraphosid spiders\". American Museum"
-                            line at y 17848.40: "         Novitates: 2498. [681]hdl:[682]2246/2705."
-                          block <li#cite_note-klatil-21> marker "21. " at 75.20,17866 size 540.80x64
-                            line at y 17866: "     21. [683] Klátil, Lubomír (1998). [684]Sklípkani: krasavci s chlupatýma"
-                            line at y 17882: "         nohama. Nakl. Kabourek Zlín. p. 40."
-                            line at y 17898: "         [685]ISBN [686]978-80-901466-5-5. [687]Archived from the original"
-                            line at y 17914: "         on 31 December 2013."
-                          block <li#cite_note-nbc-22> marker "22. " at 75.20,17931.60 size 540.80x32
-                            line at y 17931.60: "     22. [688] [689]Tarantula shoots sharp bristles into owner's"
-                            line at y 17947.60: "         eye[[690]dead link] NBC News/LiveScience"
-                          block <li#cite_note-wonderbook-23> marker "23. " at 75.20,17965.20 size 540.80x32
-                            line at y 17965.20: "     23. [691] [692]Huntsman Spiders [693]Archived 12 July 2009 at the"
-                            line at y 17981.20: "         [694]Wayback Machine at The Australian Wonder Book of Knowledge"
-                          block <li#cite_note-Bertani2008-24> marker "24. " at 75.20,17998.80 size 540.80x80
-                            line at y 17998.80: "     24. [695] [696]Bertani, R.; Fukushima, C.S.; Júnior, P.I.S. (2008)."
-                            line at y 18014.80: "         [697]\"Mating behavior of Sickius longibulbi (Araneae,"
-                            line at y 18030.80: "         Theraphosidae, Ischnocolinae), a spider that lacks spermathecae\""
-                            line at y 18046.80: "         (PDF). The Journal of Arachnology. 36 (2): 331–335."
-                            line at y 18062.80: "         [698]doi:[699]10.1636/CSt07-100.1. [700]S2CID [701]55978068."
-                          block <li#cite_note-Gallon2003-25> marker "25. " at 75.20,18080.40 size 540.80x64
-                            line at y 18080.40: "     25. [702] Gallon, R. C. (2003). [703]\"A new African arboreal genus and"
-                            line at y 18096.40: "         species of theraphosid spider (Araneae, Theraphosidae,"
-                            line at y 18112.40: "         Stromatopelminae) which lacks spermathecae\" (PDF). Bulletin of the"
-                            line at y 18128.40: "         British Arachnological Society. 12 (9): 405–411."
-                          block <li#cite_note-Schultz-26> marker "26. " at 75.20,18146.00 size 540.80x48
-                            line at y 18146.00: "     26. [704] [705] Schultz, Stanley A.; Schultz, Marguerite J. (1998). The"
-                            line at y 18162.00: "         Tarantula Keeper's Guide. Barron's Educational Series. p. 75."
-                            line at y 18178.00: "         [706]ISBN [707]0-7641-0076-9."
-                          block <li#cite_note-rosehairt-27> marker "27. " at 75.20,18195.60 size 540.80x48
-                            line at y 18195.60: "     27. [708] Animal-World. [709]\"Rose-haired Tarantula\". Animal World."
-                            line at y 18211.60: "         Archived from [710]the original on 11 January 2017. Retrieved 13"
-                            line at y 18227.60: "         February 2017."
-                          block <li#cite_note-Ferretti-28> marker "28. " at 75.20,18245.20 size 540.80x144
-                            line at y 18245.20: "     28. [711] Ferretti, Nelson; Pérez-Miles, Fernando; González, Alda (13"
-                            line at y 18261.20: "         May 2014). \"Historical relationships among Argentinean"
-                            line at y 18277.20: "         biogeographic provinces based on mygalomorph spider distribution"
-                            line at y 18293.20: "         data (Araneae: Mygalomorphae)\". Studies on Neotropical Fauna and"
-                            line at y 18309.20: "         Environment. 49 (1): 2. [712]Bibcode:[713]2014SNFE...49....1F."
-                            line at y 18325.20: "         [714]doi:[715]10.1080/01650521.2014.903616."
-                            line at y 18341.20: "         [716]hdl:[717]11336/33878. [718]S2CID [719]85259715. Mygalomorph"
-                            line at y 18357.20: "         spiders are well-suited models for biogeographical analysis... They"
-                            line at y 18373.20: "         are long-lived and univoltine, and show high local endemicity."
-                          block <li#cite_note-Punzo-29> marker "29. " at 75.20,18390.80 size 540.80x48
-                            line at y 18390.80: "     29. [720] Punzo, Fred (2007). Spiders: Biology, Ecology, Natural"
-                            line at y 18406.80: "         History, and Behaviour. Brill. p. 182."
-                            line at y 18422.80: "         [721]ISBN [722]978-90-04-15664-7."
-                          block <li#cite_note-Punzo1999-30> marker "30. " at 75.20,18440.40 size 540.80x64
-                            line at y 18440.40: "     30. [723] Punzo, Fred (1999). \"Aspects of the natural history and"
-                            line at y 18456.40: "         behavioural ecology of the tarantula spider Aphonopelma hentzi"
-                            line at y 18472.40: "         (Girard, 1854) (Orthognatha, Theraphosidae)\". Bulletin of the"
-                            line at y 18488.40: "         British Arachnological Society. 11 (4): 122."
-                          block <li#cite_note-tarfacts-31> marker "31. " at 75.20,18506.00 size 540.80x32
-                            line at y 18506.00: "     31. [724] [725]\"Tarantula Facts\". Live Science. [726]Archived from the"
-                            line at y 18522.00: "         original on 13 February 2017. Retrieved 13 February 2017."
-                          block <li#cite_note-Thor69-32> marker "32. " at 75.20,18539.60 size 540.80x64
-                            line at y 18539.60: "     32. [727] Thorell, T. (1869), \"On European spiders. Part I. Review of"
-                            line at y 18555.60: "         the European genera of spiders, preceded by some observations on"
-                            line at y 18571.60: "         zoological nomenclature\", Nova Acta Regiae Societatis Scientiarum"
-                            line at y 18587.60: "         Upsaliensis, Series 3, 7: 1–108"
-                          block <li#cite_note-Thor70-33> marker "33. " at 75.20,18605.20 size 540.80x32
-                            line at y 18605.20: "     33. [728] Thorell, T. (1870), \"On European spiders\", Nova Acta Regiae"
-                            line at y 18621.20: "         Societatis Scientiarum Upsaliensis, Series 3, 7: 109–242"
-                          block <li#cite_note-FoleLuddChenKreh19-34> marker "34. " at 75.20,18638.79 size 540.80x160
-                            line at y 18638.79: "     34. [729] [730] [731] Foley, Saoirse; Lüddecke, Tim; Cheng, Dong-Qiang;"
-                            line at y 18654.79: "         Krehenwinkel, Henrik; Künzel, Sven; Longhorn, Stuart J.; Wendt,"
-                            line at y 18670.79: "         Ingo; von Wirth, Volker; Tänzler, Rene; Vences, Miguel & Piel,"
-                            line at y 18686.79: "         William H. (2019). \"Tarantula phylogenomics: A robust phylogeny of"
-                            line at y 18702.79: "         deep theraphosid clades inferred from transcriptome data sheds"
-                            line at y 18718.79: "         light on the prickly issue of urticating setae evolution\"."
-                            line at y 18734.79: "         Molecular Phylogenetics and Evolution. 140 106573."
-                            line at y 18750.79: "         [732]Bibcode:[733]2019MolPE.14006573F."
-                            line at y 18766.79: "         [734]doi:[735]10.1016/j.ympev.2019.106573. [736]PMID [737]31374259."
-                            line at y 18782.79: "         [738]S2CID [739]199389268."
-                          block <li#cite_note-35> marker "35. " at 75.20,18800.39 size 540.80x64
-                            line at y 18800.39: "     35. [740] Dunlop, J. A., Penney, D. & Jekel, D. (2020). [741]A summary"
-                            line at y 18816.39: "         list of fossil spiders and their relatives (PDF). Natural History"
-                            line at y 18832.39: "         Museum Bern: World Spider Catalog. p. 142. Archived from [742]the"
-                            line at y 18848.39: "         original (PDF) on 7 October 2024. Retrieved 20 November 2025."
-                          block <li#cite_note-Wund20-36> marker "36. " at 75.20,18865.99 size 540.80x80
-                            line at y 18865.99: "     36. [743] Wunderlich, J.; Müller, Patrick (2020). [744]\"New and already"
-                            line at y 18881.99: "         described fossil spiders (Araneae) of 20 families in mid and late"
-                            line at y 18897.99: "         Cretaceous Burmese amber with notes on spider phylogeny, evolution"
-                            line at y 18913.99: "         and classification\" (PDF). Beiträge zur Araneologie. 13: 22–164."
-                            line at y 18929.99: "         Retrieved 28 March 2024. pp. 43–45."
-                  block <section#mwBLE> at 24,18953.99 size 592x129.12
-                    block <div> at 24,18953.99 size 592x26.72
-                      line at y 18961.99: "   Further reading"
-                    block <ul#mwBLI> at 49.60,18985.52 size 566.40x97.60
-                      block <li#mwBLM> marker "* " at 49.60,18985.52 size 566.40x48
-                        line at y 18985.52: "    * S. B. Reichling & R. C. West (1996). [745]\"A new genus and species of"
-                        line at y 19001.52: "      theraphosid spider from Belize (Araneae, Theraphosidae)\" (PDF)."
-                        line at y 19017.52: "      Journal of Arachnology. 24: 254–261."
-                      block <li#mwBLY> marker "* " at 49.60,19035.12 size 566.40x48
-                        line at y 19035.12: "    * [746]Raven R. R. (2005). [747]\"A new tarantula species from northern"
-                        line at y 19051.12: "      Australia (Araneae, Theraphosidae)\" (PDF). [748]Zootaxa. 1004: 15–28."
-                        line at y 19067.12: "      [749]doi:[750]10.11646/zootaxa.1004.1.2."
-                  block <section#mwBLk> at 24,19087.12 size 592x3619.88
-                    block <div> at 24,19087.12 size 592x26.72
-                      line at y 19095.12: "   External links"
-                    block <ul#mwBLo> at 49.60,19118.64 size 566.40x32
-                      block <li#mwBLs> marker "* " at 49.60,19118.64 size 566.40x32
-                        line at y 19118.64: "    * [751]Citizen science observations for Tarantula at [752]iNaturalist"
-                        line at y 19134.64: "      [753]Edit this at Wikidata"
-                    block <ul#mwBL0> at 49.60,19155.44 size 566.40x49.60
-                      block <li#mwBL4> marker "* " at 49.60,19155.44 size 566.40x16
-                        line at y 19155.44: "    * [754]Listing of all currently named Theraphosidae"
-                      block <li#mwBMA> marker "* " at 49.60,19173.04 size 566.40x32
-                        line at y 19173.04: "    * NMSU Entomology Plant Pathology & Weed Science. [755]\"The Spiders of"
-                        line at y 19189.04: "      the Arid Southwest\". Retrieved 15 July 2013."
-                    anonymous block at 24,19206.64 size 592x0
-                      float <div#mwBMQ> at 378,19210.64 size 238x120
-                        block <div> at 378,19210.64 size 238x120
-                          block <div> at 378,19252.64 size 134.40x36
-                            line at y 19254.64: "                                                 [756]Wikisource"
-                            line at y 19270.64: "                                                      logo"
-                          block <div> at 512.40,19210.64 size 148.80x120
-                            anonymous block at 526.80,19214.64 size 120.00x80
-                              line at y 19214.64: "                                                                  English"
-                              line at y 19230.64: "                                                                  [757]Wikisource"
-                              line at y 19246.64: "                                                                  has original"
-                              line at y 19262.64: "                                                                  text related to"
-                              line at y 19278.64: "                                                                  this article:"
-                            block <div> at 536.80,19294.64 size 110.00x32
-                              line at y 19294.64: "                                                                   [758]The Life"
-                              line at y 19310.64: "                                                                   of the Spider"
-                    block <div#mwBMU> at 24,19206.64 size 592x0
-                    block <div#mwBMY> at 24,19334.64 size 592x2892.36
-                      block <table> at 27,19337.64 size 586x2886.36
-                        block <tbody> at 27,19344 size 586x2880
-                          block <tr> at 27,19344 size 586x16
-                            block <th> colspan 2 at 27,19344 size 584x16
-                              anonymous block at 43,19344 size 552x0
-                                float <div> at 43,19344 size 144x16
-                                  line at y 19344: "     [759]v[760]t[761]e"
-                              block <div#Extant_Araneae_families9236> at 107,19344 size 424x16
-                                line at y 19344: "                               Extant [762]Araneae families"
-                          block <tr> at 27,19376 size 586x48
-                            block <td> colspan 2 at 27,19376 size 584x48
-                              block <div> at 43,19374 size 552x36
-                                block <ul> at 43,19374 size 552x36
-                                  line at y 19376: "           Kingdom: [763]Animalia Phylum: [764]Arthropoda Subphylum:"
-                                  line at y 19392: "                    [765]Chelicerata Class: [766]Arachnida"
-                          block <tr> at 27,19440 size 586x64
-                            block <td> colspan 2 at 27,19440 size 584x64
-                              block <div> at 27,19440 size 584x0
-                              block <table> at 27,19440 size 584x64
-                                block <tbody> at 27,19440 size 584x64
-                                  block <tr> at 27,19440 size 584x16
-                                    block <th> colspan 2 at 27,19440 size 584x16
-                                      block <div#Suborder_Mesothelae150> at 107,19440 size 424x16
-                                        line at y 19440: "                           Suborder [767]Mesothelae"
-                                  block <tr> at 27,19472 size 584x32
-                                    block <td> colspan 2 at 27,19472 size 584x32
-                                      block <div> at 27,19470 size 584x20
-                                        block <ul> at 31,19470 size 576x20
-                                          line at y 19472: "    [768]Liphistiidae (segmented spiders) [769]Liphistius [770]Heptathelinae"
-                              block <div> at 27,19504 size 584x0
-                          block <tr> at 27,19520 size 586x2656
-                            block <td> colspan 2 at 27,19520 size 584x2656
-                              block <div> at 27,19520 size 584x0
-                              block <table> at 27,19520 size 584x2656
-                                block <tbody> at 27,19520 size 584x2656
-                                  block <tr> at 27,19520 size 584x16
-                                    block <th> colspan 2 at 27,19520 size 584x16
-                                      block <div#Suborder_Opisthothelae8077> at 107,19520 size 424x16
-                                        line at y 19520: "                          Suborder [771]Opisthothelae"
-                                  block <tr> at 27,19552 size 584x2624
-                                    block <td> colspan 2 at 27,19552 size 584x2624
-                                      block <div> at 27,19552 size 584x0
-                                      block <table> at 27,19552 size 584x2624
-                                        block <tbody> at 27,19552 size 584x2624
-                                          block <tr> at 27,19552 size 584x368
-                                            block <th> at 27,19552 size 176x368
-                                              line at y 19728: "     [772]Mygalomorphae"
-                                            block <td> at 211,19552 size 400x368
-                                              block <div> at 211,19552 size 400x0
-                                              block <table> at 211,19552 size 400x368
-                                                block <tbody> at 211,19552 size 400x368
-                                                  block <tr> at 211,19552 size 400x368
-                                                    block <td> colspan 2 at 211,19552 size 400x368
-                                                      block <div> at 211,19550 size 400x356
-                                                        block <ul> at 215,19550 size 392x356
-                                                          line at y 19552: "                           [773]Actinopodidae (mouse spiders and relatives)"
-                                                          line at y 19568: "                           [774]Anamidae [775]Antrodiaetidae (folding"
-                                                          line at y 19584: "                           trapdoor spiders) [776]Atracidae (Australian"
-                                                          line at y 19600: "                           funnel-web spiders) [777]Atypidae (atypical"
-                                                          line at y 19616: "                           tarantulas or purseweb spiders) [778]Barychelidae"
-                                                          line at y 19632: "                           (brushed trapdoor spiders) [779]Bemmeridae"
-                                                          line at y 19648: "                           [780]Ctenizidae (cork-lid trapdoor spiders)"
-                                                          line at y 19664: "                           [781]Cyrtaucheniidae (wafer trapdoor spiders)"
-                                                          line at y 19680: "                           [782]Dipluridae (funnel-web tarantulas)"
-                                                          line at y 19696: "                           [783]Entypesidae [784]Euagridae [785]Euctenizidae"
-                                                          line at y 19712: "                           [786]Halonoproctidae [787]Hexathelidae"
-                                                          line at y 19728: "                           (funnel-webs or venomous funnel-web tarantulas)"
-                                                          line at y 19744: "                           [788]Hexurellidae [789]Idiopidae"
-                                                          line at y 19760: "                           [790]Ischnothelidae [791]Macrothelidae"
-                                                          line at y 19776: "                           [792]Mecicobothriidae (dwarf tarantulas)"
-                                                          line at y 19792: "                           [793]Megahexuridae [794]Microhexuridae"
-                                                          line at y 19808: "                           [795]Microstigmatidae [796]Migidae (tree trapdoor"
-                                                          line at y 19824: "                           spiders) [797]Nemesiidae (funnel-web tarantulas)"
-                                                          line at y 19840: "                           [798]Paratropididae (bald-legged spiders)"
-                                                          line at y 19856: "                           [799]Porrhothelidae [800]Pycnothelidae"
-                                                          line at y 19872: "                           [801]Rhytidicolidae [802]Stasimopidae"
-                                                          line at y 19888: "                           [803]Theraphosidae (true tarantulas)"
-                                              block <div> at 211,19920 size 400x0
-                                          block <tr> at 27,19936 size 584x2240
-                                            block <th> at 27,19936 size 176x2240
-                                              line at y 21040: "     [804]Araneomorphae"
-                                            block <td> at 211,19936 size 400x2240
-                                              block <div> at 211,19936 size 400x0
-                                              block <table> at 211,19936 size 400x2240
-                                                block <tbody> at 211,19936 size 400x2240
-                                                  block <tr> at 211,19936 size 400x656
-                                                    block <th> at 211,19936 size 160x656
-                                                      line at y 20256: "                            Non-entelegynes"
-                                                    block <td> at 379,19936 size 232x656
-                                                      block <div> at 379,19936 size 232x0
-                                                      block <table> at 379,19936 size 232x656
-                                                        block <tbody> at 379,19936 size 232x656
-                                                          block <tr> at 379,19936 size 232x656
-                                                            block <td> colspan 2 at 379,19936 size 232x656
-                                                              block <div> at 379,19934 size 232x644
-                                                                block <ul> at 383,19934 size 224x644
-                                                                  line at y 19936: "                                                [805]Archaeidae (pelican"
-                                                                  line at y 19952: "                                                spiders)"
-                                                                  line at y 19968: "                                                [806]Archoleptonetidae"
-                                                                  line at y 19984: "                                                [807]Austrochilidae"
-                                                                  line at y 20000: "                                                [808]Caponiidae"
-                                                                  line at y 20016: "                                                [809]Diguetidae (coneweb"
-                                                                  line at y 20032: "                                                spiders) [810]Drymusidae"
-                                                                  line at y 20048: "                                                (false violin spiders)"
-                                                                  line at y 20064: "                                                [811]Dysderidae (woodlouse"
-                                                                  line at y 20080: "                                                hunters) [812]Filistatidae"
-                                                                  line at y 20096: "                                                (crevice weaver spiders)"
-                                                                  line at y 20112: "                                                [813]Gradungulidae"
-                                                                  line at y 20128: "                                                (large-clawed spiders)"
-                                                                  line at y 20144: "                                                [814]Huttoniidae"
-                                                                  line at y 20160: "                                                [815]Hypochilidae (lampshade"
-                                                                  line at y 20176: "                                                spiders) [816]Leptonetidae"
-                                                                  line at y 20192: "                                                [817]Mecysmaucheniidae"
-                                                                  line at y 20208: "                                                [818]Ochyroceratidae (midget"
-                                                                  line at y 20224: "                                                ground weavers)"
-                                                                  line at y 20240: "                                                [819]Oonopidae (goblin"
-                                                                  line at y 20256: "                                                spiders) [820]Orsolobidae"
-                                                                  line at y 20272: "                                                [821]Pacullidae"
-                                                                  line at y 20288: "                                                [822]Palpimanidae"
-                                                                  line at y 20304: "                                                (palp-footed spiders)"
-                                                                  line at y 20320: "                                                [823]Periegopidae"
-                                                                  line at y 20336: "                                                [824]Pholcidae (cellar"
-                                                                  line at y 20352: "                                                spiders) [825]Plectreuridae"
-                                                                  line at y 20368: "                                                [826]Psilodercidae"
-                                                                  line at y 20384: "                                                [827]Scytodidae (spitting"
-                                                                  line at y 20400: "                                                spiders) [828]Segestriidae"
-                                                                  line at y 20416: "                                                (tube-dwelling spiders)"
-                                                                  line at y 20432: "                                                [829]Sicariidae (violin"
-                                                                  line at y 20448: "                                                spiders, assassin spiders)"
-                                                                  line at y 20464: "                                                [830]Stenochilidae"
-                                                                  line at y 20480: "                                                [831]Telemidae (long-legged"
-                                                                  line at y 20496: "                                                cave spiders)"
-                                                                  line at y 20512: "                                                [832]Tetrablemmidae (armored"
-                                                                  line at y 20528: "                                                spiders)"
-                                                                  line at y 20544: "                                                [833]Trogloraptoridae"
-                                                                  line at y 20560: "                                                (Trogloraptor marchingtoni)"
-                                                      block <div> at 379,20592 size 232x0
-                                                  block <tr> at 211,20608 size 400x1568
-                                                    block <th> at 211,20608 size 160x1568
-                                                      line at y 21376: "                            [834]Entelegynae"
-                                                    block <td> at 379,20608 size 232x1568
-                                                      block <div> at 379,20608 size 232x0
-                                                      block <table> at 379,20608 size 232x1568
-                                                        block <tbody> at 379,20608 size 232x1568
-                                                          block <tr> at 379,20608 size 232x1568
-                                                            block <td> colspan 2 at 379,20608 size 232x1568
-                                                              block <div> at 379,20606 size 232x1556
-                                                                block <ul> at 383,20606 size 224x1556
-                                                                  line at y 20608: "                                                [835]Agelenidae (araneomorph"
-                                                                  line at y 20624: "                                                funnel weavers)"
-                                                                  line at y 20640: "                                                [836]Amaurobiidae (tangled"
-                                                                  line at y 20656: "                                                nest spiders) [837]Anapidae"
-                                                                  line at y 20672: "                                                [838]Ancylometidae"
-                                                                  line at y 20688: "                                                [839]Anyphaenidae"
-                                                                  line at y 20704: "                                                (anyphaenid sac spiders)"
-                                                                  line at y 20720: "                                                [840]Araneidae (orb-weaver"
-                                                                  line at y 20736: "                                                spiders) [841]Arkyidae"
-                                                                  line at y 20752: "                                                [842]Cheiracanthiidae"
-                                                                  line at y 20768: "                                                [843]Cicurinidae"
-                                                                  line at y 20784: "                                                [844]Cithaeronidae"
-                                                                  line at y 20800: "                                                [845]Clubionidae (sac"
-                                                                  line at y 20816: "                                                spiders) [846]Corinnidae"
-                                                                  line at y 20832: "                                                (dark sac spiders)"
-                                                                  line at y 20848: "                                                [847]Ctenidae (wandering"
-                                                                  line at y 20864: "                                                spiders or tropical wolf"
-                                                                  line at y 20880: "                                                spiders) [848]Cyatholipidae"
-                                                                  line at y 20896: "                                                [849]Cybaeidae"
-                                                                  line at y 20912: "                                                [850]Cycloctenidae"
-                                                                  line at y 20928: "                                                [851]Deinopidae (net-casting"
-                                                                  line at y 20944: "                                                spiders) [852]Desidae"
-                                                                  line at y 20960: "                                                (intertidal spiders)"
-                                                                  line at y 20976: "                                                [853]Dictynidae"
-                                                                  line at y 20992: "                                                [854]Dolomedidae"
-                                                                  line at y 21008: "                                                [855]Eresidae (velvet"
-                                                                  line at y 21024: "                                                spiders) [856]Fonteferreidae"
-                                                                  line at y 21040: "                                                [857]Gallieniellidae"
-                                                                  line at y 21056: "                                                [858]Gnaphosidae"
-                                                                  line at y 21072: "                                                (flat-bellied ground"
-                                                                  line at y 21088: "                                                spiders) [859]Hahniidae"
-                                                                  line at y 21104: "                                                (dwarf sheet spiders)"
-                                                                  line at y 21120: "                                                [860]Hersiliidae (tree trunk"
-                                                                  line at y 21136: "                                                spiders) [861]Homalonychidae"
-                                                                  line at y 21152: "                                                [862]Lamponidae"
-                                                                  line at y 21168: "                                                (white-tailed spiders)"
-                                                                  line at y 21184: "                                                [863]Linyphiidae (sheet"
-                                                                  line at y 21200: "                                                weavers or money spiders)"
-                                                                  line at y 21216: "                                                [864]Liocranidae (liocranid"
-                                                                  line at y 21232: "                                                sac spiders) [865]Lycosidae"
-                                                                  line at y 21248: "                                                (wolf spiders)"
-                                                                  line at y 21264: "                                                [866]Macrobunidae"
-                                                                  line at y 21280: "                                                [867]Malkaridae (shield"
-                                                                  line at y 21296: "                                                spiders) [868]Megadictynidae"
-                                                                  line at y 21312: "                                                [869]Mimetidae (pirate"
-                                                                  line at y 21328: "                                                spiders) [870]Miturgidae"
-                                                                  line at y 21344: "                                                [871]Myrmecicultoridae"
-                                                                  line at y 21360: "                                                [872]Mysmenidae (spurred"
-                                                                  line at y 21376: "                                                orb-weavers) [873]Nesticidae"
-                                                                  line at y 21392: "                                                (cave cobweb spiders)"
-                                                                  line at y 21408: "                                                [874]Nicodamidae (red and"
-                                                                  line at y 21424: "                                                black spiders)"
-                                                                  line at y 21440: "                                                [875]Oecobiidae (disc web"
-                                                                  line at y 21456: "                                                spiders) [876]Oxyopidae"
-                                                                  line at y 21472: "                                                (lynx spiders)"
-                                                                  line at y 21488: "                                                [877]Penestomidae"
-                                                                  line at y 21504: "                                                [878]Philodromidae (running"
-                                                                  line at y 21520: "                                                crab spiders)"
-                                                                  line at y 21536: "                                                [879]Phrurolithidae"
-                                                                  line at y 21552: "                                                [880]Physoglenidae"
-                                                                  line at y 21568: "                                                [881]Phyxelididae"
-                                                                  line at y 21584: "                                                [882]Pimoidae"
-                                                                  line at y 21600: "                                                [883]Pisauridae (nursery web"
-                                                                  line at y 21616: "                                                spiders) (including"
-                                                                  line at y 21632: "                                                [884]Halidae)"
-                                                                  line at y 21648: "                                                [885]Prodidomidae"
-                                                                  line at y 21664: "                                                [886]Psechridae"
-                                                                  line at y 21680: "                                                [887]Salticidae (jumping"
-                                                                  line at y 21696: "                                                spiders) [888]Selenopidae"
-                                                                  line at y 21712: "                                                [889]Senoculidae (bark"
-                                                                  line at y 21728: "                                                hunters) [890]Sparassidae"
-                                                                  line at y 21744: "                                                (huntsman spiders)"
-                                                                  line at y 21760: "                                                [891]Stiphidiidae"
-                                                                  line at y 21776: "                                                [892]Symphytognathidae"
-                                                                  line at y 21792: "                                                (dwarf orb-weavers)"
-                                                                  line at y 21808: "                                                [893]Synaphridae"
-                                                                  line at y 21824: "                                                [894]Synotaxidae"
-                                                                  line at y 21840: "                                                [895]Tetragnathidae (long"
-                                                                  line at y 21856: "                                                jawed orb-weavers)"
-                                                                  line at y 21872: "                                                [896]Theridiidae (tangle-web"
-                                                                  line at y 21888: "                                                spiders)"
-                                                                  line at y 21904: "                                                [897]Theridiosomatidae (ray"
-                                                                  line at y 21920: "                                                spiders) [898]Thomisidae"
-                                                                  line at y 21936: "                                                (crab spiders)"
-                                                                  line at y 21952: "                                                [899]Titanoecidae"
-                                                                  line at y 21968: "                                                [900]Toxopidae"
-                                                                  line at y 21984: "                                                [901]Trachelidae"
-                                                                  line at y 22000: "                                                [902]Trachycosmidae"
-                                                                  line at y 22016: "                                                [903]Trechaleidae"
-                                                                  line at y 22032: "                                                [904]Trochanteriidae"
-                                                                  line at y 22048: "                                                [905]Udubidae"
-                                                                  line at y 22064: "                                                [906]Uloboridae (cribellate"
-                                                                  line at y 22080: "                                                orb weavers)"
-                                                                  line at y 22096: "                                                [907]Viridasiidae"
-                                                                  line at y 22112: "                                                [908]Xenoctenidae"
-                                                                  line at y 22128: "                                                [909]Zodariidae (ant"
-                                                                  line at y 22144: "                                                spiders) [910]Zoropsidae"
-                                                      block <div> at 379,22176 size 232x0
-                                              block <div> at 211,22176 size 400x0
-                                      block <div> at 27,22176 size 584x0
-                              block <div> at 27,22176 size 584x0
-                          block <tr> at 27,22192 size 586x32
-                            block <td> colspan 2 at 27,22192 size 584x32
-                              block <div> at 43,22190 size 552x20
-                                block <ul> at 43,22190 size 552x20
-                                  line at y 22192: "      [911]Spider taxonomy Bold are families with more than 1000 species"
-                    block <div#mwBMc> at 24,22227 size 592x0
-                    block <div> at 24,22226 size 592x305
-                      block <table> at 27,22229 size 586x299
-                        block <tbody> at 27,22224 size 586x304
-                          block <tr> at 27,22224 size 586x16
-                            block <th> colspan 2 at 27,22224 size 584x16
-                              block <div#Taxon_identifiers3729> at 107,22224 size 424x16
-                                line at y 22224: "                            [912]Taxon identifiers"
-                          block <tr> at 27,22256 size 586x272
-                            block <th> at 27,22256 size 136x272
-                              line at y 22384: "     Theraphosidae"
-                            block <td> at 171,22256 size 440x272
-                              block <div> at 171,22254 size 440x260
-                                block <ul> at 175,22254 size 432x260
-                                  line at y 22256: "                      [913]Wikidata: [914]Q213383 [915]Wikispecies:"
-                                  line at y 22272: "                      [916]Theraphosidae [917]ADW: [918]Theraphosidae"
-                                  line at y 22288: "                      [919]AFD: [920]Theraphosidae BioLib: [921]133493"
-                                  line at y 22304: "                      [922]BOLD: [923]1427 [924]BugGuide: [925]1961"
-                                  line at y 22320: "                      [926]CoL: [927]H6K [928]EoL: [929]170 [930]EPPO:"
-                                  line at y 22336: "                      [931]1THPSF [932]Fauna Europaea: [933]10635 [934]Fauna"
-                                  line at y 22352: "                      Europaea (new):"
-                                  line at y 22368: "                      [935]84a219d3-b640-4b64-aee0-d308a7a54cff [936]GBIF"
-                                  line at y 22384: "                      (old): [937]5650 [938]iNaturalist: [939]47424"
-                                  line at y 22400: "                      [940]IRMNG: [941]101227 [942]ITIS: [943]847765"
-                                  line at y 22416: "                      [944]NCBI: [945]6895 NZOR:"
-                                  line at y 22432: "                      [946]5653106e-abf3-40fe-b3e5-3b2b9af0ce42 [947]Open"
-                                  line at y 22448: "                      Tree of Life: [948]614529 [949]Paleobiology Database:"
-                                  line at y 22464: "                      [950]257475 [951]Plazi:"
-                                  line at y 22480: "                      [952]A521879F-FFD8-FFA4-B99F-624AFBEDFC84 [953]WSC:"
-                                  line at y 22496: "                      [954]urn:lsid:nmbe.ch:spiderfam:0010"
-                    block <div#mwBMg> at 24,22531 size 592x0
-                    block <div#mwBMk> at 24,22530 size 592x177
-                      block <table> at 27,22533 size 586x171
-                        block <tbody> at 27,22528 size 586x176
-                          block <tr> at 27,22528 size 586x32
-                            block <th> colspan 2 at 27,22528 size 584x32
-                              block <div#Authority_control_databases_frameless&#124;text-top&#124;10px&#124;alt=Edit_this_at_Wikidata&#124;link=https&#58;//www.wikidata.org/wiki/Q213383#identifiers&#124;class=noprint&#124;Edit_this_at_Wikidata1061> at 107,22528 size 424x32
-                                line at y 22528: "              [955]Authority control databases [956]Edit this at"
-                                line at y 22544: "                                   Wikidata"
-                          block <tr> at 27,22576 size 586x32
-                            block <th> at 27,22576 size 136x32
-                              line at y 22576: "     International"
-                            block <td> at 171,22576 size 440x32
-                              block <div> at 171,22574 size 440x20
-                                block <ul> at 175,22574 size 432x20
-                                  line at y 22576: "                      [957]GND"
-                          block <tr> at 27,22624 size 586x32
-                            block <th> at 27,22624 size 136x32
-                              line at y 22624: "          National"
-                            block <td> at 171,22624 size 440x32
-                              block <div> at 171,22622 size 440x20
-                                block <ul> at 175,22622 size 432x20
-                                  line at y 22624: "                      [958]Czech Republic[959]Latvia[960]Israel"
-                          block <tr> at 27,22672 size 586x32
-                            block <th> at 27,22672 size 136x32
-                              line at y 22672: "             Other"
-                            block <td> at 171,22672 size 440x32
-                              block <div> at 171,22670 size 440x20
-                                block <ul> at 175,22670 size 432x20
-                                  line at y 22672: "                      [961]Yale LUX"
-              block <div#catlinks> at 24,22723 size 592x26
-                block <div#mw-normal-catlinks> at 29,22728 size 582x16
-                  line at y 22728: "    [962]Categories: [963]Extant Miocene first appearances[964]Tarantulas"
-        block <div> at 24,22749 size 592x444
-          block <footer#footer> at 24,22799 size 592x312
-            block <ul#footer-info> at 24,22811 size 592x128
-              anonymous block at 24,22811 size 592x32
-                line at y 22811: "   This page was last edited on 20 November 2026, at 15:51 (UTC). Page was"
-                line at y 22827: "   rendered with [965]Parsoid."
-              block <li#footer-info-copyright> at 24,22843 size 592x96
-                line at y 22851: "   Text is available under the [966]Creative Commons Attribution-ShareAlike"
-                line at y 22867: "   4.0 License; additional terms may apply. By using this site, you agree to"
-                line at y 22883: "   the [967]Terms of Use and [968]Privacy Policy. Wikipedia® is a registered"
-                line at y 22899: "   trademark of the [969]Wikimedia Foundation, Inc., a non-profit"
-                line at y 22915: "   organization."
-            block <ul#footer-places> at 24,22939 size 592x0
-              float <li#footer-places-privacy> at 24,22939 size 152x32
-                line at y 22947: "   [970]Privacy policy"
-              float <li#footer-places-about> at 192,22939 size 160x32
-                line at y 22947: "                        [971]About Wikipedia"
-              float <li#footer-places-disclaimers> at 368,22939 size 128x32
-                line at y 22947: "                                              [972]Disclaimers"
-              float <li#footer-places-contact> at 24,22971 size 176x32
-                line at y 22979: "   [973]Contact Wikipedia"
-              float <li#footer-places-legal-safety-contacts> at 216,22971 size 224x32
-                line at y 22979: "                           [974]Legal & safety contacts"
-              float <li#footer-places-wm-codeofconduct> at 24,23003 size 160x32
-                line at y 23011: "   [975]Code of Conduct"
-              float <li#footer-places-developers> at 200,23003 size 120x32
-                line at y 23011: "                         [976]Developers"
-              float <li#footer-places-statslink> at 336,23003 size 120x32
-                line at y 23011: "                                          [977]Statistics"
-              float <li#footer-places-cookiestatement> at 24,23035 size 168x32
-                line at y 23043: "   [978]Cookie statement"
-              float <li#footer-places-mobileview> at 208,23035 size 128x32
-                line at y 23043: "                          [979]Mobile view"
-            anonymous block at 24,22939 size 592x160
-              float <ul#footer-icons> at 24,23067 size 592x32
-                float <li#footer-copyrightico> at 32,23067 size 200x32
-                  line at y 23075: "    [980]Wikimedia Foundation"
-                float <li#footer-poweredbyico> at 240,23067 size 200x32
-                  line at y 23075: "                              [981]Powered by MediaWiki"
+                    block <div#mwAw4> at 24,16842.01 size 592x2119.99
+                      block <div#mwAw8> at 24,16842.01 size 592x2119.99
+                        block <ol#mwAxA> at 75.20,16842.01 size 540.80x2119.99
+                          block <li#cite_note-wsc-1> marker "1. " at 75.20,16842.01 size 540.80x48
+                            line at y 16842.01: "      1. ^ [607] [608] [609]\"Family Theraphosidae Thorell, 1869\". World"
+                            line at y 16858.01: "         Spider Catalog. [610]doi:[611]10.24436/2. Retrieved 22 January"
+                            line at y 16874.01: "         2026."
+                          block <li#cite_note-shultz2009-2> marker "2. " at 75.20,16891.61 size 540.80x48
+                            line at y 16891.61: "      2. [612]^ Shultz, Stanley; Shultz, Marguerite (2009). The Tarantula"
+                            line at y 16907.61: "         Keeper's Guide. Hauppauge, New York: Barron's. p. 28."
+                            line at y 16923.61: "         [613]ISBN [614]978-0-7641-3885-0."
+                          block <li#cite_note-WSC_stats-3> marker "3. " at 75.20,16941.21 size 540.80x32
+                            line at y 16941.21: "      3. [615]^ [616]\"Families\", World Spider Catalog, Natural History"
+                            line at y 16957.21: "         Museum Bern, retrieved 23 January 2026"
+                          block <li#cite_note-Blaikie97-4> marker "4. " at 75.20,16974.81 size 540.80x80
+                            line at y 16974.81: "      4. ^ [617] [618] Blaikie, Andrew J; John Ellis; Roshini Sanders;"
+                            line at y 16990.81: "         Caroline J. MacEwen (24 May 1997). [619]\"Eye disease associated"
+                            line at y 17006.81: "         with handling pet tarantulas: three case reports\". [620]BMJ. 314"
+                            line at y 17022.81: "         (7093): 1524–5. [621]doi:[622]10.1136/bmj.314.7093.1524."
+                            line at y 17038.81: "         [623]PMC [624]2126783. [625]PMID [626]9183200."
+                          block <li#cite_note-pomeroy2014-5> marker "5. " at 75.20,17056.41 size 540.80x80
+                            line at y 17056.41: "      5. [627]^ Pomeroy, R. (4 February 2014). Pub. Real Clear Science,"
+                            line at y 17072.41: "         \"Spiders, and Their Amazing Hydraulic Legs and Genitalia\"."
+                            line at y 17088.41: "         Retrieved 13 October 2019, from"
+                            line at y 17104.41: "         [628]https://www.realclearscience.com/blog/2013/02/spiders-their-am"
+                            line at y 17120.41: "         azing-hydraulic-legs-and-genitals.html."
+                          block <li#cite_note-Blondi-6> marker "6. " at 75.20,17138.01 size 540.80x64
+                            line at y 17138.01: "      6. [629]^ Jovan, Dennis, Kj, & Kenneth. (1 May 2019). Theraphosa"
+                            line at y 17154.01: "         blondi. Retrieved 13 October 2019, from"
+                            line at y 17170.01: "         [630]https://www.theraphosidae.be/en/theraphosa-blondi/"
+                            line at y 17186.01: "         [631]Archived 18 May 2021 at the [632]Wayback Machine."
+                          block <li#cite_note-lewis2014-7> marker "7. " at 75.20,17203.61 size 540.80x64
+                            line at y 17203.61: "      7. ^ [633] [634] Lewis, Tanya (17 October 2014). [635]\"Goliath"
+                            line at y 17219.61: "         Encounter: Puppy-Sized Spider Surprises Scientist in Rainforest\"."
+                            line at y 17235.61: "         LiveScience.com. Live Science. [636]Archived from the original on 4"
+                            line at y 17251.61: "         December 2014. Retrieved 29 November 2014."
+                          block <li#cite_note-faunaf-8> marker "8. " at 75.20,17269.21 size 540.80x32
+                            line at y 17269.21: "      8. ^ [637] [638] [639]\"Tarantula vs Other Spiders – 7 Key Differences"
+                            line at y 17285.21: "         – Fauna Facts\". Retrieved 15 July 2022."
+                          block <li#cite_note-JHFLS-9> marker "9. " at 75.20,17302.80 size 540.80x32
+                            line at y 17302.80: "      9. ^ [640] [641] Fabre, Jean-Henri; Translated by Alexander Teixeira"
+                            line at y 17318.80: "         de Mattos (1916) [642]The Life of the spider, Dodd, Mead, New York."
+                          block <li#cite_note-taranto-10> marker "10. " at 75.20,17336.40 size 540.80x32
+                            line at y 17336.40: "     10. [643]^ [644]\"Taranto\". lifeinitaly. [645]Archived from the original"
+                            line at y 17352.40: "         on 4 September 2015. Retrieved 29 August 2015."
+                          block <li#cite_note-EstrCame12-11> marker "11. " at 75.20,17370.00 size 540.80x64
+                            line at y 17370.00: "     11. ^ [646] [647] [648] [649] [650] Estrada-Alvarez, Julio C. &"
+                            line at y 17386.00: "         Cameron, H.D. (2012). [651]\"Etymological origins of the generic"
+                            line at y 17402.00: "         names of Mexican tarantulas (Araneae:Theraphosidae)\". Revista"
+                            line at y 17418.00: "         Ibérica de Aracnología (21): 153–160. Retrieved 10 October 2019."
+                          block <li#cite_note-Koch50-12> marker "12. " at 75.20,17435.60 size 540.80x48
+                            line at y 17435.60: "     12. [652]^ Koch, C.L. (1850). [653]Übersicht des Arachnidensystems,"
+                            line at y 17451.60: "         Heft 5 (in German). Nürnberg: J.L. Lotzbeck. p. 73."
+                            line at y 17467.60: "         [654]doi:[655]10.5962/bhl.title.39561."
+                          block <li#cite_note-Foel92-13> marker "13. " at 75.20,17485.20 size 540.80x32
+                            line at y 17485.20: "     13. [656]^ Foelix, Rainer F. (1992). Biologie der Spinnen (in German)."
+                            line at y 17501.20: "         Stuttgart: Georg Thieme. p. 17. [657]ISBN [658]3-13-575802-8."
+                          block <li#cite_note-Schm94-14> marker "14. " at 75.20,17518.80 size 540.80x64
+                            line at y 17518.80: "     14. [659]^ Schmerler, Johann Adam (1794). [660]Lateinisch-deutsches und"
+                            line at y 17534.80: "         deutsch lateinisches Wörterbuch 3. Aufl, Volume 2 (in German and"
+                            line at y 17550.80: "         Latin). Erlangen: J.J. Palm. p. 2402. [661]OCLC [662]669374426."
+                            line at y 17566.80: "         Retrieved 10 October 2019."
+                          block <li#cite_note-Poco01-15> marker "15. " at 75.20,17584.40 size 540.80x64
+                            line at y 17584.40: "     15. [663]^ Pocock, R.I. (1901). [664]\"Some new and old genera of"
+                            line at y 17600.40: "         S.-American Avicularidae\". Annals and Magazine of Natural History."
+                            line at y 17616.40: "         7th Series. 8 (48): 540–555."
+                            line at y 17632.40: "         [665]doi:[666]10.1080/03745480109443359."
+                          block <li#cite_note-kovarik2001-16> marker "16. " at 75.20,17650.00 size 540.80x32
+                            line at y 17650.00: "     16. [667]^ Kovařík, F (2001), Chov sklípkanů (Keeping Tarantulas);"
+                            line at y 17666.00: "         Madagaskar, [668]Jihlava, p. 23"
+                          block <li#cite_note-piper2007-17> marker "17. " at 75.20,17683.60 size 540.80x48
+                            line at y 17683.60: "     17. [669]^ Piper, R (2007) Extraordinary Animals: An Encyclopedia of"
+                            line at y 17699.60: "         Curious and Unusual Animals, [670]Greenwood Press,"
+                            line at y 17715.60: "         [671]ISBN [672]0313339228."
+                          block <li#cite_note-centip-18> marker "18. " at 75.20,17733.20 size 540.80x48
+                            line at y 17733.20: "     18. [673]^ [674]\"Wild or Giant Centipedes versus Other Predators\"."
+                            line at y 17749.20: "         howtogetridofhousecentipedes. [675]Archived from the original on 4"
+                            line at y 17765.20: "         March 2016. Retrieved 29 August 2015."
+                          block <li#cite_note-murtonbbc-19> marker "19. " at 75.20,17782.80 size 540.80x48
+                            line at y 17782.80: "     19. [676]^ Murton, Willow. [677]\"Tarantula kebab anyone?\". BBC Food"
+                            line at y 17798.80: "         Blog, with video from [678]Human Planet. BBC. [679]Archived from"
+                            line at y 17814.80: "         the original on 6 December 2011. Retrieved 7 December 2011."
+                          block <li#cite_note-Cooke1972-20> marker "20. " at 75.20,17832.40 size 540.80x48
+                            line at y 17832.40: "     20. [680]^ Cooke, J.A.L.; Roth, V.D.; Miller, F.H. (1972). \"The"
+                            line at y 17848.40: "         urticating hairs of theraphosid spiders\". American Museum"
+                            line at y 17864.40: "         Novitates: 2498. [681]hdl:[682]2246/2705."
+                          block <li#cite_note-klatil-21> marker "21. " at 75.20,17882 size 540.80x64
+                            line at y 17882: "     21. [683]^ Klátil, Lubomír (1998). [684]Sklípkani: krasavci s"
+                            line at y 17898: "         chlupatýma nohama. Nakl. Kabourek Zlín. p. 40."
+                            line at y 17914: "         [685]ISBN [686]978-80-901466-5-5. [687]Archived from the original"
+                            line at y 17930: "         on 31 December 2013."
+                          block <li#cite_note-nbc-22> marker "22. " at 75.20,17947.60 size 540.80x32
+                            line at y 17947.60: "     22. [688]^ [689]Tarantula shoots sharp bristles into owner's"
+                            line at y 17963.60: "         eye[[690]dead link] NBC News/LiveScience"
+                          block <li#cite_note-wonderbook-23> marker "23. " at 75.20,17981.20 size 540.80x32
+                            line at y 17981.20: "     23. [691]^ [692]Huntsman Spiders [693]Archived 12 July 2009 at the"
+                            line at y 17997.20: "         [694]Wayback Machine at The Australian Wonder Book of Knowledge"
+                          block <li#cite_note-Bertani2008-24> marker "24. " at 75.20,18014.80 size 540.80x80
+                            line at y 18014.80: "     24. [695]^ [696]Bertani, R.; Fukushima, C.S.; Júnior, P.I.S. (2008)."
+                            line at y 18030.80: "         [697]\"Mating behavior of Sickius longibulbi (Araneae,"
+                            line at y 18046.80: "         Theraphosidae, Ischnocolinae), a spider that lacks spermathecae\""
+                            line at y 18062.80: "         (PDF). The Journal of Arachnology. 36 (2): 331–335."
+                            line at y 18078.80: "         [698]doi:[699]10.1636/CSt07-100.1. [700]S2CID [701]55978068."
+                          block <li#cite_note-Gallon2003-25> marker "25. " at 75.20,18096.40 size 540.80x64
+                            line at y 18096.40: "     25. [702]^ Gallon, R. C. (2003). [703]\"A new African arboreal genus and"
+                            line at y 18112.40: "         species of theraphosid spider (Araneae, Theraphosidae,"
+                            line at y 18128.40: "         Stromatopelminae) which lacks spermathecae\" (PDF). Bulletin of the"
+                            line at y 18144.40: "         British Arachnological Society. 12 (9): 405–411."
+                          block <li#cite_note-Schultz-26> marker "26. " at 75.20,18162.00 size 540.80x48
+                            line at y 18162.00: "     26. ^ [704] [705] Schultz, Stanley A.; Schultz, Marguerite J. (1998)."
+                            line at y 18178.00: "         The Tarantula Keeper's Guide. Barron's Educational Series. p. 75."
+                            line at y 18194.00: "         [706]ISBN [707]0-7641-0076-9."
+                          block <li#cite_note-rosehairt-27> marker "27. " at 75.20,18211.60 size 540.80x48
+                            line at y 18211.60: "     27. [708]^ Animal-World. [709]\"Rose-haired Tarantula\". Animal World."
+                            line at y 18227.60: "         Archived from [710]the original on 11 January 2017. Retrieved 13"
+                            line at y 18243.60: "         February 2017."
+                          block <li#cite_note-Ferretti-28> marker "28. " at 75.20,18261.20 size 540.80x144
+                            line at y 18261.20: "     28. [711]^ Ferretti, Nelson; Pérez-Miles, Fernando; González, Alda (13"
+                            line at y 18277.20: "         May 2014). \"Historical relationships among Argentinean"
+                            line at y 18293.20: "         biogeographic provinces based on mygalomorph spider distribution"
+                            line at y 18309.20: "         data (Araneae: Mygalomorphae)\". Studies on Neotropical Fauna and"
+                            line at y 18325.20: "         Environment. 49 (1): 2. [712]Bibcode:[713]2014SNFE...49....1F."
+                            line at y 18341.20: "         [714]doi:[715]10.1080/01650521.2014.903616."
+                            line at y 18357.20: "         [716]hdl:[717]11336/33878. [718]S2CID [719]85259715. “Mygalomorph"
+                            line at y 18373.20: "         spiders are well-suited models for biogeographical analysis... They"
+                            line at y 18389.20: "         are long-lived and univoltine, and show high local endemicity.”"
+                          block <li#cite_note-Punzo-29> marker "29. " at 75.20,18406.80 size 540.80x48
+                            line at y 18406.80: "     29. [720]^ Punzo, Fred (2007). Spiders: Biology, Ecology, Natural"
+                            line at y 18422.80: "         History, and Behaviour. Brill. p. 182."
+                            line at y 18438.80: "         [721]ISBN [722]978-90-04-15664-7."
+                          block <li#cite_note-Punzo1999-30> marker "30. " at 75.20,18456.40 size 540.80x64
+                            line at y 18456.40: "     30. [723]^ Punzo, Fred (1999). \"Aspects of the natural history and"
+                            line at y 18472.40: "         behavioural ecology of the tarantula spider Aphonopelma hentzi"
+                            line at y 18488.40: "         (Girard, 1854) (Orthognatha, Theraphosidae)\". Bulletin of the"
+                            line at y 18504.40: "         British Arachnological Society. 11 (4): 122."
+                          block <li#cite_note-tarfacts-31> marker "31. " at 75.20,18522.00 size 540.80x32
+                            line at y 18522.00: "     31. [724]^ [725]\"Tarantula Facts\". Live Science. [726]Archived from the"
+                            line at y 18538.00: "         original on 13 February 2017. Retrieved 13 February 2017."
+                          block <li#cite_note-Thor69-32> marker "32. " at 75.20,18555.60 size 540.80x64
+                            line at y 18555.60: "     32. [727]^ Thorell, T. (1869), \"On European spiders. Part I. Review of"
+                            line at y 18571.60: "         the European genera of spiders, preceded by some observations on"
+                            line at y 18587.60: "         zoological nomenclature\", Nova Acta Regiae Societatis Scientiarum"
+                            line at y 18603.60: "         Upsaliensis, Series 3, 7: 1–108"
+                          block <li#cite_note-Thor70-33> marker "33. " at 75.20,18621.20 size 540.80x32
+                            line at y 18621.20: "     33. [728]^ Thorell, T. (1870), \"On European spiders\", Nova Acta Regiae"
+                            line at y 18637.20: "         Societatis Scientiarum Upsaliensis, Series 3, 7: 109–242"
+                          block <li#cite_note-FoleLuddChenKreh19-34> marker "34. " at 75.20,18654.79 size 540.80x160
+                            line at y 18654.79: "     34. ^ [729] [730] [731] Foley, Saoirse; Lüddecke, Tim; Cheng,"
+                            line at y 18670.79: "         Dong-Qiang; Krehenwinkel, Henrik; Künzel, Sven; Longhorn, Stuart"
+                            line at y 18686.79: "         J.; Wendt, Ingo; von Wirth, Volker; Tänzler, Rene; Vences, Miguel &"
+                            line at y 18702.79: "         Piel, William H. (2019). \"Tarantula phylogenomics: A robust"
+                            line at y 18718.79: "         phylogeny of deep theraphosid clades inferred from transcriptome"
+                            line at y 18734.79: "         data sheds light on the prickly issue of urticating setae"
+                            line at y 18750.79: "         evolution\". Molecular Phylogenetics and Evolution. 140 106573."
+                            line at y 18766.79: "         [732]Bibcode:[733]2019MolPE.14006573F."
+                            line at y 18782.79: "         [734]doi:[735]10.1016/j.ympev.2019.106573. [736]PMID [737]31374259."
+                            line at y 18798.79: "         [738]S2CID [739]199389268."
+                          block <li#cite_note-35> marker "35. " at 75.20,18816.39 size 540.80x64
+                            line at y 18816.39: "     35. [740]^ Dunlop, J. A., Penney, D. & Jekel, D. (2020). [741]A summary"
+                            line at y 18832.39: "         list of fossil spiders and their relatives (PDF). Natural History"
+                            line at y 18848.39: "         Museum Bern: World Spider Catalog. p. 142. Archived from [742]the"
+                            line at y 18864.39: "         original (PDF) on 7 October 2024. Retrieved 20 November 2025."
+                          block <li#cite_note-Wund20-36> marker "36. " at 75.20,18881.99 size 540.80x80
+                            line at y 18881.99: "     36. [743]^ Wunderlich, J.; Müller, Patrick (2020). [744]\"New and"
+                            line at y 18897.99: "         already described fossil spiders (Araneae) of 20 families in mid"
+                            line at y 18913.99: "         and late Cretaceous Burmese amber with notes on spider phylogeny,"
+                            line at y 18929.99: "         evolution and classification\" (PDF). Beiträge zur Araneologie. 13:"
+                            line at y 18945.99: "         22–164. Retrieved 28 March 2024. pp. 43–45."
+                  block <section#mwBLE> at 24,18969.99 size 592x129.12
+                    block <div> at 24,18969.99 size 592x26.72
+                      line at y 18977.99: "   Further reading"
+                    block <ul#mwBLI> at 49.60,19001.52 size 566.40x97.60
+                      block <li#mwBLM> marker "* " at 49.60,19001.52 size 566.40x48
+                        line at y 19001.52: "    * S. B. Reichling & R. C. West (1996). [745]\"A new genus and species of"
+                        line at y 19017.52: "      theraphosid spider from Belize (Araneae, Theraphosidae)\" (PDF)."
+                        line at y 19033.52: "      Journal of Arachnology. 24: 254–261."
+                      block <li#mwBLY> marker "* " at 49.60,19051.12 size 566.40x48
+                        line at y 19051.12: "    * [746]Raven R. R. (2005). [747]\"A new tarantula species from northern"
+                        line at y 19067.12: "      Australia (Araneae, Theraphosidae)\" (PDF). [748]Zootaxa. 1004: 15–28."
+                        line at y 19083.12: "      [749]doi:[750]10.11646/zootaxa.1004.1.2."
+                  block <section#mwBLk> at 24,19103.12 size 592x3811.88
+                    block <div> at 24,19103.12 size 592x26.72
+                      line at y 19111.12: "   External links"
+                    block <ul#mwBLo> at 49.60,19134.64 size 566.40x32
+                      block <li#mwBLs> marker "* " at 49.60,19134.64 size 566.40x32
+                        line at y 19134.64: "    * [751]Citizen science observations for Tarantula at [752]iNaturalist"
+                        line at y 19150.64: "      [753]Edit this at Wikidata"
+                    block <ul#mwBL0> at 49.60,19171.44 size 566.40x49.60
+                      block <li#mwBL4> marker "* " at 49.60,19171.44 size 566.40x16
+                        line at y 19171.44: "    * [754]Listing of all currently named Theraphosidae"
+                      block <li#mwBMA> marker "* " at 49.60,19189.04 size 566.40x32
+                        line at y 19189.04: "    * NMSU Entomology Plant Pathology & Weed Science. [755]\"The Spiders of"
+                        line at y 19205.04: "      the Arid Southwest\". Retrieved 15 July 2013."
+                    anonymous block at 24,19222.64 size 592x0
+                      float <div#mwBMQ> at 378,19226.64 size 238x120
+                        block <div> at 378,19226.64 size 238x120
+                          block <div> at 378,19268.64 size 134.40x36
+                            line at y 19270.64: "                                                 [756]Wikisource"
+                            line at y 19286.64: "                                                      logo"
+                          block <div> at 512.40,19226.64 size 148.80x120
+                            anonymous block at 526.80,19230.64 size 120.00x80
+                              line at y 19230.64: "                                                                  English"
+                              line at y 19246.64: "                                                                  [757]Wikisource"
+                              line at y 19262.64: "                                                                  has original"
+                              line at y 19278.64: "                                                                  text related to"
+                              line at y 19294.64: "                                                                  this article:"
+                            block <div> at 536.80,19310.64 size 110.00x32
+                              line at y 19310.64: "                                                                   [758]The Life"
+                              line at y 19326.64: "                                                                   of the Spider"
+                    block <div#mwBMU> at 24,19222.64 size 592x0
+                    block <div#mwBMY> at 24,19350.64 size 592x3084.36
+                      block <table> at 27,19353.64 size 586x3078.36
+                        block <tbody> at 27,19360 size 586x3072
+                          block <tr> at 27,19360 size 586x16
+                            block <th> colspan 2 at 27,19360 size 584x16
+                              anonymous block at 43,19360 size 552x0
+                                float <div> at 43,19360 size 192x16
+                                  line at y 19360: "     [759]v · [760]t · [761]e"
+                              block <div#Extant_Araneae_families9236> at 107,19360 size 424x16
+                                line at y 19360: "                                  Extant [762]Araneae families"
+                          block <tr> at 27,19392 size 586x48
+                            block <td> colspan 2 at 27,19392 size 584x48
+                              block <div> at 43,19390 size 552x36
+                                block <ul> at 43,19390 size 552x36
+                                  line at y 19392: "         Kingdom: [763]Animalia · Phylum: [764]Arthropoda · Subphylum:"
+                                  line at y 19408: "                   [765]Chelicerata · Class: [766]Arachnida"
+                          block <tr> at 27,19456 size 586x80
+                            block <td> colspan 2 at 27,19456 size 584x80
+                              block <div> at 27,19456 size 584x0
+                              block <table> at 27,19456 size 584x80
+                                block <tbody> at 27,19456 size 584x80
+                                  block <tr> at 27,19456 size 584x16
+                                    block <th> colspan 2 at 27,19456 size 584x16
+                                      block <div#Suborder_Mesothelae150> at 107,19456 size 424x16
+                                        line at y 19456: "                           Suborder [767]Mesothelae"
+                                  block <tr> at 27,19488 size 584x48
+                                    block <td> colspan 2 at 27,19488 size 584x48
+                                      block <div> at 27,19486 size 584x36
+                                        block <ul> at 31,19486 size 576x36
+                                          line at y 19488: "            [768]Liphistiidae (segmented spiders) ([769]Liphistius ·"
+                                          line at y 19504: "                              [770]Heptathelinae)"
+                              block <div> at 27,19536 size 584x0
+                          block <tr> at 27,19552 size 586x2832
+                            block <td> colspan 2 at 27,19552 size 584x2832
+                              block <div> at 27,19552 size 584x0
+                              block <table> at 27,19552 size 584x2832
+                                block <tbody> at 27,19552 size 584x2832
+                                  block <tr> at 27,19552 size 584x16
+                                    block <th> colspan 2 at 27,19552 size 584x16
+                                      block <div#Suborder_Opisthothelae8077> at 107,19552 size 424x16
+                                        line at y 19552: "                          Suborder [771]Opisthothelae"
+                                  block <tr> at 27,19584 size 584x2800
+                                    block <td> colspan 2 at 27,19584 size 584x2800
+                                      block <div> at 27,19584 size 584x0
+                                      block <table> at 27,19584 size 584x2800
+                                        block <tbody> at 27,19584 size 584x2800
+                                          block <tr> at 27,19584 size 584x384
+                                            block <th> at 27,19584 size 176x384
+                                              line at y 19760: "     [772]Mygalomorphae"
+                                            block <td> at 211,19584 size 400x384
+                                              block <div> at 211,19584 size 400x0
+                                              block <table> at 211,19584 size 400x384
+                                                block <tbody> at 211,19584 size 400x384
+                                                  block <tr> at 211,19584 size 400x384
+                                                    block <td> colspan 2 at 211,19584 size 400x384
+                                                      block <div> at 211,19582 size 400x372
+                                                        block <ul> at 215,19582 size 392x372
+                                                          line at y 19584: "                           [773]Actinopodidae (mouse spiders and"
+                                                          line at y 19600: "                           relatives) · [774]Anamidae · [775]Antrodiaetidae"
+                                                          line at y 19616: "                           (folding trapdoor spiders) · [776]Atracidae"
+                                                          line at y 19632: "                           (Australian funnel-web spiders) · [777]Atypidae"
+                                                          line at y 19648: "                           (atypical tarantulas or purseweb spiders) ·"
+                                                          line at y 19664: "                           [778]Barychelidae (brushed trapdoor spiders) ·"
+                                                          line at y 19680: "                           [779]Bemmeridae · [780]Ctenizidae (cork-lid"
+                                                          line at y 19696: "                           trapdoor spiders) · [781]Cyrtaucheniidae (wafer"
+                                                          line at y 19712: "                           trapdoor spiders) · [782]Dipluridae (funnel-web"
+                                                          line at y 19728: "                           tarantulas) · [783]Entypesidae · [784]Euagridae ·"
+                                                          line at y 19744: "                           [785]Euctenizidae · [786]Halonoproctidae ·"
+                                                          line at y 19760: "                           [787]Hexathelidae (funnel-webs or venomous"
+                                                          line at y 19776: "                           funnel-web tarantulas) · [788]Hexurellidae ·"
+                                                          line at y 19792: "                           [789]Idiopidae · [790]Ischnothelidae ·"
+                                                          line at y 19808: "                           [791]Macrothelidae · [792]Mecicobothriidae (dwarf"
+                                                          line at y 19824: "                           tarantulas) · [793]Megahexuridae ·"
+                                                          line at y 19840: "                           [794]Microhexuridae · [795]Microstigmatidae ·"
+                                                          line at y 19856: "                           [796]Migidae (tree trapdoor spiders) ·"
+                                                          line at y 19872: "                           [797]Nemesiidae (funnel-web tarantulas) ·"
+                                                          line at y 19888: "                           [798]Paratropididae (bald-legged spiders) ·"
+                                                          line at y 19904: "                           [799]Porrhothelidae · [800]Pycnothelidae ·"
+                                                          line at y 19920: "                           [801]Rhytidicolidae · [802]Stasimopidae ·"
+                                                          line at y 19936: "                           [803]Theraphosidae (true tarantulas)"
+                                              block <div> at 211,19968 size 400x0
+                                          block <tr> at 27,19984 size 584x2400
+                                            block <th> at 27,19984 size 176x2400
+                                              line at y 21168: "     [804]Araneomorphae"
+                                            block <td> at 211,19984 size 400x2400
+                                              block <div> at 211,19984 size 400x0
+                                              block <table> at 211,19984 size 400x2400
+                                                block <tbody> at 211,19984 size 400x2400
+                                                  block <tr> at 211,19984 size 400x704
+                                                    block <th> at 211,19984 size 160x704
+                                                      line at y 20320: "                            Non-entelegynes"
+                                                    block <td> at 379,19984 size 232x704
+                                                      block <div> at 379,19984 size 232x0
+                                                      block <table> at 379,19984 size 232x704
+                                                        block <tbody> at 379,19984 size 232x704
+                                                          block <tr> at 379,19984 size 232x704
+                                                            block <td> colspan 2 at 379,19984 size 232x704
+                                                              block <div> at 379,19982 size 232x692
+                                                                block <ul> at 383,19982 size 224x692
+                                                                  line at y 19984: "                                                [805]Archaeidae (pelican"
+                                                                  line at y 20000: "                                                spiders) ·"
+                                                                  line at y 20016: "                                                [806]Archoleptonetidae ·"
+                                                                  line at y 20032: "                                                [807]Austrochilidae ·"
+                                                                  line at y 20048: "                                                [808]Caponiidae ·"
+                                                                  line at y 20064: "                                                [809]Diguetidae (coneweb"
+                                                                  line at y 20080: "                                                spiders) · [810]Drymusidae"
+                                                                  line at y 20096: "                                                (false violin spiders) ·"
+                                                                  line at y 20112: "                                                [811]Dysderidae (woodlouse"
+                                                                  line at y 20128: "                                                hunters) · [812]Filistatidae"
+                                                                  line at y 20144: "                                                (crevice weaver spiders) ·"
+                                                                  line at y 20160: "                                                [813]Gradungulidae"
+                                                                  line at y 20176: "                                                (large-clawed spiders) ·"
+                                                                  line at y 20192: "                                                [814]Huttoniidae ·"
+                                                                  line at y 20208: "                                                [815]Hypochilidae (lampshade"
+                                                                  line at y 20224: "                                                spiders) ·"
+                                                                  line at y 20240: "                                                [816]Leptonetidae ·"
+                                                                  line at y 20256: "                                                [817]Mecysmaucheniidae ·"
+                                                                  line at y 20272: "                                                [818]Ochyroceratidae (midget"
+                                                                  line at y 20288: "                                                ground weavers) ·"
+                                                                  line at y 20304: "                                                [819]Oonopidae (goblin"
+                                                                  line at y 20320: "                                                spiders) ·"
+                                                                  line at y 20336: "                                                [820]Orsolobidae ·"
+                                                                  line at y 20352: "                                                [821]Pacullidae ·"
+                                                                  line at y 20368: "                                                [822]Palpimanidae"
+                                                                  line at y 20384: "                                                (palp-footed spiders) ·"
+                                                                  line at y 20400: "                                                [823]Periegopidae ·"
+                                                                  line at y 20416: "                                                [824]Pholcidae (cellar"
+                                                                  line at y 20432: "                                                spiders) ·"
+                                                                  line at y 20448: "                                                [825]Plectreuridae ·"
+                                                                  line at y 20464: "                                                [826]Psilodercidae ·"
+                                                                  line at y 20480: "                                                [827]Scytodidae (spitting"
+                                                                  line at y 20496: "                                                spiders) · [828]Segestriidae"
+                                                                  line at y 20512: "                                                (tube-dwelling spiders) ·"
+                                                                  line at y 20528: "                                                [829]Sicariidae (violin"
+                                                                  line at y 20544: "                                                spiders, assassin spiders) ·"
+                                                                  line at y 20560: "                                                [830]Stenochilidae ·"
+                                                                  line at y 20576: "                                                [831]Telemidae (long-legged"
+                                                                  line at y 20592: "                                                cave spiders) ·"
+                                                                  line at y 20608: "                                                [832]Tetrablemmidae (armored"
+                                                                  line at y 20624: "                                                spiders) ·"
+                                                                  line at y 20640: "                                                [833]Trogloraptoridae"
+                                                                  line at y 20656: "                                                (Trogloraptor marchingtoni)"
+                                                      block <div> at 379,20688 size 232x0
+                                                  block <tr> at 211,20704 size 400x1680
+                                                    block <th> at 211,20704 size 160x1680
+                                                      line at y 21536: "                            [834]Entelegynae"
+                                                    block <td> at 379,20704 size 232x1680
+                                                      block <div> at 379,20704 size 232x0
+                                                      block <table> at 379,20704 size 232x1680
+                                                        block <tbody> at 379,20704 size 232x1680
+                                                          block <tr> at 379,20704 size 232x1680
+                                                            block <td> colspan 2 at 379,20704 size 232x1680
+                                                              block <div> at 379,20702 size 232x1668
+                                                                block <ul> at 383,20702 size 224x1668
+                                                                  line at y 20704: "                                                [835]Agelenidae (araneomorph"
+                                                                  line at y 20720: "                                                funnel weavers) ·"
+                                                                  line at y 20736: "                                                [836]Amaurobiidae (tangled"
+                                                                  line at y 20752: "                                                nest spiders) ·"
+                                                                  line at y 20768: "                                                [837]Anapidae ·"
+                                                                  line at y 20784: "                                                [838]Ancylometidae ·"
+                                                                  line at y 20800: "                                                [839]Anyphaenidae"
+                                                                  line at y 20816: "                                                (anyphaenid sac spiders) ·"
+                                                                  line at y 20832: "                                                [840]Araneidae (orb-weaver"
+                                                                  line at y 20848: "                                                spiders) · [841]Arkyidae ·"
+                                                                  line at y 20864: "                                                [842]Cheiracanthiidae ·"
+                                                                  line at y 20880: "                                                [843]Cicurinidae ·"
+                                                                  line at y 20896: "                                                [844]Cithaeronidae ·"
+                                                                  line at y 20912: "                                                [845]Clubionidae (sac"
+                                                                  line at y 20928: "                                                spiders) · [846]Corinnidae"
+                                                                  line at y 20944: "                                                (dark sac spiders) ·"
+                                                                  line at y 20960: "                                                [847]Ctenidae (wandering"
+                                                                  line at y 20976: "                                                spiders or tropical wolf"
+                                                                  line at y 20992: "                                                spiders) ·"
+                                                                  line at y 21008: "                                                [848]Cyatholipidae ·"
+                                                                  line at y 21024: "                                                [849]Cybaeidae ·"
+                                                                  line at y 21040: "                                                [850]Cycloctenidae ·"
+                                                                  line at y 21056: "                                                [851]Deinopidae (net-casting"
+                                                                  line at y 21072: "                                                spiders) · [852]Desidae"
+                                                                  line at y 21088: "                                                (intertidal spiders) ·"
+                                                                  line at y 21104: "                                                [853]Dictynidae ·"
+                                                                  line at y 21120: "                                                [854]Dolomedidae ·"
+                                                                  line at y 21136: "                                                [855]Eresidae (velvet"
+                                                                  line at y 21152: "                                                spiders) ·"
+                                                                  line at y 21168: "                                                [856]Fonteferreidae ·"
+                                                                  line at y 21184: "                                                [857]Gallieniellidae ·"
+                                                                  line at y 21200: "                                                [858]Gnaphosidae"
+                                                                  line at y 21216: "                                                (flat-bellied ground"
+                                                                  line at y 21232: "                                                spiders) · [859]Hahniidae"
+                                                                  line at y 21248: "                                                (dwarf sheet spiders) ·"
+                                                                  line at y 21264: "                                                [860]Hersiliidae (tree trunk"
+                                                                  line at y 21280: "                                                spiders) ·"
+                                                                  line at y 21296: "                                                [861]Homalonychidae ·"
+                                                                  line at y 21312: "                                                [862]Lamponidae"
+                                                                  line at y 21328: "                                                (white-tailed spiders) ·"
+                                                                  line at y 21344: "                                                [863]Linyphiidae (sheet"
+                                                                  line at y 21360: "                                                weavers or money spiders) ·"
+                                                                  line at y 21376: "                                                [864]Liocranidae (liocranid"
+                                                                  line at y 21392: "                                                sac spiders) ·"
+                                                                  line at y 21408: "                                                [865]Lycosidae (wolf"
+                                                                  line at y 21424: "                                                spiders) ·"
+                                                                  line at y 21440: "                                                [866]Macrobunidae ·"
+                                                                  line at y 21456: "                                                [867]Malkaridae (shield"
+                                                                  line at y 21472: "                                                spiders) ·"
+                                                                  line at y 21488: "                                                [868]Megadictynidae ·"
+                                                                  line at y 21504: "                                                [869]Mimetidae (pirate"
+                                                                  line at y 21520: "                                                spiders) · [870]Miturgidae ·"
+                                                                  line at y 21536: "                                                [871]Myrmecicultoridae ·"
+                                                                  line at y 21552: "                                                [872]Mysmenidae (spurred"
+                                                                  line at y 21568: "                                                orb-weavers) ·"
+                                                                  line at y 21584: "                                                [873]Nesticidae (cave cobweb"
+                                                                  line at y 21600: "                                                spiders) · [874]Nicodamidae"
+                                                                  line at y 21616: "                                                (red and black spiders) ·"
+                                                                  line at y 21632: "                                                [875]Oecobiidae (disc web"
+                                                                  line at y 21648: "                                                spiders) · [876]Oxyopidae"
+                                                                  line at y 21664: "                                                (lynx spiders) ·"
+                                                                  line at y 21680: "                                                [877]Penestomidae ·"
+                                                                  line at y 21696: "                                                [878]Philodromidae (running"
+                                                                  line at y 21712: "                                                crab spiders) ·"
+                                                                  line at y 21728: "                                                [879]Phrurolithidae ·"
+                                                                  line at y 21744: "                                                [880]Physoglenidae ·"
+                                                                  line at y 21760: "                                                [881]Phyxelididae ·"
+                                                                  line at y 21776: "                                                [882]Pimoidae ·"
+                                                                  line at y 21792: "                                                [883]Pisauridae (nursery web"
+                                                                  line at y 21808: "                                                spiders) (including"
+                                                                  line at y 21824: "                                                [884]Halidae) ·"
+                                                                  line at y 21840: "                                                [885]Prodidomidae ·"
+                                                                  line at y 21856: "                                                [886]Psechridae ·"
+                                                                  line at y 21872: "                                                [887]Salticidae (jumping"
+                                                                  line at y 21888: "                                                spiders) ·"
+                                                                  line at y 21904: "                                                [888]Selenopidae ·"
+                                                                  line at y 21920: "                                                [889]Senoculidae (bark"
+                                                                  line at y 21936: "                                                hunters) · [890]Sparassidae"
+                                                                  line at y 21952: "                                                (huntsman spiders) ·"
+                                                                  line at y 21968: "                                                [891]Stiphidiidae ·"
+                                                                  line at y 21984: "                                                [892]Symphytognathidae"
+                                                                  line at y 22000: "                                                (dwarf orb-weavers) ·"
+                                                                  line at y 22016: "                                                [893]Synaphridae ·"
+                                                                  line at y 22032: "                                                [894]Synotaxidae ·"
+                                                                  line at y 22048: "                                                [895]Tetragnathidae (long"
+                                                                  line at y 22064: "                                                jawed orb-weavers) ·"
+                                                                  line at y 22080: "                                                [896]Theridiidae (tangle-web"
+                                                                  line at y 22096: "                                                spiders) ·"
+                                                                  line at y 22112: "                                                [897]Theridiosomatidae (ray"
+                                                                  line at y 22128: "                                                spiders) · [898]Thomisidae"
+                                                                  line at y 22144: "                                                (crab spiders) ·"
+                                                                  line at y 22160: "                                                [899]Titanoecidae ·"
+                                                                  line at y 22176: "                                                [900]Toxopidae ·"
+                                                                  line at y 22192: "                                                [901]Trachelidae ·"
+                                                                  line at y 22208: "                                                [902]Trachycosmidae ·"
+                                                                  line at y 22224: "                                                [903]Trechaleidae ·"
+                                                                  line at y 22240: "                                                [904]Trochanteriidae ·"
+                                                                  line at y 22256: "                                                [905]Udubidae ·"
+                                                                  line at y 22272: "                                                [906]Uloboridae (cribellate"
+                                                                  line at y 22288: "                                                orb weavers) ·"
+                                                                  line at y 22304: "                                                [907]Viridasiidae ·"
+                                                                  line at y 22320: "                                                [908]Xenoctenidae ·"
+                                                                  line at y 22336: "                                                [909]Zodariidae (ant"
+                                                                  line at y 22352: "                                                spiders) · [910]Zoropsidae"
+                                                      block <div> at 379,22384 size 232x0
+                                              block <div> at 211,22384 size 400x0
+                                      block <div> at 27,22384 size 584x0
+                              block <div> at 27,22384 size 584x0
+                          block <tr> at 27,22400 size 586x32
+                            block <td> colspan 2 at 27,22400 size 584x32
+                              block <div> at 43,22398 size 552x20
+                                block <ul> at 43,22398 size 552x20
+                                  line at y 22400: "     [911]Spider taxonomy · Bold are families with more than 1000 species"
+                    block <div#mwBMc> at 24,22435 size 592x0
+                    block <div> at 24,22434 size 592x305
+                      block <table> at 27,22437 size 586x299
+                        block <tbody> at 27,22432 size 586x304
+                          block <tr> at 27,22432 size 586x16
+                            block <th> colspan 2 at 27,22432 size 584x16
+                              block <div#Taxon_identifiers3729> at 107,22432 size 424x16
+                                line at y 22432: "                            [912]Taxon identifiers"
+                          block <tr> at 27,22464 size 586x272
+                            block <th> at 27,22464 size 136x272
+                              line at y 22592: "     Theraphosidae"
+                            block <td> at 171,22464 size 440x272
+                              block <div> at 171,22462 size 440x260
+                                block <ul> at 175,22462 size 432x260
+                                  line at y 22464: "                      [913]Wikidata: [914]Q213383 · [915]Wikispecies:"
+                                  line at y 22480: "                      [916]Theraphosidae · [917]ADW: [918]Theraphosidae ·"
+                                  line at y 22496: "                      [919]AFD: [920]Theraphosidae · BioLib: [921]133493 ·"
+                                  line at y 22512: "                      [922]BOLD: [923]1427 · [924]BugGuide: [925]1961 ·"
+                                  line at y 22528: "                      [926]CoL: [927]H6K · [928]EoL: [929]170 · [930]EPPO:"
+                                  line at y 22544: "                      [931]1THPSF · [932]Fauna Europaea: [933]10635 ·"
+                                  line at y 22560: "                      [934]Fauna Europaea (new):"
+                                  line at y 22576: "                      [935]84a219d3-b640-4b64-aee0-d308a7a54cff · [936]GBIF"
+                                  line at y 22592: "                      (old): [937]5650 · [938]iNaturalist: [939]47424 ·"
+                                  line at y 22608: "                      [940]IRMNG: [941]101227 · [942]ITIS: [943]847765 ·"
+                                  line at y 22624: "                      [944]NCBI: [945]6895 · NZOR:"
+                                  line at y 22640: "                      [946]5653106e-abf3-40fe-b3e5-3b2b9af0ce42 · [947]Open"
+                                  line at y 22656: "                      Tree of Life: [948]614529 · [949]Paleobiology"
+                                  line at y 22672: "                      Database: [950]257475 · [951]Plazi:"
+                                  line at y 22688: "                      [952]A521879F-FFD8-FFA4-B99F-624AFBEDFC84 · [953]WSC:"
+                                  line at y 22704: "                      [954]urn:lsid:nmbe.ch:spiderfam:0010"
+                    block <div#mwBMg> at 24,22739 size 592x0
+                    block <div#mwBMk> at 24,22738 size 592x177
+                      block <table> at 27,22741 size 586x171
+                        block <tbody> at 27,22736 size 586x176
+                          block <tr> at 27,22736 size 586x32
+                            block <th> colspan 2 at 27,22736 size 584x32
+                              block <div#Authority_control_databases_frameless&#124;text-top&#124;10px&#124;alt=Edit_this_at_Wikidata&#124;link=https&#58;//www.wikidata.org/wiki/Q213383#identifiers&#124;class=noprint&#124;Edit_this_at_Wikidata1061> at 107,22736 size 424x32
+                                line at y 22736: "              [955]Authority control databases [956]Edit this at"
+                                line at y 22752: "                                   Wikidata"
+                          block <tr> at 27,22784 size 586x32
+                            block <th> at 27,22784 size 144x32
+                              line at y 22784: "      International"
+                            block <td> at 179,22784 size 432x32
+                              block <div> at 179,22782 size 432x20
+                                block <ul> at 183,22782 size 424x20
+                                  line at y 22784: "                       [957]GND"
+                          block <tr> at 27,22832 size 586x32
+                            block <th> at 27,22832 size 144x32
+                              line at y 22832: "           National"
+                            block <td> at 179,22832 size 432x32
+                              block <div> at 179,22830 size 432x20
+                                block <ul> at 183,22830 size 424x20
+                                  line at y 22832: "                       [958]Czech Republic · [959]Latvia · [960]Israel"
+                          block <tr> at 27,22880 size 586x32
+                            block <th> at 27,22880 size 144x32
+                              line at y 22880: "              Other"
+                            block <td> at 179,22880 size 432x32
+                              block <div> at 179,22878 size 432x20
+                                block <ul> at 183,22878 size 424x20
+                                  line at y 22880: "                       [961]Yale LUX"
+              block <div#catlinks> at 24,22931 size 592x26
+                block <div#mw-normal-catlinks> at 29,22936 size 582x16
+                  line at y 22936: "    [962]Categories: [963]Extant Miocene first appearances[964]Tarantulas"
+        block <div> at 24,22957 size 592x444
+          block <footer#footer> at 24,23007 size 592x312
+            block <ul#footer-info> at 24,23019 size 592x128
+              anonymous block at 24,23019 size 592x32
+                line at y 23019: "   This page was last edited on 20 November 2026, at 15:51 (UTC). Page was"
+                line at y 23035: "   rendered with [965]Parsoid."
+              block <li#footer-info-copyright> at 24,23051 size 592x96
+                line at y 23059: "   Text is available under the [966]Creative Commons Attribution-ShareAlike"
+                line at y 23075: "   4.0 License; additional terms may apply. By using this site, you agree to"
+                line at y 23091: "   the [967]Terms of Use and [968]Privacy Policy. Wikipedia® is a registered"
+                line at y 23107: "   trademark of the [969]Wikimedia Foundation, Inc., a non-profit"
+                line at y 23123: "   organization."
+            block <ul#footer-places> at 24,23147 size 592x0
+              float <li#footer-places-privacy> at 24,23147 size 152x32
+                line at y 23155: "   [970]Privacy policy"
+              float <li#footer-places-about> at 192,23147 size 160x32
+                line at y 23155: "                        [971]About Wikipedia"
+              float <li#footer-places-disclaimers> at 368,23147 size 128x32
+                line at y 23155: "                                              [972]Disclaimers"
+              float <li#footer-places-contact> at 24,23179 size 176x32
+                line at y 23187: "   [973]Contact Wikipedia"
+              float <li#footer-places-legal-safety-contacts> at 216,23179 size 224x32
+                line at y 23187: "                           [974]Legal & safety contacts"
+              float <li#footer-places-wm-codeofconduct> at 24,23211 size 160x32
+                line at y 23219: "   [975]Code of Conduct"
+              float <li#footer-places-developers> at 200,23211 size 120x32
+                line at y 23219: "                         [976]Developers"
+              float <li#footer-places-statslink> at 336,23211 size 120x32
+                line at y 23219: "                                          [977]Statistics"
+              float <li#footer-places-cookiestatement> at 24,23243 size 168x32
+                line at y 23251: "   [978]Cookie statement"
+              float <li#footer-places-mobileview> at 208,23243 size 128x32
+                line at y 23251: "                          [979]Mobile view"
+            anonymous block at 24,23147 size 592x160
+              float <ul#footer-icons> at 24,23275 size 592x32
+                float <li#footer-copyrightico> at 32,23275 size 200x32
+                  line at y 23283: "    [980]Wikimedia Foundation"
+                float <li#footer-poweredbyico> at 240,23275 size 200x32
+                  line at y 23283: "                              [981]Powered by MediaWiki"

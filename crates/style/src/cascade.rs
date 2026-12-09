@@ -10,10 +10,11 @@ use crate::flex::FlexStyle;
 use crate::grid::GridStyle;
 
 use crate::{
-    BorderStyle, BoxSizing, CaptionSide, Clear, Color, CssWideKeyword, Declaration, Display, Float,
-    FontStyle, FontWeight, LengthPercentage, LengthPercentageAuto, ListStyleType, MEDIUM_BORDER,
-    Overflow, Position, Property, Rgba, Rule, Specificity, Stylesheet, TRANSPARENT, TextAlign,
-    TextDecorationLine, Value, VerticalAlign, Viewport, Visibility, WhiteSpace, parse_declarations,
+    BorderStyle, BoxSizing, CaptionSide, Clear, Color, ContentPart, CssWideKeyword, Declaration,
+    Display, Float, FontStyle, FontWeight, LengthPercentage, LengthPercentageAuto, ListStyleType,
+    MEDIUM_BORDER, Overflow, Position, Property, Rgba, Rule, Specificity, Stylesheet, TRANSPARENT,
+    TextAlign, TextDecorationLine, Value, VerticalAlign, Viewport, Visibility, WhiteSpace,
+    parse_declarations,
 };
 
 /// The built-in stylesheet every page starts with.
@@ -105,6 +106,14 @@ pub struct ComputedStyle {
     /// element grows to hold the floats in it. (`::after` boxes aren't
     /// made yet, but this is what that one does.)
     pub clear_after: Clear,
+    /// `content`, for a `::before` or `::after` box: `None` makes no box.
+    /// Not inherited.
+    pub content: Option<Vec<ContentPart>>,
+    /// The style of the element's `::before` box, if it has one: its
+    /// `content` isn't `none` and its `display` isn't `none`.
+    pub before: Option<Box<ComputedStyle>>,
+    /// The style of its `::after` box, likewise.
+    pub after: Option<Box<ComputedStyle>>,
     /// Whether the element is "visually hidden": absolutely positioned
     /// and cut down to a pixel, there only for screen readers. Its
     /// `position` and `width` are then put back to normal, for when it is
@@ -191,6 +200,9 @@ impl ComputedStyle {
         clear: Clear::None,
         overflow: [Overflow::Visible; 2],
         clear_after: Clear::None,
+        content: None,
+        before: None,
+        after: None,
         visually_hidden: false,
         vertical_align: VerticalAlign::Baseline,
         border_style: [BorderStyle::None; 4],
@@ -330,6 +342,12 @@ fn describe(style: &ComputedStyle) -> String {
     }
     if style.clear_after != initial.clear_after {
         parts.push(format!("::after clear: {}", style.clear_after.as_css()));
+    }
+    for (name, pseudo) in [("before", &style.before), ("after", &style.after)] {
+        if let Some(content) = pseudo.as_ref().and_then(|pseudo| pseudo.content.as_ref()) {
+            let parts_css: Vec<String> = content.iter().map(|part| part.as_css()).collect();
+            parts.push(format!("::{name} content: {}", parts_css.join(" ")));
+        }
     }
     if style.overflow != initial.overflow {
         let [x, y] = style.overflow;
@@ -563,6 +581,8 @@ struct Cascade<'a> {
     /// Every rule that applies, with whether it is the page's, in order.
     /// Worked out once, not for every element.
     rules: Vec<(&'a Rule, bool)>,
+    /// Those for `::before` boxes.
+    before_rules: Vec<(&'a Rule, bool)>,
     /// Those for `::after` boxes.
     after_rules: Vec<(&'a Rule, bool)>,
 }
@@ -581,16 +601,24 @@ impl<'a> Cascade<'a> {
             .flat_map(|(sheet, is_author)| sheet.rules.iter().map(move |rule| (rule, is_author)))
             .filter(|(rule, _)| rule.media_matches(viewport))
             .collect();
-        let after_rules = rules
-            .iter()
-            .copied()
-            .filter(|(rule, _)| {
-                rule.selectors
-                    .iter()
-                    .any(|selector| selector.pseudo_element.as_deref() == Some("after"))
-            })
-            .collect();
-        Cascade { rules, after_rules }
+        let for_pseudo = |name: &str| {
+            rules
+                .iter()
+                .copied()
+                .filter(|(rule, _)| {
+                    rule.selectors
+                        .iter()
+                        .any(|selector| selector.pseudo_element.as_deref() == Some(name))
+                })
+                .collect()
+        };
+        let before_rules = for_pseudo("before");
+        let after_rules = for_pseudo("after");
+        Cascade {
+            rules,
+            before_rules,
+            after_rules,
+        }
     }
 
     /// The style of element `id`, whose parent's style is `parent` (`None`
@@ -633,16 +661,50 @@ impl<'a> Cascade<'a> {
             // See https://www.w3.org/TR/css-display-3/#transformations
             style.display = blockify(style.display);
         }
-        if !self.after_rules.is_empty() {
-            let after = cascade(document, id, &self.after_rules, &[], &[], Some("after"));
-            if !after.is_empty() {
-                let after = compute(&after, &style, custom);
-                if after.display != Display::None {
-                    style.clear_after = after.clear;
-                }
-            }
+        let before = self.pseudo_style(document, id, &style, custom, "before");
+        let after = self.pseudo_style(document, id, &style, custom, "after");
+        if let Some(after) = &after
+            && after.display != Display::None
+        {
+            style.clear_after = after.clear;
         }
+        let makes_box =
+            |pseudo: &ComputedStyle| pseudo.content.is_some() && pseudo.display != Display::None;
+        style.before = before.filter(|pseudo| makes_box(pseudo)).map(Box::new);
+        style.after = after.filter(|pseudo| makes_box(pseudo)).map(Box::new);
         (style, own)
+    }
+
+    /// The style of element `id`'s `::before` or `::after` (`name`), if any
+    /// rule is for it. It inherits from the element's `style`.
+    /// See https://www.w3.org/TR/css-pseudo-4/#generated-content
+    fn pseudo_style(
+        &self,
+        document: &Document,
+        id: NodeId,
+        style: &ComputedStyle,
+        custom: &CustomProperties,
+        name: &str,
+    ) -> Option<ComputedStyle> {
+        let rules = if name == "before" {
+            &self.before_rules
+        } else {
+            &self.after_rules
+        };
+        if rules.is_empty() {
+            return None;
+        }
+        let declarations = cascade(document, id, rules, &[], &[], Some(name));
+        if declarations.is_empty() {
+            return None;
+        }
+        let mut pseudo = compute(&declarations, style, custom);
+        // An absolutely positioned or floated one is block-level, as an
+        // element is.
+        if pseudo.position.is_out_of_flow() || pseudo.float != Float::None {
+            pseudo.display = blockify(pseudo.display);
+        }
+        Some(pseudo)
     }
 }
 
@@ -871,6 +933,7 @@ fn apply(style: &mut ComputedStyle, value: &Value, parent: &ComputedStyle) {
         Value::TextAlign(text_align) => style.text_align = *text_align,
         Value::CaptionSide(side) => style.caption_side = *side,
         Value::ListStyleType(kind) => style.list_style_type = *kind,
+        Value::Content(content) => style.content = content.clone(),
         Value::Visibility(visibility) => style.visibility = *visibility,
         Value::Position(position) => style.position = *position,
         Value::Float(float) => style.float = *float,
@@ -967,6 +1030,7 @@ fn apply_keyword(
         Property::TextAlign => style.text_align = from.text_align,
         Property::CaptionSide => style.caption_side = from.caption_side,
         Property::ListStyleType => style.list_style_type = from.list_style_type,
+        Property::Content => style.content = from.content.clone(),
         Property::Visibility => style.visibility = from.visibility,
         Property::Position => style.position = from.position,
         Property::Float => style.float = from.float,

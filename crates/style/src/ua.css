@@ -142,6 +142,10 @@ ul[type="disc" i], li[type="disc" i] { list-style-type: disc; }
 ul[type="circle" i], li[type="circle" i] { list-style-type: circle; }
 ul[type="square" i], li[type="square" i] { list-style-type: square; }
 
+/* Quotes */
+q::before { content: open-quote; }
+q::after { content: close-quote; }
+
 /* Text alignment (15.3.5) */
 center, caption {
   text-align: center;

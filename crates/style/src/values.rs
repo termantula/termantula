@@ -59,6 +59,9 @@ pub enum Value {
     CaptionSide(CaptionSide),
     /// `list-style-type`.
     ListStyleType(ListStyleType),
+    /// `content`: what a `::before` or `::after` box holds, or `None` for
+    /// `none` and `normal`, which make no box.
+    Content(Option<Vec<ContentPart>>),
     /// `visibility`.
     Visibility(Visibility),
     /// `position`.
@@ -153,6 +156,8 @@ pub enum Property {
     /// `list-style-type`, and the `list-style` shorthand, of which only the
     /// type is used.
     ListStyleType,
+    /// `content`, for `::before` and `::after`.
+    Content,
     /// `visibility`.
     Visibility,
     /// `position`.
@@ -567,6 +572,32 @@ impl CaptionSide {
     }
 }
 
+/// A part of the `content` of a `::before` or `::after` box.
+/// See https://www.w3.org/TR/css-content-3/#content-property
+#[derive(Debug, Clone, PartialEq, Eq)]
+pub enum ContentPart {
+    /// A string.
+    Text(String),
+    /// `attr(name)`: the value of the element's attribute.
+    Attribute(String),
+    /// `open-quote`.
+    OpenQuote,
+    /// `close-quote`.
+    CloseQuote,
+}
+
+impl ContentPart {
+    /// The part as written in CSS.
+    pub fn as_css(&self) -> String {
+        match self {
+            ContentPart::Text(text) => format!("{text:?}"),
+            ContentPart::Attribute(name) => format!("attr({name})"),
+            ContentPart::OpenQuote => "open-quote".to_string(),
+            ContentPart::CloseQuote => "close-quote".to_string(),
+        }
+    }
+}
+
 /// Values of `list-style-type`: the marker before a list item.
 /// See https://www.w3.org/TR/css-lists-3/#text-markers and
 /// https://www.w3.org/TR/css-counter-styles-3/#predefined-counters
@@ -896,6 +927,7 @@ pub(crate) fn property_for_name(name: &str) -> Option<Property> {
         "text-align" => Property::TextAlign,
         "caption-side" => Property::CaptionSide,
         "list-style-type" | "list-style" => Property::ListStyleType,
+        "content" => Property::Content,
         "visibility" => Property::Visibility,
         "position" => Property::Position,
         "opacity" => Property::Opacity,
@@ -958,6 +990,7 @@ pub(crate) fn parse_value(name: &str, input: &mut Parser) -> Result<Value, Error
             Property::TextAlign => Value::TextAlign(parse_text_align(input)?),
             Property::CaptionSide => Value::CaptionSide(parse_caption_side(input)?),
             Property::ListStyleType => Value::ListStyleType(parse_list_style_type(input)?),
+            Property::Content => Value::Content(parse_content(input)?),
             Property::Visibility => Value::Visibility(parse_visibility(input)?),
             Property::Position => Value::Position(parse_position(input)?),
             Property::Opacity => Value::Opacity(parse_opacity(input)?),
@@ -1251,6 +1284,73 @@ fn parse_caption_side(input: &mut Parser) -> Result<CaptionSide, Error> {
     })
 }
 
+/// Parses `content`: `none` or `normal` (no box), or a list of strings,
+/// `attr()` and quotes. Counters and images are read but give nothing, as
+/// we can't show them; the alternative text after a `/` is skipped.
+/// See https://www.w3.org/TR/css-content-3/#content-property
+fn parse_content(input: &mut Parser) -> Result<Option<Vec<ContentPart>>, Error> {
+    if input.is_exhausted() {
+        return Err(input.new_error_for_next_token());
+    }
+    if let Ok(ident) = input.try_parse(|input| input.expect_ident_cloned()) {
+        match ident.to_ascii_lowercase().as_str() {
+            "none" | "normal" if input.is_exhausted() => return Ok(None),
+            _ => return parse_content_parts(input, Some(ident.to_string())).map(Some),
+        }
+    }
+    parse_content_parts(input, None).map(Some)
+}
+
+/// Parses the parts of `content`, after the keyword `first`, if it was
+/// read already.
+fn parse_content_parts(
+    input: &mut Parser,
+    first: Option<String>,
+) -> Result<Vec<ContentPart>, Error> {
+    let mut parts = Vec::new();
+    let keyword = |name: &str, parts: &mut Vec<ContentPart>| -> bool {
+        match name.to_ascii_lowercase().as_str() {
+            "open-quote" => parts.push(ContentPart::OpenQuote),
+            "close-quote" => parts.push(ContentPart::CloseQuote),
+            "no-open-quote" | "no-close-quote" => {}
+            _ => return false,
+        }
+        true
+    };
+    if let Some(first) = first
+        && !keyword(&first, &mut parts)
+    {
+        return Err(input.new_error_for_next_token());
+    }
+    while !input.is_exhausted() {
+        match input.next()?.clone() {
+            Token::QuotedString(text) => parts.push(ContentPart::Text(text.to_string())),
+            Token::Ident(name) if keyword(&name, &mut parts) => {}
+            Token::Function(name) if name.eq_ignore_ascii_case("attr") => {
+                let attribute = input.parse_nested_block(|input| {
+                    let name = input.expect_ident_cloned()?;
+                    // A type or a fallback may follow; they are ignored.
+                    while input.next().is_ok() {}
+                    Ok::<String, Error>(name.to_ascii_lowercase())
+                })?;
+                parts.push(ContentPart::Attribute(attribute));
+            }
+            // Counters and images (`counter()`, `url()`, gradients...).
+            Token::Function(_) => {
+                input.parse_nested_block(|input| {
+                    while input.next().is_ok() {}
+                    Ok::<(), Error>(())
+                })?;
+            }
+            Token::UnquotedUrl(_) => {}
+            // Alternative text for screen readers follows.
+            Token::Delim('/') => while input.next().is_ok() {},
+            _ => return Err(input.new_error_for_next_token()),
+        }
+    }
+    Ok(parts)
+}
+
 /// Parses `list-style-type`: a keyword, or a string to use as the marker,
 /// which isn't supported (a bullet is used).
 fn parse_list_style_type(input: &mut Parser) -> Result<ListStyleType, Error> {
@@ -1302,13 +1402,12 @@ fn parse_list_style(input: &mut Parser) -> Result<ListStyleType, Error> {
             // A string marker isn't supported: a bullet is used.
             Token::QuotedString(_) => kind = Some(ListStyleType::Disc),
             // `url(...)` or `image-set(...)`: an image, not drawn.
-            Token::UnquotedUrl(_) | Token::Function(_) => {
-                input
-                    .parse_nested_block(|input| {
-                        while input.next().is_ok() {}
-                        Ok::<(), Error>(())
-                    })
-                    .ok();
+            Token::UnquotedUrl(_) => {}
+            Token::Function(_) => {
+                input.parse_nested_block(|input| {
+                    while input.next().is_ok() {}
+                    Ok::<(), Error>(())
+                })?;
             }
             _ => return Err(input.new_error_for_next_token()),
         }

@@ -18,7 +18,7 @@ html  display: block
     p  display: block; margin: 16px 0px 16px 0px
       span  display: block; background-color: #ffffdd; margin: 0px 16px 0px 0px; width: 96px; float: left
     h2  display: block; font-weight: 700; text-decoration-line: underline; margin: 16px 0px 16px 0px; clear: both
-    div  display: block; ::after clear: both
+    div  display: block; ::after clear: both; ::after content: ""
       div  display: block; width: 30.000002%; float: left
       div  display: block; margin: 0px 0px 0px 5%; width: 30.000002%; float: left
       div  display: block; margin: 0px 0px 0px 5%; width: 30.000002%; float: left

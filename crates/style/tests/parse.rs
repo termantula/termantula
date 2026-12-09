@@ -1,8 +1,9 @@
 //! Tests for parsing stylesheets and `style` attributes.
 
 use termantula_style::{
-    Color, CssWideKeyword, Declaration, Display, FontStyle, FontWeight, Property, Rgba, Stylesheet,
-    TRANSPARENT, TextDecorationLine, Value, WhiteSpace, parse_declarations,
+    Color, ContentPart, CssWideKeyword, Declaration, Display, FontStyle, FontWeight, ListStyleType,
+    Property, Rgba, Stylesheet, TRANSPARENT, TextDecorationLine, Value, WhiteSpace,
+    parse_declarations,
 };
 
 /// Parses `css` as a `style` attribute and returns just the values.
@@ -330,4 +331,65 @@ fn parses_text_decoration() {
         value("text-decoration: dotted none"),
         Some(Value::TextDecorationLine(TextDecorationLine::default()))
     );
+}
+
+#[test]
+fn content_for_generated_boxes() {
+    use ContentPart::{Attribute, CloseQuote, OpenQuote, Text};
+    let content = |css: &str| value(&format!("content: {css}"));
+    assert_eq!(content("none"), Some(Value::Content(None)));
+    assert_eq!(content("normal"), Some(Value::Content(None)));
+    // (The space after an escape ends it, as Wikipedia's lists expect.)
+    assert_eq!(
+        content(r#""\a0 · ""#),
+        Some(Value::Content(Some(vec![Text("\u{a0}· ".to_string())])))
+    );
+    assert_eq!(
+        content(r#"open-quote attr(TITLE) ": " close-quote"#),
+        Some(Value::Content(Some(vec![
+            OpenQuote,
+            Attribute("title".to_string()),
+            Text(": ".to_string()),
+            CloseQuote
+        ])))
+    );
+    // Counters and images give nothing; alternative text is skipped.
+    assert_eq!(
+        content(r#"counter(item) ". " url(x.png) / "alt""#),
+        Some(Value::Content(Some(vec![Text(". ".to_string())])))
+    );
+    for bad in ["none 'x'", "red", "12px", ""] {
+        assert_eq!(content(bad), None, "{bad:?}");
+    }
+}
+
+#[test]
+fn list_style_types() {
+    let kind = |css: &str| value(css);
+    assert_eq!(
+        kind("list-style: none"),
+        Some(Value::ListStyleType(ListStyleType::None))
+    );
+    assert_eq!(
+        kind("list-style: square inside url(x.png)"),
+        Some(Value::ListStyleType(ListStyleType::Square))
+    );
+    assert_eq!(
+        kind("list-style: url('x.png') image-set('y.png' 1x)"),
+        Some(Value::ListStyleType(ListStyleType::Disc))
+    );
+    assert_eq!(
+        kind("list-style: inside"),
+        Some(Value::ListStyleType(ListStyleType::Disc))
+    );
+    assert_eq!(
+        kind("list-style-type: lower-latin"),
+        Some(Value::ListStyleType(ListStyleType::LowerAlpha))
+    );
+    // A counter style we don't know counts in digits.
+    assert_eq!(
+        kind("list-style-type: hebrew"),
+        Some(Value::ListStyleType(ListStyleType::Decimal))
+    );
+    assert_eq!(kind("list-style-type: 12px"), None);
 }
