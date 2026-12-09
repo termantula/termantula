@@ -16,7 +16,7 @@ use url::Url;
 
 pub use cookies::{Cookies, Initiator, data_folder, default_cookie_file, write_privately};
 pub use request::{
-    Credentials, MAX_RESPONSE_BYTES, Mode, Redirect, Request, Response, ResponseType,
+    Credentials, Destination, MAX_RESPONSE_BYTES, Mode, Redirect, Request, Response, ResponseType,
     forbidden_header, origin_of,
 };
 

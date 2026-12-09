@@ -59,6 +59,19 @@ pub enum Redirect {
     Manual,
 }
 
+/// What a request is for, which decides what the browser may use of the
+/// answer. See https://fetch.spec.whatwg.org/#concept-request-destination
+#[derive(Debug, Clone, Copy, PartialEq, Eq)]
+pub enum Destination {
+    /// A script's own request (`fetch`, `XMLHttpRequest`), which sees only
+    /// what the page may see.
+    Empty,
+    /// A script to run (`<script src>` added by a script). An answer from
+    /// another origin is opaque to the page's scripts, but the browser
+    /// still runs it, so its status and body are kept.
+    Script,
+}
+
 /// A request from a page's script.
 #[derive(Debug, Clone, PartialEq, Eq)]
 pub struct Request {
@@ -81,6 +94,8 @@ pub struct Request {
     pub credentials: Credentials,
     /// What to do on a redirect.
     pub redirect: Redirect,
+    /// What it is for.
+    pub destination: Destination,
 }
 
 /// What kind of answer a page got, which says how much of it it may see.
@@ -328,7 +343,7 @@ impl Client {
                 ResponseType::Cors
             };
             let redirected = redirects > 0;
-            if kind == ResponseType::Opaque {
+            if kind == ResponseType::Opaque && request.destination == Destination::Empty {
                 return Ok(Response {
                     kind,
                     url,

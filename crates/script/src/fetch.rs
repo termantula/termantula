@@ -6,7 +6,7 @@
 use std::sync::Arc;
 use std::sync::atomic::Ordering;
 
-use net::{Credentials, Mode, Redirect, Request, Response, ResponseType};
+use net::{Credentials, Destination, Mode, Redirect, Request, Response, ResponseType};
 use rquickjs::{ArrayBuffer, Ctx, Function, Object};
 
 use crate::dom::Shared;
@@ -91,6 +91,7 @@ pub(crate) fn install<'js>(
                         "manual" => Redirect::Manual,
                         _ => Redirect::Follow,
                     },
+                    destination: Destination::Empty,
                 };
                 lock(&s.fetches).push(FetchRequest { id, request });
                 Some(id)

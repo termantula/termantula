@@ -13,6 +13,20 @@ use url::Url;
 /// A fetched script's text, or why it couldn't be fetched.
 type Fetched = Result<String, String>;
 
+/// A script fetched from `url`, as the answer to a script's request for
+/// it. Only its text is used.
+fn script_answer(url: Url, text: String) -> net::Response {
+    net::Response {
+        kind: net::ResponseType::Basic,
+        url,
+        redirected: false,
+        status: 200,
+        status_text: "OK".to_string(),
+        headers: Vec::new(),
+        body: text.into_bytes(),
+    }
+}
+
 /// Parses `html`, the page at `page`, running each of its scripts as the
 /// parser reaches its end: a script sees the page as far as it has been
 /// parsed, and the parser goes on from what it leaves. Scripts from
@@ -61,6 +75,7 @@ where
         let mut waiting = Vec::new();
         while let Some(element) = parser.next_script() {
             let document = parser.document();
+            let waiter = Waiter::Element(element);
             match plan(document, element, page) {
                 None => {}
                 Some(Plan::Inline(source)) => {
@@ -73,12 +88,15 @@ where
                     runner.finish(element, &url, fetched, document);
                 }
                 Some(Plan::Deferred(url)) => {
-                    deferred.push(Pending::start(scope, element, url, fetch))
+                    deferred.push(Pending::start(scope, waiter, url, fetch));
                 }
-                Some(Plan::Async(url)) => waiting.push(Pending::start(scope, element, url, fetch)),
+                Some(Plan::Async(url)) => waiting.push(Pending::start(scope, waiter, url, fetch)),
                 Some(Plan::Failed(reason)) => runner.fail(element, &reason, document),
             }
+            // Scripts that scripts added, and those that have arrived.
+            runner.start_loads(scope, fetch, &mut waiting);
             runner.run_arrived(&mut waiting, document);
+            runner.start_loads(scope, fetch, &mut waiting);
         }
 
         // The end of parsing: deferred scripts, in order, then
@@ -86,17 +104,25 @@ where
         // See https://html.spec.whatwg.org/multipage/parsing.html#the-end
         let mut document = parser.finish();
         for pending in deferred {
+            // Wait for it, then run first those that arrived meanwhile.
             let fetched = pending.fetching.wait();
             runner.run_arrived(&mut waiting, &mut document);
-            runner.finish(pending.element, &pending.url, fetched, &mut document);
+            let arrived = Pending {
+                fetching: Fetching::Done(fetched),
+                ..pending
+            };
+            runner.complete(arrived, &mut document);
+            runner.start_loads(scope, fetch, &mut waiting);
         }
         runner.set_url(&document);
         let _ = runner.engine.parsed(&mut document);
-        // In the order they were found: as they are fetched at the same
-        // time, browsers may run them in that order too.
-        for pending in waiting {
-            let fetched = pending.fetching.wait();
-            runner.finish(pending.element, &pending.url, fetched, &mut document);
+        // The rest, and those they add, before `load`; in the order they
+        // were found, as they are fetched at the same time, browsers may
+        // run them in that order too.
+        runner.start_loads(scope, fetch, &mut waiting);
+        while !waiting.is_empty() {
+            runner.complete(waiting.remove(0), &mut document);
+            runner.start_loads(scope, fetch, &mut waiting);
         }
         document
     });
@@ -195,10 +221,10 @@ fn is_classic_script(kind: Option<&str>) -> bool {
             .any(|known| known.eq_ignore_ascii_case(kind))
 }
 
-/// A `defer` or `async` script being fetched.
+/// A script being fetched while the page loads.
 struct Pending<'scope> {
-    /// Its `<script>` element.
-    element: NodeId,
+    /// What it is for.
+    waiter: Waiter,
     /// Where it comes from.
     url: Url,
     /// Its fetch.
@@ -206,11 +232,11 @@ struct Pending<'scope> {
 }
 
 impl<'scope> Pending<'scope> {
-    /// Starts fetching `url` with `fetch`, for `element`, on a thread in
+    /// Starts fetching `url` with `fetch`, for `waiter`, on a thread in
     /// `scope`.
     fn start<'env, F>(
         scope: &'scope Scope<'scope, 'env>,
-        element: NodeId,
+        waiter: Waiter,
         url: Url,
         fetch: &'env F,
     ) -> Pending<'scope>
@@ -227,11 +253,21 @@ impl<'scope> Pending<'scope> {
             Err(_) => Fetching::Done(fetch(&url)),
         };
         Pending {
-            element,
+            waiter,
             url,
             fetching,
         }
     }
+}
+
+/// What a script being fetched is for.
+#[derive(Clone, Copy)]
+enum Waiter {
+    /// A `<script src>` the parser found (`defer` or `async`).
+    Element(NodeId),
+    /// A request a script made, for a `<script src>` it added (see
+    /// [`script::Scripts::take_script_loads`]), by number.
+    Request(u64),
 }
 
 /// A script's fetch: on its thread, or done.
@@ -307,12 +343,54 @@ impl Runner<'_> {
         self.engine.fire(element, "error", document);
     }
 
-    /// Runs the `async` scripts among `waiting` that have arrived, and
-    /// leaves the rest.
+    /// Waits for `pending`, then runs it, or tells the scripts that asked
+    /// for it.
+    fn complete(&mut self, pending: Pending<'_>, document: &mut Document) {
+        let fetched = pending.fetching.wait();
+        match pending.waiter {
+            Waiter::Element(element) => self.finish(element, &pending.url, fetched, document),
+            Waiter::Request(id) => {
+                let answer = match fetched {
+                    Ok(text) => Ok(script_answer(pending.url, text)),
+                    Err(error) => Err(format!("could not load script {}: {error}", pending.url)),
+                };
+                self.set_url(document);
+                self.engine.fetched(id, &answer, document);
+            }
+        }
+    }
+
+    /// Runs the scripts among `waiting` that have arrived, and leaves the
+    /// rest.
     fn run_arrived(&mut self, waiting: &mut Vec<Pending<'_>>, document: &mut Document) {
         for pending in waiting.extract_if(.., |pending| pending.fetching.arrived()) {
-            let fetched = pending.fetching.wait();
-            self.finish(pending.element, &pending.url, fetched, document);
+            self.complete(pending, document);
+        }
+    }
+
+    /// Starts fetching, on threads in `scope`, the scripts the page's
+    /// scripts have added since the last time, adding them to `waiting`.
+    fn start_loads<'scope, 'env, F>(
+        &mut self,
+        scope: &'scope Scope<'scope, 'env>,
+        fetch: &'env F,
+        waiting: &mut Vec<Pending<'scope>>,
+    ) where
+        F: Fn(&Url) -> Fetched + Sync,
+    {
+        for load in self.engine.take_script_loads() {
+            let url = load.request.url;
+            let waiter = Waiter::Request(load.id);
+            if crate::may_load(self.page, &url) {
+                waiting.push(Pending::start(scope, waiter, url, fetch));
+            } else {
+                let reason = format!("{} scripts are not allowed on this page", url.scheme());
+                waiting.push(Pending {
+                    waiter,
+                    url,
+                    fetching: Fetching::Done(Err(reason)),
+                });
+            }
         }
     }
 }

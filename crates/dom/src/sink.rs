@@ -141,6 +141,8 @@ impl TreeSink for Sink {
         // A <template> gets a separate fragment that holds its contents.
         // See https://html.spec.whatwg.org/multipage/scripting.html#template-contents
         let template_contents = flags.template.then(|| self.new_node(NodeData::Fragment));
+        // Worked out before `name` is moved into the element below.
+        let is_script = name.local == local_name!("script");
 
         let attributes = attrs
             .into_iter()
@@ -156,6 +158,10 @@ impl TreeSink for Sink {
             template_contents,
             mathml_annotation_xml_integration_point: flags.mathml_annotation_xml_integration_point,
             state: Default::default(),
+            script: crate::ScriptFlags {
+                parser_inserted: is_script,
+                already_started: false,
+            },
         }))
     }
 

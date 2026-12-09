@@ -12,6 +12,7 @@
 mod dom;
 mod fetch;
 mod location;
+mod running;
 mod view;
 
 pub use dom::PageRequest;
@@ -466,17 +467,31 @@ impl Scripts {
     }
 
     /// The requests scripts have made since the last time (`fetch`,
-    /// `XMLHttpRequest`), oldest first, for the browser to send with
-    /// [`net::Client::send`]. Hand each answer back with
-    /// [`Scripts::fetched`].
+    /// `XMLHttpRequest`, and scripts they added: `<script src>`), oldest
+    /// first, for the browser to send with [`net::Client::send`]. Hand
+    /// each answer back with [`Scripts::fetched`].
     pub fn take_fetches(&mut self) -> Vec<FetchRequest> {
         std::mem::take(&mut *lock(&self.shared.fetches))
+    }
+
+    /// Of the requests scripts have made, only those for scripts they
+    /// added (`<script src>`, [`net::Destination::Script`]), oldest first;
+    /// the others are left for [`Scripts::take_fetches`]. A page that is
+    /// loading waits for these before its `load` event.
+    pub fn take_script_loads(&mut self) -> Vec<FetchRequest> {
+        let mut fetches = lock(&self.shared.fetches);
+        fetches
+            .extract_if(.., |fetch| {
+                fetch.request.destination == net::Destination::Script
+            })
+            .collect()
     }
 
     /// Hands the scripts the answer to their request `id` (see
     /// [`Scripts::take_fetches`]), or why there is none, which is written to
     /// the console. Their promises are settled, and their listeners run,
-    /// for at most 100 ms.
+    /// for at most 100 ms; a script that was asked for runs, for at most 2
+    /// seconds.
     pub fn fetched(
         &mut self,
         id: u64,
@@ -492,7 +507,13 @@ impl Scripts {
                 },
             );
         }
-        let _ = self.lend(document, Work::Fetched { id, answer }, EVENT_TIME_LIMIT);
+        // A script that arrives may run as long as one in the page.
+        let limit = if lock(&self.shared.script_loads).remove(&id) {
+            TIME_LIMIT
+        } else {
+            EVENT_TIME_LIMIT
+        };
+        let _ = self.lend(document, Work::Fetched { id, answer }, limit);
     }
 
     /// What scripts have asked the browser to do since the last time,

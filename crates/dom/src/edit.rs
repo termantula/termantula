@@ -60,7 +60,32 @@ impl Document {
             template_contents: None,
             mathml_annotation_xml_integration_point: false,
             state: ControlState::default(),
+            script: crate::ScriptFlags::default(),
         }))
+    }
+
+    /// Whether `id` is a `<script>` the parser made, which it runs itself,
+    /// so it isn't run when it is put into the document.
+    pub fn is_parser_inserted(&self, id: NodeId) -> bool {
+        self.node(id)
+            .as_element()
+            .is_some_and(|element| element.script.parser_inserted)
+    }
+
+    /// Whether `id` is a `<script>` already taken up to run, which never
+    /// runs again.
+    /// See https://html.spec.whatwg.org/multipage/scripting.html#already-started
+    pub fn is_script_started(&self, id: NodeId) -> bool {
+        self.node(id)
+            .as_element()
+            .is_some_and(|element| element.script.already_started)
+    }
+
+    /// Notes that `id`, a `<script>`, has been taken up to run.
+    pub fn mark_script_started(&mut self, id: NodeId) {
+        if let NodeData::Element(element) = &mut self.nodes[id.0].data {
+            element.script.already_started = true;
+        }
     }
 
     /// Makes a new text node, not yet in the tree.

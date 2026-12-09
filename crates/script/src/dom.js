@@ -9,6 +9,11 @@
 
     const ID = Symbol("node id");
     const objects = new Map();
+    // What other parts of the browser want to hear of changes to the tree,
+    // set by them (see elements.js, which runs scripts put into the page):
+    // `inserted(parent, child)`, `childrenChanged(element)` and
+    // `attributeChanged(element, name)`.
+    const hooks = {};
     // The classes of particular HTML elements, by tag name, such as
     // HTMLInputElement for "input" (see forms.js). Others are HTMLElement.
     const elementClasses = new Map();
@@ -70,6 +75,7 @@
                 "NotFoundError",
             );
         }
+        hooks.inserted?.(parent, child);
         return child;
     };
 
@@ -458,6 +464,7 @@
         }
         set textContent(value) {
             native.setTextContent(this[ID], value === null || value === undefined ? "" : String(value));
+            if (this.nodeType === 1) hooks.childrenChanged?.(this);
         }
         get nodeValue() {
             const type = this.nodeType;
@@ -633,7 +640,10 @@
         get innerText() { return this.textContent; }
         set innerText(value) { this.textContent = value; }
         getAttribute(name) { return native.getAttribute(this[ID], String(name)) ?? null; }
-        setAttribute(name, value) { native.setAttribute(this[ID], String(name), String(value)); }
+        setAttribute(name, value) {
+            native.setAttribute(this[ID], String(name), String(value));
+            hooks.attributeChanged?.(this, String(name));
+        }
         removeAttribute(name) { native.removeAttribute(this[ID], String(name)); }
         hasAttribute(name) { return this.getAttribute(name) !== null; }
         toggleAttribute(name, force) {
@@ -748,6 +758,7 @@
     // defines the DOM, which only the browser sees. The scripts that come
     // after it (timers.js, forms.js) are given it, to add to.
     const internals = {
+        hooks,
         native,
         wrap,
         idOf,

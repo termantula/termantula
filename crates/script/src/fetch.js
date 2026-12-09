@@ -463,6 +463,8 @@
     // The answer to request `id` has come: `answer` is what the page may
     // see of it, or null if it failed.
     internals.fetched = (id, answer) => {
+        // A script a script added (see elements.js).
+        if (internals.scriptFetched(id, answer)) return;
         const callbacks = pending.get(id);
         if (callbacks === undefined) return;
         pending.delete(id);

@@ -1620,6 +1620,75 @@ mod tests {
     }
 
     #[test]
+    fn scripts_added_as_the_page_loads_run_before_it_has_loaded() {
+        let (console, warnings) = console_with_files(
+            "<script>\
+               addEventListener('load', () => console.log('load'));\
+               const add = (src, async) => {\
+                 const s = document.createElement('script');\
+                 s.src = src;\
+                 s.async = async;\
+                 document.head.append(s);\
+               };\
+               add('one.js', false);\
+               add('two.js', false);\
+               add('file:///etc/passwd', true);\
+             </script>",
+            &[
+                (
+                    "https://example.com/dir/one.js",
+                    100,
+                    "console.log('one'); add('three.js', true);",
+                ),
+                ("https://example.com/dir/two.js", 0, "console.log('two')"),
+                (
+                    "https://example.com/dir/three.js",
+                    0,
+                    "console.log('three')",
+                ),
+            ],
+        );
+        // two.js arrives first, but waits for one.js; one.js adds three.js.
+        assert_eq!(
+            console,
+            [
+                "could not load script file:///etc/passwd: file scripts are not allowed on this page",
+                "one",
+                "two",
+                "three",
+                "load"
+            ]
+        );
+        assert!(warnings.is_empty(), "{warnings:?}");
+    }
+
+    #[test]
+    fn scripts_added_later_are_fetched_like_other_requests() {
+        let mut page = Page::from_html(
+            "<button id=b onclick=\"const s = document.createElement('script');\
+               s.src = '/later.js'; document.body.append(s);\">Go</button>",
+            url("https://example.com/"),
+            scripted(),
+        );
+        let button = page.document.element_by_id("b").expect("button");
+        page.click(button);
+        let fetches = page.take_fetches();
+        assert_eq!(fetches.len(), 1);
+        assert_eq!(fetches[0].request.destination, net::Destination::Script);
+        let answer = net::Response {
+            kind: net::ResponseType::Basic,
+            url: url("https://example.com/later.js"),
+            redirected: false,
+            status: 200,
+            status_text: "OK".to_string(),
+            headers: Vec::new(),
+            body: b"document.body.append('Loaded')".to_vec(),
+        };
+        assert!(page.fetched(fetches[0].id, Ok(answer)));
+        assert_eq!(lines(&page, 80), ["[Go]Loaded"]);
+    }
+
+    #[test]
     fn a_script_taken_out_of_the_document_does_not_run() {
         // The parser is still inside <div id=d> when the first script runs,
         // and the second script is put in that div, now out of the document.

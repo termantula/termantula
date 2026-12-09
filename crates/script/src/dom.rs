@@ -38,6 +38,9 @@ pub(crate) struct Shared {
     pub(crate) current_script: Mutex<Option<NodeId>>,
     /// The viewport, for `matchMedia` and `innerWidth`.
     pub(crate) viewport: Mutex<style::Viewport>,
+    /// The requests for scripts (see running.rs), by number, until their
+    /// answers come.
+    pub(crate) script_loads: Mutex<std::collections::HashSet<u64>>,
 }
 
 /// Where the page is: what its scripts' requests come from, and what
@@ -487,7 +490,8 @@ fn install_forms<'js>(
     install_submission(ctx, functions, shared)?;
     crate::fetch::install(ctx, functions, shared)?;
     crate::location::install(ctx, functions, shared)?;
-    crate::view::install(ctx, functions, shared)
+    crate::view::install(ctx, functions, shared)?;
+    crate::running::install(ctx, functions, shared)
 }
 
 /// Adds the functions for sending and resetting forms to `functions`.
@@ -567,7 +571,7 @@ fn install_submission<'js>(
 }
 
 /// The node a script's id names, if it names one.
-fn node(document: &Document, id: u32) -> Option<NodeId> {
+pub(crate) fn node(document: &Document, id: u32) -> Option<NodeId> {
     document.node_id(usize::try_from(id).ok()?)
 }
 

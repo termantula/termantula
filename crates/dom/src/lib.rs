@@ -87,6 +87,19 @@ pub struct Element {
     /// For a form control: what the user has done to it, which overrides
     /// what its attributes say.
     state: ControlState,
+    /// For a `<script>`: how far it has got towards running.
+    script: ScriptFlags,
+}
+
+/// Where a `<script>` element stands.
+/// See https://html.spec.whatwg.org/multipage/scripting.html#script-processing-model
+#[derive(Debug, Clone, Copy, Default)]
+struct ScriptFlags {
+    /// Made by the parser, which runs it when it reaches its end; not when
+    /// it is put into the document.
+    parser_inserted: bool,
+    /// Taken up to run (or to fail) already, so never again.
+    already_started: bool,
 }
 
 /// What the user has changed in a form control. `None` means unchanged:

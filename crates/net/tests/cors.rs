@@ -8,7 +8,7 @@ use std::sync::{Arc, Mutex};
 use std::thread;
 
 use termantula_net::{
-    Client, Credentials, FetchError, Mode, Redirect, Request, Response, ResponseType,
+    Client, Credentials, Destination, FetchError, Mode, Redirect, Request, Response, ResponseType,
 };
 use url::Url;
 
@@ -99,6 +99,7 @@ fn get(page: &str, url: &str) -> Request {
         mode: Mode::Cors,
         credentials: Credentials::SameOrigin,
         redirect: Redirect::Follow,
+        destination: Destination::Empty,
     }
 }
 
@@ -412,4 +413,41 @@ fn scripts_see_and_set_cookies_but_not_http_only_ones() {
         sent[1].header("cookie"),
         Some("session=secret; theme=light")
     );
+}
+
+#[test]
+fn scripts_from_other_origins_can_be_run_but_not_read() {
+    let (base, _) = serve(|request| match request.path.as_str() {
+        "/a.js" => response(200, "X-Secret: 1\r\n", "console.log('a')"),
+        _ => response(404, "", "Not found"),
+    });
+    let (page_base, _) = serve(|_| response(200, "", ""));
+    let client = Client::new().expect("client");
+    let page = format!("{page_base}/page");
+    let no_cors = |path: &str, destination| Request {
+        mode: Mode::NoCors,
+        credentials: Credentials::Include,
+        destination,
+        ..get(&page, &format!("{base}{path}"))
+    };
+
+    // A page's own request sees nothing of it.
+    let read = client
+        .send(&no_cors("/a.js", Destination::Empty))
+        .expect("opaque");
+    assert_eq!((read.kind, read.status), (ResponseType::Opaque, 0));
+    assert!(read.body.is_empty());
+
+    // The browser, running it as a script, has its status and text, but
+    // still not its headers.
+    let run = client
+        .send(&no_cors("/a.js", Destination::Script))
+        .expect("script");
+    assert_eq!((run.kind, run.status), (ResponseType::Opaque, 200));
+    assert_eq!(run.body, b"console.log('a')");
+    assert!(run.headers.is_empty(), "{:?}", run.headers);
+    let missing = client
+        .send(&no_cors("/missing.js", Destination::Script))
+        .expect("an answer");
+    assert_eq!(missing.status, 404);
 }

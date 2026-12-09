@@ -9,8 +9,10 @@
 // it (see dom.js).
 ((internals) => {
     "use strict";
-    const { native, elementClasses } = internals;
+    const { native, elementClasses, idOf, hooks } = internals;
     const { HTMLElement } = globalThis;
+    // Kept, in case the page replaces it.
+    const later = globalThis.setTimeout;
 
     // Each name is a property and its attribute, its name in lower case
     // unless given as a pair: ["httpEquiv", "http-equiv"].
@@ -98,17 +100,142 @@
     ]);
     reflectBoolean(HTMLLinkElement.prototype, ["disabled"]);
 
+    // Scripts made by scripts whose `async` was set, so no longer forced on.
+    // See https://html.spec.whatwg.org/multipage/scripting.html#script-force-async
+    const notForcedAsync = new WeakSet();
+
     // See https://html.spec.whatwg.org/multipage/scripting.html#htmlscriptelement
     class HTMLScriptElement extends HTMLElement {
         get text() { return childText(this); }
         set text(value) { this.textContent = value; }
+        // A script a script makes is `async` until it says otherwise.
+        get async() {
+            return this.hasAttribute("async")
+                || (!native.isParserInserted(idOf(this)) && !notForcedAsync.has(this));
+        }
+        set async(value) {
+            notForcedAsync.add(this);
+            this.toggleAttribute("async", Boolean(value));
+        }
         static supports(type) { return String(type) === "classic"; }
     }
     reflectUrl(HTMLScriptElement.prototype, ["src"]);
     reflect(HTMLScriptElement.prototype, [
         "type", "charset", "integrity", "referrerPolicy", "fetchPriority",
     ]);
-    reflectBoolean(HTMLScriptElement.prototype, ["async", "defer", ["noModule", "nomodule"]]);
+    reflectBoolean(HTMLScriptElement.prototype, ["defer", ["noModule", "nomodule"]]);
+
+    // ---- Scripts that scripts put into the page ----
+    // The parser runs its own scripts (see the engine); these are those a
+    // script makes, or moves, into the document. One in the page itself
+    // runs at once, within the call that put it there; one with a `src`
+    // is fetched by the browser and runs when it arrives, or, if its
+    // `async` was turned off, in the order such scripts were added.
+    // See https://html.spec.whatwg.org/multipage/scripting.html#prepare-the-script-element
+
+    // JavaScript's MIME types, for `type`.
+    // See https://mimesniff.spec.whatwg.org/#javascript-mime-type
+    const JAVASCRIPT = new Set([
+        "application/ecmascript", "application/javascript", "application/x-ecmascript",
+        "application/x-javascript", "text/ecmascript", "text/javascript",
+        "text/javascript1.0", "text/javascript1.1", "text/javascript1.2",
+        "text/javascript1.3", "text/javascript1.4", "text/javascript1.5", "text/jscript",
+        "text/livescript", "text/x-ecmascript", "text/x-javascript",
+    ]);
+    const isClassic = (type) => type === null || type.trim() === ""
+        || JAVASCRIPT.has(type.trim().toLowerCase());
+
+    // Scripts being fetched, by request number: { script, url, source },
+    // `source` being undefined until the answer comes, then the text, or
+    // null if there is none.
+    const loads = new Map();
+    // Those whose `async` is off, in the order they were added.
+    const inOrder = [];
+
+    const fire = (script, type) => internals.fire(idOf(script), type);
+
+    // Runs `source`, `script`'s text, from `name`, as a script of its own,
+    // with `document.currentScript` being `script` meanwhile.
+    const run = (script, source, name) => {
+        const previous = native.currentScript();
+        native.setCurrentScript(idOf(script));
+        try {
+            native.runScript(source, name);
+        } catch (error) {
+            internals.report(error);
+        } finally {
+            native.setCurrentScript(previous);
+        }
+    };
+
+    // Takes up `script` to run, if it is to: it is in the document, the
+    // parser didn't make it, and it hasn't been taken up before.
+    const prepare = (script) => {
+        if (!(script instanceof HTMLScriptElement)) return;
+        const id = idOf(script);
+        if (native.isParserInserted(id) || native.isScriptStarted(id) || !script.isConnected) {
+            return;
+        }
+        const src = script.getAttribute("src");
+        // An empty script waits for its text, or a `src`.
+        if (src === null && script.text === "") return;
+        if (!isClassic(script.getAttribute("type"))) return;
+        native.markScriptStarted(id);
+        if (src === null) {
+            run(script, script.text, native.pageUrl());
+            return;
+        }
+        const url = src.trim() === "" ? null : native.resolveUrl(src);
+        const number = url === null ? null : native.loadScript(url);
+        if (number === null || number === undefined) {
+            later(() => fire(script, "error"));
+            return;
+        }
+        const load = { script, url, source: undefined };
+        loads.set(number, load);
+        if (!script.async) inOrder.push(load);
+    };
+
+    // Runs a fetched script and fires `load` at it, or fires `error`.
+    const finish = ({ script, url, source }) => {
+        if (source === null) {
+            fire(script, "error");
+            return;
+        }
+        run(script, source, url);
+        fire(script, "load");
+    };
+
+    // The answer to request `number`, if it was for a script: returns
+    // whether it was. An answer with an error status counts as none.
+    internals.scriptFetched = (number, answer) => {
+        const load = loads.get(number);
+        if (load === undefined) return false;
+        loads.delete(number);
+        const ok = answer !== null && answer.status >= 200 && answer.status < 300;
+        load.source = ok ? answer.text : null;
+        if (!inOrder.includes(load)) {
+            finish(load);
+            return true;
+        }
+        while (inOrder.length > 0 && inOrder[0].source !== undefined) {
+            finish(inOrder.shift());
+        }
+        return true;
+    };
+
+    hooks.inserted = (parent, child) => {
+        if (!child.isConnected) return;
+        // Text put into a script, which may be all it was waiting for.
+        prepare(parent);
+        if (child.nodeType !== 1) return;
+        prepare(child);
+        for (const script of child.querySelectorAll("script")) prepare(script);
+    };
+    hooks.childrenChanged = (element) => prepare(element);
+    hooks.attributeChanged = (element, name) => {
+        if (name.toLowerCase() === "src") prepare(element);
+    };
 
     // See https://html.spec.whatwg.org/multipage/embedded-content.html#htmlimageelement
     class HTMLImageElement extends HTMLElement {}

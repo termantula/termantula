@@ -417,6 +417,7 @@ mod tests {
                 mode: net::Mode::Cors,
                 credentials: net::Credentials::SameOrigin,
                 redirect: net::Redirect::Follow,
+                destination: net::Destination::Empty,
             };
             loader.fetch(Ticket(number), request);
         }
