@@ -456,6 +456,14 @@ pub enum StyleSource {
 /// The page's stylesheets, in document order (which is the order they
 /// apply in): `<style>` elements and `<link rel=stylesheet>` elements.
 pub fn style_sources(document: &Document) -> Vec<StyleSource> {
+    style_sources_with_owners(document)
+        .into_iter()
+        .map(|(_, source)| source)
+        .collect()
+}
+
+/// As [`style_sources`], with the element each comes from: its owner.
+pub fn style_sources_with_owners(document: &Document) -> Vec<(NodeId, StyleSource)> {
     let mut sources = Vec::new();
     for id in elements_in_order(document) {
         let Some(element) = document.node(id).as_element() else {
@@ -474,7 +482,7 @@ pub fn style_sources(document: &Document) -> Vec<StyleSource> {
                     .iter()
                     .filter_map(|&child| document.node(child).as_text())
                     .collect();
-                sources.push(StyleSource::Inline { css, media });
+                sources.push((id, StyleSource::Inline { css, media }));
             }
             "link" => {
                 // `rel` is a list of words, such as `rel="stylesheet preload"`.
@@ -486,10 +494,13 @@ pub fn style_sources(document: &Document) -> Vec<StyleSource> {
                     && let Some(href) = element.attribute("href")
                     && !href.trim().is_empty()
                 {
-                    sources.push(StyleSource::Link {
-                        href: href.trim().to_string(),
-                        media,
-                    });
+                    sources.push((
+                        id,
+                        StyleSource::Link {
+                            href: href.trim().to_string(),
+                            media,
+                        },
+                    ));
                 }
             }
             _ => {}

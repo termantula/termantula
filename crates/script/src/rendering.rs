@@ -16,24 +16,20 @@ use std::sync::Arc;
 use dom::{Document, NodeId};
 use layout::{BoxId, PageLayout, Rect};
 use rquickjs::{Ctx, Function, Object};
-use style::{
-    ComputedStyle, LengthPercentage, LengthPercentageAuto, StyleSource, Styles, Stylesheet,
-};
+use style::{ComputedStyle, LengthPercentage, LengthPercentageAuto, Styles};
 
 use crate::dom::{Shared, node};
 use crate::lock;
+use crate::sheets::Sheets;
 
 /// What the browser gives for working out how the page looks, and what
 /// was worked out, until the page changes.
 #[derive(Default)]
 pub(crate) struct Rendering {
-    /// The page's stylesheets, once the browser has loaded them. Until
-    /// then (while the page is parsed), its `<style>` elements so far.
-    pub(crate) sheets: Option<Arc<Vec<Stylesheet>>>,
+    /// The page's stylesheets, as they stand.
+    pub(crate) sheets: Sheets,
     /// What layout knows of the page's images.
     pub(crate) images: layout::Images,
-    /// The page's `<style>` elements, parsed, while `sheets` is `None`.
-    inline: Option<Arc<Vec<Stylesheet>>>,
     /// The styles of every element, once worked out.
     styles: Option<Arc<Styles>>,
     /// The styles of single elements worked out (with their ancestors')
@@ -53,22 +49,16 @@ impl Rendering {
     /// Forgets the styles and layout worked out, as the page or what it
     /// is drawn with has changed.
     pub(crate) fn forget(&mut self) {
-        self.inline = None;
+        self.sheets.forget();
+        self.forget_styles();
+    }
+
+    /// Forgets the styles and layout worked out, as a stylesheet changed,
+    /// but not which stylesheets the page has.
+    pub(crate) fn forget_styles(&mut self) {
         self.styles = None;
         self.one_by_one.clear();
         self.layout = None;
-    }
-
-    /// The stylesheets to style the page with: those the browser gave,
-    /// or else its `<style>` elements, parsed now if they weren't.
-    fn sheets(&mut self, document: &Document) -> Arc<Vec<Stylesheet>> {
-        if let Some(sheets) = &self.sheets {
-            return Arc::clone(sheets);
-        }
-        Arc::clone(
-            self.inline
-                .get_or_insert_with(|| Arc::new(inline_sheets(document))),
-        )
     }
 }
 
@@ -83,7 +73,7 @@ fn styles(shared: &Shared, document: &Document) -> Arc<Styles> {
     if let Some(styles) = &rendering.styles {
         return Arc::clone(styles);
     }
-    let sheets = rendering.sheets(document);
+    let sheets = rendering.sheets.list(document);
     let styles = Arc::new(style::compute_styles(document, &sheets, &viewport));
     rendering.styles = Some(Arc::clone(&styles));
     styles
@@ -102,22 +92,10 @@ fn style_of(shared: &Shared, document: &Document, element: NodeId) -> Option<Arc
     if let Some(style) = rendering.one_by_one.get(&element) {
         return style.clone();
     }
-    let sheets = rendering.sheets(document);
+    let sheets = rendering.sheets.list(document);
     let style = style::compute_style(document, &sheets, &viewport, element).map(Arc::new);
     rendering.one_by_one.insert(element, style.clone());
     style
-}
-
-/// The page's `<style>` elements, for while its linked stylesheets haven't
-/// been loaded.
-fn inline_sheets(document: &Document) -> Vec<Stylesheet> {
-    style::style_sources(document)
-        .into_iter()
-        .filter_map(|source| match source {
-            StyleSource::Inline { css, media } => Some(Stylesheet::parse_for_media(&css, &media)),
-            StyleSource::Link { .. } => None,
-        })
-        .collect()
 }
 
 /// The page laid out, worked out now if it wasn't already.

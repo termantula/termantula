@@ -16,12 +16,14 @@ mod location;
 mod navigator;
 mod rendering;
 mod running;
+mod sheets;
 mod storage;
 mod view;
 
 pub use dom::PageRequest;
 pub use fetch::FetchRequest;
 
+use std::collections::HashMap;
 use std::sync::atomic::Ordering;
 use std::sync::{Arc, Mutex, PoisonError};
 
@@ -341,6 +343,8 @@ impl Scripts {
                 navigator.call::<_, ()>((internals.clone(),))?;
                 let random: Function = ctx.eval(crypto::CRYPTO_JS)?;
                 random.call::<_, ()>((internals.clone(),))?;
+                let cssom: Function = ctx.eval(sheets::CSSOM_JS)?;
+                cssom.call::<_, ()>((internals.clone(),))?;
                 let rendering: Function = ctx.eval(RENDERING_JS)?;
                 rendering.call::<_, ()>((internals.clone(),))?;
                 let storage: Function = ctx.eval(storage::STORAGE_JS)?;
@@ -489,14 +493,22 @@ impl Scripts {
         lock(&self.shared.rendering).forget();
     }
 
-    /// Gives the scripts the page's stylesheets, once the browser has
-    /// loaded them, for `getComputedStyle` and the sizes of elements: the
-    /// same the browser draws the page with. Until then, they have the
-    /// page's `<style>` elements.
-    pub fn set_stylesheets(&mut self, sheets: Vec<style::Stylesheet>) {
+    /// Gives the scripts the CSS of the page's linked stylesheets, by their
+    /// `<link>` elements, once the browser has loaded them: with the
+    /// page's `<style>` elements, they are what `getComputedStyle` and the
+    /// sizes of elements go by, and `document.styleSheets` holds. Until
+    /// then, there are only the `<style>` elements.
+    pub fn set_linked_stylesheets(&mut self, linked: HashMap<NodeId, String>) {
         let mut rendering = lock(&self.shared.rendering);
-        rendering.sheets = Some(std::sync::Arc::new(sheets));
+        rendering.sheets.set_linked(linked);
         rendering.forget();
+    }
+
+    /// The page's stylesheets as they stand, in order, for styling it: its
+    /// `<style>` elements and loaded linked stylesheets, with the rules its
+    /// scripts added to them and took away, and those its scripts added.
+    pub fn stylesheets(&mut self, document: &Document) -> Arc<Vec<style::Stylesheet>> {
+        lock(&self.shared.rendering).sheets.list(document)
     }
 
     /// Tells the scripts what the browser knows of the page's images: whether

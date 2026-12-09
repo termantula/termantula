@@ -474,3 +474,41 @@ fn parses_fill_and_stroke() {
     assert_eq!(value("fill: url(#gradient)"), None);
     assert_eq!(value("fill: context-fill"), None);
 }
+
+#[test]
+fn a_stylesheet_splits_into_its_rules() {
+    let css = "/* top */ h1 { color: navy } \n\
+               @media (min-width: 600px) { p { margin: 0 } /* inside */ }\n\
+               @font-face { font-family: x; src: url(x.woff) }\n\
+               @import url(a.css);\n\
+               nav > a:hover{}/* after */\n\
+               broken without a block";
+    assert_eq!(
+        termantula_style::split_rules(css),
+        [
+            "h1 { color: navy }",
+            "@media (min-width: 600px) { p { margin: 0 } /* inside */ }",
+            "@font-face { font-family: x; src: url(x.woff) }",
+            "@import url(a.css);",
+            "nav > a:hover{}",
+        ]
+    );
+    assert!(termantula_style::split_rules(" /* nothing */ ").is_empty());
+}
+
+#[test]
+fn style_sources_say_where_they_come_from() {
+    let document = dom::Document::parse(
+        "<style>p {}</style><link rel=stylesheet href=a.css><link rel=icon href=i.png>",
+    );
+    let owners: Vec<String> = termantula_style::style_sources_with_owners(&document)
+        .into_iter()
+        .map(|(owner, _)| {
+            document
+                .node(owner)
+                .as_element()
+                .map_or(String::new(), |element| element.name().to_string())
+        })
+        .collect();
+    assert_eq!(owners, ["style", "link"]);
+}

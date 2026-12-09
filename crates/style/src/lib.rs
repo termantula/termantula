@@ -27,6 +27,7 @@ mod values;
 
 pub use cascade::{
     ComputedStyle, StyleSource, Styles, compute_style, compute_styles, style_sources,
+    style_sources_with_owners,
 };
 pub use computed::{COMPUTED_PROPERTIES, computed_value};
 pub use flex::{
@@ -107,6 +108,53 @@ impl Stylesheet {
             }
         }
         sheet
+    }
+}
+
+/// The text of each top-level rule in `css`, in order, such as
+/// `h1 { color: navy }` or a whole `@media` block, with the whitespace and
+/// comments around it left out. Any rule CSS's syntax allows is there,
+/// including at-rules we don't support (`@font-face`); text that isn't a
+/// rule at all, such as a selector without a block, is left out.
+/// See https://drafts.csswg.org/cssom/#dom-cssstylesheet-cssrules
+pub fn split_rules(css: &str) -> Vec<String> {
+    let mut parser = Parser::new(css);
+    let mut texts = Vec::new();
+    let mut any_rule = AnyRuleParser;
+    let mut iterator = StyleSheetParser::new(&mut parser, &mut any_rule);
+    loop {
+        let start = iterator.input.position();
+        match iterator.next() {
+            None => break,
+            Some(Ok(())) => {
+                let text = iterator.input.slice_from(start);
+                texts.push(trim_comments(text).to_string());
+            }
+            Some(Err(_)) => {}
+        }
+    }
+    texts
+}
+
+/// `text` without the whitespace and comments at its start and end.
+fn trim_comments(text: &str) -> &str {
+    let mut text = text.trim();
+    loop {
+        let before = text.len();
+        if let Some(rest) = text.strip_prefix("/*") {
+            text = rest
+                .split_once("*/")
+                .map_or("", |(_, after)| after)
+                .trim_start();
+        }
+        if text.ends_with("*/")
+            && let Some(start) = text.rfind("/*")
+        {
+            text = text[..start].trim_end();
+        }
+        if text.len() == before {
+            return text;
+        }
     }
 }
 
@@ -222,6 +270,60 @@ impl<'i> AtRuleParser<'i> for TopLevelParser {
             rule.media.insert(0, media.clone());
         }
         Ok(rules)
+    }
+}
+
+/// Accepts any rule, whatever is in it, for [`split_rules`].
+struct AnyRuleParser;
+
+/// Skips the rest of `input`.
+fn skip_all(input: &mut Parser) {
+    while input.next().is_ok() {}
+}
+
+impl<'i> QualifiedRuleParser<'i> for AnyRuleParser {
+    type Prelude = ();
+    type QualifiedRule = ();
+    type Error = ();
+
+    fn parse_prelude(&mut self, input: &mut Parser<'i>) -> Result<(), Error> {
+        skip_all(input);
+        Ok(())
+    }
+
+    fn parse_block(
+        &mut self,
+        (): (),
+        _start: &ParserState,
+        input: &mut Parser<'i>,
+    ) -> Result<(), Error> {
+        skip_all(input);
+        Ok(())
+    }
+}
+
+impl<'i> AtRuleParser<'i> for AnyRuleParser {
+    type Prelude = ();
+    type AtRule = ();
+    type Error = ();
+
+    fn parse_prelude(&mut self, _name: CowRcStr<'i>, input: &mut Parser<'i>) -> Result<(), Error> {
+        skip_all(input);
+        Ok(())
+    }
+
+    fn rule_without_block(&mut self, (): (), _start: &ParserState) -> Result<(), ()> {
+        Ok(())
+    }
+
+    fn parse_block(
+        &mut self,
+        (): (),
+        _start: &ParserState,
+        input: &mut Parser<'i>,
+    ) -> Result<(), Error> {
+        skip_all(input);
+        Ok(())
     }
 }
 

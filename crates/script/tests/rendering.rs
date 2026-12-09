@@ -171,7 +171,8 @@ fn rectangles_are_dom_rects() {
 #[test]
 fn scripts_see_what_the_browser_draws_the_page_with() {
     let mut document = Document::parse_with_scripting(
-        "<style>p { color: green }</style><p id=p>x</p><img id=i src=a.png alt=A>",
+        "<style>p { color: green }</style><link id=l rel=stylesheet href=a.css>\
+         <p id=p>x</p><img id=i src=a.png alt=A>",
         true,
     );
     let mut scripts = Scripts::new().expect("engine");
@@ -181,8 +182,9 @@ fn scripts_see_what_the_browser_draws_the_page_with() {
                       document.getElementById('i').offsetWidth);
                   }";
     let _ = scripts.run(report, "test.js", &mut document);
-    // A linked stylesheet, as the browser would have loaded it.
-    scripts.set_stylesheets(vec![style::Stylesheet::parse("p { color: red }")]);
+    // The linked stylesheet, as the browser would have loaded it.
+    let link = document.element_by_id("l").expect("link");
+    scripts.set_linked_stylesheets([(link, "p { color: red }".to_string())].into());
     let mut images = layout::Images {
         shown: true,
         ..layout::Images::default()

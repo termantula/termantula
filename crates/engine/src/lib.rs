@@ -10,6 +10,8 @@ mod js;
 mod loader;
 mod parsing;
 
+use std::collections::HashMap;
+use std::sync::Arc;
 use std::sync::atomic::{AtomicU64, AtomicUsize, Ordering};
 use std::thread;
 use std::time::Duration;
@@ -70,9 +72,10 @@ pub struct Page {
     /// its address again would not send the form, so such a page can't be
     /// loaded again the way others can.
     pub posted: bool,
-    /// The page's stylesheets, kept to restyle the page when the viewport
-    /// changes.
-    sheets: Vec<Stylesheet>,
+    /// The page's stylesheets as it loaded, kept to restyle the page when
+    /// the viewport changes. If it runs scripts, they keep the sheets as
+    /// they stand (see [`Page::current_sheets`]).
+    sheets: Arc<Vec<Stylesheet>>,
     /// The viewport `styles` were computed for.
     viewport: Viewport,
     /// Whether images are shown, and the sizes of those loaded.
@@ -276,12 +279,13 @@ impl Page {
             scripting: self.viewport.scripting,
             ..viewport
         };
-        let changed = style::media_state(&self.sheets, &viewport)
-            != style::media_state(&self.sheets, &self.viewport);
+        let sheets = self.current_sheets();
+        let changed =
+            style::media_state(&sheets, &viewport) != style::media_state(&sheets, &self.viewport);
         let resized = viewport != self.viewport;
         self.viewport = viewport;
         if changed {
-            self.styles = style::compute_styles(&self.document, &self.sheets, &viewport);
+            self.styles = style::compute_styles(&self.document, &sheets, &viewport);
         }
         // The page's scripts hear of it too, and may change the page.
         if resized && let Some(engine) = &mut self.scripts {
@@ -348,7 +352,17 @@ impl Page {
 
     /// Works out every element's style again, after the document changed.
     fn restyle(&mut self) {
-        self.styles = style::compute_styles(&self.document, &self.sheets, &self.viewport);
+        let sheets = self.current_sheets();
+        self.styles = style::compute_styles(&self.document, &sheets, &self.viewport);
+    }
+
+    /// The page's stylesheets as they stand: with what its scripts did to
+    /// them, if it runs scripts, as they keep them.
+    fn current_sheets(&mut self) -> Arc<Vec<Stylesheet>> {
+        match &mut self.scripts {
+            Some(engine) => engine.stylesheets(&self.document),
+            None => Arc::clone(&self.sheets),
+        }
     }
 
     /// Parses `html` and styles it, using `fetch` to get the text of each
@@ -379,10 +393,10 @@ impl Page {
 
         // Work out which stylesheets to fetch, then fetch them all at once,
         // rather than waiting for each before asking for the next.
-        let sources = style::style_sources(&document);
+        let sources = style::style_sources_with_owners(&document);
         let links: Vec<Url> = sources
             .iter()
-            .filter_map(|source| match source {
+            .filter_map(|(_, source)| match source {
                 StyleSource::Link { href, .. } => base.join(href).ok(),
                 StyleSource::Inline { .. } => None,
             })
@@ -392,7 +406,9 @@ impl Page {
 
         // Then use them in document order, as the cascade needs.
         let mut sheets = Vec::new();
-        for source in sources {
+        // The linked ones' CSS, by their `<link>`, for the scripts.
+        let mut linked = HashMap::new();
+        for (owner, source) in sources {
             let (css, media) = match source {
                 StyleSource::Inline { css, media } => (css, media),
                 StyleSource::Link { href, media } => {
@@ -410,7 +426,10 @@ impl Page {
                             .unwrap_or_else(|| Err("not fetched".to_string())),
                     };
                     match result {
-                        Ok(css) => (css, media),
+                        Ok(css) => {
+                            linked.insert(owner, css.clone());
+                            (css, media)
+                        }
                         Err(error) => {
                             warnings.push(format!("skipped stylesheet {href}: {error}"));
                             continue;
@@ -429,7 +448,7 @@ impl Page {
             styles,
             warnings,
             posted: false,
-            sheets,
+            sheets: Arc::new(sheets),
             viewport,
             images: layout::Images::default(),
             console: Vec::new(),
@@ -441,7 +460,7 @@ impl Page {
             session,
         };
         if let Some(engine) = scripts {
-            page.loaded(engine);
+            page.loaded(engine, linked);
         }
         page
     }
@@ -450,11 +469,11 @@ impl Page {
     /// loaded, with its stylesheets (`load`), keeping what they write to
     /// the console in [`Page::console`], and keeps their engine, for the
     /// listeners they added. If they changed the page, it is styled again.
-    fn loaded(&mut self, mut engine: script::Scripts) {
+    fn loaded(&mut self, mut engine: script::Scripts, linked: HashMap<NodeId, String>) {
         let base = paint::document_base_url(&self.document, &self.address);
         engine.set_url(&self.url, &base);
         // They see the page styled and laid out as it is drawn.
-        engine.set_stylesheets(self.sheets.clone());
+        engine.set_linked_stylesheets(linked);
         engine.set_images(self.images.clone());
         // `DOMContentLoaded` fired when the page was parsed; `load` waited
         // for its stylesheets.
@@ -1350,6 +1369,32 @@ mod tests {
             .iter()
             .map(|message| message.text.as_str())
             .collect()
+    }
+
+    #[test]
+    fn rules_scripts_put_in_stylesheets_style_the_page() {
+        // As CSS-in-JS libraries do: a <style> of their own, filled with
+        // insertRule, while the page loads and after.
+        let page = Page::new(
+            "<link rel=stylesheet href=a.css>\
+             <p id=a>Shown</p><p id=b>Hidden now</p><p id=c>Hidden once loaded</p>\
+             <script>\
+               const style = document.createElement('style');\
+               document.head.append(style);\
+               style.sheet.insertRule('#b { display: none }');\
+               addEventListener('load', () => {\
+                 style.sheet.insertRule('#c { display: none }');\
+                 const linked = document.styleSheets[0];\
+                 console.log(document.styleSheets.length, linked.cssRules[0].cssText);\
+               });\
+             </script>",
+            url("https://example.com/page"),
+            scripted(),
+            None,
+            |_| Ok("p { margin: 0 }".to_string()),
+        );
+        assert_eq!(lines(&page, 80), ["Shown"]);
+        assert_eq!(console_texts(&page), ["2 p { margin: 0 }"]);
     }
 
     #[test]
