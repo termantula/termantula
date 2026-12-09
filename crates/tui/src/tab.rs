@@ -4,6 +4,7 @@
 use std::time::{Duration, Instant};
 
 use engine::{Navigation, NodeId, Page};
+use layout::Rgba;
 use paint::{DisplayList, Grid};
 use ratatui::Frame;
 use ratatui::layout::Rect;
@@ -134,6 +135,8 @@ pub(crate) struct Tab {
     viewport: engine::Viewport,
     /// Whether the page's images are shown.
     images_shown: bool,
+    /// The colour of the terminal's own text (see [`Page::set_text_color`]).
+    text_color: Rgba,
     /// The images the page waits for, to lay it out again when each has
     /// loaded (or failed to).
     waiting_images: Vec<Url>,
@@ -171,9 +174,11 @@ impl Tab {
         height: usize,
         viewport: engine::Viewport,
         images_shown: bool,
+        text_color: Rgba,
     ) -> (Tab, Outcome) {
         content.resize(viewport);
         content.set_images_shown(images_shown);
+        content.set_text_color(text_color);
         let page = content.paint(usize::from(width));
         let grid = Grid::new(&page);
         let url = content.url.clone();
@@ -192,6 +197,7 @@ impl Tab {
             height,
             viewport,
             images_shown,
+            text_color,
             waiting_images: Vec::new(),
             timers_ran: Instant::now(),
             image_places: Vec::new(),
@@ -227,6 +233,7 @@ impl Tab {
         self.save_place();
         content.resize(self.viewport);
         content.set_images_shown(self.images_shown);
+        content.set_text_color(self.text_color);
         let url = content.url.clone();
         let old = std::mem::replace(&mut self.content, content);
         self.history.push_page(Place::top(url.clone()), old);
@@ -245,6 +252,7 @@ impl Tab {
     fn replace(&mut self, mut content: Page) -> Outcome {
         content.resize(self.viewport);
         content.set_images_shown(self.images_shown);
+        content.set_text_color(self.text_color);
         let url = content.url.clone();
         self.content = content;
         self.history.replace_page(Place::top(url.clone()));
@@ -266,6 +274,7 @@ impl Tab {
         content.resize(self.viewport);
         // A page loaded again has its images hidden, as every new page does.
         content.set_images_shown(self.images_shown);
+        content.set_text_color(self.text_color);
         let old = std::mem::replace(&mut self.content, content);
         self.history.go(position, Some(old));
         self.history_changed();

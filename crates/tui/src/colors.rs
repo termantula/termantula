@@ -57,6 +57,15 @@ pub enum Background {
 }
 
 impl Background {
+    /// The colour the terminal's own text is taken to be: light grey on a
+    /// dark background, black on a light one. (Terminals don't say.)
+    pub(crate) fn text_color(self) -> Rgba {
+        match self {
+            Background::Dark => rgb(229, 229, 229),
+            Background::Light => rgb(0, 0, 0),
+        }
+    }
+
     /// Guesses the background from the `COLORFGBG` environment variable,
     /// which some terminals set (like `15;0`: white text, background colour
     /// 0, black). Without it, assumes a dark background.

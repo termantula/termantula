@@ -15,9 +15,9 @@ use crate::index::{AncestorKeys, SelectorIndex};
 use crate::{
     BorderStyle, BoxSizing, CaptionSide, Clear, Color, ContentPart, CssWideKeyword, Declaration,
     Display, Float, FontStyle, FontWeight, LengthPercentage, LengthPercentageAuto, ListStyleType,
-    MEDIUM_BORDER, Overflow, Position, Property, Rgba, Rule, Specificity, Stylesheet, TRANSPARENT,
-    TextAlign, TextDecorationLine, Value, VerticalAlign, Viewport, Visibility, WhiteSpace,
-    parse_declarations,
+    MEDIUM_BORDER, Overflow, Paint, Position, Property, Rgba, Rule, Specificity, Stylesheet,
+    TRANSPARENT, TextAlign, TextDecorationLine, Value, VerticalAlign, Viewport, Visibility,
+    WhiteSpace, parse_declarations,
 };
 
 /// The built-in stylesheet every page starts with.
@@ -132,6 +132,11 @@ pub struct ComputedStyle {
     /// moved out of its place by a `transform` of its whole width or
     /// height: an off-screen menu, waiting to slide in. Not inherited.
     pub translated_away: bool,
+    /// `fill`, for SVG shapes, if a stylesheet sets it (otherwise their
+    /// own attributes say). Inherited.
+    pub fill: Option<Paint>,
+    /// `stroke`, likewise. Inherited.
+    pub stroke: Option<Paint>,
     /// Where a table cell's content goes in its row. Not inherited.
     pub vertical_align: VerticalAlign,
     /// Each border's style: top, right, bottom and left. Not inherited.
@@ -220,6 +225,8 @@ impl ComputedStyle {
         clip_empty: false,
         clip_path_empty: false,
         translated_away: false,
+        fill: None,
+        stroke: None,
         vertical_align: VerticalAlign::Baseline,
         border_style: [BorderStyle::None; 4],
         border_width: [MEDIUM_BORDER; 4],
@@ -897,6 +904,8 @@ fn compute(
         caption_side: parent.caption_side,
         list_style_type: parent.list_style_type,
         visibility: parent.visibility,
+        fill: parent.fill,
+        stroke: parent.stroke,
         ..initial
     };
 
@@ -1006,6 +1015,8 @@ fn apply(style: &mut ComputedStyle, value: &Value, parent: &ComputedStyle) {
         Value::Clip(empty) => style.clip_empty = *empty,
         Value::ClipPath(empty) => style.clip_path_empty = *empty,
         Value::Transform(away) => style.translated_away = *away,
+        Value::Fill(paint) => style.fill = Some(*paint),
+        Value::Stroke(paint) => style.stroke = Some(*paint),
         Value::Inset(side, value) => style.inset[side.index()] = *value,
         Value::Insets(values) => style.inset = *values,
         Value::VerticalAlign(align) => style.vertical_align = *align,
@@ -1063,6 +1074,8 @@ fn apply_keyword(
             | Property::CaptionSide
             | Property::ListStyleType
             | Property::Visibility
+            | Property::Fill
+            | Property::Stroke
     );
     let inherit = match keyword {
         CssWideKeyword::Inherit => true,
@@ -1106,6 +1119,8 @@ fn apply_keyword(
         Property::Clip => style.clip_empty = from.clip_empty,
         Property::ClipPath => style.clip_path_empty = from.clip_path_empty,
         Property::Transform => style.translated_away = from.translated_away,
+        Property::Fill => style.fill = from.fill,
+        Property::Stroke => style.stroke = from.stroke,
         Property::Inset(side) => style.inset[side.index()] = from.inset[side.index()],
         Property::Insets => style.inset = from.inset,
         Property::VerticalAlign => style.vertical_align = from.vertical_align,

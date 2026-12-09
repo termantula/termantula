@@ -5,7 +5,7 @@
 use std::collections::{HashMap, HashSet};
 
 use dom::{Attribute, Document, Element, NodeId};
-use style::{ComputedStyle, LengthPercentageAuto, Rgba};
+use style::{ComputedStyle, LengthPercentageAuto, Paint, Rgba, Styles};
 
 use crate::flow::{CELL_WIDTH, LINE_HEIGHT};
 
@@ -21,6 +21,10 @@ pub struct Images {
     /// The `src` of each image that could not be loaded or decoded. Each
     /// is shown as its `alt` text, as if images weren't shown.
     pub failed: HashSet<String>,
+    /// The colour that text is shown in when the page leaves it to the
+    /// terminal, if known: for drawing inline SVGs in `currentColor`.
+    /// (`None`: black, as in a browser.)
+    pub text_color: Option<Rgba>,
 }
 
 /// An image in the box tree.
@@ -93,23 +97,57 @@ pub(crate) fn image_size(style: &ComputedStyle, natural: Option<(f32, f32)>) -> 
 }
 
 /// An inline `<svg>` element `id`, as the address of an SVG image: a
-/// `data:` URL of its markup. Its `color` is set to `color`, for what it
-/// draws in `currentColor`, and the symbols its `<use>` elements show from
-/// elsewhere in the page are copied into it.
-pub(crate) fn svg_source(document: &Document, id: NodeId, color: Option<Rgba>) -> String {
-    let attributes: Vec<Attribute> = color
-        .map(|color| Attribute {
-            name: "color".to_string(),
-            value: format!(
-                "rgba({},{},{},{})",
-                color.red,
-                color.green,
-                color.blue,
-                f32::from(color.alpha) / 255.0
-            ),
-        })
-        .into_iter()
-        .collect();
+/// `data:` URL of its markup. The `fill`, `stroke` and `color` the page's
+/// stylesheets give its elements are written into it, as attributes; text
+/// whose `color` is the terminal's own is taken to be `text_color`, for
+/// `currentColor`. The symbols its `<use>` elements show from elsewhere in
+/// the page are copied into it.
+pub(crate) fn svg_source(
+    document: &Document,
+    styles: &Styles,
+    id: NodeId,
+    text_color: Option<Rgba>,
+) -> String {
+    let attributes = |node: NodeId| {
+        let mut attributes = Vec::new();
+        let Some(style) = styles.get(node) else {
+            return attributes;
+        };
+        // What the element would inherit anyway, written on its parent (or
+        // for the `<svg>`, nothing yet).
+        let parent = document
+            .node(node)
+            .parent()
+            .filter(|_| node != id)
+            .and_then(|parent| styles.get(parent));
+        let mut add = |name: &str, value: String| {
+            attributes.push(Attribute {
+                name: name.to_string(),
+                value,
+            });
+        };
+        let color = if node == id {
+            style.color.or(text_color)
+        } else {
+            style.color
+        };
+        if let Some(color) = color
+            && parent.is_none_or(|parent| parent.color != style.color)
+        {
+            add("color", Paint::Color(color).as_svg());
+        }
+        if let Some(fill) = style.fill
+            && parent.is_none_or(|parent| parent.fill != style.fill)
+        {
+            add("fill", fill.as_svg());
+        }
+        if let Some(stroke) = style.stroke
+            && parent.is_none_or(|parent| parent.stroke != style.stroke)
+        {
+            add("stroke", stroke.as_svg());
+        }
+        attributes
+    };
     let xml = document.outer_xml(id, &attributes, &used_from_outside(document, id));
     let mut url = String::from("data:image/svg+xml,");
     for byte in xml.bytes() {

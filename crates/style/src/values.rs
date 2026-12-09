@@ -75,6 +75,10 @@ pub enum Value {
     /// `transform`: whether it moves the element by its own width or
     /// height, or more.
     Transform(bool),
+    /// `fill`, for SVG shapes.
+    Fill(Paint),
+    /// `stroke`, for SVG shapes.
+    Stroke(Paint),
     /// `float`.
     Float(Float),
     /// `clear`.
@@ -177,6 +181,10 @@ pub enum Property {
     ClipPath,
     /// `transform`.
     Transform,
+    /// `fill`.
+    Fill,
+    /// `stroke`.
+    Stroke,
     /// `float`.
     Float,
     /// `clear`.
@@ -956,6 +964,36 @@ pub enum Color {
     CurrentColor,
 }
 
+/// How an SVG shape is painted, with `fill` or `stroke`.
+/// See https://svgwg.org/svg2-draft/painting.html#SpecifyingPaint
+#[derive(Debug, Clone, Copy, PartialEq)]
+pub enum Paint {
+    /// `none`: not painted.
+    None,
+    /// A colour.
+    Color(Rgba),
+    /// `currentColor`: the element's `color`, where it is used (an element
+    /// inside that sets its own `color` paints in that).
+    CurrentColor,
+}
+
+impl Paint {
+    /// The paint as an SVG attribute value.
+    pub fn as_svg(self) -> String {
+        match self {
+            Paint::None => "none".to_string(),
+            Paint::CurrentColor => "currentColor".to_string(),
+            Paint::Color(color) => format!(
+                "rgba({},{},{},{})",
+                color.red,
+                color.green,
+                color.blue,
+                f32::from(color.alpha) / 255.0
+            ),
+        }
+    }
+}
+
 /// Values of `font-weight`. See https://www.w3.org/TR/css-fonts-4/#font-weight-prop
 #[derive(Debug, Clone, Copy, PartialEq, Eq)]
 pub enum FontWeight {
@@ -1024,6 +1062,8 @@ pub(crate) fn property_for_name(name: &str) -> Option<Property> {
         "clip" => Property::Clip,
         "clip-path" | "-webkit-clip-path" => Property::ClipPath,
         "transform" | "-webkit-transform" => Property::Transform,
+        "fill" => Property::Fill,
+        "stroke" => Property::Stroke,
         "float" => Property::Float,
         "clear" => Property::Clear,
         "overflow-x" => Property::OverflowX,
@@ -1090,6 +1130,8 @@ pub(crate) fn parse_value(name: &str, input: &mut Parser) -> Result<Value, Error
             Property::Clip => Value::Clip(parse_clip(input)?),
             Property::ClipPath => Value::ClipPath(parse_clip_path(input)?),
             Property::Transform => Value::Transform(parse_transform(input)?),
+            Property::Fill => Value::Fill(parse_paint(input)?),
+            Property::Stroke => Value::Stroke(parse_paint(input)?),
             Property::Float => Value::Float(parse_float(input)?),
             Property::Clear => Value::Clear(parse_clear(input)?),
             Property::OverflowX => Value::OverflowX(parse_overflow(input)?),
@@ -1680,6 +1722,22 @@ fn parse_transform(input: &mut Parser) -> Result<bool, Error> {
         })?;
     }
     Ok(away)
+}
+
+/// Parses `fill` or `stroke`: `none` or a colour. Paint servers
+/// (`url(#gradient)`) and `context-fill` aren't supported, so make the
+/// declaration invalid.
+fn parse_paint(input: &mut Parser) -> Result<Paint, Error> {
+    if input
+        .try_parse(|input| input.expect_ident_matching("none"))
+        .is_ok()
+    {
+        return Ok(Paint::None);
+    }
+    Ok(match parse_color(input)? {
+        Color::Rgba(rgba) => Paint::Color(rgba),
+        Color::CurrentColor => Paint::CurrentColor,
+    })
 }
 
 fn parse_position(input: &mut Parser) -> Result<Position, Error> {

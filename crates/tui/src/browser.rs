@@ -167,6 +167,7 @@ impl Browser {
             page_height(height, 1),
             viewport(width, height),
             images.shown(),
+            background.text_color(),
         );
         let mut browser = Browser {
             tabs: vec![tab],
@@ -234,6 +235,7 @@ impl Browser {
                 page_height(self.height, tab_count),
                 viewport(self.width, self.height),
                 self.images.shown(),
+                self.background.text_color(),
             );
             self.next_tab_id += 1;
             self.tabs.insert(index + 1, tab);
@@ -2257,7 +2259,15 @@ mod tests {
             ..engine::Viewport::default()
         };
         let page = Page::from_html("<script>setTimeout(() => {}, 0)</script>", url(), viewport);
-        let (mut tab, _) = Tab::new(1, page, 100, 4, viewport, false);
+        let (mut tab, _) = Tab::new(
+            1,
+            page,
+            100,
+            4,
+            viewport,
+            false,
+            Background::Dark.text_color(),
+        );
         assert_eq!(tab.next_timer(true), Some(Duration::ZERO));
         let wait = tab.next_timer(false).expect("a timer");
         assert!(wait > Duration::from_millis(900), "{wait:?}");

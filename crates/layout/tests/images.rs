@@ -139,6 +139,37 @@ fn an_inline_svg_is_an_image_of_its_markup() {
 }
 
 #[test]
+fn an_inline_svg_is_painted_as_the_page_says() {
+    // BBC's logo and icons: `fill` from the stylesheet, in `currentColor`,
+    // which is the terminal's own text colour.
+    let html = "<style>.icon { fill: currentcolor } .icon .dot { fill: #00f; stroke: none }</style>\
+                <p><svg class=icon viewBox='0 0 24 24' width=16>\
+                <g><path d='M0 0h24'/><circle class=dot r=1 /></g></svg></p>";
+    let images = Images {
+        text_color: Some(termantula_layout::Rgba {
+            red: 229,
+            green: 229,
+            blue: 229,
+            alpha: 255,
+        }),
+        ..shown(&[])
+    };
+    let (_, layout) = lay_out_with_images(html, 320.0, &images);
+    let sources = image_sources(&layout);
+    let encoded = sources[0]
+        .strip_prefix("data:image/svg+xml,")
+        .expect("a data: URL");
+    // Written where it is set, and inherited from there inside the SVG.
+    assert_eq!(
+        url_decoded(encoded),
+        "<svg xmlns=\"http://www.w3.org/2000/svg\" color=\"rgba(229,229,229,1)\" \
+         fill=\"currentColor\" class=\"icon\" viewBox=\"0 0 24 24\" width=\"16\">\
+         <g><path d=\"M0 0h24\"/><circle fill=\"rgba(0,0,255,1)\" stroke=\"none\" \
+         class=\"dot\" r=\"1\"/></g></svg>"
+    );
+}
+
+#[test]
 fn without_images_an_inline_svg_is_left_out() {
     let html = "<p style='margin: 0'>An <svg viewBox='0 0 24 24' width=16></svg> icon</p>";
     assert_eq!(screen(html, 320.0), ["An icon"]);

@@ -7,12 +7,18 @@ impl Document {
     /// Element `id` and what is inside it, written as an XML document: for
     /// drawing an inline `<svg>` as an image.
     ///
-    /// `attributes` are added to the element `id` (taking the place of
-    /// those of the same name), and `extra` elements are written inside it,
+    /// `attributes` gives attributes to add to each element (taking the
+    /// place of its own of the same name), and `extra` elements are
+    /// written inside element `id`,
     /// in a `<defs>`: those its `<use>` elements refer to elsewhere in the
     /// page. Comments, attributes whose names XML can't hold, and elements
     /// with such names are left out.
-    pub fn outer_xml(&self, id: NodeId, attributes: &[Attribute], extra: &[NodeId]) -> String {
+    pub fn outer_xml(
+        &self,
+        id: NodeId,
+        attributes: &dyn Fn(NodeId) -> Vec<Attribute>,
+        extra: &[NodeId],
+    ) -> String {
         /// What is left to write.
         enum Step<'a> {
             Node(NodeId, &'a str),
@@ -51,7 +57,7 @@ impl Document {
                         escape(namespace, &mut xml);
                         xml.push('"');
                     }
-                    let added = if node_id == id { attributes } else { &[] };
+                    let added = attributes(node_id);
                     let mut written: Vec<&str> = vec!["xmlns"];
                     for attribute in added.iter().chain(element.attributes()) {
                         let name = attribute.name.as_str();
@@ -148,7 +154,7 @@ mod tests {
              <path d='M0 0h24' fill=currentColor></path><circle r=1 /></svg>",
         );
         assert_eq!(
-            document.outer_xml(svg, &[], &[]),
+            document.outer_xml(svg, &|_| Vec::new(), &[]),
             "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 24 24\" class=\"icon\">\
              <title>A &amp; B</title><path d=\"M0 0h24\" fill=\"currentColor\"/>\
              <circle r=\"1\"/></svg>"
@@ -162,7 +168,7 @@ mod tests {
              @click=go x\"y=1 data-a=\"&quot;\"><use xlink:href='#a' href='#b'/></svg>",
         );
         assert_eq!(
-            document.outer_xml(svg, &[], &[]),
+            document.outer_xml(svg, &|_| Vec::new(), &[]),
             "<svg xmlns=\"http://www.w3.org/2000/svg\" xlink=\"http://www.w3.org/1999/xlink\" \
              data-a=\"&quot;\"><use href=\"#a\"/></svg>"
         );
@@ -176,14 +182,22 @@ mod tests {
         );
         let svgs = svgs(&document);
         let symbol = document.element_by_id("s").expect("symbol");
-        let color = Attribute {
-            name: "color".to_string(),
-            value: "#0f0".to_string(),
+        // A colour for the `<svg>`, and a fill for each `<rect>`.
+        let attributes = |id: NodeId| {
+            let attribute = |name: &str, value: &str| Attribute {
+                name: name.to_string(),
+                value: value.to_string(),
+            };
+            match document.node(id).as_element().map(|e| e.name()) {
+                Some("svg") => vec![attribute("color", "#0f0")],
+                Some("rect") => vec![attribute("fill", "none")],
+                _ => Vec::new(),
+            }
         };
         assert_eq!(
-            document.outer_xml(svgs[1], &[color], &[symbol]),
+            document.outer_xml(svgs[1], &attributes, &[symbol]),
             "<svg xmlns=\"http://www.w3.org/2000/svg\" color=\"#0f0\">\
-             <use href=\"#s\"/><defs><symbol id=\"s\"><rect/></symbol></defs></svg>"
+             <use href=\"#s\"/><defs><symbol id=\"s\"><rect fill=\"none\"/></symbol></defs></svg>"
         );
     }
 }

@@ -452,3 +452,25 @@ fn parses_whether_a_transform_moves_an_element_away() {
         Some(Value::Transform(true))
     );
 }
+
+#[test]
+fn parses_fill_and_stroke() {
+    use termantula_style::Paint;
+    assert_eq!(
+        value("fill: currentcolor"),
+        Some(Value::Fill(Paint::CurrentColor))
+    );
+    assert_eq!(value("fill: none"), Some(Value::Fill(Paint::None)));
+    assert_eq!(
+        value("stroke: #f00"),
+        Some(Value::Stroke(Paint::Color(Rgba {
+            red: 255,
+            green: 0,
+            blue: 0,
+            alpha: 255
+        })))
+    );
+    // Gradients and patterns aren't supported.
+    assert_eq!(value("fill: url(#gradient)"), None);
+    assert_eq!(value("fill: context-fill"), None);
+}
