@@ -22,8 +22,8 @@ pub use dom::{ButtonKind, Control, NodeId};
 pub use form::{Submission, SubmitError};
 pub use js::JsSettings;
 pub use loader::{Load, Loaded, Loader, Ticket};
-pub use net::{Client, FetchError, Initiator, Post, Response};
-pub use net::{DEFAULT_SEARCH_URL, address_from_input, default_cookie_file};
+pub use net::{Client, FetchError, Initiator, Post, Response, Storage};
+pub use net::{DEFAULT_SEARCH_URL, address_from_input, default_cookie_file, default_storage_file};
 pub use script::{FetchRequest, Level, Message};
 pub use style::Viewport;
 use url::Url;
@@ -95,6 +95,9 @@ pub struct Page {
     history: Vec<HistoryChange>,
     /// A number no other page has, to know it by (see [`Page::id`]).
     id: u64,
+    /// The `sessionStorage` of the tab the page was loaded for (see
+    /// [`Page::session_storage`]).
+    session: Storage,
 }
 
 /// The number the next page gets as its [`Page::id`].
@@ -158,6 +161,8 @@ pub struct Clicked {
 /// is who asked for it: you, or a page with a link to it. If `js` allows
 /// it for the page's site (after any redirects), the page's scripts run
 /// once it is styled: those in the page itself, not those with a `src`.
+/// They keep `sessionStorage` in `session`, the store of the tab the page
+/// is for, and `localStorage` in the client's.
 ///
 /// Fails only if the page itself cannot be fetched. A stylesheet that cannot
 /// be loaded is skipped, as browsers do, and noted in [`Page::warnings`].
@@ -167,24 +172,26 @@ pub fn load(
     initiator: &Initiator,
     viewport: Viewport,
     js: &JsSettings,
+    session: &Storage,
 ) -> Result<Page, FetchError> {
     let fetched = fetch(client, &Load::Address(address.to_string()), initiator)?;
-    Ok(finish_loading(client, fetched, viewport, js))
+    Ok(finish_loading(client, fetched, viewport, js, session))
 }
 
 /// Sends a form, as worked out by [`Page::submit`], with `client`, and
 /// loads the page the server answers with, styled for `viewport`.
 /// `initiator` is the page the form is on. Its scripts run if `js` allows,
-/// as for [`load`].
+/// with `session` for `sessionStorage`, as for [`load`].
 pub fn load_submission(
     client: &Client,
     submission: &Submission,
     initiator: &Initiator,
     viewport: Viewport,
     js: &JsSettings,
+    session: &Storage,
 ) -> Result<Page, FetchError> {
     let fetched = fetch(client, &Load::Submission(submission.clone()), initiator)?;
-    Ok(finish_loading(client, fetched, viewport, js))
+    Ok(finish_loading(client, fetched, viewport, js, session))
 }
 
 /// A page fetched but not yet parsed: the first half of loading.
@@ -210,17 +217,27 @@ fn fetch(client: &Client, load: &Load, initiator: &Initiator) -> Result<Fetched,
 }
 
 /// Makes a page from a fetched document, loading its stylesheets with
-/// `client`, and running its scripts if `js` allows: the second half of
-/// loading.
-fn finish_loading(client: &Client, fetched: Fetched, viewport: Viewport, js: &JsSettings) -> Page {
+/// `client`, and running its scripts if `js` allows, with `session` for
+/// `sessionStorage`: the second half of loading.
+fn finish_loading(
+    client: &Client,
+    fetched: Fetched,
+    viewport: Viewport,
+    js: &JsSettings,
+    session: &Storage,
+) -> Page {
     let Fetched { document, posted } = fetched;
     let page_url = document.url.clone();
     let viewport = Viewport {
         scripting: js.allows(&page_url),
         ..viewport
     };
-    let cookies = Some(client.cookies());
-    let mut page = Page::new(&document.body, document.url, viewport, cookies, |url| {
+    let kept = Some(parsing::Kept {
+        cookies: client.cookies(),
+        local: client.local_storage(),
+        session: session.clone(),
+    });
+    let mut page = Page::new(&document.body, document.url, viewport, kept, |url| {
         client
             .fetch_resource(url, &page_url)
             .map(|stylesheet| stylesheet.body)
@@ -240,6 +257,13 @@ impl Page {
         Page::new(html, url, viewport, None, |_| {
             Err("linked files are not loaded here".to_string())
         })
+    }
+
+    /// The `sessionStorage` store the page was loaded with: its tab's,
+    /// which the tab's next page is loaded with too. A page made from
+    /// HTML at hand has one of its own.
+    pub fn session_storage(&self) -> &Storage {
+        &self.session
     }
 
     /// Restyles the page for a new viewport, such as after the terminal was
@@ -329,19 +353,23 @@ impl Page {
 
     /// Parses `html` and styles it, using `fetch` to get the text of each
     /// linked stylesheet and script from its URL, and runs its scripts if
-    /// `viewport.scripting` says so, with `cookies` for `document.cookie`
-    /// (without them it is empty).
+    /// `viewport.scripting` says so, with what the browser keeps for them:
+    /// cookies and storage. Without it, `document.cookie` is empty and
+    /// storage lasts only as long as the page.
     fn new(
         html: &str,
         url: Url,
         viewport: Viewport,
-        cookies: Option<net::Cookies>,
+        kept: Option<parsing::Kept>,
         fetch: impl Fn(&Url) -> Result<String, String> + Sync,
     ) -> Page {
         let mut warnings = Vec::new();
+        let session = kept
+            .as_ref()
+            .map_or_else(Storage::in_memory, |kept| kept.session.clone());
         // Parse the page, running its scripts as the parser reaches them.
         let (document, scripts) = if viewport.scripting {
-            parsing::parse_running_scripts(html, &url, viewport, cookies, &fetch, &mut warnings)
+            parsing::parse_running_scripts(html, &url, viewport, kept, &fetch, &mut warnings)
         } else {
             (Document::parse_with_scripting(html, false), None)
         };
@@ -410,6 +438,7 @@ impl Page {
             fetches: Vec::new(),
             history: Vec::new(),
             id: NEXT_PAGE_ID.fetch_add(1, Ordering::Relaxed),
+            session,
         };
         if let Some(engine) = scripts {
             page.loaded(engine);
@@ -1909,10 +1938,56 @@ mod tests {
             &Initiator::User,
             Viewport::default(),
             &JsSettings::new(true),
+            &Storage::in_memory(),
         )
         .expect("page");
         page.settle(Duration::from_secs(1), &client);
         assert_eq!(lines(&page, 80), ["seen=1 | id=7; lang=en; seen=1"]);
+    }
+
+    /// Pages keep `localStorage` in their client's store, shared by every
+    /// tab, and `sessionStorage` in the store of the tab they are loaded
+    /// for.
+    #[test]
+    fn pages_keep_storage_in_the_browsers_and_their_tabs_stores() {
+        let folder =
+            std::env::temp_dir().join(format!("termantula-engine-storage-{}", std::process::id()));
+        std::fs::create_dir_all(&folder).expect("folder");
+        let file = folder.join("page.html");
+        std::fs::write(
+            &file,
+            "<p id=p></p><script>\
+               const count = (store) => Number(store.n ?? 0);\
+               document.getElementById('p').textContent =\
+                 count(localStorage) + '/' + count(sessionStorage);\
+               localStorage.n = count(localStorage) + 1;\
+               sessionStorage.n = count(sessionStorage) + 1;\
+             </script>",
+        )
+        .expect("page written");
+        let client = Client::new().expect("client");
+        let address = file.to_string_lossy().to_string();
+        let visit = |session: &Storage| {
+            let page = load(
+                &client,
+                &address,
+                &Initiator::User,
+                Viewport::default(),
+                &JsSettings::new(true),
+                session,
+            )
+            .expect("page");
+            lines(&page, 80)
+        };
+        let tab = Storage::in_memory();
+        assert_eq!(visit(&tab), ["0/0"]);
+        assert_eq!(visit(&tab), ["1/1"]);
+        assert_eq!(visit(&Storage::in_memory()), ["2/0"]);
+        assert_eq!(
+            client.local_storage().get("file://", "n").as_deref(),
+            Some("3")
+        );
+        let _ = std::fs::remove_dir_all(&folder);
     }
 
     #[test]

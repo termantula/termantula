@@ -315,6 +315,24 @@ impl Browser {
         }
     }
 
+    /// The `sessionStorage` store for the load with `ticket`: that of the
+    /// page on screen in its tab, or a new one for a new tab, as in
+    /// browsers, where a tab opened from another starts with its own.
+    pub(crate) fn session_for(&self, ticket: engine::Ticket) -> engine::Storage {
+        let Some(load) = self.pending.iter().find(|load| load.ticket == ticket) else {
+            return engine::Storage::in_memory();
+        };
+        if load.kind == LoadKind::NewTab {
+            return engine::Storage::in_memory();
+        }
+        self.tabs
+            .iter()
+            .find(|tab| tab.id == load.tab)
+            .map_or_else(engine::Storage::in_memory, |tab| {
+                tab.session_storage().clone()
+            })
+    }
+
     /// The loads pages have asked for since the last time, each with its
     /// ticket, for the event loop to start.
     pub(crate) fn take_started(&mut self) -> Vec<(engine::Ticket, Request)> {
@@ -2167,6 +2185,28 @@ mod tests {
             panic!("expected a load");
         };
         ticket
+    }
+
+    /// A page loaded into a tab keeps its `sessionStorage` in the tab's
+    /// store; a page for a new tab starts with an empty one.
+    #[test]
+    fn loads_get_their_tabs_session_storage() {
+        let mut viewer = viewer(TWO_LINKS);
+        let origin = "https://example.com";
+        viewer.tabs[0]
+            .session_storage()
+            .set(origin, "kept", "yes")
+            .expect("fits");
+        let ticket = follow_first_link(&mut viewer);
+        let session = viewer.session_for(ticket);
+        assert_eq!(session.get(origin, "kept").as_deref(), Some("yes"));
+
+        command(&mut viewer, KeyCode::Tab);
+        let Command::Load(ticket, request) = command(&mut viewer, KeyCode::Char('T')) else {
+            panic!("expected a load");
+        };
+        assert_eq!(request.kind, LoadKind::NewTab);
+        assert!(viewer.session_for(ticket).is_empty(origin));
     }
 
     /// A page with one paragraph saying `text`, at `path`.

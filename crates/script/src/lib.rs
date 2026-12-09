@@ -14,6 +14,7 @@ mod fetch;
 mod location;
 mod navigator;
 mod running;
+mod storage;
 mod view;
 
 pub use dom::PageRequest;
@@ -320,6 +321,8 @@ impl Scripts {
                 viewport.call::<_, ()>((internals.clone(),))?;
                 let navigator: Function = ctx.eval(navigator::NAVIGATOR_JS)?;
                 navigator.call::<_, ()>((internals.clone(),))?;
+                let storage: Function = ctx.eval(storage::STORAGE_JS)?;
+                storage.call::<_, ()>((internals.clone(),))?;
                 match ctx.store_userdata(internals) {
                     Ok(_) => Ok(()),
                     Err(_) => Err(rquickjs::Error::Unknown),
@@ -505,6 +508,13 @@ impl Scripts {
     /// empty, and setting it does nothing.
     pub fn set_cookies(&mut self, cookies: net::Cookies) {
         *lock(&self.shared.cookies) = Some(cookies);
+    }
+
+    /// Gives the scripts the stores for `localStorage` (the browser's,
+    /// shared by every tab) and `sessionStorage` (the tab's). Until then,
+    /// each is kept only while these scripts run.
+    pub fn set_storage(&mut self, local: net::Storage, session: net::Storage) {
+        *lock(&self.shared.storage) = [local, session];
     }
 
     /// Tells the scripts their page has moved to another place in its

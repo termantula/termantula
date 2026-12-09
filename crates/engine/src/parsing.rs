@@ -27,6 +27,16 @@ fn script_answer(url: Url, text: String) -> net::Response {
     }
 }
 
+/// What the browser keeps for pages, which their scripts use.
+pub(crate) struct Kept {
+    /// The cookies, for `document.cookie`.
+    pub(crate) cookies: net::Cookies,
+    /// The browser's `localStorage`.
+    pub(crate) local: net::Storage,
+    /// The `sessionStorage` of the tab the page is in.
+    pub(crate) session: net::Storage,
+}
+
 /// Parses `html`, the page at `page`, running each of its scripts as the
 /// parser reaches its end: a script sees the page as far as it has been
 /// parsed, and the parser goes on from what it leaves. Scripts from
@@ -37,12 +47,13 @@ fn script_answer(url: Url, text: String) -> net::Response {
 /// The engine is returned, to tell the page when it has loaded, unless it
 /// couldn't be started. Scripts that couldn't be fetched, and an engine
 /// that couldn't be started, are in `warnings`. `viewport` is for
-/// `matchMedia` and `innerWidth`, and `cookies` for `document.cookie`.
+/// `matchMedia` and `innerWidth`, and `kept` is what the browser keeps for
+/// pages (see [`Kept`]).
 pub(crate) fn parse_running_scripts<F>(
     html: &str,
     page: &Url,
     viewport: style::Viewport,
-    cookies: Option<net::Cookies>,
+    kept: Option<Kept>,
     fetch: &F,
     warnings: &mut Vec<String>,
 ) -> (Document, Option<script::Scripts>)
@@ -58,8 +69,9 @@ where
         }
     };
     engine.set_viewport(viewport);
-    if let Some(cookies) = cookies {
-        engine.set_cookies(cookies);
+    if let Some(kept) = kept {
+        engine.set_cookies(kept.cookies);
+        engine.set_storage(kept.local, kept.session);
     }
     let mut runner = Runner {
         engine: &mut engine,

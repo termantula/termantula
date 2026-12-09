@@ -116,17 +116,32 @@ fn main() -> anyhow::Result<()> {
                 Some("cookies will not be kept: no folder for them (set HOME)".to_string()),
             ),
         };
+        // And what sites keep with localStorage, as browsers do.
+        let (client, storage_warning) = match engine::default_storage_file() {
+            Some(file) => client.with_storage_file(file),
+            None => (client, None),
+        };
         // And which sites' scripts you chose to run.
         let (js, js_warning) = match engine::JsSettings::default_file() {
             Some(file) => engine::JsSettings::from_file(file, js_default),
             None => (engine::JsSettings::new(js_default), None),
         };
-        let warning = match (cookie_warning, js_warning) {
-            (Some(first), Some(second)) => Some(format!("{first}; {second}")),
-            (first, second) => first.or(second),
-        };
-        let page = engine::load(&client, &address, &engine::Initiator::User, viewport, &js)
-            .with_context(|| format!("could not load {address}"))?;
+        let warnings: Vec<String> = [cookie_warning, storage_warning, js_warning]
+            .into_iter()
+            .flatten()
+            .collect();
+        let warning = (!warnings.is_empty()).then(|| warnings.join("; "));
+        // The first tab's sessionStorage.
+        let session = engine::Storage::in_memory();
+        let page = engine::load(
+            &client,
+            &address,
+            &engine::Initiator::User,
+            viewport,
+            &js,
+            &session,
+        )
+        .with_context(|| format!("could not load {address}"))?;
         let background = if args.light_background {
             tui::Background::Light
         } else {
@@ -152,13 +167,21 @@ fn main() -> anyhow::Result<()> {
         return tui::run(page, client, warning, settings).context("terminal error");
     }
 
-    // A dump keeps cookies only while the page loads, and doesn't use the
-    // viewer's choices of sites to run scripts on, so it is the same
-    // wherever it runs: scripts run unless --js off.
+    // A dump keeps cookies and storage only while the page loads, and
+    // doesn't use the viewer's choices of sites to run scripts on, so it is
+    // the same wherever it runs: scripts run unless --js off.
     let client = engine::Client::new()?;
     let js = engine::JsSettings::new(js_default);
-    let mut page = engine::load(&client, &address, &engine::Initiator::User, viewport, &js)
-        .with_context(|| format!("could not load {address}"))?;
+    let session = engine::Storage::in_memory();
+    let mut page = engine::load(
+        &client,
+        &address,
+        &engine::Initiator::User,
+        viewport,
+        &js,
+        &session,
+    )
+    .with_context(|| format!("could not load {address}"))?;
     // Show the page as it is a second after it loads, once its timers have
     // done their work, but without waiting that second.
     page.settle(DUMP_SETTLE_TIME, &client);

@@ -34,6 +34,9 @@ pub(crate) struct Shared {
     pub(crate) next_fetch: AtomicU64,
     /// The browser's cookies, for `document.cookie`, if it has given them.
     pub(crate) cookies: Mutex<Option<net::Cookies>>,
+    /// `localStorage` and `sessionStorage`: kept only while the scripts
+    /// run, unless the browser gives its own stores.
+    pub(crate) storage: Mutex<[net::Storage; 2]>,
     /// The `<script>` element running, for `document.currentScript`.
     pub(crate) current_script: Mutex<Option<NodeId>>,
     /// The viewport, for `matchMedia` and `innerWidth`.
@@ -594,6 +597,7 @@ fn install_forms<'js>(
     crate::location::install(ctx, functions, shared)?;
     crate::view::install(ctx, functions, shared)?;
     crate::navigator::install(ctx, functions)?;
+    crate::storage::install(ctx, functions, shared)?;
     crate::running::install(ctx, functions, shared)
 }
 

@@ -7,6 +7,7 @@
 
 mod cookies;
 mod request;
+mod storage;
 
 use std::path::{Path, PathBuf};
 use std::sync::Arc;
@@ -19,6 +20,7 @@ pub use request::{
     Credentials, Destination, MAX_RESPONSE_BYTES, Mode, Redirect, Request, Response, ResponseType,
     forbidden_header, origin_of,
 };
+pub use storage::{QuotaExceeded, STORAGE_QUOTA, Storage, default_storage_file, storage_origin};
 
 /// How many redirects in a row are followed, as in Firefox and Chrome
 /// (which follow 20).
@@ -143,11 +145,15 @@ pub const USER_AGENT: &str = concat!("termantula/", env!("CARGO_PKG_VERSION"));
 
 /// What fetches documents: an HTTP client, with its cookies. Fetches made
 /// with one client share cookies, and reuse its connections to a server.
+/// It also holds what sites keep with `localStorage`, which, like
+/// cookies, belongs to the browser rather than to one page or tab.
 pub struct Client {
     http: reqwest::blocking::Client,
     cookies: Arc<cookies::Jar>,
     /// Where the cookies are kept between runs, if anywhere.
     cookie_file: Option<PathBuf>,
+    /// `localStorage`, for every origin.
+    storage: Storage,
 }
 
 impl Client {
@@ -164,6 +170,14 @@ impl Client {
         Ok((Client::with_jar(jar, Some(file))?, warning))
     }
 
+    /// The client with `localStorage` kept in `file` between runs (see
+    /// [`Client::save_storage`]), and a warning if it could not be read.
+    /// Without this, it is kept only while the client exists.
+    pub fn with_storage_file(self, file: PathBuf) -> (Client, Option<String>) {
+        let (storage, warning) = Storage::load(file);
+        (Client { storage, ..self }, warning)
+    }
+
     fn with_jar(jar: cookies::Jar, cookie_file: Option<PathBuf>) -> Result<Client, FetchError> {
         // Redirects are followed here rather than by reqwest, so that each
         // one gets the cookies its `SameSite` allows.
@@ -177,6 +191,7 @@ impl Client {
             http,
             cookies: Arc::new(jar),
             cookie_file,
+            storage: Storage::in_memory(),
         })
     }
 
@@ -287,6 +302,17 @@ impl Client {
             Some(file) => self.cookies.save(file),
             None => Ok(()),
         }
+    }
+
+    /// What sites keep with `localStorage`, for pages' scripts.
+    pub fn local_storage(&self) -> Storage {
+        self.storage.clone()
+    }
+
+    /// Saves `localStorage` to the client's storage file, if it has one and
+    /// anything changed.
+    pub fn save_storage(&self) -> std::io::Result<()> {
+        self.storage.save()
     }
 
     /// Fetches a document from a parsed URL, choosing how by its scheme,

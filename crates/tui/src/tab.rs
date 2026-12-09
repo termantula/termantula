@@ -159,6 +159,11 @@ impl Tab {
     /// `height` rows on screen, and styled for `viewport`, with its images
     /// if `images_shown`. The [`Outcome`] says if the URL's `#fragment`
     /// could not be found.
+    /// The `sessionStorage` of the tab: its page's.
+    pub(crate) fn session_storage(&self) -> &engine::Storage {
+        self.content.session_storage()
+    }
+
     pub(crate) fn new(
         id: u64,
         mut content: Page,

@@ -240,7 +240,8 @@ fn handle(
                     Command::Quit => return Ok(Flow::Quit),
                     Command::Load(ticket, request) => {
                         let js = browser.js().clone();
-                        start_load(terminal, loader, ticket, request, js)?;
+                        let session = browser.session_for(ticket);
+                        start_load(terminal, loader, ticket, request, js, session)?;
                     }
                 }
                 for ticket in browser.take_cancelled() {
@@ -272,7 +273,8 @@ fn start_asked(
 ) -> io::Result<()> {
     for (ticket, request) in browser.take_started() {
         let js = browser.js().clone();
-        start_load(terminal, loader, ticket, request, js)?;
+        let session = browser.session_for(ticket);
+        start_load(terminal, loader, ticket, request, js, session)?;
     }
     for ticket in browser.take_cancelled() {
         loader.cancel(ticket);
@@ -285,13 +287,15 @@ fn start_asked(
 }
 
 /// Starts loading what `request` asks for, styled for the terminal's size,
-/// running its scripts if `js` allows.
+/// running its scripts if `js` allows, with `session` for
+/// `sessionStorage`.
 fn start_load(
     terminal: &ratatui::DefaultTerminal,
     loader: &Loader,
     ticket: Ticket,
     request: tab::Request,
     js: JsSettings,
+    session: engine::Storage,
 ) -> io::Result<()> {
     let size = terminal.size()?;
     let viewport = engine::viewport_for_cells(usize::from(size.width), usize::from(size.height));
@@ -302,15 +306,19 @@ fn start_load(
         }),
         _ => Load::Address(request.address),
     };
-    loader.start(ticket, load, request.initiator, viewport, js);
+    loader.start(ticket, load, request.initiator, viewport, js, session);
     Ok(())
 }
 
-/// Saves the cookies servers have set, so they are there next time.
-/// If that fails, says so in the status bar.
+/// Saves the cookies servers have set, and what pages keep in
+/// `localStorage`, so they are there next time. If that fails, says so in
+/// the status bar.
 fn save_cookies(client: &Client, browser: &mut Browser) {
     if let Err(error) = client.save_cookies() {
         browser.set_message(format!("could not save cookies: {error}"));
+    }
+    if let Err(error) = client.save_storage() {
+        browser.set_message(format!("could not save localStorage: {error}"));
     }
 }
 
@@ -342,6 +350,7 @@ mod tests {
             &engine::Initiator::User,
             engine::Viewport::default(),
             &JsSettings::default(),
+            &engine::Storage::in_memory(),
         )
         .expect_err("mailto: cannot be loaded");
         assert_eq!(error_message(&error), "unsupported URL scheme `mailto:`");
@@ -353,6 +362,7 @@ mod tests {
             &engine::Initiator::User,
             engine::Viewport::default(),
             &JsSettings::default(),
+            &engine::Storage::in_memory(),
         )
         .expect_err("missing file");
         let message = error_message(&error);

@@ -50,8 +50,10 @@ The viewer keeps cookies, so logins last between runs. Cookies with an
 expiry date are saved in `$XDG_DATA_HOME/termantula/cookies.json`
 (`~/.local/share/termantula/cookies.json` if `XDG_DATA_HOME` is not set),
 which only you can read; cookies that end when the browser closes are not
-saved. Delete the file to forget them all. `--dump` keeps cookies only while
-it loads the page, and never reads or writes the file.
+saved. Delete the file to forget them all. What sites keep with
+`localStorage` is saved next to it, in `storage.txt`. `--dump` keeps
+cookies and storage only while it loads the page, and never reads or
+writes these files.
 
 JavaScript is on, as in other browsers (`JS` in the status bar says a
 page's scripts ran). Press `J` in the viewer to turn it off for a site,

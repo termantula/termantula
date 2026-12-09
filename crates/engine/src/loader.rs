@@ -12,7 +12,9 @@ use std::thread;
 
 use net::FetchError;
 
-use crate::{Client, Initiator, JsSettings, Page, Submission, Viewport, fetch, finish_loading};
+use crate::{
+    Client, Initiator, JsSettings, Page, Storage, Submission, Viewport, fetch, finish_loading,
+};
 
 /// How much stack a load's thread gets. Parsing and styling recurse down
 /// the document tree, so this matches a program's main thread (8 MiB on
@@ -97,7 +99,7 @@ impl Loader {
     /// Starts loading, styled for `viewport`, and returns at once. The
     /// result goes to the deliver function with `ticket`. `initiator` is
     /// who asked for it, as for [`crate::load`]. The page's scripts run if
-    /// `js` allows it.
+    /// `js` allows it, with `session` for `sessionStorage`.
     pub fn start(
         &self,
         ticket: Ticket,
@@ -105,6 +107,7 @@ impl Loader {
         initiator: Initiator,
         viewport: Viewport,
         js: JsSettings,
+        session: Storage,
     ) {
         let job = Arc::new(Job {
             ticket,
@@ -112,6 +115,7 @@ impl Loader {
             initiator,
             viewport,
             js,
+            session,
             client: Arc::clone(&self.client),
             deliver: Arc::clone(&self.deliver),
             cancelled: Arc::clone(&self.cancelled),
@@ -182,6 +186,7 @@ struct Job {
     initiator: Initiator,
     viewport: Viewport,
     js: JsSettings,
+    session: Storage,
     client: Arc<Client>,
     deliver: Arc<Deliver>,
     cancelled: Arc<Mutex<HashSet<Ticket>>>,
@@ -200,6 +205,7 @@ impl Job {
                 fetched,
                 self.viewport,
                 &self.js,
+                &self.session,
             ))),
         };
         let loaded = if self.take_cancelled() {
@@ -301,6 +307,7 @@ mod tests {
             Initiator::User,
             Viewport::default(),
             JsSettings::default(),
+            Storage::in_memory(),
         );
         let (ticket, loaded) = results.recv().expect("a result");
         assert_eq!(ticket, Ticket(7));
@@ -324,6 +331,7 @@ mod tests {
                 Initiator::User,
                 Viewport::default(),
                 JsSettings::new(run),
+                Storage::in_memory(),
             );
             let (_, loaded) = results.recv().expect("a result");
             let Loaded::Page(page) = loaded else {
@@ -344,6 +352,7 @@ mod tests {
             Initiator::User,
             Viewport::default(),
             JsSettings::default(),
+            Storage::in_memory(),
         );
         let (ticket, loaded) = results.recv().expect("a result");
         assert_eq!(ticket, Ticket(1));
@@ -363,6 +372,7 @@ mod tests {
             Initiator::User,
             Viewport::default(),
             JsSettings::default(),
+            Storage::in_memory(),
         );
         let (ticket, loaded) = results.recv().expect("a result");
         assert_eq!(ticket, Ticket(3));
@@ -375,6 +385,7 @@ mod tests {
             Initiator::User,
             Viewport::default(),
             JsSettings::default(),
+            Storage::in_memory(),
         );
         let (_, loaded) = results.recv().expect("a result");
         assert!(matches!(loaded, Loaded::Page(_)), "got {loaded:?}");
