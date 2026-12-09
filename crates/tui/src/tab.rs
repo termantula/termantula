@@ -784,6 +784,32 @@ impl Tab {
         self.take_navigation()
     }
 
+    /// The number that tells the page on screen from every other (see
+    /// [`Page::id`]).
+    pub(crate) fn page_id(&self) -> u64 {
+        self.content.id()
+    }
+
+    /// The requests the page's scripts have made since the last time, for
+    /// the browser to send.
+    pub(crate) fn take_fetches(&mut self) -> Vec<engine::FetchRequest> {
+        self.content.take_fetches()
+    }
+
+    /// Hands the page the answer to its scripts' request `id`, draws it
+    /// again if they changed it, and says what to do if they then sent a
+    /// form.
+    pub(crate) fn fetched(
+        &mut self,
+        id: u64,
+        answer: Result<engine::Response, engine::FetchError>,
+    ) -> Option<Outcome> {
+        if self.content.fetched(id, answer) {
+            self.redraw_changed_page();
+        }
+        self.take_navigation()
+    }
+
     /// What to do about the form the page's scripts asked to send, if they
     /// asked: load what it sends to, or say why it can't be sent.
     pub(crate) fn take_navigation(&mut self) -> Option<Outcome> {

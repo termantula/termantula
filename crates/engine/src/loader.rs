@@ -6,7 +6,7 @@
 //! back, with the same ticket, through the function they gave
 //! [`Loader::new`].
 
-use std::collections::HashSet;
+use std::collections::{HashSet, VecDeque};
 use std::sync::{Arc, Mutex, PoisonError};
 use std::thread;
 
@@ -42,6 +42,21 @@ pub enum Loaded {
     Failed(FetchError),
     /// [`Loader::cancel`] was called before it finished.
     Cancelled,
+    /// The answer to a request a page's script made (see
+    /// [`Loader::fetch`]), or why there is none.
+    Answer(Result<Box<net::Response>, FetchError>),
+}
+
+/// How many of pages' scripts' requests are sent at once, as browsers
+/// limit the connections to each server. More wait their turn.
+const MAX_FETCHES: usize = 6;
+
+/// Pages' scripts' requests waiting to be sent, and how many threads are
+/// sending them.
+#[derive(Default)]
+struct Requests {
+    waiting: VecDeque<(Ticket, net::Request)>,
+    senders: usize,
 }
 
 /// The function results are handed to. It is called from the thread the
@@ -55,6 +70,8 @@ pub struct Loader {
     deliver: Arc<Deliver>,
     /// Loads cancelled but not yet finished.
     cancelled: Arc<Mutex<HashSet<Ticket>>>,
+    /// Requests from pages' scripts, waiting to be sent.
+    requests: Arc<Mutex<Requests>>,
 }
 
 impl Loader {
@@ -68,6 +85,7 @@ impl Loader {
             client,
             deliver: Arc::new(deliver),
             cancelled: Arc::new(Mutex::new(HashSet::new())),
+            requests: Arc::default(),
         }
     }
 
@@ -107,6 +125,46 @@ impl Loader {
         // for the user, but it still works.
         if spawned.is_err() {
             job.run();
+        }
+    }
+
+    /// Sends a request a page's script made, in the background, and
+    /// returns at once. Its answer goes to the deliver function with
+    /// `ticket`, as [`Loaded::Answer`]. At most a few are sent at a time;
+    /// the rest wait their turn, in order.
+    pub fn fetch(&self, ticket: Ticket, request: net::Request) {
+        let mut requests = lock(&self.requests);
+        requests.waiting.push_back((ticket, request));
+        if requests.senders >= MAX_FETCHES {
+            return;
+        }
+        requests.senders += 1;
+        drop(requests);
+        let sender = Sender {
+            client: Arc::clone(&self.client),
+            deliver: Arc::clone(&self.deliver),
+            cancelled: Arc::clone(&self.cancelled),
+            requests: Arc::clone(&self.requests),
+        };
+        let spawned = thread::Builder::new()
+            .name("termantula-fetch".to_string())
+            .spawn(move || sender.run());
+        if spawned.is_err() {
+            // No thread: the request waits for one that is running, if
+            // any, or else fails.
+            let mut requests = lock(&self.requests);
+            requests.senders -= 1;
+            if requests.senders == 0 {
+                let failed: Vec<_> = requests.waiting.drain(..).collect();
+                drop(requests);
+                for (ticket, request) in failed {
+                    let error = FetchError::Blocked {
+                        url: request.url.to_string(),
+                        reason: "no thread to send it on".to_string(),
+                    };
+                    (self.deliver)(ticket, Loaded::Answer(Err(error)));
+                }
+            }
         }
     }
 
@@ -163,11 +221,49 @@ impl Job {
     }
 }
 
-/// Locks the set of cancelled loads. A thread that panicked while holding
-/// the lock can't have left a set of numbers half-changed, so a poisoned
-/// lock is used as it is.
-fn lock(cancelled: &Mutex<HashSet<Ticket>>) -> std::sync::MutexGuard<'_, HashSet<Ticket>> {
-    cancelled.lock().unwrap_or_else(PoisonError::into_inner)
+/// A thread sending pages' scripts' requests, one after another, until
+/// none are waiting.
+struct Sender {
+    client: Arc<Client>,
+    deliver: Arc<Deliver>,
+    cancelled: Arc<Mutex<HashSet<Ticket>>>,
+    requests: Arc<Mutex<Requests>>,
+}
+
+impl Sender {
+    fn run(&self) {
+        loop {
+            let next = {
+                let mut requests = lock(&self.requests);
+                let next = requests.waiting.pop_front();
+                if next.is_none() {
+                    requests.senders -= 1;
+                }
+                next
+            };
+            let Some((ticket, request)) = next else {
+                return;
+            };
+            let answer = if lock(&self.cancelled).remove(&ticket) {
+                Loaded::Cancelled
+            } else {
+                let answer = self.client.send(&request).map(Box::new);
+                if lock(&self.cancelled).remove(&ticket) {
+                    Loaded::Cancelled
+                } else {
+                    Loaded::Answer(answer)
+                }
+            };
+            (self.deliver)(ticket, answer);
+        }
+    }
+}
+
+/// Locks a mutex. A thread that panicked while holding the lock can't
+/// have left a set of numbers or a queue half-changed, so a poisoned lock
+/// is used as it is.
+fn lock<T>(mutex: &Mutex<T>) -> std::sync::MutexGuard<'_, T> {
+    mutex.lock().unwrap_or_else(PoisonError::into_inner)
 }
 
 #[cfg(test)]
@@ -282,5 +378,64 @@ mod tests {
         );
         let (_, loaded) = results.recv().expect("a result");
         assert!(matches!(loaded, Loaded::Page(_)), "got {loaded:?}");
+    }
+
+    #[test]
+    fn requests_from_scripts_are_answered_with_their_tickets() {
+        use std::io::{BufRead, BufReader, Write};
+        let listener = std::net::TcpListener::bind("127.0.0.1:0").expect("bind");
+        let base = format!("http://{}", listener.local_addr().expect("address"));
+        // More than are sent at once.
+        let count = MAX_FETCHES as u64 + 4;
+        thread::spawn(move || {
+            for stream in listener.incoming() {
+                let Ok(mut stream) = stream else { return };
+                let mut reader = BufReader::new(&stream);
+                let mut line = String::new();
+                let _ = reader.read_line(&mut line);
+                let path = line.split(' ').nth(1).unwrap_or_default().to_string();
+                let mut header = String::new();
+                while reader.read_line(&mut header).unwrap_or(0) > 2 {
+                    header.clear();
+                }
+                let _ = write!(
+                    stream,
+                    "HTTP/1.1 200 OK\r\nContent-Length: {}\r\nConnection: close\r\n\r\n{path}",
+                    path.len()
+                );
+            }
+        });
+        let (loader, results) = loader();
+        let page = url::Url::parse(&format!("{base}/page")).expect("URL");
+        for number in 0..count {
+            let request = net::Request {
+                method: "GET".to_string(),
+                url: page.join(&format!("/{number}")).expect("URL"),
+                headers: Vec::new(),
+                body: None,
+                page: page.clone(),
+                mode: net::Mode::Cors,
+                credentials: net::Credentials::SameOrigin,
+                redirect: net::Redirect::Follow,
+            };
+            loader.fetch(Ticket(number), request);
+        }
+        let mut answered: Vec<(u64, String)> = (0..count)
+            .map(|_| {
+                let (ticket, loaded) = results
+                    .recv_timeout(std::time::Duration::from_secs(10))
+                    .expect("an answer");
+                let Loaded::Answer(Ok(response)) = loaded else {
+                    panic!("not an answer: {loaded:?}");
+                };
+                (
+                    ticket.0,
+                    String::from_utf8_lossy(&response.body).into_owned(),
+                )
+            })
+            .collect();
+        answered.sort();
+        let expected: Vec<(u64, String)> = (0..count).map(|n| (n, format!("/{n}"))).collect();
+        assert_eq!(answered, expected);
     }
 }

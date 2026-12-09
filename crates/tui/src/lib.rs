@@ -180,6 +180,8 @@ fn event_loop(
     events: &mpsc::Receiver<AppEvent>,
 ) -> io::Result<()> {
     save_cookies(loader.client(), &mut browser);
+    // What the first page's scripts asked for as it loaded.
+    start_asked(terminal, &mut browser, loader)?;
     loop {
         browser.update_images();
         terminal.draw(|frame| browser.draw(frame))?;
@@ -250,6 +252,7 @@ fn handle(
             match loaded {
                 Loaded::Page(page) => browser.finished(ticket, Ok(*page)),
                 Loaded::Failed(error) => browser.finished(ticket, Err(error_message(&error))),
+                Loaded::Answer(answer) => browser.fetched(ticket, answer.map(|answer| *answer)),
                 Loaded::Cancelled => {}
             }
             // Even a failed or cancelled load can have set cookies.
@@ -274,6 +277,9 @@ fn start_asked(
     }
     for ticket in browser.take_cancelled() {
         loader.cancel(ticket);
+    }
+    for (ticket, fetch) in browser.take_fetches() {
+        loader.fetch(ticket, fetch.request);
     }
     Ok(())
 }

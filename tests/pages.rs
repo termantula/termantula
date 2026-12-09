@@ -72,8 +72,10 @@ fn check_page(page: &Path, base: Url, snapshot_dir: &str) {
         ..engine::viewport_for_cells(WIDTH, 24)
     };
     let mut loaded = Page::from_html(&html, base, viewport);
-    // As `--dump` does.
-    loaded.settle(std::time::Duration::from_secs(1));
+    // As `--dump` does. (Fixtures make no requests: tests never use the
+    // network.)
+    let client = engine::Client::new().expect("client");
+    loaded.settle(std::time::Duration::from_secs(1), &client);
     assert!(
         loaded
             .console

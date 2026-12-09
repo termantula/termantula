@@ -163,7 +163,7 @@ fn main() -> anyhow::Result<()> {
         .with_context(|| format!("could not load {address}"))?;
     // Show the page as it is a second after it loads, once its timers have
     // done their work, but without waiting that second.
-    page.settle(DUMP_SETTLE_TIME);
+    page.settle(DUMP_SETTLE_TIME, &client);
 
     for warning in &page.warnings {
         eprintln!("warning: {warning}");

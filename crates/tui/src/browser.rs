@@ -1,5 +1,6 @@
 //! The browser: its tabs, the tab bar and status bar, and what keys do.
 
+use std::collections::HashMap;
 use std::time::Duration;
 
 use engine::{JsSettings, Page};
@@ -125,6 +126,9 @@ pub(crate) struct Browser {
     /// Loads that pages asked for themselves, such as a form their scripts
     /// sent, for the event loop to start.
     started: Vec<(engine::Ticket, Request)>,
+    /// The requests pages' scripts made that are being sent: for each
+    /// ticket, the [`Page::id`] of the page and the request's number.
+    fetches: HashMap<engine::Ticket, (u64, u64)>,
     /// The next load's ticket number.
     next_ticket: u64,
     /// The next new tab's [`Tab::id`].
@@ -179,6 +183,7 @@ impl Browser {
             pending: Vec::new(),
             cancelled: Vec::new(),
             started: Vec::new(),
+            fetches: HashMap::new(),
             next_ticket: 0,
             next_tab_id: 1,
             images,
@@ -186,6 +191,10 @@ impl Browser {
             js: JsSettings::default(),
         };
         browser.apply(outcome);
+        // Its scripts may have sent a form as it loaded.
+        if let Some(outcome) = browser.tabs[0].take_navigation() {
+            browser.navigate(0, outcome);
+        }
         browser
     }
 
@@ -267,6 +276,42 @@ impl Browser {
             }
             Outcome::Message(message) if index == self.active => self.message = Some(message),
             _ => {}
+        }
+    }
+
+    /// The requests the pages' scripts have made since the last time, in
+    /// every tab, each with a ticket, for the event loop to send. Their
+    /// answers go to [`Browser::fetched`].
+    pub(crate) fn take_fetches(&mut self) -> Vec<(engine::Ticket, engine::FetchRequest)> {
+        let mut fetches = Vec::new();
+        for tab in &mut self.tabs {
+            let page = tab.page_id();
+            for fetch in tab.take_fetches() {
+                let ticket = engine::Ticket(self.next_ticket);
+                self.next_ticket += 1;
+                self.fetches.insert(ticket, (page, fetch.id));
+                fetches.push((ticket, fetch));
+            }
+        }
+        fetches
+    }
+
+    /// Hands the answer to the request with `ticket` (see
+    /// [`Browser::take_fetches`]) to the page that made it, if it is still
+    /// on screen in its tab. (Pages in a tab's history are paused.)
+    pub(crate) fn fetched(
+        &mut self,
+        ticket: engine::Ticket,
+        answer: Result<engine::Response, engine::FetchError>,
+    ) {
+        let Some((page, id)) = self.fetches.remove(&ticket) else {
+            return;
+        };
+        let Some(index) = self.tabs.iter().position(|tab| tab.page_id() == page) else {
+            return;
+        };
+        if let Some(outcome) = self.tabs[index].fetched(id, answer) {
+            self.navigate(index, outcome);
         }
     }
 
@@ -2510,5 +2555,53 @@ mod tests {
             }
             other => panic!("{other:?}"),
         }
+    }
+
+    /// An answer to a request, from the page's own origin, with `body`.
+    fn answer_with(url: &Url, body: &str) -> engine::Response {
+        engine::Response {
+            kind: net::ResponseType::Basic,
+            url: url.clone(),
+            redirected: false,
+            status: 200,
+            status_text: "OK".to_string(),
+            headers: Vec::new(),
+            body: body.as_bytes().to_vec(),
+        }
+    }
+
+    #[test]
+    fn answers_go_to_the_page_that_asked() {
+        let mut viewer = scripted_viewer(
+            "<p id=out>Loading</p>\
+             <script>\
+               fetch('/count').then((r) => r.text()).then((text) => {\
+                 document.getElementById('out').textContent = text + ' spiders';\
+               });\
+             </script>",
+        );
+        let fetches = viewer.take_fetches();
+        assert_eq!(fetches.len(), 1);
+        assert!(viewer.take_fetches().is_empty(), "each is taken once");
+        let (ticket, fetch) = &fetches[0];
+        assert_eq!(fetch.request.url.as_str(), "https://example.com/count");
+        viewer.fetched(*ticket, Ok(answer_with(&fetch.request.url, "Eight")));
+        assert_eq!(screen(&viewer)[0], "Eight spiders");
+
+        // An answer for a page that has gone is dropped.
+        let mut viewer = scripted_viewer("<p id=out>Old</p><script>fetch('/slow')</script>");
+        let (ticket, fetch) = viewer.take_fetches().remove(0);
+        viewer.loaded(LoadKind::New, text_page("/new", "New page"));
+        viewer.fetched(ticket, Ok(answer_with(&fetch.request.url, "late")));
+        assert_eq!(screen(&viewer)[0], "New page");
+    }
+
+    #[test]
+    fn the_first_page_can_send_a_form_as_it_loads() {
+        let mut viewer =
+            scripted_viewer("<body onload='document.forms[0].submit()'><form action=/next></form>");
+        let started = viewer.take_started();
+        assert_eq!(started.len(), 1);
+        assert_eq!(started[0].1.address, "https://example.com/next?");
     }
 }

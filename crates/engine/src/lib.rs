@@ -9,12 +9,11 @@ mod form;
 mod js;
 mod loader;
 
-use std::sync::atomic::{AtomicUsize, Ordering};
+use std::sync::atomic::{AtomicU64, AtomicUsize, Ordering};
 use std::thread;
 use std::time::Duration;
 
 use dom::Document;
-use net::FetchError;
 use paint::DisplayList;
 use style::{StyleSource, Styles, Stylesheet};
 
@@ -22,9 +21,9 @@ pub use dom::{ButtonKind, Control, NodeId};
 pub use form::{Submission, SubmitError};
 pub use js::JsSettings;
 pub use loader::{Load, Loaded, Loader, Ticket};
-pub use net::{Client, Initiator, Post};
+pub use net::{Client, FetchError, Initiator, Post, Response};
 pub use net::{DEFAULT_SEARCH_URL, address_from_input, default_cookie_file};
-pub use script::{Level, Message};
+pub use script::{FetchRequest, Level, Message};
 pub use style::Viewport;
 use url::Url;
 
@@ -83,7 +82,19 @@ pub struct Page {
     /// The form the page's scripts last asked to send, until the viewer
     /// takes it (see [`Page::take_navigation`]).
     navigation: Option<Result<Submission, SubmitError>>,
+    /// The requests the page's scripts have made, until the viewer takes
+    /// them (see [`Page::take_fetches`]).
+    fetches: Vec<FetchRequest>,
+    /// A number no other page has, to know it by (see [`Page::id`]).
+    id: u64,
 }
+
+/// The number the next page gets as its [`Page::id`].
+static NEXT_PAGE_ID: AtomicU64 = AtomicU64::new(1);
+
+/// The most requests a dump sends for a page's scripts (see
+/// [`Page::settle`]): more is a page that keeps asking.
+const MAX_DUMP_FETCHES: usize = 100;
 
 /// What came of a click, as [`Page::click`] tells it.
 #[derive(Debug, Clone, Copy, PartialEq, Eq)]
@@ -333,6 +344,8 @@ impl Page {
             console: Vec::new(),
             scripts: None,
             navigation: None,
+            fetches: Vec::new(),
+            id: NEXT_PAGE_ID.fetch_add(1, Ordering::Relaxed),
         };
         if viewport.scripting {
             page.run_scripts();
@@ -355,6 +368,8 @@ impl Page {
                 return;
             }
         };
+        let base = paint::document_base_url(&self.document, &self.url);
+        engine.set_url(&self.url, &base);
         let name = self.url.to_string();
         for source in inline_scripts(&self.document) {
             // An error is on the console already.
@@ -416,15 +431,33 @@ impl Page {
     /// Runs what the page's timers would do in the next `time`, without
     /// waiting for it: the page's clock is moved on to each timer as it
     /// comes due. For a dump, which shows the page once, as it is after
-    /// its timers have shown what they are going to.
-    pub fn settle(&mut self, time: Duration) {
-        let Some(engine) = &mut self.scripts else {
-            return;
-        };
+    /// its timers have shown what they are going to. The requests its
+    /// scripts make (see [`Page::take_fetches`]) are sent with `client`
+    /// as they come, and answered before the clock moves on.
+    pub fn settle(&mut self, time: Duration, client: &Client) {
         let mut skipped = Duration::ZERO;
+        let mut sent = 0;
         // An interval every 4 ms for a second is 250 runs; more than this
         // is a page that never settles.
         for _ in 0..1000 {
+            // Requests are answered first, without moving the clock on,
+            // as if the network were very fast.
+            let fetches = self.take_fetches();
+            if !fetches.is_empty() {
+                for FetchRequest { id, request } in fetches {
+                    sent += 1;
+                    let answer = if sent > MAX_DUMP_FETCHES {
+                        Err("too many requests for a dump".to_string())
+                    } else {
+                        client.send(&request).map_err(|error| describe(&error))
+                    };
+                    self.answer(id, answer);
+                }
+                continue;
+            }
+            let Some(engine) = &mut self.scripts else {
+                return;
+            };
             let Some(wait) = engine.next_timer() else {
                 break;
             };
@@ -434,8 +467,42 @@ impl Page {
             }
             engine.skip(wait);
             engine.run_timers(&mut self.document);
+            self.after_scripts();
         }
         self.after_scripts();
+    }
+
+    /// A number for this page that no other page has, which stays the same
+    /// for as long as it lives: to know which page an answer to a request
+    /// (see [`Page::take_fetches`]) is for.
+    pub fn id(&self) -> u64 {
+        self.id
+    }
+
+    /// The requests the page's scripts have made (`fetch`,
+    /// `XMLHttpRequest`) since the last time, for the viewer to send, in
+    /// the background, with [`Client::send`]. Hand each answer back with
+    /// [`Page::fetched`].
+    pub fn take_fetches(&mut self) -> Vec<FetchRequest> {
+        std::mem::take(&mut self.fetches)
+    }
+
+    /// Hands the page's scripts the answer to their request `id` (see
+    /// [`Page::take_fetches`]), or the error that stopped it, and restyles
+    /// the page if they changed it. Returns whether they did. Then they
+    /// may have made more requests, or sent a form
+    /// ([`Page::take_navigation`]).
+    pub fn fetched(&mut self, id: u64, answer: Result<net::Response, FetchError>) -> bool {
+        self.answer(id, answer.map_err(|error| describe(&error)))
+    }
+
+    /// [`Page::fetched`], with the error already described.
+    fn answer(&mut self, id: u64, answer: Result<net::Response, String>) -> bool {
+        let Some(engine) = &mut self.scripts else {
+            return false;
+        };
+        engine.fetched(id, &answer, &mut self.document);
+        self.after_scripts()
     }
 
     /// Keeps what scripts wrote to the console, and restyles the page if
@@ -449,6 +516,7 @@ impl Page {
         let excess = self.console.len().saturating_sub(MAX_CONSOLE);
         self.console.drain(..excess);
         let requests = engine.take_form_requests();
+        self.fetches.extend(engine.take_fetches());
         let changed = engine.take_changed();
         // A later request replaces an earlier one, as a page can only go
         // to one place.
@@ -731,6 +799,19 @@ fn is_classic_script(kind: Option<&str>) -> bool {
         || JAVASCRIPT
             .iter()
             .any(|known| known.eq_ignore_ascii_case(kind))
+}
+
+/// An error and what caused it, on one line, for a page's console: such
+/// as `could not fetch https://example.com/: connection refused`.
+fn describe(error: &FetchError) -> String {
+    let mut text = error.to_string();
+    let mut source = std::error::Error::source(error);
+    while let Some(cause) = source {
+        text.push_str(": ");
+        text.push_str(&cause.to_string());
+        source = cause.source();
+    }
+    text
 }
 
 fn may_load(page_url: &Url, url: &Url) -> bool {
@@ -1243,9 +1324,9 @@ mod tests {
         assert!(wait <= Duration::from_secs(1) && wait > Duration::from_millis(900));
         // Nothing is due yet.
         assert!(!page.run_timers());
-        page.settle(Duration::from_secs(2));
+        page.settle(Duration::from_secs(2), &Client::new().expect("client"));
         assert!(page.paint(80).dump().contains("One second on"));
-        page.settle(Duration::from_secs(10));
+        page.settle(Duration::from_secs(10), &Client::new().expect("client"));
         assert!(page.paint(80).dump().contains("Ten seconds on"));
         assert_eq!(page.next_timer(), None);
 
@@ -1273,6 +1354,92 @@ mod tests {
         assert!(!text.contains("Turn on JavaScript"), "{text}");
         assert!(!text.contains("Plain version"), "{text}");
         assert!(text.contains("Text"), "{text}");
+    }
+
+    #[test]
+    fn scripts_requests_wait_for_the_viewer() {
+        let html = "<base href=/api/><p id=out>Loading</p>\
+                    <script>\
+                      fetch('items').then((r) => r.text()).then((text) => {\
+                        document.getElementById('out').textContent = text;\
+                        fetch('more');\
+                      });\
+                    </script>";
+        let mut page = Page::from_html(html, url("https://example.com/page"), scripted());
+        let fetches = page.take_fetches();
+        assert_eq!(fetches.len(), 1);
+        let request = &fetches[0].request;
+        // Resolved against the base URL; from the page's own address.
+        assert_eq!(request.url.as_str(), "https://example.com/api/items");
+        assert_eq!(request.page.as_str(), "https://example.com/page");
+        assert!(page.take_fetches().is_empty());
+
+        let answer = net::Response {
+            kind: net::ResponseType::Basic,
+            url: request.url.clone(),
+            redirected: false,
+            status: 200,
+            status_text: "OK".to_string(),
+            headers: Vec::new(),
+            body: b"Three spiders".to_vec(),
+        };
+        assert!(page.fetched(fetches[0].id, Ok(answer)));
+        assert!(page.paint(80).dump().contains("Three spiders"));
+        assert_eq!(page.take_fetches().len(), 1, "the request it made then");
+
+        // A failure is on the console.
+        let other = Page::from_html("<p>x", url("https://example.com/"), Viewport::default());
+        assert_ne!(other.id(), page.id());
+        let id = page.take_fetches().first().map_or(0, |fetch| fetch.id);
+        let error = FetchError::Blocked {
+            url: "https://example.com/api/more".to_string(),
+            reason: "no".to_string(),
+        };
+        page.fetched(id, Err(error));
+        assert!(
+            page.console
+                .iter()
+                .any(|message| message.text.contains("was blocked: no"))
+        );
+    }
+
+    #[test]
+    fn dumps_answer_requests_as_they_settle() {
+        use std::io::{BufRead, BufReader, Write};
+        // A server on this machine, answering each request with the path
+        // it was asked for.
+        let listener = std::net::TcpListener::bind("127.0.0.1:0").expect("bind");
+        let base = format!("http://{}", listener.local_addr().expect("address"));
+        thread::spawn(move || {
+            for stream in listener.incoming().take(2) {
+                let Ok(mut stream) = stream else { return };
+                let mut reader = BufReader::new(&stream);
+                let mut line = String::new();
+                let _ = reader.read_line(&mut line);
+                let path = line.split(' ').nth(1).unwrap_or_default().to_string();
+                let mut header = String::new();
+                while reader.read_line(&mut header).unwrap_or(0) > 2 {
+                    header.clear();
+                }
+                let _ = write!(
+                    stream,
+                    "HTTP/1.1 200 OK\r\nContent-Length: {}\r\nConnection: close\r\n\r\n{path}",
+                    path.len()
+                );
+            }
+        });
+        // A request after a timer, and one after the answer to another.
+        let html = "<p id=a>-</p><p id=b>-</p>\
+                    <script>\
+                      const show = (id) => (text) => document.getElementById(id).textContent = text;\
+                      setTimeout(() => fetch('/first').then((r) => r.text()).then((text) => {\
+                        show('a')(text);\
+                        return fetch('/second').then((r) => r.text()).then(show('b'));\
+                      }), 500);\
+                    </script>";
+        let mut page = Page::from_html(html, url(&format!("{base}/page")), scripted());
+        page.settle(Duration::from_secs(1), &Client::new().expect("client"));
+        assert_eq!(lines(&page, 80), ["/first", "", "/second"]);
     }
 
     #[test]
