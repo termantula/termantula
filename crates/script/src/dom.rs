@@ -7,7 +7,7 @@
 //! While scripts run, the page's [`Document`] is lent to them, in a
 //! [`Shared`] that these functions reach it through.
 
-use std::sync::atomic::{AtomicBool, Ordering};
+use std::sync::atomic::{AtomicBool, AtomicU64, Ordering};
 use std::sync::{Arc, Mutex};
 
 use dom::{ButtonKind, Control, Document, InsertError, NodeData, NodeId};
@@ -26,6 +26,21 @@ pub(crate) struct Shared {
     pub(crate) changed: AtomicBool,
     /// What scripts have asked of the page's forms, oldest first.
     pub(crate) requests: Mutex<Vec<FormRequest>>,
+    /// The page's address and base URL, once the browser has given them.
+    pub(crate) urls: Mutex<Option<PageUrls>>,
+    /// The requests scripts have made, for the browser to send.
+    pub(crate) fetches: Mutex<Vec<crate::FetchRequest>>,
+    /// The number the next request gets.
+    pub(crate) next_fetch: AtomicU64,
+}
+
+/// Where the page is: what its scripts' requests come from, and what
+/// their URLs are resolved against.
+pub(crate) struct PageUrls {
+    /// The page's address, whose origin its requests have.
+    pub(crate) page: url::Url,
+    /// Its base URL (`<base href>`, or else its address).
+    pub(crate) base: url::Url,
 }
 
 /// What a page's scripts ask the browser to do with a form, which only the
@@ -443,7 +458,8 @@ fn install_forms<'js>(
         })?,
     )?;
 
-    install_submission(ctx, functions, shared)
+    install_submission(ctx, functions, shared)?;
+    crate::fetch::install(ctx, functions, shared)
 }
 
 /// Adds the functions for sending and resetting forms to `functions`.

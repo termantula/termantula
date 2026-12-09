@@ -1,7 +1,7 @@
 //! JavaScript for Termantula: runs a page's scripts.
 //!
 //! The rest of Termantula sees only the types here ([`Scripts`],
-//! [`Message`], [`ScriptError`], [`FormRequest`]), never the JavaScript engine underneath
+//! [`Message`], [`ScriptError`], [`FormRequest`], [`FetchRequest`]), never the JavaScript engine underneath
 //! (QuickJS, through the `rquickjs` crate). Changing engines means
 //! changing this crate alone.
 //!
@@ -10,14 +10,18 @@
 //! rather than freezing the browser.
 
 mod dom;
+mod fetch;
 
 pub use dom::FormRequest;
+pub use fetch::FetchRequest;
 
 use std::sync::atomic::Ordering;
 use std::sync::{Arc, Mutex, PoisonError};
 
 use ::dom::{Document, NodeId};
 use std::time::{Duration, Instant};
+
+use url::Url;
 
 use rquickjs::{
     CatchResultExt, CaughtError, Context, Ctx, Function, Object, Runtime, Value,
@@ -121,6 +125,12 @@ pub enum ScriptError {
 /// What [`Scripts::run_lent`] runs.
 #[derive(Debug, Clone, Copy)]
 enum Work<'a> {
+    /// The answer to the request with this number: what the page may see
+    /// of it, or why there is none.
+    Fetched {
+        id: u64,
+        answer: &'a Result<net::Response, String>,
+    },
     /// A script, with where it came from.
     Script { source: &'a str, name: &'a str },
     /// The listeners for the page having loaded.
@@ -262,6 +272,8 @@ impl Scripts {
                 timers.call::<_, ()>((internals.clone(), now))?;
                 let forms: Function = ctx.eval(FORMS_JS)?;
                 forms.call::<_, ()>((internals.clone(),))?;
+                let requests: Function = ctx.eval(fetch::FETCH_JS)?;
+                requests.call::<_, ()>((internals.clone(),))?;
                 match ctx.store_userdata(internals) {
                     Ok(_) => Ok(()),
                     Err(_) => Err(rquickjs::Error::Unknown),
@@ -332,6 +344,48 @@ impl Scripts {
     pub fn submit(&mut self, form: NodeId, document: &mut Document) {
         let work = Work::Submit(dom::index(form));
         let _ = self.lend(document, work, EVENT_TIME_LIMIT);
+    }
+
+    /// Tells the scripts where their page is: `page`, its address, which
+    /// their requests come from (its origin decides which other sites
+    /// they may read), and `base`, which relative URLs are resolved
+    /// against. Until this is called, their requests come from
+    /// `about:blank`, which may read no site that doesn't allow every one.
+    pub fn set_url(&mut self, page: &Url, base: &Url) {
+        *lock(&self.shared.urls) = Some(dom::PageUrls {
+            page: page.clone(),
+            base: base.clone(),
+        });
+    }
+
+    /// The requests scripts have made since the last time (`fetch`,
+    /// `XMLHttpRequest`), oldest first, for the browser to send with
+    /// [`net::Client::send`]. Hand each answer back with
+    /// [`Scripts::fetched`].
+    pub fn take_fetches(&mut self) -> Vec<FetchRequest> {
+        std::mem::take(&mut *lock(&self.shared.fetches))
+    }
+
+    /// Hands the scripts the answer to their request `id` (see
+    /// [`Scripts::take_fetches`]), or why there is none, which is written to
+    /// the console. Their promises are settled, and their listeners run,
+    /// for at most 100 ms.
+    pub fn fetched(
+        &mut self,
+        id: u64,
+        answer: &Result<net::Response, String>,
+        document: &mut Document,
+    ) {
+        if let Err(reason) = answer {
+            push(
+                &self.messages,
+                Message {
+                    level: Level::Error,
+                    text: reason.clone(),
+                },
+            );
+        }
+        let _ = self.lend(document, Work::Fetched { id, answer }, EVENT_TIME_LIMIT);
     }
 
     /// What scripts have asked of the page's forms since the last time,
@@ -411,6 +465,15 @@ impl Scripts {
                 Work::Timers => internal::<Value>(&ctx, "runDue", ()).map(|_| true),
                 Work::Changed(id) => internal::<Value>(&ctx, "changed", (id,)).map(|_| true),
                 Work::Submit(id) => internal::<Value>(&ctx, "requestSubmit", (id,)).map(|_| true),
+                Work::Fetched { id, answer } => {
+                    let answer = match answer {
+                        Ok(response) => fetch::answer_object(&ctx, response).map(Value::from),
+                        Err(_) => Ok(Value::new_null(ctx.clone())),
+                    };
+                    answer.and_then(|answer| {
+                        internal::<Value>(&ctx, "fetched", (id, answer)).map(|_| true)
+                    })
+                }
             };
             let result = match outcome.catch(&ctx) {
                 Ok(go_on) => Ok(go_on),

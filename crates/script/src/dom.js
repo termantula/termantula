@@ -406,8 +406,8 @@
         const element = handlerElement(target);
         if (element?.hasAttribute("on" + type)) ensureHandlerListener(target, type, true);
     };
-    const defineHandlers = (object) => {
-        for (const type of HANDLER_TYPES) {
+    const defineHandlers = (object, types = HANDLER_TYPES) => {
+        for (const type of types) {
             Object.defineProperty(object, "on" + type, {
                 configurable: true,
                 enumerable: true,
@@ -746,6 +746,9 @@
         // that, such as checking a checkbox (see forms.js). Returns false
         // if a listener cancelled it.
         activate: (target, event) => dispatch(target, event),
+        // Gives `object` (a prototype) handler properties, `onload` and
+        // the like, for each of `types`.
+        defineHandlers,
         // The page has loaded: `DOMContentLoaded` at the document, then
         // `load` at the window.
         loaded() {

@@ -9,9 +9,11 @@ repository.workspace = true
 
 [dependencies]
 dom = { package = "termantula-dom", path = "../dom", version = "0.2.0" }
+net = { package = "termantula-net", path = "../net", version = "0.2.0" }
 style = { package = "termantula-style", path = "../style", version = "0.2.0" }
 rquickjs = { version = "0.15.0", features = ["parallel"] }
 thiserror = "2.0.21"
+url = "2.5.9"
 
 [lints]
 workspace = true

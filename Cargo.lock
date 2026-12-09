@@ -2552,8 +2552,10 @@ version = "0.2.0"
 dependencies = [
  "rquickjs",
  "termantula-dom",
+ "termantula-net",
  "termantula-style",
  "thiserror 2.0.21",
+ "url",
 ]
 
 [[package]]
