@@ -17,7 +17,7 @@ use style::{
 
 use super::{
     BorderLine, CELL_WIDTH, Flow, InlineCollector, LINE_HEIGHT, Rect, TextStyle, block_widths,
-    expand_tabs, resolve, resolve_auto, text_style,
+    columns_for, columns_in, expand_tabs, resolve, resolve_auto, text_style,
 };
 use crate::boxes::{BoxId, BoxKind, BoxTree};
 use crate::wrap::{display_width, min_content_width};
@@ -289,15 +289,6 @@ fn row_cells(tree: &BoxTree, row: BoxId) -> Vec<BoxId> {
     }
 }
 
-/// The number of whole columns `px` pixels need.
-fn columns_for(px: f32) -> usize {
-    if px > 0.0 {
-        (px / CELL_WIDTH).ceil() as usize
-    } else {
-        0
-    }
-}
-
 /// A fixed size in pixels, ignoring percentages, which can't be known
 /// before the width is.
 fn fixed(value: LengthPercentage) -> f32 {
@@ -405,7 +396,7 @@ impl Flow<'_> {
         let sizes = self.content_sizes(id);
         if matches!(style.width, LengthPercentageAuto::Auto) {
             let room = block_widths(&style, containing).content;
-            let columns = sizes.max.min((room / CELL_WIDTH).floor() as usize);
+            let columns = sizes.max.min(columns_in(room));
             style.width = LengthPercentageAuto::Px(columns as f32 * CELL_WIDTH);
             style.box_sizing = BoxSizing::ContentBox;
         }
@@ -589,7 +580,7 @@ impl Flow<'_> {
             .partition(|&&caption| tree.get(caption).style.caption_side == CaptionSide::Top);
         let lines = grid.lines(tree, id);
         let (min, max) = self.column_sizes(&grid);
-        let room = ((width / CELL_WIDTH).floor() as usize).saturating_sub(lines.across());
+        let room = columns_in(width).saturating_sub(lines.across());
         // A column with a percentage width (from its cells, as with
         // `<td width="30%">`) wants that share of the room, if its content
         // fits in it, rather than its content's width.

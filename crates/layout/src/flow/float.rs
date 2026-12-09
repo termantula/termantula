@@ -15,7 +15,9 @@
 
 use style::{BoxSizing, Clear, ComputedStyle, Display, Float, LengthPercentage};
 
-use super::{CELL_WIDTH, Flow, InlineFloat, LINE_HEIGHT, Starts, resolve, resolve_auto};
+use super::{
+    CELL_WIDTH, Flow, InlineFloat, LINE_HEIGHT, Starts, columns_in, resolve, resolve_auto,
+};
 use crate::boxes::{BoxId, BoxKind};
 use crate::wrap::LineRoom;
 
@@ -101,7 +103,7 @@ impl Flow<'_> {
     pub(super) fn room(&self, x: f32, width: f32, y: f32) -> Room {
         let (left, right) = self.free_between(x, width, y, LINE_HEIGHT, true);
         let narrowed = left > x || right < x + width;
-        let columns = ((right - left) / CELL_WIDTH).floor().max(0.0) as usize;
+        let columns = columns_in(right - left);
         // Text is never squeezed narrower than `min_columns`: beside the
         // floats, the line is left empty instead.
         let columns = if !narrowed {

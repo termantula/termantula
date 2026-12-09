@@ -215,11 +215,11 @@ block <html> at 0,0 size 640x2080.80
                 block <a> link 19 "#derives" at -976,374 size 612x24
                   line at y 378: "* [19]Derive Macros"
           block <div#rustdoc-modnav> at -976,430 size 616x0
-    block <div> at 0,0 size 640x86
-      block <div> at 0,0 size 640x86
-        block <div> at 0,0 size 640x86
-          block <form#nav-search-form> at 0,0 size 640x86
-            block <a> link 1 "/" at 0,0 size 44x86
+    block <div> at 0,0 size 640x86.40
+      block <div> at 0,0 size 640x86.40
+        block <div> at 0,0 size 640x86.40
+          block <form#nav-search-form> at 0,0 size 640x86.40
+            block <a> link 1 "/" at 0,0 size 44x86.40
               line at y 6.40: " [1]"
             block <ul> at 44,0 size 48x86.40
               block <li> at 44,0 size 48x28.80
@@ -231,14 +231,14 @@ block <html> at 0,0 size 640x2080.80
               block <li> at 44,57.60 size 48x28.80
                 block <a> link 4 "/crate/serde/latest/features" at 44,57.60 size 48x28.80
                   line at y 64: "       [4]"
-            block <div> at 92,0 size 188x86
-            block <ul> at 280,0 size 104x86
+            block <div> at 92,0 size 188x86.40
+            block <ul> at 280,0 size 104x86.40
               block <li> at 280,0 size 104x28.80
                 block <a> link 5 "#" at 280,0 size 104x28.80
                   line at y 6.40: "                                    [5]docs.rs"
-            block <ul> at 384,0 size 80x86
+            block <ul> at 384,0 size 80x86.40
               block <li> at 384,0 size 80x28.80
                 block <a> link 6 "#" at 384,0 size 80x28.80
                   line at y 6.40: "                                                 [6]Rust"
-            block <div#search-input-nav> at 464,0 size 176x86
+            block <div#search-input-nav> at 464,0 size 176x86.40
               line at y 0: "                                                          [Find crate          ]"

@@ -37,6 +37,21 @@ pub const LINE_HEIGHT: f32 = 16.0;
 /// exempt: table layout has already made them wide enough.)
 const MIN_TEXT_COLUMNS: usize = 10;
 
+/// How much less than a whole column a width may be and still count as
+/// it. Widths found by adding and sharing out fractions of a pixel come
+/// out a hair off (55.99999 for 56), which shouldn't cost a column.
+const COLUMN_SLACK: f32 = 0.001;
+
+/// The number of whole columns that fit in `px` pixels.
+fn columns_in(px: f32) -> usize {
+    (px / CELL_WIDTH + COLUMN_SLACK).floor().max(0.0) as usize
+}
+
+/// The number of whole columns `px` pixels need.
+fn columns_for(px: f32) -> usize {
+    (px / CELL_WIDTH - COLUMN_SLACK).ceil().max(0.0) as usize
+}
+
 mod flex;
 mod float;
 mod grid;

@@ -5198,15 +5198,15 @@ input_file: tests/pages/real/wikipedia-tarantula.html
 1203:81 "e"  #3366cc
 1204:1 "                                               "  on #ffffff
 1204:48 "  "  on #f8f9fa
-1204:50 "[757]Wikisourc"  #3366cc on #f8f9fa
-1204:64 "   "  on #f8f9fa
+1204:50 "[757]Wikisource"  #3366cc on #f8f9fa
+1204:65 "  "  on #f8f9fa
 1204:67 "has origina"  #202122 on #f8f9fa
 1204:78 "l"  #202122 on #ffffff
 1204:79 "  "  on #ffffff
 1205:1 "                                               "  on #ffffff
-1205:48 "      "  on #f8f9fa
-1205:54 "e logo"  #3366cc on #f8f9fa
-1205:60 "       "  on #f8f9fa
+1205:48 "       "  on #f8f9fa
+1205:55 "logo"  #3366cc on #f8f9fa
+1205:59 "        "  on #f8f9fa
 1205:67 "text relate"  #202122 on #f8f9fa
 1205:78 "d t"  #202122 on #ffffff
 1205:81 "o"  #202122

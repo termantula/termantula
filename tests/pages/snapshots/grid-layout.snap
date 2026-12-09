@@ -12,15 +12,15 @@ block <html> at 0,0 size 640x288
         block <h2> at 136,32 size 504x16
           line at y 32: "                 Gallery"
         block <div> at 136,64 size 504x48
-          block <div> at 136,64 size 163x16
+          block <div> at 136,64 size 162.67x16
             line at y 64: "                  Tarantula"
-          block <div> at 307,64 size 162x16
+          block <div> at 306.67,64 size 162.67x16
             line at y 64: "                                       Wolf spider"
-          block <div> at 477,64 size 163x16
+          block <div> at 477.33,64 size 162.67x16
             line at y 64: "                                                             Jumping spider"
-          block <div> at 136,96 size 163x16
+          block <div> at 136,96 size 162.67x16
             line at y 96: "                  Orb weaver"
-          block <div> at 307,96 size 162x16
+          block <div> at 306.67,96 size 162.67x16
             line at y 96: "                                       Huntsman"
         block <h2> at 136,128 size 504x16
           line at y 128: "                 Facts"
@@ -57,7 +57,7 @@ block <html> at 0,0 size 640x288
       block <span> at 480,256 size 160x16
         line at y 256: "                                                            Next row"
     block <div> at 0,272 size 640x16
-      block <span> at 91,272 size 32x16
+      block <span> at 90.67,272 size 32x16
         line at y 272: "           Left"
       block <span> at 296,272 size 48x16
         line at y 272: "                                     Middle"

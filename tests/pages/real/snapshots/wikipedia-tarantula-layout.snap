@@ -1813,17 +1813,17 @@ block <html> at 0,0 size 640x23193
                     anonymous block at 24,19206.64 size 592x0
                       float <div#mwBMQ> at 378,19210.64 size 238x120
                         block <div> at 378,19210.64 size 238x120
-                          block <div> at 378,19252.64 size 134x36
-                            line at y 19254.64: "                                                 [757]Wikisourc"
-                            line at y 19270.64: "                                                     e logo"
-                          block <div> at 512,19210.64 size 149x120
-                            anonymous block at 526.40,19214.64 size 120.20x80
+                          block <div> at 378,19252.64 size 134.40x36
+                            line at y 19254.64: "                                                 [757]Wikisource"
+                            line at y 19270.64: "                                                      logo"
+                          block <div> at 512.40,19210.64 size 148.80x120
+                            anonymous block at 526.80,19214.64 size 120.00x80
                               line at y 19214.64: "                                                                  English"
                               line at y 19230.64: "                                                                  [758]Wikisource"
                               line at y 19246.64: "                                                                  has original"
                               line at y 19262.64: "                                                                  text related to"
                               line at y 19278.64: "                                                                  this article:"
-                            block <div> at 536.40,19294.64 size 110.20x32
+                            block <div> at 536.80,19294.64 size 110.00x32
                               line at y 19294.64: "                                                                   [759]The Life"
                               line at y 19310.64: "                                                                   of the Spider"
                     block <div#mwBMU> at 24,19206.64 size 592x0

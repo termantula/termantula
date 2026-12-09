@@ -21,7 +21,7 @@ use taffy::{
 
 use super::grid;
 use super::table::Sizes;
-use super::{CELL_WIDTH, Flow, TextStyle, resolve};
+use super::{CELL_WIDTH, Flow, TextStyle, columns_for, resolve};
 use crate::boxes::BoxId;
 
 /// How deeply flex and grid containers may nest before the ones inside
@@ -124,6 +124,11 @@ impl Flow<'_> {
         let mut items = container.children.clone();
         items.sort_by_key(|&item| tree.get(item).style.flex.order);
         let mut taffy: TaffyTree<BoxId> = TaffyTree::new();
+        // Keep fractions of a pixel, as browsers do: rounding an item's
+        // width down (46.4px to 46, for 32px of text and 7.2px of padding
+        // each side) would leave its text too little room, so its last
+        // letter would wrap. Positions are snapped to cells when painted.
+        taffy.disable_rounding();
         let nodes = items
             .iter()
             .map(|&item| {
@@ -277,7 +282,7 @@ impl Flow<'_> {
                     .is_ok()
                 && let Ok(placed) = container.taffy.layout(container.root)
             {
-                *size = (placed.size.width / CELL_WIDTH).ceil().max(0.0) as usize;
+                *size = columns_for(placed.size.width);
             }
         }
         self.min_columns = outer_min_columns;
@@ -298,7 +303,7 @@ impl Flow<'_> {
             FlexDirection::Row | FlexDirection::RowReverse
         );
         let gap = match flex.column_gap {
-            LengthPercentage::Px(px) => (px / CELL_WIDTH).ceil().max(0.0) as usize,
+            LengthPercentage::Px(px) => columns_for(px),
             LengthPercentage::Percent(_) => 0,
         };
         for (index, &item) in layout_box.children.iter().enumerate() {

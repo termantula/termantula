@@ -157,3 +157,26 @@ fn very_deeply_nested_flex_containers_lay_out() {
     assert!(rows[0].starts_with("item item item"), "{:?}", rows[0]);
     assert!(rows.iter().any(|row| row.contains("deep")));
 }
+
+#[test]
+fn items_with_fractional_padding_keep_their_text_on_one_line() {
+    // As the BBC's menu: 7.2px of padding each side makes the item 46.4px
+    // wide. Rounded to 46, its text would have too little room.
+    let html = "<div style='display: flex'><span style='padding: 0 7.2px'>Home</span>\
+                <span style='padding: 0 7.2px'>World</span></div>";
+    assert_eq!(screen(html, 320.0), [" Home  World"]);
+}
+
+#[test]
+fn items_placed_at_fractions_of_a_pixel_keep_their_text_on_one_line() {
+    // As the BBC's top menu: shared out in sevenths, the second item is
+    // 55.99999px wide rather than 56, which must still hold its 7 columns.
+    let html = "<style>ul { display: flex; padding: 0 0 0 8px; margin: 0; width: 600px; \
+                justify-content: space-around; gap: 6px; list-style: none }\
+                li { display: block; min-width: 48px; text-align: center }\
+                a { display: inline-flex; white-space: nowrap; min-width: 44px }</style>\
+                <ul><li><a href=/1>Home</a><li><a href=/2>News</a><li><a href=/3>Sport</a>\
+                <li><a href=/4>Earth</a><li><a href=/5>Reel</a><li><a href=/6>Worklife</a>\
+                <li><a href=/7>Travel</a></ul>";
+    assert_eq!(screen(html, 640.0).len(), 1);
+}
