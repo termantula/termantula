@@ -470,6 +470,17 @@ fn fetches_an_image_as_bytes() {
 }
 
 #[test]
+fn reads_an_image_from_a_data_url() {
+    let url = url::Url::parse("data:image/png;base64,iVBORw==").expect("URL");
+    let page = url::Url::parse("https://example.com/").expect("URL");
+    let bytes = Client::new()
+        .expect("client")
+        .fetch_image(&url, &page)
+        .expect("image");
+    assert_eq!(bytes, [0x89, b'P', b'N', b'G']);
+}
+
+#[test]
 fn images_are_asked_for_in_formats_that_can_be_shown() {
     let base = serve_echo(1);
     let url = url::Url::parse(&format!("{base}/accept")).expect("URL");

@@ -6,6 +6,7 @@
 //! paint → tui`. It depends on no other Termantula crate.
 
 mod cookies;
+mod data_url;
 mod request;
 mod storage;
 
@@ -32,8 +33,7 @@ pub const MAX_IMAGE_BYTES: u64 = 16 * 1024 * 1024;
 
 /// The image formats Termantula can decode, for the `Accept` header, so
 /// servers that can choose send one of them (not AVIF, say).
-const IMAGE_TYPES: &str =
-    "image/png,image/jpeg,image/gif,image/webp,image/bmp,image/x-icon;q=0.9,*/*;q=0.5";
+const IMAGE_TYPES: &str = "image/png,image/jpeg,image/gif,image/webp,image/bmp,image/svg+xml,image/x-icon;q=0.9,*/*;q=0.5";
 
 /// How long to wait for a server before giving up.
 const TIMEOUT: Duration = Duration::from_secs(30);
@@ -259,6 +259,16 @@ impl Client {
                     source,
                 })?;
                 read_at_most(file, MAX_IMAGE_BYTES, url.as_str())
+            }
+            "data" => {
+                let (_, bytes) = data_url::decode(url)
+                    .ok_or_else(|| FetchError::InvalidAddress(url.to_string()))?;
+                if bytes.len() as u64 > MAX_IMAGE_BYTES {
+                    return Err(FetchError::TooLarge {
+                        url: url.to_string(),
+                    });
+                }
+                Ok(bytes)
             }
             scheme => Err(FetchError::UnsupportedScheme(scheme.to_string())),
         }

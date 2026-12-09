@@ -722,7 +722,7 @@ impl Page {
             let layout_box = tree.get(id);
             if let Some(image) = &layout_box.image
                 && let Ok(url) = base.join(&image.src)
-                && may_load(&self.url, &url)
+                && may_load_image(&self.url, &url)
                 && !sources.contains(&url)
             {
                 sources.push(url);
@@ -908,6 +908,12 @@ fn describe(error: &FetchError) -> String {
     text
 }
 
+/// Whether a page at `page_url` may show the image at `url`: one it may
+/// load, or one carried in a `data:` URL.
+fn may_load_image(page_url: &Url, url: &Url) -> bool {
+    url.scheme() == "data" || may_load(page_url, url)
+}
+
 /// Whether a page at `page_url` may load `url`, such as a stylesheet or
 /// script: from the web, or from a file if it is a file itself.
 fn may_load(page_url: &Url, url: &Url) -> bool {
@@ -972,6 +978,17 @@ mod tests {
         ));
         assert!(!allowed("https://example.com/", "ftp://example.com/a.css"));
         assert!(!allowed("https://example.com/", "data:text/css,p{}"));
+    }
+
+    #[test]
+    fn images_may_come_from_data_urls() {
+        let page = url("https://example.com/");
+        assert!(may_load_image(
+            &page,
+            &url("data:image/png;base64,iVBORw==")
+        ));
+        assert!(may_load_image(&page, &url("https://example.com/a.png")));
+        assert!(!may_load_image(&page, &url("file:///home/me/a.png")));
     }
 
     /// A page whose linked stylesheets are "fetched" from a list, recording
@@ -2070,7 +2087,11 @@ mod tests {
         );
         page.set_images_shown(true);
         let sources: Vec<String> = page.image_sources().iter().map(Url::to_string).collect();
-        assert_eq!(sources, ["https://example.com/b.png"]);
+        // A `data:` URL carries its image, so it may be shown.
+        assert_eq!(
+            sources,
+            ["data:image/png;base64,AA", "https://example.com/b.png"]
+        );
     }
 
     /// A cell rectangle's row, column, width and height.
