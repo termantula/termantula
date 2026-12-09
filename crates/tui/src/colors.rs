@@ -15,7 +15,9 @@
 //! Readability is measured as WCAG contrast.
 //! See https://www.w3.org/TR/WCAG21/#dfn-contrast-ratio
 
-use layout::{Rgba, TextStyle};
+use std::sync::Arc;
+
+use layout::{Rgba, ScreenColors, TextStyle};
 use ratatui::style::{Color, Modifier, Style};
 
 /// The contrast text needs against its background: WCAG's level AA for
@@ -63,6 +65,17 @@ impl Background {
         match self {
             Background::Dark => rgb(229, 229, 229),
             Background::Light => rgb(0, 0, 0),
+        }
+    }
+
+    /// The terminal's colours, for the pages shown on it: its text colour,
+    /// and how a page's colours are made readable on it, as text is.
+    pub(crate) fn screen_colors(self) -> ScreenColors {
+        ScreenColors {
+            text: self.text_color(),
+            readable: Arc::new(move |color, behind, page| {
+                readable_color(color, behind, page, self)
+            }),
         }
     }
 
@@ -124,19 +137,11 @@ pub(crate) fn terminal_style(text_style: &TextStyle, background: Background, pag
         None => terminal_background,
     };
 
-    if let Some(color) = text_style.color {
-        let color = blend(color, behind);
-        if contrast(color, behind) >= MIN_TEXT_CONTRAST {
-            style = style.fg(to_terminal(color));
-        } else if is_grey(color) {
-            // Dark grey body text, say: the terminal's own text colour
-            // suits the reader's theme better than a grey we pick.
-        } else {
-            let readable = move_until(color, background.opposite(), |color| {
-                contrast(color, behind) >= MIN_TEXT_CONTRAST
-            });
-            style = style.fg(to_terminal(readable));
-        }
+    if let Some(color) = text_style
+        .color
+        .and_then(|color| readable_on(color, behind, background))
+    {
+        style = style.fg(to_terminal(color));
     }
 
     let modifiers = [
@@ -151,6 +156,42 @@ pub(crate) fn terminal_style(text_style: &TextStyle, background: Background, pag
         }
     }
     style
+}
+
+/// The colour to draw text in `color` in, on `behind` (a colour on the
+/// terminal), on a terminal with `background`: `color`, or if that is not
+/// readable, one moved towards the terminal's text colour until it is.
+/// `None` for the terminal's own text colour.
+fn readable_on(color: Rgba, behind: Rgba, background: Background) -> Option<Rgba> {
+    let color = blend(color, behind);
+    if contrast(color, behind) >= MIN_TEXT_CONTRAST {
+        Some(color)
+    } else if is_grey(color) {
+        // Dark grey body text, say: the terminal's own text colour suits
+        // the reader's theme better than a grey we pick.
+        None
+    } else {
+        Some(move_until(color, background.opposite(), |color| {
+            contrast(color, behind) >= MIN_TEXT_CONTRAST
+        }))
+    }
+}
+
+/// A page colour `color` made readable on a terminal with `background`, as
+/// text is, over the page background `behind` (`None`: the page's own),
+/// for a page whose own background is `page` (`None`: white). For the
+/// colours of inline SVGs.
+fn readable_color(
+    color: Rgba,
+    behind: Option<Rgba>,
+    page: Option<Rgba>,
+    background: Background,
+) -> Rgba {
+    let page = page.unwrap_or(DEFAULT_PAGE_BACKGROUND);
+    let behind = behind
+        .and_then(|color| terminal_background_for(color, page, background))
+        .unwrap_or(background.color());
+    readable_on(color, behind, background).unwrap_or(background.text_color())
 }
 
 /// The colour to draw a page background `color` in, on a terminal with
@@ -458,6 +499,28 @@ mod tests {
         );
         assert_eq!(style.fg, None);
         assert_eq!(style.bg, None);
+    }
+
+    #[test]
+    fn svg_colours_are_made_readable_as_text_is() {
+        let screen = Background::Dark.screen_colors();
+        let readable = |color, behind| (screen.readable)(color, behind, None);
+        // A black logo, on a white bar on a white page: the terminal's own
+        // text colour, as black text would be.
+        assert_eq!(readable(rgb(0, 0, 0), None), Background::Dark.text_color());
+        // A dark blue one is lightened, still blue.
+        let blue = readable(rgb(0, 0, 0x99), None);
+        assert!(contrast(blue, Background::Dark.color()) >= MIN_TEXT_CONTRAST);
+        assert!(blue.blue > blue.red);
+        // White on a red bar is readable as it is.
+        let white = rgb(255, 255, 255);
+        assert_eq!(readable(white, Some(rgb(0xbb, 0x19, 0x19))), white);
+        // On a light terminal, white on a white page is darkened.
+        let screen = Background::Light.screen_colors();
+        assert_eq!(
+            (screen.readable)(white, None, None),
+            Background::Light.text_color()
+        );
     }
 
     #[test]

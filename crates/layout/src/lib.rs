@@ -19,7 +19,7 @@ pub use flow::{
     BorderLine, CELL_WIDTH, LINE_HEIGHT, LineBox, PageLayout, Rect, TextRun, layout, layout_page,
     layout_page_with_images,
 };
-pub use images::{ImageBox, Images};
+pub use images::{ImageBox, Images, Readable, ScreenColors};
 pub use text_style::TextStyle;
 pub use wrap::{display_width, wrap};
 

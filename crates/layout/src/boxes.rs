@@ -512,7 +512,7 @@ impl Builder<'_> {
                 if !self.images.shown {
                     return Start::Done(Vec::new());
                 }
-                let src = svg_source(self.document, self.styles, id, self.images.text_color);
+                let src = svg_source(self.document, self.styles, id, self.images.screen.as_ref());
                 let natural = svg_size(element);
                 return Start::Done(self.replaced_boxes(id, Some(src), None, Some(natural), style));
             }

@@ -697,11 +697,11 @@ impl Page {
         self.tell_images();
     }
 
-    /// Sets the colour text is shown in where the page leaves its colour to
-    /// whoever shows it (the terminal's own), for inline SVGs drawn in
-    /// `currentColor`. Unset, that is black.
-    pub fn set_text_color(&mut self, color: style::Rgba) {
-        self.images.text_color = Some(color);
+    /// Sets the colours of the screen the page is shown on, for inline
+    /// SVGs: their colours are made readable on it, as text is. Unset,
+    /// they are the page's own.
+    pub fn set_screen_colors(&mut self, screen: layout::ScreenColors) {
+        self.images.screen = Some(screen);
     }
 
     /// Tells the page's scripts what is known of its images, which the

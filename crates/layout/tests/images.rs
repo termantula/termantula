@@ -4,7 +4,9 @@
 mod common;
 
 use common::{lay_out_with_images, rect_in, screen, screen_of};
-use termantula_layout::Images;
+use std::sync::Arc;
+
+use termantula_layout::{Images, Rgba, ScreenColors};
 
 /// Images shown, with these natural sizes, by `src`.
 fn shown(sizes: &[(&str, (f32, f32))]) -> Images {
@@ -146,12 +148,7 @@ fn an_inline_svg_is_painted_as_the_page_says() {
                 <p><svg class=icon viewBox='0 0 24 24' width=16>\
                 <g><path d='M0 0h24'/><circle class=dot r=1 /></g></svg></p>";
     let images = Images {
-        text_color: Some(termantula_layout::Rgba {
-            red: 229,
-            green: 229,
-            blue: 229,
-            alpha: 255,
-        }),
+        screen: Some(inverting_screen()),
         ..shown(&[])
     };
     let (_, layout) = lay_out_with_images(html, 320.0, &images);
@@ -164,8 +161,71 @@ fn an_inline_svg_is_painted_as_the_page_says() {
         url_decoded(encoded),
         "<svg xmlns=\"http://www.w3.org/2000/svg\" color=\"rgba(229,229,229,1)\" \
          fill=\"currentColor\" class=\"icon\" viewBox=\"0 0 24 24\" width=\"16\">\
-         <g><path d=\"M0 0h24\"/><circle fill=\"rgba(0,0,255,1)\" stroke=\"none\" \
+         <g><path d=\"M0 0h24\"/><circle fill=\"rgba(255,255,0,1)\" stroke=\"none\" \
          class=\"dot\" r=\"1\"/></g></svg>"
+    );
+}
+
+/// A screen that shows text the page leaves to it in light grey, and makes
+/// a colour readable by inverting it, unless it is on a background other
+/// than the page's own: then it is that background's red channel in grey.
+fn inverting_screen() -> ScreenColors {
+    ScreenColors {
+        text: Rgba {
+            red: 229,
+            green: 229,
+            blue: 229,
+            alpha: 255,
+        },
+        readable: Arc::new(|color, behind, _page| match behind {
+            None => Rgba {
+                red: 255 - color.red,
+                green: 255 - color.green,
+                blue: 255 - color.blue,
+                alpha: color.alpha,
+            },
+            Some(behind) => Rgba {
+                red: behind.red,
+                green: behind.red,
+                blue: behind.red,
+                alpha: 255,
+            },
+        }),
+    }
+}
+
+#[test]
+fn an_inline_svg_is_made_readable_on_what_is_behind_it() {
+    // The BBC's top bar: black text and icons on a white bar.
+    let html = "<style>body { background: #fff } .bar { background: #feffff; color: #000 }\
+                svg { fill: currentcolor } .red { fill: red }</style>\
+                <div class=bar><svg width=16 height=16><path class=red d='M0 0h1'/></svg></div>\
+                <svg width=16 height=16></svg>";
+    let images = Images {
+        screen: Some(inverting_screen()),
+        ..shown(&[])
+    };
+    let (_, layout) = lay_out_with_images(html, 320.0, &images);
+    let sources: Vec<String> = image_sources(&layout)
+        .iter()
+        .map(|source| url_decoded(source.strip_prefix("data:image/svg+xml,").unwrap_or("")))
+        .collect();
+    // On the bar: told what is behind it.
+    assert!(
+        sources[0].contains("color=\"rgba(254,254,254,1)\""),
+        "{}",
+        sources[0]
+    );
+    assert!(
+        sources[0].contains("<path fill=\"rgba(254,254,254,1)\""),
+        "{}",
+        sources[0]
+    );
+    // On the page: the screen's own text colour, as the page sets none.
+    assert!(
+        sources[1].contains("color=\"rgba(229,229,229,1)\""),
+        "{}",
+        sources[1]
     );
 }
 

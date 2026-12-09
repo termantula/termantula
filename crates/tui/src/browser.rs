@@ -167,7 +167,7 @@ impl Browser {
             page_height(height, 1),
             viewport(width, height),
             images.shown(),
-            background.text_color(),
+            background.screen_colors(),
         );
         let mut browser = Browser {
             tabs: vec![tab],
@@ -235,7 +235,7 @@ impl Browser {
                 page_height(self.height, tab_count),
                 viewport(self.width, self.height),
                 self.images.shown(),
-                self.background.text_color(),
+                self.background.screen_colors(),
             );
             self.next_tab_id += 1;
             self.tabs.insert(index + 1, tab);
@@ -2266,7 +2266,7 @@ mod tests {
             4,
             viewport,
             false,
-            Background::Dark.text_color(),
+            Background::Dark.screen_colors(),
         );
         assert_eq!(tab.next_timer(true), Some(Duration::ZERO));
         let wait = tab.next_timer(false).expect("a timer");

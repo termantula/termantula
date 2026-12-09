@@ -3,6 +3,8 @@
 //! drawing them, are for whoever shows the page.
 
 use std::collections::{HashMap, HashSet};
+use std::fmt;
+use std::sync::Arc;
 
 use dom::{Attribute, Document, Element, NodeId};
 use style::{ComputedStyle, LengthPercentageAuto, Paint, Rgba, Styles};
@@ -21,10 +23,35 @@ pub struct Images {
     /// The `src` of each image that could not be loaded or decoded. Each
     /// is shown as its `alt` text, as if images weren't shown.
     pub failed: HashSet<String>,
-    /// The colour that text is shown in when the page leaves it to the
-    /// terminal, if known: for drawing inline SVGs in `currentColor`.
-    /// (`None`: black, as in a browser.)
-    pub text_color: Option<Rgba>,
+    /// The colours of the screen the page is shown on, if known: for
+    /// drawing inline SVGs in colours readable on it. (`None`: the page's
+    /// own colours, with black text, as in a browser.)
+    pub screen: Option<ScreenColors>,
+}
+
+/// A page colour made readable on a screen: given the colour, the page
+/// background behind it (`None` if that is the page's own), and the page's
+/// own background (`None` if the page sets none), the colour to draw.
+pub type Readable = dyn Fn(Rgba, Option<Rgba>, Option<Rgba>) -> Rgba + Send + Sync;
+
+/// How the colours of a page are changed for the screen it is shown on,
+/// such as a dark terminal, where black text would be unreadable.
+#[derive(Clone)]
+pub struct ScreenColors {
+    /// The colour of text whose colour the page leaves to the screen.
+    pub text: Rgba,
+    /// How a colour the page sets is made readable.
+    pub readable: Arc<Readable>,
+}
+
+impl fmt::Debug for ScreenColors {
+    fn fmt(&self, formatter: &mut fmt::Formatter<'_>) -> fmt::Result {
+        // A function can't be shown: only the text colour.
+        formatter
+            .debug_struct("ScreenColors")
+            .field("text", &self.text)
+            .finish_non_exhaustive()
+    }
 }
 
 /// An image in the box tree.
@@ -98,16 +125,27 @@ pub(crate) fn image_size(style: &ComputedStyle, natural: Option<(f32, f32)>) -> 
 
 /// An inline `<svg>` element `id`, as the address of an SVG image: a
 /// `data:` URL of its markup. The `fill`, `stroke` and `color` the page's
-/// stylesheets give its elements are written into it, as attributes; text
-/// whose `color` is the terminal's own is taken to be `text_color`, for
-/// `currentColor`. The symbols its `<use>` elements show from elsewhere in
+/// stylesheets give its elements are written into it, as attributes. On a
+/// `screen`, they are made readable on it, as text is, and a `color` the
+/// page leaves to the screen is the screen's text colour, for
+/// `currentColor`. Colours written in the SVG's own markup are kept. The
+/// symbols its `<use>` elements show from elsewhere in
 /// the page are copied into it.
 pub(crate) fn svg_source(
     document: &Document,
     styles: &Styles,
     id: NodeId,
-    text_color: Option<Rgba>,
+    screen: Option<&ScreenColors>,
 ) -> String {
+    let (behind, page) = backgrounds_behind(document, styles, id);
+    let readable = |color: Rgba| match screen {
+        Some(screen) => (screen.readable)(color, behind, page),
+        None => color,
+    };
+    let paint = |paint: Paint| match paint {
+        Paint::Color(color) => Paint::Color(readable(color)),
+        Paint::None | Paint::CurrentColor => paint,
+    };
     let attributes = |node: NodeId| {
         let mut attributes = Vec::new();
         let Some(style) = styles.get(node) else {
@@ -126,10 +164,10 @@ pub(crate) fn svg_source(
                 value,
             });
         };
-        let color = if node == id {
-            style.color.or(text_color)
-        } else {
-            style.color
+        let color = match (style.color, screen) {
+            (Some(color), _) => Some(readable(color)),
+            (None, Some(screen)) if node == id => Some(screen.text),
+            (None, _) => None,
         };
         if let Some(color) = color
             && parent.is_none_or(|parent| parent.color != style.color)
@@ -139,12 +177,12 @@ pub(crate) fn svg_source(
         if let Some(fill) = style.fill
             && parent.is_none_or(|parent| parent.fill != style.fill)
         {
-            add("fill", fill.as_svg());
+            add("fill", paint(fill).as_svg());
         }
         if let Some(stroke) = style.stroke
             && parent.is_none_or(|parent| parent.stroke != style.stroke)
         {
-            add("stroke", stroke.as_svg());
+            add("stroke", paint(stroke).as_svg());
         }
         attributes
     };
@@ -158,6 +196,55 @@ pub(crate) fn svg_source(
         }
     }
     url
+}
+
+/// The backgrounds behind element `id`: the nearest one an ancestor sets,
+/// unless that is the page's own, and the page's own (the root element's,
+/// or if it has none, the `<body>`'s), if it sets one.
+/// See https://www.w3.org/TR/CSS2/colors.html#background
+fn backgrounds_behind(
+    document: &Document,
+    styles: &Styles,
+    id: NodeId,
+) -> (Option<Rgba>, Option<Rgba>) {
+    let background = |node: NodeId| {
+        styles
+            .get(node)
+            .map(|style| style.background_color)
+            .filter(|color| color.alpha > 0)
+    };
+    let root_element = document
+        .node(document.root())
+        .children()
+        .iter()
+        .copied()
+        .find(|&child| document.node(child).as_element().is_some());
+    let body = root_element.and_then(|root| {
+        document
+            .node(root)
+            .children()
+            .iter()
+            .copied()
+            .find(|&child| {
+                document
+                    .node(child)
+                    .as_element()
+                    .is_some_and(|element| element.is_html() && element.name() == "body")
+            })
+    });
+    let canvas = match root_element.and_then(background) {
+        Some(color) => (root_element, Some(color)),
+        None => (body, body.and_then(background)),
+    };
+    let mut node = document.node(id).parent();
+    while let Some(ancestor) = node {
+        if let Some(color) = background(ancestor) {
+            let behind = (Some(ancestor) != canvas.0).then_some(color);
+            return (behind, canvas.1);
+        }
+        node = document.node(ancestor).parent();
+    }
+    (None, canvas.1)
 }
 
 /// The elements outside element `id` that `<use href="#…">` elements in it
