@@ -319,8 +319,26 @@ impl Scripts {
             .map(|_| ())
     }
 
-    /// Tells the page it has loaded, once its scripts have run: the
-    /// `DOMContentLoaded` event, then `load`. A listener's error is written
+    /// Runs the script in `element`, a `<script>` in `document`, as
+    /// [`Scripts::run`] does, with `document.currentScript` being
+    /// `element` while it runs.
+    pub fn run_element(
+        &mut self,
+        element: NodeId,
+        source: &str,
+        name: &str,
+        document: &mut Document,
+    ) -> Result<(), ScriptError> {
+        *lock(&self.shared.current_script) = Some(element);
+        let result = self.run(source, name, document);
+        *lock(&self.shared.current_script) = None;
+        result
+    }
+
+    /// Tells the page it has loaded, once its scripts have run:
+    /// `document.readyState` becomes `interactive` and the
+    /// `DOMContentLoaded` event fires, then it becomes `complete` and
+    /// `load` fires (with `readystatechange` at each change). A listener's error is written
     /// to the console; one that runs for too long stops the rest.
     pub fn loaded(&mut self, document: &mut Document) -> Result<(), ScriptError> {
         self.lend(document, Work::Loaded, TIME_LIMIT).map(|_| ())

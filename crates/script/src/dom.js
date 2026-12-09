@@ -702,7 +702,8 @@
             }
             title.textContent = value;
         }
-        get readyState() { return "complete"; }
+        get readyState() { return readyState; }
+        get currentScript() { return wrap(native.currentScript()); }
         get defaultView() { return globalThis; }
         getElementById(id) {
             return wrap(native.elementById(String(id)));
@@ -712,6 +713,17 @@
     }
 
     defineHandlers(Document.prototype);
+    defineHandlers(Document.prototype, ["readystatechange"]);
+
+    // How far the page has loaded: `loading` while it is parsed (and its
+    // scripts run), `interactive` once it is, then `complete` once what it
+    // links to has loaded too.
+    // See https://html.spec.whatwg.org/multipage/dom.html#current-document-readiness
+    let readyState = "loading";
+    const setReadyState = (state) => {
+        readyState = state;
+        dispatch(document, trusted(new Event("readystatechange")));
+    };
 
     Object.assign(globalThis, {
         EventTarget, Node, Element, HTMLElement, CharacterData, Text, Comment, Document,
@@ -750,9 +762,13 @@
         // the like, for each of `types`.
         defineHandlers,
         // The page has loaded: `DOMContentLoaded` at the document, then
-        // `load` at the window.
+        // `load` at the window, each after the document's `readyState`
+        // changes.
+        // See https://html.spec.whatwg.org/multipage/parsing.html#the-end
         loaded() {
+            setReadyState("interactive");
             dispatch(document, trusted(new Event("DOMContentLoaded", { bubbles: true })));
+            setReadyState("complete");
             dispatch(globalThis, trusted(new Event("load")));
         },
         // You clicked node `id`. Returns false if a listener cancelled it,

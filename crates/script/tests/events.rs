@@ -217,6 +217,52 @@ fn the_page_hears_that_it_has_loaded() {
 }
 
 #[test]
+fn ready_state_follows_the_page_loading() {
+    let (mut document, mut scripts) = page(
+        "<body>",
+        "console.log(document.readyState);
+         document.onreadystatechange = () => console.log('now', document.readyState);
+         document.addEventListener('DOMContentLoaded', () => console.log('DOMContentLoaded'));
+         window.addEventListener('load', () => console.log('load'));",
+    );
+    scripts.loaded(&mut document).expect("loaded");
+    assert_eq!(
+        console(&mut scripts),
+        [
+            "loading",
+            "now interactive",
+            "DOMContentLoaded",
+            "now complete",
+            "load"
+        ]
+    );
+}
+
+#[test]
+fn current_script_is_the_running_script_element() {
+    let mut document = Document::parse_with_scripting(
+        "<script id=first></script><script id=second></script>",
+        true,
+    );
+    let mut scripts = Scripts::new().expect("engine");
+    let second = document.element_by_id("second").expect("second");
+    let _ = scripts.run_element(
+        second,
+        "console.log(document.currentScript.id);
+         setTimeout(() => console.log(document.currentScript));",
+        "test.js",
+        &mut document,
+    );
+    let _ = scripts.run(
+        "console.log(document.currentScript)",
+        "test.js",
+        &mut document,
+    );
+    scripts.run_timers(&mut document);
+    assert_eq!(console(&mut scripts), ["second", "null", "null"]);
+}
+
+#[test]
 fn clicks_reach_listeners_and_can_be_cancelled() {
     let (mut document, mut scripts) = page(
         "<p><a href=/a>A</a> <a href=/b>B</a></p>",

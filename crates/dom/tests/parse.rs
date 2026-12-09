@@ -288,3 +288,46 @@ fn noscript_depends_on_whether_scripts_run() {
         "#document\n  <html>\n    <head>\n      <noscript>\n        \"<p>Hi</p>\"\n    <body>\n      <noscript>\n        \"<b>Yo</b>\"\n"
     );
 }
+
+/// A `Parser` stops after each `<script>`, with only what comes before it
+/// parsed, and goes on from whatever was changed while it waited.
+#[test]
+fn the_parser_stops_after_each_script() {
+    use termantula_dom::Parser;
+
+    let mut parser = Parser::new(
+        "<p>one<script>a</script>two<p>three<script>b</script><p>four",
+        true,
+    );
+    let mut seen = Vec::new();
+    while let Some(script) = parser.next_script() {
+        let document = parser.document();
+        let html = document.node(document.root()).children()[0];
+        seen.push((document.text_content(script), document.text_content(html)));
+        // As a script might: add text after itself.
+        if let Some(parent) = document.node(script).parent() {
+            let text = document.create_text("!");
+            document.insert_before(parent, text, None).expect("insert");
+        }
+    }
+    assert_eq!(
+        seen,
+        [
+            ("a".to_string(), "onea".to_string()),
+            ("b".to_string(), "onea!twothreeb".to_string()),
+        ]
+    );
+    let document = parser.finish();
+    let html = document.node(document.root()).children()[0];
+    assert_eq!(document.text_content(html), "onea!twothreeb!four");
+}
+
+#[test]
+fn a_script_cut_off_by_the_end_is_not_given() {
+    use termantula_dom::Parser;
+
+    let mut parser = Parser::new("<script>a</script><script>b", true);
+    assert!(parser.next_script().is_some());
+    assert_eq!(parser.next_script(), None);
+    assert_eq!(parser.next_script(), None);
+}

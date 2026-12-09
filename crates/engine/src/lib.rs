@@ -304,11 +304,16 @@ impl Page {
         cookies: Option<net::Cookies>,
         fetch: impl Fn(&Url) -> Result<String, String> + Sync,
     ) -> Page {
-        let document = Document::parse_with_scripting(html, viewport.scripting);
+        let mut warnings = Vec::new();
+        // Parse the page, running its scripts as the parser reaches them.
+        let (document, scripts) = if viewport.scripting {
+            parse_running_scripts(html, &url, cookies, &mut warnings)
+        } else {
+            (Document::parse_with_scripting(html, false), None)
+        };
         // Relative stylesheet links resolve like other links: against the
         // page's <base href>, if it has one.
         let base = paint::document_base_url(&document, &url);
-        let mut warnings = Vec::new();
 
         // Work out which stylesheets to fetch, then fetch them all at once,
         // rather than waiting for each before asking for the next.
@@ -370,37 +375,19 @@ impl Page {
             fetches: Vec::new(),
             id: NEXT_PAGE_ID.fetch_add(1, Ordering::Relaxed),
         };
-        if viewport.scripting {
-            page.run_scripts(cookies);
+        if let Some(engine) = scripts {
+            page.loaded(engine);
         }
         page
     }
 
-    /// Runs the page's scripts, in document order, keeping what they write
-    /// to the console in [`Page::console`]. For now, only scripts in the
-    /// page itself run (not those with a `src`). Scripts see the document
-    /// through the DOM, and if they change it the page is styled again. An
-    /// error in one script doesn't stop the next. Then the page is told it
-    /// has loaded (`DOMContentLoaded`, then `load`), and the engine is
-    /// kept, for the listeners the scripts added.
-    fn run_scripts(&mut self, cookies: Option<net::Cookies>) {
-        let mut engine = match script::Scripts::new() {
-            Ok(engine) => engine,
-            Err(error) => {
-                self.warnings.push(error.to_string());
-                return;
-            }
-        };
+    /// Tells the page's scripts, which ran as it was parsed, that it has
+    /// loaded (`DOMContentLoaded`, then `load`), keeping what they write to
+    /// the console in [`Page::console`], and keeps their engine, for the
+    /// listeners they added. If they changed the page, it is styled again.
+    fn loaded(&mut self, mut engine: script::Scripts) {
         let base = paint::document_base_url(&self.document, &self.url);
         engine.set_url(&self.url, &base);
-        if let Some(cookies) = cookies {
-            engine.set_cookies(cookies);
-        }
-        let name = self.url.to_string();
-        for source in inline_scripts(&self.document) {
-            // An error is on the console already.
-            let _ = engine.run(&source, &name, &mut self.document);
-        }
         let _ = engine.loaded(&mut self.document);
         self.scripts = Some(engine);
         self.after_scripts();
@@ -785,33 +772,69 @@ fn fetch_all<T: Send>(urls: &[Url], fetch: &(impl Fn(&Url) -> T + Sync)) -> Vec<
 /// Whether a page at `page_url` may load a resource from `url`. A page from
 /// the web must not read files on this computer: only a local page may load
 /// local files.
-/// The text of each of the document's `<script>` elements to run, in
-/// document order: classic scripts in the page itself. Scripts with a
-/// `src`, modules, and data blocks (such as `type="application/ld+json"`)
-/// are left out.
-/// See https://html.spec.whatwg.org/multipage/scripting.html#prepare-the-script-element
-fn inline_scripts(document: &Document) -> Vec<String> {
-    let mut scripts = Vec::new();
-    let mut stack = vec![document.root()];
-    while let Some(id) = stack.pop() {
-        let node = document.node(id);
-        if let Some(element) = node.as_element()
-            && element.name() == "script"
-            && element.is_html()
-        {
-            if element.attribute("src").is_none() && is_classic_script(element.attribute("type")) {
-                let text: String = node
-                    .children()
-                    .iter()
-                    .filter_map(|&child| document.node(child).as_text())
-                    .collect();
-                scripts.push(text);
-            }
-            continue;
+/// Parses `html`, the page at `url`, running each of its scripts as the
+/// parser reaches its end, as browsers do: a script sees the page as far
+/// as it has been parsed, and the parser goes on from what it leaves. Its
+/// engine is returned, to tell it when the page has loaded, unless it
+/// couldn't be started (which is in `warnings`). `cookies` are for
+/// `document.cookie`.
+/// See https://html.spec.whatwg.org/multipage/parsing.html#scriptEndTag
+fn parse_running_scripts(
+    html: &str,
+    url: &Url,
+    cookies: Option<net::Cookies>,
+    warnings: &mut Vec<String>,
+) -> (Document, Option<script::Scripts>) {
+    let mut parser = dom::Parser::new(html, true);
+    let mut engine = match script::Scripts::new() {
+        Ok(engine) => engine,
+        Err(error) => {
+            warnings.push(error.to_string());
+            return (parser.finish(), None);
         }
-        stack.extend(node.children().iter().rev());
+    };
+    if let Some(cookies) = cookies {
+        engine.set_cookies(cookies);
     }
-    scripts
+    let name = url.to_string();
+    while let Some(element) = parser.next_script() {
+        let document = parser.document();
+        let Some(source) = script_source(document, element) else {
+            continue;
+        };
+        // The base URL is the page's `<base href>` as parsed so far.
+        engine.set_url(url, &paint::document_base_url(document, url));
+        // An error is on the console already.
+        let _ = engine.run_element(element, &source, &name, document);
+    }
+    let document = parser.finish();
+    // The page is styled once it has been parsed, so with what the scripts
+    // changed already.
+    engine.take_changed();
+    (document, Some(engine))
+}
+
+/// The text of `element`, a `<script>` the parser has just finished, if it
+/// is to run: a classic script in the page itself, still in the document.
+/// Scripts with a `src`, modules, and data blocks (such as
+/// `type="application/ld+json"`) are left out.
+/// See https://html.spec.whatwg.org/multipage/scripting.html#prepare-the-script-element
+fn script_source(document: &Document, element: NodeId) -> Option<String> {
+    let script = document.node(element).as_element()?;
+    if !script.is_html()
+        || script.attribute("src").is_some()
+        || !is_classic_script(script.attribute("type"))
+        || !document.is_inclusive_ancestor(document.root(), element)
+    {
+        return None;
+    }
+    let text: String = document
+        .node(element)
+        .children()
+        .iter()
+        .filter_map(|&child| document.node(child).as_text())
+        .collect();
+    Some(text)
 }
 
 /// Whether a `<script>` with this `type` attribute is a classic script: no
@@ -1486,6 +1509,61 @@ mod tests {
         let mut page = Page::from_html(html, url(&format!("{base}/page")), scripted());
         page.settle(Duration::from_secs(1), &Client::new().expect("client"));
         assert_eq!(lines(&page, 80), ["/first", "", "/second"]);
+    }
+
+    #[test]
+    fn scripts_run_as_the_parser_reaches_them() {
+        let page = Page::from_html(
+            "<head><script>console.log('head', document.body);</script></head>\
+             <body><p>one</p>\
+             <script id=s>\
+               console.log(document.querySelectorAll('p').length, document.currentScript.id);\
+               document.currentScript.after(document.createElement('hr'));\
+             </script>\
+             <p>two</p>\
+             <script>console.log(document.querySelectorAll('p, hr').length, document.readyState);</script>",
+            url("https://example.com/"),
+            scripted(),
+        );
+        let console: Vec<&str> = page
+            .console
+            .iter()
+            .map(|message| message.text.as_str())
+            .collect();
+        assert_eq!(console, ["head null", "1 s", "3 loading"]);
+    }
+
+    #[test]
+    fn styles_scripts_add_as_the_page_loads_are_used() {
+        let page = Page::from_html(
+            "<script>\
+               const style = document.createElement('style');\
+               style.textContent = 'p { display: none }';\
+               document.head.append(style);\
+             </script><p>hidden</p><div>shown</div>",
+            url("https://example.com/"),
+            scripted(),
+        );
+        assert_eq!(lines(&page, 80), ["shown"]);
+    }
+
+    #[test]
+    fn a_script_taken_out_of_the_document_does_not_run() {
+        // The parser is still inside <div id=d> when the first script runs,
+        // and the second script is put in that div, now out of the document.
+        let page = Page::from_html(
+            "<div id=d><script>document.getElementById('d').remove();</script>\
+             <script>console.log('ran');</script></div>\
+             <script>console.log('after');</script>",
+            url("https://example.com/"),
+            scripted(),
+        );
+        let console: Vec<&str> = page
+            .console
+            .iter()
+            .map(|message| message.text.as_str())
+            .collect();
+        assert_eq!(console, ["after"]);
     }
 
     #[test]

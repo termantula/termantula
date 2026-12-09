@@ -34,6 +34,8 @@ pub(crate) struct Shared {
     pub(crate) next_fetch: AtomicU64,
     /// The browser's cookies, for `document.cookie`, if it has given them.
     pub(crate) cookies: Mutex<Option<net::Cookies>>,
+    /// The `<script>` element running, for `document.currentScript`.
+    pub(crate) current_script: Mutex<Option<NodeId>>,
 }
 
 /// Where the page is: what its scripts' requests come from, and what
@@ -289,6 +291,14 @@ pub(crate) fn install<'js>(ctx: &Ctx<'js>, shared: &Arc<Shared>) -> rquickjs::Re
         "elementById",
         Function::new(ctx.clone(), move |wanted: String| -> Option<u32> {
             lock(&s.document).element_by_id(&wanted).map(index)
+        })?,
+    )?;
+
+    let s = reader(shared);
+    functions.set(
+        "currentScript",
+        Function::new(ctx.clone(), move || -> Option<u32> {
+            lock(&s.current_script).map(index)
         })?,
     )?;
 

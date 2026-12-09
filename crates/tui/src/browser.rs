@@ -2296,8 +2296,7 @@ mod tests {
 
     #[test]
     fn j_turns_the_sites_scripts_on_and_off() {
-        let html =
-            "<noscript>No scripts</noscript><script>document.body.append('Scripts ran')</script>";
+        let html = "<body><noscript>No scripts</noscript><script>document.body.append('Scripts ran')</script>";
         let mut viewer = viewer(html);
         assert_eq!(screen(&viewer)[0], "No scripts");
         assert!(!screen(&viewer)[4].contains("JS"));

@@ -8,15 +8,16 @@
 
 mod edit;
 mod form;
+mod parser;
 mod sink;
 
 pub use edit::InsertError;
 pub use form::{ButtonKind, Control, FormEntry, SelectOption};
+pub use parser::Parser;
 
 use std::fmt::Write;
 
 use html5ever::QualName;
-use html5ever::tendril::TendrilSink;
 
 /// Identifies one node in a [`Document`].
 ///
@@ -127,15 +128,10 @@ impl Document {
     /// `<noscript>`: with scripts, its content is one piece of text, never
     /// shown; without, it is parsed as HTML, to be shown. See
     /// https://html.spec.whatwg.org/multipage/parsing.html#scripting-flag
+    ///
+    /// To run scripts as they are parsed, as browsers do, use [`Parser`].
     pub fn parse_with_scripting(html: &str, scripting: bool) -> Document {
-        let options = html5ever::ParseOpts {
-            tree_builder: html5ever::tree_builder::TreeBuilderOpts {
-                scripting_enabled: scripting,
-                ..Default::default()
-            },
-            ..Default::default()
-        };
-        html5ever::parse_document(sink::Sink::new(), options).one(html)
+        Parser::new(html, scripting).finish()
     }
 
     /// The first element, in document order, whose `id` is `wanted`.

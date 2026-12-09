@@ -6,7 +6,7 @@
 //! this to that"), and [`Sink`] carries them out on our arena.
 
 use std::borrow::Cow;
-use std::cell::{Ref, RefCell};
+use std::cell::{Ref, RefCell, RefMut};
 
 use html5ever::interface::{ElementFlags, NodeOrText, QuirksMode, TreeSink};
 use html5ever::tendril::StrTendril;
@@ -16,13 +16,13 @@ use crate::{Attribute, Document, Element, Node, NodeData, NodeId};
 
 /// Builds a [`Document`] from the parser's instructions.
 pub(crate) struct Sink {
-    /// The nodes built so far.
+    /// The document built so far.
     ///
     /// `TreeSink` methods take `&self`, not `&mut self`, so we cannot change
-    /// `nodes` directly. `RefCell` allows changes through a shared reference
-    /// by checking the borrowing rules while the program runs instead of at
-    /// compile time.
-    nodes: RefCell<Vec<Node>>,
+    /// `document` directly. `RefCell` allows changes through a shared
+    /// reference by checking the borrowing rules while the program runs
+    /// instead of at compile time.
+    pub(crate) document: RefCell<Document>,
     /// Returned by `elem_name` if it is ever asked about a node that is not
     /// an element, so that a parser bug cannot crash the browser. It is in a
     /// `RefCell` only so that it can be lent out the same way as a real name.
@@ -33,18 +33,30 @@ impl Sink {
     /// Creates a sink holding just the root `#document` node.
     pub(crate) fn new() -> Sink {
         Sink {
-            nodes: RefCell::new(vec![Node {
-                parent: None,
-                children: Vec::new(),
-                data: NodeData::Document,
-            }]),
+            document: RefCell::new(Document {
+                nodes: vec![Node {
+                    parent: None,
+                    children: Vec::new(),
+                    data: NodeData::Document,
+                }],
+            }),
             fallback_name: RefCell::new(QualName::new(None, ns!(), local_name!(""))),
         }
     }
 
+    /// The nodes built so far, to read.
+    fn nodes(&self) -> Ref<'_, Vec<Node>> {
+        Ref::map(self.document.borrow(), |document| &document.nodes)
+    }
+
+    /// The nodes built so far, to change.
+    fn nodes_mut(&self) -> RefMut<'_, Vec<Node>> {
+        RefMut::map(self.document.borrow_mut(), |document| &mut document.nodes)
+    }
+
     /// Adds a new node, not yet attached to the tree, and returns its id.
     fn new_node(&self, data: NodeData) -> NodeId {
-        let mut nodes = self.nodes.borrow_mut();
+        let mut nodes = self.nodes_mut();
         nodes.push(Node {
             parent: None,
             children: Vec::new(),
@@ -55,7 +67,7 @@ impl Sink {
 
     /// Removes `child` from its parent's list of children, if it has a parent.
     fn detach(&self, child: NodeId) {
-        let mut nodes = self.nodes.borrow_mut();
+        let mut nodes = self.nodes_mut();
         if let Some(parent) = nodes[child.0].parent.take() {
             nodes[parent.0].children.retain(|&id| id != child);
         }
@@ -65,7 +77,7 @@ impl Sink {
     /// children (or last, if `index` is `None`).
     fn attach(&self, parent: NodeId, child: NodeId, index: Option<usize>) {
         self.detach(child);
-        let mut nodes = self.nodes.borrow_mut();
+        let mut nodes = self.nodes_mut();
         nodes[child.0].parent = Some(parent);
         let children = &mut nodes[parent.0].children;
         match index {
@@ -80,7 +92,7 @@ impl Sink {
         let Some(id) = id else {
             return false;
         };
-        match &mut self.nodes.borrow_mut()[id.0].data {
+        match &mut self.nodes_mut()[id.0].data {
             NodeData::Text(existing) => {
                 existing.push_str(text);
                 true
@@ -97,9 +109,7 @@ impl TreeSink for Sink {
     type ElemName<'a> = Ref<'a, QualName>;
 
     fn finish(self) -> Document {
-        Document {
-            nodes: self.nodes.into_inner(),
-        }
+        self.document.into_inner()
     }
 
     fn parse_error(&self, _message: Cow<'static, str>) {
@@ -115,7 +125,7 @@ impl TreeSink for Sink {
         // `Ref::filter_map` borrows the node list and tries to narrow the
         // borrow down to the element's name. If the node is not an element,
         // it gives the borrow back and we lend out the fallback name instead.
-        Ref::filter_map(self.nodes.borrow(), |nodes| match &nodes[target.0].data {
+        Ref::filter_map(self.nodes(), |nodes| match &nodes[target.0].data {
             NodeData::Element(element) => Some(&element.qual_name),
             _ => None,
         })
@@ -163,7 +173,7 @@ impl TreeSink for Sink {
         match child {
             NodeOrText::AppendNode(node) => self.attach(*parent, node, None),
             NodeOrText::AppendText(text) => {
-                let last_child = self.nodes.borrow()[parent.0].children.last().copied();
+                let last_child = self.nodes()[parent.0].children.last().copied();
                 if !self.append_to_text(last_child, &text) {
                     let node = self.new_node(NodeData::Text(text.to_string()));
                     self.attach(*parent, node, None);
@@ -173,7 +183,7 @@ impl TreeSink for Sink {
     }
 
     fn append_before_sibling(&self, sibling: &NodeId, new_node: NodeOrText<NodeId>) {
-        let Some(parent) = self.nodes.borrow()[sibling.0].parent else {
+        let Some(parent) = self.nodes()[sibling.0].parent else {
             return;
         };
 
@@ -182,7 +192,7 @@ impl TreeSink for Sink {
             NodeOrText::AppendText(text) => {
                 // Merge with the text just before `sibling`, if there is any.
                 let previous = {
-                    let nodes = self.nodes.borrow();
+                    let nodes = self.nodes();
                     let children = &nodes[parent.0].children;
                     let position = children.iter().position(|id| id == sibling);
                     position.and_then(|i| i.checked_sub(1)).map(|i| children[i])
@@ -197,7 +207,7 @@ impl TreeSink for Sink {
         // Detach first: the node may be moving from elsewhere in the tree,
         // and removing it could shift `sibling`'s position.
         self.detach(node);
-        let index = self.nodes.borrow()[parent.0]
+        let index = self.nodes()[parent.0]
             .children
             .iter()
             .position(|id| id == sibling);
@@ -210,7 +220,7 @@ impl TreeSink for Sink {
         prev_element: &NodeId,
         child: NodeOrText<NodeId>,
     ) {
-        let has_parent = self.nodes.borrow()[element.0].parent.is_some();
+        let has_parent = self.nodes()[element.0].parent.is_some();
         if has_parent {
             self.append_before_sibling(element, child);
         } else {
@@ -231,7 +241,7 @@ impl TreeSink for Sink {
     }
 
     fn get_template_contents(&self, target: &NodeId) -> NodeId {
-        match &self.nodes.borrow()[target.0].data {
+        match &self.nodes()[target.0].data {
             NodeData::Element(Element {
                 template_contents: Some(contents),
                 ..
@@ -252,7 +262,7 @@ impl TreeSink for Sink {
     }
 
     fn add_attrs_if_missing(&self, target: &NodeId, attrs: Vec<html5ever::Attribute>) {
-        let mut nodes = self.nodes.borrow_mut();
+        let mut nodes = self.nodes_mut();
         if let NodeData::Element(element) = &mut nodes[target.0].data {
             for attribute in attrs {
                 let name = attribute.name.local.to_string();
@@ -271,7 +281,7 @@ impl TreeSink for Sink {
     }
 
     fn reparent_children(&self, node: &NodeId, new_parent: &NodeId) {
-        let mut nodes = self.nodes.borrow_mut();
+        let mut nodes = self.nodes_mut();
         let children = std::mem::take(&mut nodes[node.0].children);
         for &child in &children {
             nodes[child.0].parent = Some(*new_parent);
@@ -280,7 +290,7 @@ impl TreeSink for Sink {
     }
 
     fn is_mathml_annotation_xml_integration_point(&self, handle: &NodeId) -> bool {
-        match &self.nodes.borrow()[handle.0].data {
+        match &self.nodes()[handle.0].data {
             NodeData::Element(element) => element.mathml_annotation_xml_integration_point,
             _ => false,
         }
