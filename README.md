@@ -60,8 +60,8 @@ listeners hear your clicks and form changes, and they can send forms and
 make requests (`fetch`, `XMLHttpRequest`) in the background, with the same
 rules for reading other sites as other browsers (CORS), read and set
 cookies with `document.cookie`, and send you elsewhere with `location`.
-Only scripts in the page itself run, not those it loads from elsewhere
-(`<script src>`), so some sites work better with `J` turning them off.
+Scripts from other files (`<script src>`) run too, but modules
+(`type=module`) don't, so some sites work better with `J` turning them off.
 A dump runs scripts unless `--js off`, whatever the file says, and shows the page as its timers and requests leave it a second
 after it loads (without waiting that second).
 

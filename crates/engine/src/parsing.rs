@@ -1,0 +1,316 @@
+//! Parsing a page and running its scripts as the parser reaches them, as
+//! browsers do. A script in the page itself runs at once. One from
+//! elsewhere (`<script src>`) is fetched, and the parser waits for it,
+//! unless it is `defer`, then it runs once the page is parsed, in order
+//! with the others, or `async`, then it runs as soon as it arrives.
+//! See https://html.spec.whatwg.org/multipage/scripting.html#prepare-the-script-element
+
+use std::thread::{self, Scope, ScopedJoinHandle};
+
+use dom::{Document, NodeId};
+use url::Url;
+
+/// A fetched script's text, or why it couldn't be fetched.
+type Fetched = Result<String, String>;
+
+/// Parses `html`, the page at `page`, running each of its scripts as the
+/// parser reaches its end: a script sees the page as far as it has been
+/// parsed, and the parser goes on from what it leaves. Scripts from
+/// elsewhere are fetched with `fetch`. Once the page is parsed and its
+/// deferred scripts have run, it hears `DOMContentLoaded`; then its
+/// `async` scripts that haven't arrived yet run.
+///
+/// The engine is returned, to tell the page when it has loaded, unless it
+/// couldn't be started. Scripts that couldn't be fetched, and an engine
+/// that couldn't be started, are in `warnings`. `cookies` are for
+/// `document.cookie`.
+pub(crate) fn parse_running_scripts<F>(
+    html: &str,
+    page: &Url,
+    cookies: Option<net::Cookies>,
+    fetch: &F,
+    warnings: &mut Vec<String>,
+) -> (Document, Option<script::Scripts>)
+where
+    F: Fn(&Url) -> Fetched + Sync,
+{
+    let mut parser = dom::Parser::new(html, true);
+    let mut engine = match script::Scripts::new() {
+        Ok(engine) => engine,
+        Err(error) => {
+            warnings.push(error.to_string());
+            return (parser.finish(), None);
+        }
+    };
+    if let Some(cookies) = cookies {
+        engine.set_cookies(cookies);
+    }
+    let mut runner = Runner {
+        engine: &mut engine,
+        page,
+        warnings,
+    };
+
+    // `defer` and `async` scripts are fetched on threads of their own while
+    // the parser goes on. A scope lets those threads borrow `fetch`: they
+    // all end before `thread::scope` returns.
+    let document = thread::scope(|scope| {
+        let mut deferred = Vec::new();
+        let mut waiting = Vec::new();
+        while let Some(element) = parser.next_script() {
+            let document = parser.document();
+            match plan(document, element, page) {
+                None => {}
+                Some(Plan::Inline(source)) => {
+                    runner.run(element, &source, page.as_str(), document);
+                }
+                Some(Plan::Blocking(url)) => {
+                    let fetched = fetch(&url);
+                    // Those that arrived while the parser waited run first.
+                    runner.run_arrived(&mut waiting, document);
+                    runner.finish(element, &url, fetched, document);
+                }
+                Some(Plan::Deferred(url)) => {
+                    deferred.push(Pending::start(scope, element, url, fetch))
+                }
+                Some(Plan::Async(url)) => waiting.push(Pending::start(scope, element, url, fetch)),
+                Some(Plan::Failed(reason)) => runner.fail(element, &reason, document),
+            }
+            runner.run_arrived(&mut waiting, document);
+        }
+
+        // The end of parsing: deferred scripts, in order, then
+        // `DOMContentLoaded`, then the `async` scripts still to come.
+        // See https://html.spec.whatwg.org/multipage/parsing.html#the-end
+        let mut document = parser.finish();
+        for pending in deferred {
+            let fetched = pending.fetching.wait();
+            runner.run_arrived(&mut waiting, &mut document);
+            runner.finish(pending.element, &pending.url, fetched, &mut document);
+        }
+        runner.set_url(&document);
+        let _ = runner.engine.parsed(&mut document);
+        // In the order they were found: as they are fetched at the same
+        // time, browsers may run them in that order too.
+        for pending in waiting {
+            let fetched = pending.fetching.wait();
+            runner.finish(pending.element, &pending.url, fetched, &mut document);
+        }
+        document
+    });
+    // The page is styled once it has been parsed, so with what the scripts
+    // changed already.
+    engine.take_changed();
+    (document, Some(engine))
+}
+
+/// What a `<script>` the parser has just finished asks for.
+enum Plan {
+    /// Run this, its text, now.
+    Inline(String),
+    /// Fetch the script at this URL and run it, while the parser waits.
+    Blocking(Url),
+    /// Fetch it while the parser goes on, and run it once the page is
+    /// parsed (`defer`).
+    Deferred(Url),
+    /// Fetch it while the parser goes on, and run it when it arrives
+    /// (`async`).
+    Async(Url),
+    /// It can't be fetched, for this reason: its `error` event fires.
+    Failed(String),
+}
+
+/// What `element`, a `<script>` the parser has just finished, asks for, if
+/// anything: classic scripts still in the document run. Modules and data
+/// blocks (such as `type="application/ld+json"`) don't.
+/// See https://html.spec.whatwg.org/multipage/scripting.html#prepare-the-script-element
+fn plan(document: &Document, element: NodeId, page: &Url) -> Option<Plan> {
+    let script = document.node(element).as_element()?;
+    if !script.is_html()
+        || !is_classic_script(script.attribute("type"))
+        || !document.is_inclusive_ancestor(document.root(), element)
+    {
+        return None;
+    }
+    let Some(src) = script.attribute("src") else {
+        let text: String = document
+            .node(element)
+            .children()
+            .iter()
+            .filter_map(|&child| document.node(child).as_text())
+            .collect();
+        return Some(Plan::Inline(text));
+    };
+    // Resolved against the page's `<base href>`, as parsed so far.
+    let base = paint::document_base_url(document, page);
+    let url = match base.join(src.trim()) {
+        _ if src.trim().is_empty() => return Some(Plan::Failed("no address".to_string())),
+        Err(_) => return Some(Plan::Failed(format!("{src} is not a valid URL"))),
+        Ok(url) => url,
+    };
+    if !crate::may_load(page, &url) {
+        let reason = format!("{} scripts are not allowed on this page", url.scheme());
+        return Some(Plan::Failed(reason));
+    }
+    // `async` wins over `defer`.
+    Some(if script.attribute("async").is_some() {
+        Plan::Async(url)
+    } else if script.attribute("defer").is_some() {
+        Plan::Deferred(url)
+    } else {
+        Plan::Blocking(url)
+    })
+}
+
+/// Whether a `<script>` with this `type` attribute is a classic script: no
+/// type, an empty one, or a JavaScript MIME type.
+/// See https://mimesniff.spec.whatwg.org/#javascript-mime-type
+fn is_classic_script(kind: Option<&str>) -> bool {
+    let Some(kind) = kind.map(str::trim) else {
+        return true;
+    };
+    const JAVASCRIPT: [&str; 16] = [
+        "application/ecmascript",
+        "application/javascript",
+        "application/x-ecmascript",
+        "application/x-javascript",
+        "text/ecmascript",
+        "text/javascript",
+        "text/javascript1.0",
+        "text/javascript1.1",
+        "text/javascript1.2",
+        "text/javascript1.3",
+        "text/javascript1.4",
+        "text/javascript1.5",
+        "text/jscript",
+        "text/livescript",
+        "text/x-ecmascript",
+        "text/x-javascript",
+    ];
+    kind.is_empty()
+        || JAVASCRIPT
+            .iter()
+            .any(|known| known.eq_ignore_ascii_case(kind))
+}
+
+/// A `defer` or `async` script being fetched.
+struct Pending<'scope> {
+    /// Its `<script>` element.
+    element: NodeId,
+    /// Where it comes from.
+    url: Url,
+    /// Its fetch.
+    fetching: Fetching<'scope>,
+}
+
+impl<'scope> Pending<'scope> {
+    /// Starts fetching `url` with `fetch`, for `element`, on a thread in
+    /// `scope`.
+    fn start<'env, F>(
+        scope: &'scope Scope<'scope, 'env>,
+        element: NodeId,
+        url: Url,
+        fetch: &'env F,
+    ) -> Pending<'scope>
+    where
+        F: Fn(&Url) -> Fetched + Sync,
+    {
+        let address = url.clone();
+        let started = thread::Builder::new()
+            .name("termantula-script".to_string())
+            .spawn_scoped(scope, move || fetch(&address));
+        let fetching = match started {
+            Ok(handle) => Fetching::Running(handle),
+            // Without a thread, fetch it now.
+            Err(_) => Fetching::Done(fetch(&url)),
+        };
+        Pending {
+            element,
+            url,
+            fetching,
+        }
+    }
+}
+
+/// A script's fetch: on its thread, or done.
+enum Fetching<'scope> {
+    /// Still on its thread, which may have finished.
+    Running(ScopedJoinHandle<'scope, Fetched>),
+    /// Done.
+    Done(Fetched),
+}
+
+impl Fetching<'_> {
+    /// Whether it has arrived (or failed), so [`Fetching::wait`] won't
+    /// wait.
+    fn arrived(&self) -> bool {
+        match self {
+            Fetching::Running(handle) => handle.is_finished(),
+            Fetching::Done(_) => true,
+        }
+    }
+
+    /// Waits for it, and returns it.
+    fn wait(self) -> Fetched {
+        match self {
+            Fetching::Running(handle) => handle
+                .join()
+                .unwrap_or_else(|_| Err("the fetch failed".to_string())),
+            Fetching::Done(fetched) => fetched,
+        }
+    }
+}
+
+/// Runs a page's scripts as they come.
+struct Runner<'a> {
+    /// The page's engine.
+    engine: &'a mut script::Scripts,
+    /// The page's address.
+    page: &'a Url,
+    /// Where scripts that couldn't be fetched are noted.
+    warnings: &'a mut Vec<String>,
+}
+
+impl Runner<'_> {
+    /// Tells the engine the page's address and base URL, which can change
+    /// as the page is parsed (`<base href>`).
+    fn set_url(&mut self, document: &Document) {
+        let base = paint::document_base_url(document, self.page);
+        self.engine.set_url(self.page, &base);
+    }
+
+    /// Runs `source`, the script in `element`, from `name` (for errors).
+    fn run(&mut self, element: NodeId, source: &str, name: &str, document: &mut Document) {
+        self.set_url(document);
+        // An error is on the console already.
+        let _ = self.engine.run_element(element, source, name, document);
+    }
+
+    /// Runs the script in `element` fetched from `url`, then fires `load`
+    /// at it; or, if it couldn't be fetched, fires `error`.
+    fn finish(&mut self, element: NodeId, url: &Url, fetched: Fetched, document: &mut Document) {
+        match fetched {
+            Ok(source) => {
+                self.run(element, &source, url.as_str(), document);
+                self.engine.fire(element, "load", document);
+            }
+            Err(error) => self.fail(element, &format!("{url}: {error}"), document),
+        }
+    }
+
+    /// Notes that the script in `element` couldn't be fetched, and why,
+    /// and fires `error` at it.
+    fn fail(&mut self, element: NodeId, reason: &str, document: &mut Document) {
+        self.warnings.push(format!("skipped script {reason}"));
+        self.engine.fire(element, "error", document);
+    }
+
+    /// Runs the `async` scripts among `waiting` that have arrived, and
+    /// leaves the rest.
+    fn run_arrived(&mut self, waiting: &mut Vec<Pending<'_>>, document: &mut Document) {
+        for pending in waiting.extract_if(.., |pending| pending.fetching.arrived()) {
+            let fetched = pending.fetching.wait();
+            self.finish(pending.element, &pending.url, fetched, document);
+        }
+    }
+}

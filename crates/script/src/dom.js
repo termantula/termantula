@@ -761,15 +761,25 @@
         // Gives `object` (a prototype) handler properties, `onload` and
         // the like, for each of `types`.
         defineHandlers,
-        // The page has loaded: `DOMContentLoaded` at the document, then
-        // `load` at the window, each after the document's `readyState`
-        // changes.
+        // The page has been parsed, and its deferred scripts run:
+        // `readyState` becomes `interactive`, and `DOMContentLoaded` fires
+        // at the document.
         // See https://html.spec.whatwg.org/multipage/parsing.html#the-end
-        loaded() {
+        parsed() {
             setReadyState("interactive");
             dispatch(document, trusted(new Event("DOMContentLoaded", { bubbles: true })));
+        },
+        // What the page links to has loaded too: `readyState` becomes
+        // `complete`, and `load` fires at the window.
+        loaded() {
             setReadyState("complete");
             dispatch(globalThis, trusted(new Event("load")));
+        },
+        // A simple event from the browser at node `id`, such as `load` at
+        // a script that has run.
+        fire(id, type) {
+            const target = wrap(id);
+            if (target !== null) dispatch(target, trusted(new Event(type)));
         },
         // You clicked node `id`. Returns false if a listener cancelled it,
         // so the browser doesn't do what the click would (follow a link...).

@@ -134,8 +134,12 @@ enum Work<'a> {
     },
     /// A script, with where it came from.
     Script { source: &'a str, name: &'a str },
+    /// The listeners for the page having been parsed.
+    Parsed,
     /// The listeners for the page having loaded.
     Loaded,
+    /// A simple event, of this type, at the node with this id.
+    Fire(u32, &'a str),
     /// The listeners for a click on the node with this id.
     Click(u32),
     /// `input` and then `change`, at the node with this id.
@@ -335,13 +339,29 @@ impl Scripts {
         result
     }
 
-    /// Tells the page it has loaded, once its scripts have run:
+    /// Tells the page it has been parsed, and its deferred scripts run:
     /// `document.readyState` becomes `interactive` and the
-    /// `DOMContentLoaded` event fires, then it becomes `complete` and
-    /// `load` fires (with `readystatechange` at each change). A listener's error is written
-    /// to the console; one that runs for too long stops the rest.
+    /// `DOMContentLoaded` event fires (after `readystatechange`). A
+    /// listener's error is written to the console; one that runs for too
+    /// long stops the rest.
+    pub fn parsed(&mut self, document: &mut Document) -> Result<(), ScriptError> {
+        self.lend(document, Work::Parsed, TIME_LIMIT).map(|_| ())
+    }
+
+    /// Tells the page it has loaded, after [`Scripts::parsed`], once what
+    /// it links to has loaded too: `document.readyState` becomes
+    /// `complete` and the window's `load` event fires (after
+    /// `readystatechange`).
     pub fn loaded(&mut self, document: &mut Document) -> Result<(), ScriptError> {
         self.lend(document, Work::Loaded, TIME_LIMIT).map(|_| ())
+    }
+
+    /// Fires a simple event of type `kind` (one that doesn't bubble and
+    /// can't be cancelled) at `node`, such as `load` at a `<script>` that
+    /// has run. Its listeners may run for at most 100 ms.
+    pub fn fire(&mut self, node: NodeId, kind: &str, document: &mut Document) {
+        let work = Work::Fire(dom::index(node), kind);
+        let _ = self.lend(document, work, EVENT_TIME_LIMIT);
     }
 
     /// Tells the page you clicked `node`: the `click` event. Returns
@@ -520,7 +540,9 @@ impl Scripts {
                     ctx.eval_with_options::<(), _>(source, options)
                         .map(|()| true)
                 }
+                Work::Parsed => internal::<Value>(&ctx, "parsed", ()).map(|_| true),
                 Work::Loaded => internal::<Value>(&ctx, "loaded", ()).map(|_| true),
+                Work::Fire(id, kind) => internal::<Value>(&ctx, "fire", (id, kind)).map(|_| true),
                 Work::Click(id) => internal::<bool>(&ctx, "click", (id,)),
                 Work::Timers => internal::<Value>(&ctx, "runDue", ()).map(|_| true),
                 Work::Changed(id) => internal::<Value>(&ctx, "changed", (id,)).map(|_| true),

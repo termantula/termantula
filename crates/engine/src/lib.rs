@@ -8,6 +8,7 @@
 mod form;
 mod js;
 mod loader;
+mod parsing;
 
 use std::sync::atomic::{AtomicU64, AtomicUsize, Ordering};
 use std::thread;
@@ -207,10 +208,11 @@ impl Page {
     /// Makes a page from HTML that is already at hand, such as a test page,
     /// styled for `viewport`. Only its `<style>` elements and `style`
     /// attributes are used: `<link rel=stylesheet>` files are not fetched.
-    /// Its scripts run if `viewport.scripting` says so.
+    /// Its scripts run if `viewport.scripting` says so, but not those from
+    /// other files (`<script src>`), which are not fetched either.
     pub fn from_html(html: &str, url: Url, viewport: Viewport) -> Page {
         Page::new(html, url, viewport, None, |_| {
-            Err("linked stylesheets are not loaded here".to_string())
+            Err("linked files are not loaded here".to_string())
         })
     }
 
@@ -294,7 +296,7 @@ impl Page {
     }
 
     /// Parses `html` and styles it, using `fetch` to get the text of each
-    /// linked stylesheet from its URL, and runs its scripts if
+    /// linked stylesheet and script from its URL, and runs its scripts if
     /// `viewport.scripting` says so, with `cookies` for `document.cookie`
     /// (without them it is empty).
     fn new(
@@ -307,7 +309,7 @@ impl Page {
         let mut warnings = Vec::new();
         // Parse the page, running its scripts as the parser reaches them.
         let (document, scripts) = if viewport.scripting {
-            parse_running_scripts(html, &url, cookies, &mut warnings)
+            parsing::parse_running_scripts(html, &url, cookies, &fetch, &mut warnings)
         } else {
             (Document::parse_with_scripting(html, false), None)
         };
@@ -382,12 +384,14 @@ impl Page {
     }
 
     /// Tells the page's scripts, which ran as it was parsed, that it has
-    /// loaded (`DOMContentLoaded`, then `load`), keeping what they write to
+    /// loaded, with its stylesheets (`load`), keeping what they write to
     /// the console in [`Page::console`], and keeps their engine, for the
     /// listeners they added. If they changed the page, it is styled again.
     fn loaded(&mut self, mut engine: script::Scripts) {
         let base = paint::document_base_url(&self.document, &self.url);
         engine.set_url(&self.url, &base);
+        // `DOMContentLoaded` fired when the page was parsed; `load` waited
+        // for its stylesheets.
         let _ = engine.loaded(&mut self.document);
         self.scripts = Some(engine);
         self.after_scripts();
@@ -772,102 +776,6 @@ fn fetch_all<T: Send>(urls: &[Url], fetch: &(impl Fn(&Url) -> T + Sync)) -> Vec<
 /// Whether a page at `page_url` may load a resource from `url`. A page from
 /// the web must not read files on this computer: only a local page may load
 /// local files.
-/// Parses `html`, the page at `url`, running each of its scripts as the
-/// parser reaches its end, as browsers do: a script sees the page as far
-/// as it has been parsed, and the parser goes on from what it leaves. Its
-/// engine is returned, to tell it when the page has loaded, unless it
-/// couldn't be started (which is in `warnings`). `cookies` are for
-/// `document.cookie`.
-/// See https://html.spec.whatwg.org/multipage/parsing.html#scriptEndTag
-fn parse_running_scripts(
-    html: &str,
-    url: &Url,
-    cookies: Option<net::Cookies>,
-    warnings: &mut Vec<String>,
-) -> (Document, Option<script::Scripts>) {
-    let mut parser = dom::Parser::new(html, true);
-    let mut engine = match script::Scripts::new() {
-        Ok(engine) => engine,
-        Err(error) => {
-            warnings.push(error.to_string());
-            return (parser.finish(), None);
-        }
-    };
-    if let Some(cookies) = cookies {
-        engine.set_cookies(cookies);
-    }
-    let name = url.to_string();
-    while let Some(element) = parser.next_script() {
-        let document = parser.document();
-        let Some(source) = script_source(document, element) else {
-            continue;
-        };
-        // The base URL is the page's `<base href>` as parsed so far.
-        engine.set_url(url, &paint::document_base_url(document, url));
-        // An error is on the console already.
-        let _ = engine.run_element(element, &source, &name, document);
-    }
-    let document = parser.finish();
-    // The page is styled once it has been parsed, so with what the scripts
-    // changed already.
-    engine.take_changed();
-    (document, Some(engine))
-}
-
-/// The text of `element`, a `<script>` the parser has just finished, if it
-/// is to run: a classic script in the page itself, still in the document.
-/// Scripts with a `src`, modules, and data blocks (such as
-/// `type="application/ld+json"`) are left out.
-/// See https://html.spec.whatwg.org/multipage/scripting.html#prepare-the-script-element
-fn script_source(document: &Document, element: NodeId) -> Option<String> {
-    let script = document.node(element).as_element()?;
-    if !script.is_html()
-        || script.attribute("src").is_some()
-        || !is_classic_script(script.attribute("type"))
-        || !document.is_inclusive_ancestor(document.root(), element)
-    {
-        return None;
-    }
-    let text: String = document
-        .node(element)
-        .children()
-        .iter()
-        .filter_map(|&child| document.node(child).as_text())
-        .collect();
-    Some(text)
-}
-
-/// Whether a `<script>` with this `type` attribute is a classic script: no
-/// type, an empty one, or a JavaScript MIME type.
-/// See https://mimesniff.spec.whatwg.org/#javascript-mime-type
-fn is_classic_script(kind: Option<&str>) -> bool {
-    let Some(kind) = kind.map(str::trim) else {
-        return true;
-    };
-    const JAVASCRIPT: [&str; 16] = [
-        "application/ecmascript",
-        "application/javascript",
-        "application/x-ecmascript",
-        "application/x-javascript",
-        "text/ecmascript",
-        "text/javascript",
-        "text/javascript1.0",
-        "text/javascript1.1",
-        "text/javascript1.2",
-        "text/javascript1.3",
-        "text/javascript1.4",
-        "text/javascript1.5",
-        "text/jscript",
-        "text/livescript",
-        "text/x-ecmascript",
-        "text/x-javascript",
-    ];
-    kind.is_empty()
-        || JAVASCRIPT
-            .iter()
-            .any(|known| known.eq_ignore_ascii_case(kind))
-}
-
 /// An error and what caused it, on one line, for a page's console: such
 /// as `could not fetch https://example.com/: connection refused`.
 fn describe(error: &FetchError) -> String {
@@ -881,6 +789,8 @@ fn describe(error: &FetchError) -> String {
     text
 }
 
+/// Whether a page at `page_url` may load `url`, such as a stylesheet or
+/// script: from the web, or from a file if it is a file itself.
 fn may_load(page_url: &Url, url: &Url) -> bool {
     match url.scheme() {
         "http" | "https" => true,
@@ -1545,6 +1455,145 @@ mod tests {
             scripted(),
         );
         assert_eq!(lines(&page, 80), ["shown"]);
+    }
+
+    /// A page at https://example.com/dir/ whose scripts run, fetching
+    /// linked files from `files` (address, delay in ms, text): what its
+    /// console was told, and its warnings.
+    fn console_with_files(html: &str, files: &[(&str, u64, &str)]) -> (Vec<String>, Vec<String>) {
+        let page = Page::new(
+            html,
+            url("https://example.com/dir/"),
+            scripted(),
+            None,
+            |link| {
+                let (_, delay, text) = files
+                    .iter()
+                    .find(|(address, _, _)| *address == link.as_str())
+                    .ok_or_else(|| "not found".to_string())?;
+                thread::sleep(Duration::from_millis(*delay));
+                Ok(text.to_string())
+            },
+        );
+        let console = page
+            .console
+            .iter()
+            .map(|message| message.text.clone())
+            .collect();
+        (console, page.warnings)
+    }
+
+    #[test]
+    fn the_parser_waits_for_scripts_from_elsewhere() {
+        let (console, warnings) = console_with_files(
+            "<base href=/base/>\
+             <script>console.log('inline 1')</script>\
+             <script src=a.js onload=\"console.log('a loaded')\"></script>\
+             <script src=missing.js onerror=\"console.log('missing failed')\"></script>\
+             <script src=file:///etc/passwd onerror=\"console.log('file failed')\"></script>\
+             <script>console.log('inline 2', document.querySelectorAll('p').length)</script>\
+             <p>later</p>",
+            &[(
+                "https://example.com/base/a.js",
+                50,
+                "console.log('a', document.currentScript.getAttribute('src'), document.body);",
+            )],
+        );
+        assert_eq!(
+            console,
+            [
+                "inline 1",
+                "a a.js null",
+                "a loaded",
+                "missing failed",
+                "file failed",
+                "inline 2 0"
+            ]
+        );
+        assert_eq!(
+            warnings,
+            [
+                "skipped script https://example.com/base/missing.js: not found",
+                "skipped script file scripts are not allowed on this page"
+            ]
+        );
+    }
+
+    #[test]
+    fn deferred_scripts_run_in_order_once_the_page_is_parsed() {
+        let (console, _) = console_with_files(
+            "<script>\
+               document.addEventListener('DOMContentLoaded', () => console.log('DOMContentLoaded'));\
+               addEventListener('load', () => console.log('load'));\
+             </script>\
+             <script defer src=slow.js></script>\
+             <script defer src=quick.js></script>\
+             <script defer>console.log('inline, so not deferred')</script>\
+             <p>one</p><p>two</p>",
+            &[
+                (
+                    "https://example.com/dir/slow.js",
+                    100,
+                    "console.log('slow', document.querySelectorAll('p').length)",
+                ),
+                (
+                    "https://example.com/dir/quick.js",
+                    0,
+                    "console.log('quick', document.readyState)",
+                ),
+            ],
+        );
+        assert_eq!(
+            console,
+            [
+                "inline, so not deferred",
+                "slow 2",
+                "quick loading",
+                "DOMContentLoaded",
+                "load"
+            ]
+        );
+    }
+
+    #[test]
+    fn async_scripts_run_when_they_arrive_before_the_page_loads() {
+        let (console, _) = console_with_files(
+            "<script>\
+               document.addEventListener('DOMContentLoaded', () => console.log('DOMContentLoaded'));\
+               addEventListener('load', () => console.log('load'));\
+             </script>\
+             <script async defer src=late.js></script>\
+             <script async src=soon.js></script>\
+             <script src=blocking.js></script>\
+             <script>console.log('after blocking')</script>",
+            &[
+                (
+                    "https://example.com/dir/late.js",
+                    300,
+                    "console.log('late', document.readyState)",
+                ),
+                ("https://example.com/dir/soon.js", 0, "console.log('soon')"),
+                (
+                    "https://example.com/dir/blocking.js",
+                    100,
+                    "console.log('blocking')",
+                ),
+            ],
+        );
+        // soon.js arrives while the parser waits for blocking.js, so it
+        // runs first; late.js (async wins over defer) arrives after the
+        // page is parsed.
+        assert_eq!(
+            console,
+            [
+                "soon",
+                "blocking",
+                "after blocking",
+                "DOMContentLoaded",
+                "late interactive",
+                "load"
+            ]
+        );
     }
 
     #[test]
