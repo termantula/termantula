@@ -172,3 +172,40 @@ fn scripts_not_async_run_in_the_order_they_were_added() {
     }
     assert_eq!(console(&mut scripts), ["third", "first", "second"]);
 }
+
+#[test]
+fn modules_that_scripts_add_run_as_modules() {
+    let (mut document, mut scripts) = page(
+        "<body>",
+        "const add = (properties, text) => {
+           const s = Object.assign(document.createElement('script'), properties);
+           if (text) s.text = text;
+           document.body.append(s);
+         };
+         add({ type: 'module' }, 'let own = 1; console.log(\"inline module\", document.currentScript)');
+         console.log('not yet', typeof own);
+         // For browsers without modules: not run.
+         add({ noModule: true }, 'console.log(\"nomodule\")');
+         add({ type: 'module', src: 'm.js' });",
+    );
+    // A module in the page itself runs soon, not at once.
+    scripts.run_timers(&mut document);
+    let loads = scripts.take_script_loads();
+    assert_eq!(loads.len(), 1);
+    let answer = script(
+        "https://example.com/dir/m.js",
+        200,
+        "console.log('file module', this, document.currentScript)",
+    );
+    scripts.fetched(loads[0].id, &Ok(answer), &mut document);
+    let _ = scripts.run("console.log(typeof own)", "test.js", &mut document);
+    assert_eq!(
+        console(&mut scripts),
+        [
+            "not yet undefined",
+            "inline module null",
+            "file module undefined null",
+            "undefined"
+        ]
+    );
+}

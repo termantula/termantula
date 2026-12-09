@@ -3,11 +3,14 @@
 //! elsewhere (`<script src>`) is fetched, and the parser waits for it,
 //! unless it is `defer`, then it runs once the page is parsed, in order
 //! with the others, or `async`, then it runs as soon as it arrives.
+//! Modules (`type="module"`) are deferred unless they are `async`, whether
+//! they are in the page or from elsewhere.
 //! See https://html.spec.whatwg.org/multipage/scripting.html#prepare-the-script-element
 
 use std::thread::{self, Scope, ScopedJoinHandle};
 
 use dom::{Document, NodeId};
+use script::ScriptKind;
 use url::Url;
 
 /// A fetched script's text, or why it couldn't be fetched.
@@ -86,7 +89,11 @@ where
         let mut deferred = Vec::new();
         let mut waiting = Vec::new();
         while let Some(element) = parser.next_script() {
-            let waiter = Waiter::Element(element);
+            let from_file = |kind| Waiter::Element {
+                element,
+                kind,
+                external: true,
+            };
             match plan(parser.document(), element, page) {
                 None => {}
                 // These run while the parser waits, so it is lent to them,
@@ -100,10 +107,28 @@ where
                     runner.run_arrived(&mut waiting, parser.document());
                     parser = runner.finish_in_parser(parser, element, &url, fetched);
                 }
-                Some(Plan::Deferred(url)) => {
-                    deferred.push(Pending::start(scope, waiter, url, fetch));
+                Some(Plan::Deferred(url, kind)) => {
+                    deferred.push(Pending::start(scope, from_file(kind), url, fetch));
                 }
-                Some(Plan::Async(url)) => waiting.push(Pending::start(scope, waiter, url, fetch)),
+                Some(Plan::Async(url, kind)) => {
+                    waiting.push(Pending::start(scope, from_file(kind), url, fetch));
+                }
+                Some(Plan::InlineModule { source, run_async }) => {
+                    let pending = Pending {
+                        waiter: Waiter::Element {
+                            element,
+                            kind: ScriptKind::Module,
+                            external: false,
+                        },
+                        url: page.clone(),
+                        fetching: Fetching::Done(Ok(source)),
+                    };
+                    if run_async {
+                        waiting.push(pending);
+                    } else {
+                        deferred.push(pending);
+                    }
+                }
                 Some(Plan::Failed(reason)) => runner.fail(element, &reason, parser.document()),
             }
             // Scripts that scripts added, and those that have arrived.
@@ -152,36 +177,45 @@ enum Plan {
     Inline(String),
     /// Fetch the script at this URL and run it, while the parser waits.
     Blocking(Url),
-    /// Fetch it while the parser goes on, and run it once the page is
-    /// parsed (`defer`).
-    Deferred(Url),
-    /// Fetch it while the parser goes on, and run it when it arrives
-    /// (`async`).
-    Async(Url),
+    /// Fetch it while the parser goes on, and run it, as a script of this
+    /// kind, once the page is parsed (`defer`, or a module).
+    Deferred(Url, ScriptKind),
+    /// Fetch it while the parser goes on, and run it, as a script of this
+    /// kind, when it arrives (`async`).
+    Async(Url, ScriptKind),
+    /// Run this, its text, as a module: once the page is parsed, or if
+    /// `run_async`, as soon as the parser has a moment.
+    InlineModule { source: String, run_async: bool },
     /// It can't be fetched, for this reason: its `error` event fires.
     Failed(String),
 }
 
 /// What `element`, a `<script>` the parser has just finished, asks for, if
-/// anything: classic scripts still in the document run. Modules and data
-/// blocks (such as `type="application/ld+json"`) don't.
+/// anything: scripts and modules still in the document run. Data blocks
+/// (such as `type="application/ld+json"`) don't, and nor do classic
+/// scripts marked `nomodule`, which are for browsers without modules.
 /// See https://html.spec.whatwg.org/multipage/scripting.html#prepare-the-script-element
 fn plan(document: &Document, element: NodeId, page: &Url) -> Option<Plan> {
     let script = document.node(element).as_element()?;
+    let kind = script_kind(script.attribute("type"))?;
     if !script.is_html()
-        || !is_classic_script(script.attribute("type"))
         || !document.is_inclusive_ancestor(document.root(), element)
+        || (kind == ScriptKind::Classic && script.attribute("nomodule").is_some())
     {
         return None;
     }
+    let run_async = script.attribute("async").is_some();
     let Some(src) = script.attribute("src") else {
-        let text: String = document
+        let source: String = document
             .node(element)
             .children()
             .iter()
             .filter_map(|&child| document.node(child).as_text())
             .collect();
-        return Some(Plan::Inline(text));
+        return Some(match kind {
+            ScriptKind::Classic => Plan::Inline(source),
+            ScriptKind::Module => Plan::InlineModule { source, run_async },
+        });
     };
     // Resolved against the page's `<base href>`, as parsed so far.
     let base = paint::document_base_url(document, page);
@@ -194,23 +228,34 @@ fn plan(document: &Document, element: NodeId, page: &Url) -> Option<Plan> {
         let reason = format!("{} scripts are not allowed on this page", url.scheme());
         return Some(Plan::Failed(reason));
     }
-    // `async` wins over `defer`.
-    Some(if script.attribute("async").is_some() {
-        Plan::Async(url)
-    } else if script.attribute("defer").is_some() {
-        Plan::Deferred(url)
+    // `async` wins over `defer`; a module is deferred anyway.
+    Some(if run_async {
+        Plan::Async(url, kind)
+    } else if script.attribute("defer").is_some() || kind == ScriptKind::Module {
+        Plan::Deferred(url, kind)
     } else {
         Plan::Blocking(url)
     })
 }
 
-/// Whether a `<script>` with this `type` attribute is a classic script: no
-/// type, an empty one, or a JavaScript MIME type.
-/// See https://mimesniff.spec.whatwg.org/#javascript-mime-type
-fn is_classic_script(kind: Option<&str>) -> bool {
+/// The kind of script a `<script>` with this `type` attribute holds, if it
+/// is one: a module (`module`), or a classic script (no type, an empty
+/// one, or a JavaScript MIME type). Anything else is a data block.
+/// See https://html.spec.whatwg.org/multipage/scripting.html#prepare-the-script-element
+fn script_kind(kind: Option<&str>) -> Option<ScriptKind> {
     let Some(kind) = kind.map(str::trim) else {
-        return true;
+        return Some(ScriptKind::Classic);
     };
+    if kind.eq_ignore_ascii_case("module") {
+        return Some(ScriptKind::Module);
+    }
+    is_javascript(kind).then_some(ScriptKind::Classic)
+}
+
+/// Whether `kind`, a `type` attribute, says a classic script: empty, or a
+/// JavaScript MIME type.
+/// See https://mimesniff.spec.whatwg.org/#javascript-mime-type
+fn is_javascript(kind: &str) -> bool {
     const JAVASCRIPT: [&str; 16] = [
         "application/ecmascript",
         "application/javascript",
@@ -277,8 +322,14 @@ impl<'scope> Pending<'scope> {
 /// What a script being fetched is for.
 #[derive(Clone, Copy)]
 enum Waiter {
-    /// A `<script src>` the parser found (`defer` or `async`).
-    Element(NodeId),
+    /// A `<script>` the parser found that it doesn't wait for (`defer`,
+    /// `async`, or a module), holding a script of `kind`: from a file of
+    /// its own (`src`) if `external`, otherwise its own text.
+    Element {
+        element: NodeId,
+        kind: ScriptKind,
+        external: bool,
+    },
     /// A request a script made, for a `<script src>` it added (see
     /// [`script::Scripts::take_script_loads`]), by number.
     Request(u64),
@@ -367,18 +418,27 @@ impl Runner<'_> {
         parser
     }
 
-    /// Runs the script in `element` fetched from `url`, which the parser
-    /// isn't waiting for (`async` or `defer`), then fires `load` at it; or,
-    /// if it couldn't be fetched, fires `error`.
-    fn finish(&mut self, element: NodeId, url: &Url, fetched: Fetched, document: &mut Document) {
+    /// Runs the script of `kind` in `element`, from `url`, which the
+    /// parser isn't waiting for (`async`, `defer` or a module). If it came
+    /// from a file of its own (`external`), then fires `load` at it; or, if
+    /// it couldn't be fetched, fires `error`.
+    fn finish(
+        &mut self,
+        (element, kind, external): (NodeId, ScriptKind, bool),
+        url: &Url,
+        fetched: Fetched,
+        document: &mut Document,
+    ) {
         match fetched {
             Ok(source) => {
                 self.set_url(document);
                 // An error is on the console already.
                 let _ = self
                     .engine
-                    .run_external(element, &source, url.as_str(), document);
-                self.engine.fire(element, "load", document);
+                    .run_external(element, &source, url.as_str(), kind, document);
+                if external {
+                    self.engine.fire(element, "load", document);
+                }
             }
             Err(error) => self.fail(element, &format!("{url}: {error}"), document),
         }
@@ -396,7 +456,11 @@ impl Runner<'_> {
     fn complete(&mut self, pending: Pending<'_>, document: &mut Document) {
         let fetched = pending.fetching.wait();
         match pending.waiter {
-            Waiter::Element(element) => self.finish(element, &pending.url, fetched, document),
+            Waiter::Element {
+                element,
+                kind,
+                external,
+            } => self.finish((element, kind, external), &pending.url, fetched, document),
             Waiter::Request(id) => {
                 let answer = match fetched {
                     Ok(text) => Ok(script_answer(pending.url, text)),

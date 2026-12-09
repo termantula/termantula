@@ -155,13 +155,13 @@
     const fire = (script, type) => internals.fire(idOf(script), type);
 
     // Runs `source`, `script`'s text, from `name`, as a script of its own,
-    // with `document.currentScript` being `script` meanwhile; `external`
-    // if it came from a file of its own.
-    const run = (script, source, name, external) => {
+    // with `document.currentScript` being `script` meanwhile (`null` for a
+    // module); `external` if it came from a file of its own.
+    const run = (script, source, name, external, module) => {
         const previous = native.currentScript();
-        native.setCurrentScript(idOf(script));
+        native.setCurrentScript(module ? null : idOf(script));
         try {
-            native.runScript(source, name, external);
+            native.runScript(source, name, external, module);
         } catch (error) {
             internals.report(error);
         } finally {
@@ -180,10 +180,17 @@
         const src = script.getAttribute("src");
         // An empty script waits for its text, or a `src`.
         if (src === null && script.text === "") return;
-        if (!isClassic(script.getAttribute("type"))) return;
+        const type = script.getAttribute("type");
+        const module = type !== null && type.trim().toLowerCase() === "module";
+        if (!module && !isClassic(type)) return;
         native.markScriptStarted(id);
+        // Browsers that run modules skip the scripts for those that don't.
+        if (!module && script.hasAttribute("nomodule")) return;
         if (src === null) {
-            run(script, script.text, native.pageUrl(), false);
+            // A module in the page itself runs soon, not at once.
+            const text = script.text;
+            if (module) later(() => run(script, text, native.pageUrl(), false, true));
+            else run(script, text, native.pageUrl(), false, false);
             return;
         }
         const url = src.trim() === "" ? null : native.resolveUrl(src);
@@ -192,18 +199,18 @@
             later(() => fire(script, "error"));
             return;
         }
-        const load = { script, url, source: undefined };
+        const load = { script, url, module, source: undefined };
         loads.set(number, load);
         if (!script.async) inOrder.push(load);
     };
 
     // Runs a fetched script and fires `load` at it, or fires `error`.
-    const finish = ({ script, url, source }) => {
+    const finish = ({ script, url, module, source }) => {
         if (source === null) {
             fire(script, "error");
             return;
         }
-        run(script, source, url, true);
+        run(script, source, url, true, module);
         fire(script, "load");
     };
 

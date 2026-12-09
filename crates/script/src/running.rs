@@ -8,10 +8,11 @@ use std::sync::Arc;
 use std::sync::atomic::Ordering;
 
 use net::{Credentials, Destination, Mode, Redirect, Request};
-use rquickjs::{Ctx, Function, Object, prelude::Opt};
+use rquickjs::promise::PromiseState;
+use rquickjs::{Ctx, Function, Module, Object, prelude::Opt};
 
 use crate::dom::{Shared, node};
-use crate::{FetchRequest, lock};
+use crate::{FetchRequest, ScriptKind, lock};
 
 thread_local! {
     /// The parser waiting for the script running on this thread, while one
@@ -32,6 +33,41 @@ const WRITTEN: u8 = 0;
 const IGNORED: u8 = 1;
 /// There was nowhere for it to go: the page has been parsed.
 const NO_PARSER: u8 = 2;
+
+/// Runs `source`, from `name` (for errors), as a script of `kind`.
+///
+/// A classic script isn't strict unless it asks to be, and its top-level
+/// declarations are global. A module is strict, and its declarations are
+/// its own. Modules here can't import others: one that does fails, with
+/// an error. An error either kind doesn't catch is thrown, for the caller
+/// to report.
+/// See https://html.spec.whatwg.org/multipage/webappapis.html#run-a-module-script
+pub(crate) fn evaluate(
+    ctx: &Ctx<'_>,
+    source: &str,
+    name: &str,
+    kind: ScriptKind,
+) -> rquickjs::Result<()> {
+    match kind {
+        ScriptKind::Classic => {
+            let mut options = rquickjs::context::EvalOptions::default();
+            options.strict = false;
+            options.filename = Some(name.to_string());
+            ctx.eval_with_options::<(), _>(source, options)
+        }
+        ScriptKind::Module => {
+            let promise = Module::evaluate(ctx.clone(), name, source)?;
+            // What it throws rejects the promise: thrown here instead, as
+            // a classic script's error would be. (`result` marks the
+            // rejection handled, so it isn't reported a second time.) It
+            // is still waiting only if it uses `await` at its top level.
+            match promise.state() {
+                PromiseState::Rejected => promise.result::<()>().unwrap_or(Ok(())),
+                PromiseState::Pending | PromiseState::Resolved => Ok(()),
+            }
+        }
+    }
+}
 
 /// Adds the functions for running scripts to `functions`.
 pub(crate) fn install<'js>(
@@ -82,9 +118,10 @@ pub(crate) fn install<'js>(
     )?;
 
     // Runs `source` as a script of its own, as the page's scripts are, from
-    // `name` (for errors): its top-level declarations are global. An error
-    // it doesn't catch is thrown, for the caller to report. `external` if
-    // it came from a file of its own (`src`).
+    // `name` (for errors): a module if `module`, otherwise a classic script,
+    // whose top-level declarations are global. An error it doesn't catch is
+    // thrown, for the caller to report. `external` if it came from a file of
+    // its own (`src`).
     let s = Arc::clone(shared);
     functions.set(
         "runScript",
@@ -93,16 +130,19 @@ pub(crate) fn install<'js>(
             move |ctx: Ctx<'js>,
                   source: String,
                   name: String,
-                  external: Opt<bool>|
+                  external: Opt<bool>,
+                  module: Opt<bool>|
                   -> rquickjs::Result<()> {
-                let mut options = rquickjs::context::EvalOptions::default();
-                options.strict = false;
-                options.filename = Some(name);
                 let external = external.0.unwrap_or(false);
+                let kind = if module.0.unwrap_or(false) {
+                    ScriptKind::Module
+                } else {
+                    ScriptKind::Classic
+                };
                 if external {
                     s.external_scripts.fetch_add(1, Ordering::Relaxed);
                 }
-                let result = ctx.eval_with_options::<(), _>(source, options);
+                let result = evaluate(&ctx, &source, &name, kind);
                 if external {
                     s.external_scripts.fetch_sub(1, Ordering::Relaxed);
                 }

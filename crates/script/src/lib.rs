@@ -29,10 +29,7 @@ use std::time::{Duration, Instant};
 
 use url::Url;
 
-use rquickjs::{
-    CatchResultExt, CaughtError, Context, Ctx, Function, Object, Runtime, Value,
-    context::EvalOptions,
-};
+use rquickjs::{CatchResultExt, CaughtError, Context, Ctx, Function, Object, Runtime, Value};
 
 /// The most memory a page's scripts may use together: 256 MiB.
 const MEMORY_LIMIT: usize = 256 * 1024 * 1024;
@@ -142,6 +139,19 @@ pub enum ScriptError {
     TooSlow(Duration),
 }
 
+/// What kind of script a `<script>` holds: a classic script, or a module
+/// (`type="module"`).
+/// See https://html.spec.whatwg.org/multipage/webappapis.html#concept-script
+#[derive(Debug, Clone, Copy, PartialEq, Eq)]
+pub enum ScriptKind {
+    /// A classic script: not strict unless it asks to be, and its
+    /// top-level declarations are global.
+    Classic,
+    /// A module: strict, with declarations of its own. Here it can't
+    /// import other modules.
+    Module,
+}
+
 /// What [`Scripts::run_lent`] runs.
 #[derive(Debug, Clone, Copy)]
 enum Work<'a> {
@@ -151,8 +161,12 @@ enum Work<'a> {
         id: u64,
         answer: &'a Result<net::Response, String>,
     },
-    /// A script, with where it came from.
-    Script { source: &'a str, name: &'a str },
+    /// A script, with where it came from, and what kind it is.
+    Script {
+        source: &'a str,
+        name: &'a str,
+        kind: ScriptKind,
+    },
     /// The listeners for the page having been parsed.
     Interactive,
     /// The listeners for its deferred scripts having run.
@@ -363,8 +377,12 @@ impl Scripts {
         name: &str,
         document: &mut Document,
     ) -> Result<(), ScriptError> {
-        self.lend(document, Work::Script { source, name }, TIME_LIMIT)
-            .map(|_| ())
+        let work = Work::Script {
+            source,
+            name,
+            kind: ScriptKind::Classic,
+        };
+        self.lend(document, work, TIME_LIMIT).map(|_| ())
     }
 
     /// Runs the script in `element`, a `<script>` in `document`, as
@@ -405,19 +423,32 @@ impl Scripts {
         parser
     }
 
-    /// Runs `source`, the script in `element`, fetched from `url`, as
-    /// [`Scripts::run_element`] does, when the parser isn't waiting for it
-    /// (it is `async` or `defer`): what it writes with `document.write` is
-    /// ignored, as browsers do.
+    /// Runs `source`, the script of `kind` in `element`, from `url` (the
+    /// page's, if it is the element's own text), when the parser isn't
+    /// waiting for it: it is `async` or `defer`, or a module. What it
+    /// writes with `document.write` is ignored, as browsers do. A classic
+    /// script runs as [`Scripts::run_element`] does; a module, with
+    /// `document.currentScript` being `null`.
     pub fn run_external(
         &mut self,
         element: NodeId,
         source: &str,
         url: &str,
+        kind: ScriptKind,
         document: &mut Document,
     ) -> Result<(), ScriptError> {
         self.shared.external_scripts.fetch_add(1, Ordering::Relaxed);
-        let result = self.run_element(element, source, url, document);
+        let result = match kind {
+            ScriptKind::Classic => self.run_element(element, source, url, document),
+            ScriptKind::Module => {
+                let work = Work::Script {
+                    source,
+                    name: url,
+                    kind,
+                };
+                self.lend(document, work, TIME_LIMIT).map(|_| ())
+            }
+        };
         self.shared.external_scripts.fetch_sub(1, Ordering::Relaxed);
         result
     }
@@ -695,14 +726,8 @@ impl Scripts {
         let messages = Arc::clone(&self.messages);
         let result = self.context.with(|ctx| {
             let outcome = match work {
-                Work::Script { source, name } => {
-                    let mut options = EvalOptions::default();
-                    // Scripts on web pages are not strict unless they ask
-                    // to be.
-                    options.strict = false;
-                    options.filename = Some(name.to_string());
-                    ctx.eval_with_options::<(), _>(source, options)
-                        .map(|()| true)
+                Work::Script { source, name, kind } => {
+                    running::evaluate(&ctx, source, name, kind).map(|()| true)
                 }
                 Work::Resized => internal::<Value>(&ctx, "resized", ()).map(|_| true),
                 Work::Interactive => internal::<Value>(&ctx, "interactive", ()).map(|_| true),

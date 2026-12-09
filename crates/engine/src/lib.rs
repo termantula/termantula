@@ -1338,8 +1338,68 @@ mod tests {
             [
                 (Level::Error, "ReferenceError: missing is not defined"),
                 (Level::Log, "head body"),
+                // Modules wait for the page to be parsed.
+                (Level::Log, "a module"),
             ]
         );
+    }
+
+    /// The console's messages, without their levels.
+    fn console_texts(page: &Page) -> Vec<&str> {
+        page.console
+            .iter()
+            .map(|message| message.text.as_str())
+            .collect()
+    }
+
+    #[test]
+    fn modules_run_once_the_page_is_parsed() {
+        let page = Page::new(
+            "<script>var seen = []</script>\
+             <script type=module>\
+               let mine = 1;\
+               seen.push(`inline module, current script ${document.currentScript}, this ${this}`);\
+             </script>\
+             <script type=module src=m.js onload=\"seen.push('loaded')\"></script>\
+             <script nomodule>seen.push('nomodule')</script>\
+             <script>\
+               seen.push('classic');\
+               addEventListener('DOMContentLoaded', () => console.log(seen.join('; ')));\
+               addEventListener('load', () => console.log(typeof mine));\
+             </script>\
+             <p>Text</p>",
+            url("https://example.com/page"),
+            scripted(),
+            None,
+            |_| Ok("seen.push(`file module, ${document.readyState}`)".to_string()),
+        );
+        assert_eq!(
+            console_texts(&page),
+            [
+                "classic; inline module, current script null, this undefined; \
+                 file module, interactive; loaded",
+                // A module's declarations are its own.
+                "undefined",
+            ]
+        );
+    }
+
+    #[test]
+    fn a_module_that_fails_is_reported_once() {
+        let page = Page::from_html(
+            "<script type=module>throw new Error('broken')</script>\
+             <script type=module>import { x } from './x.js'; console.log('imported')</script>\
+             <script type=module>undeclared = 1</script>",
+            url("https://example.com/"),
+            scripted(),
+        );
+        let texts = console_texts(&page);
+        assert_eq!(texts.len(), 3, "{texts:?}");
+        assert_eq!(texts[0], "Error: broken");
+        // Modules can't import others yet.
+        assert!(texts[1].contains("x.js"), "{texts:?}");
+        // Modules are strict.
+        assert!(texts[2].starts_with("ReferenceError"), "{texts:?}");
     }
 
     #[test]
