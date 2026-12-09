@@ -62,6 +62,9 @@ const ELEMENTS_JS: &str = include_str!("elements.js");
 /// forms.js).
 const FORMS_JS: &str = include_str!("forms.js");
 
+/// `MutationObserver` (see observe.js).
+const OBSERVE_JS: &str = include_str!("observe.js");
+
 /// How many messages a page's console keeps; older ones are dropped.
 const MAX_MESSAGES: usize = 1000;
 
@@ -294,6 +297,8 @@ impl Scripts {
                 elements.call::<_, ()>((internals.clone(),))?;
                 let forms: Function = ctx.eval(FORMS_JS)?;
                 forms.call::<_, ()>((internals.clone(),))?;
+                let observers: Function = ctx.eval(OBSERVE_JS)?;
+                observers.call::<_, ()>((internals.clone(),))?;
                 let addresses: Function = ctx.eval(location::LOCATION_JS)?;
                 addresses.call::<_, ()>((internals.clone(),))?;
                 let requests: Function = ctx.eval(fetch::FETCH_JS)?;

@@ -12,8 +12,42 @@
     // What other parts of the browser want to hear of changes to the tree,
     // set by them (see elements.js, which runs scripts put into the page):
     // `inserted(parent, child)`, `childrenChanged(element)` and
-    // `attributeChanged(element, name)`.
+    // `attributeChanged(element, name)`; and, only while it is wanted (by
+    // mutation observers, see observe.js), `mutated(type, target, record)`
+    // for each change, with what a `MutationRecord` says about it.
     const hooks = {};
+
+    // Takes `node` out of the tree, telling `hooks.mutated`.
+    const detach = (node) => {
+        const parent = hooks.mutated ? node.parentNode : null;
+        if (parent === null) {
+            native.detach(node[ID]);
+            return;
+        }
+        const previousSibling = node.previousSibling;
+        const nextSibling = node.nextSibling;
+        native.detach(node[ID]);
+        hooks.mutated?.("childList", parent, {
+            removedNodes: [node], previousSibling, nextSibling,
+        });
+    };
+
+    // Replaces what is in `node` by doing `change`, telling
+    // `hooks.mutated` what went and what came.
+    const replaceChildren = (node, change) => {
+        if (!hooks.mutated) {
+            change();
+            return;
+        }
+        const removedNodes = node.childNodes;
+        change();
+        const addedNodes = node.childNodes;
+        if (removedNodes.length > 0 || addedNodes.length > 0) {
+            hooks.mutated?.("childList", node, {
+                addedNodes, removedNodes, previousSibling: null, nextSibling: null,
+            });
+        }
+    };
     // The classes of particular HTML elements, by tag name, such as
     // HTMLInputElement for "input" (see forms.js). Others are HTMLElement.
     const elementClasses = new Map();
@@ -65,6 +99,15 @@
         // A fragment's nodes go in instead of it, so they are what was
         // inserted.
         const inserted = child.nodeType === 11 ? child.childNodes : [child];
+        // Where it was, for mutation observers: it moves from there.
+        let from = null;
+        if (hooks.mutated && child.nodeType !== 11 && child.parentNode !== null) {
+            from = {
+                parent: child.parentNode,
+                previousSibling: child.previousSibling,
+                nextSibling: child.nextSibling,
+            };
+        }
         const result = native.insertBefore(
             idOf(parent),
             idOf(child),
@@ -78,6 +121,20 @@
                 "The node to insert before is not a child of this node.",
                 "NotFoundError",
             );
+        }
+        if (hooks.mutated && inserted.length > 0) {
+            if (from !== null) {
+                hooks.mutated("childList", from.parent, {
+                    removedNodes: [child],
+                    previousSibling: from.previousSibling,
+                    nextSibling: from.nextSibling,
+                });
+            }
+            hooks.mutated?.("childList", parent, {
+                addedNodes: inserted,
+                previousSibling: inserted[0].previousSibling,
+                nextSibling: inserted.at(-1).nextSibling,
+            });
         }
         for (const node of inserted) hooks.inserted?.(parent, node);
         return child;
@@ -490,8 +547,16 @@
             return type === 9 || type === 10 ? null : native.textContent(this[ID]);
         }
         set textContent(value) {
-            native.setTextContent(this[ID], value === null || value === undefined ? "" : String(value));
-            if (this.nodeType === 1) hooks.childrenChanged?.(this);
+            const text = value === null || value === undefined ? "" : String(value);
+            const type = this.nodeType;
+            if (type === 3 || type === 8) {
+                const oldValue = hooks.mutated ? native.textContent(this[ID]) : null;
+                native.setTextContent(this[ID], text);
+                hooks.mutated?.("characterData", this, { oldValue });
+                return;
+            }
+            replaceChildren(this, () => native.setTextContent(this[ID], text));
+            if (type === 1) hooks.childrenChanged?.(this);
         }
         get nodeValue() {
             const type = this.nodeType;
@@ -522,7 +587,7 @@
             if (native.parent(idOf(child)) !== this[ID]) {
                 throw new DOMException("The node is not a child of this node.", "NotFoundError");
             }
-            native.detach(child[ID]);
+            detach(child);
             return child;
         }
         replaceChild(child, old) {
@@ -530,7 +595,7 @@
             return this.removeChild(old);
         }
         // From ChildNode and ParentNode.
-        remove() { native.detach(this[ID]); }
+        remove() { detach(this); }
         append(...nodes) { for (const node of nodes) insert(this, toNode(node), null); }
         prepend(...nodes) {
             const first = this.firstChild;
@@ -677,7 +742,8 @@
         get innerHTML() { return native.innerHtml(this[ID]); }
         set innerHTML(value) {
             // Scripts in it don't run; one put into a <script> does.
-            native.setInnerHtml(this[ID], value === null ? "" : String(value));
+            const html = value === null ? "" : String(value);
+            replaceChildren(this, () => native.setInnerHtml(this[ID], html));
             hooks.childrenChanged?.(this);
         }
         // See https://html.spec.whatwg.org/multipage/dynamic-markup-insertion.html#dom-element-outerhtml
@@ -718,10 +784,18 @@
         }
         getAttribute(name) { return native.getAttribute(this[ID], String(name)) ?? null; }
         setAttribute(name, value) {
+            const oldValue = hooks.mutated ? this.getAttribute(name) : null;
             native.setAttribute(this[ID], String(name), String(value));
+            hooks.mutated?.("attributes", this, { attributeName: String(name).toLowerCase(), oldValue });
             hooks.attributeChanged?.(this, String(name));
         }
-        removeAttribute(name) { native.removeAttribute(this[ID], String(name)); }
+        removeAttribute(name) {
+            const oldValue = hooks.mutated ? this.getAttribute(name) : null;
+            native.removeAttribute(this[ID], String(name));
+            if (oldValue !== null) {
+                hooks.mutated?.("attributes", this, { attributeName: String(name).toLowerCase(), oldValue });
+            }
+        }
         hasAttribute(name) { return this.getAttribute(name) !== null; }
         toggleAttribute(name, force) {
             const on = force === undefined ? !this.hasAttribute(name) : Boolean(force);
