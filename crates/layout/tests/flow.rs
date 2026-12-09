@@ -863,3 +863,38 @@ fn calc_mixes_lengths_and_percentages() {
     let html = "<div id=d style='padding-left: calc(5% - 64px)'><p id=p>x</p></div>";
     assert_eq!(rect(html, "p").0, 0.0);
 }
+
+#[test]
+fn a_hidden_label_in_a_box_sized_for_an_icon_has_room() {
+    // Lobsters' logo: a link the size of its background image, which we
+    // don't draw, holding only a label for screen readers. The label
+    // stands in for the logo, so the box is as wide as it needs.
+    let html = "<style>.sr { position: absolute; width: 1px; height: 1px; overflow: hidden; \
+                clip-path: inset(50%) } \
+                .logo { display: block; width: 1rem; height: 1rem }</style>\
+                <div style='display: flex'><h1 style='margin: 0; flex-shrink: 0'>\
+                <a class=logo href=/><b class=sr>Lobsters</b></a></h1>\
+                <nav><a href=/active>Active</a></nav></div>";
+    // On one row: the logo, then the menu beside it.
+    assert_eq!(
+        lines(html),
+        [
+            (0.0, "[1]Lobsters".to_string()),
+            (0.0, "           [2]Active".to_string())
+        ]
+    );
+}
+
+#[test]
+fn a_link_number_stays_out_of_an_icon_in_a_flex_link() {
+    // BBC's "More" button: a flex link whose first item is an icon.
+    let html = "<a href=#more style='display: flex'>\
+                <span style='width: 16px'><svg viewBox='0 0 32 32' width=1em height=1em></svg></span>\
+                More</a>";
+    // The number, then the icon's two columns (not drawn here), then the
+    // text, on one row.
+    assert_eq!(
+        lines(html),
+        [(0.0, "[1]".to_string()), (0.0, "     More".to_string())]
+    );
+}

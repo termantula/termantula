@@ -9,9 +9,10 @@ input_file: tests/pages/real/wikipedia-tarantula.html
 1:16 "[1] Wikipedia The Free Encyclopedia"  #3366cc on #ffffff
 1:51 "                              "  on #ffffff
 2:1 "                                                                                "  on #ffffff
-3:1 "                             "  on #ffffff
-3:30 " "  on #202122
-3:31 "[2]"  #404244 on #202122 bold
+3:1 "                          "  on #ffffff
+3:27 "[2]"  #404244 on #ffffff bold
+3:30 "   "  on #202122
+3:33 " "  on #ffffff
 3:34 "Search"  #404244 on #ffffff bold
 3:40 " "  on #ffffff
 3:41 "[3]Donate"  #3366cc on #ffffff
@@ -20,9 +21,7 @@ input_file: tests/pages/real/wikipedia-tarantula.html
 3:68 " "  on #ffffff
 3:69 "[5]Log in"  #3366cc on #ffffff
 3:78 "   "  on #ffffff
-4:1 "                             "  on #ffffff
-4:30 "   "  on #202122
-4:33 "                                                "  on #ffffff
+4:1 "                                                                                "  on #ffffff
 5:1 "                                                                                "  on #ffffff
 6:1 "                                                                                "  on #ffffff
 7:1 "                                                                                "  on #ffffff
@@ -4511,891 +4510,885 @@ input_file: tests/pages/real/wikipedia-tarantula.html
 1068:10 "Retrieved 13 October 2019, from"  #202122 on #ffffff
 1068:41 "                                        "  on #ffffff
 1069:1 "         "  on #ffffff
-1069:10 "[628]https://www.realclearscience.com/blog/2013/02/spiders-their-am"  #3366cc on #ffffff
-1069:77 "    "  on #ffffff
+1069:10 "[628]"  #3366cc on #ffffff
+1069:15 "                                                                  "  on #ffffff
 1070:1 "         "  on #ffffff
-1070:10 "azing-hydraulic-legs-and-genitals.html"  #3366cc on #ffffff
-1070:48 "."  #202122 on #ffffff
-1070:49 "                                "  on #ffffff
-1071:1 "      "  on #ffffff
-1071:7 "6. "  #202122 on #ffffff
-1071:10 "[629]"  #3366cc on #ffffff
-1071:15 "^"  #3366cc on #ffffff bold
-1071:16 " Jovan, Dennis, Kj, & Kenneth. (1 May 2019). Theraphosa"  #202122 on #ffffff
-1071:71 "          "  on #ffffff
-1072:1 "         "  on #ffffff
-1072:10 "blondi. Retrieved 13 October 2019, from"  #202122 on #ffffff
-1072:49 "                                "  on #ffffff
+1070:10 "https://www.realclearscience.com/blog/2013/02/spiders-their-amazing"  #3366cc on #ffffff
+1070:77 "    "  on #ffffff
+1071:1 "         "  on #ffffff
+1071:10 "-hydraulic-legs-and-genitals.html"  #3366cc on #ffffff
+1071:43 "."  #202122 on #ffffff
+1071:44 "                                     "  on #ffffff
+1072:1 "      "  on #ffffff
+1072:7 "6. "  #202122 on #ffffff
+1072:10 "[629]"  #3366cc on #ffffff
+1072:15 "^"  #3366cc on #ffffff bold
+1072:16 " Jovan, Dennis, Kj, & Kenneth. (1 May 2019). Theraphosa"  #202122 on #ffffff
+1072:71 "          "  on #ffffff
 1073:1 "         "  on #ffffff
-1073:10 "[630]https://www.theraphosidae.be/en/theraphosa-blondi/"  #3366cc on #ffffff
-1073:65 "                "  on #ffffff
+1073:10 "blondi. Retrieved 13 October 2019, from"  #202122 on #ffffff
+1073:49 "                                "  on #ffffff
 1074:1 "         "  on #ffffff
-1074:10 "[631]Archived"  #3366cc on #ffffff
-1074:23 " 18 May 2021 at the "  #202122 on #ffffff
-1074:43 "[632]Wayback Machine"  #3366cc on #ffffff
-1074:63 "."  #202122 on #ffffff
-1074:64 "                 "  on #ffffff
-1075:1 "      "  on #ffffff
-1075:7 "7. ^ "  #202122 on #ffffff
-1075:12 "[633] [634]"  #3366cc on #ffffff
-1075:23 " Lewis, Tanya (17 October 2014). "  #202122 on #ffffff
-1075:56 "[635]\"Goliath"  #3366cc on #ffffff
-1075:69 "            "  on #ffffff
-1076:1 "         "  on #ffffff
-1076:10 "Encounter: Puppy-Sized Spider Surprises Scientist in Rainforest\""  #3366cc on #ffffff
-1076:74 "."  #202122 on #ffffff
-1076:75 "      "  on #ffffff
+1074:10 "[630]https://www.theraphosidae.be/en/theraphosa-blondi/"  #3366cc on #ffffff
+1074:65 "                "  on #ffffff
+1075:1 "         "  on #ffffff
+1075:10 "[631]Archived"  #3366cc on #ffffff
+1075:23 " 18 May 2021 at the "  #202122 on #ffffff
+1075:43 "[632]Wayback Machine"  #3366cc on #ffffff
+1075:63 "."  #202122 on #ffffff
+1075:64 "                 "  on #ffffff
+1076:1 "      "  on #ffffff
+1076:7 "7. ^ "  #202122 on #ffffff
+1076:12 "[633] [634]"  #3366cc on #ffffff
+1076:23 " Lewis, Tanya (17 October 2014). "  #202122 on #ffffff
+1076:56 "[635]\"Goliath"  #3366cc on #ffffff
+1076:69 "            "  on #ffffff
 1077:1 "         "  on #ffffff
-1077:10 "LiveScience.com"  #202122 on #ffffff italic
-1077:25 ". Live Science. "  #202122 on #ffffff
-1077:41 "[636]Archived"  #3366cc on #ffffff
-1077:54 " from the original on 4"  #202122 on #ffffff
-1077:77 "    "  on #ffffff
+1077:10 "Encounter: Puppy-Sized Spider Surprises Scientist in Rainforest\""  #3366cc on #ffffff
+1077:74 "."  #202122 on #ffffff
+1077:75 "      "  on #ffffff
 1078:1 "         "  on #ffffff
-1078:10 "December 2014. Retrieved 29 November 2014."  #202122 on #ffffff
-1078:52 "                             "  on #ffffff
-1079:1 "      "  on #ffffff
-1079:7 "8. ^ "  #202122 on #ffffff
-1079:12 "[637] [638]"  #3366cc on #ffffff
-1079:23 " "  #202122 on #ffffff
-1079:24 "[639]\"Tarantula vs Other Spiders – 7 Key Differences"  #3366cc on #ffffff
-1079:76 "     "  on #ffffff
-1080:1 "         "  on #ffffff
-1080:10 "– Fauna Facts\""  #3366cc on #ffffff
-1080:24 ". Retrieved 15 July 2022."  #202122 on #ffffff
-1080:49 "                                "  on #ffffff
-1081:1 "      "  on #ffffff
-1081:7 "9. ^ "  #202122 on #ffffff
-1081:12 "[640] [641]"  #3366cc on #ffffff
-1081:23 " Fabre, Jean-Henri; Translated by Alexander Teixeira"  #202122 on #ffffff
-1081:75 "      "  on #ffffff
-1082:1 "         "  on #ffffff
-1082:10 "de Mattos (1916) "  #202122 on #ffffff
-1082:27 "[642]The Life of the spider"  #3366cc on #ffffff
-1082:54 ", Dodd, Mead, New York."  #202122 on #ffffff
-1082:77 "    "  on #ffffff
-1083:1 "                                                                                "  on #ffffff
-1084:1 "     "  on #ffffff
-1084:6 "10. "  #202122 on #ffffff
-1084:10 "[643]"  #3366cc on #ffffff
-1084:15 "^"  #3366cc on #ffffff bold
-1084:16 " "  #202122 on #ffffff
-1084:17 "[644]\"Taranto\""  #3366cc on #ffffff
-1084:31 ". "  #202122 on #ffffff
-1084:33 "lifeinitaly"  #202122 on #ffffff italic
-1084:44 ". "  #202122 on #ffffff
-1084:46 "[645]Archived"  #3366cc on #ffffff
-1084:59 " from the original"  #202122 on #ffffff
-1084:77 "    "  on #ffffff
-1085:1 "         "  on #ffffff
-1085:10 "on 4 September 2015. Retrieved 29 August 2015."  #202122 on #ffffff
-1085:56 "                         "  on #ffffff
-1086:1 "     "  on #ffffff
-1086:6 "11. ^ "  #202122 on #ffffff
-1086:12 "[646] [647] [648] [649] [650]"  #3366cc on #ffffff
-1086:41 " Estrada-Alvarez, Julio C. &"  #202122 on #ffffff
-1086:69 "            "  on #ffffff
-1087:1 "         "  on #ffffff
-1087:10 "Cameron, H.D. (2012). "  #202122 on #ffffff
-1087:32 "[651]\"Etymological origins of the generic"  #3366cc on #ffffff
-1087:73 "        "  on #ffffff
+1078:10 "LiveScience.com"  #202122 on #ffffff italic
+1078:25 ". Live Science. "  #202122 on #ffffff
+1078:41 "[636]Archived"  #3366cc on #ffffff
+1078:54 " from the original on 4"  #202122 on #ffffff
+1078:77 "    "  on #ffffff
+1079:1 "         "  on #ffffff
+1079:10 "December 2014. Retrieved 29 November 2014."  #202122 on #ffffff
+1079:52 "                             "  on #ffffff
+1080:1 "      "  on #ffffff
+1080:7 "8. ^ "  #202122 on #ffffff
+1080:12 "[637] [638]"  #3366cc on #ffffff
+1080:23 " "  #202122 on #ffffff
+1080:24 "[639]\"Tarantula vs Other Spiders – 7 Key Differences"  #3366cc on #ffffff
+1080:76 "     "  on #ffffff
+1081:1 "         "  on #ffffff
+1081:10 "– Fauna Facts\""  #3366cc on #ffffff
+1081:24 ". Retrieved 15 July 2022."  #202122 on #ffffff
+1081:49 "                                "  on #ffffff
+1082:1 "      "  on #ffffff
+1082:7 "9. ^ "  #202122 on #ffffff
+1082:12 "[640] [641]"  #3366cc on #ffffff
+1082:23 " Fabre, Jean-Henri; Translated by Alexander Teixeira"  #202122 on #ffffff
+1082:75 "      "  on #ffffff
+1083:1 "         "  on #ffffff
+1083:10 "de Mattos (1916) "  #202122 on #ffffff
+1083:27 "[642]The Life of the spider"  #3366cc on #ffffff
+1083:54 ", Dodd, Mead, New York."  #202122 on #ffffff
+1083:77 "    "  on #ffffff
+1084:1 "                                                                                "  on #ffffff
+1085:1 "     "  on #ffffff
+1085:6 "10. "  #202122 on #ffffff
+1085:10 "[643]"  #3366cc on #ffffff
+1085:15 "^"  #3366cc on #ffffff bold
+1085:16 " "  #202122 on #ffffff
+1085:17 "[644]\"Taranto\""  #3366cc on #ffffff
+1085:31 ". "  #202122 on #ffffff
+1085:33 "lifeinitaly"  #202122 on #ffffff italic
+1085:44 ". "  #202122 on #ffffff
+1085:46 "[645]Archived"  #3366cc on #ffffff
+1085:59 " from the original"  #202122 on #ffffff
+1085:77 "    "  on #ffffff
+1086:1 "         "  on #ffffff
+1086:10 "on 4 September 2015. Retrieved 29 August 2015."  #202122 on #ffffff
+1086:56 "                         "  on #ffffff
+1087:1 "     "  on #ffffff
+1087:6 "11. ^ "  #202122 on #ffffff
+1087:12 "[646] [647] [648] [649] [650]"  #3366cc on #ffffff
+1087:41 " Estrada-Alvarez, Julio C. &"  #202122 on #ffffff
+1087:69 "            "  on #ffffff
 1088:1 "         "  on #ffffff
-1088:10 "names of Mexican tarantulas (Araneae:Theraphosidae)\""  #3366cc on #ffffff
-1088:62 ". "  #202122 on #ffffff
-1088:64 "Revista"  #202122 on #ffffff italic
-1088:71 "          "  on #ffffff
+1088:10 "Cameron, H.D. (2012). "  #202122 on #ffffff
+1088:32 "[651]\"Etymological origins of the generic"  #3366cc on #ffffff
+1088:73 "        "  on #ffffff
 1089:1 "         "  on #ffffff
-1089:10 "Ibérica de Aracnología"  #202122 on #ffffff italic
-1089:32 " (21): 153–160. Retrieved 10 October 2019."  #202122 on #ffffff
-1089:74 "       "  on #ffffff
-1090:1 "     "  on #ffffff
-1090:6 "12. "  #202122 on #ffffff
-1090:10 "[652]"  #3366cc on #ffffff
-1090:15 "^"  #3366cc on #ffffff bold
-1090:16 " Koch, C.L. (1850). "  #202122 on #ffffff
-1090:36 "[653]"  #3366cc on #ffffff
-1090:41 "Übersicht des Arachnidensystems,"  #3366cc on #ffffff italic
-1090:73 "        "  on #ffffff
-1091:1 "         "  on #ffffff
-1091:10 "Heft 5"  #3366cc on #ffffff italic
-1091:16 " (in German). Nürnberg: J.L. Lotzbeck. p. 73."  #202122 on #ffffff
-1091:61 "                    "  on #ffffff
+1089:10 "names of Mexican tarantulas (Araneae:Theraphosidae)\""  #3366cc on #ffffff
+1089:62 ". "  #202122 on #ffffff
+1089:64 "Revista"  #202122 on #ffffff italic
+1089:71 "          "  on #ffffff
+1090:1 "         "  on #ffffff
+1090:10 "Ibérica de Aracnología"  #202122 on #ffffff italic
+1090:32 " (21): 153–160. Retrieved 10 October 2019."  #202122 on #ffffff
+1090:74 "       "  on #ffffff
+1091:1 "     "  on #ffffff
+1091:6 "12. "  #202122 on #ffffff
+1091:10 "[652]"  #3366cc on #ffffff
+1091:15 "^"  #3366cc on #ffffff bold
+1091:16 " Koch, C.L. (1850). "  #202122 on #ffffff
+1091:36 "[653]"  #3366cc on #ffffff
+1091:41 "Übersicht des Arachnidensystems,"  #3366cc on #ffffff italic
+1091:73 "        "  on #ffffff
 1092:1 "         "  on #ffffff
-1092:10 "[654]doi"  #3366cc on #ffffff
-1092:18 ":"  #202122 on #ffffff
-1092:19 "[655]10.5962/bhl.title.39561"  #3366cc on #ffffff
-1092:47 "."  #202122 on #ffffff
-1092:48 "                                 "  on #ffffff
-1093:1 "     "  on #ffffff
-1093:6 "13. "  #202122 on #ffffff
-1093:10 "[656]"  #3366cc on #ffffff
-1093:15 "^"  #3366cc on #ffffff bold
-1093:16 " Foelix, Rainer F. (1992). "  #202122 on #ffffff
-1093:43 "Biologie der Spinnen"  #202122 on #ffffff italic
-1093:63 " (in German)."  #202122 on #ffffff
-1093:76 "     "  on #ffffff
-1094:1 "         "  on #ffffff
-1094:10 "Stuttgart: Georg Thieme. p. 17. "  #202122 on #ffffff
-1094:42 "[657]ISBN"  #3366cc on #ffffff
-1094:51 " "  #202122 on #ffffff
-1094:52 "[658]3-13-575802-8"  #3366cc on #ffffff
-1094:70 "."  #202122 on #ffffff
-1094:71 "          "  on #ffffff
-1095:1 "     "  on #ffffff
-1095:6 "14. "  #202122 on #ffffff
-1095:10 "[659]"  #3366cc on #ffffff
-1095:15 "^"  #3366cc on #ffffff bold
-1095:16 " Schmerler, Johann Adam (1794). "  #202122 on #ffffff
-1095:48 "[660]"  #3366cc on #ffffff
-1095:53 "Lateinisch-deutsches und"  #3366cc on #ffffff italic
-1095:77 "    "  on #ffffff
-1096:1 "         "  on #ffffff
-1096:10 "deutsch lateinisches Wörterbuch 3. Aufl, Volume 2"  #3366cc on #ffffff italic
-1096:59 " (in German and"  #202122 on #ffffff
-1096:74 "       "  on #ffffff
+1092:10 "Heft 5"  #3366cc on #ffffff italic
+1092:16 " (in German). Nürnberg: J.L. Lotzbeck. p. 73."  #202122 on #ffffff
+1092:61 "                    "  on #ffffff
+1093:1 "         "  on #ffffff
+1093:10 "[654]doi"  #3366cc on #ffffff
+1093:18 ":"  #202122 on #ffffff
+1093:19 "[655]10.5962/bhl.title.39561"  #3366cc on #ffffff
+1093:47 "."  #202122 on #ffffff
+1093:48 "                                 "  on #ffffff
+1094:1 "     "  on #ffffff
+1094:6 "13. "  #202122 on #ffffff
+1094:10 "[656]"  #3366cc on #ffffff
+1094:15 "^"  #3366cc on #ffffff bold
+1094:16 " Foelix, Rainer F. (1992). "  #202122 on #ffffff
+1094:43 "Biologie der Spinnen"  #202122 on #ffffff italic
+1094:63 " (in German)."  #202122 on #ffffff
+1094:76 "     "  on #ffffff
+1095:1 "         "  on #ffffff
+1095:10 "Stuttgart: Georg Thieme. p. 17. "  #202122 on #ffffff
+1095:42 "[657]ISBN"  #3366cc on #ffffff
+1095:51 " "  #202122 on #ffffff
+1095:52 "[658]3-13-575802-8"  #3366cc on #ffffff
+1095:70 "."  #202122 on #ffffff
+1095:71 "          "  on #ffffff
+1096:1 "     "  on #ffffff
+1096:6 "14. "  #202122 on #ffffff
+1096:10 "[659]"  #3366cc on #ffffff
+1096:15 "^"  #3366cc on #ffffff bold
+1096:16 " Schmerler, Johann Adam (1794). "  #202122 on #ffffff
+1096:48 "[660]"  #3366cc on #ffffff
+1096:53 "Lateinisch-deutsches und"  #3366cc on #ffffff italic
+1096:77 "    "  on #ffffff
 1097:1 "         "  on #ffffff
-1097:10 "Latin). Erlangen: J.J. Palm. p. 2402. "  #202122 on #ffffff
-1097:48 "[661]OCLC"  #3366cc on #ffffff
-1097:57 " "  #202122 on #ffffff
-1097:58 "[662]669374426"  #3366cc on #ffffff
-1097:72 "."  #202122 on #ffffff
-1097:73 "        "  on #ffffff
+1097:10 "deutsch lateinisches Wörterbuch 3. Aufl, Volume 2"  #3366cc on #ffffff italic
+1097:59 " (in German and"  #202122 on #ffffff
+1097:74 "       "  on #ffffff
 1098:1 "         "  on #ffffff
-1098:10 "Retrieved 10 October 2019."  #202122 on #ffffff
-1098:36 "                                             "  on #ffffff
-1099:1 "     "  on #ffffff
-1099:6 "15. "  #202122 on #ffffff
-1099:10 "[663]"  #3366cc on #ffffff
-1099:15 "^"  #3366cc on #ffffff bold
-1099:16 " Pocock, R.I. (1901). "  #202122 on #ffffff
-1099:38 "[664]\"Some new and old genera of"  #3366cc on #ffffff
-1099:70 "           "  on #ffffff
-1100:1 "         "  on #ffffff
-1100:10 "S.-American Avicularidae\""  #3366cc on #ffffff
-1100:35 ". "  #202122 on #ffffff
-1100:37 "Annals and Magazine of Natural History"  #202122 on #ffffff italic
-1100:75 "."  #202122 on #ffffff
-1100:76 "     "  on #ffffff
+1098:10 "Latin). Erlangen: J.J. Palm. p. 2402. "  #202122 on #ffffff
+1098:48 "[661]OCLC"  #3366cc on #ffffff
+1098:57 " "  #202122 on #ffffff
+1098:58 "[662]669374426"  #3366cc on #ffffff
+1098:72 "."  #202122 on #ffffff
+1098:73 "        "  on #ffffff
+1099:1 "         "  on #ffffff
+1099:10 "Retrieved 10 October 2019."  #202122 on #ffffff
+1099:36 "                                             "  on #ffffff
+1100:1 "     "  on #ffffff
+1100:6 "15. "  #202122 on #ffffff
+1100:10 "[663]"  #3366cc on #ffffff
+1100:15 "^"  #3366cc on #ffffff bold
+1100:16 " Pocock, R.I. (1901). "  #202122 on #ffffff
+1100:38 "[664]\"Some new and old genera of"  #3366cc on #ffffff
+1100:70 "           "  on #ffffff
 1101:1 "         "  on #ffffff
-1101:10 "7th Series. "  #202122 on #ffffff
-1101:22 "8"  #202122 on #ffffff bold
-1101:23 " (48): 540–555."  #202122 on #ffffff
-1101:38 "                                           "  on #ffffff
+1101:10 "S.-American Avicularidae\""  #3366cc on #ffffff
+1101:35 ". "  #202122 on #ffffff
+1101:37 "Annals and Magazine of Natural History"  #202122 on #ffffff italic
+1101:75 "."  #202122 on #ffffff
+1101:76 "     "  on #ffffff
 1102:1 "         "  on #ffffff
-1102:10 "[665]doi"  #3366cc on #ffffff
-1102:18 ":"  #202122 on #ffffff
-1102:19 "[666]10.1080/03745480109443359"  #3366cc on #ffffff
-1102:49 "."  #202122 on #ffffff
-1102:50 "                               "  on #ffffff
-1103:1 "     "  on #ffffff
-1103:6 "16. "  #202122 on #ffffff
-1103:10 "[667]"  #3366cc on #ffffff
-1103:15 "^"  #3366cc on #ffffff bold
-1103:16 " Kovařík, F (2001), "  #202122 on #ffffff
-1103:36 "Chov sklípkanů"  #202122 on #ffffff italic
-1103:50 " (Keeping Tarantulas);"  #202122 on #ffffff
-1103:72 "         "  on #ffffff
-1104:1 "         "  on #ffffff
-1104:10 "Madagaskar, "  #202122 on #ffffff
-1104:22 "[668]Jihlava"  #3366cc on #ffffff
-1104:34 ", p. 23"  #202122 on #ffffff
-1104:41 "                                        "  on #ffffff
-1105:1 "     "  on #ffffff
-1105:6 "17. "  #202122 on #ffffff
-1105:10 "[669]"  #3366cc on #ffffff
-1105:15 "^"  #3366cc on #ffffff bold
-1105:16 " Piper, R (2007) "  #202122 on #ffffff
-1105:33 "Extraordinary Animals: An Encyclopedia of"  #202122 on #ffffff italic
-1105:74 "       "  on #ffffff
-1106:1 "         "  on #ffffff
-1106:10 "Curious and Unusual Animals"  #202122 on #ffffff italic
-1106:37 ", "  #202122 on #ffffff
-1106:39 "[670]Greenwood Press"  #3366cc on #ffffff
-1106:59 ","  #202122 on #ffffff
-1106:60 "                     "  on #ffffff
+1102:10 "7th Series. "  #202122 on #ffffff
+1102:22 "8"  #202122 on #ffffff bold
+1102:23 " (48): 540–555."  #202122 on #ffffff
+1102:38 "                                           "  on #ffffff
+1103:1 "         "  on #ffffff
+1103:10 "[665]doi"  #3366cc on #ffffff
+1103:18 ":"  #202122 on #ffffff
+1103:19 "[666]10.1080/03745480109443359"  #3366cc on #ffffff
+1103:49 "."  #202122 on #ffffff
+1103:50 "                               "  on #ffffff
+1104:1 "     "  on #ffffff
+1104:6 "16. "  #202122 on #ffffff
+1104:10 "[667]"  #3366cc on #ffffff
+1104:15 "^"  #3366cc on #ffffff bold
+1104:16 " Kovařík, F (2001), "  #202122 on #ffffff
+1104:36 "Chov sklípkanů"  #202122 on #ffffff italic
+1104:50 " (Keeping Tarantulas);"  #202122 on #ffffff
+1104:72 "         "  on #ffffff
+1105:1 "         "  on #ffffff
+1105:10 "Madagaskar, "  #202122 on #ffffff
+1105:22 "[668]Jihlava"  #3366cc on #ffffff
+1105:34 ", p. 23"  #202122 on #ffffff
+1105:41 "                                        "  on #ffffff
+1106:1 "     "  on #ffffff
+1106:6 "17. "  #202122 on #ffffff
+1106:10 "[669]"  #3366cc on #ffffff
+1106:15 "^"  #3366cc on #ffffff bold
+1106:16 " Piper, R (2007) "  #202122 on #ffffff
+1106:33 "Extraordinary Animals: An Encyclopedia of"  #202122 on #ffffff italic
+1106:74 "       "  on #ffffff
 1107:1 "         "  on #ffffff
-1107:10 "[671]ISBN"  #3366cc on #ffffff
-1107:19 " "  #202122 on #ffffff
-1107:20 "[672]0313339228"  #3366cc on #ffffff
-1107:35 "."  #202122 on #ffffff
-1107:36 "                                             "  on #ffffff
-1108:1 "     "  on #ffffff
-1108:6 "18. "  #202122 on #ffffff
-1108:10 "[673]"  #3366cc on #ffffff
-1108:15 "^"  #3366cc on #ffffff bold
-1108:16 " "  #202122 on #ffffff
-1108:17 "[674]\"Wild or Giant Centipedes versus Other Predators\""  #3366cc on #ffffff
-1108:71 "."  #202122 on #ffffff
-1108:72 "         "  on #ffffff
-1109:1 "         "  on #ffffff
-1109:10 "howtogetridofhousecentipedes"  #202122 on #ffffff italic
-1109:38 ". "  #202122 on #ffffff
-1109:40 "[675]Archived"  #3366cc on #ffffff
-1109:53 " from the original on 4"  #202122 on #ffffff
-1109:76 "     "  on #ffffff
+1107:10 "Curious and Unusual Animals"  #202122 on #ffffff italic
+1107:37 ", "  #202122 on #ffffff
+1107:39 "[670]Greenwood Press"  #3366cc on #ffffff
+1107:59 ","  #202122 on #ffffff
+1107:60 "                     "  on #ffffff
+1108:1 "         "  on #ffffff
+1108:10 "[671]ISBN"  #3366cc on #ffffff
+1108:19 " "  #202122 on #ffffff
+1108:20 "[672]0313339228"  #3366cc on #ffffff
+1108:35 "."  #202122 on #ffffff
+1108:36 "                                             "  on #ffffff
+1109:1 "     "  on #ffffff
+1109:6 "18. "  #202122 on #ffffff
+1109:10 "[673]"  #3366cc on #ffffff
+1109:15 "^"  #3366cc on #ffffff bold
+1109:16 " "  #202122 on #ffffff
+1109:17 "[674]\"Wild or Giant Centipedes versus Other Predators\""  #3366cc on #ffffff
+1109:71 "."  #202122 on #ffffff
+1109:72 "         "  on #ffffff
 1110:1 "         "  on #ffffff
-1110:10 "March 2016. Retrieved 29 August 2015."  #202122 on #ffffff
-1110:47 "                                  "  on #ffffff
-1111:1 "     "  on #ffffff
-1111:6 "19. "  #202122 on #ffffff
-1111:10 "[676]"  #3366cc on #ffffff
-1111:15 "^"  #3366cc on #ffffff bold
-1111:16 " Murton, Willow. "  #202122 on #ffffff
-1111:33 "[677]\"Tarantula kebab anyone?\""  #3366cc on #ffffff
-1111:63 ". "  #202122 on #ffffff
-1111:65 "BBC Food"  #202122 on #ffffff italic
-1111:73 "        "  on #ffffff
-1112:1 "         "  on #ffffff
-1112:10 "Blog, with video from "  #202122 on #ffffff italic
-1112:32 "[678]Human Planet"  #3366cc on #ffffff italic
-1112:49 ". BBC. "  #202122 on #ffffff
-1112:56 "[679]Archived"  #3366cc on #ffffff
-1112:69 " from"  #202122 on #ffffff
-1112:74 "       "  on #ffffff
+1110:10 "howtogetridofhousecentipedes"  #202122 on #ffffff italic
+1110:38 ". "  #202122 on #ffffff
+1110:40 "[675]Archived"  #3366cc on #ffffff
+1110:53 " from the original on 4"  #202122 on #ffffff
+1110:76 "     "  on #ffffff
+1111:1 "         "  on #ffffff
+1111:10 "March 2016. Retrieved 29 August 2015."  #202122 on #ffffff
+1111:47 "                                  "  on #ffffff
+1112:1 "     "  on #ffffff
+1112:6 "19. "  #202122 on #ffffff
+1112:10 "[676]"  #3366cc on #ffffff
+1112:15 "^"  #3366cc on #ffffff bold
+1112:16 " Murton, Willow. "  #202122 on #ffffff
+1112:33 "[677]\"Tarantula kebab anyone?\""  #3366cc on #ffffff
+1112:63 ". "  #202122 on #ffffff
+1112:65 "BBC Food"  #202122 on #ffffff italic
+1112:73 "        "  on #ffffff
 1113:1 "         "  on #ffffff
-1113:10 "the original on 6 December 2011. Retrieved 7 December 2011."  #202122 on #ffffff
-1113:69 "            "  on #ffffff
-1114:1 "                                                                                "  on #ffffff
-1115:1 "     "  on #ffffff
-1115:6 "20. "  #202122 on #ffffff
-1115:10 "[680]"  #3366cc on #ffffff
-1115:15 "^"  #3366cc on #ffffff bold
-1115:16 " Cooke, J.A.L.; Roth, V.D.; Miller, F.H. (1972). \"The"  #202122 on #ffffff
-1115:69 "            "  on #ffffff
-1116:1 "         "  on #ffffff
-1116:10 "urticating hairs of theraphosid spiders\". "  #202122 on #ffffff
-1116:52 "American Museum"  #202122 on #ffffff italic
-1116:67 "              "  on #ffffff
+1113:10 "Blog, with video from "  #202122 on #ffffff italic
+1113:32 "[678]Human Planet"  #3366cc on #ffffff italic
+1113:49 ". BBC. "  #202122 on #ffffff
+1113:56 "[679]Archived"  #3366cc on #ffffff
+1113:69 " from"  #202122 on #ffffff
+1113:74 "       "  on #ffffff
+1114:1 "         "  on #ffffff
+1114:10 "the original on 6 December 2011. Retrieved 7 December 2011."  #202122 on #ffffff
+1114:69 "            "  on #ffffff
+1115:1 "                                                                                "  on #ffffff
+1116:1 "     "  on #ffffff
+1116:6 "20. "  #202122 on #ffffff
+1116:10 "[680]"  #3366cc on #ffffff
+1116:15 "^"  #3366cc on #ffffff bold
+1116:16 " Cooke, J.A.L.; Roth, V.D.; Miller, F.H. (1972). \"The"  #202122 on #ffffff
+1116:69 "            "  on #ffffff
 1117:1 "         "  on #ffffff
-1117:10 "Novitates"  #202122 on #ffffff italic
-1117:19 ": 2498. "  #202122 on #ffffff
-1117:27 "[681]hdl"  #3366cc on #ffffff
-1117:35 ":"  #202122 on #ffffff
-1117:36 "[682]2246/2705"  #3366cc on #ffffff
-1117:50 "."  #202122 on #ffffff
-1117:51 "                              "  on #ffffff
-1118:1 "     "  on #ffffff
-1118:6 "21. "  #202122 on #ffffff
-1118:10 "[683]"  #3366cc on #ffffff
-1118:15 "^"  #3366cc on #ffffff bold
-1118:16 " Klátil, Lubomír (1998). "  #202122 on #ffffff
-1118:41 "[684]"  #3366cc on #ffffff
-1118:46 "Sklípkani: krasavci s"  #3366cc on #ffffff italic
-1118:67 "              "  on #ffffff
-1119:1 "         "  on #ffffff
-1119:10 "chlupatýma nohama"  #3366cc on #ffffff italic
-1119:27 ". Nakl. Kabourek Zlín. p. 40."  #202122 on #ffffff
-1119:56 "                         "  on #ffffff
+1117:10 "urticating hairs of theraphosid spiders\". "  #202122 on #ffffff
+1117:52 "American Museum"  #202122 on #ffffff italic
+1117:67 "              "  on #ffffff
+1118:1 "         "  on #ffffff
+1118:10 "Novitates"  #202122 on #ffffff italic
+1118:19 ": 2498. "  #202122 on #ffffff
+1118:27 "[681]hdl"  #3366cc on #ffffff
+1118:35 ":"  #202122 on #ffffff
+1118:36 "[682]2246/2705"  #3366cc on #ffffff
+1118:50 "."  #202122 on #ffffff
+1118:51 "                              "  on #ffffff
+1119:1 "     "  on #ffffff
+1119:6 "21. "  #202122 on #ffffff
+1119:10 "[683]"  #3366cc on #ffffff
+1119:15 "^"  #3366cc on #ffffff bold
+1119:16 " Klátil, Lubomír (1998). "  #202122 on #ffffff
+1119:41 "[684]"  #3366cc on #ffffff
+1119:46 "Sklípkani: krasavci s"  #3366cc on #ffffff italic
+1119:67 "              "  on #ffffff
 1120:1 "         "  on #ffffff
-1120:10 "[685]ISBN"  #3366cc on #ffffff
-1120:19 " "  #202122 on #ffffff
-1120:20 "[686]978-80-901466-5-5"  #3366cc on #ffffff
-1120:42 ". "  #202122 on #ffffff
-1120:44 "[687]Archived"  #3366cc on #ffffff
-1120:57 " from the original"  #202122 on #ffffff
-1120:75 "      "  on #ffffff
+1120:10 "chlupatýma nohama"  #3366cc on #ffffff italic
+1120:27 ". Nakl. Kabourek Zlín. p. 40."  #202122 on #ffffff
+1120:56 "                         "  on #ffffff
 1121:1 "         "  on #ffffff
-1121:10 "on 31 December 2013."  #202122 on #ffffff
-1121:30 "                                                   "  on #ffffff
-1122:1 "     "  on #ffffff
-1122:6 "22. "  #202122 on #ffffff
-1122:10 "[688]"  #3366cc on #ffffff
-1122:15 "^"  #3366cc on #ffffff bold
-1122:16 " "  #202122 on #ffffff
-1122:17 "[689]Tarantula shoots sharp bristles into owner's"  #3366cc on #ffffff
-1122:66 "               "  on #ffffff
-1123:1 "         "  on #ffffff
-1123:10 "eye"  #3366cc on #ffffff
-1123:13 "["  #202122 on #ffffff
-1123:14 "[690]dead link"  #3366cc on #ffffff italic
-1123:28 "] NBC News/LiveScience"  #202122 on #ffffff
-1123:50 "                               "  on #ffffff
-1124:1 "     "  on #ffffff
-1124:6 "23. "  #202122 on #ffffff
-1124:10 "[691]"  #3366cc on #ffffff
-1124:15 "^"  #3366cc on #ffffff bold
-1124:16 " "  #202122 on #ffffff
-1124:17 "[692]Huntsman Spiders"  #3366cc on #ffffff
-1124:38 " "  #202122 on #ffffff
-1124:39 "[693]Archived"  #3366cc on #ffffff
-1124:52 " 12 July 2009 at the"  #202122 on #ffffff
-1124:72 "         "  on #ffffff
-1125:1 "         "  on #ffffff
-1125:10 "[694]Wayback Machine"  #3366cc on #ffffff
-1125:30 " at The Australian Wonder Book of Knowledge"  #202122 on #ffffff
-1125:73 "        "  on #ffffff
-1126:1 "     "  on #ffffff
-1126:6 "24. "  #202122 on #ffffff
-1126:10 "[695]"  #3366cc on #ffffff
-1126:15 "^"  #3366cc on #ffffff bold
-1126:16 " "  #202122 on #ffffff
-1126:17 "[696]Bertani, R."  #3366cc on #ffffff
-1126:33 "; Fukushima, C.S.; Júnior, P.I.S. (2008)."  #202122 on #ffffff
-1126:74 "       "  on #ffffff
-1127:1 "         "  on #ffffff
-1127:10 "[697]\"Mating behavior of Sickius longibulbi (Araneae,"  #3366cc on #ffffff
-1127:63 "                  "  on #ffffff
+1121:10 "[685]ISBN"  #3366cc on #ffffff
+1121:19 " "  #202122 on #ffffff
+1121:20 "[686]978-80-901466-5-5"  #3366cc on #ffffff
+1121:42 ". "  #202122 on #ffffff
+1121:44 "[687]Archived"  #3366cc on #ffffff
+1121:57 " from the original"  #202122 on #ffffff
+1121:75 "      "  on #ffffff
+1122:1 "         "  on #ffffff
+1122:10 "on 31 December 2013."  #202122 on #ffffff
+1122:30 "                                                   "  on #ffffff
+1123:1 "     "  on #ffffff
+1123:6 "22. "  #202122 on #ffffff
+1123:10 "[688]"  #3366cc on #ffffff
+1123:15 "^"  #3366cc on #ffffff bold
+1123:16 " "  #202122 on #ffffff
+1123:17 "[689]Tarantula shoots sharp bristles into owner's"  #3366cc on #ffffff
+1123:66 "               "  on #ffffff
+1124:1 "         "  on #ffffff
+1124:10 "eye"  #3366cc on #ffffff
+1124:13 "["  #202122 on #ffffff
+1124:14 "[690]dead link"  #3366cc on #ffffff italic
+1124:28 "] NBC News/LiveScience"  #202122 on #ffffff
+1124:50 "                               "  on #ffffff
+1125:1 "     "  on #ffffff
+1125:6 "23. "  #202122 on #ffffff
+1125:10 "[691]"  #3366cc on #ffffff
+1125:15 "^"  #3366cc on #ffffff bold
+1125:16 " "  #202122 on #ffffff
+1125:17 "[692]Huntsman Spiders"  #3366cc on #ffffff
+1125:38 " "  #202122 on #ffffff
+1125:39 "[693]Archived"  #3366cc on #ffffff
+1125:52 " 12 July 2009 at the"  #202122 on #ffffff
+1125:72 "         "  on #ffffff
+1126:1 "         "  on #ffffff
+1126:10 "[694]Wayback Machine"  #3366cc on #ffffff
+1126:30 " at The Australian Wonder Book of Knowledge"  #202122 on #ffffff
+1126:73 "        "  on #ffffff
+1127:1 "     "  on #ffffff
+1127:6 "24. "  #202122 on #ffffff
+1127:10 "[695]"  #3366cc on #ffffff
+1127:15 "^"  #3366cc on #ffffff bold
+1127:16 " "  #202122 on #ffffff
+1127:17 "[696]Bertani, R."  #3366cc on #ffffff
+1127:33 "; Fukushima, C.S.; Júnior, P.I.S. (2008)."  #202122 on #ffffff
+1127:74 "       "  on #ffffff
 1128:1 "         "  on #ffffff
-1128:10 "Theraphosidae, Ischnocolinae), a spider that lacks spermathecae\""  #3366cc on #ffffff
-1128:74 "       "  on #ffffff
+1128:10 "[697]\"Mating behavior of Sickius longibulbi (Araneae,"  #3366cc on #ffffff
+1128:63 "                  "  on #ffffff
 1129:1 "         "  on #ffffff
-1129:10 "(PDF). "  #202122 on #ffffff
-1129:17 "The Journal of Arachnology"  #202122 on #ffffff italic
-1129:43 ". "  #202122 on #ffffff
-1129:45 "36"  #202122 on #ffffff bold
-1129:47 " (2): 331–335."  #202122 on #ffffff
-1129:61 "                    "  on #ffffff
+1129:10 "Theraphosidae, Ischnocolinae), a spider that lacks spermathecae\""  #3366cc on #ffffff
+1129:74 "       "  on #ffffff
 1130:1 "         "  on #ffffff
-1130:10 "[698]doi"  #3366cc on #ffffff
-1130:18 ":"  #202122 on #ffffff
-1130:19 "[699]10.1636/CSt07-100.1"  #3366cc on #ffffff
+1130:10 "(PDF). "  #202122 on #ffffff
+1130:17 "The Journal of Arachnology"  #202122 on #ffffff italic
 1130:43 ". "  #202122 on #ffffff
-1130:45 "[700]S2CID"  #3366cc on #ffffff
-1130:55 " "  #202122 on #ffffff
-1130:56 "[701]55978068"  #3366cc on #ffffff
-1130:69 "."  #202122 on #ffffff
-1130:70 "           "  on #ffffff
-1131:1 "     "  on #ffffff
-1131:6 "25. "  #202122 on #ffffff
-1131:10 "[702]"  #3366cc on #ffffff
-1131:15 "^"  #3366cc on #ffffff bold
-1131:16 " Gallon, R. C. (2003). "  #202122 on #ffffff
-1131:39 "[703]\"A new African arboreal genus and"  #3366cc on #ffffff
-1131:77 "    "  on #ffffff
-1132:1 "         "  on #ffffff
-1132:10 "species of theraphosid spider (Araneae, Theraphosidae,"  #3366cc on #ffffff
-1132:64 "                 "  on #ffffff
+1130:45 "36"  #202122 on #ffffff bold
+1130:47 " (2): 331–335."  #202122 on #ffffff
+1130:61 "                    "  on #ffffff
+1131:1 "         "  on #ffffff
+1131:10 "[698]doi"  #3366cc on #ffffff
+1131:18 ":"  #202122 on #ffffff
+1131:19 "[699]10.1636/CSt07-100.1"  #3366cc on #ffffff
+1131:43 ". "  #202122 on #ffffff
+1131:45 "[700]S2CID"  #3366cc on #ffffff
+1131:55 " "  #202122 on #ffffff
+1131:56 "[701]55978068"  #3366cc on #ffffff
+1131:69 "."  #202122 on #ffffff
+1131:70 "           "  on #ffffff
+1132:1 "     "  on #ffffff
+1132:6 "25. "  #202122 on #ffffff
+1132:10 "[702]"  #3366cc on #ffffff
+1132:15 "^"  #3366cc on #ffffff bold
+1132:16 " Gallon, R. C. (2003). "  #202122 on #ffffff
+1132:39 "[703]\"A new African arboreal genus and"  #3366cc on #ffffff
+1132:77 "    "  on #ffffff
 1133:1 "         "  on #ffffff
-1133:10 "Stromatopelminae) which lacks spermathecae\""  #3366cc on #ffffff
-1133:53 " (PDF). "  #202122 on #ffffff
-1133:61 "Bulletin of the"  #202122 on #ffffff italic
-1133:76 "     "  on #ffffff
+1133:10 "species of theraphosid spider (Araneae, Theraphosidae,"  #3366cc on #ffffff
+1133:64 "                 "  on #ffffff
 1134:1 "         "  on #ffffff
-1134:10 "British Arachnological Society"  #202122 on #ffffff italic
-1134:40 ". "  #202122 on #ffffff
-1134:42 "12"  #202122 on #ffffff bold
-1134:44 " (9): 405–411."  #202122 on #ffffff
-1134:58 "                       "  on #ffffff
-1135:1 "     "  on #ffffff
-1135:6 "26. ^ "  #202122 on #ffffff
-1135:12 "[704] [705]"  #3366cc on #ffffff
-1135:23 " Schultz, Stanley A.; Schultz, Marguerite J. (1998)."  #202122 on #ffffff
-1135:75 "      "  on #ffffff
-1136:1 "         "  on #ffffff
-1136:10 "The Tarantula Keeper's Guide"  #202122 on #ffffff italic
-1136:38 ". Barron's Educational Series. p. 75."  #202122 on #ffffff
+1134:10 "Stromatopelminae) which lacks spermathecae\""  #3366cc on #ffffff
+1134:53 " (PDF). "  #202122 on #ffffff
+1134:61 "Bulletin of the"  #202122 on #ffffff italic
+1134:76 "     "  on #ffffff
+1135:1 "         "  on #ffffff
+1135:10 "British Arachnological Society"  #202122 on #ffffff italic
+1135:40 ". "  #202122 on #ffffff
+1135:42 "12"  #202122 on #ffffff bold
+1135:44 " (9): 405–411."  #202122 on #ffffff
+1135:58 "                       "  on #ffffff
+1136:1 "     "  on #ffffff
+1136:6 "26. ^ "  #202122 on #ffffff
+1136:12 "[704] [705]"  #3366cc on #ffffff
+1136:23 " Schultz, Stanley A.; Schultz, Marguerite J. (1998)."  #202122 on #ffffff
 1136:75 "      "  on #ffffff
 1137:1 "         "  on #ffffff
-1137:10 "[706]ISBN"  #3366cc on #ffffff
-1137:19 " "  #202122 on #ffffff
-1137:20 "[707]0-7641-0076-9"  #3366cc on #ffffff
-1137:38 "."  #202122 on #ffffff
-1137:39 "                                          "  on #ffffff
-1138:1 "     "  on #ffffff
-1138:6 "27. "  #202122 on #ffffff
-1138:10 "[708]"  #3366cc on #ffffff
-1138:15 "^"  #3366cc on #ffffff bold
-1138:16 " Animal-World. "  #202122 on #ffffff
-1138:31 "[709]\"Rose-haired Tarantula\""  #3366cc on #ffffff
-1138:59 ". "  #202122 on #ffffff
-1138:61 "Animal World"  #202122 on #ffffff italic
-1138:73 "."  #202122 on #ffffff
-1138:74 "       "  on #ffffff
-1139:1 "         "  on #ffffff
-1139:10 "Archived from "  #202122 on #ffffff
-1139:24 "[710]the original"  #3366cc on #ffffff
-1139:41 " on 11 January 2017. Retrieved 13"  #202122 on #ffffff
+1137:10 "The Tarantula Keeper's Guide"  #202122 on #ffffff italic
+1137:38 ". Barron's Educational Series. p. 75."  #202122 on #ffffff
+1137:75 "      "  on #ffffff
+1138:1 "         "  on #ffffff
+1138:10 "[706]ISBN"  #3366cc on #ffffff
+1138:19 " "  #202122 on #ffffff
+1138:20 "[707]0-7641-0076-9"  #3366cc on #ffffff
+1138:38 "."  #202122 on #ffffff
+1138:39 "                                          "  on #ffffff
+1139:1 "     "  on #ffffff
+1139:6 "27. "  #202122 on #ffffff
+1139:10 "[708]"  #3366cc on #ffffff
+1139:15 "^"  #3366cc on #ffffff bold
+1139:16 " Animal-World. "  #202122 on #ffffff
+1139:31 "[709]\"Rose-haired Tarantula\""  #3366cc on #ffffff
+1139:59 ". "  #202122 on #ffffff
+1139:61 "Animal World"  #202122 on #ffffff italic
+1139:73 "."  #202122 on #ffffff
 1139:74 "       "  on #ffffff
 1140:1 "         "  on #ffffff
-1140:10 "February 2017."  #202122 on #ffffff
-1140:24 "                                                         "  on #ffffff
-1141:1 "     "  on #ffffff
-1141:6 "28. "  #202122 on #ffffff
-1141:10 "[711]"  #3366cc on #ffffff
-1141:15 "^"  #3366cc on #ffffff bold
-1141:16 " Ferretti, Nelson; Pérez-Miles, Fernando; González, Alda (13"  #202122 on #ffffff
-1141:76 "     "  on #ffffff
-1142:1 "         "  on #ffffff
-1142:10 "May 2014). \"Historical relationships among Argentinean"  #202122 on #ffffff
-1142:64 "                 "  on #ffffff
+1140:10 "Archived from "  #202122 on #ffffff
+1140:24 "[710]the original"  #3366cc on #ffffff
+1140:41 " on 11 January 2017. Retrieved 13"  #202122 on #ffffff
+1140:74 "       "  on #ffffff
+1141:1 "         "  on #ffffff
+1141:10 "February 2017."  #202122 on #ffffff
+1141:24 "                                                         "  on #ffffff
+1142:1 "     "  on #ffffff
+1142:6 "28. "  #202122 on #ffffff
+1142:10 "[711]"  #3366cc on #ffffff
+1142:15 "^"  #3366cc on #ffffff bold
+1142:16 " Ferretti, Nelson; Pérez-Miles, Fernando; González, Alda (13"  #202122 on #ffffff
+1142:76 "     "  on #ffffff
 1143:1 "         "  on #ffffff
-1143:10 "biogeographic provinces based on mygalomorph spider distribution"  #202122 on #ffffff
-1143:74 "       "  on #ffffff
+1143:10 "May 2014). \"Historical relationships among Argentinean"  #202122 on #ffffff
+1143:64 "                 "  on #ffffff
 1144:1 "         "  on #ffffff
-1144:10 "data (Araneae: Mygalomorphae)\". "  #202122 on #ffffff
-1144:42 "Studies on Neotropical Fauna and"  #202122 on #ffffff italic
+1144:10 "biogeographic provinces based on mygalomorph spider distribution"  #202122 on #ffffff
 1144:74 "       "  on #ffffff
 1145:1 "         "  on #ffffff
-1145:10 "Environment"  #202122 on #ffffff italic
-1145:21 ". "  #202122 on #ffffff
-1145:23 "49"  #202122 on #ffffff bold
-1145:25 " (1): 2. "  #202122 on #ffffff
-1145:34 "[712]Bibcode"  #3366cc on #ffffff
-1145:46 ":"  #202122 on #ffffff
-1145:47 "[713]2014SNFE...49....1F"  #3366cc on #ffffff
-1145:71 "."  #202122 on #ffffff
-1145:72 "         "  on #ffffff
+1145:10 "data (Araneae: Mygalomorphae)\". "  #202122 on #ffffff
+1145:42 "Studies on Neotropical Fauna and"  #202122 on #ffffff italic
+1145:74 "       "  on #ffffff
 1146:1 "         "  on #ffffff
-1146:10 "[714]doi"  #3366cc on #ffffff
-1146:18 ":"  #202122 on #ffffff
-1146:19 "[715]10.1080/01650521.2014.903616"  #3366cc on #ffffff
-1146:52 "."  #202122 on #ffffff
-1146:53 "                            "  on #ffffff
+1146:10 "Environment"  #202122 on #ffffff italic
+1146:21 ". "  #202122 on #ffffff
+1146:23 "49"  #202122 on #ffffff bold
+1146:25 " (1): 2. "  #202122 on #ffffff
+1146:34 "[712]Bibcode"  #3366cc on #ffffff
+1146:46 ":"  #202122 on #ffffff
+1146:47 "[713]2014SNFE...49....1F"  #3366cc on #ffffff
+1146:71 "."  #202122 on #ffffff
+1146:72 "         "  on #ffffff
 1147:1 "         "  on #ffffff
-1147:10 "[716]hdl"  #3366cc on #ffffff
+1147:10 "[714]doi"  #3366cc on #ffffff
 1147:18 ":"  #202122 on #ffffff
-1147:19 "[717]11336/33878"  #3366cc on #ffffff
-1147:35 ". "  #202122 on #ffffff
-1147:37 "[718]S2CID"  #3366cc on #ffffff
-1147:47 " "  #202122 on #ffffff
-1147:48 "[719]85259715"  #3366cc on #ffffff
-1147:61 ". “Mygalomorph"  #202122 on #ffffff
-1147:75 "      "  on #ffffff
+1147:19 "[715]10.1080/01650521.2014.903616"  #3366cc on #ffffff
+1147:52 "."  #202122 on #ffffff
+1147:53 "                            "  on #ffffff
 1148:1 "         "  on #ffffff
-1148:10 "spiders are well-suited models for biogeographical analysis... They"  #202122 on #ffffff
-1148:77 "    "  on #ffffff
+1148:10 "[716]hdl"  #3366cc on #ffffff
+1148:18 ":"  #202122 on #ffffff
+1148:19 "[717]11336/33878"  #3366cc on #ffffff
+1148:35 ". "  #202122 on #ffffff
+1148:37 "[718]S2CID"  #3366cc on #ffffff
+1148:47 " "  #202122 on #ffffff
+1148:48 "[719]85259715"  #3366cc on #ffffff
+1148:61 ". “Mygalomorph"  #202122 on #ffffff
+1148:75 "      "  on #ffffff
 1149:1 "         "  on #ffffff
-1149:10 "are long-lived and univoltine, and show high local endemicity.”"  #202122 on #ffffff
-1149:73 "        "  on #ffffff
-1150:1 "     "  on #ffffff
-1150:6 "29. "  #202122 on #ffffff
-1150:10 "[720]"  #3366cc on #ffffff
-1150:15 "^"  #3366cc on #ffffff bold
-1150:16 " Punzo, Fred (2007). "  #202122 on #ffffff
-1150:37 "Spiders: Biology, Ecology, Natural"  #202122 on #ffffff italic
-1150:71 "          "  on #ffffff
-1151:1 "         "  on #ffffff
-1151:10 "History, and Behaviour"  #202122 on #ffffff italic
-1151:32 ". Brill. p. 182."  #202122 on #ffffff
-1151:48 "                                 "  on #ffffff
+1149:10 "spiders are well-suited models for biogeographical analysis... They"  #202122 on #ffffff
+1149:77 "    "  on #ffffff
+1150:1 "         "  on #ffffff
+1150:10 "are long-lived and univoltine, and show high local endemicity.”"  #202122 on #ffffff
+1150:73 "        "  on #ffffff
+1151:1 "     "  on #ffffff
+1151:6 "29. "  #202122 on #ffffff
+1151:10 "[720]"  #3366cc on #ffffff
+1151:15 "^"  #3366cc on #ffffff bold
+1151:16 " Punzo, Fred (2007). "  #202122 on #ffffff
+1151:37 "Spiders: Biology, Ecology, Natural"  #202122 on #ffffff italic
+1151:71 "          "  on #ffffff
 1152:1 "         "  on #ffffff
-1152:10 "[721]ISBN"  #3366cc on #ffffff
-1152:19 " "  #202122 on #ffffff
-1152:20 "[722]978-90-04-15664-7"  #3366cc on #ffffff
-1152:42 "."  #202122 on #ffffff
-1152:43 "                                      "  on #ffffff
-1153:1 "                                                                                "  on #ffffff
-1154:1 "     "  on #ffffff
-1154:6 "30. "  #202122 on #ffffff
-1154:10 "[723]"  #3366cc on #ffffff
-1154:15 "^"  #3366cc on #ffffff bold
-1154:16 " Punzo, Fred (1999). \"Aspects of the natural history and"  #202122 on #ffffff
-1154:72 "         "  on #ffffff
-1155:1 "         "  on #ffffff
-1155:10 "behavioural ecology of the tarantula spider "  #202122 on #ffffff
-1155:54 "Aphonopelma hentzi"  #202122 on #ffffff italic
+1152:10 "History, and Behaviour"  #202122 on #ffffff italic
+1152:32 ". Brill. p. 182."  #202122 on #ffffff
+1152:48 "                                 "  on #ffffff
+1153:1 "         "  on #ffffff
+1153:10 "[721]ISBN"  #3366cc on #ffffff
+1153:19 " "  #202122 on #ffffff
+1153:20 "[722]978-90-04-15664-7"  #3366cc on #ffffff
+1153:42 "."  #202122 on #ffffff
+1153:43 "                                      "  on #ffffff
+1154:1 "                                                                                "  on #ffffff
+1155:1 "     "  on #ffffff
+1155:6 "30. "  #202122 on #ffffff
+1155:10 "[723]"  #3366cc on #ffffff
+1155:15 "^"  #3366cc on #ffffff bold
+1155:16 " Punzo, Fred (1999). \"Aspects of the natural history and"  #202122 on #ffffff
 1155:72 "         "  on #ffffff
 1156:1 "         "  on #ffffff
-1156:10 "(Girard, 1854) (Orthognatha, Theraphosidae)\". "  #202122 on #ffffff
-1156:56 "Bulletin of the"  #202122 on #ffffff italic
-1156:71 "          "  on #ffffff
+1156:10 "behavioural ecology of the tarantula spider "  #202122 on #ffffff
+1156:54 "Aphonopelma hentzi"  #202122 on #ffffff italic
+1156:72 "         "  on #ffffff
 1157:1 "         "  on #ffffff
-1157:10 "British Arachnological Society"  #202122 on #ffffff italic
-1157:40 ". "  #202122 on #ffffff
-1157:42 "11"  #202122 on #ffffff bold
-1157:44 " (4): 122."  #202122 on #ffffff
-1157:54 "                           "  on #ffffff
-1158:1 "     "  on #ffffff
-1158:6 "31. "  #202122 on #ffffff
-1158:10 "[724]"  #3366cc on #ffffff
-1158:15 "^"  #3366cc on #ffffff bold
-1158:16 " "  #202122 on #ffffff
-1158:17 "[725]\"Tarantula Facts\""  #3366cc on #ffffff
-1158:39 ". "  #202122 on #ffffff
-1158:41 "Live Science"  #202122 on #ffffff italic
-1158:53 ". "  #202122 on #ffffff
-1158:55 "[726]Archived"  #3366cc on #ffffff
-1158:68 " from the"  #202122 on #ffffff
-1158:77 "    "  on #ffffff
-1159:1 "         "  on #ffffff
-1159:10 "original on 13 February 2017. Retrieved 13 February 2017."  #202122 on #ffffff
-1159:67 "              "  on #ffffff
-1160:1 "     "  on #ffffff
-1160:6 "32. "  #202122 on #ffffff
-1160:10 "[727]"  #3366cc on #ffffff
-1160:15 "^"  #3366cc on #ffffff bold
-1160:16 " Thorell, T. (1869), \"On European spiders. Part I. Review of"  #202122 on #ffffff
-1160:76 "     "  on #ffffff
-1161:1 "         "  on #ffffff
-1161:10 "the European genera of spiders, preceded by some observations on"  #202122 on #ffffff
-1161:74 "       "  on #ffffff
+1157:10 "(Girard, 1854) (Orthognatha, Theraphosidae)\". "  #202122 on #ffffff
+1157:56 "Bulletin of the"  #202122 on #ffffff italic
+1157:71 "          "  on #ffffff
+1158:1 "         "  on #ffffff
+1158:10 "British Arachnological Society"  #202122 on #ffffff italic
+1158:40 ". "  #202122 on #ffffff
+1158:42 "11"  #202122 on #ffffff bold
+1158:44 " (4): 122."  #202122 on #ffffff
+1158:54 "                           "  on #ffffff
+1159:1 "     "  on #ffffff
+1159:6 "31. "  #202122 on #ffffff
+1159:10 "[724]"  #3366cc on #ffffff
+1159:15 "^"  #3366cc on #ffffff bold
+1159:16 " "  #202122 on #ffffff
+1159:17 "[725]\"Tarantula Facts\""  #3366cc on #ffffff
+1159:39 ". "  #202122 on #ffffff
+1159:41 "Live Science"  #202122 on #ffffff italic
+1159:53 ". "  #202122 on #ffffff
+1159:55 "[726]Archived"  #3366cc on #ffffff
+1159:68 " from the"  #202122 on #ffffff
+1159:77 "    "  on #ffffff
+1160:1 "         "  on #ffffff
+1160:10 "original on 13 February 2017. Retrieved 13 February 2017."  #202122 on #ffffff
+1160:67 "              "  on #ffffff
+1161:1 "     "  on #ffffff
+1161:6 "32. "  #202122 on #ffffff
+1161:10 "[727]"  #3366cc on #ffffff
+1161:15 "^"  #3366cc on #ffffff bold
+1161:16 " Thorell, T. (1869), \"On European spiders. Part I. Review of"  #202122 on #ffffff
+1161:76 "     "  on #ffffff
 1162:1 "         "  on #ffffff
-1162:10 "zoological nomenclature\", "  #202122 on #ffffff
-1162:36 "Nova Acta Regiae Societatis Scientiarum"  #202122 on #ffffff italic
-1162:75 "      "  on #ffffff
+1162:10 "the European genera of spiders, preceded by some observations on"  #202122 on #ffffff
+1162:74 "       "  on #ffffff
 1163:1 "         "  on #ffffff
-1163:10 "Upsaliensis"  #202122 on #ffffff italic
-1163:21 ", Series 3, "  #202122 on #ffffff
-1163:33 "7"  #202122 on #ffffff bold
-1163:34 ": 1–108"  #202122 on #ffffff
-1163:41 "                                        "  on #ffffff
-1164:1 "     "  on #ffffff
-1164:6 "33. "  #202122 on #ffffff
-1164:10 "[728]"  #3366cc on #ffffff
-1164:15 "^"  #3366cc on #ffffff bold
-1164:16 " Thorell, T. (1870), \"On European spiders\", "  #202122 on #ffffff
-1164:60 "Nova Acta Regiae"  #202122 on #ffffff italic
-1164:76 "     "  on #ffffff
-1165:1 "         "  on #ffffff
-1165:10 "Societatis Scientiarum Upsaliensis"  #202122 on #ffffff italic
-1165:44 ", Series 3, "  #202122 on #ffffff
-1165:56 "7"  #202122 on #ffffff bold
-1165:57 ": 109–242"  #202122 on #ffffff
-1165:66 "               "  on #ffffff
-1166:1 "     "  on #ffffff
-1166:6 "34. ^ "  #202122 on #ffffff
-1166:12 "[729] [730] [731]"  #3366cc on #ffffff
-1166:29 " Foley, Saoirse; Lüddecke, Tim; Cheng,"  #202122 on #ffffff
-1166:67 "              "  on #ffffff
-1167:1 "         "  on #ffffff
-1167:10 "Dong-Qiang; Krehenwinkel, Henrik; Künzel, Sven; Longhorn, Stuart"  #202122 on #ffffff
-1167:74 "       "  on #ffffff
+1163:10 "zoological nomenclature\", "  #202122 on #ffffff
+1163:36 "Nova Acta Regiae Societatis Scientiarum"  #202122 on #ffffff italic
+1163:75 "      "  on #ffffff
+1164:1 "         "  on #ffffff
+1164:10 "Upsaliensis"  #202122 on #ffffff italic
+1164:21 ", Series 3, "  #202122 on #ffffff
+1164:33 "7"  #202122 on #ffffff bold
+1164:34 ": 1–108"  #202122 on #ffffff
+1164:41 "                                        "  on #ffffff
+1165:1 "     "  on #ffffff
+1165:6 "33. "  #202122 on #ffffff
+1165:10 "[728]"  #3366cc on #ffffff
+1165:15 "^"  #3366cc on #ffffff bold
+1165:16 " Thorell, T. (1870), \"On European spiders\", "  #202122 on #ffffff
+1165:60 "Nova Acta Regiae"  #202122 on #ffffff italic
+1165:76 "     "  on #ffffff
+1166:1 "         "  on #ffffff
+1166:10 "Societatis Scientiarum Upsaliensis"  #202122 on #ffffff italic
+1166:44 ", Series 3, "  #202122 on #ffffff
+1166:56 "7"  #202122 on #ffffff bold
+1166:57 ": 109–242"  #202122 on #ffffff
+1166:66 "               "  on #ffffff
+1167:1 "     "  on #ffffff
+1167:6 "34. ^ "  #202122 on #ffffff
+1167:12 "[729] [730] [731]"  #3366cc on #ffffff
+1167:29 " Foley, Saoirse; Lüddecke, Tim; Cheng,"  #202122 on #ffffff
+1167:67 "              "  on #ffffff
 1168:1 "         "  on #ffffff
-1168:10 "J.; Wendt, Ingo; von Wirth, Volker; Tänzler, Rene; Vences, Miguel &"  #202122 on #ffffff
-1168:77 "    "  on #ffffff
+1168:10 "Dong-Qiang; Krehenwinkel, Henrik; Künzel, Sven; Longhorn, Stuart"  #202122 on #ffffff
+1168:74 "       "  on #ffffff
 1169:1 "         "  on #ffffff
-1169:10 "Piel, William H. (2019). \"Tarantula phylogenomics: A robust"  #202122 on #ffffff
-1169:69 "            "  on #ffffff
+1169:10 "J.; Wendt, Ingo; von Wirth, Volker; Tänzler, Rene; Vences, Miguel &"  #202122 on #ffffff
+1169:77 "    "  on #ffffff
 1170:1 "         "  on #ffffff
-1170:10 "phylogeny of deep theraphosid clades inferred from transcriptome"  #202122 on #ffffff
-1170:74 "       "  on #ffffff
+1170:10 "Piel, William H. (2019). \"Tarantula phylogenomics: A robust"  #202122 on #ffffff
+1170:69 "            "  on #ffffff
 1171:1 "         "  on #ffffff
-1171:10 "data sheds light on the prickly issue of urticating setae"  #202122 on #ffffff
-1171:67 "              "  on #ffffff
+1171:10 "phylogeny of deep theraphosid clades inferred from transcriptome"  #202122 on #ffffff
+1171:74 "       "  on #ffffff
 1172:1 "         "  on #ffffff
-1172:10 "evolution\". "  #202122 on #ffffff
-1172:22 "Molecular Phylogenetics and Evolution"  #202122 on #ffffff italic
-1172:59 ". "  #202122 on #ffffff
-1172:61 "140"  #202122 on #ffffff bold
-1172:64 " 106573."  #202122 on #ffffff
-1172:72 "         "  on #ffffff
+1172:10 "data sheds light on the prickly issue of urticating setae"  #202122 on #ffffff
+1172:67 "              "  on #ffffff
 1173:1 "         "  on #ffffff
-1173:10 "[732]Bibcode"  #3366cc on #ffffff
-1173:22 ":"  #202122 on #ffffff
-1173:23 "[733]2019MolPE.14006573F"  #3366cc on #ffffff
-1173:47 "."  #202122 on #ffffff
-1173:48 "                                 "  on #ffffff
+1173:10 "evolution\". "  #202122 on #ffffff
+1173:22 "Molecular Phylogenetics and Evolution"  #202122 on #ffffff italic
+1173:59 ". "  #202122 on #ffffff
+1173:61 "140"  #202122 on #ffffff bold
+1173:64 " 106573."  #202122 on #ffffff
+1173:72 "         "  on #ffffff
 1174:1 "         "  on #ffffff
-1174:10 "[734]doi"  #3366cc on #ffffff
-1174:18 ":"  #202122 on #ffffff
-1174:19 "[735]10.1016/j.ympev.2019.106573"  #3366cc on #ffffff
-1174:51 ". "  #202122 on #ffffff
-1174:53 "[736]PMID"  #3366cc on #ffffff
-1174:62 " "  #202122 on #ffffff
-1174:63 "[737]31374259"  #3366cc on #ffffff
-1174:76 "."  #202122 on #ffffff
-1174:77 "    "  on #ffffff
+1174:10 "[732]Bibcode"  #3366cc on #ffffff
+1174:22 ":"  #202122 on #ffffff
+1174:23 "[733]2019MolPE.14006573F"  #3366cc on #ffffff
+1174:47 "."  #202122 on #ffffff
+1174:48 "                                 "  on #ffffff
 1175:1 "         "  on #ffffff
-1175:10 "[738]S2CID"  #3366cc on #ffffff
-1175:20 " "  #202122 on #ffffff
-1175:21 "[739]199389268"  #3366cc on #ffffff
-1175:35 "."  #202122 on #ffffff
-1175:36 "                                             "  on #ffffff
-1176:1 "     "  on #ffffff
-1176:6 "35. "  #202122 on #ffffff
-1176:10 "[740]"  #3366cc on #ffffff
-1176:15 "^"  #3366cc on #ffffff bold
-1176:16 " Dunlop, J. A., Penney, D. & Jekel, D. (2020). "  #202122 on #ffffff
-1176:63 "[741]"  #3366cc on #ffffff
-1176:68 "A summary"  #3366cc on #ffffff italic
-1176:77 "    "  on #ffffff
-1177:1 "         "  on #ffffff
-1177:10 "list of fossil spiders and their relatives"  #3366cc on #ffffff italic
-1177:52 " (PDF). Natural History"  #202122 on #ffffff
-1177:75 "      "  on #ffffff
+1175:10 "[734]doi"  #3366cc on #ffffff
+1175:18 ":"  #202122 on #ffffff
+1175:19 "[735]10.1016/j.ympev.2019.106573"  #3366cc on #ffffff
+1175:51 ". "  #202122 on #ffffff
+1175:53 "[736]PMID"  #3366cc on #ffffff
+1175:62 " "  #202122 on #ffffff
+1175:63 "[737]31374259"  #3366cc on #ffffff
+1175:76 "."  #202122 on #ffffff
+1175:77 "    "  on #ffffff
+1176:1 "         "  on #ffffff
+1176:10 "[738]S2CID"  #3366cc on #ffffff
+1176:20 " "  #202122 on #ffffff
+1176:21 "[739]199389268"  #3366cc on #ffffff
+1176:35 "."  #202122 on #ffffff
+1176:36 "                                             "  on #ffffff
+1177:1 "     "  on #ffffff
+1177:6 "35. "  #202122 on #ffffff
+1177:10 "[740]"  #3366cc on #ffffff
+1177:15 "^"  #3366cc on #ffffff bold
+1177:16 " Dunlop, J. A., Penney, D. & Jekel, D. (2020). "  #202122 on #ffffff
+1177:63 "[741]"  #3366cc on #ffffff
+1177:68 "A summary"  #3366cc on #ffffff italic
+1177:77 "    "  on #ffffff
 1178:1 "         "  on #ffffff
-1178:10 "Museum Bern: World Spider Catalog. p. 142. Archived from "  #202122 on #ffffff
-1178:67 "[742]the"  #3366cc on #ffffff
+1178:10 "list of fossil spiders and their relatives"  #3366cc on #ffffff italic
+1178:52 " (PDF). Natural History"  #202122 on #ffffff
 1178:75 "      "  on #ffffff
 1179:1 "         "  on #ffffff
-1179:10 "original"  #3366cc on #ffffff
-1179:18 " (PDF) on 7 October 2024. Retrieved 20 November 2025."  #202122 on #ffffff
-1179:71 "          "  on #ffffff
-1180:1 "     "  on #ffffff
-1180:6 "36. "  #202122 on #ffffff
-1180:10 "[743]"  #3366cc on #ffffff
-1180:15 "^"  #3366cc on #ffffff bold
-1180:16 " Wunderlich, J.; Müller, Patrick (2020). "  #202122 on #ffffff
-1180:57 "[744]\"New and"  #3366cc on #ffffff
-1180:70 "           "  on #ffffff
-1181:1 "         "  on #ffffff
-1181:10 "already described fossil spiders (Araneae) of 20 families in mid"  #3366cc on #ffffff
-1181:74 "       "  on #ffffff
+1179:10 "Museum Bern: World Spider Catalog. p. 142. Archived from "  #202122 on #ffffff
+1179:67 "[742]the"  #3366cc on #ffffff
+1179:75 "      "  on #ffffff
+1180:1 "         "  on #ffffff
+1180:10 "original"  #3366cc on #ffffff
+1180:18 " (PDF) on 7 October 2024. Retrieved 20 November 2025."  #202122 on #ffffff
+1180:71 "          "  on #ffffff
+1181:1 "     "  on #ffffff
+1181:6 "36. "  #202122 on #ffffff
+1181:10 "[743]"  #3366cc on #ffffff
+1181:15 "^"  #3366cc on #ffffff bold
+1181:16 " Wunderlich, J.; Müller, Patrick (2020). "  #202122 on #ffffff
+1181:57 "[744]\"New and"  #3366cc on #ffffff
+1181:70 "           "  on #ffffff
 1182:1 "         "  on #ffffff
-1182:10 "and late Cretaceous Burmese amber with notes on spider phylogeny,"  #3366cc on #ffffff
-1182:75 "      "  on #ffffff
+1182:10 "already described fossil spiders (Araneae) of 20 families in mid"  #3366cc on #ffffff
+1182:74 "       "  on #ffffff
 1183:1 "         "  on #ffffff
-1183:10 "evolution and classification\""  #3366cc on #ffffff
-1183:39 " (PDF). "  #202122 on #ffffff
-1183:47 "Beiträge zur Araneologie"  #202122 on #ffffff italic
-1183:71 ". "  #202122 on #ffffff
-1183:73 "13"  #202122 on #ffffff bold
-1183:75 ":"  #202122 on #ffffff
-1183:76 "     "  on #ffffff
+1183:10 "and late Cretaceous Burmese amber with notes on spider phylogeny,"  #3366cc on #ffffff
+1183:75 "      "  on #ffffff
 1184:1 "         "  on #ffffff
-1184:10 "22–164. Retrieved 28 March 2024. pp. 43–45."  #202122 on #ffffff
-1184:53 "                            "  on #ffffff
-1185:1 "                                                                                "  on #ffffff
-1186:1 "   "  on #ffffff
-1186:4 "Further reading"  #101418 on #ffffff underline
-1186:19 "                                                              "  on #ffffff
-1187:1 "                                                                                "  on #ffffff
-1188:1 "    "  on #ffffff
-1188:5 "* S. B. Reichling & R. C. West (1996). "  #202122 on #ffffff
-1188:44 "[745]\"A new genus and species of"  #3366cc on #ffffff
-1188:76 "     "  on #ffffff
-1189:1 "      "  on #ffffff
-1189:7 "theraphosid spider from Belize (Araneae, Theraphosidae)\""  #3366cc on #ffffff
-1189:63 " (PDF)."  #202122 on #ffffff
-1189:70 "           "  on #ffffff
+1184:10 "evolution and classification\""  #3366cc on #ffffff
+1184:39 " (PDF). "  #202122 on #ffffff
+1184:47 "Beiträge zur Araneologie"  #202122 on #ffffff italic
+1184:71 ". "  #202122 on #ffffff
+1184:73 "13"  #202122 on #ffffff bold
+1184:75 ":"  #202122 on #ffffff
+1184:76 "     "  on #ffffff
+1185:1 "         "  on #ffffff
+1185:10 "22–164. Retrieved 28 March 2024. pp. 43–45."  #202122 on #ffffff
+1185:53 "                            "  on #ffffff
+1186:1 "                                                                                "  on #ffffff
+1187:1 "   "  on #ffffff
+1187:4 "Further reading"  #101418 on #ffffff underline
+1187:19 "                                                              "  on #ffffff
+1188:1 "                                                                                "  on #ffffff
+1189:1 "    "  on #ffffff
+1189:5 "* S. B. Reichling & R. C. West (1996). "  #202122 on #ffffff
+1189:44 "[745]\"A new genus and species of"  #3366cc on #ffffff
+1189:76 "     "  on #ffffff
 1190:1 "      "  on #ffffff
-1190:7 "Journal of Arachnology"  #202122 on #ffffff italic
-1190:29 ". "  #202122 on #ffffff
-1190:31 "24"  #202122 on #ffffff bold
-1190:33 ": 254–261."  #202122 on #ffffff
-1190:43 "                                      "  on #ffffff
-1191:1 "    "  on #ffffff
-1191:5 "* "  #202122 on #ffffff
-1191:7 "[746]Raven R. R."  #3366cc on #ffffff
-1191:23 " (2005). "  #202122 on #ffffff
-1191:32 "[747]\"A new tarantula species from northern"  #3366cc on #ffffff
-1191:75 "      "  on #ffffff
-1192:1 "      "  on #ffffff
-1192:7 "Australia (Araneae, Theraphosidae)\""  #3366cc on #ffffff
-1192:42 " (PDF). "  #202122 on #ffffff
-1192:50 "[748]Zootaxa"  #3366cc on #ffffff italic
-1192:62 ". "  #202122 on #ffffff
-1192:64 "1004"  #202122 on #ffffff bold
-1192:68 ": 15–28."  #202122 on #ffffff
-1192:76 "     "  on #ffffff
+1190:7 "theraphosid spider from Belize (Araneae, Theraphosidae)\""  #3366cc on #ffffff
+1190:63 " (PDF)."  #202122 on #ffffff
+1190:70 "           "  on #ffffff
+1191:1 "      "  on #ffffff
+1191:7 "Journal of Arachnology"  #202122 on #ffffff italic
+1191:29 ". "  #202122 on #ffffff
+1191:31 "24"  #202122 on #ffffff bold
+1191:33 ": 254–261."  #202122 on #ffffff
+1191:43 "                                      "  on #ffffff
+1192:1 "    "  on #ffffff
+1192:5 "* "  #202122 on #ffffff
+1192:7 "[746]Raven R. R."  #3366cc on #ffffff
+1192:23 " (2005). "  #202122 on #ffffff
+1192:32 "[747]\"A new tarantula species from northern"  #3366cc on #ffffff
+1192:75 "      "  on #ffffff
 1193:1 "      "  on #ffffff
-1193:7 "[749]doi"  #3366cc on #ffffff
-1193:15 ":"  #202122 on #ffffff
-1193:16 "[750]10.11646/zootaxa.1004.1.2"  #3366cc on #ffffff
-1193:46 "."  #202122 on #ffffff
-1193:47 "                                  "  on #ffffff
-1194:1 "   "  on #ffffff
-1194:4 "External links"  #101418 on #ffffff underline
-1194:18 "                                                               "  on #ffffff
-1195:1 "                                                                                "  on #ffffff
-1196:1 "    "  on #ffffff
-1196:5 "* "  #202122 on #ffffff
-1196:7 "[751]Citizen science observations for Tarantula"  #3366cc on #ffffff
-1196:54 " at "  #202122 on #ffffff
-1196:58 "[752]iNaturalist"  #3366cc on #ffffff
-1196:74 "       "  on #ffffff
-1197:1 "      "  on #ffffff
-1197:7 "[753]Edit this at Wikidata"  #3366cc on #ffffff
-1197:33 "                                                "  on #ffffff
-1198:1 "    "  on #ffffff
-1198:5 "* "  #202122 on #ffffff
-1198:7 "[754]Listing of all currently named Theraphosidae"  #3366cc on #ffffff
-1198:56 "                         "  on #ffffff
+1193:7 "Australia (Araneae, Theraphosidae)\""  #3366cc on #ffffff
+1193:42 " (PDF). "  #202122 on #ffffff
+1193:50 "[748]Zootaxa"  #3366cc on #ffffff italic
+1193:62 ". "  #202122 on #ffffff
+1193:64 "1004"  #202122 on #ffffff bold
+1193:68 ": 15–28."  #202122 on #ffffff
+1193:76 "     "  on #ffffff
+1194:1 "      "  on #ffffff
+1194:7 "[749]doi"  #3366cc on #ffffff
+1194:15 ":"  #202122 on #ffffff
+1194:16 "[750]10.11646/zootaxa.1004.1.2"  #3366cc on #ffffff
+1194:46 "."  #202122 on #ffffff
+1194:47 "                                  "  on #ffffff
+1195:1 "   "  on #ffffff
+1195:4 "External links"  #101418 on #ffffff underline
+1195:18 "                                                               "  on #ffffff
+1196:1 "                                                                                "  on #ffffff
+1197:1 "    "  on #ffffff
+1197:5 "* "  #202122 on #ffffff
+1197:7 "[751]Citizen science observations for Tarantula"  #3366cc on #ffffff
+1197:54 " at "  #202122 on #ffffff
+1197:58 "[752]iNaturalist"  #3366cc on #ffffff
+1197:74 "       "  on #ffffff
+1198:1 "      "  on #ffffff
+1198:7 "[753]Edit this at Wikidata"  #3366cc on #ffffff
+1198:33 "                                                "  on #ffffff
 1199:1 "    "  on #ffffff
-1199:5 "* NMSU Entomology Plant Pathology & Weed Science. "  #202122 on #ffffff
-1199:55 "[755]\"The Spiders of"  #3366cc on #ffffff
-1199:75 "      "  on #ffffff
-1200:1 "      "  on #ffffff
-1200:7 "the Arid Southwest\""  #3366cc on #ffffff
-1200:26 ". Retrieved 15 July 2013."  #202122 on #ffffff
-1200:51 "                              "  on #ffffff
-1201:1 "                                               "  on #ffffff
-1201:48 "                              "  on #f8f9fa
-1201:78 "   "  on #ffffff
+1199:5 "* "  #202122 on #ffffff
+1199:7 "[754]Listing of all currently named Theraphosidae"  #3366cc on #ffffff
+1199:56 "                         "  on #ffffff
+1200:1 "    "  on #ffffff
+1200:5 "* NMSU Entomology Plant Pathology & Weed Science. "  #202122 on #ffffff
+1200:55 "[755]\"The Spiders of"  #3366cc on #ffffff
+1200:75 "      "  on #ffffff
+1201:1 "      "  on #ffffff
+1201:7 "the Arid Southwest\""  #3366cc on #ffffff
+1201:26 ". Retrieved 15 July 2013."  #202122 on #ffffff
+1201:51 "                              "  on #ffffff
 1202:1 "                                               "  on #ffffff
-1202:48 "                   "  on #f8f9fa
-1202:67 "English"  #202122 on #f8f9fa
-1202:74 "    "  on #f8f9fa
+1202:48 "                              "  on #f8f9fa
 1202:78 "   "  on #ffffff
 1203:1 "                                               "  on #ffffff
 1203:48 "                   "  on #f8f9fa
-1203:67 "[757]Wikiso"  #3366cc on #f8f9fa
-1203:78 "urc"  #3366cc on #ffffff
-1203:81 "e"  #3366cc
+1203:67 "English"  #202122 on #f8f9fa
+1203:74 "    "  on #f8f9fa
+1203:78 "   "  on #ffffff
 1204:1 "                                               "  on #ffffff
-1204:48 "  "  on #f8f9fa
-1204:50 "[756]Wikisource"  #3366cc on #f8f9fa
-1204:65 "  "  on #f8f9fa
-1204:67 "has origina"  #202122 on #f8f9fa
-1204:78 "l"  #202122 on #ffffff
-1204:79 "  "  on #ffffff
+1204:48 "                   "  on #f8f9fa
+1204:67 "[757]Wikiso"  #3366cc on #f8f9fa
+1204:78 "urc"  #3366cc on #ffffff
+1204:81 "e"  #3366cc
 1205:1 "                                               "  on #ffffff
-1205:48 "       "  on #f8f9fa
-1205:55 "logo"  #3366cc on #f8f9fa
-1205:59 "        "  on #f8f9fa
-1205:67 "text relate"  #202122 on #f8f9fa
-1205:78 "d t"  #202122 on #ffffff
-1205:81 "o"  #202122
+1205:48 "  "  on #f8f9fa
+1205:50 "[756]Wikisource"  #3366cc on #f8f9fa
+1205:65 "  "  on #f8f9fa
+1205:67 "has origina"  #202122 on #f8f9fa
+1205:78 "l"  #202122 on #ffffff
+1205:79 "  "  on #ffffff
 1206:1 "                                               "  on #ffffff
-1206:48 "                   "  on #f8f9fa
-1206:67 "this articl"  #202122 on #f8f9fa
-1206:78 "e:"  #202122 on #ffffff
-1206:80 " "  on #ffffff
+1206:48 "       "  on #f8f9fa
+1206:55 "logo"  #3366cc on #f8f9fa
+1206:59 "        "  on #f8f9fa
+1206:67 "text relate"  #202122 on #f8f9fa
+1206:78 "d t"  #202122 on #ffffff
+1206:81 "o"  #202122
 1207:1 "                                               "  on #ffffff
-1207:48 "                    "  on #f8f9fa
-1207:68 "[758]The L"  #3366cc on #f8f9fa bold
-1207:78 "ife"  #3366cc on #ffffff bold
+1207:48 "                   "  on #f8f9fa
+1207:67 "this articl"  #202122 on #f8f9fa
+1207:78 "e:"  #202122 on #ffffff
+1207:80 " "  on #ffffff
 1208:1 "                                               "  on #ffffff
 1208:48 "                    "  on #f8f9fa
-1208:68 "of the Spi"  #3366cc on #f8f9fa bold
-1208:78 "der"  #3366cc on #ffffff bold
-1209:1 "   "  on #ffffff
-1209:4 "                                            "  on #fdfdfd
-1209:48 "                              "  on #f8f9fa
-1209:78 "   "  on #ffffff
+1208:68 "[758]The L"  #3366cc on #f8f9fa bold
+1208:78 "ife"  #3366cc on #ffffff bold
+1209:1 "                                               "  on #ffffff
+1209:48 "                    "  on #f8f9fa
+1209:68 "of the Spi"  #3366cc on #f8f9fa bold
+1209:78 "der"  #3366cc on #ffffff bold
 1210:1 "   "  on #ffffff
-1210:4 "  "  on #ccccff
-1210:6 "[759]v"  #3366cc on #ccccff
-1210:12 " · "  #202122 on #ccccff bold
-1210:15 "[760]t"  #3366cc on #ccccff
-1210:21 " · "  #202122 on #ccccff bold
-1210:24 "[761]e"  #3366cc on #ccccff
-1210:30 "     "  on #ccccff
-1210:35 "Extant "  #202122 on #ccccff bold
-1210:42 "[762]Araneae"  #3366cc on #ccccff bold
-1210:54 " families"  #202122 on #ccccff bold
-1210:63 "               "  on #ccccff
+1210:4 "                                            "  on #fdfdfd
+1210:48 "                              "  on #f8f9fa
 1210:78 "   "  on #ffffff
 1211:1 "   "  on #ffffff
-1211:4 "─────────────────────────────────────────────────────────────────────────"  #fdfdfd on #fdfdfd
-1211:77 " "  on #fdfdfd
+1211:4 "  "  on #ccccff
+1211:6 "[759]v"  #3366cc on #ccccff
+1211:12 " · "  #202122 on #ccccff bold
+1211:15 "[760]t"  #3366cc on #ccccff
+1211:21 " · "  #202122 on #ccccff bold
+1211:24 "[761]e"  #3366cc on #ccccff
+1211:30 "     "  on #ccccff
+1211:35 "Extant "  #202122 on #ccccff bold
+1211:42 "[762]Araneae"  #3366cc on #ccccff bold
+1211:54 " families"  #202122 on #ccccff bold
+1211:63 "               "  on #ccccff
 1211:78 "   "  on #ffffff
 1212:1 "   "  on #ffffff
-1212:4 "      "  on #ddddff
-1212:10 "Kingdom: "  #202122 on #ddddff
-1212:19 "[763]Animalia"  #3366cc on #ddddff
-1212:32 " · "  #202122 on #ddddff bold
-1212:35 "Phylum: "  #202122 on #ddddff
-1212:43 "[764]Arthropoda"  #3366cc on #ddddff
-1212:58 " · "  #202122 on #ddddff bold
-1212:61 "Subphylum:"  #202122 on #ddddff
-1212:71 "       "  on #ddddff
+1212:4 "─────────────────────────────────────────────────────────────────────────"  #fdfdfd on #fdfdfd
+1212:77 " "  on #fdfdfd
 1212:78 "   "  on #ffffff
 1213:1 "   "  on #ffffff
-1213:4 "                "  on #ddddff
-1213:20 "[765]Chelicerata"  #3366cc on #ddddff
-1213:36 " · "  #202122 on #ddddff bold
-1213:39 "Class: "  #202122 on #ddddff
-1213:46 "[766]Arachnida"  #3366cc on #ddddff
-1213:60 "                  "  on #ddddff
+1213:4 "      "  on #ddddff
+1213:10 "Kingdom: "  #202122 on #ddddff
+1213:19 "[763]Animalia"  #3366cc on #ddddff
+1213:32 " · "  #202122 on #ddddff bold
+1213:35 "Phylum: "  #202122 on #ddddff
+1213:43 "[764]Arthropoda"  #3366cc on #ddddff
+1213:58 " · "  #202122 on #ddddff bold
+1213:61 "Subphylum:"  #202122 on #ddddff
+1213:71 "       "  on #ddddff
 1213:78 "   "  on #ffffff
 1214:1 "   "  on #ffffff
-1214:4 "                                                                          "  on #ddddff
+1214:4 "                "  on #ddddff
+1214:20 "[765]Chelicerata"  #3366cc on #ddddff
+1214:36 " · "  #202122 on #ddddff bold
+1214:39 "Class: "  #202122 on #ddddff
+1214:46 "[766]Arachnida"  #3366cc on #ddddff
+1214:60 "                  "  on #ddddff
 1214:78 "   "  on #ffffff
 1215:1 "   "  on #ffffff
-1215:4 "─────────────────────────────────────────────────────────────────────────"  #fdfdfd on #fdfdfd
-1215:77 " "  on #fdfdfd
+1215:4 "                                                                          "  on #ddddff
 1215:78 "   "  on #ffffff
 1216:1 "   "  on #ffffff
-1216:4 "                        "  on #ddddff
-1216:28 "Suborder "  #202122 on #ddddff bold
-1216:37 "[767]Mesothelae"  #3366cc on #ddddff bold
-1216:52 "                          "  on #ddddff
+1216:4 "─────────────────────────────────────────────────────────────────────────"  #fdfdfd on #fdfdfd
+1216:77 " "  on #fdfdfd
 1216:78 "   "  on #ffffff
 1217:1 "   "  on #ffffff
-1217:4 "─────────────────────────────────────────────────────────────────────────"  #fdfdfd on #fdfdfd
-1217:77 " "  on #fdfdfd
+1217:4 "                        "  on #ddddff
+1217:28 "Suborder "  #202122 on #ddddff bold
+1217:37 "[767]Mesothelae"  #3366cc on #ddddff bold
+1217:52 "                          "  on #ddddff
 1217:78 "   "  on #ffffff
 1218:1 "   "  on #ffffff
-1218:4 "         "  on #fdfdfd
-1218:13 "[768]Liphistiidae"  #3366cc on #fdfdfd
-1218:30 " (segmented spiders) ("  #202122 on #fdfdfd
-1218:52 "[769]Liphistius"  #3366cc on #fdfdfd italic
-1218:67 " ·"  #202122 on #fdfdfd bold
-1218:69 "         "  on #fdfdfd
+1218:4 "─────────────────────────────────────────────────────────────────────────"  #fdfdfd on #fdfdfd
+1218:77 " "  on #fdfdfd
 1218:78 "   "  on #ffffff
 1219:1 "   "  on #ffffff
-1219:4 "                           "  on #fdfdfd
-1219:31 "[770]Heptathelinae"  #3366cc on #fdfdfd italic
-1219:49 ")"  #202122 on #fdfdfd
-1219:50 "                            "  on #fdfdfd
+1219:4 "         "  on #fdfdfd
+1219:13 "[768]Liphistiidae"  #3366cc on #fdfdfd
+1219:30 " (segmented spiders) ("  #202122 on #fdfdfd
+1219:52 "[769]Liphistius"  #3366cc on #fdfdfd italic
+1219:67 " ·"  #202122 on #fdfdfd bold
+1219:69 "         "  on #fdfdfd
 1219:78 "   "  on #ffffff
 1220:1 "   "  on #ffffff
-1220:4 "                                                                          "  on #fdfdfd
+1220:4 "                           "  on #fdfdfd
+1220:31 "[770]Heptathelinae"  #3366cc on #fdfdfd italic
+1220:49 ")"  #202122 on #fdfdfd
+1220:50 "                            "  on #fdfdfd
 1220:78 "   "  on #ffffff
 1221:1 "   "  on #ffffff
-1221:4 "─────────────────────────────────────────────────────────────────────────"  #fdfdfd on #fdfdfd
-1221:77 " "  on #fdfdfd
+1221:4 "                                                                          "  on #fdfdfd
 1221:78 "   "  on #ffffff
 1222:1 "   "  on #ffffff
-1222:4 "                       "  on #ddddff
-1222:27 "Suborder "  #202122 on #ddddff bold
-1222:36 "[771]Opisthothelae"  #3366cc on #ddddff bold
-1222:54 "                        "  on #ddddff
+1222:4 "─────────────────────────────────────────────────────────────────────────"  #fdfdfd on #fdfdfd
+1222:77 " "  on #fdfdfd
 1222:78 "   "  on #ffffff
 1223:1 "   "  on #ffffff
-1223:4 "─────────────────────────────────────────────────────────────────────────"  #fdfdfd on #fdfdfd
-1223:77 " "  on #fdfdfd
+1223:4 "                       "  on #ddddff
+1223:27 "Suborder "  #202122 on #ddddff bold
+1223:36 "[771]Opisthothelae"  #3366cc on #ddddff bold
+1223:54 "                        "  on #ddddff
 1223:78 "   "  on #ffffff
 1224:1 "   "  on #ffffff
-1224:4 "                      "  on #e6e6ff
-1224:26 "│"  #fdfdfd on #e6e6ff
-1224:27 " "  on #fdfdfd
-1224:28 "[773]Actinopodidae (mouse spiders and"  #3366cc on #fdfdfd
-1224:65 "             "  on #fdfdfd
+1224:4 "─────────────────────────────────────────────────────────────────────────"  #fdfdfd on #fdfdfd
+1224:77 " "  on #fdfdfd
 1224:78 "   "  on #ffffff
 1225:1 "   "  on #ffffff
 1225:4 "                      "  on #e6e6ff
 1225:26 "│"  #fdfdfd on #e6e6ff
 1225:27 " "  on #fdfdfd
-1225:28 "relatives)"  #3366cc on #fdfdfd
-1225:38 " · "  #202122 on #fdfdfd bold
-1225:41 "[774]Anamidae"  #3366cc on #fdfdfd
-1225:54 " · "  #202122 on #fdfdfd bold
-1225:57 "[775]Antrodiaetidae"  #3366cc on #fdfdfd
-1225:76 "  "  on #fdfdfd
+1225:28 "[773]Actinopodidae (mouse spiders and"  #3366cc on #fdfdfd
+1225:65 "             "  on #fdfdfd
 1225:78 "   "  on #ffffff
 1226:1 "   "  on #ffffff
 1226:4 "                      "  on #e6e6ff
 1226:26 "│"  #fdfdfd on #e6e6ff
 1226:27 " "  on #fdfdfd
-1226:28 "(folding trapdoor spiders)"  #3366cc on #fdfdfd
+1226:28 "relatives)"  #3366cc on #fdfdfd
+1226:38 " · "  #202122 on #fdfdfd bold
+1226:41 "[774]Anamidae"  #3366cc on #fdfdfd
 1226:54 " · "  #202122 on #fdfdfd bold
-1226:57 "[776]Atracidae"  #3366cc on #fdfdfd
-1226:71 "       "  on #fdfdfd
+1226:57 "[775]Antrodiaetidae"  #3366cc on #fdfdfd
+1226:76 "  "  on #fdfdfd
 1226:78 "   "  on #ffffff
 1227:1 "   "  on #ffffff
 1227:4 "                      "  on #e6e6ff
 1227:26 "│"  #fdfdfd on #e6e6ff
 1227:27 " "  on #fdfdfd
-1227:28 "(Australian funnel-web spiders)"  #3366cc on #fdfdfd
-1227:59 " · "  #202122 on #fdfdfd bold
-1227:62 "[777]Atypidae"  #3366cc on #fdfdfd
-1227:75 "   "  on #fdfdfd
+1227:28 "(folding trapdoor spiders)"  #3366cc on #fdfdfd
+1227:54 " · "  #202122 on #fdfdfd bold
+1227:57 "[776]Atracidae"  #3366cc on #fdfdfd
+1227:71 "       "  on #fdfdfd
 1227:78 "   "  on #ffffff
 1228:1 "   "  on #ffffff
 1228:4 "                      "  on #e6e6ff
 1228:26 "│"  #fdfdfd on #e6e6ff
 1228:27 " "  on #fdfdfd
-1228:28 "(atypical tarantulas or purseweb spiders)"  #3366cc on #fdfdfd
-1228:69 " ·"  #202122 on #fdfdfd bold
-1228:71 "       "  on #fdfdfd
+1228:28 "(Australian funnel-web spiders)"  #3366cc on #fdfdfd
+1228:59 " · "  #202122 on #fdfdfd bold
+1228:62 "[777]Atypidae"  #3366cc on #fdfdfd
+1228:75 "   "  on #fdfdfd
 1228:78 "   "  on #ffffff
 1229:1 "   "  on #ffffff
 1229:4 "                      "  on #e6e6ff
 1229:26 "│"  #fdfdfd on #e6e6ff
 1229:27 " "  on #fdfdfd
-1229:28 "[778]Barychelidae (brushed trapdoor spiders)"  #3366cc on #fdfdfd
-1229:72 " ·"  #202122 on #fdfdfd bold
-1229:74 "    "  on #fdfdfd
+1229:28 "(atypical tarantulas or purseweb spiders)"  #3366cc on #fdfdfd
+1229:69 " ·"  #202122 on #fdfdfd bold
+1229:71 "       "  on #fdfdfd
 1229:78 "   "  on #ffffff
 1230:1 "   "  on #ffffff
 1230:4 "                      "  on #e6e6ff
 1230:26 "│"  #fdfdfd on #e6e6ff
 1230:27 " "  on #fdfdfd
-1230:28 "[779]Bemmeridae"  #3366cc on #fdfdfd
-1230:43 " · "  #202122 on #fdfdfd bold
-1230:46 "[780]Ctenizidae (cork-lid"  #3366cc on #fdfdfd
-1230:71 "       "  on #fdfdfd
+1230:28 "[778]Barychelidae (brushed trapdoor spiders)"  #3366cc on #fdfdfd
+1230:72 " ·"  #202122 on #fdfdfd bold
+1230:74 "    "  on #fdfdfd
 1230:78 "   "  on #ffffff
 1231:1 "   "  on #ffffff
 1231:4 "                      "  on #e6e6ff
 1231:26 "│"  #fdfdfd on #e6e6ff
 1231:27 " "  on #fdfdfd
-1231:28 "trapdoor spiders)"  #3366cc on #fdfdfd
-1231:45 " · "  #202122 on #fdfdfd bold
-1231:48 "[781]Cyrtaucheniidae (wafer"  #3366cc on #fdfdfd
-1231:75 "   "  on #fdfdfd
+1231:28 "[779]Bemmeridae"  #3366cc on #fdfdfd
+1231:43 " · "  #202122 on #fdfdfd bold
+1231:46 "[780]Ctenizidae (cork-lid"  #3366cc on #fdfdfd
+1231:71 "       "  on #fdfdfd
 1231:78 "   "  on #ffffff
 1232:1 "   "  on #ffffff
 1232:4 "                      "  on #e6e6ff
@@ -5403,157 +5396,157 @@ input_file: tests/pages/real/wikipedia-tarantula.html
 1232:27 " "  on #fdfdfd
 1232:28 "trapdoor spiders)"  #3366cc on #fdfdfd
 1232:45 " · "  #202122 on #fdfdfd bold
-1232:48 "[782]Dipluridae (funnel-web"  #3366cc on #fdfdfd
+1232:48 "[781]Cyrtaucheniidae (wafer"  #3366cc on #fdfdfd
 1232:75 "   "  on #fdfdfd
 1232:78 "   "  on #ffffff
 1233:1 "   "  on #ffffff
 1233:4 "                      "  on #e6e6ff
 1233:26 "│"  #fdfdfd on #e6e6ff
 1233:27 " "  on #fdfdfd
-1233:28 "tarantulas)"  #3366cc on #fdfdfd
-1233:39 " · "  #202122 on #fdfdfd bold
-1233:42 "[783]Entypesidae"  #3366cc on #fdfdfd
-1233:58 " · "  #202122 on #fdfdfd bold
-1233:61 "[784]Euagridae"  #3366cc on #fdfdfd
-1233:75 " ·"  #202122 on #fdfdfd bold
-1233:77 " "  on #fdfdfd
+1233:28 "trapdoor spiders)"  #3366cc on #fdfdfd
+1233:45 " · "  #202122 on #fdfdfd bold
+1233:48 "[782]Dipluridae (funnel-web"  #3366cc on #fdfdfd
+1233:75 "   "  on #fdfdfd
 1233:78 "   "  on #ffffff
 1234:1 "   "  on #ffffff
 1234:4 "                      "  on #e6e6ff
 1234:26 "│"  #fdfdfd on #e6e6ff
 1234:27 " "  on #fdfdfd
-1234:28 "[785]Euctenizidae"  #3366cc on #fdfdfd
-1234:45 " · "  #202122 on #fdfdfd bold
-1234:48 "[786]Halonoproctidae"  #3366cc on #fdfdfd
-1234:68 " ·"  #202122 on #fdfdfd bold
-1234:70 "        "  on #fdfdfd
+1234:28 "tarantulas)"  #3366cc on #fdfdfd
+1234:39 " · "  #202122 on #fdfdfd bold
+1234:42 "[783]Entypesidae"  #3366cc on #fdfdfd
+1234:58 " · "  #202122 on #fdfdfd bold
+1234:61 "[784]Euagridae"  #3366cc on #fdfdfd
+1234:75 " ·"  #202122 on #fdfdfd bold
+1234:77 " "  on #fdfdfd
 1234:78 "   "  on #ffffff
 1235:1 "   "  on #ffffff
-1235:4 "  "  on #e6e6ff
-1235:6 "[772]Mygalomorphae"  #3366cc on #e6e6ff bold
-1235:24 "  "  on #e6e6ff
+1235:4 "                      "  on #e6e6ff
 1235:26 "│"  #fdfdfd on #e6e6ff
 1235:27 " "  on #fdfdfd
-1235:28 "[787]Hexathelidae (funnel-webs or venomous"  #3366cc on #fdfdfd
+1235:28 "[785]Euctenizidae"  #3366cc on #fdfdfd
+1235:45 " · "  #202122 on #fdfdfd bold
+1235:48 "[786]Halonoproctidae"  #3366cc on #fdfdfd
+1235:68 " ·"  #202122 on #fdfdfd bold
 1235:70 "        "  on #fdfdfd
 1235:78 "   "  on #ffffff
 1236:1 "   "  on #ffffff
-1236:4 "                      "  on #e6e6ff
+1236:4 "  "  on #e6e6ff
+1236:6 "[772]Mygalomorphae"  #3366cc on #e6e6ff bold
+1236:24 "  "  on #e6e6ff
 1236:26 "│"  #fdfdfd on #e6e6ff
 1236:27 " "  on #fdfdfd
-1236:28 "funnel-web tarantulas)"  #3366cc on #fdfdfd
-1236:50 " · "  #202122 on #fdfdfd bold
-1236:53 "[788]Hexurellidae"  #3366cc on #fdfdfd
-1236:70 " ·"  #202122 on #fdfdfd bold
-1236:72 "      "  on #fdfdfd
+1236:28 "[787]Hexathelidae (funnel-webs or venomous"  #3366cc on #fdfdfd
+1236:70 "        "  on #fdfdfd
 1236:78 "   "  on #ffffff
 1237:1 "   "  on #ffffff
 1237:4 "                      "  on #e6e6ff
 1237:26 "│"  #fdfdfd on #e6e6ff
 1237:27 " "  on #fdfdfd
-1237:28 "[789]Idiopidae"  #3366cc on #fdfdfd
-1237:42 " · "  #202122 on #fdfdfd bold
-1237:45 "[790]Ischnothelidae"  #3366cc on #fdfdfd
-1237:64 " ·"  #202122 on #fdfdfd bold
-1237:66 "            "  on #fdfdfd
+1237:28 "funnel-web tarantulas)"  #3366cc on #fdfdfd
+1237:50 " · "  #202122 on #fdfdfd bold
+1237:53 "[788]Hexurellidae"  #3366cc on #fdfdfd
+1237:70 " ·"  #202122 on #fdfdfd bold
+1237:72 "      "  on #fdfdfd
 1237:78 "   "  on #ffffff
 1238:1 "   "  on #ffffff
 1238:4 "                      "  on #e6e6ff
 1238:26 "│"  #fdfdfd on #e6e6ff
 1238:27 " "  on #fdfdfd
-1238:28 "[791]Macrothelidae"  #3366cc on #fdfdfd
-1238:46 " · "  #202122 on #fdfdfd bold
-1238:49 "[792]Mecicobothriidae (dwarf"  #3366cc on #fdfdfd
-1238:77 " "  on #fdfdfd
+1238:28 "[789]Idiopidae"  #3366cc on #fdfdfd
+1238:42 " · "  #202122 on #fdfdfd bold
+1238:45 "[790]Ischnothelidae"  #3366cc on #fdfdfd
+1238:64 " ·"  #202122 on #fdfdfd bold
+1238:66 "            "  on #fdfdfd
 1238:78 "   "  on #ffffff
 1239:1 "   "  on #ffffff
 1239:4 "                      "  on #e6e6ff
 1239:26 "│"  #fdfdfd on #e6e6ff
 1239:27 " "  on #fdfdfd
-1239:28 "tarantulas)"  #3366cc on #fdfdfd
-1239:39 " · "  #202122 on #fdfdfd bold
-1239:42 "[793]Megahexuridae"  #3366cc on #fdfdfd
-1239:60 " ·"  #202122 on #fdfdfd bold
-1239:62 "                "  on #fdfdfd
+1239:28 "[791]Macrothelidae"  #3366cc on #fdfdfd
+1239:46 " · "  #202122 on #fdfdfd bold
+1239:49 "[792]Mecicobothriidae (dwarf"  #3366cc on #fdfdfd
+1239:77 " "  on #fdfdfd
 1239:78 "   "  on #ffffff
 1240:1 "   "  on #ffffff
 1240:4 "                      "  on #e6e6ff
 1240:26 "│"  #fdfdfd on #e6e6ff
 1240:27 " "  on #fdfdfd
-1240:28 "[794]Microhexuridae"  #3366cc on #fdfdfd
-1240:47 " · "  #202122 on #fdfdfd bold
-1240:50 "[795]Microstigmatidae"  #3366cc on #fdfdfd
-1240:71 " ·"  #202122 on #fdfdfd bold
-1240:73 "     "  on #fdfdfd
+1240:28 "tarantulas)"  #3366cc on #fdfdfd
+1240:39 " · "  #202122 on #fdfdfd bold
+1240:42 "[793]Megahexuridae"  #3366cc on #fdfdfd
+1240:60 " ·"  #202122 on #fdfdfd bold
+1240:62 "                "  on #fdfdfd
 1240:78 "   "  on #ffffff
 1241:1 "   "  on #ffffff
 1241:4 "                      "  on #e6e6ff
 1241:26 "│"  #fdfdfd on #e6e6ff
 1241:27 " "  on #fdfdfd
-1241:28 "[796]Migidae (tree trapdoor spiders)"  #3366cc on #fdfdfd
-1241:64 " ·"  #202122 on #fdfdfd bold
-1241:66 "            "  on #fdfdfd
+1241:28 "[794]Microhexuridae"  #3366cc on #fdfdfd
+1241:47 " · "  #202122 on #fdfdfd bold
+1241:50 "[795]Microstigmatidae"  #3366cc on #fdfdfd
+1241:71 " ·"  #202122 on #fdfdfd bold
+1241:73 "     "  on #fdfdfd
 1241:78 "   "  on #ffffff
 1242:1 "   "  on #ffffff
 1242:4 "                      "  on #e6e6ff
 1242:26 "│"  #fdfdfd on #e6e6ff
 1242:27 " "  on #fdfdfd
-1242:28 "[797]Nemesiidae (funnel-web tarantulas)"  #3366cc on #fdfdfd
-1242:67 " ·"  #202122 on #fdfdfd bold
-1242:69 "         "  on #fdfdfd
+1242:28 "[796]Migidae (tree trapdoor spiders)"  #3366cc on #fdfdfd
+1242:64 " ·"  #202122 on #fdfdfd bold
+1242:66 "            "  on #fdfdfd
 1242:78 "   "  on #ffffff
 1243:1 "   "  on #ffffff
 1243:4 "                      "  on #e6e6ff
 1243:26 "│"  #fdfdfd on #e6e6ff
 1243:27 " "  on #fdfdfd
-1243:28 "[798]Paratropididae (bald-legged spiders)"  #3366cc on #fdfdfd
-1243:69 " ·"  #202122 on #fdfdfd bold
-1243:71 "       "  on #fdfdfd
+1243:28 "[797]Nemesiidae (funnel-web tarantulas)"  #3366cc on #fdfdfd
+1243:67 " ·"  #202122 on #fdfdfd bold
+1243:69 "         "  on #fdfdfd
 1243:78 "   "  on #ffffff
 1244:1 "   "  on #ffffff
 1244:4 "                      "  on #e6e6ff
 1244:26 "│"  #fdfdfd on #e6e6ff
 1244:27 " "  on #fdfdfd
-1244:28 "[799]Porrhothelidae"  #3366cc on #fdfdfd
-1244:47 " · "  #202122 on #fdfdfd bold
-1244:50 "[800]Pycnothelidae"  #3366cc on #fdfdfd
-1244:68 " ·"  #202122 on #fdfdfd bold
-1244:70 "        "  on #fdfdfd
+1244:28 "[798]Paratropididae (bald-legged spiders)"  #3366cc on #fdfdfd
+1244:69 " ·"  #202122 on #fdfdfd bold
+1244:71 "       "  on #fdfdfd
 1244:78 "   "  on #ffffff
 1245:1 "   "  on #ffffff
 1245:4 "                      "  on #e6e6ff
 1245:26 "│"  #fdfdfd on #e6e6ff
 1245:27 " "  on #fdfdfd
-1245:28 "[801]Rhytidicolidae"  #3366cc on #fdfdfd
+1245:28 "[799]Porrhothelidae"  #3366cc on #fdfdfd
 1245:47 " · "  #202122 on #fdfdfd bold
-1245:50 "[802]Stasimopidae"  #3366cc on #fdfdfd
-1245:67 " ·"  #202122 on #fdfdfd bold
-1245:69 "         "  on #fdfdfd
+1245:50 "[800]Pycnothelidae"  #3366cc on #fdfdfd
+1245:68 " ·"  #202122 on #fdfdfd bold
+1245:70 "        "  on #fdfdfd
 1245:78 "   "  on #ffffff
 1246:1 "   "  on #ffffff
 1246:4 "                      "  on #e6e6ff
 1246:26 "│"  #fdfdfd on #e6e6ff
 1246:27 " "  on #fdfdfd
-1246:28 "[803]Theraphosidae (true tarantulas)"  #202122 on #fdfdfd bold
-1246:64 "              "  on #fdfdfd
+1246:28 "[801]Rhytidicolidae"  #3366cc on #fdfdfd
+1246:47 " · "  #202122 on #fdfdfd bold
+1246:50 "[802]Stasimopidae"  #3366cc on #fdfdfd
+1246:67 " ·"  #202122 on #fdfdfd bold
+1246:69 "         "  on #fdfdfd
 1246:78 "   "  on #ffffff
 1247:1 "   "  on #ffffff
 1247:4 "                      "  on #e6e6ff
 1247:26 "│"  #fdfdfd on #e6e6ff
-1247:27 "                                                   "  on #fdfdfd
+1247:27 " "  on #fdfdfd
+1247:28 "[803]Theraphosidae (true tarantulas)"  #202122 on #fdfdfd bold
+1247:64 "              "  on #fdfdfd
 1247:78 "   "  on #ffffff
 1248:1 "   "  on #ffffff
-1248:4 "──────────────────────┼──────────────────────────────────────────────────"  #fdfdfd on #fdfdfd
-1248:77 " "  on #fdfdfd
+1248:4 "                      "  on #e6e6ff
+1248:26 "│"  #fdfdfd on #e6e6ff
+1248:27 "                                                   "  on #fdfdfd
 1248:78 "   "  on #ffffff
 1249:1 "   "  on #ffffff
-1249:4 "                      "  on #e6e6ff
-1249:26 "│"  #fdfdfd on #e6e6ff
-1249:27 "                    "  on #e6e6ff
-1249:47 "│"  #fdfdfd on #e6e6ff
-1249:48 " "  on #f7f7f7
-1249:49 "[805]Archaeidae (pelican"  #3366cc on #f7f7f7
-1249:73 "     "  on #f7f7f7
+1249:4 "──────────────────────┼──────────────────────────────────────────────────"  #fdfdfd on #fdfdfd
+1249:77 " "  on #fdfdfd
 1249:78 "   "  on #ffffff
 1250:1 "   "  on #ffffff
 1250:4 "                      "  on #e6e6ff
@@ -5561,9 +5554,8 @@ input_file: tests/pages/real/wikipedia-tarantula.html
 1250:27 "                    "  on #e6e6ff
 1250:47 "│"  #fdfdfd on #e6e6ff
 1250:48 " "  on #f7f7f7
-1250:49 "spiders)"  #3366cc on #f7f7f7
-1250:57 " ·"  #202122 on #f7f7f7 bold
-1250:59 "                   "  on #f7f7f7
+1250:49 "[805]Archaeidae (pelican"  #3366cc on #f7f7f7
+1250:73 "     "  on #f7f7f7
 1250:78 "   "  on #ffffff
 1251:1 "   "  on #ffffff
 1251:4 "                      "  on #e6e6ff
@@ -5571,9 +5563,9 @@ input_file: tests/pages/real/wikipedia-tarantula.html
 1251:27 "                    "  on #e6e6ff
 1251:47 "│"  #fdfdfd on #e6e6ff
 1251:48 " "  on #f7f7f7
-1251:49 "[806]Archoleptonetidae"  #3366cc on #f7f7f7
-1251:71 " ·"  #202122 on #f7f7f7 bold
-1251:73 "     "  on #f7f7f7
+1251:49 "spiders)"  #3366cc on #f7f7f7
+1251:57 " ·"  #202122 on #f7f7f7 bold
+1251:59 "                   "  on #f7f7f7
 1251:78 "   "  on #ffffff
 1252:1 "   "  on #ffffff
 1252:4 "                      "  on #e6e6ff
@@ -5581,9 +5573,9 @@ input_file: tests/pages/real/wikipedia-tarantula.html
 1252:27 "                    "  on #e6e6ff
 1252:47 "│"  #fdfdfd on #e6e6ff
 1252:48 " "  on #f7f7f7
-1252:49 "[807]Austrochilidae"  #3366cc on #f7f7f7
-1252:68 " ·"  #202122 on #f7f7f7 bold
-1252:70 "        "  on #f7f7f7
+1252:49 "[806]Archoleptonetidae"  #3366cc on #f7f7f7
+1252:71 " ·"  #202122 on #f7f7f7 bold
+1252:73 "     "  on #f7f7f7
 1252:78 "   "  on #ffffff
 1253:1 "   "  on #ffffff
 1253:4 "                      "  on #e6e6ff
@@ -5591,9 +5583,9 @@ input_file: tests/pages/real/wikipedia-tarantula.html
 1253:27 "                    "  on #e6e6ff
 1253:47 "│"  #fdfdfd on #e6e6ff
 1253:48 " "  on #f7f7f7
-1253:49 "[808]Caponiidae"  #3366cc on #f7f7f7
-1253:64 " ·"  #202122 on #f7f7f7 bold
-1253:66 "            "  on #f7f7f7
+1253:49 "[807]Austrochilidae"  #3366cc on #f7f7f7
+1253:68 " ·"  #202122 on #f7f7f7 bold
+1253:70 "        "  on #f7f7f7
 1253:78 "   "  on #ffffff
 1254:1 "   "  on #ffffff
 1254:4 "                      "  on #e6e6ff
@@ -5601,8 +5593,9 @@ input_file: tests/pages/real/wikipedia-tarantula.html
 1254:27 "                    "  on #e6e6ff
 1254:47 "│"  #fdfdfd on #e6e6ff
 1254:48 " "  on #f7f7f7
-1254:49 "[809]Diguetidae (coneweb"  #3366cc on #f7f7f7
-1254:73 "     "  on #f7f7f7
+1254:49 "[808]Caponiidae"  #3366cc on #f7f7f7
+1254:64 " ·"  #202122 on #f7f7f7 bold
+1254:66 "            "  on #f7f7f7
 1254:78 "   "  on #ffffff
 1255:1 "   "  on #ffffff
 1255:4 "                      "  on #e6e6ff
@@ -5610,10 +5603,8 @@ input_file: tests/pages/real/wikipedia-tarantula.html
 1255:27 "                    "  on #e6e6ff
 1255:47 "│"  #fdfdfd on #e6e6ff
 1255:48 " "  on #f7f7f7
-1255:49 "spiders)"  #3366cc on #f7f7f7
-1255:57 " · "  #202122 on #f7f7f7 bold
-1255:60 "[810]Drymusidae"  #3366cc on #f7f7f7
-1255:75 "   "  on #f7f7f7
+1255:49 "[809]Diguetidae (coneweb"  #3366cc on #f7f7f7
+1255:73 "     "  on #f7f7f7
 1255:78 "   "  on #ffffff
 1256:1 "   "  on #ffffff
 1256:4 "                      "  on #e6e6ff
@@ -5621,9 +5612,10 @@ input_file: tests/pages/real/wikipedia-tarantula.html
 1256:27 "                    "  on #e6e6ff
 1256:47 "│"  #fdfdfd on #e6e6ff
 1256:48 " "  on #f7f7f7
-1256:49 "(false violin spiders)"  #3366cc on #f7f7f7
-1256:71 " ·"  #202122 on #f7f7f7 bold
-1256:73 "     "  on #f7f7f7
+1256:49 "spiders)"  #3366cc on #f7f7f7
+1256:57 " · "  #202122 on #f7f7f7 bold
+1256:60 "[810]Drymusidae"  #3366cc on #f7f7f7
+1256:75 "   "  on #f7f7f7
 1256:78 "   "  on #ffffff
 1257:1 "   "  on #ffffff
 1257:4 "                      "  on #e6e6ff
@@ -5631,8 +5623,9 @@ input_file: tests/pages/real/wikipedia-tarantula.html
 1257:27 "                    "  on #e6e6ff
 1257:47 "│"  #fdfdfd on #e6e6ff
 1257:48 " "  on #f7f7f7
-1257:49 "[811]Dysderidae (woodlouse"  #3366cc on #f7f7f7
-1257:75 "   "  on #f7f7f7
+1257:49 "(false violin spiders)"  #3366cc on #f7f7f7
+1257:71 " ·"  #202122 on #f7f7f7 bold
+1257:73 "     "  on #f7f7f7
 1257:78 "   "  on #ffffff
 1258:1 "   "  on #ffffff
 1258:4 "                      "  on #e6e6ff
@@ -5640,10 +5633,8 @@ input_file: tests/pages/real/wikipedia-tarantula.html
 1258:27 "                    "  on #e6e6ff
 1258:47 "│"  #fdfdfd on #e6e6ff
 1258:48 " "  on #f7f7f7
-1258:49 "hunters)"  #3366cc on #f7f7f7
-1258:57 " · "  #202122 on #f7f7f7 bold
-1258:60 "[812]Filistatidae"  #3366cc on #f7f7f7
-1258:77 " "  on #f7f7f7
+1258:49 "[811]Dysderidae (woodlouse"  #3366cc on #f7f7f7
+1258:75 "   "  on #f7f7f7
 1258:78 "   "  on #ffffff
 1259:1 "   "  on #ffffff
 1259:4 "                      "  on #e6e6ff
@@ -5651,9 +5642,10 @@ input_file: tests/pages/real/wikipedia-tarantula.html
 1259:27 "                    "  on #e6e6ff
 1259:47 "│"  #fdfdfd on #e6e6ff
 1259:48 " "  on #f7f7f7
-1259:49 "(crevice weaver spiders)"  #3366cc on #f7f7f7
-1259:73 " ·"  #202122 on #f7f7f7 bold
-1259:75 "   "  on #f7f7f7
+1259:49 "hunters)"  #3366cc on #f7f7f7
+1259:57 " · "  #202122 on #f7f7f7 bold
+1259:60 "[812]Filistatidae"  #3366cc on #f7f7f7
+1259:77 " "  on #f7f7f7
 1259:78 "   "  on #ffffff
 1260:1 "   "  on #ffffff
 1260:4 "                      "  on #e6e6ff
@@ -5661,8 +5653,9 @@ input_file: tests/pages/real/wikipedia-tarantula.html
 1260:27 "                    "  on #e6e6ff
 1260:47 "│"  #fdfdfd on #e6e6ff
 1260:48 " "  on #f7f7f7
-1260:49 "[813]Gradungulidae"  #3366cc on #f7f7f7
-1260:67 "           "  on #f7f7f7
+1260:49 "(crevice weaver spiders)"  #3366cc on #f7f7f7
+1260:73 " ·"  #202122 on #f7f7f7 bold
+1260:75 "   "  on #f7f7f7
 1260:78 "   "  on #ffffff
 1261:1 "   "  on #ffffff
 1261:4 "                      "  on #e6e6ff
@@ -5670,9 +5663,8 @@ input_file: tests/pages/real/wikipedia-tarantula.html
 1261:27 "                    "  on #e6e6ff
 1261:47 "│"  #fdfdfd on #e6e6ff
 1261:48 " "  on #f7f7f7
-1261:49 "(large-clawed spiders)"  #3366cc on #f7f7f7
-1261:71 " ·"  #202122 on #f7f7f7 bold
-1261:73 "     "  on #f7f7f7
+1261:49 "[813]Gradungulidae"  #3366cc on #f7f7f7
+1261:67 "           "  on #f7f7f7
 1261:78 "   "  on #ffffff
 1262:1 "   "  on #ffffff
 1262:4 "                      "  on #e6e6ff
@@ -5680,9 +5672,9 @@ input_file: tests/pages/real/wikipedia-tarantula.html
 1262:27 "                    "  on #e6e6ff
 1262:47 "│"  #fdfdfd on #e6e6ff
 1262:48 " "  on #f7f7f7
-1262:49 "[814]Huttoniidae"  #3366cc on #f7f7f7
-1262:65 " ·"  #202122 on #f7f7f7 bold
-1262:67 "           "  on #f7f7f7
+1262:49 "(large-clawed spiders)"  #3366cc on #f7f7f7
+1262:71 " ·"  #202122 on #f7f7f7 bold
+1262:73 "     "  on #f7f7f7
 1262:78 "   "  on #ffffff
 1263:1 "   "  on #ffffff
 1263:4 "                      "  on #e6e6ff
@@ -5690,8 +5682,9 @@ input_file: tests/pages/real/wikipedia-tarantula.html
 1263:27 "                    "  on #e6e6ff
 1263:47 "│"  #fdfdfd on #e6e6ff
 1263:48 " "  on #f7f7f7
-1263:49 "[815]Hypochilidae (lampshade"  #3366cc on #f7f7f7
-1263:77 " "  on #f7f7f7
+1263:49 "[814]Huttoniidae"  #3366cc on #f7f7f7
+1263:65 " ·"  #202122 on #f7f7f7 bold
+1263:67 "           "  on #f7f7f7
 1263:78 "   "  on #ffffff
 1264:1 "   "  on #ffffff
 1264:4 "                      "  on #e6e6ff
@@ -5699,9 +5692,8 @@ input_file: tests/pages/real/wikipedia-tarantula.html
 1264:27 "                    "  on #e6e6ff
 1264:47 "│"  #fdfdfd on #e6e6ff
 1264:48 " "  on #f7f7f7
-1264:49 "spiders)"  #3366cc on #f7f7f7
-1264:57 " ·"  #202122 on #f7f7f7 bold
-1264:59 "                   "  on #f7f7f7
+1264:49 "[815]Hypochilidae (lampshade"  #3366cc on #f7f7f7
+1264:77 " "  on #f7f7f7
 1264:78 "   "  on #ffffff
 1265:1 "   "  on #ffffff
 1265:4 "                      "  on #e6e6ff
@@ -5709,9 +5701,9 @@ input_file: tests/pages/real/wikipedia-tarantula.html
 1265:27 "                    "  on #e6e6ff
 1265:47 "│"  #fdfdfd on #e6e6ff
 1265:48 " "  on #f7f7f7
-1265:49 "[816]Leptonetidae"  #3366cc on #f7f7f7
-1265:66 " ·"  #202122 on #f7f7f7 bold
-1265:68 "          "  on #f7f7f7
+1265:49 "spiders)"  #3366cc on #f7f7f7
+1265:57 " ·"  #202122 on #f7f7f7 bold
+1265:59 "                   "  on #f7f7f7
 1265:78 "   "  on #ffffff
 1266:1 "   "  on #ffffff
 1266:4 "                      "  on #e6e6ff
@@ -5719,9 +5711,9 @@ input_file: tests/pages/real/wikipedia-tarantula.html
 1266:27 "                    "  on #e6e6ff
 1266:47 "│"  #fdfdfd on #e6e6ff
 1266:48 " "  on #f7f7f7
-1266:49 "[817]Mecysmaucheniidae"  #3366cc on #f7f7f7
-1266:71 " ·"  #202122 on #f7f7f7 bold
-1266:73 "     "  on #f7f7f7
+1266:49 "[816]Leptonetidae"  #3366cc on #f7f7f7
+1266:66 " ·"  #202122 on #f7f7f7 bold
+1266:68 "          "  on #f7f7f7
 1266:78 "   "  on #ffffff
 1267:1 "   "  on #ffffff
 1267:4 "                      "  on #e6e6ff
@@ -5729,8 +5721,9 @@ input_file: tests/pages/real/wikipedia-tarantula.html
 1267:27 "                    "  on #e6e6ff
 1267:47 "│"  #fdfdfd on #e6e6ff
 1267:48 " "  on #f7f7f7
-1267:49 "[818]Ochyroceratidae (midget"  #3366cc on #f7f7f7
-1267:77 " "  on #f7f7f7
+1267:49 "[817]Mecysmaucheniidae"  #3366cc on #f7f7f7
+1267:71 " ·"  #202122 on #f7f7f7 bold
+1267:73 "     "  on #f7f7f7
 1267:78 "   "  on #ffffff
 1268:1 "   "  on #ffffff
 1268:4 "                      "  on #e6e6ff
@@ -5738,9 +5731,8 @@ input_file: tests/pages/real/wikipedia-tarantula.html
 1268:27 "                    "  on #e6e6ff
 1268:47 "│"  #fdfdfd on #e6e6ff
 1268:48 " "  on #f7f7f7
-1268:49 "ground weavers)"  #3366cc on #f7f7f7
-1268:64 " ·"  #202122 on #f7f7f7 bold
-1268:66 "            "  on #f7f7f7
+1268:49 "[818]Ochyroceratidae (midget"  #3366cc on #f7f7f7
+1268:77 " "  on #f7f7f7
 1268:78 "   "  on #ffffff
 1269:1 "   "  on #ffffff
 1269:4 "                      "  on #e6e6ff
@@ -5748,30 +5740,30 @@ input_file: tests/pages/real/wikipedia-tarantula.html
 1269:27 "                    "  on #e6e6ff
 1269:47 "│"  #fdfdfd on #e6e6ff
 1269:48 " "  on #f7f7f7
-1269:49 "[819]Oonopidae (goblin"  #3366cc on #f7f7f7 bold
-1269:71 "       "  on #f7f7f7
+1269:49 "ground weavers)"  #3366cc on #f7f7f7
+1269:64 " ·"  #202122 on #f7f7f7 bold
+1269:66 "            "  on #f7f7f7
 1269:78 "   "  on #ffffff
 1270:1 "   "  on #ffffff
 1270:4 "                      "  on #e6e6ff
 1270:26 "│"  #fdfdfd on #e6e6ff
-1270:27 "  "  on #e6e6ff
-1270:29 "Non-entelegynes"  #202122 on #e6e6ff bold
-1270:44 "   "  on #e6e6ff
+1270:27 "                    "  on #e6e6ff
 1270:47 "│"  #fdfdfd on #e6e6ff
 1270:48 " "  on #f7f7f7
-1270:49 "spiders)"  #3366cc on #f7f7f7 bold
-1270:57 " ·"  #202122 on #f7f7f7 bold
-1270:59 "                   "  on #f7f7f7
+1270:49 "[819]Oonopidae (goblin"  #3366cc on #f7f7f7 bold
+1270:71 "       "  on #f7f7f7
 1270:78 "   "  on #ffffff
 1271:1 "   "  on #ffffff
 1271:4 "                      "  on #e6e6ff
 1271:26 "│"  #fdfdfd on #e6e6ff
-1271:27 "                    "  on #e6e6ff
+1271:27 "  "  on #e6e6ff
+1271:29 "Non-entelegynes"  #202122 on #e6e6ff bold
+1271:44 "   "  on #e6e6ff
 1271:47 "│"  #fdfdfd on #e6e6ff
 1271:48 " "  on #f7f7f7
-1271:49 "[820]Orsolobidae"  #3366cc on #f7f7f7
-1271:65 " ·"  #202122 on #f7f7f7 bold
-1271:67 "           "  on #f7f7f7
+1271:49 "spiders)"  #3366cc on #f7f7f7 bold
+1271:57 " ·"  #202122 on #f7f7f7 bold
+1271:59 "                   "  on #f7f7f7
 1271:78 "   "  on #ffffff
 1272:1 "   "  on #ffffff
 1272:4 "                      "  on #e6e6ff
@@ -5779,9 +5771,9 @@ input_file: tests/pages/real/wikipedia-tarantula.html
 1272:27 "                    "  on #e6e6ff
 1272:47 "│"  #fdfdfd on #e6e6ff
 1272:48 " "  on #f7f7f7
-1272:49 "[821]Pacullidae"  #3366cc on #f7f7f7
-1272:64 " ·"  #202122 on #f7f7f7 bold
-1272:66 "            "  on #f7f7f7
+1272:49 "[820]Orsolobidae"  #3366cc on #f7f7f7
+1272:65 " ·"  #202122 on #f7f7f7 bold
+1272:67 "           "  on #f7f7f7
 1272:78 "   "  on #ffffff
 1273:1 "   "  on #ffffff
 1273:4 "                      "  on #e6e6ff
@@ -5789,7 +5781,8 @@ input_file: tests/pages/real/wikipedia-tarantula.html
 1273:27 "                    "  on #e6e6ff
 1273:47 "│"  #fdfdfd on #e6e6ff
 1273:48 " "  on #f7f7f7
-1273:49 "[822]Palpimanidae"  #3366cc on #f7f7f7
+1273:49 "[821]Pacullidae"  #3366cc on #f7f7f7
+1273:64 " ·"  #202122 on #f7f7f7 bold
 1273:66 "            "  on #f7f7f7
 1273:78 "   "  on #ffffff
 1274:1 "   "  on #ffffff
@@ -5798,9 +5791,8 @@ input_file: tests/pages/real/wikipedia-tarantula.html
 1274:27 "                    "  on #e6e6ff
 1274:47 "│"  #fdfdfd on #e6e6ff
 1274:48 " "  on #f7f7f7
-1274:49 "(palp-footed spiders)"  #3366cc on #f7f7f7
-1274:70 " ·"  #202122 on #f7f7f7 bold
-1274:72 "      "  on #f7f7f7
+1274:49 "[822]Palpimanidae"  #3366cc on #f7f7f7
+1274:66 "            "  on #f7f7f7
 1274:78 "   "  on #ffffff
 1275:1 "   "  on #ffffff
 1275:4 "                      "  on #e6e6ff
@@ -5808,9 +5800,9 @@ input_file: tests/pages/real/wikipedia-tarantula.html
 1275:27 "                    "  on #e6e6ff
 1275:47 "│"  #fdfdfd on #e6e6ff
 1275:48 " "  on #f7f7f7
-1275:49 "[823]Periegopidae"  #3366cc on #f7f7f7
-1275:66 " ·"  #202122 on #f7f7f7 bold
-1275:68 "          "  on #f7f7f7
+1275:49 "(palp-footed spiders)"  #3366cc on #f7f7f7
+1275:70 " ·"  #202122 on #f7f7f7 bold
+1275:72 "      "  on #f7f7f7
 1275:78 "   "  on #ffffff
 1276:1 "   "  on #ffffff
 1276:4 "                      "  on #e6e6ff
@@ -5818,8 +5810,9 @@ input_file: tests/pages/real/wikipedia-tarantula.html
 1276:27 "                    "  on #e6e6ff
 1276:47 "│"  #fdfdfd on #e6e6ff
 1276:48 " "  on #f7f7f7
-1276:49 "[824]Pholcidae (cellar"  #3366cc on #f7f7f7 bold
-1276:71 "       "  on #f7f7f7
+1276:49 "[823]Periegopidae"  #3366cc on #f7f7f7
+1276:66 " ·"  #202122 on #f7f7f7 bold
+1276:68 "          "  on #f7f7f7
 1276:78 "   "  on #ffffff
 1277:1 "   "  on #ffffff
 1277:4 "                      "  on #e6e6ff
@@ -5827,9 +5820,8 @@ input_file: tests/pages/real/wikipedia-tarantula.html
 1277:27 "                    "  on #e6e6ff
 1277:47 "│"  #fdfdfd on #e6e6ff
 1277:48 " "  on #f7f7f7
-1277:49 "spiders)"  #3366cc on #f7f7f7 bold
-1277:57 " ·"  #202122 on #f7f7f7 bold
-1277:59 "                   "  on #f7f7f7
+1277:49 "[824]Pholcidae (cellar"  #3366cc on #f7f7f7 bold
+1277:71 "       "  on #f7f7f7
 1277:78 "   "  on #ffffff
 1278:1 "   "  on #ffffff
 1278:4 "                      "  on #e6e6ff
@@ -5837,9 +5829,9 @@ input_file: tests/pages/real/wikipedia-tarantula.html
 1278:27 "                    "  on #e6e6ff
 1278:47 "│"  #fdfdfd on #e6e6ff
 1278:48 " "  on #f7f7f7
-1278:49 "[825]Plectreuridae"  #3366cc on #f7f7f7
-1278:67 " ·"  #202122 on #f7f7f7 bold
-1278:69 "         "  on #f7f7f7
+1278:49 "spiders)"  #3366cc on #f7f7f7 bold
+1278:57 " ·"  #202122 on #f7f7f7 bold
+1278:59 "                   "  on #f7f7f7
 1278:78 "   "  on #ffffff
 1279:1 "   "  on #ffffff
 1279:4 "                      "  on #e6e6ff
@@ -5847,7 +5839,7 @@ input_file: tests/pages/real/wikipedia-tarantula.html
 1279:27 "                    "  on #e6e6ff
 1279:47 "│"  #fdfdfd on #e6e6ff
 1279:48 " "  on #f7f7f7
-1279:49 "[826]Psilodercidae"  #3366cc on #f7f7f7
+1279:49 "[825]Plectreuridae"  #3366cc on #f7f7f7
 1279:67 " ·"  #202122 on #f7f7f7 bold
 1279:69 "         "  on #f7f7f7
 1279:78 "   "  on #ffffff
@@ -5857,8 +5849,9 @@ input_file: tests/pages/real/wikipedia-tarantula.html
 1280:27 "                    "  on #e6e6ff
 1280:47 "│"  #fdfdfd on #e6e6ff
 1280:48 " "  on #f7f7f7
-1280:49 "[827]Scytodidae (spitting"  #3366cc on #f7f7f7
-1280:74 "    "  on #f7f7f7
+1280:49 "[826]Psilodercidae"  #3366cc on #f7f7f7
+1280:67 " ·"  #202122 on #f7f7f7 bold
+1280:69 "         "  on #f7f7f7
 1280:78 "   "  on #ffffff
 1281:1 "   "  on #ffffff
 1281:4 "                      "  on #e6e6ff
@@ -5866,10 +5859,8 @@ input_file: tests/pages/real/wikipedia-tarantula.html
 1281:27 "                    "  on #e6e6ff
 1281:47 "│"  #fdfdfd on #e6e6ff
 1281:48 " "  on #f7f7f7
-1281:49 "spiders)"  #3366cc on #f7f7f7
-1281:57 " · "  #202122 on #f7f7f7 bold
-1281:60 "[828]Segestriidae"  #3366cc on #f7f7f7
-1281:77 " "  on #f7f7f7
+1281:49 "[827]Scytodidae (spitting"  #3366cc on #f7f7f7
+1281:74 "    "  on #f7f7f7
 1281:78 "   "  on #ffffff
 1282:1 "   "  on #ffffff
 1282:4 "                      "  on #e6e6ff
@@ -5877,9 +5868,10 @@ input_file: tests/pages/real/wikipedia-tarantula.html
 1282:27 "                    "  on #e6e6ff
 1282:47 "│"  #fdfdfd on #e6e6ff
 1282:48 " "  on #f7f7f7
-1282:49 "(tube-dwelling spiders)"  #3366cc on #f7f7f7
-1282:72 " ·"  #202122 on #f7f7f7 bold
-1282:74 "    "  on #f7f7f7
+1282:49 "spiders)"  #3366cc on #f7f7f7
+1282:57 " · "  #202122 on #f7f7f7 bold
+1282:60 "[828]Segestriidae"  #3366cc on #f7f7f7
+1282:77 " "  on #f7f7f7
 1282:78 "   "  on #ffffff
 1283:1 "   "  on #ffffff
 1283:4 "                      "  on #e6e6ff
@@ -5887,8 +5879,9 @@ input_file: tests/pages/real/wikipedia-tarantula.html
 1283:27 "                    "  on #e6e6ff
 1283:47 "│"  #fdfdfd on #e6e6ff
 1283:48 " "  on #f7f7f7
-1283:49 "[829]Sicariidae (violin"  #3366cc on #f7f7f7
-1283:72 "      "  on #f7f7f7
+1283:49 "(tube-dwelling spiders)"  #3366cc on #f7f7f7
+1283:72 " ·"  #202122 on #f7f7f7 bold
+1283:74 "    "  on #f7f7f7
 1283:78 "   "  on #ffffff
 1284:1 "   "  on #ffffff
 1284:4 "                      "  on #e6e6ff
@@ -5896,9 +5889,8 @@ input_file: tests/pages/real/wikipedia-tarantula.html
 1284:27 "                    "  on #e6e6ff
 1284:47 "│"  #fdfdfd on #e6e6ff
 1284:48 " "  on #f7f7f7
-1284:49 "spiders, assassin spiders)"  #3366cc on #f7f7f7
-1284:75 " ·"  #202122 on #f7f7f7 bold
-1284:77 " "  on #f7f7f7
+1284:49 "[829]Sicariidae (violin"  #3366cc on #f7f7f7
+1284:72 "      "  on #f7f7f7
 1284:78 "   "  on #ffffff
 1285:1 "   "  on #ffffff
 1285:4 "                      "  on #e6e6ff
@@ -5906,9 +5898,9 @@ input_file: tests/pages/real/wikipedia-tarantula.html
 1285:27 "                    "  on #e6e6ff
 1285:47 "│"  #fdfdfd on #e6e6ff
 1285:48 " "  on #f7f7f7
-1285:49 "[830]Stenochilidae"  #3366cc on #f7f7f7
-1285:67 " ·"  #202122 on #f7f7f7 bold
-1285:69 "         "  on #f7f7f7
+1285:49 "spiders, assassin spiders)"  #3366cc on #f7f7f7
+1285:75 " ·"  #202122 on #f7f7f7 bold
+1285:77 " "  on #f7f7f7
 1285:78 "   "  on #ffffff
 1286:1 "   "  on #ffffff
 1286:4 "                      "  on #e6e6ff
@@ -5916,8 +5908,9 @@ input_file: tests/pages/real/wikipedia-tarantula.html
 1286:27 "                    "  on #e6e6ff
 1286:47 "│"  #fdfdfd on #e6e6ff
 1286:48 " "  on #f7f7f7
-1286:49 "[831]Telemidae (long-legged"  #3366cc on #f7f7f7
-1286:76 "  "  on #f7f7f7
+1286:49 "[830]Stenochilidae"  #3366cc on #f7f7f7
+1286:67 " ·"  #202122 on #f7f7f7 bold
+1286:69 "         "  on #f7f7f7
 1286:78 "   "  on #ffffff
 1287:1 "   "  on #ffffff
 1287:4 "                      "  on #e6e6ff
@@ -5925,9 +5918,8 @@ input_file: tests/pages/real/wikipedia-tarantula.html
 1287:27 "                    "  on #e6e6ff
 1287:47 "│"  #fdfdfd on #e6e6ff
 1287:48 " "  on #f7f7f7
-1287:49 "cave spiders)"  #3366cc on #f7f7f7
-1287:62 " ·"  #202122 on #f7f7f7 bold
-1287:64 "              "  on #f7f7f7
+1287:49 "[831]Telemidae (long-legged"  #3366cc on #f7f7f7
+1287:76 "  "  on #f7f7f7
 1287:78 "   "  on #ffffff
 1288:1 "   "  on #ffffff
 1288:4 "                      "  on #e6e6ff
@@ -5935,8 +5927,9 @@ input_file: tests/pages/real/wikipedia-tarantula.html
 1288:27 "                    "  on #e6e6ff
 1288:47 "│"  #fdfdfd on #e6e6ff
 1288:48 " "  on #f7f7f7
-1288:49 "[832]Tetrablemmidae (armored"  #3366cc on #f7f7f7
-1288:77 " "  on #f7f7f7
+1288:49 "cave spiders)"  #3366cc on #f7f7f7
+1288:62 " ·"  #202122 on #f7f7f7 bold
+1288:64 "              "  on #f7f7f7
 1288:78 "   "  on #ffffff
 1289:1 "   "  on #ffffff
 1289:4 "                      "  on #e6e6ff
@@ -5944,9 +5937,8 @@ input_file: tests/pages/real/wikipedia-tarantula.html
 1289:27 "                    "  on #e6e6ff
 1289:47 "│"  #fdfdfd on #e6e6ff
 1289:48 " "  on #f7f7f7
-1289:49 "spiders)"  #3366cc on #f7f7f7
-1289:57 " ·"  #202122 on #f7f7f7 bold
-1289:59 "                   "  on #f7f7f7
+1289:49 "[832]Tetrablemmidae (armored"  #3366cc on #f7f7f7
+1289:77 " "  on #f7f7f7
 1289:78 "   "  on #ffffff
 1290:1 "   "  on #ffffff
 1290:4 "                      "  on #e6e6ff
@@ -5954,8 +5946,9 @@ input_file: tests/pages/real/wikipedia-tarantula.html
 1290:27 "                    "  on #e6e6ff
 1290:47 "│"  #fdfdfd on #e6e6ff
 1290:48 " "  on #f7f7f7
-1290:49 "[833]Trogloraptoridae"  #3366cc on #f7f7f7
-1290:70 "        "  on #f7f7f7
+1290:49 "spiders)"  #3366cc on #f7f7f7
+1290:57 " ·"  #202122 on #f7f7f7 bold
+1290:59 "                   "  on #f7f7f7
 1290:78 "   "  on #ffffff
 1291:1 "   "  on #ffffff
 1291:4 "                      "  on #e6e6ff
@@ -5963,31 +5956,31 @@ input_file: tests/pages/real/wikipedia-tarantula.html
 1291:27 "                    "  on #e6e6ff
 1291:47 "│"  #fdfdfd on #e6e6ff
 1291:48 " "  on #f7f7f7
-1291:49 "("  #3366cc on #f7f7f7
-1291:50 "Trogloraptor marchingtoni"  #3366cc on #f7f7f7 italic
-1291:75 ")"  #3366cc on #f7f7f7
-1291:76 "  "  on #f7f7f7
+1291:49 "[833]Trogloraptoridae"  #3366cc on #f7f7f7
+1291:70 "        "  on #f7f7f7
 1291:78 "   "  on #ffffff
 1292:1 "   "  on #ffffff
 1292:4 "                      "  on #e6e6ff
 1292:26 "│"  #fdfdfd on #e6e6ff
 1292:27 "                    "  on #e6e6ff
 1292:47 "│"  #fdfdfd on #e6e6ff
-1292:48 "                              "  on #f7f7f7
+1292:48 " "  on #f7f7f7
+1292:49 "("  #3366cc on #f7f7f7
+1292:50 "Trogloraptor marchingtoni"  #3366cc on #f7f7f7 italic
+1292:75 ")"  #3366cc on #f7f7f7
+1292:76 "  "  on #f7f7f7
 1292:78 "   "  on #ffffff
 1293:1 "   "  on #ffffff
 1293:4 "                      "  on #e6e6ff
 1293:26 "│"  #fdfdfd on #e6e6ff
-1293:27 "────────────────────┼─────────────────────────────"  #fdfdfd on #fdfdfd
-1293:77 " "  on #fdfdfd
+1293:27 "                    "  on #e6e6ff
+1293:47 "│"  #fdfdfd on #e6e6ff
+1293:48 "                              "  on #f7f7f7
 1293:78 "   "  on #ffffff
 1294:1 "   "  on #ffffff
 1294:4 "                      "  on #e6e6ff
 1294:26 "│"  #fdfdfd on #e6e6ff
-1294:27 "                    "  on #e6e6ff
-1294:47 "│"  #fdfdfd on #e6e6ff
-1294:48 " "  on #fdfdfd
-1294:49 "[835]Agelenidae (araneomorph"  #3366cc on #fdfdfd bold
+1294:27 "────────────────────┼─────────────────────────────"  #fdfdfd on #fdfdfd
 1294:77 " "  on #fdfdfd
 1294:78 "   "  on #ffffff
 1295:1 "   "  on #ffffff
@@ -5996,9 +5989,8 @@ input_file: tests/pages/real/wikipedia-tarantula.html
 1295:27 "                    "  on #e6e6ff
 1295:47 "│"  #fdfdfd on #e6e6ff
 1295:48 " "  on #fdfdfd
-1295:49 "funnel weavers)"  #3366cc on #fdfdfd bold
-1295:64 " ·"  #202122 on #fdfdfd bold
-1295:66 "            "  on #fdfdfd
+1295:49 "[835]Agelenidae (araneomorph"  #3366cc on #fdfdfd bold
+1295:77 " "  on #fdfdfd
 1295:78 "   "  on #ffffff
 1296:1 "   "  on #ffffff
 1296:4 "                      "  on #e6e6ff
@@ -6006,8 +5998,9 @@ input_file: tests/pages/real/wikipedia-tarantula.html
 1296:27 "                    "  on #e6e6ff
 1296:47 "│"  #fdfdfd on #e6e6ff
 1296:48 " "  on #fdfdfd
-1296:49 "[836]Amaurobiidae (tangled"  #3366cc on #fdfdfd
-1296:75 "   "  on #fdfdfd
+1296:49 "funnel weavers)"  #3366cc on #fdfdfd bold
+1296:64 " ·"  #202122 on #fdfdfd bold
+1296:66 "            "  on #fdfdfd
 1296:78 "   "  on #ffffff
 1297:1 "   "  on #ffffff
 1297:4 "                      "  on #e6e6ff
@@ -6015,9 +6008,8 @@ input_file: tests/pages/real/wikipedia-tarantula.html
 1297:27 "                    "  on #e6e6ff
 1297:47 "│"  #fdfdfd on #e6e6ff
 1297:48 " "  on #fdfdfd
-1297:49 "nest spiders)"  #3366cc on #fdfdfd
-1297:62 " ·"  #202122 on #fdfdfd bold
-1297:64 "              "  on #fdfdfd
+1297:49 "[836]Amaurobiidae (tangled"  #3366cc on #fdfdfd
+1297:75 "   "  on #fdfdfd
 1297:78 "   "  on #ffffff
 1298:1 "   "  on #ffffff
 1298:4 "                      "  on #e6e6ff
@@ -6025,7 +6017,7 @@ input_file: tests/pages/real/wikipedia-tarantula.html
 1298:27 "                    "  on #e6e6ff
 1298:47 "│"  #fdfdfd on #e6e6ff
 1298:48 " "  on #fdfdfd
-1298:49 "[837]Anapidae"  #3366cc on #fdfdfd
+1298:49 "nest spiders)"  #3366cc on #fdfdfd
 1298:62 " ·"  #202122 on #fdfdfd bold
 1298:64 "              "  on #fdfdfd
 1298:78 "   "  on #ffffff
@@ -6035,9 +6027,9 @@ input_file: tests/pages/real/wikipedia-tarantula.html
 1299:27 "                    "  on #e6e6ff
 1299:47 "│"  #fdfdfd on #e6e6ff
 1299:48 " "  on #fdfdfd
-1299:49 "[838]Ancylometidae"  #3366cc on #fdfdfd
-1299:67 " ·"  #202122 on #fdfdfd bold
-1299:69 "         "  on #fdfdfd
+1299:49 "[837]Anapidae"  #3366cc on #fdfdfd
+1299:62 " ·"  #202122 on #fdfdfd bold
+1299:64 "              "  on #fdfdfd
 1299:78 "   "  on #ffffff
 1300:1 "   "  on #ffffff
 1300:4 "                      "  on #e6e6ff
@@ -6045,8 +6037,9 @@ input_file: tests/pages/real/wikipedia-tarantula.html
 1300:27 "                    "  on #e6e6ff
 1300:47 "│"  #fdfdfd on #e6e6ff
 1300:48 " "  on #fdfdfd
-1300:49 "[839]Anyphaenidae"  #3366cc on #fdfdfd
-1300:66 "            "  on #fdfdfd
+1300:49 "[838]Ancylometidae"  #3366cc on #fdfdfd
+1300:67 " ·"  #202122 on #fdfdfd bold
+1300:69 "         "  on #fdfdfd
 1300:78 "   "  on #ffffff
 1301:1 "   "  on #ffffff
 1301:4 "                      "  on #e6e6ff
@@ -6054,9 +6047,8 @@ input_file: tests/pages/real/wikipedia-tarantula.html
 1301:27 "                    "  on #e6e6ff
 1301:47 "│"  #fdfdfd on #e6e6ff
 1301:48 " "  on #fdfdfd
-1301:49 "(anyphaenid sac spiders)"  #3366cc on #fdfdfd
-1301:73 " ·"  #202122 on #fdfdfd bold
-1301:75 "   "  on #fdfdfd
+1301:49 "[839]Anyphaenidae"  #3366cc on #fdfdfd
+1301:66 "            "  on #fdfdfd
 1301:78 "   "  on #ffffff
 1302:1 "   "  on #ffffff
 1302:4 "                      "  on #e6e6ff
@@ -6064,7 +6056,8 @@ input_file: tests/pages/real/wikipedia-tarantula.html
 1302:27 "                    "  on #e6e6ff
 1302:47 "│"  #fdfdfd on #e6e6ff
 1302:48 " "  on #fdfdfd
-1302:49 "[840]Araneidae (orb-weaver"  #3366cc on #fdfdfd bold
+1302:49 "(anyphaenid sac spiders)"  #3366cc on #fdfdfd
+1302:73 " ·"  #202122 on #fdfdfd bold
 1302:75 "   "  on #fdfdfd
 1302:78 "   "  on #ffffff
 1303:1 "   "  on #ffffff
@@ -6073,10 +6066,7 @@ input_file: tests/pages/real/wikipedia-tarantula.html
 1303:27 "                    "  on #e6e6ff
 1303:47 "│"  #fdfdfd on #e6e6ff
 1303:48 " "  on #fdfdfd
-1303:49 "spiders)"  #3366cc on #fdfdfd bold
-1303:57 " · "  #202122 on #fdfdfd bold
-1303:60 "[841]Arkyidae"  #3366cc on #fdfdfd
-1303:73 " ·"  #202122 on #fdfdfd bold
+1303:49 "[840]Araneidae (orb-weaver"  #3366cc on #fdfdfd bold
 1303:75 "   "  on #fdfdfd
 1303:78 "   "  on #ffffff
 1304:1 "   "  on #ffffff
@@ -6085,9 +6075,11 @@ input_file: tests/pages/real/wikipedia-tarantula.html
 1304:27 "                    "  on #e6e6ff
 1304:47 "│"  #fdfdfd on #e6e6ff
 1304:48 " "  on #fdfdfd
-1304:49 "[842]Cheiracanthiidae"  #3366cc on #fdfdfd
-1304:70 " ·"  #202122 on #fdfdfd bold
-1304:72 "      "  on #fdfdfd
+1304:49 "spiders)"  #3366cc on #fdfdfd bold
+1304:57 " · "  #202122 on #fdfdfd bold
+1304:60 "[841]Arkyidae"  #3366cc on #fdfdfd
+1304:73 " ·"  #202122 on #fdfdfd bold
+1304:75 "   "  on #fdfdfd
 1304:78 "   "  on #ffffff
 1305:1 "   "  on #ffffff
 1305:4 "                      "  on #e6e6ff
@@ -6095,9 +6087,9 @@ input_file: tests/pages/real/wikipedia-tarantula.html
 1305:27 "                    "  on #e6e6ff
 1305:47 "│"  #fdfdfd on #e6e6ff
 1305:48 " "  on #fdfdfd
-1305:49 "[843]Cicurinidae"  #3366cc on #fdfdfd
-1305:65 " ·"  #202122 on #fdfdfd bold
-1305:67 "           "  on #fdfdfd
+1305:49 "[842]Cheiracanthiidae"  #3366cc on #fdfdfd
+1305:70 " ·"  #202122 on #fdfdfd bold
+1305:72 "      "  on #fdfdfd
 1305:78 "   "  on #ffffff
 1306:1 "   "  on #ffffff
 1306:4 "                      "  on #e6e6ff
@@ -6105,9 +6097,9 @@ input_file: tests/pages/real/wikipedia-tarantula.html
 1306:27 "                    "  on #e6e6ff
 1306:47 "│"  #fdfdfd on #e6e6ff
 1306:48 " "  on #fdfdfd
-1306:49 "[844]Cithaeronidae"  #3366cc on #fdfdfd
-1306:67 " ·"  #202122 on #fdfdfd bold
-1306:69 "         "  on #fdfdfd
+1306:49 "[843]Cicurinidae"  #3366cc on #fdfdfd
+1306:65 " ·"  #202122 on #fdfdfd bold
+1306:67 "           "  on #fdfdfd
 1306:78 "   "  on #ffffff
 1307:1 "   "  on #ffffff
 1307:4 "                      "  on #e6e6ff
@@ -6115,8 +6107,9 @@ input_file: tests/pages/real/wikipedia-tarantula.html
 1307:27 "                    "  on #e6e6ff
 1307:47 "│"  #fdfdfd on #e6e6ff
 1307:48 " "  on #fdfdfd
-1307:49 "[845]Clubionidae (sac"  #3366cc on #fdfdfd
-1307:70 "        "  on #fdfdfd
+1307:49 "[844]Cithaeronidae"  #3366cc on #fdfdfd
+1307:67 " ·"  #202122 on #fdfdfd bold
+1307:69 "         "  on #fdfdfd
 1307:78 "   "  on #ffffff
 1308:1 "   "  on #ffffff
 1308:4 "                      "  on #e6e6ff
@@ -6124,10 +6117,8 @@ input_file: tests/pages/real/wikipedia-tarantula.html
 1308:27 "                    "  on #e6e6ff
 1308:47 "│"  #fdfdfd on #e6e6ff
 1308:48 " "  on #fdfdfd
-1308:49 "spiders)"  #3366cc on #fdfdfd
-1308:57 " · "  #202122 on #fdfdfd bold
-1308:60 "[846]Corinnidae"  #3366cc on #fdfdfd
-1308:75 "   "  on #fdfdfd
+1308:49 "[845]Clubionidae (sac"  #3366cc on #fdfdfd
+1308:70 "        "  on #fdfdfd
 1308:78 "   "  on #ffffff
 1309:1 "   "  on #ffffff
 1309:4 "                      "  on #e6e6ff
@@ -6135,9 +6126,10 @@ input_file: tests/pages/real/wikipedia-tarantula.html
 1309:27 "                    "  on #e6e6ff
 1309:47 "│"  #fdfdfd on #e6e6ff
 1309:48 " "  on #fdfdfd
-1309:49 "(dark sac spiders)"  #3366cc on #fdfdfd
-1309:67 " ·"  #202122 on #fdfdfd bold
-1309:69 "         "  on #fdfdfd
+1309:49 "spiders)"  #3366cc on #fdfdfd
+1309:57 " · "  #202122 on #fdfdfd bold
+1309:60 "[846]Corinnidae"  #3366cc on #fdfdfd
+1309:75 "   "  on #fdfdfd
 1309:78 "   "  on #ffffff
 1310:1 "   "  on #ffffff
 1310:4 "                      "  on #e6e6ff
@@ -6145,8 +6137,9 @@ input_file: tests/pages/real/wikipedia-tarantula.html
 1310:27 "                    "  on #e6e6ff
 1310:47 "│"  #fdfdfd on #e6e6ff
 1310:48 " "  on #fdfdfd
-1310:49 "[847]Ctenidae (wandering"  #3366cc on #fdfdfd
-1310:73 "     "  on #fdfdfd
+1310:49 "(dark sac spiders)"  #3366cc on #fdfdfd
+1310:67 " ·"  #202122 on #fdfdfd bold
+1310:69 "         "  on #fdfdfd
 1310:78 "   "  on #ffffff
 1311:1 "   "  on #ffffff
 1311:4 "                      "  on #e6e6ff
@@ -6154,7 +6147,7 @@ input_file: tests/pages/real/wikipedia-tarantula.html
 1311:27 "                    "  on #e6e6ff
 1311:47 "│"  #fdfdfd on #e6e6ff
 1311:48 " "  on #fdfdfd
-1311:49 "spiders or tropical wolf"  #3366cc on #fdfdfd
+1311:49 "[847]Ctenidae (wandering"  #3366cc on #fdfdfd
 1311:73 "     "  on #fdfdfd
 1311:78 "   "  on #ffffff
 1312:1 "   "  on #ffffff
@@ -6163,9 +6156,8 @@ input_file: tests/pages/real/wikipedia-tarantula.html
 1312:27 "                    "  on #e6e6ff
 1312:47 "│"  #fdfdfd on #e6e6ff
 1312:48 " "  on #fdfdfd
-1312:49 "spiders)"  #3366cc on #fdfdfd
-1312:57 " ·"  #202122 on #fdfdfd bold
-1312:59 "                   "  on #fdfdfd
+1312:49 "spiders or tropical wolf"  #3366cc on #fdfdfd
+1312:73 "     "  on #fdfdfd
 1312:78 "   "  on #ffffff
 1313:1 "   "  on #ffffff
 1313:4 "                      "  on #e6e6ff
@@ -6173,9 +6165,9 @@ input_file: tests/pages/real/wikipedia-tarantula.html
 1313:27 "                    "  on #e6e6ff
 1313:47 "│"  #fdfdfd on #e6e6ff
 1313:48 " "  on #fdfdfd
-1313:49 "[848]Cyatholipidae"  #3366cc on #fdfdfd
-1313:67 " ·"  #202122 on #fdfdfd bold
-1313:69 "         "  on #fdfdfd
+1313:49 "spiders)"  #3366cc on #fdfdfd
+1313:57 " ·"  #202122 on #fdfdfd bold
+1313:59 "                   "  on #fdfdfd
 1313:78 "   "  on #ffffff
 1314:1 "   "  on #ffffff
 1314:4 "                      "  on #e6e6ff
@@ -6183,9 +6175,9 @@ input_file: tests/pages/real/wikipedia-tarantula.html
 1314:27 "                    "  on #e6e6ff
 1314:47 "│"  #fdfdfd on #e6e6ff
 1314:48 " "  on #fdfdfd
-1314:49 "[849]Cybaeidae"  #3366cc on #fdfdfd
-1314:63 " ·"  #202122 on #fdfdfd bold
-1314:65 "             "  on #fdfdfd
+1314:49 "[848]Cyatholipidae"  #3366cc on #fdfdfd
+1314:67 " ·"  #202122 on #fdfdfd bold
+1314:69 "         "  on #fdfdfd
 1314:78 "   "  on #ffffff
 1315:1 "   "  on #ffffff
 1315:4 "                      "  on #e6e6ff
@@ -6193,9 +6185,9 @@ input_file: tests/pages/real/wikipedia-tarantula.html
 1315:27 "                    "  on #e6e6ff
 1315:47 "│"  #fdfdfd on #e6e6ff
 1315:48 " "  on #fdfdfd
-1315:49 "[850]Cycloctenidae"  #3366cc on #fdfdfd
-1315:67 " ·"  #202122 on #fdfdfd bold
-1315:69 "         "  on #fdfdfd
+1315:49 "[849]Cybaeidae"  #3366cc on #fdfdfd
+1315:63 " ·"  #202122 on #fdfdfd bold
+1315:65 "             "  on #fdfdfd
 1315:78 "   "  on #ffffff
 1316:1 "   "  on #ffffff
 1316:4 "                      "  on #e6e6ff
@@ -6203,8 +6195,9 @@ input_file: tests/pages/real/wikipedia-tarantula.html
 1316:27 "                    "  on #e6e6ff
 1316:47 "│"  #fdfdfd on #e6e6ff
 1316:48 " "  on #fdfdfd
-1316:49 "[851]Deinopidae (net-casting"  #3366cc on #fdfdfd
-1316:77 " "  on #fdfdfd
+1316:49 "[850]Cycloctenidae"  #3366cc on #fdfdfd
+1316:67 " ·"  #202122 on #fdfdfd bold
+1316:69 "         "  on #fdfdfd
 1316:78 "   "  on #ffffff
 1317:1 "   "  on #ffffff
 1317:4 "                      "  on #e6e6ff
@@ -6212,10 +6205,8 @@ input_file: tests/pages/real/wikipedia-tarantula.html
 1317:27 "                    "  on #e6e6ff
 1317:47 "│"  #fdfdfd on #e6e6ff
 1317:48 " "  on #fdfdfd
-1317:49 "spiders)"  #3366cc on #fdfdfd
-1317:57 " · "  #202122 on #fdfdfd bold
-1317:60 "[852]Desidae"  #3366cc on #fdfdfd
-1317:72 "      "  on #fdfdfd
+1317:49 "[851]Deinopidae (net-casting"  #3366cc on #fdfdfd
+1317:77 " "  on #fdfdfd
 1317:78 "   "  on #ffffff
 1318:1 "   "  on #ffffff
 1318:4 "                      "  on #e6e6ff
@@ -6223,9 +6214,10 @@ input_file: tests/pages/real/wikipedia-tarantula.html
 1318:27 "                    "  on #e6e6ff
 1318:47 "│"  #fdfdfd on #e6e6ff
 1318:48 " "  on #fdfdfd
-1318:49 "(intertidal spiders)"  #3366cc on #fdfdfd
-1318:69 " ·"  #202122 on #fdfdfd bold
-1318:71 "       "  on #fdfdfd
+1318:49 "spiders)"  #3366cc on #fdfdfd
+1318:57 " · "  #202122 on #fdfdfd bold
+1318:60 "[852]Desidae"  #3366cc on #fdfdfd
+1318:72 "      "  on #fdfdfd
 1318:78 "   "  on #ffffff
 1319:1 "   "  on #ffffff
 1319:4 "                      "  on #e6e6ff
@@ -6233,9 +6225,9 @@ input_file: tests/pages/real/wikipedia-tarantula.html
 1319:27 "                    "  on #e6e6ff
 1319:47 "│"  #fdfdfd on #e6e6ff
 1319:48 " "  on #fdfdfd
-1319:49 "[853]Dictynidae"  #3366cc on #fdfdfd
-1319:64 " ·"  #202122 on #fdfdfd bold
-1319:66 "            "  on #fdfdfd
+1319:49 "(intertidal spiders)"  #3366cc on #fdfdfd
+1319:69 " ·"  #202122 on #fdfdfd bold
+1319:71 "       "  on #fdfdfd
 1319:78 "   "  on #ffffff
 1320:1 "   "  on #ffffff
 1320:4 "                      "  on #e6e6ff
@@ -6243,9 +6235,9 @@ input_file: tests/pages/real/wikipedia-tarantula.html
 1320:27 "                    "  on #e6e6ff
 1320:47 "│"  #fdfdfd on #e6e6ff
 1320:48 " "  on #fdfdfd
-1320:49 "[854]Dolomedidae"  #3366cc on #fdfdfd
-1320:65 " ·"  #202122 on #fdfdfd bold
-1320:67 "           "  on #fdfdfd
+1320:49 "[853]Dictynidae"  #3366cc on #fdfdfd
+1320:64 " ·"  #202122 on #fdfdfd bold
+1320:66 "            "  on #fdfdfd
 1320:78 "   "  on #ffffff
 1321:1 "   "  on #ffffff
 1321:4 "                      "  on #e6e6ff
@@ -6253,8 +6245,9 @@ input_file: tests/pages/real/wikipedia-tarantula.html
 1321:27 "                    "  on #e6e6ff
 1321:47 "│"  #fdfdfd on #e6e6ff
 1321:48 " "  on #fdfdfd
-1321:49 "[855]Eresidae (velvet"  #3366cc on #fdfdfd
-1321:70 "        "  on #fdfdfd
+1321:49 "[854]Dolomedidae"  #3366cc on #fdfdfd
+1321:65 " ·"  #202122 on #fdfdfd bold
+1321:67 "           "  on #fdfdfd
 1321:78 "   "  on #ffffff
 1322:1 "   "  on #ffffff
 1322:4 "                      "  on #e6e6ff
@@ -6262,31 +6255,30 @@ input_file: tests/pages/real/wikipedia-tarantula.html
 1322:27 "                    "  on #e6e6ff
 1322:47 "│"  #fdfdfd on #e6e6ff
 1322:48 " "  on #fdfdfd
-1322:49 "spiders)"  #3366cc on #fdfdfd
-1322:57 " ·"  #202122 on #fdfdfd bold
-1322:59 "                   "  on #fdfdfd
+1322:49 "[855]Eresidae (velvet"  #3366cc on #fdfdfd
+1322:70 "        "  on #fdfdfd
 1322:78 "   "  on #ffffff
 1323:1 "   "  on #ffffff
-1323:4 "  "  on #e6e6ff
-1323:6 "[804]Araneomorphae"  #3366cc on #e6e6ff bold
-1323:24 "  "  on #e6e6ff
+1323:4 "                      "  on #e6e6ff
 1323:26 "│"  #fdfdfd on #e6e6ff
 1323:27 "                    "  on #e6e6ff
 1323:47 "│"  #fdfdfd on #e6e6ff
 1323:48 " "  on #fdfdfd
-1323:49 "[856]Fonteferreidae"  #3366cc on #fdfdfd
-1323:68 " ·"  #202122 on #fdfdfd bold
-1323:70 "        "  on #fdfdfd
+1323:49 "spiders)"  #3366cc on #fdfdfd
+1323:57 " ·"  #202122 on #fdfdfd bold
+1323:59 "                   "  on #fdfdfd
 1323:78 "   "  on #ffffff
 1324:1 "   "  on #ffffff
-1324:4 "                      "  on #e6e6ff
+1324:4 "  "  on #e6e6ff
+1324:6 "[804]Araneomorphae"  #3366cc on #e6e6ff bold
+1324:24 "  "  on #e6e6ff
 1324:26 "│"  #fdfdfd on #e6e6ff
 1324:27 "                    "  on #e6e6ff
 1324:47 "│"  #fdfdfd on #e6e6ff
 1324:48 " "  on #fdfdfd
-1324:49 "[857]Gallieniellidae"  #3366cc on #fdfdfd
-1324:69 " ·"  #202122 on #fdfdfd bold
-1324:71 "       "  on #fdfdfd
+1324:49 "[856]Fonteferreidae"  #3366cc on #fdfdfd
+1324:68 " ·"  #202122 on #fdfdfd bold
+1324:70 "        "  on #fdfdfd
 1324:78 "   "  on #ffffff
 1325:1 "   "  on #ffffff
 1325:4 "                      "  on #e6e6ff
@@ -6294,8 +6286,9 @@ input_file: tests/pages/real/wikipedia-tarantula.html
 1325:27 "                    "  on #e6e6ff
 1325:47 "│"  #fdfdfd on #e6e6ff
 1325:48 " "  on #fdfdfd
-1325:49 "[858]Gnaphosidae"  #3366cc on #fdfdfd bold
-1325:65 "             "  on #fdfdfd
+1325:49 "[857]Gallieniellidae"  #3366cc on #fdfdfd
+1325:69 " ·"  #202122 on #fdfdfd bold
+1325:71 "       "  on #fdfdfd
 1325:78 "   "  on #ffffff
 1326:1 "   "  on #ffffff
 1326:4 "                      "  on #e6e6ff
@@ -6303,8 +6296,8 @@ input_file: tests/pages/real/wikipedia-tarantula.html
 1326:27 "                    "  on #e6e6ff
 1326:47 "│"  #fdfdfd on #e6e6ff
 1326:48 " "  on #fdfdfd
-1326:49 "(flat-bellied ground"  #3366cc on #fdfdfd bold
-1326:69 "         "  on #fdfdfd
+1326:49 "[858]Gnaphosidae"  #3366cc on #fdfdfd bold
+1326:65 "             "  on #fdfdfd
 1326:78 "   "  on #ffffff
 1327:1 "   "  on #ffffff
 1327:4 "                      "  on #e6e6ff
@@ -6312,10 +6305,8 @@ input_file: tests/pages/real/wikipedia-tarantula.html
 1327:27 "                    "  on #e6e6ff
 1327:47 "│"  #fdfdfd on #e6e6ff
 1327:48 " "  on #fdfdfd
-1327:49 "spiders)"  #3366cc on #fdfdfd bold
-1327:57 " · "  #202122 on #fdfdfd bold
-1327:60 "[859]Hahniidae"  #3366cc on #fdfdfd
-1327:74 "    "  on #fdfdfd
+1327:49 "(flat-bellied ground"  #3366cc on #fdfdfd bold
+1327:69 "         "  on #fdfdfd
 1327:78 "   "  on #ffffff
 1328:1 "   "  on #ffffff
 1328:4 "                      "  on #e6e6ff
@@ -6323,9 +6314,10 @@ input_file: tests/pages/real/wikipedia-tarantula.html
 1328:27 "                    "  on #e6e6ff
 1328:47 "│"  #fdfdfd on #e6e6ff
 1328:48 " "  on #fdfdfd
-1328:49 "(dwarf sheet spiders)"  #3366cc on #fdfdfd
-1328:70 " ·"  #202122 on #fdfdfd bold
-1328:72 "      "  on #fdfdfd
+1328:49 "spiders)"  #3366cc on #fdfdfd bold
+1328:57 " · "  #202122 on #fdfdfd bold
+1328:60 "[859]Hahniidae"  #3366cc on #fdfdfd
+1328:74 "    "  on #fdfdfd
 1328:78 "   "  on #ffffff
 1329:1 "   "  on #ffffff
 1329:4 "                      "  on #e6e6ff
@@ -6333,8 +6325,9 @@ input_file: tests/pages/real/wikipedia-tarantula.html
 1329:27 "                    "  on #e6e6ff
 1329:47 "│"  #fdfdfd on #e6e6ff
 1329:48 " "  on #fdfdfd
-1329:49 "[860]Hersiliidae (tree trunk"  #3366cc on #fdfdfd
-1329:77 " "  on #fdfdfd
+1329:49 "(dwarf sheet spiders)"  #3366cc on #fdfdfd
+1329:70 " ·"  #202122 on #fdfdfd bold
+1329:72 "      "  on #fdfdfd
 1329:78 "   "  on #ffffff
 1330:1 "   "  on #ffffff
 1330:4 "                      "  on #e6e6ff
@@ -6342,9 +6335,8 @@ input_file: tests/pages/real/wikipedia-tarantula.html
 1330:27 "                    "  on #e6e6ff
 1330:47 "│"  #fdfdfd on #e6e6ff
 1330:48 " "  on #fdfdfd
-1330:49 "spiders)"  #3366cc on #fdfdfd
-1330:57 " ·"  #202122 on #fdfdfd bold
-1330:59 "                   "  on #fdfdfd
+1330:49 "[860]Hersiliidae (tree trunk"  #3366cc on #fdfdfd
+1330:77 " "  on #fdfdfd
 1330:78 "   "  on #ffffff
 1331:1 "   "  on #ffffff
 1331:4 "                      "  on #e6e6ff
@@ -6352,9 +6344,9 @@ input_file: tests/pages/real/wikipedia-tarantula.html
 1331:27 "                    "  on #e6e6ff
 1331:47 "│"  #fdfdfd on #e6e6ff
 1331:48 " "  on #fdfdfd
-1331:49 "[861]Homalonychidae"  #3366cc on #fdfdfd
-1331:68 " ·"  #202122 on #fdfdfd bold
-1331:70 "        "  on #fdfdfd
+1331:49 "spiders)"  #3366cc on #fdfdfd
+1331:57 " ·"  #202122 on #fdfdfd bold
+1331:59 "                   "  on #fdfdfd
 1331:78 "   "  on #ffffff
 1332:1 "   "  on #ffffff
 1332:4 "                      "  on #e6e6ff
@@ -6362,8 +6354,9 @@ input_file: tests/pages/real/wikipedia-tarantula.html
 1332:27 "                    "  on #e6e6ff
 1332:47 "│"  #fdfdfd on #e6e6ff
 1332:48 " "  on #fdfdfd
-1332:49 "[862]Lamponidae"  #3366cc on #fdfdfd
-1332:64 "              "  on #fdfdfd
+1332:49 "[861]Homalonychidae"  #3366cc on #fdfdfd
+1332:68 " ·"  #202122 on #fdfdfd bold
+1332:70 "        "  on #fdfdfd
 1332:78 "   "  on #ffffff
 1333:1 "   "  on #ffffff
 1333:4 "                      "  on #e6e6ff
@@ -6371,9 +6364,8 @@ input_file: tests/pages/real/wikipedia-tarantula.html
 1333:27 "                    "  on #e6e6ff
 1333:47 "│"  #fdfdfd on #e6e6ff
 1333:48 " "  on #fdfdfd
-1333:49 "(white-tailed spiders)"  #3366cc on #fdfdfd
-1333:71 " ·"  #202122 on #fdfdfd bold
-1333:73 "     "  on #fdfdfd
+1333:49 "[862]Lamponidae"  #3366cc on #fdfdfd
+1333:64 "              "  on #fdfdfd
 1333:78 "   "  on #ffffff
 1334:1 "   "  on #ffffff
 1334:4 "                      "  on #e6e6ff
@@ -6381,8 +6373,9 @@ input_file: tests/pages/real/wikipedia-tarantula.html
 1334:27 "                    "  on #e6e6ff
 1334:47 "│"  #fdfdfd on #e6e6ff
 1334:48 " "  on #fdfdfd
-1334:49 "[863]Linyphiidae (sheet"  #3366cc on #fdfdfd bold
-1334:72 "      "  on #fdfdfd
+1334:49 "(white-tailed spiders)"  #3366cc on #fdfdfd
+1334:71 " ·"  #202122 on #fdfdfd bold
+1334:73 "     "  on #fdfdfd
 1334:78 "   "  on #ffffff
 1335:1 "   "  on #ffffff
 1335:4 "                      "  on #e6e6ff
@@ -6390,9 +6383,8 @@ input_file: tests/pages/real/wikipedia-tarantula.html
 1335:27 "                    "  on #e6e6ff
 1335:47 "│"  #fdfdfd on #e6e6ff
 1335:48 " "  on #fdfdfd
-1335:49 "weavers or money spiders)"  #3366cc on #fdfdfd bold
-1335:74 " ·"  #202122 on #fdfdfd bold
-1335:76 "  "  on #fdfdfd
+1335:49 "[863]Linyphiidae (sheet"  #3366cc on #fdfdfd bold
+1335:72 "      "  on #fdfdfd
 1335:78 "   "  on #ffffff
 1336:1 "   "  on #ffffff
 1336:4 "                      "  on #e6e6ff
@@ -6400,7 +6392,8 @@ input_file: tests/pages/real/wikipedia-tarantula.html
 1336:27 "                    "  on #e6e6ff
 1336:47 "│"  #fdfdfd on #e6e6ff
 1336:48 " "  on #fdfdfd
-1336:49 "[864]Liocranidae (liocranid"  #3366cc on #fdfdfd
+1336:49 "weavers or money spiders)"  #3366cc on #fdfdfd bold
+1336:74 " ·"  #202122 on #fdfdfd bold
 1336:76 "  "  on #fdfdfd
 1336:78 "   "  on #ffffff
 1337:1 "   "  on #ffffff
@@ -6409,9 +6402,8 @@ input_file: tests/pages/real/wikipedia-tarantula.html
 1337:27 "                    "  on #e6e6ff
 1337:47 "│"  #fdfdfd on #e6e6ff
 1337:48 " "  on #fdfdfd
-1337:49 "sac spiders)"  #3366cc on #fdfdfd
-1337:61 " ·"  #202122 on #fdfdfd bold
-1337:63 "               "  on #fdfdfd
+1337:49 "[864]Liocranidae (liocranid"  #3366cc on #fdfdfd
+1337:76 "  "  on #fdfdfd
 1337:78 "   "  on #ffffff
 1338:1 "   "  on #ffffff
 1338:4 "                      "  on #e6e6ff
@@ -6419,8 +6411,9 @@ input_file: tests/pages/real/wikipedia-tarantula.html
 1338:27 "                    "  on #e6e6ff
 1338:47 "│"  #fdfdfd on #e6e6ff
 1338:48 " "  on #fdfdfd
-1338:49 "[865]Lycosidae (wolf"  #3366cc on #fdfdfd bold
-1338:69 "         "  on #fdfdfd
+1338:49 "sac spiders)"  #3366cc on #fdfdfd
+1338:61 " ·"  #202122 on #fdfdfd bold
+1338:63 "               "  on #fdfdfd
 1338:78 "   "  on #ffffff
 1339:1 "   "  on #ffffff
 1339:4 "                      "  on #e6e6ff
@@ -6428,9 +6421,8 @@ input_file: tests/pages/real/wikipedia-tarantula.html
 1339:27 "                    "  on #e6e6ff
 1339:47 "│"  #fdfdfd on #e6e6ff
 1339:48 " "  on #fdfdfd
-1339:49 "spiders)"  #3366cc on #fdfdfd bold
-1339:57 " ·"  #202122 on #fdfdfd bold
-1339:59 "                   "  on #fdfdfd
+1339:49 "[865]Lycosidae (wolf"  #3366cc on #fdfdfd bold
+1339:69 "         "  on #fdfdfd
 1339:78 "   "  on #ffffff
 1340:1 "   "  on #ffffff
 1340:4 "                      "  on #e6e6ff
@@ -6438,9 +6430,9 @@ input_file: tests/pages/real/wikipedia-tarantula.html
 1340:27 "                    "  on #e6e6ff
 1340:47 "│"  #fdfdfd on #e6e6ff
 1340:48 " "  on #fdfdfd
-1340:49 "[866]Macrobunidae"  #3366cc on #fdfdfd
-1340:66 " ·"  #202122 on #fdfdfd bold
-1340:68 "          "  on #fdfdfd
+1340:49 "spiders)"  #3366cc on #fdfdfd bold
+1340:57 " ·"  #202122 on #fdfdfd bold
+1340:59 "                   "  on #fdfdfd
 1340:78 "   "  on #ffffff
 1341:1 "   "  on #ffffff
 1341:4 "                      "  on #e6e6ff
@@ -6448,8 +6440,9 @@ input_file: tests/pages/real/wikipedia-tarantula.html
 1341:27 "                    "  on #e6e6ff
 1341:47 "│"  #fdfdfd on #e6e6ff
 1341:48 " "  on #fdfdfd
-1341:49 "[867]Malkaridae (shield"  #3366cc on #fdfdfd
-1341:72 "      "  on #fdfdfd
+1341:49 "[866]Macrobunidae"  #3366cc on #fdfdfd
+1341:66 " ·"  #202122 on #fdfdfd bold
+1341:68 "          "  on #fdfdfd
 1341:78 "   "  on #ffffff
 1342:1 "   "  on #ffffff
 1342:4 "                      "  on #e6e6ff
@@ -6457,9 +6450,8 @@ input_file: tests/pages/real/wikipedia-tarantula.html
 1342:27 "                    "  on #e6e6ff
 1342:47 "│"  #fdfdfd on #e6e6ff
 1342:48 " "  on #fdfdfd
-1342:49 "spiders)"  #3366cc on #fdfdfd
-1342:57 " ·"  #202122 on #fdfdfd bold
-1342:59 "                   "  on #fdfdfd
+1342:49 "[867]Malkaridae (shield"  #3366cc on #fdfdfd
+1342:72 "      "  on #fdfdfd
 1342:78 "   "  on #ffffff
 1343:1 "   "  on #ffffff
 1343:4 "                      "  on #e6e6ff
@@ -6467,9 +6459,9 @@ input_file: tests/pages/real/wikipedia-tarantula.html
 1343:27 "                    "  on #e6e6ff
 1343:47 "│"  #fdfdfd on #e6e6ff
 1343:48 " "  on #fdfdfd
-1343:49 "[868]Megadictynidae"  #3366cc on #fdfdfd
-1343:68 " ·"  #202122 on #fdfdfd bold
-1343:70 "        "  on #fdfdfd
+1343:49 "spiders)"  #3366cc on #fdfdfd
+1343:57 " ·"  #202122 on #fdfdfd bold
+1343:59 "                   "  on #fdfdfd
 1343:78 "   "  on #ffffff
 1344:1 "   "  on #ffffff
 1344:4 "                      "  on #e6e6ff
@@ -6477,8 +6469,9 @@ input_file: tests/pages/real/wikipedia-tarantula.html
 1344:27 "                    "  on #e6e6ff
 1344:47 "│"  #fdfdfd on #e6e6ff
 1344:48 " "  on #fdfdfd
-1344:49 "[869]Mimetidae (pirate"  #3366cc on #fdfdfd
-1344:71 "       "  on #fdfdfd
+1344:49 "[868]Megadictynidae"  #3366cc on #fdfdfd
+1344:68 " ·"  #202122 on #fdfdfd bold
+1344:70 "        "  on #fdfdfd
 1344:78 "   "  on #ffffff
 1345:1 "   "  on #ffffff
 1345:4 "                      "  on #e6e6ff
@@ -6486,31 +6479,31 @@ input_file: tests/pages/real/wikipedia-tarantula.html
 1345:27 "                    "  on #e6e6ff
 1345:47 "│"  #fdfdfd on #e6e6ff
 1345:48 " "  on #fdfdfd
-1345:49 "spiders)"  #3366cc on #fdfdfd
-1345:57 " · "  #202122 on #fdfdfd bold
-1345:60 "[870]Miturgidae"  #3366cc on #fdfdfd
-1345:75 " ·"  #202122 on #fdfdfd bold
-1345:77 " "  on #fdfdfd
+1345:49 "[869]Mimetidae (pirate"  #3366cc on #fdfdfd
+1345:71 "       "  on #fdfdfd
 1345:78 "   "  on #ffffff
 1346:1 "   "  on #ffffff
 1346:4 "                      "  on #e6e6ff
 1346:26 "│"  #fdfdfd on #e6e6ff
-1346:27 "  "  on #e6e6ff
-1346:29 "[834]Entelegynae"  #3366cc on #e6e6ff bold
-1346:45 "  "  on #e6e6ff
+1346:27 "                    "  on #e6e6ff
 1346:47 "│"  #fdfdfd on #e6e6ff
 1346:48 " "  on #fdfdfd
-1346:49 "[871]Myrmecicultoridae"  #3366cc on #fdfdfd
-1346:71 " ·"  #202122 on #fdfdfd bold
-1346:73 "     "  on #fdfdfd
+1346:49 "spiders)"  #3366cc on #fdfdfd
+1346:57 " · "  #202122 on #fdfdfd bold
+1346:60 "[870]Miturgidae"  #3366cc on #fdfdfd
+1346:75 " ·"  #202122 on #fdfdfd bold
+1346:77 " "  on #fdfdfd
 1346:78 "   "  on #ffffff
 1347:1 "   "  on #ffffff
 1347:4 "                      "  on #e6e6ff
 1347:26 "│"  #fdfdfd on #e6e6ff
-1347:27 "                    "  on #e6e6ff
+1347:27 "  "  on #e6e6ff
+1347:29 "[834]Entelegynae"  #3366cc on #e6e6ff bold
+1347:45 "  "  on #e6e6ff
 1347:47 "│"  #fdfdfd on #e6e6ff
 1347:48 " "  on #fdfdfd
-1347:49 "[872]Mysmenidae (spurred"  #3366cc on #fdfdfd
+1347:49 "[871]Myrmecicultoridae"  #3366cc on #fdfdfd
+1347:71 " ·"  #202122 on #fdfdfd bold
 1347:73 "     "  on #fdfdfd
 1347:78 "   "  on #ffffff
 1348:1 "   "  on #ffffff
@@ -6519,9 +6512,8 @@ input_file: tests/pages/real/wikipedia-tarantula.html
 1348:27 "                    "  on #e6e6ff
 1348:47 "│"  #fdfdfd on #e6e6ff
 1348:48 " "  on #fdfdfd
-1348:49 "orb-weavers)"  #3366cc on #fdfdfd
-1348:61 " ·"  #202122 on #fdfdfd bold
-1348:63 "               "  on #fdfdfd
+1348:49 "[872]Mysmenidae (spurred"  #3366cc on #fdfdfd
+1348:73 "     "  on #fdfdfd
 1348:78 "   "  on #ffffff
 1349:1 "   "  on #ffffff
 1349:4 "                      "  on #e6e6ff
@@ -6529,8 +6521,9 @@ input_file: tests/pages/real/wikipedia-tarantula.html
 1349:27 "                    "  on #e6e6ff
 1349:47 "│"  #fdfdfd on #e6e6ff
 1349:48 " "  on #fdfdfd
-1349:49 "[873]Nesticidae (cave cobweb"  #3366cc on #fdfdfd
-1349:77 " "  on #fdfdfd
+1349:49 "orb-weavers)"  #3366cc on #fdfdfd
+1349:61 " ·"  #202122 on #fdfdfd bold
+1349:63 "               "  on #fdfdfd
 1349:78 "   "  on #ffffff
 1350:1 "   "  on #ffffff
 1350:4 "                      "  on #e6e6ff
@@ -6538,10 +6531,8 @@ input_file: tests/pages/real/wikipedia-tarantula.html
 1350:27 "                    "  on #e6e6ff
 1350:47 "│"  #fdfdfd on #e6e6ff
 1350:48 " "  on #fdfdfd
-1350:49 "spiders)"  #3366cc on #fdfdfd
-1350:57 " · "  #202122 on #fdfdfd bold
-1350:60 "[874]Nicodamidae"  #3366cc on #fdfdfd
-1350:76 "  "  on #fdfdfd
+1350:49 "[873]Nesticidae (cave cobweb"  #3366cc on #fdfdfd
+1350:77 " "  on #fdfdfd
 1350:78 "   "  on #ffffff
 1351:1 "   "  on #ffffff
 1351:4 "                      "  on #e6e6ff
@@ -6549,9 +6540,10 @@ input_file: tests/pages/real/wikipedia-tarantula.html
 1351:27 "                    "  on #e6e6ff
 1351:47 "│"  #fdfdfd on #e6e6ff
 1351:48 " "  on #fdfdfd
-1351:49 "(red and black spiders)"  #3366cc on #fdfdfd
-1351:72 " ·"  #202122 on #fdfdfd bold
-1351:74 "    "  on #fdfdfd
+1351:49 "spiders)"  #3366cc on #fdfdfd
+1351:57 " · "  #202122 on #fdfdfd bold
+1351:60 "[874]Nicodamidae"  #3366cc on #fdfdfd
+1351:76 "  "  on #fdfdfd
 1351:78 "   "  on #ffffff
 1352:1 "   "  on #ffffff
 1352:4 "                      "  on #e6e6ff
@@ -6559,7 +6551,8 @@ input_file: tests/pages/real/wikipedia-tarantula.html
 1352:27 "                    "  on #e6e6ff
 1352:47 "│"  #fdfdfd on #e6e6ff
 1352:48 " "  on #fdfdfd
-1352:49 "[875]Oecobiidae (disc web"  #3366cc on #fdfdfd
+1352:49 "(red and black spiders)"  #3366cc on #fdfdfd
+1352:72 " ·"  #202122 on #fdfdfd bold
 1352:74 "    "  on #fdfdfd
 1352:78 "   "  on #ffffff
 1353:1 "   "  on #ffffff
@@ -6568,9 +6561,7 @@ input_file: tests/pages/real/wikipedia-tarantula.html
 1353:27 "                    "  on #e6e6ff
 1353:47 "│"  #fdfdfd on #e6e6ff
 1353:48 " "  on #fdfdfd
-1353:49 "spiders)"  #3366cc on #fdfdfd
-1353:57 " · "  #202122 on #fdfdfd bold
-1353:60 "[876]Oxyopidae"  #3366cc on #fdfdfd
+1353:49 "[875]Oecobiidae (disc web"  #3366cc on #fdfdfd
 1353:74 "    "  on #fdfdfd
 1353:78 "   "  on #ffffff
 1354:1 "   "  on #ffffff
@@ -6579,9 +6570,10 @@ input_file: tests/pages/real/wikipedia-tarantula.html
 1354:27 "                    "  on #e6e6ff
 1354:47 "│"  #fdfdfd on #e6e6ff
 1354:48 " "  on #fdfdfd
-1354:49 "(lynx spiders)"  #3366cc on #fdfdfd
-1354:63 " ·"  #202122 on #fdfdfd bold
-1354:65 "             "  on #fdfdfd
+1354:49 "spiders)"  #3366cc on #fdfdfd
+1354:57 " · "  #202122 on #fdfdfd bold
+1354:60 "[876]Oxyopidae"  #3366cc on #fdfdfd
+1354:74 "    "  on #fdfdfd
 1354:78 "   "  on #ffffff
 1355:1 "   "  on #ffffff
 1355:4 "                      "  on #e6e6ff
@@ -6589,9 +6581,9 @@ input_file: tests/pages/real/wikipedia-tarantula.html
 1355:27 "                    "  on #e6e6ff
 1355:47 "│"  #fdfdfd on #e6e6ff
 1355:48 " "  on #fdfdfd
-1355:49 "[877]Penestomidae"  #3366cc on #fdfdfd
-1355:66 " ·"  #202122 on #fdfdfd bold
-1355:68 "          "  on #fdfdfd
+1355:49 "(lynx spiders)"  #3366cc on #fdfdfd
+1355:63 " ·"  #202122 on #fdfdfd bold
+1355:65 "             "  on #fdfdfd
 1355:78 "   "  on #ffffff
 1356:1 "   "  on #ffffff
 1356:4 "                      "  on #e6e6ff
@@ -6599,8 +6591,9 @@ input_file: tests/pages/real/wikipedia-tarantula.html
 1356:27 "                    "  on #e6e6ff
 1356:47 "│"  #fdfdfd on #e6e6ff
 1356:48 " "  on #fdfdfd
-1356:49 "[878]Philodromidae (running"  #3366cc on #fdfdfd
-1356:76 "  "  on #fdfdfd
+1356:49 "[877]Penestomidae"  #3366cc on #fdfdfd
+1356:66 " ·"  #202122 on #fdfdfd bold
+1356:68 "          "  on #fdfdfd
 1356:78 "   "  on #ffffff
 1357:1 "   "  on #ffffff
 1357:4 "                      "  on #e6e6ff
@@ -6608,9 +6601,8 @@ input_file: tests/pages/real/wikipedia-tarantula.html
 1357:27 "                    "  on #e6e6ff
 1357:47 "│"  #fdfdfd on #e6e6ff
 1357:48 " "  on #fdfdfd
-1357:49 "crab spiders)"  #3366cc on #fdfdfd
-1357:62 " ·"  #202122 on #fdfdfd bold
-1357:64 "              "  on #fdfdfd
+1357:49 "[878]Philodromidae (running"  #3366cc on #fdfdfd
+1357:76 "  "  on #fdfdfd
 1357:78 "   "  on #ffffff
 1358:1 "   "  on #ffffff
 1358:4 "                      "  on #e6e6ff
@@ -6618,9 +6610,9 @@ input_file: tests/pages/real/wikipedia-tarantula.html
 1358:27 "                    "  on #e6e6ff
 1358:47 "│"  #fdfdfd on #e6e6ff
 1358:48 " "  on #fdfdfd
-1358:49 "[879]Phrurolithidae"  #3366cc on #fdfdfd
-1358:68 " ·"  #202122 on #fdfdfd bold
-1358:70 "        "  on #fdfdfd
+1358:49 "crab spiders)"  #3366cc on #fdfdfd
+1358:62 " ·"  #202122 on #fdfdfd bold
+1358:64 "              "  on #fdfdfd
 1358:78 "   "  on #ffffff
 1359:1 "   "  on #ffffff
 1359:4 "                      "  on #e6e6ff
@@ -6628,9 +6620,9 @@ input_file: tests/pages/real/wikipedia-tarantula.html
 1359:27 "                    "  on #e6e6ff
 1359:47 "│"  #fdfdfd on #e6e6ff
 1359:48 " "  on #fdfdfd
-1359:49 "[880]Physoglenidae"  #3366cc on #fdfdfd
-1359:67 " ·"  #202122 on #fdfdfd bold
-1359:69 "         "  on #fdfdfd
+1359:49 "[879]Phrurolithidae"  #3366cc on #fdfdfd
+1359:68 " ·"  #202122 on #fdfdfd bold
+1359:70 "        "  on #fdfdfd
 1359:78 "   "  on #ffffff
 1360:1 "   "  on #ffffff
 1360:4 "                      "  on #e6e6ff
@@ -6638,9 +6630,9 @@ input_file: tests/pages/real/wikipedia-tarantula.html
 1360:27 "                    "  on #e6e6ff
 1360:47 "│"  #fdfdfd on #e6e6ff
 1360:48 " "  on #fdfdfd
-1360:49 "[881]Phyxelididae"  #3366cc on #fdfdfd
-1360:66 " ·"  #202122 on #fdfdfd bold
-1360:68 "          "  on #fdfdfd
+1360:49 "[880]Physoglenidae"  #3366cc on #fdfdfd
+1360:67 " ·"  #202122 on #fdfdfd bold
+1360:69 "         "  on #fdfdfd
 1360:78 "   "  on #ffffff
 1361:1 "   "  on #ffffff
 1361:4 "                      "  on #e6e6ff
@@ -6648,9 +6640,9 @@ input_file: tests/pages/real/wikipedia-tarantula.html
 1361:27 "                    "  on #e6e6ff
 1361:47 "│"  #fdfdfd on #e6e6ff
 1361:48 " "  on #fdfdfd
-1361:49 "[882]Pimoidae"  #3366cc on #fdfdfd
-1361:62 " ·"  #202122 on #fdfdfd bold
-1361:64 "              "  on #fdfdfd
+1361:49 "[881]Phyxelididae"  #3366cc on #fdfdfd
+1361:66 " ·"  #202122 on #fdfdfd bold
+1361:68 "          "  on #fdfdfd
 1361:78 "   "  on #ffffff
 1362:1 "   "  on #ffffff
 1362:4 "                      "  on #e6e6ff
@@ -6658,8 +6650,9 @@ input_file: tests/pages/real/wikipedia-tarantula.html
 1362:27 "                    "  on #e6e6ff
 1362:47 "│"  #fdfdfd on #e6e6ff
 1362:48 " "  on #fdfdfd
-1362:49 "[883]Pisauridae (nursery web"  #3366cc on #fdfdfd
-1362:77 " "  on #fdfdfd
+1362:49 "[882]Pimoidae"  #3366cc on #fdfdfd
+1362:62 " ·"  #202122 on #fdfdfd bold
+1362:64 "              "  on #fdfdfd
 1362:78 "   "  on #ffffff
 1363:1 "   "  on #ffffff
 1363:4 "                      "  on #e6e6ff
@@ -6667,9 +6660,8 @@ input_file: tests/pages/real/wikipedia-tarantula.html
 1363:27 "                    "  on #e6e6ff
 1363:47 "│"  #fdfdfd on #e6e6ff
 1363:48 " "  on #fdfdfd
-1363:49 "spiders)"  #3366cc on #fdfdfd
-1363:57 " (including"  #202122 on #fdfdfd
-1363:68 "          "  on #fdfdfd
+1363:49 "[883]Pisauridae (nursery web"  #3366cc on #fdfdfd
+1363:77 " "  on #fdfdfd
 1363:78 "   "  on #ffffff
 1364:1 "   "  on #ffffff
 1364:4 "                      "  on #e6e6ff
@@ -6677,10 +6669,9 @@ input_file: tests/pages/real/wikipedia-tarantula.html
 1364:27 "                    "  on #e6e6ff
 1364:47 "│"  #fdfdfd on #e6e6ff
 1364:48 " "  on #fdfdfd
-1364:49 "[884]Halidae"  #3366cc on #fdfdfd
-1364:61 ")"  #202122 on #fdfdfd
-1364:62 " ·"  #202122 on #fdfdfd bold
-1364:64 "              "  on #fdfdfd
+1364:49 "spiders)"  #3366cc on #fdfdfd
+1364:57 " (including"  #202122 on #fdfdfd
+1364:68 "          "  on #fdfdfd
 1364:78 "   "  on #ffffff
 1365:1 "   "  on #ffffff
 1365:4 "                      "  on #e6e6ff
@@ -6688,9 +6679,10 @@ input_file: tests/pages/real/wikipedia-tarantula.html
 1365:27 "                    "  on #e6e6ff
 1365:47 "│"  #fdfdfd on #e6e6ff
 1365:48 " "  on #fdfdfd
-1365:49 "[885]Prodidomidae"  #3366cc on #fdfdfd
-1365:66 " ·"  #202122 on #fdfdfd bold
-1365:68 "          "  on #fdfdfd
+1365:49 "[884]Halidae"  #3366cc on #fdfdfd
+1365:61 ")"  #202122 on #fdfdfd
+1365:62 " ·"  #202122 on #fdfdfd bold
+1365:64 "              "  on #fdfdfd
 1365:78 "   "  on #ffffff
 1366:1 "   "  on #ffffff
 1366:4 "                      "  on #e6e6ff
@@ -6698,9 +6690,9 @@ input_file: tests/pages/real/wikipedia-tarantula.html
 1366:27 "                    "  on #e6e6ff
 1366:47 "│"  #fdfdfd on #e6e6ff
 1366:48 " "  on #fdfdfd
-1366:49 "[886]Psechridae"  #3366cc on #fdfdfd
-1366:64 " ·"  #202122 on #fdfdfd bold
-1366:66 "            "  on #fdfdfd
+1366:49 "[885]Prodidomidae"  #3366cc on #fdfdfd
+1366:66 " ·"  #202122 on #fdfdfd bold
+1366:68 "          "  on #fdfdfd
 1366:78 "   "  on #ffffff
 1367:1 "   "  on #ffffff
 1367:4 "                      "  on #e6e6ff
@@ -6708,8 +6700,9 @@ input_file: tests/pages/real/wikipedia-tarantula.html
 1367:27 "                    "  on #e6e6ff
 1367:47 "│"  #fdfdfd on #e6e6ff
 1367:48 " "  on #fdfdfd
-1367:49 "[887]Salticidae (jumping"  #3366cc on #fdfdfd bold
-1367:73 "     "  on #fdfdfd
+1367:49 "[886]Psechridae"  #3366cc on #fdfdfd
+1367:64 " ·"  #202122 on #fdfdfd bold
+1367:66 "            "  on #fdfdfd
 1367:78 "   "  on #ffffff
 1368:1 "   "  on #ffffff
 1368:4 "                      "  on #e6e6ff
@@ -6717,9 +6710,8 @@ input_file: tests/pages/real/wikipedia-tarantula.html
 1368:27 "                    "  on #e6e6ff
 1368:47 "│"  #fdfdfd on #e6e6ff
 1368:48 " "  on #fdfdfd
-1368:49 "spiders)"  #3366cc on #fdfdfd bold
-1368:57 " ·"  #202122 on #fdfdfd bold
-1368:59 "                   "  on #fdfdfd
+1368:49 "[887]Salticidae (jumping"  #3366cc on #fdfdfd bold
+1368:73 "     "  on #fdfdfd
 1368:78 "   "  on #ffffff
 1369:1 "   "  on #ffffff
 1369:4 "                      "  on #e6e6ff
@@ -6727,9 +6719,9 @@ input_file: tests/pages/real/wikipedia-tarantula.html
 1369:27 "                    "  on #e6e6ff
 1369:47 "│"  #fdfdfd on #e6e6ff
 1369:48 " "  on #fdfdfd
-1369:49 "[888]Selenopidae"  #3366cc on #fdfdfd
-1369:65 " ·"  #202122 on #fdfdfd bold
-1369:67 "           "  on #fdfdfd
+1369:49 "spiders)"  #3366cc on #fdfdfd bold
+1369:57 " ·"  #202122 on #fdfdfd bold
+1369:59 "                   "  on #fdfdfd
 1369:78 "   "  on #ffffff
 1370:1 "   "  on #ffffff
 1370:4 "                      "  on #e6e6ff
@@ -6737,8 +6729,9 @@ input_file: tests/pages/real/wikipedia-tarantula.html
 1370:27 "                    "  on #e6e6ff
 1370:47 "│"  #fdfdfd on #e6e6ff
 1370:48 " "  on #fdfdfd
-1370:49 "[889]Senoculidae (bark"  #3366cc on #fdfdfd
-1370:71 "       "  on #fdfdfd
+1370:49 "[888]Selenopidae"  #3366cc on #fdfdfd
+1370:65 " ·"  #202122 on #fdfdfd bold
+1370:67 "           "  on #fdfdfd
 1370:78 "   "  on #ffffff
 1371:1 "   "  on #ffffff
 1371:4 "                      "  on #e6e6ff
@@ -6746,10 +6739,8 @@ input_file: tests/pages/real/wikipedia-tarantula.html
 1371:27 "                    "  on #e6e6ff
 1371:47 "│"  #fdfdfd on #e6e6ff
 1371:48 " "  on #fdfdfd
-1371:49 "hunters)"  #3366cc on #fdfdfd
-1371:57 " · "  #202122 on #fdfdfd bold
-1371:60 "[890]Sparassidae"  #3366cc on #fdfdfd bold
-1371:76 "  "  on #fdfdfd
+1371:49 "[889]Senoculidae (bark"  #3366cc on #fdfdfd
+1371:71 "       "  on #fdfdfd
 1371:78 "   "  on #ffffff
 1372:1 "   "  on #ffffff
 1372:4 "                      "  on #e6e6ff
@@ -6757,9 +6748,10 @@ input_file: tests/pages/real/wikipedia-tarantula.html
 1372:27 "                    "  on #e6e6ff
 1372:47 "│"  #fdfdfd on #e6e6ff
 1372:48 " "  on #fdfdfd
-1372:49 "(huntsman spiders)"  #3366cc on #fdfdfd bold
-1372:67 " ·"  #202122 on #fdfdfd bold
-1372:69 "         "  on #fdfdfd
+1372:49 "hunters)"  #3366cc on #fdfdfd
+1372:57 " · "  #202122 on #fdfdfd bold
+1372:60 "[890]Sparassidae"  #3366cc on #fdfdfd bold
+1372:76 "  "  on #fdfdfd
 1372:78 "   "  on #ffffff
 1373:1 "   "  on #ffffff
 1373:4 "                      "  on #e6e6ff
@@ -6767,9 +6759,9 @@ input_file: tests/pages/real/wikipedia-tarantula.html
 1373:27 "                    "  on #e6e6ff
 1373:47 "│"  #fdfdfd on #e6e6ff
 1373:48 " "  on #fdfdfd
-1373:49 "[891]Stiphidiidae"  #3366cc on #fdfdfd
-1373:66 " ·"  #202122 on #fdfdfd bold
-1373:68 "          "  on #fdfdfd
+1373:49 "(huntsman spiders)"  #3366cc on #fdfdfd bold
+1373:67 " ·"  #202122 on #fdfdfd bold
+1373:69 "         "  on #fdfdfd
 1373:78 "   "  on #ffffff
 1374:1 "   "  on #ffffff
 1374:4 "                      "  on #e6e6ff
@@ -6777,8 +6769,9 @@ input_file: tests/pages/real/wikipedia-tarantula.html
 1374:27 "                    "  on #e6e6ff
 1374:47 "│"  #fdfdfd on #e6e6ff
 1374:48 " "  on #fdfdfd
-1374:49 "[892]Symphytognathidae"  #3366cc on #fdfdfd
-1374:71 "       "  on #fdfdfd
+1374:49 "[891]Stiphidiidae"  #3366cc on #fdfdfd
+1374:66 " ·"  #202122 on #fdfdfd bold
+1374:68 "          "  on #fdfdfd
 1374:78 "   "  on #ffffff
 1375:1 "   "  on #ffffff
 1375:4 "                      "  on #e6e6ff
@@ -6786,9 +6779,8 @@ input_file: tests/pages/real/wikipedia-tarantula.html
 1375:27 "                    "  on #e6e6ff
 1375:47 "│"  #fdfdfd on #e6e6ff
 1375:48 " "  on #fdfdfd
-1375:49 "(dwarf orb-weavers)"  #3366cc on #fdfdfd
-1375:68 " ·"  #202122 on #fdfdfd bold
-1375:70 "        "  on #fdfdfd
+1375:49 "[892]Symphytognathidae"  #3366cc on #fdfdfd
+1375:71 "       "  on #fdfdfd
 1375:78 "   "  on #ffffff
 1376:1 "   "  on #ffffff
 1376:4 "                      "  on #e6e6ff
@@ -6796,9 +6788,9 @@ input_file: tests/pages/real/wikipedia-tarantula.html
 1376:27 "                    "  on #e6e6ff
 1376:47 "│"  #fdfdfd on #e6e6ff
 1376:48 " "  on #fdfdfd
-1376:49 "[893]Synaphridae"  #3366cc on #fdfdfd
-1376:65 " ·"  #202122 on #fdfdfd bold
-1376:67 "           "  on #fdfdfd
+1376:49 "(dwarf orb-weavers)"  #3366cc on #fdfdfd
+1376:68 " ·"  #202122 on #fdfdfd bold
+1376:70 "        "  on #fdfdfd
 1376:78 "   "  on #ffffff
 1377:1 "   "  on #ffffff
 1377:4 "                      "  on #e6e6ff
@@ -6806,7 +6798,7 @@ input_file: tests/pages/real/wikipedia-tarantula.html
 1377:27 "                    "  on #e6e6ff
 1377:47 "│"  #fdfdfd on #e6e6ff
 1377:48 " "  on #fdfdfd
-1377:49 "[894]Synotaxidae"  #3366cc on #fdfdfd
+1377:49 "[893]Synaphridae"  #3366cc on #fdfdfd
 1377:65 " ·"  #202122 on #fdfdfd bold
 1377:67 "           "  on #fdfdfd
 1377:78 "   "  on #ffffff
@@ -6816,8 +6808,9 @@ input_file: tests/pages/real/wikipedia-tarantula.html
 1378:27 "                    "  on #e6e6ff
 1378:47 "│"  #fdfdfd on #e6e6ff
 1378:48 " "  on #fdfdfd
-1378:49 "[895]Tetragnathidae (long"  #3366cc on #fdfdfd
-1378:74 "    "  on #fdfdfd
+1378:49 "[894]Synotaxidae"  #3366cc on #fdfdfd
+1378:65 " ·"  #202122 on #fdfdfd bold
+1378:67 "           "  on #fdfdfd
 1378:78 "   "  on #ffffff
 1379:1 "   "  on #ffffff
 1379:4 "                      "  on #e6e6ff
@@ -6825,9 +6818,8 @@ input_file: tests/pages/real/wikipedia-tarantula.html
 1379:27 "                    "  on #e6e6ff
 1379:47 "│"  #fdfdfd on #e6e6ff
 1379:48 " "  on #fdfdfd
-1379:49 "jawed orb-weavers)"  #3366cc on #fdfdfd
-1379:67 " ·"  #202122 on #fdfdfd bold
-1379:69 "         "  on #fdfdfd
+1379:49 "[895]Tetragnathidae (long"  #3366cc on #fdfdfd
+1379:74 "    "  on #fdfdfd
 1379:78 "   "  on #ffffff
 1380:1 "   "  on #ffffff
 1380:4 "                      "  on #e6e6ff
@@ -6835,8 +6827,9 @@ input_file: tests/pages/real/wikipedia-tarantula.html
 1380:27 "                    "  on #e6e6ff
 1380:47 "│"  #fdfdfd on #e6e6ff
 1380:48 " "  on #fdfdfd
-1380:49 "[896]Theridiidae (tangle-web"  #3366cc on #fdfdfd bold
-1380:77 " "  on #fdfdfd
+1380:49 "jawed orb-weavers)"  #3366cc on #fdfdfd
+1380:67 " ·"  #202122 on #fdfdfd bold
+1380:69 "         "  on #fdfdfd
 1380:78 "   "  on #ffffff
 1381:1 "   "  on #ffffff
 1381:4 "                      "  on #e6e6ff
@@ -6844,9 +6837,8 @@ input_file: tests/pages/real/wikipedia-tarantula.html
 1381:27 "                    "  on #e6e6ff
 1381:47 "│"  #fdfdfd on #e6e6ff
 1381:48 " "  on #fdfdfd
-1381:49 "spiders)"  #3366cc on #fdfdfd bold
-1381:57 " ·"  #202122 on #fdfdfd bold
-1381:59 "                   "  on #fdfdfd
+1381:49 "[896]Theridiidae (tangle-web"  #3366cc on #fdfdfd bold
+1381:77 " "  on #fdfdfd
 1381:78 "   "  on #ffffff
 1382:1 "   "  on #ffffff
 1382:4 "                      "  on #e6e6ff
@@ -6854,8 +6846,9 @@ input_file: tests/pages/real/wikipedia-tarantula.html
 1382:27 "                    "  on #e6e6ff
 1382:47 "│"  #fdfdfd on #e6e6ff
 1382:48 " "  on #fdfdfd
-1382:49 "[897]Theridiosomatidae (ray"  #3366cc on #fdfdfd
-1382:76 "  "  on #fdfdfd
+1382:49 "spiders)"  #3366cc on #fdfdfd bold
+1382:57 " ·"  #202122 on #fdfdfd bold
+1382:59 "                   "  on #fdfdfd
 1382:78 "   "  on #ffffff
 1383:1 "   "  on #ffffff
 1383:4 "                      "  on #e6e6ff
@@ -6863,10 +6856,8 @@ input_file: tests/pages/real/wikipedia-tarantula.html
 1383:27 "                    "  on #e6e6ff
 1383:47 "│"  #fdfdfd on #e6e6ff
 1383:48 " "  on #fdfdfd
-1383:49 "spiders)"  #3366cc on #fdfdfd
-1383:57 " · "  #202122 on #fdfdfd bold
-1383:60 "[898]Thomisidae"  #3366cc on #fdfdfd bold
-1383:75 "   "  on #fdfdfd
+1383:49 "[897]Theridiosomatidae (ray"  #3366cc on #fdfdfd
+1383:76 "  "  on #fdfdfd
 1383:78 "   "  on #ffffff
 1384:1 "   "  on #ffffff
 1384:4 "                      "  on #e6e6ff
@@ -6874,9 +6865,10 @@ input_file: tests/pages/real/wikipedia-tarantula.html
 1384:27 "                    "  on #e6e6ff
 1384:47 "│"  #fdfdfd on #e6e6ff
 1384:48 " "  on #fdfdfd
-1384:49 "(crab spiders)"  #3366cc on #fdfdfd bold
-1384:63 " ·"  #202122 on #fdfdfd bold
-1384:65 "             "  on #fdfdfd
+1384:49 "spiders)"  #3366cc on #fdfdfd
+1384:57 " · "  #202122 on #fdfdfd bold
+1384:60 "[898]Thomisidae"  #3366cc on #fdfdfd bold
+1384:75 "   "  on #fdfdfd
 1384:78 "   "  on #ffffff
 1385:1 "   "  on #ffffff
 1385:4 "                      "  on #e6e6ff
@@ -6884,9 +6876,9 @@ input_file: tests/pages/real/wikipedia-tarantula.html
 1385:27 "                    "  on #e6e6ff
 1385:47 "│"  #fdfdfd on #e6e6ff
 1385:48 " "  on #fdfdfd
-1385:49 "[899]Titanoecidae"  #3366cc on #fdfdfd
-1385:66 " ·"  #202122 on #fdfdfd bold
-1385:68 "          "  on #fdfdfd
+1385:49 "(crab spiders)"  #3366cc on #fdfdfd bold
+1385:63 " ·"  #202122 on #fdfdfd bold
+1385:65 "             "  on #fdfdfd
 1385:78 "   "  on #ffffff
 1386:1 "   "  on #ffffff
 1386:4 "                      "  on #e6e6ff
@@ -6894,9 +6886,9 @@ input_file: tests/pages/real/wikipedia-tarantula.html
 1386:27 "                    "  on #e6e6ff
 1386:47 "│"  #fdfdfd on #e6e6ff
 1386:48 " "  on #fdfdfd
-1386:49 "[900]Toxopidae"  #3366cc on #fdfdfd
-1386:63 " ·"  #202122 on #fdfdfd bold
-1386:65 "             "  on #fdfdfd
+1386:49 "[899]Titanoecidae"  #3366cc on #fdfdfd
+1386:66 " ·"  #202122 on #fdfdfd bold
+1386:68 "          "  on #fdfdfd
 1386:78 "   "  on #ffffff
 1387:1 "   "  on #ffffff
 1387:4 "                      "  on #e6e6ff
@@ -6904,9 +6896,9 @@ input_file: tests/pages/real/wikipedia-tarantula.html
 1387:27 "                    "  on #e6e6ff
 1387:47 "│"  #fdfdfd on #e6e6ff
 1387:48 " "  on #fdfdfd
-1387:49 "[901]Trachelidae"  #3366cc on #fdfdfd
-1387:65 " ·"  #202122 on #fdfdfd bold
-1387:67 "           "  on #fdfdfd
+1387:49 "[900]Toxopidae"  #3366cc on #fdfdfd
+1387:63 " ·"  #202122 on #fdfdfd bold
+1387:65 "             "  on #fdfdfd
 1387:78 "   "  on #ffffff
 1388:1 "   "  on #ffffff
 1388:4 "                      "  on #e6e6ff
@@ -6914,9 +6906,9 @@ input_file: tests/pages/real/wikipedia-tarantula.html
 1388:27 "                    "  on #e6e6ff
 1388:47 "│"  #fdfdfd on #e6e6ff
 1388:48 " "  on #fdfdfd
-1388:49 "[902]Trachycosmidae"  #3366cc on #fdfdfd
-1388:68 " ·"  #202122 on #fdfdfd bold
-1388:70 "        "  on #fdfdfd
+1388:49 "[901]Trachelidae"  #3366cc on #fdfdfd
+1388:65 " ·"  #202122 on #fdfdfd bold
+1388:67 "           "  on #fdfdfd
 1388:78 "   "  on #ffffff
 1389:1 "   "  on #ffffff
 1389:4 "                      "  on #e6e6ff
@@ -6924,9 +6916,9 @@ input_file: tests/pages/real/wikipedia-tarantula.html
 1389:27 "                    "  on #e6e6ff
 1389:47 "│"  #fdfdfd on #e6e6ff
 1389:48 " "  on #fdfdfd
-1389:49 "[903]Trechaleidae"  #3366cc on #fdfdfd
-1389:66 " ·"  #202122 on #fdfdfd bold
-1389:68 "          "  on #fdfdfd
+1389:49 "[902]Trachycosmidae"  #3366cc on #fdfdfd
+1389:68 " ·"  #202122 on #fdfdfd bold
+1389:70 "        "  on #fdfdfd
 1389:78 "   "  on #ffffff
 1390:1 "   "  on #ffffff
 1390:4 "                      "  on #e6e6ff
@@ -6934,9 +6926,9 @@ input_file: tests/pages/real/wikipedia-tarantula.html
 1390:27 "                    "  on #e6e6ff
 1390:47 "│"  #fdfdfd on #e6e6ff
 1390:48 " "  on #fdfdfd
-1390:49 "[904]Trochanteriidae"  #3366cc on #fdfdfd
-1390:69 " ·"  #202122 on #fdfdfd bold
-1390:71 "       "  on #fdfdfd
+1390:49 "[903]Trechaleidae"  #3366cc on #fdfdfd
+1390:66 " ·"  #202122 on #fdfdfd bold
+1390:68 "          "  on #fdfdfd
 1390:78 "   "  on #ffffff
 1391:1 "   "  on #ffffff
 1391:4 "                      "  on #e6e6ff
@@ -6944,9 +6936,9 @@ input_file: tests/pages/real/wikipedia-tarantula.html
 1391:27 "                    "  on #e6e6ff
 1391:47 "│"  #fdfdfd on #e6e6ff
 1391:48 " "  on #fdfdfd
-1391:49 "[905]Udubidae"  #3366cc on #fdfdfd
-1391:62 " ·"  #202122 on #fdfdfd bold
-1391:64 "              "  on #fdfdfd
+1391:49 "[904]Trochanteriidae"  #3366cc on #fdfdfd
+1391:69 " ·"  #202122 on #fdfdfd bold
+1391:71 "       "  on #fdfdfd
 1391:78 "   "  on #ffffff
 1392:1 "   "  on #ffffff
 1392:4 "                      "  on #e6e6ff
@@ -6954,8 +6946,9 @@ input_file: tests/pages/real/wikipedia-tarantula.html
 1392:27 "                    "  on #e6e6ff
 1392:47 "│"  #fdfdfd on #e6e6ff
 1392:48 " "  on #fdfdfd
-1392:49 "[906]Uloboridae (cribellate"  #3366cc on #fdfdfd
-1392:76 "  "  on #fdfdfd
+1392:49 "[905]Udubidae"  #3366cc on #fdfdfd
+1392:62 " ·"  #202122 on #fdfdfd bold
+1392:64 "              "  on #fdfdfd
 1392:78 "   "  on #ffffff
 1393:1 "   "  on #ffffff
 1393:4 "                      "  on #e6e6ff
@@ -6963,9 +6956,8 @@ input_file: tests/pages/real/wikipedia-tarantula.html
 1393:27 "                    "  on #e6e6ff
 1393:47 "│"  #fdfdfd on #e6e6ff
 1393:48 " "  on #fdfdfd
-1393:49 "orb weavers)"  #3366cc on #fdfdfd
-1393:61 " ·"  #202122 on #fdfdfd bold
-1393:63 "               "  on #fdfdfd
+1393:49 "[906]Uloboridae (cribellate"  #3366cc on #fdfdfd
+1393:76 "  "  on #fdfdfd
 1393:78 "   "  on #ffffff
 1394:1 "   "  on #ffffff
 1394:4 "                      "  on #e6e6ff
@@ -6973,9 +6965,9 @@ input_file: tests/pages/real/wikipedia-tarantula.html
 1394:27 "                    "  on #e6e6ff
 1394:47 "│"  #fdfdfd on #e6e6ff
 1394:48 " "  on #fdfdfd
-1394:49 "[907]Viridasiidae"  #3366cc on #fdfdfd
-1394:66 " ·"  #202122 on #fdfdfd bold
-1394:68 "          "  on #fdfdfd
+1394:49 "orb weavers)"  #3366cc on #fdfdfd
+1394:61 " ·"  #202122 on #fdfdfd bold
+1394:63 "               "  on #fdfdfd
 1394:78 "   "  on #ffffff
 1395:1 "   "  on #ffffff
 1395:4 "                      "  on #e6e6ff
@@ -6983,7 +6975,7 @@ input_file: tests/pages/real/wikipedia-tarantula.html
 1395:27 "                    "  on #e6e6ff
 1395:47 "│"  #fdfdfd on #e6e6ff
 1395:48 " "  on #fdfdfd
-1395:49 "[908]Xenoctenidae"  #3366cc on #fdfdfd
+1395:49 "[907]Viridasiidae"  #3366cc on #fdfdfd
 1395:66 " ·"  #202122 on #fdfdfd bold
 1395:68 "          "  on #fdfdfd
 1395:78 "   "  on #ffffff
@@ -6993,8 +6985,9 @@ input_file: tests/pages/real/wikipedia-tarantula.html
 1396:27 "                    "  on #e6e6ff
 1396:47 "│"  #fdfdfd on #e6e6ff
 1396:48 " "  on #fdfdfd
-1396:49 "[909]Zodariidae (ant"  #3366cc on #fdfdfd bold
-1396:69 "         "  on #fdfdfd
+1396:49 "[908]Xenoctenidae"  #3366cc on #fdfdfd
+1396:66 " ·"  #202122 on #fdfdfd bold
+1396:68 "          "  on #fdfdfd
 1396:78 "   "  on #ffffff
 1397:1 "   "  on #ffffff
 1397:4 "                      "  on #e6e6ff
@@ -7002,387 +6995,396 @@ input_file: tests/pages/real/wikipedia-tarantula.html
 1397:27 "                    "  on #e6e6ff
 1397:47 "│"  #fdfdfd on #e6e6ff
 1397:48 " "  on #fdfdfd
-1397:49 "spiders)"  #3366cc on #fdfdfd bold
-1397:57 " · "  #202122 on #fdfdfd bold
-1397:60 "[910]Zoropsidae"  #3366cc on #fdfdfd
-1397:75 "   "  on #fdfdfd
+1397:49 "[909]Zodariidae (ant"  #3366cc on #fdfdfd bold
+1397:69 "         "  on #fdfdfd
 1397:78 "   "  on #ffffff
 1398:1 "   "  on #ffffff
 1398:4 "                      "  on #e6e6ff
 1398:26 "│"  #fdfdfd on #e6e6ff
 1398:27 "                    "  on #e6e6ff
 1398:47 "│"  #fdfdfd on #e6e6ff
-1398:48 "                              "  on #fdfdfd
+1398:48 " "  on #fdfdfd
+1398:49 "spiders)"  #3366cc on #fdfdfd bold
+1398:57 " · "  #202122 on #fdfdfd bold
+1398:60 "[910]Zoropsidae"  #3366cc on #fdfdfd
+1398:75 "   "  on #fdfdfd
 1398:78 "   "  on #ffffff
 1399:1 "   "  on #ffffff
-1399:4 "─────────────────────────────────────────────────────────────────────────"  #fdfdfd on #fdfdfd
-1399:77 " "  on #fdfdfd
+1399:4 "                      "  on #e6e6ff
+1399:26 "│"  #fdfdfd on #e6e6ff
+1399:27 "                    "  on #e6e6ff
+1399:47 "│"  #fdfdfd on #e6e6ff
+1399:48 "                              "  on #fdfdfd
 1399:78 "   "  on #ffffff
 1400:1 "   "  on #ffffff
-1400:4 "  "  on #ddddff
-1400:6 "[911]Spider taxonomy"  #3366cc on #ddddff
-1400:26 " · Bold"  #202122 on #ddddff bold
-1400:33 " are families with more than 1000 species"  #202122 on #ddddff
-1400:74 "    "  on #ddddff
+1400:4 "─────────────────────────────────────────────────────────────────────────"  #fdfdfd on #fdfdfd
+1400:77 " "  on #fdfdfd
 1400:78 "   "  on #ffffff
 1401:1 "   "  on #ffffff
-1401:4 "                                                                          "  on #ddddff
+1401:4 "  "  on #ddddff
+1401:6 "[911]Spider taxonomy"  #3366cc on #ddddff
+1401:26 " · Bold"  #202122 on #ddddff bold
+1401:33 " are families with more than 1000 species"  #202122 on #ddddff
+1401:74 "    "  on #ddddff
 1401:78 "   "  on #ffffff
 1402:1 "   "  on #ffffff
-1402:4 "                         "  on #ccccff
-1402:29 "[912]Taxon identifiers"  #3366cc on #ccccff bold
-1402:51 "                           "  on #ccccff
+1402:4 "                                                                          "  on #ddddff
 1402:78 "   "  on #ffffff
 1403:1 "   "  on #ffffff
-1403:4 "─────────────────┬───────────────────────────────────────────────────────"  #fdfdfd on #fdfdfd
-1403:77 " "  on #fdfdfd
+1403:4 "                         "  on #ccccff
+1403:29 "[912]Taxon identifiers"  #3366cc on #ccccff bold
+1403:51 "                           "  on #ccccff
 1403:78 "   "  on #ffffff
 1404:1 "   "  on #ffffff
-1404:4 "                 "  on #ddddff
-1404:21 "│"  #fdfdfd on #ddddff
-1404:22 " "  on #fdfdfd
-1404:23 "[913]Wikidata"  #3366cc on #fdfdfd
-1404:36 ": "  #202122 on #fdfdfd
-1404:38 "[914]Q213383"  #3366cc on #fdfdfd
-1404:50 " · "  #202122 on #fdfdfd bold
-1404:53 "[915]Wikispecies"  #3366cc on #fdfdfd
-1404:69 ":"  #202122 on #fdfdfd
-1404:70 "        "  on #fdfdfd
+1404:4 "─────────────────┬───────────────────────────────────────────────────────"  #fdfdfd on #fdfdfd
+1404:77 " "  on #fdfdfd
 1404:78 "   "  on #ffffff
 1405:1 "   "  on #ffffff
 1405:4 "                 "  on #ddddff
 1405:21 "│"  #fdfdfd on #ddddff
 1405:22 " "  on #fdfdfd
-1405:23 "[916]Theraphosidae"  #3366cc on #fdfdfd
-1405:41 " · "  #202122 on #fdfdfd bold
-1405:44 "[917]ADW"  #3366cc on #fdfdfd
-1405:52 ": "  #202122 on #fdfdfd
-1405:54 "[918]Theraphosidae"  #3366cc on #fdfdfd
-1405:72 " ·"  #202122 on #fdfdfd bold
-1405:74 "    "  on #fdfdfd
+1405:23 "[913]Wikidata"  #3366cc on #fdfdfd
+1405:36 ": "  #202122 on #fdfdfd
+1405:38 "[914]Q213383"  #3366cc on #fdfdfd
+1405:50 " · "  #202122 on #fdfdfd bold
+1405:53 "[915]Wikispecies"  #3366cc on #fdfdfd
+1405:69 ":"  #202122 on #fdfdfd
+1405:70 "        "  on #fdfdfd
 1405:78 "   "  on #ffffff
 1406:1 "   "  on #ffffff
 1406:4 "                 "  on #ddddff
 1406:21 "│"  #fdfdfd on #ddddff
 1406:22 " "  on #fdfdfd
-1406:23 "[919]AFD"  #3366cc on #fdfdfd
-1406:31 ": "  #202122 on #fdfdfd
-1406:33 "[920]Theraphosidae"  #3366cc on #fdfdfd
-1406:51 " · "  #202122 on #fdfdfd bold
-1406:54 "BioLib: "  #202122 on #fdfdfd
-1406:62 "[921]133493"  #3366cc on #fdfdfd
-1406:73 " ·"  #202122 on #fdfdfd bold
-1406:75 "   "  on #fdfdfd
+1406:23 "[916]Theraphosidae"  #3366cc on #fdfdfd
+1406:41 " · "  #202122 on #fdfdfd bold
+1406:44 "[917]ADW"  #3366cc on #fdfdfd
+1406:52 ": "  #202122 on #fdfdfd
+1406:54 "[918]Theraphosidae"  #3366cc on #fdfdfd
+1406:72 " ·"  #202122 on #fdfdfd bold
+1406:74 "    "  on #fdfdfd
 1406:78 "   "  on #ffffff
 1407:1 "   "  on #ffffff
 1407:4 "                 "  on #ddddff
 1407:21 "│"  #fdfdfd on #ddddff
 1407:22 " "  on #fdfdfd
-1407:23 "[922]BOLD"  #3366cc on #fdfdfd
-1407:32 ": "  #202122 on #fdfdfd
-1407:34 "[923]1427"  #3366cc on #fdfdfd
-1407:43 " · "  #202122 on #fdfdfd bold
-1407:46 "[924]BugGuide"  #3366cc on #fdfdfd
-1407:59 ": "  #202122 on #fdfdfd
-1407:61 "[925]1961"  #3366cc on #fdfdfd
-1407:70 " ·"  #202122 on #fdfdfd bold
-1407:72 "      "  on #fdfdfd
+1407:23 "[919]AFD"  #3366cc on #fdfdfd
+1407:31 ": "  #202122 on #fdfdfd
+1407:33 "[920]Theraphosidae"  #3366cc on #fdfdfd
+1407:51 " · "  #202122 on #fdfdfd bold
+1407:54 "BioLib: "  #202122 on #fdfdfd
+1407:62 "[921]133493"  #3366cc on #fdfdfd
+1407:73 " ·"  #202122 on #fdfdfd bold
+1407:75 "   "  on #fdfdfd
 1407:78 "   "  on #ffffff
 1408:1 "   "  on #ffffff
 1408:4 "                 "  on #ddddff
 1408:21 "│"  #fdfdfd on #ddddff
 1408:22 " "  on #fdfdfd
-1408:23 "[926]CoL"  #3366cc on #fdfdfd
-1408:31 ": "  #202122 on #fdfdfd
-1408:33 "[927]H6K"  #3366cc on #fdfdfd
-1408:41 " · "  #202122 on #fdfdfd bold
-1408:44 "[928]EoL"  #3366cc on #fdfdfd
-1408:52 ": "  #202122 on #fdfdfd
-1408:54 "[929]170"  #3366cc on #fdfdfd
-1408:62 " · "  #202122 on #fdfdfd bold
-1408:65 "[930]EPPO"  #3366cc on #fdfdfd
-1408:74 ":"  #202122 on #fdfdfd
-1408:75 "   "  on #fdfdfd
+1408:23 "[922]BOLD"  #3366cc on #fdfdfd
+1408:32 ": "  #202122 on #fdfdfd
+1408:34 "[923]1427"  #3366cc on #fdfdfd
+1408:43 " · "  #202122 on #fdfdfd bold
+1408:46 "[924]BugGuide"  #3366cc on #fdfdfd
+1408:59 ": "  #202122 on #fdfdfd
+1408:61 "[925]1961"  #3366cc on #fdfdfd
+1408:70 " ·"  #202122 on #fdfdfd bold
+1408:72 "      "  on #fdfdfd
 1408:78 "   "  on #ffffff
 1409:1 "   "  on #ffffff
 1409:4 "                 "  on #ddddff
 1409:21 "│"  #fdfdfd on #ddddff
 1409:22 " "  on #fdfdfd
-1409:23 "[931]1THPSF"  #3366cc on #fdfdfd
-1409:34 " · "  #202122 on #fdfdfd bold
-1409:37 "[932]Fauna Europaea"  #3366cc on #fdfdfd
-1409:56 ": "  #202122 on #fdfdfd
-1409:58 "[933]10635"  #3366cc on #fdfdfd
-1409:68 " ·"  #202122 on #fdfdfd bold
-1409:70 "        "  on #fdfdfd
+1409:23 "[926]CoL"  #3366cc on #fdfdfd
+1409:31 ": "  #202122 on #fdfdfd
+1409:33 "[927]H6K"  #3366cc on #fdfdfd
+1409:41 " · "  #202122 on #fdfdfd bold
+1409:44 "[928]EoL"  #3366cc on #fdfdfd
+1409:52 ": "  #202122 on #fdfdfd
+1409:54 "[929]170"  #3366cc on #fdfdfd
+1409:62 " · "  #202122 on #fdfdfd bold
+1409:65 "[930]EPPO"  #3366cc on #fdfdfd
+1409:74 ":"  #202122 on #fdfdfd
+1409:75 "   "  on #fdfdfd
 1409:78 "   "  on #ffffff
 1410:1 "   "  on #ffffff
 1410:4 "                 "  on #ddddff
 1410:21 "│"  #fdfdfd on #ddddff
 1410:22 " "  on #fdfdfd
-1410:23 "[934]Fauna Europaea (new)"  #3366cc on #fdfdfd
-1410:48 ":"  #202122 on #fdfdfd
-1410:49 "                             "  on #fdfdfd
+1410:23 "[931]1THPSF"  #3366cc on #fdfdfd
+1410:34 " · "  #202122 on #fdfdfd bold
+1410:37 "[932]Fauna Europaea"  #3366cc on #fdfdfd
+1410:56 ": "  #202122 on #fdfdfd
+1410:58 "[933]10635"  #3366cc on #fdfdfd
+1410:68 " ·"  #202122 on #fdfdfd bold
+1410:70 "        "  on #fdfdfd
 1410:78 "   "  on #ffffff
 1411:1 "   "  on #ffffff
 1411:4 "                 "  on #ddddff
 1411:21 "│"  #fdfdfd on #ddddff
 1411:22 " "  on #fdfdfd
-1411:23 "[935]84a219d3-b640-4b64-aee0-d308a7a54cff"  #3366cc on #fdfdfd
-1411:64 " · "  #202122 on #fdfdfd bold
-1411:67 "[936]GBIF"  #3366cc on #fdfdfd
-1411:76 "  "  on #fdfdfd
+1411:23 "[934]Fauna Europaea (new)"  #3366cc on #fdfdfd
+1411:48 ":"  #202122 on #fdfdfd
+1411:49 "                             "  on #fdfdfd
 1411:78 "   "  on #ffffff
 1412:1 "   "  on #ffffff
-1412:4 "  "  on #ddddff
-1412:6 "Theraphosidae"  #202122 on #ddddff bold italic
-1412:19 "  "  on #ddddff
+1412:4 "                 "  on #ddddff
 1412:21 "│"  #fdfdfd on #ddddff
 1412:22 " "  on #fdfdfd
-1412:23 "(old): "  #202122 on #fdfdfd
-1412:30 "[937]5650"  #3366cc on #fdfdfd
-1412:39 " · "  #202122 on #fdfdfd bold
-1412:42 "[938]iNaturalist"  #3366cc on #fdfdfd
-1412:58 ": "  #202122 on #fdfdfd
-1412:60 "[939]47424"  #3366cc on #fdfdfd
-1412:70 " ·"  #202122 on #fdfdfd bold
-1412:72 "      "  on #fdfdfd
+1412:23 "[935]84a219d3-b640-4b64-aee0-d308a7a54cff"  #3366cc on #fdfdfd
+1412:64 " · "  #202122 on #fdfdfd bold
+1412:67 "[936]GBIF"  #3366cc on #fdfdfd
+1412:76 "  "  on #fdfdfd
 1412:78 "   "  on #ffffff
 1413:1 "   "  on #ffffff
-1413:4 "                 "  on #ddddff
+1413:4 "  "  on #ddddff
+1413:6 "Theraphosidae"  #202122 on #ddddff bold italic
+1413:19 "  "  on #ddddff
 1413:21 "│"  #fdfdfd on #ddddff
 1413:22 " "  on #fdfdfd
-1413:23 "[940]IRMNG"  #3366cc on #fdfdfd
-1413:33 ": "  #202122 on #fdfdfd
-1413:35 "[941]101227"  #3366cc on #fdfdfd
-1413:46 " · "  #202122 on #fdfdfd bold
-1413:49 "[942]ITIS"  #3366cc on #fdfdfd
+1413:23 "(old): "  #202122 on #fdfdfd
+1413:30 "[937]5650"  #3366cc on #fdfdfd
+1413:39 " · "  #202122 on #fdfdfd bold
+1413:42 "[938]iNaturalist"  #3366cc on #fdfdfd
 1413:58 ": "  #202122 on #fdfdfd
-1413:60 "[943]847765"  #3366cc on #fdfdfd
-1413:71 " ·"  #202122 on #fdfdfd bold
-1413:73 "     "  on #fdfdfd
+1413:60 "[939]47424"  #3366cc on #fdfdfd
+1413:70 " ·"  #202122 on #fdfdfd bold
+1413:72 "      "  on #fdfdfd
 1413:78 "   "  on #ffffff
 1414:1 "   "  on #ffffff
 1414:4 "                 "  on #ddddff
 1414:21 "│"  #fdfdfd on #ddddff
 1414:22 " "  on #fdfdfd
-1414:23 "[944]NCBI"  #3366cc on #fdfdfd
-1414:32 ": "  #202122 on #fdfdfd
-1414:34 "[945]6895"  #3366cc on #fdfdfd
-1414:43 " · "  #202122 on #fdfdfd bold
-1414:46 "NZOR:"  #202122 on #fdfdfd
-1414:51 "                           "  on #fdfdfd
+1414:23 "[940]IRMNG"  #3366cc on #fdfdfd
+1414:33 ": "  #202122 on #fdfdfd
+1414:35 "[941]101227"  #3366cc on #fdfdfd
+1414:46 " · "  #202122 on #fdfdfd bold
+1414:49 "[942]ITIS"  #3366cc on #fdfdfd
+1414:58 ": "  #202122 on #fdfdfd
+1414:60 "[943]847765"  #3366cc on #fdfdfd
+1414:71 " ·"  #202122 on #fdfdfd bold
+1414:73 "     "  on #fdfdfd
 1414:78 "   "  on #ffffff
 1415:1 "   "  on #ffffff
 1415:4 "                 "  on #ddddff
 1415:21 "│"  #fdfdfd on #ddddff
 1415:22 " "  on #fdfdfd
-1415:23 "[946]5653106e-abf3-40fe-b3e5-3b2b9af0ce42"  #3366cc on #fdfdfd
-1415:64 " · "  #202122 on #fdfdfd bold
-1415:67 "[947]Open"  #3366cc on #fdfdfd
-1415:76 "  "  on #fdfdfd
+1415:23 "[944]NCBI"  #3366cc on #fdfdfd
+1415:32 ": "  #202122 on #fdfdfd
+1415:34 "[945]6895"  #3366cc on #fdfdfd
+1415:43 " · "  #202122 on #fdfdfd bold
+1415:46 "NZOR:"  #202122 on #fdfdfd
+1415:51 "                           "  on #fdfdfd
 1415:78 "   "  on #ffffff
 1416:1 "   "  on #ffffff
 1416:4 "                 "  on #ddddff
 1416:21 "│"  #fdfdfd on #ddddff
 1416:22 " "  on #fdfdfd
-1416:23 "Tree of Life"  #3366cc on #fdfdfd
-1416:35 ": "  #202122 on #fdfdfd
-1416:37 "[948]614529"  #3366cc on #fdfdfd
-1416:48 " · "  #202122 on #fdfdfd bold
-1416:51 "[949]Paleobiology"  #3366cc on #fdfdfd
-1416:68 "          "  on #fdfdfd
+1416:23 "[946]5653106e-abf3-40fe-b3e5-3b2b9af0ce42"  #3366cc on #fdfdfd
+1416:64 " · "  #202122 on #fdfdfd bold
+1416:67 "[947]Open"  #3366cc on #fdfdfd
+1416:76 "  "  on #fdfdfd
 1416:78 "   "  on #ffffff
 1417:1 "   "  on #ffffff
 1417:4 "                 "  on #ddddff
 1417:21 "│"  #fdfdfd on #ddddff
 1417:22 " "  on #fdfdfd
-1417:23 "Database"  #3366cc on #fdfdfd
-1417:31 ": "  #202122 on #fdfdfd
-1417:33 "[950]257475"  #3366cc on #fdfdfd
-1417:44 " · "  #202122 on #fdfdfd bold
-1417:47 "[951]Plazi"  #3366cc on #fdfdfd
-1417:57 ":"  #202122 on #fdfdfd
-1417:58 "                    "  on #fdfdfd
+1417:23 "Tree of Life"  #3366cc on #fdfdfd
+1417:35 ": "  #202122 on #fdfdfd
+1417:37 "[948]614529"  #3366cc on #fdfdfd
+1417:48 " · "  #202122 on #fdfdfd bold
+1417:51 "[949]Paleobiology"  #3366cc on #fdfdfd
+1417:68 "          "  on #fdfdfd
 1417:78 "   "  on #ffffff
 1418:1 "   "  on #ffffff
 1418:4 "                 "  on #ddddff
 1418:21 "│"  #fdfdfd on #ddddff
 1418:22 " "  on #fdfdfd
-1418:23 "[952]A521879F-FFD8-FFA4-B99F-624AFBEDFC84"  #3366cc on #fdfdfd
-1418:64 " · "  #202122 on #fdfdfd bold
-1418:67 "[953]WSC"  #3366cc on #fdfdfd
-1418:75 ":"  #202122 on #fdfdfd
-1418:76 "  "  on #fdfdfd
+1418:23 "Database"  #3366cc on #fdfdfd
+1418:31 ": "  #202122 on #fdfdfd
+1418:33 "[950]257475"  #3366cc on #fdfdfd
+1418:44 " · "  #202122 on #fdfdfd bold
+1418:47 "[951]Plazi"  #3366cc on #fdfdfd
+1418:57 ":"  #202122 on #fdfdfd
+1418:58 "                    "  on #fdfdfd
 1418:78 "   "  on #ffffff
 1419:1 "   "  on #ffffff
 1419:4 "                 "  on #ddddff
 1419:21 "│"  #fdfdfd on #ddddff
 1419:22 " "  on #fdfdfd
-1419:23 "[954]urn:lsid:nmbe.ch:spiderfam:0010"  #3366cc on #fdfdfd
-1419:59 "                   "  on #fdfdfd
+1419:23 "[952]A521879F-FFD8-FFA4-B99F-624AFBEDFC84"  #3366cc on #fdfdfd
+1419:64 " · "  #202122 on #fdfdfd bold
+1419:67 "[953]WSC"  #3366cc on #fdfdfd
+1419:75 ":"  #202122 on #fdfdfd
+1419:76 "  "  on #fdfdfd
 1419:78 "   "  on #ffffff
 1420:1 "   "  on #ffffff
 1420:4 "                 "  on #ddddff
 1420:21 "│"  #fdfdfd on #ddddff
-1420:22 "                                                        "  on #fdfdfd
+1420:22 " "  on #fdfdfd
+1420:23 "[954]urn:lsid:nmbe.ch:spiderfam:0010"  #3366cc on #fdfdfd
+1420:59 "                   "  on #fdfdfd
 1420:78 "   "  on #ffffff
 1421:1 "   "  on #ffffff
-1421:4 "           "  on #ccccff
-1421:15 "[955]Authority control databases"  #3366cc on #ccccff bold
-1421:47 " "  #202122 on #ccccff bold
-1421:48 "[956]Edit this at"  #3366cc on #ccccff bold
-1421:65 "             "  on #ccccff
+1421:4 "                 "  on #ddddff
+1421:21 "│"  #fdfdfd on #ddddff
+1421:22 "                                                        "  on #fdfdfd
 1421:78 "   "  on #ffffff
 1422:1 "   "  on #ffffff
-1422:4 "                                "  on #ccccff
-1422:36 "Wikidata"  #3366cc on #ccccff bold
-1422:44 "                                  "  on #ccccff
+1422:4 "           "  on #ccccff
+1422:15 "[955]Authority control databases"  #3366cc on #ccccff bold
+1422:47 " "  #202122 on #ccccff bold
+1422:48 "[956]Edit this at"  #3366cc on #ccccff bold
+1422:65 "             "  on #ccccff
 1422:78 "   "  on #ffffff
 1423:1 "   "  on #ffffff
-1423:4 "──────────────────┬──────────────────────────────────────────────────────"  #fdfdfd on #fdfdfd
-1423:77 " "  on #fdfdfd
+1423:4 "                                "  on #ccccff
+1423:36 "Wikidata"  #3366cc on #ccccff bold
+1423:44 "                                  "  on #ccccff
 1423:78 "   "  on #ffffff
 1424:1 "   "  on #ffffff
-1424:4 "   "  on #ddddff
-1424:7 "International"  #202122 on #ddddff bold
-1424:20 "  "  on #ddddff
-1424:22 "│"  #fdfdfd on #ddddff
-1424:23 " "  on #fdfdfd
-1424:24 "[957]GND"  #3366cc on #fdfdfd
-1424:32 "                                              "  on #fdfdfd
+1424:4 "──────────────────┬──────────────────────────────────────────────────────"  #fdfdfd on #fdfdfd
+1424:77 " "  on #fdfdfd
 1424:78 "   "  on #ffffff
 1425:1 "   "  on #ffffff
-1425:4 "                  "  on #ddddff
+1425:4 "   "  on #ddddff
+1425:7 "International"  #202122 on #ddddff bold
+1425:20 "  "  on #ddddff
 1425:22 "│"  #fdfdfd on #ddddff
-1425:23 "                                                       "  on #fdfdfd
+1425:23 " "  on #fdfdfd
+1425:24 "[957]GND"  #3366cc on #fdfdfd
+1425:32 "                                              "  on #fdfdfd
 1425:78 "   "  on #ffffff
 1426:1 "   "  on #ffffff
-1426:4 "──────────────────┼──────────────────────────────────────────────────────"  #fdfdfd on #fdfdfd
-1426:77 " "  on #fdfdfd
+1426:4 "                  "  on #ddddff
+1426:22 "│"  #fdfdfd on #ddddff
+1426:23 "                                                       "  on #fdfdfd
 1426:78 "   "  on #ffffff
 1427:1 "   "  on #ffffff
-1427:4 "        "  on #ddddff
-1427:12 "National"  #202122 on #ddddff bold
-1427:20 "  "  on #ddddff
-1427:22 "│"  #fdfdfd on #ddddff
-1427:23 " "  on #f7f7f7
-1427:24 "[958]Czech Republic"  #3366cc on #f7f7f7
-1427:43 " · "  #202122 on #f7f7f7 bold
-1427:46 "[959]Latvia"  #3366cc on #f7f7f7
-1427:57 " · "  #202122 on #f7f7f7 bold
-1427:60 "[960]Israel"  #3366cc on #f7f7f7
-1427:71 "       "  on #f7f7f7
+1427:4 "──────────────────┼──────────────────────────────────────────────────────"  #fdfdfd on #fdfdfd
+1427:77 " "  on #fdfdfd
 1427:78 "   "  on #ffffff
 1428:1 "   "  on #ffffff
-1428:4 "                  "  on #ddddff
+1428:4 "        "  on #ddddff
+1428:12 "National"  #202122 on #ddddff bold
+1428:20 "  "  on #ddddff
 1428:22 "│"  #fdfdfd on #ddddff
-1428:23 "                                                       "  on #f7f7f7
+1428:23 " "  on #f7f7f7
+1428:24 "[958]Czech Republic"  #3366cc on #f7f7f7
+1428:43 " · "  #202122 on #f7f7f7 bold
+1428:46 "[959]Latvia"  #3366cc on #f7f7f7
+1428:57 " · "  #202122 on #f7f7f7 bold
+1428:60 "[960]Israel"  #3366cc on #f7f7f7
+1428:71 "       "  on #f7f7f7
 1428:78 "   "  on #ffffff
 1429:1 "   "  on #ffffff
-1429:4 "──────────────────┼──────────────────────────────────────────────────────"  #fdfdfd on #fdfdfd
-1429:77 " "  on #fdfdfd
+1429:4 "                  "  on #ddddff
+1429:22 "│"  #fdfdfd on #ddddff
+1429:23 "                                                       "  on #f7f7f7
 1429:78 "   "  on #ffffff
 1430:1 "   "  on #ffffff
-1430:4 "           "  on #ddddff
-1430:15 "Other"  #202122 on #ddddff bold
-1430:20 "  "  on #ddddff
-1430:22 "│"  #fdfdfd on #ddddff
-1430:23 " "  on #fdfdfd
-1430:24 "[961]Yale LUX"  #3366cc on #fdfdfd
-1430:37 "                                         "  on #fdfdfd
+1430:4 "──────────────────┼──────────────────────────────────────────────────────"  #fdfdfd on #fdfdfd
+1430:77 " "  on #fdfdfd
 1430:78 "   "  on #ffffff
 1431:1 "   "  on #ffffff
-1431:4 "                  "  on #ddddff
+1431:4 "           "  on #ddddff
+1431:15 "Other"  #202122 on #ddddff bold
+1431:20 "  "  on #ddddff
 1431:22 "│"  #fdfdfd on #ddddff
-1431:23 "                                                       "  on #fdfdfd
+1431:23 " "  on #fdfdfd
+1431:24 "[961]Yale LUX"  #3366cc on #fdfdfd
+1431:37 "                                         "  on #fdfdfd
 1431:78 "   "  on #ffffff
 1432:1 "   "  on #ffffff
-1432:4 "                                                                          "  on #fdfdfd
+1432:4 "                  "  on #ddddff
+1432:22 "│"  #fdfdfd on #ddddff
+1432:23 "                                                       "  on #fdfdfd
 1432:78 "   "  on #ffffff
 1433:1 "   "  on #ffffff
-1433:4 "                                                                          "  on #f8f9fa
+1433:4 "                                                                          "  on #fdfdfd
 1433:78 "   "  on #ffffff
 1434:1 "   "  on #ffffff
-1434:4 " "  on #f8f9fa
-1434:5 "[962]Categories"  #3366cc on #f8f9fa
-1434:20 ": "  #202122 on #f8f9fa
-1434:22 "[963]Extant Miocene first appearances[964]Tarantulas"  #3366cc on #f8f9fa
-1434:74 "    "  on #f8f9fa
+1434:4 "                                                                          "  on #f8f9fa
 1434:78 "   "  on #ffffff
-1435:1 "                                                                                "  on #ffffff
+1435:1 "   "  on #ffffff
+1435:4 " "  on #f8f9fa
+1435:5 "[962]Categories"  #3366cc on #f8f9fa
+1435:20 ": "  #202122 on #f8f9fa
+1435:22 "[963]Extant Miocene first appearances[964]Tarantulas"  #3366cc on #f8f9fa
+1435:74 "    "  on #f8f9fa
+1435:78 "   "  on #ffffff
 1436:1 "                                                                                "  on #ffffff
 1437:1 "                                                                                "  on #ffffff
 1438:1 "                                                                                "  on #ffffff
-1439:1 "   "  on #ffffff
-1439:4 "This page was last edited on 20 November 2026, at 15:51 (UTC). Page was"  #202122 on #ffffff
-1439:75 "      "  on #ffffff
+1439:1 "                                                                                "  on #ffffff
 1440:1 "   "  on #ffffff
-1440:4 "rendered with "  #202122 on #ffffff
-1440:18 "[965]Parsoid"  #3366cc on #ffffff
-1440:30 "."  #202122 on #ffffff
-1440:31 "                                                  "  on #ffffff
+1440:4 "This page was last edited on 20 November 2026, at 15:51 (UTC). Page was"  #202122 on #ffffff
+1440:75 "      "  on #ffffff
 1441:1 "   "  on #ffffff
-1441:4 "Text is available under the "  #202122 on #ffffff
-1441:32 "[966]Creative Commons Attribution-ShareAlike"  #3366cc on #ffffff
-1441:76 "     "  on #ffffff
+1441:4 "rendered with "  #202122 on #ffffff
+1441:18 "[965]Parsoid"  #3366cc on #ffffff
+1441:30 "."  #202122 on #ffffff
+1441:31 "                                                  "  on #ffffff
 1442:1 "   "  on #ffffff
-1442:4 "4.0 License"  #3366cc on #ffffff
-1442:15 "; additional terms may apply. By using this site, you agree to"  #202122 on #ffffff
-1442:77 "    "  on #ffffff
+1442:4 "Text is available under the "  #202122 on #ffffff
+1442:32 "[966]Creative Commons Attribution-ShareAlike"  #3366cc on #ffffff
+1442:76 "     "  on #ffffff
 1443:1 "   "  on #ffffff
-1443:4 "the "  #202122 on #ffffff
-1443:8 "[967]Terms of Use"  #3366cc on #ffffff
-1443:25 " and "  #202122 on #ffffff
-1443:30 "[968]Privacy Policy"  #3366cc on #ffffff
-1443:49 ". Wikipedia® is a registered"  #202122 on #ffffff
+1443:4 "4.0 License"  #3366cc on #ffffff
+1443:15 "; additional terms may apply. By using this site, you agree to"  #202122 on #ffffff
 1443:77 "    "  on #ffffff
 1444:1 "   "  on #ffffff
-1444:4 "trademark of the "  #202122 on #ffffff
-1444:21 "[969]Wikimedia Foundation, Inc."  #3366cc on #ffffff
-1444:52 ", a non-profit"  #202122 on #ffffff
-1444:66 "               "  on #ffffff
+1444:4 "the "  #202122 on #ffffff
+1444:8 "[967]Terms of Use"  #3366cc on #ffffff
+1444:25 " and "  #202122 on #ffffff
+1444:30 "[968]Privacy Policy"  #3366cc on #ffffff
+1444:49 ". Wikipedia® is a registered"  #202122 on #ffffff
+1444:77 "    "  on #ffffff
 1445:1 "   "  on #ffffff
-1445:4 "organization."  #202122 on #ffffff
-1445:17 "                                                                "  on #ffffff
-1446:1 "                                                                                "  on #ffffff
-1447:1 "   "  on #ffffff
-1447:4 "[970]Privacy policy"  #3366cc on #ffffff
-1447:23 "  "  on #ffffff
-1447:25 "[971]About Wikipedia"  #3366cc on #ffffff
-1447:45 "  "  on #ffffff
-1447:47 "[972]Disclaimers"  #3366cc on #ffffff
-1447:63 "                  "  on #ffffff
-1448:1 "                                                                                "  on #ffffff
-1449:1 "   "  on #ffffff
-1449:4 "[973]Contact Wikipedia"  #3366cc on #ffffff
-1449:26 "  "  on #ffffff
-1449:28 "[974]Legal & safety contacts"  #3366cc on #ffffff
-1449:56 "                         "  on #ffffff
-1450:1 "                                                                                "  on #ffffff
-1451:1 "   "  on #ffffff
-1451:4 "[975]Code of Conduct"  #3366cc on #ffffff
-1451:24 "  "  on #ffffff
-1451:26 "[976]Developers"  #3366cc on #ffffff
-1451:41 "  "  on #ffffff
-1451:43 "[977]Statistics"  #3366cc on #ffffff
-1451:58 "                       "  on #ffffff
-1452:1 "                                                                                "  on #ffffff
-1453:1 "   "  on #ffffff
-1453:4 "[978]Cookie statement"  #3366cc on #ffffff
-1453:25 "  "  on #ffffff
-1453:27 "[979]Mobile view"  #3366cc on #ffffff
-1453:43 "                                      "  on #ffffff
-1454:1 "                                                                                "  on #ffffff
-1455:1 "    "  on #ffffff
-1455:5 "[980]Wikimedia Foundation"  #404244 on #f8f9fa bold
-1455:30 " "  on #ffffff
-1455:31 "[981]Powered by MediaWiki"  #404244 on #f8f9fa bold
-1455:56 "                         "  on #ffffff
-1456:1 "                                                                                "  on #ffffff
+1445:4 "trademark of the "  #202122 on #ffffff
+1445:21 "[969]Wikimedia Foundation, Inc."  #3366cc on #ffffff
+1445:52 ", a non-profit"  #202122 on #ffffff
+1445:66 "               "  on #ffffff
+1446:1 "   "  on #ffffff
+1446:4 "organization."  #202122 on #ffffff
+1446:17 "                                                                "  on #ffffff
+1447:1 "                                                                                "  on #ffffff
+1448:1 "   "  on #ffffff
+1448:4 "[970]Privacy policy"  #3366cc on #ffffff
+1448:23 "  "  on #ffffff
+1448:25 "[971]About Wikipedia"  #3366cc on #ffffff
+1448:45 "  "  on #ffffff
+1448:47 "[972]Disclaimers"  #3366cc on #ffffff
+1448:63 "                  "  on #ffffff
+1449:1 "                                                                                "  on #ffffff
+1450:1 "   "  on #ffffff
+1450:4 "[973]Contact Wikipedia"  #3366cc on #ffffff
+1450:26 "  "  on #ffffff
+1450:28 "[974]Legal & safety contacts"  #3366cc on #ffffff
+1450:56 "                         "  on #ffffff
+1451:1 "                                                                                "  on #ffffff
+1452:1 "   "  on #ffffff
+1452:4 "[975]Code of Conduct"  #3366cc on #ffffff
+1452:24 "  "  on #ffffff
+1452:26 "[976]Developers"  #3366cc on #ffffff
+1452:41 "  "  on #ffffff
+1452:43 "[977]Statistics"  #3366cc on #ffffff
+1452:58 "                       "  on #ffffff
+1453:1 "                                                                                "  on #ffffff
+1454:1 "   "  on #ffffff
+1454:4 "[978]Cookie statement"  #3366cc on #ffffff
+1454:25 "  "  on #ffffff
+1454:27 "[979]Mobile view"  #3366cc on #ffffff
+1454:43 "                                      "  on #ffffff
+1455:1 "                                                                                "  on #ffffff
+1456:1 "    "  on #ffffff
+1456:5 "[980]Wikimedia Foundation"  #404244 on #f8f9fa bold
+1456:30 " "  on #ffffff
+1456:31 "[981]Powered by MediaWiki"  #404244 on #f8f9fa bold
+1456:56 "                         "  on #ffffff
 1457:1 "                                                                                "  on #ffffff
 1458:1 "                                                                                "  on #ffffff
 1459:1 "                                                                                "  on #ffffff
 1460:1 "                                                                                "  on #ffffff
 1461:1 "                                                                                "  on #ffffff
 1462:1 "                                                                                "  on #ffffff
+1463:1 "                                                                                "  on #ffffff

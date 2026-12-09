@@ -5,7 +5,7 @@ input_file: tests/pages/real/wikipedia-tarantula.html
 ---
  Main menu     [1] Wikipedia The Free Encyclopedia
 
-                              [2]Search [3]Donate [4]Create account [5]Log in
+                          [2]    Search [3]Donate [4]Create account [5]Log in
 
 
 
@@ -1071,8 +1071,9 @@ input_file: tests/pages/real/wikipedia-tarantula.html
       5. [627]^ Pomeroy, R. (4 February 2014). Pub. Real Clear Science,
          "Spiders, and Their Amazing Hydraulic Legs and Genitalia".
          Retrieved 13 October 2019, from
-         [628]https://www.realclearscience.com/blog/2013/02/spiders-their-am
-         azing-hydraulic-legs-and-genitals.html.
+         [628]
+         https://www.realclearscience.com/blog/2013/02/spiders-their-amazing
+         -hydraulic-legs-and-genitals.html.
       6. [629]^ Jovan, Dennis, Kj, & Kenneth. (1 May 2019). Theraphosa
          blondi. Retrieved 13 October 2019, from
          [630]https://www.theraphosidae.be/en/theraphosa-blondi/

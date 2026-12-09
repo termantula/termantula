@@ -776,8 +776,49 @@ impl Builder<'_> {
         Vec::new()
     }
 
+    /// Whether `boxes` and what they hold have text that is shown, and
+    /// text that is visually hidden (see `ComputedStyle::visually_hidden`),
+    /// spaces aside. Link numbers and other generated text don't count.
+    fn text_among(&self, boxes: &[BoxId]) -> (bool, bool) {
+        let (mut shown, mut hidden) = (false, false);
+        let mut stack: Vec<(BoxId, bool)> = boxes.iter().map(|&id| (id, false)).collect();
+        while let Some((id, in_hidden)) = stack.pop() {
+            let layout_box = &self.boxes[id.0];
+            let in_hidden =
+                in_hidden || (layout_box.node.is_some() && layout_box.style.visually_hidden);
+            if let BoxKind::Text(text) = &layout_box.kind
+                && !text.trim().is_empty()
+            {
+                if in_hidden {
+                    hidden = true;
+                } else {
+                    shown = true;
+                }
+            }
+            stack.extend(layout_box.children.iter().map(|&child| (child, in_hidden)));
+            stack.extend(
+                layout_box
+                    .positioned
+                    .iter()
+                    .map(|&(_, child)| (child, in_hidden)),
+            );
+        }
+        (shown, hidden)
+    }
+
     /// Gives box `new` its `children`, in anonymous boxes where needed.
     fn finish(&mut self, new: BoxId, children: Vec<BoxId>) {
+        // A box whose only text is a label for screen readers, with a
+        // width set, is nearly always sized for an icon (a background
+        // image) that the label names: Lobsters' logo. We show the label
+        // in the icon's place, so the box is as wide as the label needs,
+        // as an image shows its `alt` text.
+        if self.boxes[new.0].node.is_some()
+            && self.boxes[new.0].style.width != LengthPercentageAuto::Auto
+            && self.text_among(&children) == (false, true)
+        {
+            self.boxes[new.0].style.width = LengthPercentageAuto::Auto;
+        }
         let style = self.boxes[new.0].style.clone();
         let children = self.take_positioned(new, children);
         let children = self.wrap_table_parts(children, &style);
@@ -972,6 +1013,9 @@ impl Builder<'_> {
         if let [number, first, ..] = children[..]
             && matches!(self.boxes[number.0].kind, BoxKind::Generated(_))
             && self.boxes[first.0].node.is_some()
+            // Not into an icon (BBC's "More" button): the number would
+            // wrap in its few pixels. It is then an item of its own.
+            && self.text_among(&[first]).0
             && !self.boxes[first.0]
                 .children
                 .iter()

@@ -120,7 +120,26 @@ pub(crate) fn wrap_ranges_with(
                 continue;
             }
 
-            // The piece is wider than a whole line, so split it anywhere.
+            // The piece is wider than a whole line. If it starts with a
+            // link number (`[14]`, before text that leaves no room for
+            // it), the number gets a line, and the rest starts the next.
+            let mut piece = piece;
+            // A number is never split, as half a number can't be read: on
+            // a line narrower than it, it runs over the end, as a word
+            // that can't be broken does in a browser.
+            if let Some(number) = link_number_len(&text[piece.clone()]) {
+                let number = piece.start..piece.start + number;
+                lines.start(number.clone(), display_width(&text[number.clone()]));
+                piece = number.end..piece.end;
+                let rest_width = display_width(&text[piece.clone()]);
+                lines.finish_line();
+                lines.open(piece.start, rest_width);
+                if rest_width <= lines.max_width {
+                    lines.start(piece, rest_width);
+                    continue;
+                }
+            }
+            // Otherwise split it anywhere.
             for (offset, grapheme) in text[piece.clone()].grapheme_indices(true) {
                 let grapheme_start = piece.start + offset;
                 let grapheme = grapheme_start..grapheme_start + grapheme.len();
@@ -274,6 +293,15 @@ pub(crate) fn min_content_width(text: &str) -> usize {
         .unwrap_or(0)
 }
 
+/// The length in bytes of the link number (`[14]`) that `word` starts
+/// with, if it does and has more after it.
+fn link_number_len(word: &str) -> Option<usize> {
+    let digits = word.strip_prefix('[')?;
+    let count = digits.bytes().take_while(u8::is_ascii_digit).count();
+    let end = 1 + count + 1;
+    (count > 0 && digits[count..].starts_with(']') && end < word.len()).then_some(end)
+}
+
 /// Whether a line may break between two grapheme clusters inside a word.
 fn can_break_between(before: &str, after: &str) -> bool {
     let next_to_wide = display_width(before) == 2 || display_width(after) == 2;
@@ -353,6 +381,20 @@ mod tests {
             wrap("言語は[209]ガベージ", 10),
             ["言語は", "[209]ガ", "ベージ"]
         );
+    }
+
+    #[test]
+    fn a_word_too_wide_for_a_line_splits_after_its_link_number() {
+        // Lobsters' vote buttons: a link number before the score, in a
+        // box five columns wide.
+        assert_eq!(wrap("[14]△46", 5), ["[14]", "△46"]);
+        assert_eq!(wrap("[14]enormous", 5), ["[14]", "enorm", "ous"]);
+        // On a line narrower than the number, it runs over the end.
+        assert_eq!(wrap("[14]△98", 3), ["[14]", "△98"]);
+        // A word that fits on a line of its own moves down whole.
+        assert_eq!(wrap("a [14]△46", 7), ["a", "[14]△46"]);
+        // Brackets without a number are split as any word is.
+        assert_eq!(wrap("[ab]cdef", 5), ["[ab]c", "def"]);
     }
 
     #[test]
