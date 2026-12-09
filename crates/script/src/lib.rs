@@ -9,6 +9,7 @@
 //! on how deep calls go, and on time, so an endless loop is stopped
 //! rather than freezing the browser.
 
+mod crypto;
 mod dom;
 mod fetch;
 mod location;
@@ -338,6 +339,8 @@ impl Scripts {
                 viewport.call::<_, ()>((internals.clone(),))?;
                 let navigator: Function = ctx.eval(navigator::NAVIGATOR_JS)?;
                 navigator.call::<_, ()>((internals.clone(),))?;
+                let random: Function = ctx.eval(crypto::CRYPTO_JS)?;
+                random.call::<_, ()>((internals.clone(),))?;
                 let rendering: Function = ctx.eval(RENDERING_JS)?;
                 rendering.call::<_, ()>((internals.clone(),))?;
                 let storage: Function = ctx.eval(storage::STORAGE_JS)?;
