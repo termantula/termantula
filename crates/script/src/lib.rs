@@ -352,6 +352,45 @@ impl Scripts {
         result
     }
 
+    /// Runs the script in `element`, a `<script>` the parser has just
+    /// finished, as [`Scripts::run_element`] does, while `parser` waits
+    /// for it, so that what it writes with `document.write` is parsed
+    /// there. The document is the parser's. Returns the parser, to go on.
+    pub fn run_in_parser(
+        &mut self,
+        element: NodeId,
+        source: &str,
+        name: &str,
+        mut parser: ::dom::Parser,
+    ) -> ::dom::Parser {
+        let mut document = std::mem::take(parser.document());
+        running::PARSER.with(|slot| *slot.borrow_mut() = Some(parser));
+        // An error is on the console already.
+        let _ = self.run_element(element, source, name, &mut document);
+        let parser = running::PARSER.with(|slot| slot.borrow_mut().take());
+        // Always there: only this puts it there and takes it away.
+        let mut parser = parser.unwrap_or_else(|| ::dom::Parser::new("", true));
+        *parser.document() = document;
+        parser
+    }
+
+    /// Runs `source`, the script in `element`, fetched from `url`, as
+    /// [`Scripts::run_element`] does, when the parser isn't waiting for it
+    /// (it is `async` or `defer`): what it writes with `document.write` is
+    /// ignored, as browsers do.
+    pub fn run_external(
+        &mut self,
+        element: NodeId,
+        source: &str,
+        url: &str,
+        document: &mut Document,
+    ) -> Result<(), ScriptError> {
+        self.shared.external_scripts.fetch_add(1, Ordering::Relaxed);
+        let result = self.run_element(element, source, url, document);
+        self.shared.external_scripts.fetch_sub(1, Ordering::Relaxed);
+        result
+    }
+
     /// Tells the page it has been parsed, and its deferred scripts run:
     /// `document.readyState` becomes `interactive` and the
     /// `DOMContentLoaded` event fires (after `readystatechange`). A

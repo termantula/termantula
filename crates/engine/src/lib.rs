@@ -1689,6 +1689,88 @@ mod tests {
     }
 
     #[test]
+    fn document_write_puts_html_where_the_parser_waits() {
+        let html = "<p>start</p>\
+             <script>\
+               document.write('<p id=w>written</p>');\
+               console.log(document.getElementById('w').textContent);\
+               document.write('<script>document.write(\"<p>nested</p>\")<\\/script><p>after nested</p>');\
+               console.log('after writing');\
+             </script>\
+             <script src=a.js></script>\
+             <script async src=late.js></script>\
+             <p>end</p>";
+        let (console, _) = console_with_files(
+            html,
+            &[
+                (
+                    "https://example.com/dir/a.js",
+                    0,
+                    "document.writeln('<p>from a.js</p>')",
+                ),
+                (
+                    "https://example.com/dir/late.js",
+                    200,
+                    "document.write('<p>never</p>')",
+                ),
+            ],
+        );
+        assert_eq!(
+            console,
+            [
+                "written",
+                "after writing",
+                "Failed to execute 'write' on 'Document': It isn't possible to write into a \
+                 document from an asynchronously-loaded external script unless it is \
+                 explicitly opened."
+            ]
+        );
+        let page = Page::new(
+            html,
+            url("https://example.com/dir/"),
+            scripted(),
+            None,
+            |link| match link.path() {
+                "/dir/a.js" => Ok("document.writeln('<p>from a.js</p>')".to_string()),
+                _ => Err("not here".to_string()),
+            },
+        );
+        assert_eq!(
+            lines(&page, 80),
+            [
+                "start",
+                "",
+                "written",
+                "",
+                "nested",
+                "",
+                "after nested",
+                "",
+                "from a.js",
+                "",
+                "end"
+            ]
+        );
+    }
+
+    #[test]
+    fn document_write_after_the_page_is_parsed_does_nothing_yet() {
+        let page = Page::from_html(
+            "<p>page</p><script>\
+               document.addEventListener('DOMContentLoaded', () => document.write('gone'));\
+             </script>",
+            url("https://example.com/"),
+            scripted(),
+        );
+        assert_eq!(lines(&page, 80), ["page"]);
+        assert!(
+            page.console[0]
+                .text
+                .contains("browsers would replace the page")
+        );
+    }
+
+    #[test]
     fn a_script_taken_out_of_the_document_does_not_run() {
         // The parser is still inside <div id=d> when the first script runs,
         // and the second script is put in that div, now out of the document.

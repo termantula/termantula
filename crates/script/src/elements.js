@@ -155,12 +155,13 @@
     const fire = (script, type) => internals.fire(idOf(script), type);
 
     // Runs `source`, `script`'s text, from `name`, as a script of its own,
-    // with `document.currentScript` being `script` meanwhile.
-    const run = (script, source, name) => {
+    // with `document.currentScript` being `script` meanwhile; `external`
+    // if it came from a file of its own.
+    const run = (script, source, name, external) => {
         const previous = native.currentScript();
         native.setCurrentScript(idOf(script));
         try {
-            native.runScript(source, name);
+            native.runScript(source, name, external);
         } catch (error) {
             internals.report(error);
         } finally {
@@ -182,7 +183,7 @@
         if (!isClassic(script.getAttribute("type"))) return;
         native.markScriptStarted(id);
         if (src === null) {
-            run(script, script.text, native.pageUrl());
+            run(script, script.text, native.pageUrl(), false);
             return;
         }
         const url = src.trim() === "" ? null : native.resolveUrl(src);
@@ -202,7 +203,7 @@
             fire(script, "error");
             return;
         }
-        run(script, source, url);
+        run(script, source, url, true);
         fire(script, "load");
     };
 

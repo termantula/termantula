@@ -74,28 +74,29 @@ where
         let mut deferred = Vec::new();
         let mut waiting = Vec::new();
         while let Some(element) = parser.next_script() {
-            let document = parser.document();
             let waiter = Waiter::Element(element);
-            match plan(document, element, page) {
+            match plan(parser.document(), element, page) {
                 None => {}
+                // These run while the parser waits, so it is lent to them,
+                // for `document.write`, and given back.
                 Some(Plan::Inline(source)) => {
-                    runner.run(element, &source, page.as_str(), document);
+                    parser = runner.run_in_parser(parser, element, &source, page.as_str());
                 }
                 Some(Plan::Blocking(url)) => {
                     let fetched = fetch(&url);
                     // Those that arrived while the parser waited run first.
-                    runner.run_arrived(&mut waiting, document);
-                    runner.finish(element, &url, fetched, document);
+                    runner.run_arrived(&mut waiting, parser.document());
+                    parser = runner.finish_in_parser(parser, element, &url, fetched);
                 }
                 Some(Plan::Deferred(url)) => {
                     deferred.push(Pending::start(scope, waiter, url, fetch));
                 }
                 Some(Plan::Async(url)) => waiting.push(Pending::start(scope, waiter, url, fetch)),
-                Some(Plan::Failed(reason)) => runner.fail(element, &reason, document),
+                Some(Plan::Failed(reason)) => runner.fail(element, &reason, parser.document()),
             }
             // Scripts that scripts added, and those that have arrived.
             runner.start_loads(scope, fetch, &mut waiting);
-            runner.run_arrived(&mut waiting, document);
+            runner.run_arrived(&mut waiting, parser.document());
             runner.start_loads(scope, fetch, &mut waiting);
         }
 
@@ -317,19 +318,53 @@ impl Runner<'_> {
         self.engine.set_url(self.page, &base);
     }
 
-    /// Runs `source`, the script in `element`, from `name` (for errors).
-    fn run(&mut self, element: NodeId, source: &str, name: &str, document: &mut Document) {
-        self.set_url(document);
-        // An error is on the console already.
-        let _ = self.engine.run_element(element, source, name, document);
+    /// Runs `source`, the script in `element`, from `name` (for errors),
+    /// while `parser` waits for it: what it writes is parsed there.
+    /// Returns the parser, to go on.
+    fn run_in_parser(
+        &mut self,
+        mut parser: dom::Parser,
+        element: NodeId,
+        source: &str,
+        name: &str,
+    ) -> dom::Parser {
+        self.set_url(parser.document());
+        self.engine.run_in_parser(element, source, name, parser)
     }
 
-    /// Runs the script in `element` fetched from `url`, then fires `load`
-    /// at it; or, if it couldn't be fetched, fires `error`.
+    /// Runs the script in `element` fetched from `url` while `parser` waits
+    /// for it, then fires `load` at it; or, if it couldn't be fetched,
+    /// fires `error`. Returns the parser, to go on.
+    fn finish_in_parser(
+        &mut self,
+        parser: dom::Parser,
+        element: NodeId,
+        url: &Url,
+        fetched: Fetched,
+    ) -> dom::Parser {
+        let mut parser = match fetched {
+            Ok(source) => self.run_in_parser(parser, element, &source, url.as_str()),
+            Err(error) => {
+                let mut parser = parser;
+                self.fail(element, &format!("{url}: {error}"), parser.document());
+                return parser;
+            }
+        };
+        self.engine.fire(element, "load", parser.document());
+        parser
+    }
+
+    /// Runs the script in `element` fetched from `url`, which the parser
+    /// isn't waiting for (`async` or `defer`), then fires `load` at it; or,
+    /// if it couldn't be fetched, fires `error`.
     fn finish(&mut self, element: NodeId, url: &Url, fetched: Fetched, document: &mut Document) {
         match fetched {
             Ok(source) => {
-                self.run(element, &source, url.as_str(), document);
+                self.set_url(document);
+                // An error is on the console already.
+                let _ = self
+                    .engine
+                    .run_external(element, &source, url.as_str(), document);
                 self.engine.fire(element, "load", document);
             }
             Err(error) => self.fail(element, &format!("{url}: {error}"), document),

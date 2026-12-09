@@ -41,6 +41,9 @@ pub(crate) struct Shared {
     /// The requests for scripts (see running.rs), by number, until their
     /// answers come.
     pub(crate) script_loads: Mutex<std::collections::HashSet<u64>>,
+    /// How many scripts from files of their own (`src`) are running,
+    /// which `document.write` ignores unless the parser waits for them.
+    pub(crate) external_scripts: std::sync::atomic::AtomicUsize,
 }
 
 /// Where the page is: what its scripts' requests come from, and what

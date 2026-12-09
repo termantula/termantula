@@ -331,3 +331,43 @@ fn a_script_cut_off_by_the_end_is_not_given() {
     assert_eq!(parser.next_script(), None);
     assert_eq!(parser.next_script(), None);
 }
+
+/// What `document.write` does through the parser: written text is parsed
+/// at once, where the parser waits; a script it ends waits until the
+/// script writing has run, and what that script writes comes before the
+/// rest of what was written.
+#[test]
+fn written_text_is_parsed_where_the_parser_waits() {
+    use termantula_dom::Parser;
+
+    let mut parser = Parser::new("<p>one<script>1</script><p>end", true);
+    let first = parser.next_script().expect("the first script");
+    assert_eq!(parser.document().text_content(first), "1");
+    // As the first script might write:
+    parser.write("<b id=b>bold");
+    let html = |parser: &mut Parser| {
+        let document = parser.document();
+        let html = document.node(document.root()).children()[0];
+        document.text_content(html)
+    };
+    assert_eq!(html(&mut parser), "one1bold", "parsed at once");
+    parser.write("</b><script>2</script>after 2 ");
+    parser.write("later ");
+    assert_eq!(
+        html(&mut parser),
+        "one1bold2",
+        "the rest waits for script 2"
+    );
+
+    let second = parser.next_script().expect("the written script");
+    assert_eq!(parser.document().text_content(second), "2");
+    // Script 2's writing comes before what was written after it.
+    parser.write("from 2 ");
+    assert_eq!(parser.next_script(), None);
+    let document = parser.finish();
+    let html = document.node(document.root()).children()[0];
+    assert_eq!(
+        document.text_content(html),
+        "one1bold2from 2 after 2 later end"
+    );
+}

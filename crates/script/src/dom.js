@@ -719,6 +719,14 @@
             return wrap(native.elementById(String(id)));
         }
         createElement(name) { return wrap(native.createElement(String(name))); }
+        // Writes HTML into the page where the parser waits for the running
+        // script: it is parsed at once.
+        // See https://html.spec.whatwg.org/multipage/dynamic-markup-insertion.html#document.write()
+        write(...text) { write(text.join("")); }
+        writeln(...text) { write(text.join("") + "\n"); }
+        // While the page is parsed, these do nothing, as in browsers.
+        open() { return this; }
+        close() {}
         createTextNode(text) { return wrap(native.createText(String(text))); }
     }
 
@@ -747,6 +755,21 @@
         globalThis[name] = (...values) => method.apply(globalThis, values);
     }
     defineHandlers(globalThis);
+
+    // Kept, in case the page replaces it.
+    const warn = globalThis.console.warn;
+    // `document.write`, and what became of it (see running.rs).
+    const write = (text) => {
+        const result = native.write(text);
+        if (result === 1) {
+            warn("Failed to execute 'write' on 'Document': It isn't possible to write "
+                + "into a document from an asynchronously-loaded external script unless it is "
+                + "explicitly opened.");
+        } else if (result === 2) {
+            warn("document.write after the page has been parsed is ignored here; "
+                + "browsers would replace the page.");
+        }
+    };
 
     // An event from the browser rather than a script: `isTrusted` is true.
     const trusted = (event) => {
