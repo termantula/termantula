@@ -143,6 +143,61 @@ pub(crate) fn install<'js>(
         })?,
     )?;
 
+    // `pushState` and `replaceState`: the page's address becomes `href`
+    // (which location.js has checked is of the same origin), and the
+    // browser is asked to add a place to its history there, or with
+    // `replace` to change the place on screen, with the state numbered
+    // `state`.
+    let s = Arc::clone(shared);
+    functions.set(
+        "setHistory",
+        Function::new(
+            ctx.clone(),
+            move |href: String, state: f64, replace: bool| {
+                let Ok(url) = Url::parse(&href) else {
+                    return;
+                };
+                if let Some(urls) = lock(&s.urls).as_mut() {
+                    // Without a `<base>`, the base URL is the address.
+                    if urls.base == urls.page {
+                        urls.base = url.clone();
+                    }
+                    urls.page = url.clone();
+                }
+                // Numbers from location.js are whole and not negative.
+                #[allow(clippy::cast_possible_truncation, clippy::cast_sign_loss)]
+                let state = state as u64;
+                // A new place drops those ahead of the one on screen.
+                if !replace {
+                    let mut history = lock(&s.history);
+                    let (_, index) = *history;
+                    *history = (index + 2, index + 1);
+                }
+                lock(&s.requests).push(PageRequest::History {
+                    url,
+                    state,
+                    replace,
+                });
+            },
+        )?,
+    )?;
+
+    // How many places the tab's history has.
+    let s = Arc::clone(shared);
+    functions.set(
+        "historyLength",
+        Function::new(ctx.clone(), move || -> usize { lock(&s.history).0.max(1) })?,
+    )?;
+
+    // `history.go(steps)`: asks the browser to move through its history.
+    let s = Arc::clone(shared);
+    functions.set(
+        "traverse",
+        Function::new(ctx.clone(), move |steps: i32| {
+            lock(&s.requests).push(PageRequest::Traverse(i64::from(steps)));
+        })?,
+    )?;
+
     // `document.cookie`: the page's cookies but the `HttpOnly` ones, or
     // nothing if the browser has given no cookies.
     let s = Arc::clone(shared);

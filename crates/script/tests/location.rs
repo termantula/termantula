@@ -157,7 +157,7 @@ fn moving_within_the_page_fires_hashchange() {
          window.onhashchange = () => console.log('handler');",
     );
     let url = Url::parse("https://example.com/dir/page?q=1#history").expect("URL");
-    scripts.hash_changed(&url, &mut document);
+    scripts.moved_within(&url, None, &mut document);
     assert_eq!(
         console(&mut scripts),
         [
@@ -165,8 +165,8 @@ fn moving_within_the_page_fires_hashchange() {
             "handler"
         ]
     );
-    // The same address again is no change.
-    scripts.hash_changed(&url, &mut document);
+    // The same `#fragment` again is no hashchange.
+    scripts.moved_within(&url, None, &mut document);
     assert_eq!(console(&mut scripts), Vec::<String>::new());
 }
 

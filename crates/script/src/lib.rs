@@ -62,6 +62,9 @@ const ELEMENTS_JS: &str = include_str!("elements.js");
 /// forms.js).
 const FORMS_JS: &str = include_str!("forms.js");
 
+/// `history` and `structuredClone` (see history.js).
+const HISTORY_JS: &str = include_str!("history.js");
+
 /// `MutationObserver` (see observe.js).
 const OBSERVE_JS: &str = include_str!("observe.js");
 
@@ -161,7 +164,11 @@ enum Work<'a> {
     Changed(u32),
     /// The page has moved within itself, from one address to another
     /// (with a new `#fragment`): `hashchange`.
-    HashChanged { old: &'a str, new: &'a str },
+    Moved {
+        old: &'a str,
+        new: &'a str,
+        state: Option<u64>,
+    },
     /// Sending the form with this id, with no button: `submit`, then the
     /// request to send it.
     Submit(u32),
@@ -301,6 +308,8 @@ impl Scripts {
                 observers.call::<_, ()>((internals.clone(),))?;
                 let addresses: Function = ctx.eval(location::LOCATION_JS)?;
                 addresses.call::<_, ()>((internals.clone(),))?;
+                let history: Function = ctx.eval(HISTORY_JS)?;
+                history.call::<_, ()>((internals.clone(),))?;
                 let requests: Function = ctx.eval(fetch::FETCH_JS)?;
                 requests.call::<_, ()>((internals.clone(),))?;
                 let viewport: Function = ctx.eval(view::VIEW_JS)?;
@@ -494,12 +503,15 @@ impl Scripts {
         *lock(&self.shared.cookies) = Some(cookies);
     }
 
-    /// Tells the scripts their page has moved within itself, to `url`,
-    /// which differs from its address only in its `#fragment`, as when you
-    /// follow a link to `#history` or go back to where you were: their
-    /// `location` follows, and they hear `hashchange` (for at most 100
-    /// ms).
-    pub fn hash_changed(&mut self, url: &Url, document: &mut Document) {
+    /// Tells the scripts their page has moved to another place in its
+    /// history, at `url`: one a `#fragment` link made, or `pushState`,
+    /// when you go Back or Forward to it or follow the link. Their
+    /// `location` follows; `history.state` becomes the state numbered
+    /// `state` (from [`PageRequest::History`]), or `null`; and they hear
+    /// `popstate`, then `hashchange` if the `#fragment` changed, for at
+    /// most 100 ms in all.
+    /// See https://html.spec.whatwg.org/multipage/browsing-the-web.html#updating-the-document
+    pub fn moved_within(&mut self, url: &Url, state: Option<u64>, document: &mut Document) {
         let old = {
             let mut urls = lock(&self.shared.urls);
             let Some(urls) = urls.as_mut() else {
@@ -511,15 +523,20 @@ impl Scripts {
             }
             std::mem::replace(&mut urls.page, url.clone())
         };
-        if old == *url {
-            return;
-        }
         let (old, new) = (old.to_string(), url.to_string());
-        let work = Work::HashChanged {
+        let work = Work::Moved {
             old: &old,
             new: &new,
+            state,
         };
         let _ = self.lend(document, work, EVENT_TIME_LIMIT);
+    }
+
+    /// Tells the scripts how many places the tab's history has, for
+    /// `history.length`, and how many come before the one on screen (so
+    /// that `pushState` can tell the length it makes).
+    pub fn set_history(&mut self, length: usize, index: usize) {
+        *lock(&self.shared.history) = (length, index);
     }
 
     /// The requests scripts have made since the last time (`fetch`,
@@ -654,8 +671,12 @@ impl Scripts {
                 Work::Timers => internal::<Value>(&ctx, "runDue", ()).map(|_| true),
                 Work::Changed(id) => internal::<Value>(&ctx, "changed", (id,)).map(|_| true),
                 Work::Submit(id) => internal::<Value>(&ctx, "requestSubmit", (id,)).map(|_| true),
-                Work::HashChanged { old, new } => {
-                    internal::<Value>(&ctx, "hashChanged", (old, new)).map(|_| true)
+                Work::Moved { old, new, state } => {
+                    // Numbers of states stay well within a JavaScript
+                    // number's whole numbers.
+                    #[allow(clippy::cast_precision_loss)]
+                    let state = state.map(|state| state as f64);
+                    internal::<Value>(&ctx, "moved", (old, new, state)).map(|_| true)
                 }
                 Work::Fetched { id, answer } => {
                     let answer = match answer {

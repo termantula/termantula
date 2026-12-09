@@ -239,11 +239,5 @@
         get newURL() { return String(this.#init.newURL ?? ""); }
     }
 
-    // The page has moved to another place in itself, from `oldURL` to
-    // `newURL` (a new `#fragment`): `hashchange` at the window.
-    internals.hashChanged = (oldURL, newURL) => {
-        dispatch(globalThis, trusted(new HashChangeEvent("hashchange", { oldURL, newURL })));
-    };
-
     Object.assign(globalThis, { URL, URLSearchParams, Location, HashChangeEvent });
 })

@@ -2692,4 +2692,68 @@ mod tests {
         assert_eq!(viewer.tabs[0].url.fragment(), Some("two"));
         assert_eq!(screen(&viewer)[0], "https://example.com/page#two");
     }
+
+    #[test]
+    fn pages_add_places_to_the_history_and_hear_when_you_go_back() {
+        let mut viewer = scripted_viewer(
+            "<p id=out>Start</p><button id=b>Next</button><a href=page2>Relative</a>\
+             <script>\
+               let n = 0;\
+               document.getElementById('b').onclick = () => {\
+                 n++;\
+                 history.pushState({ n }, '', 'step' + n);\
+                 document.getElementById('out').textContent = 'Step ' + n + ' of ' + history.length;\
+               };\
+               addEventListener('popstate', (e) => document.getElementById('out').textContent =\
+                 'Back at ' + JSON.stringify(e.state) + ' ' + location.pathname);\
+             </script>",
+        );
+        press(&mut viewer, KeyCode::Tab);
+        press(&mut viewer, KeyCode::Enter);
+        press(&mut viewer, KeyCode::Enter);
+        // No load: the page stays, with a new address and two new places.
+        assert!(viewer.take_started().is_empty());
+        assert_eq!(screen(&viewer)[0], "Step 2 of 3");
+        assert_eq!(viewer.tabs[0].url.path(), "/step2");
+        // Links on the page now go from its new address.
+        press(&mut viewer, KeyCode::Tab);
+        assert!(screen(&viewer)[4].contains("https://example.com/page2"));
+
+        press(&mut viewer, KeyCode::Char('H'));
+        assert!(viewer.take_started().is_empty());
+        assert_eq!(screen(&viewer)[0], "Back at {\"n\":1} /step1");
+        press(&mut viewer, KeyCode::Char('H'));
+        assert_eq!(screen(&viewer)[0], "Back at null /page");
+        press(&mut viewer, KeyCode::Char('L'));
+        assert_eq!(screen(&viewer)[0], "Back at {\"n\":1} /step1");
+    }
+
+    #[test]
+    fn pages_can_go_back_and_forward_themselves() {
+        let mut viewer = scripted_viewer(
+            "<p id=out>Start</p>\
+             <script>\
+               history.pushState(1, '', '#one');\
+               history.pushState(2, '', '#two');\
+               addEventListener('popstate', (e) => {\
+                 document.getElementById('out').textContent = 'At ' + e.state;\
+                 if (e.state === 2) history.back(); else history.forward();\
+               });\
+               setTimeout(() => history.go(-2), 0);\
+             </script>",
+        );
+        // Each move it hears, it asks for another: one a turn, no loop.
+        assert_eq!(viewer.tabs[0].url.fragment(), Some("two"));
+        viewer.run_timers();
+        assert_eq!(viewer.tabs[0].url.fragment(), None);
+        assert_eq!(screen(&viewer)[0], "At null");
+        viewer.run_timers();
+        assert_eq!(viewer.tabs[0].url.fragment(), Some("one"));
+        assert_eq!(screen(&viewer)[0], "At 1");
+        viewer.run_timers();
+        assert_eq!(viewer.tabs[0].url.fragment(), Some("two"));
+        // Going further than the history goes does nothing.
+        let _ = viewer.tabs[0].traverse(5);
+        assert_eq!(viewer.tabs[0].url.fragment(), Some("two"));
+    }
 }

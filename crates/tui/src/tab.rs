@@ -143,6 +143,11 @@ pub(crate) struct Tab {
     /// When the page's timers last ran, to run a background tab's no more
     /// than once a second.
     timers_ran: Instant,
+    /// Whether the page's scripts may have asked to go somewhere while
+    /// hearing that it moved within itself (`popstate`): the browser asks
+    /// on its next turn, as it does for timers, rather than at once, so a
+    /// page that moves on each move doesn't loop.
+    navigation_waiting: bool,
 }
 
 /// How often the timers of a page in a tab you aren't looking at may run.
@@ -185,7 +190,9 @@ impl Tab {
             waiting_images: Vec::new(),
             timers_ran: Instant::now(),
             image_places: Vec::new(),
+            navigation_waiting: false,
         };
+        tab.history_changed();
         tab.wait_for_images();
         tab.image_places = image_places(&tab.page);
         let outcome = tab.jump_to_fragment();
@@ -218,6 +225,7 @@ impl Tab {
         let url = content.url.clone();
         let old = std::mem::replace(&mut self.content, content);
         self.history.push_page(Place::top(url.clone()), old);
+        self.history_changed();
         self.url = url;
         self.scroll = 0;
         self.selected = None;
@@ -235,6 +243,7 @@ impl Tab {
         let url = content.url.clone();
         self.content = content;
         self.history.replace_page(Place::top(url.clone()));
+        self.history_changed();
         self.url = url;
         self.scroll = 0;
         self.selected = None;
@@ -254,6 +263,7 @@ impl Tab {
         content.set_images_shown(self.images_shown);
         let old = std::mem::replace(&mut self.content, content);
         self.history.go(position, Some(old));
+        self.history_changed();
         self.url = place.url;
         self.search = None;
         // It was in the history: some of its images may have loaded since.
@@ -274,8 +284,9 @@ impl Tab {
             );
         }
         self.save_place();
+        // Where the page is now, if its scripts moved it (`pushState`).
         Outcome::Load(Request {
-            address: self.content.url.to_string(),
+            address: self.content.address().to_string(),
             post: None,
             initiator: engine::Initiator::User,
             kind: LoadKind::History(self.history.position()),
@@ -298,13 +309,34 @@ impl Tab {
                 .to_string(),
             );
         };
+        self.go_to(target)
+    }
+
+    /// Goes `steps` places back (if negative) or forward in the history,
+    /// as the page's scripts asked (`history.go`); 0 loads the page again.
+    /// If the history doesn't go that far, nothing happens, as in other
+    /// browsers.
+    pub(crate) fn traverse(&mut self, steps: i64) -> Outcome {
+        if steps == 0 {
+            return self.reload();
+        }
+        match self.history.target_by(steps) {
+            Some(target) => self.go_to(target),
+            None => Outcome::Done,
+        }
+    }
+
+    /// Goes to `target` in the history: another place on this page, or
+    /// another page.
+    fn go_to(&mut self, target: Position) -> Outcome {
         let Some(place) = self.history.place_at(target).cloned() else {
             return Outcome::Done;
         };
         if self.history.is_on_this_page(target) {
             self.save_place();
             self.history.go(target, None);
-            self.tell_hash_changed(&place.url);
+            self.history_changed();
+            self.tell_moved(&place.url, place.state);
             self.url = place.url;
             self.scroll = place.scroll.min(self.max_scroll());
             self.selected = place.selected;
@@ -328,7 +360,41 @@ impl Tab {
             url: self.url.clone(),
             scroll: self.scroll,
             selected: self.selected,
+            state: None,
         });
+    }
+
+    /// Tells the page how many places the history has now, for its
+    /// scripts' `history.length`.
+    fn history_changed(&mut self) {
+        let (length, index) = (self.history.len(), self.history.index());
+        self.content.set_history(length, index);
+    }
+
+    /// Adds the places the page's scripts made with `pushState` to the
+    /// history, or changes the one on screen (`replaceState`). The page
+    /// stays where it is: only its address changes.
+    fn apply_history_changes(&mut self) {
+        let changes = self.content.take_history_changes();
+        if changes.is_empty() {
+            return;
+        }
+        for change in changes {
+            if change.replace {
+                self.history
+                    .change_place(change.url.clone(), Some(change.state));
+            } else {
+                self.save_place();
+                self.history.push_place(Place {
+                    url: change.url.clone(),
+                    scroll: self.scroll,
+                    selected: self.selected,
+                    state: Some(change.state),
+                });
+            }
+            self.url = change.url;
+        }
+        self.history_changed();
     }
 
     /// Repaints the page for a new size, keeping roughly the same part of it
@@ -778,6 +844,9 @@ impl Tab {
     /// [`Tab::run_timers`]): `None` if it has none. If the tab isn't the
     /// one on screen (`shown`), at most once a second.
     pub(crate) fn next_timer(&mut self, shown: bool) -> Option<Duration> {
+        if self.navigation_waiting {
+            return Some(Duration::ZERO);
+        }
         let wait = self.content.next_timer()?;
         if shown {
             return Some(wait);
@@ -793,6 +862,11 @@ impl Tab {
     pub(crate) fn run_timers(&mut self, shown: bool) -> Option<Outcome> {
         if self.next_timer(shown) != Some(Duration::ZERO) {
             return None;
+        }
+        if std::mem::take(&mut self.navigation_waiting)
+            && let Some(outcome) = self.take_navigation()
+        {
+            return Some(outcome);
         }
         self.timers_ran = Instant::now();
         if self.content.run_timers() {
@@ -831,6 +905,7 @@ impl Tab {
     /// asked: load a form's answer (or say why it can't be sent), load
     /// another address, move within the page, or load it again.
     pub(crate) fn take_navigation(&mut self) -> Option<Outcome> {
+        self.apply_history_changes();
         Some(match self.content.take_navigation()? {
             Navigation::Form(result) => self.send(result),
             Navigation::Go { url, replace } => {
@@ -850,6 +925,7 @@ impl Tab {
                 }
             }
             Navigation::Reload => self.reload(),
+            Navigation::Traverse(steps) => self.traverse(steps),
         })
     }
 
@@ -864,18 +940,22 @@ impl Tab {
         } else {
             self.history.push_place(Place::top(url.clone()));
         }
+        self.history_changed();
         self.url = url.clone();
         self.selected = None;
-        self.tell_hash_changed(&url);
+        self.tell_moved(&url, None);
         self.jump_to_fragment()
     }
 
     /// Tells the page's scripts the page has moved within itself, to
-    /// `url`, and draws it again if they changed it.
-    fn tell_hash_changed(&mut self, url: &Url) {
-        if self.content.hash_changed(url) {
+    /// `url`, a place with the state numbered `state` if it has one, and
+    /// draws it again if they changed it. Where they ask to go is taken
+    /// on the browser's next turn.
+    fn tell_moved(&mut self, url: &Url, state: Option<u64>) {
+        if self.content.moved_within(url, state) {
             self.redraw_changed_page();
         }
+        self.navigation_waiting = true;
     }
 
     /// Selects link `link` (an index in the page's links), without

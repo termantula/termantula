@@ -56,6 +56,9 @@ pub fn viewport_for_cells(columns: usize, rows: usize) -> Viewport {
 pub struct Page {
     /// Where the page came from, after any redirects.
     pub url: Url,
+    /// Where the page is now: `url`, unless it has moved within itself
+    /// (to a `#fragment`, or by `pushState`). Its links go from here.
+    address: Url,
     /// The parsed document.
     pub document: Document,
     /// The computed style of every element in `document`.
@@ -86,6 +89,10 @@ pub struct Page {
     /// The requests the page's scripts have made, until the viewer takes
     /// them (see [`Page::take_fetches`]).
     fetches: Vec<FetchRequest>,
+    /// The places the page's scripts have added to the history, or
+    /// changed, until the viewer takes them (see
+    /// [`Page::take_history_changes`]).
+    history: Vec<HistoryChange>,
     /// A number no other page has, to know it by (see [`Page::id`]).
     id: u64,
 }
@@ -115,6 +122,25 @@ pub enum Navigation {
     },
     /// Load the page again (`location.reload()`).
     Reload,
+    /// Go this many places back (if negative) or forward in the tab's
+    /// history (`history.go`, `back` and `forward`); 0 loads the page
+    /// again.
+    Traverse(i64),
+}
+
+/// A place the page's scripts added to the tab's history on this page
+/// (`history.pushState`), or a change to the place on screen
+/// (`replaceState`), as [`Page::take_history_changes`] gives them. The
+/// page's address is its `url` already.
+#[derive(Debug, Clone, PartialEq, Eq)]
+pub struct HistoryChange {
+    /// The place's address.
+    pub url: Url,
+    /// The number of its state, to give back to [`Page::moved_within`]
+    /// when you go back to it.
+    pub state: u64,
+    /// Whether it changes the place on screen rather than adding one.
+    pub replace: bool,
 }
 
 /// What came of a click, as [`Page::click`] tells it.
@@ -369,6 +395,7 @@ impl Page {
 
         let styles = style::compute_styles(&document, &sheets, &viewport);
         let mut page = Page {
+            address: url.clone(),
             url,
             document,
             styles,
@@ -381,6 +408,7 @@ impl Page {
             scripts: None,
             navigation: None,
             fetches: Vec::new(),
+            history: Vec::new(),
             id: NEXT_PAGE_ID.fetch_add(1, Ordering::Relaxed),
         };
         if let Some(engine) = scripts {
@@ -394,7 +422,7 @@ impl Page {
     /// the console in [`Page::console`], and keeps their engine, for the
     /// listeners they added. If they changed the page, it is styled again.
     fn loaded(&mut self, mut engine: script::Scripts) {
-        let base = paint::document_base_url(&self.document, &self.url);
+        let base = paint::document_base_url(&self.document, &self.address);
         engine.set_url(&self.url, &base);
         // `DOMContentLoaded` fired when the page was parsed; `load` waited
         // for its stylesheets.
@@ -553,6 +581,21 @@ impl Page {
                 }
                 script::PageRequest::Go { url, replace } => Navigation::Go { url, replace },
                 script::PageRequest::Reload => Navigation::Reload,
+                script::PageRequest::Traverse(steps) => Navigation::Traverse(steps),
+                // Not a navigation: the page stays, and every one is kept.
+                script::PageRequest::History {
+                    url,
+                    state,
+                    replace,
+                } => {
+                    self.address = url.clone();
+                    self.history.push(HistoryChange {
+                        url,
+                        state,
+                        replace,
+                    });
+                    continue;
+                }
             });
         }
         if changed {
@@ -570,17 +613,40 @@ impl Page {
         self.navigation.take()
     }
 
-    /// Tells the page's scripts that it has moved within itself, to `url`,
-    /// which differs from its address only in its `#fragment` (a link to
-    /// `#history`, Back to where you were, or `location.hash`): their
-    /// `location` follows, and they hear `hashchange`. Restyles the page if
-    /// they changed it, and returns whether they did.
-    pub fn hash_changed(&mut self, url: &Url) -> bool {
+    /// Moves the page to another place in its history, at `url`: one a
+    /// `#fragment` link made (going there, or Back or Forward to it), or
+    /// one its scripts made with `pushState`, whose state is numbered
+    /// `state` (see [`HistoryChange`]). Its address becomes `url`, and its
+    /// scripts hear `popstate`, then `hashchange` if the `#fragment`
+    /// changed. Restyles the page if they changed it, and returns whether
+    /// they did.
+    pub fn moved_within(&mut self, url: &Url, state: Option<u64>) -> bool {
+        self.address = url.clone();
         let Some(engine) = &mut self.scripts else {
             return false;
         };
-        engine.hash_changed(url, &mut self.document);
+        engine.moved_within(url, state, &mut self.document);
         self.after_scripts()
+    }
+
+    /// Where the page is now: its `url`, unless it has moved within itself
+    /// (to a `#fragment`, or by its scripts' `pushState`).
+    pub fn address(&self) -> &Url {
+        &self.address
+    }
+
+    /// The places the page's scripts have added to the history, or
+    /// changed, since the last time, oldest first.
+    pub fn take_history_changes(&mut self) -> Vec<HistoryChange> {
+        std::mem::take(&mut self.history)
+    }
+
+    /// Tells the page's scripts how many places the tab's history has,
+    /// for `history.length`, and how many come before the one on screen.
+    pub fn set_history(&mut self, length: usize, index: usize) {
+        if let Some(engine) = &mut self.scripts {
+            engine.set_history(length, index);
+        }
     }
 
     /// Whether the page's scripts ran: whether [`JsSettings`] allowed them
@@ -608,7 +674,7 @@ impl Page {
             ..self.images.clone()
         };
         let tree = layout::build_box_tree_with_images(&self.document, &self.styles, &shown);
-        let base = paint::document_base_url(&self.document, &self.url);
+        let base = paint::document_base_url(&self.document, &self.address);
         let mut sources: Vec<Url> = Vec::new();
         let mut stack: Vec<layout::BoxId> = tree.root().into_iter().collect();
         while let Some(id) = stack.pop() {
@@ -652,7 +718,7 @@ impl Page {
     /// The `src` attributes, as written, of the page's images whose address
     /// is `url`.
     fn image_srcs(&self, url: &Url) -> Vec<String> {
-        let base = paint::document_base_url(&self.document, &self.url);
+        let base = paint::document_base_url(&self.document, &self.address);
         let document = &self.document;
         let mut srcs: Vec<String> = Vec::new();
         let mut stack = vec![document.root()];

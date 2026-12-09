@@ -41,6 +41,10 @@ pub(crate) struct Shared {
     /// The requests for scripts (see running.rs), by number, until their
     /// answers come.
     pub(crate) script_loads: Mutex<std::collections::HashSet<u64>>,
+    /// How many places the tab's history has, for `history.length`, and
+    /// how many come before the one on screen; (0, 0) until the browser
+    /// says.
+    pub(crate) history: Mutex<(usize, usize)>,
     /// How many scripts from files of their own (`src`) are running,
     /// which `document.write` ignores unless the parser waits for them.
     pub(crate) external_scripts: std::sync::atomic::AtomicUsize,
@@ -83,6 +87,22 @@ pub enum PageRequest {
     },
     /// Load the page again (`location.reload()`).
     Reload,
+    /// A new place in the history on this page, at `url` (`pushState`),
+    /// or with `replace`, a change to the place on screen
+    /// (`replaceState`). The page's address is `url` already; `state`
+    /// numbers its state, for [`crate::Scripts::moved_within`] to give
+    /// back.
+    History {
+        /// The new address, of the same origin as the page's.
+        url: url::Url,
+        /// The number of the place's state.
+        state: u64,
+        /// Whether it changes the place on screen rather than adding one.
+        replace: bool,
+    },
+    /// Go this many places back (if negative) or forward in the history
+    /// (`history.go`). 0 loads the page again.
+    Traverse(i64),
 }
 
 /// The JavaScript that builds the DOM's classes and `document` on the
