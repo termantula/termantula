@@ -137,6 +137,10 @@ pub enum FetchError {
     },
 }
 
+/// What the browser calls itself, in the `User-Agent` header of every
+/// request, and to scripts as `navigator.userAgent`.
+pub const USER_AGENT: &str = concat!("termantula/", env!("CARGO_PKG_VERSION"));
+
 /// What fetches documents: an HTTP client, with its cookies. Fetches made
 /// with one client share cookies, and reuse its connections to a server.
 pub struct Client {
@@ -164,7 +168,7 @@ impl Client {
         // Redirects are followed here rather than by reqwest, so that each
         // one gets the cookies its `SameSite` allows.
         let http = reqwest::blocking::Client::builder()
-            .user_agent(concat!("termantula/", env!("CARGO_PKG_VERSION")))
+            .user_agent(USER_AGENT)
             .timeout(TIMEOUT)
             .redirect(reqwest::redirect::Policy::none())
             .build()

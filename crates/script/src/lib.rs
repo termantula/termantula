@@ -12,6 +12,7 @@
 mod dom;
 mod fetch;
 mod location;
+mod navigator;
 mod running;
 mod view;
 
@@ -299,6 +300,8 @@ impl Scripts {
                 requests.call::<_, ()>((internals.clone(),))?;
                 let viewport: Function = ctx.eval(view::VIEW_JS)?;
                 viewport.call::<_, ()>((internals.clone(),))?;
+                let navigator: Function = ctx.eval(navigator::NAVIGATOR_JS)?;
+                navigator.call::<_, ()>((internals.clone(),))?;
                 match ctx.store_userdata(internals) {
                     Ok(_) => Ok(()),
                     Err(_) => Err(rquickjs::Error::Unknown),

@@ -573,6 +573,7 @@ fn install_forms<'js>(
     crate::fetch::install(ctx, functions, shared)?;
     crate::location::install(ctx, functions, shared)?;
     crate::view::install(ctx, functions, shared)?;
+    crate::navigator::install(ctx, functions)?;
     crate::running::install(ctx, functions, shared)
 }
 
