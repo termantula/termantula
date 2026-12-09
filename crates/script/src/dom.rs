@@ -24,8 +24,8 @@ pub(crate) struct Shared {
     pub(crate) document: Mutex<Document>,
     /// Whether a script changed the document since this was last cleared.
     pub(crate) changed: AtomicBool,
-    /// What scripts have asked of the page's forms, oldest first.
-    pub(crate) requests: Mutex<Vec<FormRequest>>,
+    /// What scripts have asked the browser to do, oldest first.
+    pub(crate) requests: Mutex<Vec<PageRequest>>,
     /// The page's address and base URL, once the browser has given them.
     pub(crate) urls: Mutex<Option<PageUrls>>,
     /// The requests scripts have made, for the browser to send.
@@ -43,10 +43,10 @@ pub(crate) struct PageUrls {
     pub(crate) base: url::Url,
 }
 
-/// What a page's scripts ask the browser to do with a form, which only the
-/// browser can: send it, or tell you why it can't be sent.
-#[derive(Debug, Clone, Copy, PartialEq, Eq)]
-pub enum FormRequest {
+/// What a page's scripts ask the browser to do, which only the browser
+/// can: send a form (or say why it can't be sent), or go to another page.
+#[derive(Debug, Clone, PartialEq, Eq)]
+pub enum PageRequest {
     /// Send form `form`, by button `submitter` if one sends it. Its
     /// `submit` event has been fired already, and its controls checked if
     /// they were to be.
@@ -59,6 +59,18 @@ pub enum FormRequest {
     /// The form could not be sent, because this control is `required` but
     /// empty or unchecked.
     Invalid(NodeId),
+    /// Go to `url`, as setting `location.href` does. If only its
+    /// `#fragment` differs from the page's address, that is a move within
+    /// the page.
+    Go {
+        /// Where to.
+        url: url::Url,
+        /// Whether it takes the place of the page in the history
+        /// (`location.replace`), rather than going after it.
+        replace: bool,
+    },
+    /// Load the page again (`location.reload()`).
+    Reload,
 }
 
 /// The JavaScript that builds the DOM's classes and `document` on the
@@ -459,7 +471,8 @@ fn install_forms<'js>(
     )?;
 
     install_submission(ctx, functions, shared)?;
-    crate::fetch::install(ctx, functions, shared)
+    crate::fetch::install(ctx, functions, shared)?;
+    crate::location::install(ctx, functions, shared)
 }
 
 /// Adds the functions for sending and resetting forms to `functions`.
@@ -507,7 +520,7 @@ fn install_submission<'js>(
             let document = lock(&s.document);
             if let Some(form) = node(&document, id) {
                 let submitter = submitter.and_then(|id| node(&document, id));
-                lock(&s.requests).push(FormRequest::Submit { form, submitter });
+                lock(&s.requests).push(PageRequest::Submit { form, submitter });
             }
         })?,
     )?;
@@ -518,7 +531,7 @@ fn install_submission<'js>(
         Function::new(ctx.clone(), move |id: u32| {
             let document = lock(&s.document);
             if let Some(id) = node(&document, id) {
-                lock(&s.requests).push(FormRequest::Invalid(id));
+                lock(&s.requests).push(PageRequest::Invalid(id));
             }
         })?,
     )?;

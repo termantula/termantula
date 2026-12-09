@@ -141,7 +141,8 @@ impl Tab {
                 if self.scripting() {
                     self.redraw_changed_page();
                 }
-                Outcome::Done
+                // Its listeners may have sent the page somewhere else.
+                self.take_navigation().unwrap_or(Outcome::Done)
             }
         }
     }

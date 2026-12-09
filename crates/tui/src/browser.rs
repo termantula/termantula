@@ -2604,4 +2604,79 @@ mod tests {
         assert_eq!(started.len(), 1);
         assert_eq!(started[0].1.address, "https://example.com/next?");
     }
+
+    #[test]
+    fn location_takes_the_page_somewhere_else() {
+        let mut viewer = scripted_viewer(
+            "<p>First</p><script>setTimeout(() => location.href = '/second', 0)</script>",
+        );
+        viewer.run_timers();
+        let (_, request) = viewer.take_started().remove(0);
+        assert_eq!(request.address, "https://example.com/second");
+        assert_eq!(request.kind, LoadKind::New);
+        assert_eq!(
+            request.initiator,
+            engine::Initiator::Page(Url::parse("https://example.com/page").expect("URL"))
+        );
+
+        // `replace` takes its place in the history: Back skips it.
+        let viewport = engine::Viewport {
+            scripting: true,
+            ..engine::Viewport::default()
+        };
+        let redirect = Page::from_html(
+            "<p>Redirecting</p><script>location.replace('/final')</script>",
+            Url::parse("https://example.com/second").expect("URL"),
+            viewport,
+        );
+        viewer.loaded(LoadKind::New, redirect);
+        let (_, request) = viewer.take_started().remove(0);
+        assert_eq!(request.kind, LoadKind::Replace);
+        viewer.loaded(LoadKind::Replace, text_page("/final", "Final"));
+        assert_eq!(screen(&viewer)[0], "Final");
+        press(&mut viewer, KeyCode::Char('H'));
+        assert_eq!(viewer.tabs[0].url.path(), "/page");
+    }
+
+    #[test]
+    fn moves_within_the_page_are_heard() {
+        // Tall enough for the page, so it doesn't scroll.
+        let viewport = engine::Viewport {
+            scripting: true,
+            ..engine::Viewport::default()
+        };
+        let tall = |html: &str| {
+            Browser::new(
+                Page::from_html(html, url(), viewport),
+                100,
+                20,
+                Background::Dark,
+            )
+        };
+        let mut viewer = tall(
+            "<p id=out>Top</p><p><a href=#one>One</a></p><p id=one>Part one</p>\
+             <script>\
+               window.onhashchange = () => document.getElementById('out').textContent = location.hash || 'none';\
+             </script>",
+        );
+        // A link to a place on the page.
+        press(&mut viewer, KeyCode::Tab);
+        assert_eq!(press(&mut viewer, KeyCode::Enter), Action::Continue);
+        assert_eq!(viewer.tabs[0].url.fragment(), Some("one"));
+        assert_eq!(screen(&viewer)[0], "#one");
+        // Back to where it was.
+        press(&mut viewer, KeyCode::Char('H'));
+        assert_eq!(viewer.tabs[0].url.fragment(), None);
+        assert_eq!(screen(&viewer)[0], "none");
+        // From a script: no load, just a move.
+        let mut viewer = scripted_viewer(
+            "<p id=out>Top</p><script>setTimeout(() => location.hash = 'two', 0);\
+               addEventListener('hashchange', (e) => document.getElementById('out').textContent = e.newURL);\
+             </script>",
+        );
+        viewer.run_timers();
+        assert!(viewer.take_started().is_empty());
+        assert_eq!(viewer.tabs[0].url.fragment(), Some("two"));
+        assert_eq!(screen(&viewer)[0], "https://example.com/page#two");
+    }
 }

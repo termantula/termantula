@@ -353,7 +353,7 @@
     // See https://html.spec.whatwg.org/multipage/webappapis.html#event-handler-attributes
     const HANDLER_TYPES = [
         "abort", "blur", "change", "click", "contextmenu", "dblclick", "error", "focus",
-        "focusin", "focusout", "input", "keydown", "keypress", "keyup", "load",
+        "focusin", "focusout", "hashchange", "input", "keydown", "keypress", "keyup", "load",
         "mousedown", "mouseenter", "mouseleave", "mousemove", "mouseout", "mouseover",
         "mouseup", "reset", "resize", "scroll", "select", "submit", "toggle",
     ];

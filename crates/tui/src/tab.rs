@@ -3,7 +3,7 @@
 
 use std::time::{Duration, Instant};
 
-use engine::{NodeId, Page};
+use engine::{Navigation, NodeId, Page};
 use paint::{DisplayList, Grid};
 use ratatui::Frame;
 use ratatui::layout::Rect;
@@ -93,6 +93,9 @@ pub(crate) enum LoadKind {
     History(Position),
     /// A page for a new tab, which the browser makes.
     NewTab,
+    /// A new page that takes the place of the one on screen in the
+    /// history, as `location.replace` asks, so Back skips it.
+    Replace,
 }
 
 /// One page on screen and its history.
@@ -195,6 +198,7 @@ impl Tab {
         match kind {
             // (The browser makes new tabs; one handed to a tab replaces its page.)
             LoadKind::New | LoadKind::NewTab => self.open(content),
+            LoadKind::Replace => self.replace(content),
             LoadKind::History(position) => match self.history.place_at(position) {
                 Some(place) => {
                     let place = place.clone();
@@ -218,6 +222,22 @@ impl Tab {
         self.scroll = 0;
         self.selected = None;
         // A search belongs to the page it was made on.
+        self.search = None;
+        self.wait_for_images();
+        self.rerender();
+        self.jump_to_fragment()
+    }
+
+    /// Shows a new page in place of the one on screen in the history.
+    fn replace(&mut self, mut content: Page) -> Outcome {
+        content.resize(self.viewport);
+        content.set_images_shown(self.images_shown);
+        let url = content.url.clone();
+        self.content = content;
+        self.history.replace_page(Place::top(url.clone()));
+        self.url = url;
+        self.scroll = 0;
+        self.selected = None;
         self.search = None;
         self.wait_for_images();
         self.rerender();
@@ -284,6 +304,7 @@ impl Tab {
         if self.history.is_on_this_page(target) {
             self.save_place();
             self.history.go(target, None);
+            self.tell_hash_changed(&place.url);
             self.url = place.url;
             self.scroll = place.scroll.min(self.max_scroll());
             self.selected = place.selected;
@@ -698,11 +719,7 @@ impl Tab {
 
         // A link to another place on this page (`#history`) just scrolls.
         if target.fragment().is_some() && same_document(&target, &self.url) {
-            self.save_place();
-            self.history.push_place(Place::top(target.clone()));
-            self.url = target;
-            self.selected = None;
-            return self.jump_to_fragment();
+            return self.move_within_page(target, false);
         }
         Outcome::Load(Request {
             address: target.to_string(),
@@ -810,11 +827,55 @@ impl Tab {
         self.take_navigation()
     }
 
-    /// What to do about the form the page's scripts asked to send, if they
-    /// asked: load what it sends to, or say why it can't be sent.
+    /// What to do about where the page's scripts asked to go, if they
+    /// asked: load a form's answer (or say why it can't be sent), load
+    /// another address, move within the page, or load it again.
     pub(crate) fn take_navigation(&mut self) -> Option<Outcome> {
-        let result = self.content.take_navigation()?;
-        Some(self.send(result))
+        Some(match self.content.take_navigation()? {
+            Navigation::Form(result) => self.send(result),
+            Navigation::Go { url, replace } => {
+                if url.fragment().is_some() && same_document(&url, &self.url) {
+                    self.move_within_page(url, replace)
+                } else {
+                    Outcome::Load(Request {
+                        address: url.to_string(),
+                        post: None,
+                        initiator: engine::Initiator::Page(self.url.clone()),
+                        kind: if replace {
+                            LoadKind::Replace
+                        } else {
+                            LoadKind::New
+                        },
+                    })
+                }
+            }
+            Navigation::Reload => self.reload(),
+        })
+    }
+
+    /// Moves to another place on the page on screen, `url` (with a
+    /// `#fragment`), and scrolls there. It is a new place in the history,
+    /// or with `replace`, takes the place of the one on screen. The page's
+    /// scripts hear `hashchange`.
+    fn move_within_page(&mut self, url: Url, replace: bool) -> Outcome {
+        self.save_place();
+        if replace {
+            self.history.save(Place::top(url.clone()));
+        } else {
+            self.history.push_place(Place::top(url.clone()));
+        }
+        self.url = url.clone();
+        self.selected = None;
+        self.tell_hash_changed(&url);
+        self.jump_to_fragment()
+    }
+
+    /// Tells the page's scripts the page has moved within itself, to
+    /// `url`, and draws it again if they changed it.
+    fn tell_hash_changed(&mut self, url: &Url) {
+        if self.content.hash_changed(url) {
+            self.redraw_changed_page();
+        }
     }
 
     /// Selects link `link` (an index in the page's links), without

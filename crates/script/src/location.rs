@@ -1,0 +1,154 @@
+//! Addresses as scripts see them: the native functions `URL`,
+//! `URLSearchParams` and `location` are built on (see location.js), with
+//! the URL standard's parsing from the `url` crate, and the requests that
+//! take the page somewhere else.
+//! See https://url.spec.whatwg.org/#api
+
+use std::sync::Arc;
+
+use rquickjs::{Ctx, Function, Object};
+use url::{Url, form_urlencoded, quirks};
+
+use crate::dom::{PageRequest, Shared};
+use crate::lock;
+
+/// The JavaScript for `URL`, `URLSearchParams` and `location`.
+pub(crate) const LOCATION_JS: &str = include_str!("location.js");
+
+/// The parts of `url` scripts see, in the order location.js expects:
+/// href, origin, protocol, username, password, host, hostname, port,
+/// pathname, search, hash.
+fn parts(url: &Url) -> Vec<String> {
+    [
+        quirks::href(url).to_string(),
+        quirks::origin(url),
+        quirks::protocol(url).to_string(),
+        quirks::username(url).to_string(),
+        quirks::password(url).to_string(),
+        quirks::host(url).to_string(),
+        quirks::hostname(url).to_string(),
+        quirks::port(url).to_string(),
+        quirks::pathname(url).to_string(),
+        quirks::search(url).to_string(),
+        quirks::hash(url).to_string(),
+    ]
+    .into()
+}
+
+/// Adds the functions for addresses to `functions`.
+pub(crate) fn install<'js>(
+    ctx: &Ctx<'js>,
+    functions: &Object<'js>,
+    shared: &Arc<Shared>,
+) -> rquickjs::Result<()> {
+    // The parts of `input` (see `parts`), resolved against `base` if it is
+    // given; `None` if either isn't a valid URL.
+    functions.set(
+        "parseUrl",
+        Function::new(
+            ctx.clone(),
+            |input: String, base: Option<String>| -> Option<Vec<String>> {
+                let base = match base {
+                    Some(base) => Some(Url::parse(&base).ok()?),
+                    None => None,
+                };
+                let url = Url::options().base_url(base.as_ref()).parse(&input).ok()?;
+                Some(parts(&url))
+            },
+        )?,
+    )?;
+
+    // The address `href` with its part `part` (such as "pathname") set to
+    // `value`, as the URL standard's setters do: a value that can't be
+    // used leaves it as it was.
+    functions.set(
+        "setUrlPart",
+        Function::new(
+            ctx.clone(),
+            |href: String, part: String, value: String| -> Option<String> {
+                let mut url = Url::parse(&href).ok()?;
+                // The setters that can fail leave the URL as it was.
+                let _ = match part.as_str() {
+                    "href" => quirks::set_href(&mut url, &value).map_err(|_| ()),
+                    "protocol" => quirks::set_protocol(&mut url, &value),
+                    "username" => quirks::set_username(&mut url, &value),
+                    "password" => quirks::set_password(&mut url, &value),
+                    "host" => quirks::set_host(&mut url, &value),
+                    "hostname" => quirks::set_hostname(&mut url, &value),
+                    "port" => quirks::set_port(&mut url, &value),
+                    "pathname" => {
+                        quirks::set_pathname(&mut url, &value);
+                        Ok(())
+                    }
+                    "search" => {
+                        quirks::set_search(&mut url, &value);
+                        Ok(())
+                    }
+                    "hash" => {
+                        quirks::set_hash(&mut url, &value);
+                        Ok(())
+                    }
+                    _ => Err(()),
+                };
+                Some(url.into())
+            },
+        )?,
+    )?;
+
+    // A query string (without its `?`) as names and values, decoded.
+    functions.set(
+        "parseQuery",
+        Function::new(ctx.clone(), |query: String| -> Vec<Vec<String>> {
+            form_urlencoded::parse(query.as_bytes())
+                .map(|(name, value)| vec![name.into_owned(), value.into_owned()])
+                .collect()
+        })?,
+    )?;
+
+    // Names and values as a query string, encoded as forms are.
+    functions.set(
+        "serializeQuery",
+        Function::new(ctx.clone(), |names: Vec<String>, values: Vec<String>| {
+            let mut serializer = form_urlencoded::Serializer::new(String::new());
+            for (name, value) in names.iter().zip(&values) {
+                serializer.append_pair(name, value);
+            }
+            serializer.finish()
+        })?,
+    )?;
+
+    // The page's address, or `about:blank` before the browser has said.
+    let s = Arc::clone(shared);
+    functions.set(
+        "pageUrl",
+        Function::new(ctx.clone(), move || -> String {
+            lock(&s.urls)
+                .as_ref()
+                .map_or_else(|| "about:blank".to_string(), |urls| urls.page.to_string())
+        })?,
+    )?;
+
+    // Asks the browser to go to `href` (an absolute URL), in place of the
+    // page in the history if `replace`. `javascript:` URLs are ignored.
+    let s = Arc::clone(shared);
+    functions.set(
+        "navigate",
+        Function::new(ctx.clone(), move |href: String, replace: bool| {
+            if let Ok(url) = Url::parse(&href)
+                && url.scheme() != "javascript"
+            {
+                lock(&s.requests).push(PageRequest::Go { url, replace });
+            }
+        })?,
+    )?;
+
+    let s = Arc::clone(shared);
+    functions.set(
+        "reload",
+        Function::new(ctx.clone(), move || {
+            lock(&s.requests).push(PageRequest::Reload);
+        })?,
+    )?;
+
+    Ok(())
+}

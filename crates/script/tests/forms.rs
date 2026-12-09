@@ -2,7 +2,7 @@
 //! from changing them.
 
 use dom::{Document, NodeId};
-use termantula_script::{FormRequest, Level, Scripts};
+use termantula_script::{Level, PageRequest, Scripts};
 
 /// A page with `html` and its scripts' engine, once `script` has run.
 fn page(html: &str, script: &str) -> (Document, Scripts) {
@@ -182,13 +182,13 @@ fn clicking_a_submit_button_fires_submit_then_asks_to_send() {
     assert!(scripts.click(button, &mut document));
     assert_eq!(console(&mut scripts), ["click", "submit true b true true"]);
     assert_eq!(
-        scripts.take_form_requests(),
-        [FormRequest::Submit {
+        scripts.take_page_requests(),
+        [PageRequest::Submit {
             form,
             submitter: Some(button)
         }]
     );
-    assert!(scripts.take_form_requests().is_empty());
+    assert!(scripts.take_page_requests().is_empty());
 }
 
 #[test]
@@ -208,7 +208,7 @@ fn cancelled_submits_are_not_sent() {
         // A plain button sends nothing either.
         scripts.click(by_id(&document, "n"), &mut document);
         assert_eq!(console(&mut scripts), Vec::<String>::new(), "{script}");
-        assert!(scripts.take_form_requests().is_empty(), "{script}");
+        assert!(scripts.take_page_requests().is_empty(), "{script}");
     }
 }
 
@@ -224,7 +224,7 @@ fn required_fields_stop_a_submit_before_its_event() {
     let (field, button) = (by_id(&document, "t"), by_id(&document, "b"));
     scripts.click(button, &mut document);
     assert_eq!(console(&mut scripts), ["false", "invalid"]);
-    assert_eq!(scripts.take_form_requests(), [FormRequest::Invalid(field)]);
+    assert_eq!(scripts.take_page_requests(), [PageRequest::Invalid(field)]);
 }
 
 #[test]
@@ -252,18 +252,18 @@ fn scripts_can_send_forms() {
         ["submit undefined", "submit b", "NotFoundError", "TypeError"]
     );
     assert_eq!(
-        scripts.take_form_requests(),
+        scripts.take_page_requests(),
         [
-            FormRequest::Submit {
+            PageRequest::Submit {
                 form,
                 submitter: None
             },
-            FormRequest::Invalid(field),
-            FormRequest::Submit {
+            PageRequest::Invalid(field),
+            PageRequest::Submit {
                 form,
                 submitter: None
             },
-            FormRequest::Submit {
+            PageRequest::Submit {
                 form,
                 submitter: Some(button)
             },
@@ -282,8 +282,8 @@ fn a_submit_listener_cannot_submit_again() {
     scripts.submit(form, &mut document);
     assert_eq!(console(&mut scripts), ["submit"]);
     assert_eq!(
-        scripts.take_form_requests(),
-        [FormRequest::Submit {
+        scripts.take_page_requests(),
+        [PageRequest::Submit {
             form,
             submitter: None
         }]

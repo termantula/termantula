@@ -182,6 +182,16 @@ impl History {
         self.drop_far_pages();
     }
 
+    /// Goes to a new page, at `place`, in place of the page on screen,
+    /// which is forgotten. What is ahead is kept, as in other browsers.
+    pub(crate) fn replace_page(&mut self, place: Place) {
+        self.visits[self.current] = Visit {
+            page: None,
+            places: vec![place],
+            at: 0,
+        };
+    }
+
     /// Goes to another place on the page on screen, such as after a `#id`
     /// link. Everything ahead is dropped.
     pub(crate) fn push_place(&mut self, place: Place) {

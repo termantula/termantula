@@ -6,7 +6,7 @@ use net::Post;
 use url::Url;
 use url::form_urlencoded;
 
-use crate::Page;
+use crate::{Navigation, Page};
 
 /// A form ready to send: the request to make for it.
 #[derive(Debug, Clone, PartialEq, Eq)]
@@ -87,7 +87,14 @@ impl Page {
                 self.after_scripts();
             }
         }
-        self.take_navigation()
+        // Somewhere else the scripts asked to go is left for the viewer.
+        match self.navigation.take() {
+            Some(Navigation::Form(result)) => Some(result),
+            other => {
+                self.navigation = other;
+                None
+            }
+        }
     }
 
     /// The request for sending `form`, by `submitter` if a button sends it.
@@ -433,6 +440,15 @@ mod tests {
         Page::from_html(html, url, viewport)
     }
 
+    /// The form a page's scripts asked to send, if that is where they
+    /// asked to go.
+    fn form(navigation: Option<Navigation>) -> Option<Result<Submission, SubmitError>> {
+        match navigation? {
+            Navigation::Form(result) => Some(result),
+            other => panic!("not a form: {other:?}"),
+        }
+    }
+
     /// Where a request to send a form goes, or the control that stopped it.
     fn sent(navigation: Option<Result<Submission, SubmitError>>) -> Option<Result<String, NodeId>> {
         match navigation? {
@@ -455,7 +471,7 @@ mod tests {
         let button = controls(&page)[1];
         assert!(page.click(button).go_on);
         assert_eq!(
-            sent(page.take_navigation()),
+            sent(form(page.take_navigation())),
             Some(Ok(
                 "https://example.com/search?q=from+script&go=1".to_string()
             ))
@@ -472,7 +488,7 @@ mod tests {
              <form method=post action=https://other.example/login>\
              <input type=hidden name=token value=abc><input name=x required></form>",
         );
-        let navigation = page.take_navigation();
+        let navigation = form(page.take_navigation());
         assert!(
             matches!(&navigation, Some(Ok(Submission { url, post: Some(_) }))
                 if url.as_str() == "https://other.example/login"),

@@ -1,7 +1,7 @@
 //! JavaScript for Termantula: runs a page's scripts.
 //!
 //! The rest of Termantula sees only the types here ([`Scripts`],
-//! [`Message`], [`ScriptError`], [`FormRequest`], [`FetchRequest`]), never the JavaScript engine underneath
+//! [`Message`], [`ScriptError`], [`PageRequest`], [`FetchRequest`]), never the JavaScript engine underneath
 //! (QuickJS, through the `rquickjs` crate). Changing engines means
 //! changing this crate alone.
 //!
@@ -11,8 +11,9 @@
 
 mod dom;
 mod fetch;
+mod location;
 
-pub use dom::FormRequest;
+pub use dom::PageRequest;
 pub use fetch::FetchRequest;
 
 use std::sync::atomic::Ordering;
@@ -139,6 +140,9 @@ enum Work<'a> {
     Click(u32),
     /// `input` and then `change`, at the node with this id.
     Changed(u32),
+    /// The page has moved within itself, from one address to another
+    /// (with a new `#fragment`): `hashchange`.
+    HashChanged { old: &'a str, new: &'a str },
     /// Sending the form with this id, with no button: `submit`, then the
     /// request to send it.
     Submit(u32),
@@ -272,6 +276,8 @@ impl Scripts {
                 timers.call::<_, ()>((internals.clone(), now))?;
                 let forms: Function = ctx.eval(FORMS_JS)?;
                 forms.call::<_, ()>((internals.clone(),))?;
+                let addresses: Function = ctx.eval(location::LOCATION_JS)?;
+                addresses.call::<_, ()>((internals.clone(),))?;
                 let requests: Function = ctx.eval(fetch::FETCH_JS)?;
                 requests.call::<_, ()>((internals.clone(),))?;
                 match ctx.store_userdata(internals) {
@@ -340,7 +346,7 @@ impl Scripts {
     /// Asks to send form `form` as pressing Enter in one of its fields does
     /// when it has no submit button: its controls are checked, its
     /// `submit` listeners run (for at most 100 ms) and may cancel it, and
-    /// then the request is among [`Scripts::take_form_requests`].
+    /// then the request is among [`Scripts::take_page_requests`].
     pub fn submit(&mut self, form: NodeId, document: &mut Document) {
         let work = Work::Submit(dom::index(form));
         let _ = self.lend(document, work, EVENT_TIME_LIMIT);
@@ -356,6 +362,34 @@ impl Scripts {
             page: page.clone(),
             base: base.clone(),
         });
+    }
+
+    /// Tells the scripts their page has moved within itself, to `url`,
+    /// which differs from its address only in its `#fragment`, as when you
+    /// follow a link to `#history` or go back to where you were: their
+    /// `location` follows, and they hear `hashchange` (for at most 100
+    /// ms).
+    pub fn hash_changed(&mut self, url: &Url, document: &mut Document) {
+        let old = {
+            let mut urls = lock(&self.shared.urls);
+            let Some(urls) = urls.as_mut() else {
+                return;
+            };
+            // Without a `<base>`, the base URL is the address.
+            if urls.base == urls.page {
+                urls.base = url.clone();
+            }
+            std::mem::replace(&mut urls.page, url.clone())
+        };
+        if old == *url {
+            return;
+        }
+        let (old, new) = (old.to_string(), url.to_string());
+        let work = Work::HashChanged {
+            old: &old,
+            new: &new,
+        };
+        let _ = self.lend(document, work, EVENT_TIME_LIMIT);
     }
 
     /// The requests scripts have made since the last time (`fetch`,
@@ -388,10 +422,11 @@ impl Scripts {
         let _ = self.lend(document, Work::Fetched { id, answer }, EVENT_TIME_LIMIT);
     }
 
-    /// What scripts have asked of the page's forms since the last time,
-    /// oldest first, such as `form.submit()` or a click on a submit
-    /// button: only the browser can send a form.
-    pub fn take_form_requests(&mut self) -> Vec<FormRequest> {
+    /// What scripts have asked the browser to do since the last time,
+    /// oldest first: send a form (`form.submit()`, a click on a submit
+    /// button), or go somewhere (`location.href = ...`). Only the browser
+    /// can.
+    pub fn take_page_requests(&mut self) -> Vec<PageRequest> {
         std::mem::take(&mut *lock(&self.shared.requests))
     }
 
@@ -465,6 +500,9 @@ impl Scripts {
                 Work::Timers => internal::<Value>(&ctx, "runDue", ()).map(|_| true),
                 Work::Changed(id) => internal::<Value>(&ctx, "changed", (id,)).map(|_| true),
                 Work::Submit(id) => internal::<Value>(&ctx, "requestSubmit", (id,)).map(|_| true),
+                Work::HashChanged { old, new } => {
+                    internal::<Value>(&ctx, "hashChanged", (old, new)).map(|_| true)
+                }
                 Work::Fetched { id, answer } => {
                     let answer = match answer {
                         Ok(response) => fetch::answer_object(&ctx, response).map(Value::from),

@@ -58,9 +58,9 @@ status bar says they ran). Your choices are saved in
 other site too. Scripts run as the page loads, their timers run, their
 listeners hear your clicks and form changes, and they can send forms and
 make requests (`fetch`, `XMLHttpRequest`) in the background, with the same
-rules for reading other sites as other browsers (CORS). `location` and
-`document.cookie` are not there yet, so some sites still work better
-without them.
+rules for reading other sites as other browsers (CORS), and send you
+elsewhere with `location`. `document.cookie` is not there yet, so some
+sites still work better without them.
 A dump runs scripts only with `--js on` (or `--dump-console`), whatever the
 file says, and shows the page as its timers and requests leave it a second
 after it loads (without waiting that second).

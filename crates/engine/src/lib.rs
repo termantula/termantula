@@ -79,9 +79,9 @@ pub struct Page {
     /// The scripts' engine, kept for their event listeners. `None` if they
     /// don't run.
     scripts: Option<script::Scripts>,
-    /// The form the page's scripts last asked to send, until the viewer
-    /// takes it (see [`Page::take_navigation`]).
-    navigation: Option<Result<Submission, SubmitError>>,
+    /// Where the page's scripts last asked to go, until the viewer takes
+    /// it (see [`Page::take_navigation`]).
+    navigation: Option<Navigation>,
     /// The requests the page's scripts have made, until the viewer takes
     /// them (see [`Page::take_fetches`]).
     fetches: Vec<FetchRequest>,
@@ -95,6 +95,26 @@ static NEXT_PAGE_ID: AtomicU64 = AtomicU64::new(1);
 /// The most requests a dump sends for a page's scripts (see
 /// [`Page::settle`]): more is a page that keeps asking.
 const MAX_DUMP_FETCHES: usize = 100;
+
+/// Where a page's scripts ask to go, as [`Page::take_navigation`] tells
+/// it.
+#[derive(Debug, Clone, PartialEq, Eq)]
+pub enum Navigation {
+    /// Send a form: the request to make, or why it can't be sent.
+    Form(Result<Submission, SubmitError>),
+    /// Go to `url`, as setting `location.href` does. If only its
+    /// `#fragment` differs from the page's address, that is a move within
+    /// the page.
+    Go {
+        /// Where to.
+        url: Url,
+        /// Whether it takes the place of the page in the history
+        /// (`location.replace`), so Back doesn't return to it.
+        replace: bool,
+    },
+    /// Load the page again (`location.reload()`).
+    Reload,
+}
 
 /// What came of a click, as [`Page::click`] tells it.
 #[derive(Debug, Clone, Copy, PartialEq, Eq)]
@@ -515,17 +535,21 @@ impl Page {
         // Keep the console from growing without end on a busy page.
         let excess = self.console.len().saturating_sub(MAX_CONSOLE);
         self.console.drain(..excess);
-        let requests = engine.take_form_requests();
+        let requests = engine.take_page_requests();
         self.fetches.extend(engine.take_fetches());
         let changed = engine.take_changed();
         // A later request replaces an earlier one, as a page can only go
         // to one place.
         for request in requests {
             self.navigation = Some(match request {
-                script::FormRequest::Submit { form, submitter } => {
-                    self.submission(form, submitter, false)
+                script::PageRequest::Submit { form, submitter } => {
+                    Navigation::Form(self.submission(form, submitter, false))
                 }
-                script::FormRequest::Invalid(control) => Err(SubmitError::Required(control)),
+                script::PageRequest::Invalid(control) => {
+                    Navigation::Form(Err(SubmitError::Required(control)))
+                }
+                script::PageRequest::Go { url, replace } => Navigation::Go { url, replace },
+                script::PageRequest::Reload => Navigation::Reload,
             });
         }
         if changed {
@@ -534,12 +558,26 @@ impl Page {
         changed
     }
 
-    /// Takes the request the page's scripts made to send a form, as with
-    /// `form.submit()` or a click on a submit button they heard, if they
-    /// made one: the viewer should then load it, or say why it can't.
-    /// (Pages without scripts are sent with [`Page::submit`].)
-    pub fn take_navigation(&mut self) -> Option<Result<Submission, SubmitError>> {
+    /// Takes where the page's scripts last asked to go, if they asked: a
+    /// form to send (`form.submit()`, or a click on a submit button they
+    /// heard), or an address (`location.href = ...`). The viewer should go
+    /// there, or say why it can't. (Pages without scripts are sent with
+    /// [`Page::submit`].)
+    pub fn take_navigation(&mut self) -> Option<Navigation> {
         self.navigation.take()
+    }
+
+    /// Tells the page's scripts that it has moved within itself, to `url`,
+    /// which differs from its address only in its `#fragment` (a link to
+    /// `#history`, Back to where you were, or `location.hash`): their
+    /// `location` follows, and they hear `hashchange`. Restyles the page if
+    /// they changed it, and returns whether they did.
+    pub fn hash_changed(&mut self, url: &Url) -> bool {
+        let Some(engine) = &mut self.scripts else {
+            return false;
+        };
+        engine.hash_changed(url, &mut self.document);
+        self.after_scripts()
     }
 
     /// Whether the page's scripts ran: whether [`JsSettings`] allowed them
@@ -1440,6 +1478,35 @@ mod tests {
         let mut page = Page::from_html(html, url(&format!("{base}/page")), scripted());
         page.settle(Duration::from_secs(1), &Client::new().expect("client"));
         assert_eq!(lines(&page, 80), ["/first", "", "/second"]);
+    }
+
+    #[test]
+    fn scripts_ask_to_go_elsewhere() {
+        let mut page = Page::from_html(
+            "<button id=b onclick=\"location.replace('/b')\">B</button>\
+             <button id=r onclick='location.reload()'>R</button>\
+             <script>location.href = 'a';</script>",
+            url("https://example.com/dir/page"),
+            scripted(),
+        );
+        assert_eq!(
+            page.take_navigation(),
+            Some(Navigation::Go {
+                url: url("https://example.com/dir/a"),
+                replace: false
+            })
+        );
+        page.click(page.document.element_by_id("b").expect("button"));
+        assert_eq!(
+            page.take_navigation(),
+            Some(Navigation::Go {
+                url: url("https://example.com/b"),
+                replace: true
+            })
+        );
+        page.click(page.document.element_by_id("r").expect("button"));
+        assert_eq!(page.take_navigation(), Some(Navigation::Reload));
+        assert_eq!(page.take_navigation(), None);
     }
 
     #[test]
