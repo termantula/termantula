@@ -102,52 +102,31 @@ input_file: tests/pages/real/rust-blog-release.html
 82:78 ":"  #000000
 85:3 "                                                                            "  on #2a34390d
 86:3 "   "  on #2a34390d
-86:6 "fn"  #994cc3 on #2a34390d
-86:8 " mrrrow"  #4876d6 on #2a34390d
-86:15 "("  #000000 on #2a34390d
-86:16 "option"  #4876d6 on #2a34390d
-86:22 ":"  #0c969b on #2a34390d
-86:23 " Option<u32>) {"  #000000 on #2a34390d
+86:6 "fn mrrrow(option: Option<u32>) {"  #000000 on #2a34390d
 86:38 "                                         "  on #2a34390d
 87:3 "   "  on #2a34390d
-87:6 "    let"  #994cc3 on #2a34390d
-87:13 " value"  #4876d6 on #2a34390d
-87:19 " = match"  #994cc3 on #2a34390d
-87:27 " option"  #4876d6 on #2a34390d
-87:34 " {"  #000000 on #2a34390d
+87:6 "    let value = match option {"  #000000 on #2a34390d
 87:36 "                                           "  on #2a34390d
 88:3 "   "  on #2a34390d
-88:6 "        //"  #989fb1 on #2a34390d
-88:16 " `x` has type `u32`"  #939dbb on #2a34390d
+88:6 "        // `x` has type `u32`"  #000000 on #2a34390d
 88:35 "                                            "  on #2a34390d
 89:3 "   "  on #2a34390d
-89:6 "        Some("  #000000 on #2a34390d
-89:19 "x"  #4876d6 on #2a34390d
-89:20 ")"  #000000 on #2a34390d
-89:21 " =>"  #0c969b on #2a34390d
-89:24 " x"  #4876d6 on #2a34390d
-89:26 ","  #000000 on #2a34390d
+89:6 "        Some(x) => x,"  #000000 on #2a34390d
 89:27 "                                                    "  on #2a34390d
 90:3 "   "  on #2a34390d
-90:6 "        //"  #989fb1 on #2a34390d
-90:16 " `return` has type `!`, which is then coerced to `u32`,"  #939dbb on #2a34390d
+90:6 "        // `return` has type `!`, which is then coerced to `u32`,"  #000000 on #2a34390d
 90:71 "        "  on #2a34390d
 91:3 "   "  on #2a34390d
-91:6 "        //"  #989fb1 on #2a34390d
-91:16 " allowing the `match` to pass type checking."  #939dbb on #2a34390d
+91:6 "        // allowing the `match` to pass type checking."  #000000 on #2a34390d
 91:60 "                   "  on #2a34390d
 92:3 "   "  on #2a34390d
-92:6 "        None"  #000000 on #2a34390d
-92:18 " =>"  #0c969b on #2a34390d
-92:21 " return"  #994cc3 on #2a34390d
-92:28 ","  #000000 on #2a34390d
+92:6 "        None => return,"  #000000 on #2a34390d
 92:29 "                                                  "  on #2a34390d
 93:3 "   "  on #2a34390d
 93:6 "    };"  #000000 on #2a34390d
 93:12 "                                                                   "  on #2a34390d
 94:3 "   "  on #2a34390d
-94:6 "    //"  #989fb1 on #2a34390d
-94:12 " ..."  #939dbb on #2a34390d
+94:6 "    // ..."  #000000 on #2a34390d
 94:16 "                                                               "  on #2a34390d
 95:3 "   "  on #2a34390d
 95:6 "}"  #000000 on #2a34390d
@@ -161,32 +140,16 @@ input_file: tests/pages/real/rust-blog-release.html
 102:3 "never type anywhere:"  #000000
 105:3 "                                                                            "  on #2a34390d
 106:3 "   "  on #2a34390d
-106:6 "fn"  #994cc3 on #2a34390d
-106:8 " infallible_unwrap"  #4876d6 on #2a34390d
-106:26 "<T>("  #000000 on #2a34390d
-106:30 "res"  #4876d6 on #2a34390d
-106:33 ":"  #0c969b on #2a34390d
-106:34 " Result<T,"  #000000 on #2a34390d
-106:44 " !"  #994cc3 on #2a34390d
-106:46 ">)"  #000000 on #2a34390d
-106:48 " ->"  #0c969b on #2a34390d
-106:51 " T {"  #000000 on #2a34390d
+106:6 "fn infallible_unwrap<T>(res: Result<T, !>) -> T {"  #000000 on #2a34390d
 106:55 "                        "  on #2a34390d
 107:3 "   "  on #2a34390d
-107:6 "    //"  #989fb1 on #2a34390d
-107:12 " ^^ writing `Result<_, !>` was not allowed before"  #939dbb on #2a34390d
+107:6 "    // ^^ writing `Result<_, !>` was not allowed before"  #000000 on #2a34390d
 107:61 "                  "  on #2a34390d
 108:3 "   "  on #2a34390d
-108:6 "    let"  #994cc3 on #2a34390d
-108:13 " Ok("  #000000 on #2a34390d
-108:17 "v"  #4876d6 on #2a34390d
-108:18 ")"  #000000 on #2a34390d
-108:19 " ="  #994cc3 on #2a34390d
-108:21 " res"  #4876d6 on #2a34390d
-108:25 ";"  #000000 on #2a34390d
+108:6 "    let Ok(v) = res;"  #000000 on #2a34390d
 108:26 "                                                     "  on #2a34390d
 109:3 "   "  on #2a34390d
-109:6 "    v"  #4876d6 on #2a34390d
+109:6 "    v"  #000000 on #2a34390d
 109:11 "                                                                    "  on #2a34390d
 110:3 "   "  on #2a34390d
 110:6 "}"  #000000 on #2a34390d
@@ -295,116 +258,46 @@ input_file: tests/pages/real/rust-blog-release.html
 181:3 "roll back mutations in case of failure:"  #000000
 184:3 "                                                                            "  on #2a34390d
 185:3 "   "  on #2a34390d
-185:6 "use"  #994cc3 on #2a34390d
-185:9 " std"  #000000 on #2a34390d
-185:13 "::"  #0c969b on #2a34390d
-185:15 "mem"  #000000 on #2a34390d
-185:18 "::"  #0c969b on #2a34390d
-185:20 "DropGuard;"  #000000 on #2a34390d
+185:6 "use std::mem::DropGuard;"  #000000 on #2a34390d
 185:30 "                                                 "  on #2a34390d
 186:3 "   "  on #2a34390d
-186:6 "use"  #994cc3 on #2a34390d
-186:9 " std"  #000000 on #2a34390d
-186:13 "::"  #0c969b on #2a34390d
-186:15 "num"  #000000 on #2a34390d
-186:18 "::"  #0c969b on #2a34390d
-186:20 "ParseIntError;"  #000000 on #2a34390d
+186:6 "use std::num::ParseIntError;"  #000000 on #2a34390d
 186:34 "                                             "  on #2a34390d
 187:3 "                                                                            "  on #2a34390d
 188:3 "   "  on #2a34390d
-188:6 "/// Attempt to parse all `strings` and push them into `nums`."  #989fb1 on #2a34390d
+188:6 "/// Attempt to parse all `strings` and push them into `nums`."  #000000 on #2a34390d
 188:67 "            "  on #2a34390d
 189:3 "   "  on #2a34390d
-189:6 "/// If parsing any of them fails, `nums` remains unchanged."  #989fb1 on #2a34390d
+189:6 "/// If parsing any of them fails, `nums` remains unchanged."  #000000 on #2a34390d
 189:65 "              "  on #2a34390d
 190:3 "   "  on #2a34390d
-190:6 "fn"  #994cc3 on #2a34390d
-190:8 " parse_all"  #4876d6 on #2a34390d
-190:18 "("  #000000 on #2a34390d
-190:19 "nums"  #4876d6 on #2a34390d
-190:23 ": &"  #0c969b on #2a34390d
-190:26 "mut"  #994cc3 on #2a34390d
-190:29 " Vec<u32>,"  #000000 on #2a34390d
-190:39 " strings"  #4876d6 on #2a34390d
-190:47 ": &"  #0c969b on #2a34390d
-190:50 "["  #000000 on #2a34390d
-190:51 "&"  #0c969b on #2a34390d
-190:52 "str])"  #000000 on #2a34390d
-190:57 " ->"  #0c969b on #2a34390d
-190:60 " Result<(), ParseIn"  #000000 on #2a34390d
+190:6 "fn parse_all(nums: &mut Vec<u32>, strings: &[&str]) -> Result<(), ParseIn"  #000000 on #2a34390d
 190:79 "tError> {"  #000000
 191:3 "   "  on #2a34390d
-191:6 "    let"  #994cc3 on #2a34390d
-191:13 " len"  #4876d6 on #2a34390d
-191:17 " ="  #994cc3 on #2a34390d
-191:19 " nums"  #4876d6 on #2a34390d
-191:24 "."  #0c969b on #2a34390d
-191:25 "len"  #4876d6 on #2a34390d
-191:28 "();"  #000000 on #2a34390d
+191:6 "    let len = nums.len();"  #000000 on #2a34390d
 191:31 "                                                "  on #2a34390d
 192:3 "   "  on #2a34390d
-192:6 "    let mut"  #994cc3 on #2a34390d
-192:17 " nums"  #4876d6 on #2a34390d
-192:22 " ="  #994cc3 on #2a34390d
-192:24 " DropGuard"  #000000 on #2a34390d
-192:34 "::"  #0c969b on #2a34390d
-192:36 "new"  #4876d6 on #2a34390d
-192:39 "("  #000000 on #2a34390d
-192:40 "nums"  #4876d6 on #2a34390d
-192:44 ","  #000000 on #2a34390d
-192:45 " move |"  #994cc3 on #2a34390d
-192:52 "nums"  #4876d6 on #2a34390d
-192:56 "|"  #994cc3 on #2a34390d
-192:57 " {"  #000000 on #2a34390d
+192:6 "    let mut nums = DropGuard::new(nums, move |nums| {"  #000000 on #2a34390d
 192:59 "                    "  on #2a34390d
 193:3 "   "  on #2a34390d
-193:6 "        nums"  #4876d6 on #2a34390d
-193:18 "."  #0c969b on #2a34390d
-193:19 "truncate"  #4876d6 on #2a34390d
-193:27 "("  #000000 on #2a34390d
-193:28 "len"  #4876d6 on #2a34390d
-193:31 ");"  #000000 on #2a34390d
-193:33 "    //"  #989fb1 on #2a34390d
-193:39 " ← 1. Reset the vec on failure"  #939dbb on #2a34390d
+193:6 "        nums.truncate(len);    // ← 1. Reset the vec on failure"  #000000 on #2a34390d
 193:69 "          "  on #2a34390d
 194:3 "   "  on #2a34390d
 194:6 "    });"  #000000 on #2a34390d
 194:13 "                                                                  "  on #2a34390d
 195:3 "                                                                            "  on #2a34390d
 196:3 "   "  on #2a34390d
-196:6 "    for"  #994cc3 on #2a34390d
-196:13 " s"  #4876d6 on #2a34390d
-196:15 " in"  #994cc3 on #2a34390d
-196:18 " strings"  #4876d6 on #2a34390d
-196:26 " {"  #000000 on #2a34390d
+196:6 "    for s in strings {"  #000000 on #2a34390d
 196:28 "                                                   "  on #2a34390d
 197:3 "   "  on #2a34390d
-197:6 "        nums"  #4876d6 on #2a34390d
-197:18 "."  #0c969b on #2a34390d
-197:19 "push"  #4876d6 on #2a34390d
-197:23 "("  #000000 on #2a34390d
-197:24 "s"  #4876d6 on #2a34390d
-197:25 "."  #0c969b on #2a34390d
-197:26 "parse"  #4876d6 on #2a34390d
-197:31 "()"  #000000 on #2a34390d
-197:33 "?"  #0c969b on #2a34390d
-197:34 ");"  #000000 on #2a34390d
-197:36 " //"  #989fb1 on #2a34390d
-197:39 " ← 2. If `?` returns an error, roll back"  #939dbb on #2a34390d
+197:6 "        nums.push(s.parse()?); // ← 2. If `?` returns an error, roll back"  #000000 on #2a34390d
 198:3 "   "  on #2a34390d
 198:6 "    }"  #000000 on #2a34390d
 198:11 "                                                                    "  on #2a34390d
 199:3 "                                                                            "  on #2a34390d
 200:3 "   "  on #2a34390d
-200:6 "    DropGuard"  #000000 on #2a34390d
-200:19 "::"  #0c969b on #2a34390d
-200:21 "dismiss"  #4876d6 on #2a34390d
-200:28 "("  #000000 on #2a34390d
-200:29 "nums"  #4876d6 on #2a34390d
-200:33 ");"  #000000 on #2a34390d
-200:35 "  //"  #989fb1 on #2a34390d
-200:39 " ← 3. Parsing successful, dismiss the gu"  #939dbb on #2a34390d
-200:79 "ard"  #939dbb
+200:6 "    DropGuard::dismiss(nums);  // ← 3. Parsing successful, dismiss the gu"  #000000 on #2a34390d
+200:79 "ard"  #000000
 201:3 "   "  on #2a34390d
 201:6 "    Ok(())"  #000000 on #2a34390d
 201:16 "                                                               "  on #2a34390d
@@ -565,11 +458,7 @@ input_file: tests/pages/real/rust-blog-release.html
 328:6 "[registry]"  #000000 on #2a34390d
 328:16 "                                                               "  on #2a34390d
 329:3 "   "  on #2a34390d
-329:6 "global-min-publish-age"  #4876d6 on #2a34390d
-329:28 " ="  #000000 on #2a34390d
-329:30 " \""  #111111 on #2a34390d
-329:32 "3 days"  #c96765 on #2a34390d
-329:38 "\""  #111111 on #2a34390d
+329:6 "global-min-publish-age = \"3 days\""  #000000 on #2a34390d
 329:39 "                                        "  on #2a34390d
 330:3 "                                                                            "  on #2a34390d
 331:3 "                                                                            "  on #2a34390d
@@ -597,12 +486,8 @@ input_file: tests/pages/real/rust-blog-release.html
 349:3 "single update:"  #000000
 352:3 "                                                                            "  on #2a34390d
 353:3 "   "  on #2a34390d
-353:6 "$"  #000000 on #2a34390d
-353:7 " CARGO_RESOLVER_INCOMPATIBLE_PUBLISH_AGE"  #4876d6 on #2a34390d
-353:47 "="  #994cc3 on #2a34390d
-353:48 "allow cargo update clap --preci"  #4876d6 on #2a34390d
-353:79 "se"  #4876d6
-353:81 " 4.6.9"  #aa0982
+353:6 "$ CARGO_RESOLVER_INCOMPATIBLE_PUBLISH_AGE=allow cargo update clap --preci"  #000000 on #2a34390d
+353:79 "se 4.6.9"  #000000
 354:3 "   "  on #2a34390d
 354:6 "    Updating crates.io index"  #000000 on #2a34390d
 354:34 "                                             "  on #2a34390d

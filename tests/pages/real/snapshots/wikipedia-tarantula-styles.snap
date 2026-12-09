@@ -4143,8 +4143,7 @@ html  display: block; height: 100%
                                       a  display: inline; white-space: nowrap; color: #3366cc; padding: 0px 16px 0px 0px
                     link#mwBMs  display: none; color: #202122
                     link#mwBMw  display: none; color: #202122
-                noscript  display: inline; color: #202122
-                  img  display: inline; color: #202122; height: 1px; vertical-align: middle
+                noscript  display: none; color: #202122
                 div  display: none; color: #202122
                   a  display: inline; color: #3366cc
               div#catlinks  display: block; color: #202122; background-color: #f8f9fa; margin: 16px 0px 0px 0px; padding: 5px 5px 5px 5px; clear: both; border-top: 1px solid #a2a9b1; border-right: 1px solid #a2a9b1; border-bottom: 1px solid #a2a9b1; border-left: 1px solid #a2a9b1

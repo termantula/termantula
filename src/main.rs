@@ -33,8 +33,7 @@ struct Args {
     dump_layout: bool,
 
     /// Run the page's scripts and print what they write to the console,
-    /// and the errors they don't catch, and exit (for debugging). Scripts
-    /// run unless --js off.
+    /// and the errors they don't catch, and exit (for debugging).
     #[arg(long, conflicts_with_all = ["dump", "dump_dom", "dump_styles", "dump_layout"])]
     dump_console: bool,
 
@@ -71,8 +70,8 @@ struct Args {
 
     /// Whether pages' scripts run. In the viewer, this is for sites you
     /// haven't chosen for with the J key; your choices are kept in
-    /// javascript.txt in the user data folder. A dump uses this alone, and
-    /// runs no scripts unless asked. [default: off]
+    /// javascript.txt in the user data folder. A dump uses this alone.
+    /// [default: on]
     #[arg(long, value_name = "HOW", value_parser = ["on", "off"])]
     js: Option<String>,
 }
@@ -107,7 +106,7 @@ fn main() -> anyhow::Result<()> {
     // print the text.
     let dumping =
         args.dump || args.dump_dom || args.dump_styles || args.dump_layout || args.dump_console;
-    let js_default = args.js.as_deref().map(|js| js == "on");
+    let js_default = scripts_run(args.js.as_deref());
     if !dumping && std::io::stdout().is_terminal() {
         // The viewer keeps cookies between runs, so you stay logged in.
         let (client, cookie_warning) = match engine::default_cookie_file() {
@@ -118,7 +117,6 @@ fn main() -> anyhow::Result<()> {
             ),
         };
         // And which sites' scripts you chose to run.
-        let js_default = js_default.unwrap_or(false);
         let (js, js_warning) = match engine::JsSettings::default_file() {
             Some(file) => engine::JsSettings::from_file(file, js_default),
             None => (engine::JsSettings::new(js_default), None),
@@ -156,9 +154,9 @@ fn main() -> anyhow::Result<()> {
 
     // A dump keeps cookies only while the page loads, and doesn't use the
     // viewer's choices of sites to run scripts on, so it is the same
-    // wherever it runs: scripts run if --js says so, or for --dump-console.
+    // wherever it runs: scripts run unless --js off.
     let client = engine::Client::new()?;
-    let js = engine::JsSettings::new(js_default.unwrap_or(args.dump_console));
+    let js = engine::JsSettings::new(js_default);
     let mut page = engine::load(&client, &address, &engine::Initiator::User, viewport, &js)
         .with_context(|| format!("could not load {address}"))?;
     // Show the page as it is a second after it loads, once its timers have
@@ -195,6 +193,12 @@ fn main() -> anyhow::Result<()> {
     print_output(&page.paint(args.width).dump())
 }
 
+/// Whether pages' scripts run on sites with no choice of their own, given
+/// `--js`: unless it is `off`, as in other browsers.
+fn scripts_run(js: Option<&str>) -> bool {
+    js != Some("off")
+}
+
 /// Writes `text` to standard output.
 ///
 /// If the reader goes away early, as in `termantula --dump ... | head`,
@@ -204,5 +208,17 @@ fn print_output(text: &str) -> anyhow::Result<()> {
     match std::io::stdout().lock().write_all(text.as_bytes()) {
         Err(error) if error.kind() == std::io::ErrorKind::BrokenPipe => Ok(()),
         result => result.context("could not write to standard output"),
+    }
+}
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+
+    #[test]
+    fn scripts_run_unless_turned_off() {
+        assert!(scripts_run(None));
+        assert!(scripts_run(Some("on")));
+        assert!(!scripts_run(Some("off")));
     }
 }

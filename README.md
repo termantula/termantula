@@ -28,7 +28,7 @@ cargo run -- --dump-dom https://example.com      # print the parsed tree
 cargo run -- --dump-styles https://example.com   # print each element's computed style
 cargo run -- --dump-layout https://example.com   # print the CSS box tree
 cargo run -- --dump-console page.html            # run the page's scripts, print their console
-cargo run -- --dump --js on page.html            # the page as its scripts leave it
+cargo run -- --dump --js off page.html           # the page without its scripts
 cargo run -- --light-background https://example.com  # for a terminal with a light background
 ```
 
@@ -51,18 +51,18 @@ which only you can read; cookies that end when the browser closes are not
 saved. Delete the file to forget them all. `--dump` keeps cookies only while
 it loads the page, and never reads or writes the file.
 
-JavaScript is off unless you turn it on for a site: press `J` in the
-viewer, and the page loads again with its scripts running (`JS` in the
-status bar says they ran). Your choices are saved in
-`javascript.txt`, next to the cookies, and `--js on` runs scripts on every
-other site too. Scripts run as the page loads, their timers run, their
+JavaScript is on, as in other browsers (`JS` in the status bar says a
+page's scripts ran). Press `J` in the viewer to turn it off for a site,
+or on again, and the page loads again. Your choices are saved in
+`javascript.txt`, next to the cookies, and `--js off` turns scripts off on
+every other site. Scripts run as the page loads, their timers run, their
 listeners hear your clicks and form changes, and they can send forms and
 make requests (`fetch`, `XMLHttpRequest`) in the background, with the same
 rules for reading other sites as other browsers (CORS), read and set
 cookies with `document.cookie`, and send you elsewhere with `location`.
-Some sites still work better without them.
-A dump runs scripts only with `--js on` (or `--dump-console`), whatever the
-file says, and shows the page as its timers and requests leave it a second
+Only scripts in the page itself run, not those it loads from elsewhere
+(`<script src>`), so some sites work better with `J` turning them off.
+A dump runs scripts unless `--js off`, whatever the file says, and shows the page as its timers and requests leave it a second
 after it loads (without waiting that second).
 
 Searches use [DuckDuckGo Lite](https://lite.duckduckgo.com/lite/). To

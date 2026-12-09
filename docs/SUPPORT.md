@@ -177,12 +177,12 @@ Grid containers are laid out by `taffy` too, in the same way as flex containers:
 
 ## JavaScript
 
-JavaScript is off unless turned on for a site: `J` in the viewer turns it
-on or off for the page's site (its host; local files count as one site)
+JavaScript is on, as in other browsers, unless turned off for a site: `J`
+in the viewer turns it off or on for the page's site (its host; local files count as one site)
 and loads the page again. Choices are kept in `javascript.txt` in the user
-data folder, next to `cookies.json`. `--js on` makes it on for sites with no
-choice. A dump uses neither the file nor the key: it runs scripts with
-`--js on` or `--dump-console` (unless `--js off`). Scripts run as the page
+data folder, next to `cookies.json`. `--js off` makes it off for sites with
+no choice. A dump uses neither the file nor the key: it runs scripts unless
+`--js off`. Scripts run as the page
 loads; then the page hears `DOMContentLoaded` and `load`, its timers run,
 and it hears the clicks you make (Enter or a link hint on a link or form control). A click a
 listener cancels (`preventDefault`) isn't followed. Listeners for a click

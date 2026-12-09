@@ -13,9 +13,9 @@
 //! stylesheets were inlined when they were saved. Their snapshots are in
 //! `tests/pages/real/snapshots/`.
 //!
-//! A page with a `<!-- termantula-fixture js=on -->` comment runs its
-//! scripts, as with `--js on`, and its timers for a second (without
-//! waiting), as `--dump` does; others don't.
+//! Pages run their scripts, and their timers for a second (without
+//! waiting), as `--dump` does, unless they have a
+//! `<!-- termantula-fixture js=off -->` comment, as with `--js off`.
 //!
 //! When the output changes on purpose, update the snapshots and review the
 //! diff: `cargo insta review` (from `cargo install cargo-insta`), or
@@ -68,7 +68,7 @@ fn check_page(page: &Path, base: Url, snapshot_dir: &str) {
     let name = file_name(page);
     let html = std::fs::read_to_string(page).expect("read page");
     let viewport = engine::Viewport {
-        scripting: html.contains("<!-- termantula-fixture js=on -->"),
+        scripting: !html.contains("<!-- termantula-fixture js=off -->"),
         ..engine::viewport_for_cells(WIDTH, 24)
     };
     let mut loaded = Page::from_html(&html, base, viewport);
