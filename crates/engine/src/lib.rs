@@ -1529,6 +1529,7 @@ mod tests {
     fn deferred_scripts_run_in_order_once_the_page_is_parsed() {
         let (console, _) = console_with_files(
             "<script>\
+               document.onreadystatechange = () => console.log('now', document.readyState);\
                document.addEventListener('DOMContentLoaded', () => console.log('DOMContentLoaded'));\
                addEventListener('load', () => console.log('load'));\
              </script>\
@@ -1553,9 +1554,13 @@ mod tests {
             console,
             [
                 "inline, so not deferred",
+                // The page is interactive before deferred scripts run,
+                // as in browsers.
+                "now interactive",
                 "slow 2",
-                "quick loading",
+                "quick interactive",
                 "DOMContentLoaded",
+                "now complete",
                 "load"
             ]
         );

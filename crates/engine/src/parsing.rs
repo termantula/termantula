@@ -104,6 +104,7 @@ where
         // `DOMContentLoaded`, then the `async` scripts still to come.
         // See https://html.spec.whatwg.org/multipage/parsing.html#the-end
         let mut document = parser.finish();
+        let _ = runner.engine.interactive(&mut document);
         for pending in deferred {
             // Wait for it, then run first those that arrived meanwhile.
             let fetched = pending.fetching.wait();

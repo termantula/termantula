@@ -141,6 +141,8 @@ enum Work<'a> {
     /// A script, with where it came from.
     Script { source: &'a str, name: &'a str },
     /// The listeners for the page having been parsed.
+    Interactive,
+    /// The listeners for its deferred scripts having run.
     Parsed,
     /// The listeners for the page having loaded.
     Loaded,
@@ -391,11 +393,18 @@ impl Scripts {
         result
     }
 
-    /// Tells the page it has been parsed, and its deferred scripts run:
-    /// `document.readyState` becomes `interactive` and the
-    /// `DOMContentLoaded` event fires (after `readystatechange`). A
-    /// listener's error is written to the console; one that runs for too
-    /// long stops the rest.
+    /// Tells the page it has been parsed, before its deferred scripts
+    /// run: `document.readyState` becomes `interactive`, and
+    /// `readystatechange` fires. A listener's error is written to the
+    /// console; one that runs for too long stops the rest.
+    pub fn interactive(&mut self, document: &mut Document) -> Result<(), ScriptError> {
+        self.lend(document, Work::Interactive, TIME_LIMIT)
+            .map(|_| ())
+    }
+
+    /// Tells the page, after [`Scripts::interactive`], that its deferred
+    /// scripts have run: the `DOMContentLoaded` event fires. Errors are
+    /// treated as there.
     pub fn parsed(&mut self, document: &mut Document) -> Result<(), ScriptError> {
         self.lend(document, Work::Parsed, TIME_LIMIT).map(|_| ())
     }
@@ -629,6 +638,7 @@ impl Scripts {
                         .map(|()| true)
                 }
                 Work::Resized => internal::<Value>(&ctx, "resized", ()).map(|_| true),
+                Work::Interactive => internal::<Value>(&ctx, "interactive", ()).map(|_| true),
                 Work::Parsed => internal::<Value>(&ctx, "parsed", ()).map(|_| true),
                 Work::Loaded => internal::<Value>(&ctx, "loaded", ()).map(|_| true),
                 Work::Fire(id, kind) => internal::<Value>(&ctx, "fire", (id, kind)).map(|_| true),

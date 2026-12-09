@@ -795,12 +795,15 @@
         // Gives `object` (a prototype) handler properties, `onload` and
         // the like, for each of `types`.
         defineHandlers,
-        // The page has been parsed, and its deferred scripts run:
-        // `readyState` becomes `interactive`, and `DOMContentLoaded` fires
-        // at the document.
+        // The page has been parsed: `readyState` becomes `interactive`,
+        // before its deferred scripts run.
         // See https://html.spec.whatwg.org/multipage/parsing.html#the-end
-        parsed() {
+        interactive() {
             setReadyState("interactive");
+        },
+        // Its deferred scripts have run too: `DOMContentLoaded` fires at
+        // the document.
+        parsed() {
             dispatch(document, trusted(new Event("DOMContentLoaded", { bubbles: true })));
         },
         // What the page links to has loaded too: `readyState` becomes

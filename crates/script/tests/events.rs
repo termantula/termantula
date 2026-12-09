@@ -209,6 +209,7 @@ fn the_page_hears_that_it_has_loaded() {
          // Load events at the document don't reach the window.
          document.addEventListener('load', () => console.log('not this one'));",
     );
+    scripts.interactive(&mut document).expect("interactive");
     scripts.parsed(&mut document).expect("parsed");
     scripts.loaded(&mut document).expect("loaded");
     assert_eq!(
@@ -226,6 +227,7 @@ fn ready_state_follows_the_page_loading() {
          document.addEventListener('DOMContentLoaded', () => console.log('DOMContentLoaded'));
          window.addEventListener('load', () => console.log('load'));",
     );
+    scripts.interactive(&mut document).expect("interactive");
     scripts.parsed(&mut document).expect("parsed");
     scripts.loaded(&mut document).expect("loaded");
     assert_eq!(
