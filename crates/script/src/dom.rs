@@ -365,6 +365,40 @@ pub(crate) fn install<'js>(ctx: &Ctx<'js>, shared: &Arc<Shared>) -> rquickjs::Re
 
     let s = reader(shared);
     functions.set(
+        "cloneNode",
+        Function::new(ctx.clone(), move |id: u32, deep: bool| -> Option<u32> {
+            let mut document = lock(&s.document);
+            let id = node(&document, id)?;
+            Some(index(document.clone_node(id, deep)))
+        })?,
+    )?;
+
+    let s = reader(shared);
+    functions.set(
+        "createHtmlDocument",
+        Function::new(ctx.clone(), move |title: Option<String>| -> u32 {
+            index(lock(&s.document).create_html_document(title.as_deref()))
+        })?,
+    )?;
+
+    let s = reader(shared);
+    functions.set(
+        "createElementNs",
+        Function::new(ctx.clone(), move |namespace: String, name: String| -> u32 {
+            index(lock(&s.document).create_element_ns(&namespace, &name))
+        })?,
+    )?;
+
+    let s = reader(shared);
+    functions.set(
+        "createFragment",
+        Function::new(ctx.clone(), move || -> u32 {
+            index(lock(&s.document).create_fragment())
+        })?,
+    )?;
+
+    let s = reader(shared);
+    functions.set(
         "createText",
         Function::new(ctx.clone(), move |text: String| -> u32 {
             index(lock(&s.document).create_text(&text))

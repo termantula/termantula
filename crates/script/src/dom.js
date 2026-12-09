@@ -40,6 +40,7 @@
             : type === 3 ? Text.prototype
             : type === 8 ? Comment.prototype
             : type === 9 ? Document.prototype
+            : type === 11 ? DocumentFragment.prototype
             : Node.prototype;
         node = Object.create(prototype);
         Object.defineProperty(node, ID, { value: id });
@@ -61,6 +62,9 @@
             : wrap(native.createText(String(value)));
 
     const insert = (parent, child, before) => {
+        // A fragment's nodes go in instead of it, so they are what was
+        // inserted.
+        const inserted = child.nodeType === 11 ? child.childNodes : [child];
         const result = native.insertBefore(
             idOf(parent),
             idOf(child),
@@ -75,7 +79,7 @@
                 "NotFoundError",
             );
         }
-        hooks.inserted?.(parent, child);
+        for (const node of inserted) hooks.inserted?.(parent, node);
         return child;
     };
 
@@ -440,7 +444,11 @@
     };
 
     class Node extends EventTarget {
-        constructor() { super(); illegal(); }
+        // Pages can't make nodes with `new`, except fragments.
+        constructor() {
+            super();
+            if (new.target !== DocumentFragment) illegal();
+        }
         get nodeType() { return native.nodeType(this[ID]); }
         get nodeName() {
             switch (this.nodeType) {
@@ -452,7 +460,14 @@
                 default: return "";
             }
         }
-        get ownerDocument() { return this.nodeType === 9 ? null : document; }
+        // The document this node is in: the page's, unless it is in one
+        // made with `document.implementation`.
+        get ownerDocument() {
+            if (this.nodeType === 9) return null;
+            let top = this[ID];
+            for (let id = top; id !== null && id !== undefined; id = native.parent(id)) top = id;
+            return native.nodeType(top) === 9 ? wrap(top) : document;
+        }
         get parentNode() { return wrap(native.parent(this[ID])); }
         get parentElement() {
             const parent = this.parentNode;
@@ -487,6 +502,13 @@
             if (type === 3 || type === 8) this.textContent = value;
         }
         hasChildNodes() { return native.children(this[ID]).length > 0; }
+        // See https://dom.spec.whatwg.org/#dom-node-clonenode
+        cloneNode(deep = false) {
+            if (this.nodeType === 9) {
+                throw new DOMException("The document can't be cloned here.", "NotSupportedError");
+            }
+            return wrap(native.cloneNode(this[ID], Boolean(deep)));
+        }
         contains(other) {
             if (other === null || other === undefined) return false;
             for (let id = idOf(other); id !== null && id !== undefined; id = native.parent(id)) {
@@ -745,6 +767,23 @@
     class Text extends CharacterData {}
     class Comment extends CharacterData {}
 
+    // Nodes gathered outside the tree, to be inserted all at once: what
+    // is in it goes in, and it is left empty.
+    // See https://dom.spec.whatwg.org/#interface-documentfragment
+    class DocumentFragment extends Node {
+        constructor() {
+            super();
+            const id = native.createFragment();
+            Object.defineProperty(this, ID, { value: id });
+            objects.set(id, this);
+        }
+        getElementById(id) {
+            const wanted = String(id);
+            return descendants(this, (node) => native.getAttribute(node, "id") === wanted)[0]
+                ?? null;
+        }
+    }
+
     class Document extends Node {
         get documentElement() { return this.firstElementChild; }
         get head() {
@@ -771,9 +810,14 @@
         get currentScript() { return wrap(native.currentScript()); }
         get defaultView() { return globalThis; }
         getElementById(id) {
+            if (this[ID] !== native.root()) return DocumentFragment.prototype.getElementById.call(this, id);
             return wrap(native.elementById(String(id)));
         }
+        get implementation() { return implementation; }
         createElement(name) { return wrap(native.createElement(String(name))); }
+        createElementNS(namespace, name) {
+            return wrap(native.createElementNs(namespace === null ? "" : String(namespace), String(name)));
+        }
         // Writes HTML into the page where the parser waits for the running
         // script: it is parsed at once.
         // See https://html.spec.whatwg.org/multipage/dynamic-markup-insertion.html#document.write()
@@ -783,10 +827,24 @@
         open() { return this; }
         close() {}
         createTextNode(text) { return wrap(native.createText(String(text))); }
+        createDocumentFragment() { return new DocumentFragment(); }
     }
 
     defineHandlers(Document.prototype);
     defineHandlers(Document.prototype, ["readystatechange"]);
+
+    // Makes other documents, as libraries do to parse HTML without it
+    // touching the page. Here they share the page's nodes (see
+    // `Document::create_html_document`).
+    // See https://dom.spec.whatwg.org/#interface-domimplementation
+    class DOMImplementation {
+        constructor() { illegal(); }
+        createHTMLDocument(title) {
+            return wrap(native.createHtmlDocument(title === undefined ? null : String(title)));
+        }
+        hasFeature() { return true; }
+    }
+    const implementation = Object.create(DOMImplementation.prototype);
 
     // How far the page has loaded: `loading` while it is parsed (and its
     // scripts run), `interactive` once it is, then `complete` once what it
@@ -800,7 +858,7 @@
 
     Object.assign(globalThis, {
         EventTarget, Node, Element, HTMLElement, CharacterData, Text, Comment, Document,
-        DOMTokenList, DOMException, Event, CustomEvent, UIEvent, MouseEvent,
+        DocumentFragment, DOMImplementation, DOMTokenList, DOMException, Event, CustomEvent, UIEvent, MouseEvent,
     });
     globalThis.document = wrap(native.root());
 

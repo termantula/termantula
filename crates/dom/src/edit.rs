@@ -6,7 +6,7 @@
 //! valid, and the node can be put back.
 //! See https://dom.spec.whatwg.org/#mutation-algorithms
 
-use html5ever::{LocalName, QualName, ns};
+use html5ever::{LocalName, Namespace, Prefix, QualName, ns};
 
 use crate::{ControlState, Document, Element, Node, NodeData, NodeId};
 
@@ -64,6 +64,26 @@ impl Document {
         }))
     }
 
+    /// Makes a new element in `namespace` (such as SVG's,
+    /// `http://www.w3.org/2000/svg`), not yet in the tree, as
+    /// `createElementNS` does: its name is kept as given, and a prefix
+    /// (`svg:rect`) is kept apart from it.
+    /// See https://dom.spec.whatwg.org/#dom-document-createelementns
+    pub fn create_element_ns(&mut self, namespace: &str, qualified_name: &str) -> NodeId {
+        let (prefix, local) = match qualified_name.split_once(':') {
+            Some((prefix, local)) => (Some(Prefix::from(prefix)), local),
+            None => (None, qualified_name),
+        };
+        self.add(NodeData::Element(Element {
+            qual_name: QualName::new(prefix, Namespace::from(namespace), LocalName::from(local)),
+            attributes: Vec::new(),
+            template_contents: None,
+            mathml_annotation_xml_integration_point: false,
+            state: ControlState::default(),
+            script: crate::ScriptFlags::default(),
+        }))
+    }
+
     /// Whether `id` is a `<script>` the parser made, which it runs itself,
     /// so it isn't run when it is put into the document.
     pub fn is_parser_inserted(&self, id: NodeId) -> bool {
@@ -86,6 +106,90 @@ impl Document {
         if let NodeData::Element(element) = &mut self.nodes[id.0].data {
             element.script.already_started = true;
         }
+    }
+
+    /// Makes a new HTML document, as `document.implementation
+    /// .createHTMLDocument(title)` does: a doctype, and `<html>` with a
+    /// `<head>` (holding a `<title>` if `title` is given) and an empty
+    /// `<body>`. Returns its document node.
+    ///
+    /// It is kept in this document's arena, outside the tree: nothing in
+    /// it is shown, and scripts in it don't run, as with a document of its
+    /// own, and its nodes can be moved into the page.
+    /// See https://dom.spec.whatwg.org/#dom-domimplementation-createhtmldocument
+    pub fn create_html_document(&mut self, title: Option<&str>) -> NodeId {
+        let document = self.add(NodeData::Document);
+        let doctype = self.add(NodeData::Doctype {
+            name: "html".to_string(),
+        });
+        let html = self.create_element("html");
+        let head = self.create_element("head");
+        let body = self.create_element("body");
+        for (parent, child) in [(document, doctype), (document, html), (html, head)] {
+            self.place(parent, child, None);
+        }
+        if let Some(title) = title {
+            let element = self.create_element("title");
+            let text = self.create_text(title);
+            self.place(head, element, None);
+            self.place(element, text, None);
+        }
+        self.place(html, body, None);
+        document
+    }
+
+    /// Makes a new, empty document fragment: a node outside the tree to
+    /// gather nodes in, which [`Document::insert_before`] then inserts all
+    /// at once.
+    pub fn create_fragment(&mut self) -> NodeId {
+        self.add(NodeData::Fragment)
+    }
+
+    /// Makes a copy of node `id`, outside the tree, and, if `deep`, of
+    /// everything in it: its `cloneNode`. An element's copy has its
+    /// attributes and form state (what was typed, what is checked); a
+    /// script's copy runs only if the original hasn't. A `<template>`'s
+    /// copy gets its contents copied too, if `deep`.
+    /// See https://dom.spec.whatwg.org/#concept-node-clone
+    pub fn clone_node(&mut self, id: NodeId, deep: bool) -> NodeId {
+        let copy = self.clone_one(id, deep);
+        if deep {
+            // Pairs of a node whose children are to be copied, and its copy.
+            let mut stack = vec![(id, copy)];
+            while let Some((original, copy)) = stack.pop() {
+                for child in self.nodes[original.0].children.clone() {
+                    let child_copy = self.clone_one(child, true);
+                    self.nodes[child_copy.0].parent = Some(copy);
+                    self.nodes[copy.0].children.push(child_copy);
+                    stack.push((child, child_copy));
+                }
+            }
+        }
+        copy
+    }
+
+    /// A copy of node `id` alone, without its children: a template's
+    /// contents are copied with it if `deep`.
+    fn clone_one(&mut self, id: NodeId, deep: bool) -> NodeId {
+        let mut data = self.nodes[id.0].data.clone();
+        let mut contents = None;
+        if let NodeData::Element(element) = &mut data {
+            element.script.parser_inserted = false;
+            contents = element.template_contents;
+            element.template_contents = None;
+        }
+        let copy = self.add(data);
+        if let Some(contents) = contents {
+            let new_contents = if deep {
+                self.clone_node(contents, true)
+            } else {
+                self.add(NodeData::Fragment)
+            };
+            if let NodeData::Element(element) = &mut self.nodes[copy.0].data {
+                element.template_contents = Some(new_contents);
+            }
+        }
+        copy
     }
 
     /// Makes a new text node, not yet in the tree.
@@ -112,18 +216,33 @@ impl Document {
         if before.is_some_and(|before| self.node(before).parent != Some(parent)) {
             return Err(InsertError::NotFound);
         }
+        // Inserting a fragment inserts what is in it, which leaves it empty.
+        // See https://dom.spec.whatwg.org/#concept-node-insert
+        if matches!(self.node(child).data, NodeData::Fragment) {
+            for moving in std::mem::take(&mut self.nodes[child.0].children) {
+                self.nodes[moving.0].parent = None;
+                self.place(parent, moving, before);
+            }
+            return Ok(());
+        }
         // Inserting a node before itself leaves it where it is.
         if before == Some(child) {
             return Ok(());
         }
         self.detach(child);
+        self.place(parent, child, before);
+        Ok(())
+    }
+
+    /// Puts `child`, which has no parent, into `parent`'s children before
+    /// `before` (or last).
+    fn place(&mut self, parent: NodeId, child: NodeId, before: Option<NodeId>) {
         let children = &mut self.nodes[parent.0].children;
         let at = before
             .and_then(|before| children.iter().position(|&id| id == before))
             .unwrap_or(children.len());
         children.insert(at, child);
         self.nodes[child.0].parent = Some(parent);
-        Ok(())
     }
 
     /// Takes a node out of the tree, with everything in it. It can be put
@@ -301,6 +420,98 @@ mod tests {
         assert_eq!(contents(&document), "<p>one</p>");
         assert_eq!(document.node(item).parent(), None);
         assert_eq!(document.text_content(item), "two");
+    }
+
+    #[test]
+    fn inserting_a_fragment_inserts_what_is_in_it() {
+        let mut document = Document::parse("<p>last</p>");
+        let body = body(&document);
+        let last = document.node(body).children()[0];
+        let fragment = document.create_fragment();
+        for name in ["h1", "h2"] {
+            let element = document.create_element(name);
+            document
+                .insert_before(fragment, element, None)
+                .expect("into the fragment");
+        }
+        document
+            .insert_before(body, fragment, Some(last))
+            .expect("into the body");
+        assert_eq!(contents(&document), "<h1></h1><h2></h2><p>last</p>");
+        assert!(document.node(fragment).children().is_empty());
+        assert_eq!(document.node(fragment).parent(), None);
+        // A fragment can't go inside what is in it.
+        let inner = document.create_element("div");
+        document
+            .insert_before(fragment, inner, None)
+            .expect("into the fragment");
+        assert_eq!(
+            document.insert_before(inner, fragment, None),
+            Err(InsertError::Hierarchy)
+        );
+    }
+
+    #[test]
+    fn nodes_are_cloned_with_or_without_what_is_in_them() {
+        let mut document = Document::parse(
+            "<div class=a><p>one</p><input type=checkbox></div><template><b>t</b></template>",
+        );
+        let body = body(&document);
+        let div = document.node(body).children()[0];
+        let input = document.node(div).children()[1];
+        document.set_checked(input, true);
+
+        let shallow = document.clone_node(div, false);
+        assert_eq!(document.node(shallow).parent(), None);
+        assert_eq!(outline(&document, shallow), "<div class=a></div>");
+
+        let deep = document.clone_node(div, true);
+        assert_eq!(
+            outline(&document, deep),
+            "<div class=a><p>one</p><input type=checkbox></input></div>"
+        );
+        // A copy, not the same nodes: and what was checked stays checked.
+        let input_copy = document.node(deep).children()[1];
+        assert_ne!(input_copy, input);
+        assert!(document.checked(input_copy));
+
+        let template = document.node(body).children()[1];
+        let template_copy = document.clone_node(template, true);
+        assert_eq!(
+            document.inner_html(template_copy),
+            document.inner_html(template)
+        );
+    }
+
+    #[test]
+    fn a_new_document_is_made_outside_the_tree() {
+        let mut document = Document::parse("<p>page</p>");
+        let before = document.inner_html(document.root());
+        let other = document.create_html_document(Some("T"));
+        assert_eq!(
+            document.inner_html(other),
+            "<!DOCTYPE html><html><head><title>T</title></head><body></body></html>"
+        );
+        assert_eq!(document.node(other).parent(), None);
+        assert_eq!(document.inner_html(document.root()), before);
+        let untitled = document.create_html_document(None);
+        assert_eq!(
+            document.inner_html(untitled),
+            "<!DOCTYPE html><html><head></head><body></body></html>"
+        );
+    }
+
+    #[test]
+    fn elements_can_be_made_in_other_namespaces() {
+        let mut document = Document::default();
+        let svg = document.create_element_ns("http://www.w3.org/2000/svg", "svg:linearGradient");
+        let element = document.node(svg).as_element().expect("an element");
+        assert_eq!(element.name(), "linearGradient");
+        assert!(!element.is_html());
+        let div = document.create_element_ns("http://www.w3.org/1999/xhtml", "div");
+        let element = document.node(div).as_element().expect("an element");
+        assert_eq!(element.name(), "div");
+        assert!(element.is_html());
     }
 
     #[test]

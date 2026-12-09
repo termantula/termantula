@@ -189,3 +189,16 @@ fn the_document_is_the_same_between_runs() {
         .collect();
     assert_eq!(messages, ["y true"]);
 }
+
+#[test]
+fn elements_can_be_made_in_other_namespaces() {
+    assert_eq!(
+        console(
+            "<body>",
+            "const svg = document.createElementNS('http://www.w3.org/2000/svg', 'linearGradient');
+             const div = document.createElementNS('http://www.w3.org/1999/xhtml', 'div');
+             console.log(svg.tagName, svg.localName, div.tagName, div instanceof HTMLElement);",
+        ),
+        ["linearGradient linearGradient DIV true"]
+    );
+}

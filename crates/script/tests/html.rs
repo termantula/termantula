@@ -137,3 +137,73 @@ fn insert_adjacent_html_puts_html_around_and_inside() {
         ]
     );
 }
+
+#[test]
+fn fragments_gather_nodes_to_insert_at_once() {
+    assert_eq!(
+        console(
+            "<ul id=list><li>last</li></ul>",
+            "const list = document.getElementById('list');
+             const fragment = document.createDocumentFragment();
+             for (const name of ['one', 'two']) {
+               const li = document.createElement('li');
+               li.textContent = name;
+               li.id = name;
+               fragment.appendChild(li);
+             }
+             console.log(fragment.nodeType, fragment instanceof DocumentFragment,
+                 fragment.getElementById('two').textContent, fragment.querySelectorAll('li').length);
+             list.insertBefore(fragment, list.firstChild);
+             console.log(list.textContent, fragment.childNodes.length);
+             // A script that comes out of a fragment runs, as it is put in.
+             const made = new DocumentFragment();
+             const s = document.createElement('script');
+             s.textContent = 'console.log(\"ran\")';
+             made.append(s);
+             document.body.append(made);",
+        ),
+        ["11 true two 2", "onetwolast 0", "ran"]
+    );
+}
+
+#[test]
+fn nodes_are_cloned() {
+    assert_eq!(
+        console(
+            "<div id=d class=a><p>one</p><input type=checkbox></div>",
+            "const d = document.getElementById('d');
+             d.querySelector('input').checked = true;
+             const shallow = d.cloneNode();
+             const deep = d.cloneNode(true);
+             console.log(shallow.outerHTML, shallow.parentNode, deep === d);
+             console.log(deep.innerHTML, deep.querySelector('input').checked);
+             try { document.cloneNode(); } catch (e) { console.log(e.name); }",
+        ),
+        [
+            "<div id=\"d\" class=\"a\"></div> null false",
+            "<p>one</p><input type=\"checkbox\"> true",
+            "NotSupportedError",
+        ]
+    );
+}
+
+#[test]
+fn other_documents_can_be_made_to_parse_html_in() {
+    assert_eq!(
+        console(
+            "<p id=page>page</p>",
+            "const other = document.implementation.createHTMLDocument('');
+             other.body.innerHTML = '<form></form><form></form><p id=page>other</p>' +
+               '<img src=x onerror=\"console.log(1)\"><script>console.log(\"no\")</script>';
+             console.log(other.nodeType, other.body.childNodes.length, other.title === '');
+             console.log(other.getElementById('page').textContent,
+                 document.getElementById('page').textContent);
+             const p = other.querySelector('p');
+             console.log(p.ownerDocument === other, p.isConnected);
+             document.body.append(p);
+             console.log(p.ownerDocument === document, p.isConnected,
+                 document.querySelectorAll('p').length);",
+        ),
+        ["9 5 true", "other page", "true false", "true true 2",]
+    );
+}
