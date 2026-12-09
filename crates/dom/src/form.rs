@@ -623,7 +623,14 @@ impl Document {
     /// if any. A disabled or read-only control is never checked.
     /// See https://html.spec.whatwg.org/multipage/input.html#attr-input-required
     pub fn missing_required(&self, form: NodeId) -> Option<NodeId> {
-        self.form_controls(form).into_iter().find(|&id| {
+        self.all_missing_required(form).into_iter().next()
+    }
+
+    /// Every control of form `form` that is `required` but empty or
+    /// unchecked, in order, as [`Document::missing_required`] finds the first.
+    pub fn all_missing_required(&self, form: NodeId) -> Vec<NodeId> {
+        let mut missing = self.form_controls(form);
+        missing.retain(|&id| {
             let required = self
                 .node(id)
                 .as_element()
@@ -662,6 +669,7 @@ impl Document {
                     .any(|option| option.selected && !option.value.is_empty()),
                 _ => false,
             }
-        })
+        });
+        missing
     }
 }

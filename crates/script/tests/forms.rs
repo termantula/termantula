@@ -223,8 +223,41 @@ fn required_fields_stop_a_submit_before_its_event() {
     );
     let (field, button) = (by_id(&document, "t"), by_id(&document, "b"));
     scripts.click(button, &mut document);
-    assert_eq!(console(&mut scripts), ["false", "invalid"]);
+    // `checkValidity()` fires `invalid` too, but reports nothing.
+    assert_eq!(console(&mut scripts), ["invalid", "false", "invalid"]);
     assert_eq!(scripts.take_page_requests(), [PageRequest::Invalid(field)]);
+}
+
+#[test]
+fn a_cancelled_invalid_event_is_not_reported() {
+    // As Modernizr tests for form validation: a hidden form whose field
+    // cancels `invalid`, and a click on its button.
+    let (document, mut scripts) = page(
+        "<form><input id=a required><input id=b required><input id=c required><button>Go</button></form>",
+        "for (const id of ['a', 'b', 'c']) {
+             document.getElementById(id).addEventListener('invalid', (event) => {
+                 console.log(id);
+                 if (id !== 'b') event.preventDefault();
+             });
+         }
+         document.querySelector('button').click();
+         document.getElementById('b').value = 'filled';
+         console.log(document.forms[0].reportValidity());
+         document.getElementById('b').value = '';
+         document.getElementById('b').oninvalid = () => false;
+         console.log(document.forms[0].reportValidity());",
+    );
+    // Every invalid field hears it; the first one not cancelled is the one
+    // reported.
+    // A handler that returns false cancels it too.
+    assert_eq!(
+        console(&mut scripts),
+        ["a", "b", "c", "a", "c", "false", "a", "b", "c", "false"]
+    );
+    assert_eq!(
+        scripts.take_page_requests(),
+        [PageRequest::Invalid(by_id(&document, "b"))]
+    );
 }
 
 #[test]

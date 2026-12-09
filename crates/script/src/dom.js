@@ -431,8 +431,9 @@
     // returns false cancels the event.
     // See https://html.spec.whatwg.org/multipage/webappapis.html#event-handler-attributes
     const HANDLER_TYPES = [
-        "abort", "blur", "change", "click", "contextmenu", "dblclick", "error", "focus",
-        "focusin", "focusout", "hashchange", "input", "keydown", "keypress", "keyup", "load",
+        "abort", "blur", "cancel", "change", "click", "close", "contextmenu", "dblclick",
+        "error", "focus", "focusin", "focusout", "hashchange", "input", "invalid", "keydown",
+        "keypress", "keyup", "load",
         "mousedown", "mouseenter", "mouseleave", "mousemove", "mouseout", "mouseover",
         "mouseup", "reset", "resize", "scroll", "select", "submit", "toggle",
     ];

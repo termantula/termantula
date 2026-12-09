@@ -643,11 +643,14 @@ fn install_submission<'js>(
     let s = Arc::clone(shared);
     functions.set(
         "missingRequired",
-        Function::new(ctx.clone(), move |id: u32| -> Option<u32> {
+        Function::new(ctx.clone(), move |id: u32| -> Vec<u32> {
             let document = lock(&s.document);
             node(&document, id)
-                .and_then(|id| document.missing_required(id))
+                .map(|id| document.all_missing_required(id))
+                .unwrap_or_default()
+                .into_iter()
                 .map(index)
+                .collect::<Vec<u32>>()
         })?,
     )?;
 

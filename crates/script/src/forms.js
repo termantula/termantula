@@ -182,8 +182,8 @@
             return method === "post" || method === "dialog" ? method : "get";
         }
         set method(value) { this.setAttribute("method", String(value)); }
-        checkValidity() { return native.missingRequired(idOf(this)) == null; }
-        reportValidity() { return this.checkValidity(); }
+        checkValidity() { return validate(this, false); }
+        reportValidity() { return validate(this, true); }
         // Sends the form at once: no `submit` event, and its controls are
         // not checked.
         submit() { native.submitForm(idOf(this), null); }
@@ -224,6 +224,22 @@
         dispatch(target, trusted(new Event("change", { bubbles: true })));
     };
 
+    // Whether `form`'s controls are all valid. Fires `invalid` at each
+    // that isn't; if `report`, the browser then points out the first whose
+    // event no listener cancelled (pages cancel it to show their own
+    // message, or to test what the browser supports).
+    // See https://html.spec.whatwg.org/multipage/form-control-infrastructure.html#interactively-validate-the-constraints
+    const validate = (form, report) => {
+        const invalid = native.missingRequired(idOf(form));
+        let unhandled = null;
+        for (const id of invalid) {
+            const shown = dispatch(wrap(id), trusted(new Event("invalid", { cancelable: true })));
+            if (shown && unhandled === null) unhandled = id;
+        }
+        if (report && unhandled !== null) native.reportInvalid(unhandled);
+        return invalid.length === 0;
+    };
+
     // The forms whose `submit` listeners are running, which can't be sent
     // again until they have finished.
     const submitting = new Set();
@@ -237,14 +253,7 @@
         if (submitting.has(id)) return;
         const novalidate = form.hasAttribute("novalidate")
             || (submitter !== null && submitter.hasAttribute("formnovalidate"));
-        if (!novalidate) {
-            const invalid = native.missingRequired(id);
-            if (invalid != null) {
-                dispatch(wrap(invalid), trusted(new Event("invalid", { cancelable: true })));
-                native.reportInvalid(invalid);
-                return;
-            }
-        }
+        if (!novalidate && !validate(form, true)) return;
         submitting.add(id);
         let go_on;
         try {
