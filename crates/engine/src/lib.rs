@@ -228,9 +228,15 @@ impl Page {
         };
         let changed = style::media_state(&self.sheets, &viewport)
             != style::media_state(&self.sheets, &self.viewport);
+        let resized = viewport != self.viewport;
         self.viewport = viewport;
         if changed {
             self.styles = style::compute_styles(&self.document, &self.sheets, &viewport);
+        }
+        // The page's scripts hear of it too, and may change the page.
+        if resized && let Some(engine) = &mut self.scripts {
+            engine.resize(viewport, &mut self.document);
+            self.after_scripts();
         }
     }
 
@@ -309,7 +315,7 @@ impl Page {
         let mut warnings = Vec::new();
         // Parse the page, running its scripts as the parser reaches them.
         let (document, scripts) = if viewport.scripting {
-            parsing::parse_running_scripts(html, &url, cookies, &fetch, &mut warnings)
+            parsing::parse_running_scripts(html, &url, viewport, cookies, &fetch, &mut warnings)
         } else {
             (Document::parse_with_scripting(html, false), None)
         };
@@ -1594,6 +1600,23 @@ mod tests {
                 "load"
             ]
         );
+    }
+
+    #[test]
+    fn scripts_hear_the_viewport_change() {
+        let mut page = Page::from_html(
+            "<p id=p></p><script>\
+               const show = () => document.getElementById('p').textContent =\
+                 innerWidth + (matchMedia('(min-width: 600px)').matches ? ' wide' : ' narrow');\
+               show();\
+               addEventListener('resize', show);\
+             </script>",
+            url("https://example.com/"),
+            scripted(),
+        );
+        assert_eq!(lines(&page, 80), ["640 wide"]);
+        page.resize(viewport_for_cells(40, 24));
+        assert_eq!(lines(&page, 40), ["320 narrow"]);
     }
 
     #[test]

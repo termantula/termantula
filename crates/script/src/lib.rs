@@ -12,6 +12,7 @@
 mod dom;
 mod fetch;
 mod location;
+mod view;
 
 pub use dom::PageRequest;
 pub use fetch::FetchRequest;
@@ -140,6 +141,9 @@ enum Work<'a> {
     Loaded,
     /// A simple event, of this type, at the node with this id.
     Fire(u32, &'a str),
+    /// The viewport has changed size: `change` at media query lists, then
+    /// `resize`.
+    Resized,
     /// The listeners for a click on the node with this id.
     Click(u32),
     /// `input` and then `change`, at the node with this id.
@@ -284,6 +288,8 @@ impl Scripts {
                 addresses.call::<_, ()>((internals.clone(),))?;
                 let requests: Function = ctx.eval(fetch::FETCH_JS)?;
                 requests.call::<_, ()>((internals.clone(),))?;
+                let viewport: Function = ctx.eval(view::VIEW_JS)?;
+                viewport.call::<_, ()>((internals.clone(),))?;
                 match ctx.store_userdata(internals) {
                     Ok(_) => Ok(()),
                     Err(_) => Err(rquickjs::Error::Unknown),
@@ -354,6 +360,22 @@ impl Scripts {
     /// `readystatechange`).
     pub fn loaded(&mut self, document: &mut Document) -> Result<(), ScriptError> {
         self.lend(document, Work::Loaded, TIME_LIMIT).map(|_| ())
+    }
+
+    /// Tells the scripts the size of their viewport, and what media
+    /// queries ask about it, for `matchMedia` and `innerWidth`; the
+    /// default is an 80×24 terminal's. To change it later, use
+    /// [`Scripts::resize`].
+    pub fn set_viewport(&mut self, viewport: style::Viewport) {
+        *lock(&self.shared.viewport) = viewport;
+    }
+
+    /// Tells the scripts their viewport has changed to `viewport`: media
+    /// query lists whose answer changed hear `change`, then the window
+    /// hears `resize`. Their listeners may run for at most 100 ms.
+    pub fn resize(&mut self, viewport: style::Viewport, document: &mut Document) {
+        self.set_viewport(viewport);
+        let _ = self.lend(document, Work::Resized, EVENT_TIME_LIMIT);
     }
 
     /// Fires a simple event of type `kind` (one that doesn't bubble and
@@ -540,6 +562,7 @@ impl Scripts {
                     ctx.eval_with_options::<(), _>(source, options)
                         .map(|()| true)
                 }
+                Work::Resized => internal::<Value>(&ctx, "resized", ()).map(|_| true),
                 Work::Parsed => internal::<Value>(&ctx, "parsed", ()).map(|_| true),
                 Work::Loaded => internal::<Value>(&ctx, "loaded", ()).map(|_| true),
                 Work::Fire(id, kind) => internal::<Value>(&ctx, "fire", (id, kind)).map(|_| true),

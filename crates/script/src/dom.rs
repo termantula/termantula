@@ -36,6 +36,8 @@ pub(crate) struct Shared {
     pub(crate) cookies: Mutex<Option<net::Cookies>>,
     /// The `<script>` element running, for `document.currentScript`.
     pub(crate) current_script: Mutex<Option<NodeId>>,
+    /// The viewport, for `matchMedia` and `innerWidth`.
+    pub(crate) viewport: Mutex<style::Viewport>,
 }
 
 /// Where the page is: what its scripts' requests come from, and what
@@ -484,7 +486,8 @@ fn install_forms<'js>(
 
     install_submission(ctx, functions, shared)?;
     crate::fetch::install(ctx, functions, shared)?;
-    crate::location::install(ctx, functions, shared)
+    crate::location::install(ctx, functions, shared)?;
+    crate::view::install(ctx, functions, shared)
 }
 
 /// Adds the functions for sending and resetting forms to `functions`.

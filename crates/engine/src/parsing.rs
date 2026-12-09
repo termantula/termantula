@@ -22,11 +22,12 @@ type Fetched = Result<String, String>;
 ///
 /// The engine is returned, to tell the page when it has loaded, unless it
 /// couldn't be started. Scripts that couldn't be fetched, and an engine
-/// that couldn't be started, are in `warnings`. `cookies` are for
-/// `document.cookie`.
+/// that couldn't be started, are in `warnings`. `viewport` is for
+/// `matchMedia` and `innerWidth`, and `cookies` for `document.cookie`.
 pub(crate) fn parse_running_scripts<F>(
     html: &str,
     page: &Url,
+    viewport: style::Viewport,
     cookies: Option<net::Cookies>,
     fetch: &F,
     warnings: &mut Vec<String>,
@@ -42,6 +43,7 @@ where
             return (parser.finish(), None);
         }
     };
+    engine.set_viewport(viewport);
     if let Some(cookies) = cookies {
         engine.set_cookies(cookies);
     }
