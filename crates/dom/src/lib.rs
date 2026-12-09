@@ -11,6 +11,7 @@ mod form;
 mod html;
 mod parser;
 mod sink;
+mod xml;
 
 pub use edit::InsertError;
 pub use form::{ButtonKind, Control, FormEntry, SelectOption};

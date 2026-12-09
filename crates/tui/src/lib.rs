@@ -12,6 +12,7 @@ mod menu;
 mod palette;
 mod prompt;
 mod search;
+mod svg;
 mod tab;
 
 pub use colors::Background;

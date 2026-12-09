@@ -27,7 +27,7 @@ use style::{
 };
 
 use crate::flow::{CELL_WIDTH, LINE_HEIGHT};
-use crate::images::{ImageBox, Images, image_size};
+use crate::images::{ImageBox, Images, image_size, svg_size, svg_source};
 
 mod controls;
 
@@ -448,9 +448,16 @@ impl Builder<'_> {
             return Start::Done(Vec::new());
         }
         if !element.is_html() {
-            // SVG drawings are skipped. MathML is shown as its text.
+            // An SVG drawing is an image, drawn from its markup. (With
+            // images not shown, it is left out: it has no `alt` text.)
+            // MathML is shown as its text.
             if name == "svg" {
-                return Start::Done(Vec::new());
+                if !self.images.shown {
+                    return Start::Done(Vec::new());
+                }
+                let src = svg_source(self.document, id, style.color);
+                let natural = svg_size(element);
+                return Start::Done(self.replaced_boxes(id, Some(src), None, Some(natural), style));
             }
             let inline = self.new_box(BoxKind::Inline, Some(id), style);
             return Start::Fill {
@@ -541,21 +548,36 @@ impl Builder<'_> {
     /// The box for image `element`, with style `style`: the image, if
     /// images are shown and its size is known, and otherwise its `alt`
     /// text, if it has any.
-    fn image_boxes(
-        &mut self,
-        id: NodeId,
-        element: &Element,
-        mut style: ComputedStyle,
-    ) -> Vec<BoxId> {
+    fn image_boxes(&mut self, id: NodeId, element: &Element, style: ComputedStyle) -> Vec<BoxId> {
         let src = element
             .attribute("src")
             .map(str::trim)
-            .filter(|src| !src.is_empty());
+            .filter(|src| !src.is_empty())
+            .map(str::to_string);
+        let alt = element
+            .attribute("alt")
+            .filter(|alt| !alt.is_empty())
+            .map(str::to_string);
+        self.replaced_boxes(id, src, alt, None, style)
+    }
+
+    /// The boxes for element `id`, an image from `src`: the image, or
+    /// until it has loaded (or if images aren't shown), its `alt` text.
+    /// `natural` is the size it asks for before it has loaded, if it
+    /// says.
+    fn replaced_boxes(
+        &mut self,
+        id: NodeId,
+        src: Option<String>,
+        alt: Option<String>,
+        natural: Option<(f32, f32)>,
+        mut style: ComputedStyle,
+    ) -> Vec<BoxId> {
         let image = src
-            .filter(|src| self.images.shown && !self.images.failed.contains(*src))
+            .filter(|src| self.images.shown && !self.images.failed.contains(src))
             .map(|src| ImageBox {
-                src: src.to_string(),
-                size: image_size(&style, self.images.sizes.get(src).copied()),
+                size: image_size(&style, self.images.sizes.get(&src).copied().or(natural)),
+                src,
             });
         let floats = style.float != Float::None;
         if let Some(image) = image.clone()
@@ -588,7 +610,6 @@ impl Builder<'_> {
         }
 
         // Its `alt` text: until it has loaded, or if images aren't shown.
-        let alt = element.attribute("alt").filter(|alt| !alt.is_empty());
         if alt.is_none() && image.is_none() {
             return Vec::new();
         }
@@ -599,7 +620,7 @@ impl Builder<'_> {
         };
         let new = self.new_box(kind, Some(id), style.clone());
         if let Some(alt) = alt {
-            let text = self.new_box(BoxKind::Text(alt.to_string()), None, style);
+            let text = self.new_box(BoxKind::Text(alt), None, style);
             self.boxes[new.0].children.push(text);
         }
         self.boxes[new.0].image = image;

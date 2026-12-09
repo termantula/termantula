@@ -279,10 +279,13 @@ pub(crate) fn run(job: Job, client: &Client) -> Done {
     }
 }
 
-/// Decodes an image in any format we know (PNG, JPEG, GIF, WebP, BMP or
-/// ICO), into the image (scaled down if it is large) and its natural width
-/// and height in pixels. An animated image is its first frame.
+/// Decodes an image in any format we know (PNG, JPEG, GIF, WebP, BMP, ICO
+/// or SVG), into the image (scaled down if it is large) and its natural
+/// width and height in pixels. An animated image is its first frame.
 pub(crate) fn decode(bytes: &[u8]) -> Result<(DynamicImage, u32, u32), String> {
+    if crate::svg::looks_like_svg(bytes) {
+        return crate::svg::render(bytes, MAX_KEPT_SIDE);
+    }
     let mut reader = ImageReader::new(Cursor::new(bytes))
         .with_guessed_format()
         .map_err(|error| error.to_string())?;
@@ -507,7 +510,7 @@ mod tests {
 
     #[test]
     fn what_is_not_an_image_is_an_error() {
-        assert!(decode(b"<svg></svg>").is_err());
+        assert!(decode(b"<html>Not found</html>").is_err());
         assert!(decode(b"").is_err());
         // A PNG cut short.
         assert!(decode(&png(10, 10)[..40]).is_err());
@@ -534,6 +537,25 @@ mod tests {
                 "",
                 "After"
             ]
+        );
+    }
+
+    #[test]
+    fn svg_images_and_inline_svgs_are_drawn() {
+        let folder = folder("svg");
+        let red = "<svg xmlns='http://www.w3.org/2000/svg' width='32' height='32'>\
+                   <rect width='32' height='32' fill='red'/></svg>";
+        std::fs::write(folder.join("red.svg"), red).expect("write image");
+        let mut viewer = viewer(
+            &folder,
+            "<p>A<p><img src=red.svg><p>B<p>\
+             <svg viewBox='0 0 8 8' width=32 height=32><rect width=8 height=8 fill=red /></svg>",
+        );
+        settle(&mut viewer);
+        // 32 pixels square is 4 columns by 2 rows.
+        assert_eq!(
+            &screen(&viewer)[..9],
+            ["A", "", "####", "####", "", "B", "", "####", "####"]
         );
     }
 

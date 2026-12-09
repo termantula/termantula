@@ -124,7 +124,7 @@ how to add a page with `scripts/save-page.py`.
 | `crates/layout` | turning the tree into positioned boxes and text     |
 | `crates/paint`  | turning the layout into a display list of cells     |
 | `crates/engine` | loading a page with its stylesheets, ready to show  |
-| `crates/tui`    | the terminal user interface (`ratatui`)             |
+| `crates/tui`    | the terminal user interface (`ratatui`) and images  |
 | `tests/pages`   | HTML test pages and their snapshots                 |
 
 Each crate is published to crates.io as `termantula-<name>`

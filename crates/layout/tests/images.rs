@@ -1,4 +1,5 @@
-//! Tests for images (`<img>`): their boxes, when images are shown.
+//! Tests for images (`<img>` and inline `<svg>`): their boxes, when images
+//! are shown.
 
 mod common;
 
@@ -93,4 +94,78 @@ fn an_image_too_small_to_draw_is_left_out() {
     let html = "<p style='margin: 0'>A<img src=pixel.gif width=1 height=1 alt=''>B</p>";
     let (_, layout) = lay_out_with_images(html, 320.0, &shown(&[]));
     assert_eq!(screen_of(&layout), ["AB"]);
+}
+
+/// The `src` of each image in `layout`, in order.
+fn image_sources(layout: &termantula_layout::PageLayout) -> Vec<String> {
+    let mut sources = Vec::new();
+    let mut stack: Vec<termantula_layout::BoxId> = layout.tree.root().into_iter().collect();
+    while let Some(id) = stack.pop() {
+        let layout_box = layout.tree.get(id);
+        if let Some(image) = &layout_box.image {
+            sources.push(image.src.clone());
+        }
+        stack.extend(layout_box.children.iter().rev());
+    }
+    sources
+}
+
+#[test]
+fn an_inline_svg_is_an_image_of_its_markup() {
+    let html = "<p style='margin: 0; color: #f00'>An \
+                <svg id=s viewBox='0 0 24 24' width=16><use href='#dot'/></svg> icon</p>\
+                <svg style='display: none'><symbol id=dot><circle r=1 /></symbol></svg>";
+    let (document, layout) = lay_out_with_images(html, 320.0, &shown(&[]));
+    // As wide as it says, as tall as its `viewBox` makes it: in the line.
+    let icon = rect_in(&document, &layout, "s");
+    assert_eq!(
+        (icon.x, icon.y, icon.width, icon.height),
+        (24.0, 0.0, 16.0, 16.0)
+    );
+    assert_eq!(screen_of(&layout), ["An    icon"]);
+    // Drawn in the text's colour, with the symbol it uses.
+    let svg = "<svg xmlns=\"http://www.w3.org/2000/svg\" color=\"rgba(255,0,0,1)\" id=\"s\" \
+               viewBox=\"0 0 24 24\" width=\"16\"><use href=\"#dot\"/><defs>\
+               <symbol id=\"dot\"><circle r=\"1\"/></symbol></defs></svg>";
+    let sources = image_sources(&layout);
+    assert_eq!(sources.len(), 1);
+    let encoded = sources[0]
+        .strip_prefix("data:image/svg+xml,")
+        .expect("a data: URL");
+    // What a URL can't hold, or would read as its end, is escaped.
+    assert!(!encoded.contains(['<', '>', '"', '#']), "{encoded}");
+    let decoded = url_decoded(encoded);
+    assert_eq!(decoded, svg);
+}
+
+#[test]
+fn without_images_an_inline_svg_is_left_out() {
+    let html = "<p style='margin: 0'>An <svg viewBox='0 0 24 24' width=16></svg> icon</p>";
+    assert_eq!(screen(html, 320.0), ["An icon"]);
+}
+
+#[test]
+fn an_inline_svg_without_a_size_is_300_by_150() {
+    let html = "<svg id=s></svg>";
+    let (document, layout) = lay_out_with_images(html, 640.0, &shown(&[]));
+    let svg = rect_in(&document, &layout, "s");
+    assert_eq!((svg.width, svg.height), (300.0, 150.0));
+}
+
+/// `text` with each `%XX` turned back into its byte.
+fn url_decoded(text: &str) -> String {
+    let bytes = text.as_bytes();
+    let mut out = Vec::new();
+    let mut i = 0;
+    while i < bytes.len() {
+        if bytes[i] == b'%' {
+            let hex = std::str::from_utf8(&bytes[i + 1..i + 3]).expect("hex");
+            out.push(u8::from_str_radix(hex, 16).expect("hex"));
+            i += 3;
+        } else {
+            out.push(bytes[i]);
+            i += 1;
+        }
+    }
+    String::from_utf8(out).expect("UTF-8")
 }

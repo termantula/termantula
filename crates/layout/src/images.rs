@@ -1,10 +1,11 @@
-//! Images (`<img>`), as layout sees them: boxes of a size, with the
+//! Images (`<img>`, and inline `<svg>`), as layout sees them: boxes of a size, with the
 //! address of what to draw in them. Fetching and decoding them, and
 //! drawing them, are for whoever shows the page.
 
 use std::collections::{HashMap, HashSet};
 
-use style::{ComputedStyle, LengthPercentageAuto};
+use dom::{Attribute, Document, Element, NodeId};
+use style::{ComputedStyle, LengthPercentageAuto, Rgba};
 
 use crate::flow::{CELL_WIDTH, LINE_HEIGHT};
 
@@ -87,4 +88,111 @@ pub(crate) fn image_size(style: &ComputedStyle, natural: Option<(f32, f32)>) -> 
     };
     let (width, height) = size;
     (width.is_finite() && height.is_finite() && width >= 0.0 && height >= 0.0).then_some(size)
+}
+
+/// An inline `<svg>` element `id`, as the address of an SVG image: a
+/// `data:` URL of its markup. Its `color` is set to `color`, for what it
+/// draws in `currentColor`, and the symbols its `<use>` elements show from
+/// elsewhere in the page are copied into it.
+pub(crate) fn svg_source(document: &Document, id: NodeId, color: Option<Rgba>) -> String {
+    let attributes: Vec<Attribute> = color
+        .map(|color| Attribute {
+            name: "color".to_string(),
+            value: format!(
+                "rgba({},{},{},{})",
+                color.red,
+                color.green,
+                color.blue,
+                f32::from(color.alpha) / 255.0
+            ),
+        })
+        .into_iter()
+        .collect();
+    let xml = document.outer_xml(id, &attributes, &used_from_outside(document, id));
+    let mut url = String::from("data:image/svg+xml,");
+    for byte in xml.bytes() {
+        if byte.is_ascii_alphanumeric() || b" -._~!$'()*+,;=:@/?".contains(&byte) {
+            url.push(char::from(byte));
+        } else {
+            url.push_str(&format!("%{byte:02X}"));
+        }
+    }
+    url
+}
+
+/// The elements outside element `id` that `<use href="#…">` elements in it
+/// refer to, such as the `<symbol>`s of an icon sprite.
+fn used_from_outside(document: &Document, id: NodeId) -> Vec<NodeId> {
+    let inside = |mut node: NodeId| loop {
+        if node == id {
+            return true;
+        }
+        match document.node(node).parent() {
+            Some(parent) => node = parent,
+            None => return false,
+        }
+    };
+    let mut used = Vec::new();
+    let mut stack = vec![id];
+    while let Some(node) = stack.pop() {
+        if let Some(element) = document.node(node).as_element()
+            && element.name() == "use"
+            && let Some(target) = element
+                .attribute("href")
+                .and_then(|href| href.strip_prefix('#'))
+                .and_then(|target| document.element_by_id(target))
+            && !inside(target)
+            && !used.contains(&target)
+        {
+            used.push(target);
+        }
+        stack.extend(document.node(node).children());
+    }
+    used
+}
+
+/// The size an inline `<svg>` asks for, in CSS pixels: from its `width`
+/// and `height` attributes, or its `viewBox`. With neither, the default
+/// size of a replaced element, 300 by 150.
+///
+/// A browser makes an `<svg>` with a `viewBox` and no size as wide as its
+/// container; here it is the size of its `viewBox`, as most are icons.
+/// See https://svgwg.org/svg2-draft/geometry.html#Sizing
+pub(crate) fn svg_size(element: &Element) -> (f32, f32) {
+    let length = |name: &str| {
+        let value = element.attribute(name)?.trim();
+        let number = value.strip_suffix("px").unwrap_or(value).trim();
+        number
+            .parse::<f32>()
+            .ok()
+            .filter(|n| n.is_finite() && *n >= 0.0)
+    };
+    let view_box = element.attribute("viewBox").and_then(|value| {
+        let numbers: Vec<f32> = value
+            .split(|c: char| c.is_ascii_whitespace() || c == ',')
+            .filter(|part| !part.is_empty())
+            .map(|part| part.parse::<f32>().ok())
+            .collect::<Option<_>>()?;
+        match numbers[..] {
+            [_, _, width, height]
+                if width > 0.0 && height > 0.0 && width.is_finite() && height.is_finite() =>
+            {
+                Some((width, height))
+            }
+            _ => None,
+        }
+    });
+    match (length("width"), length("height"), view_box) {
+        (Some(width), Some(height), _) => (width, height),
+        (Some(width), None, Some((view_width, view_height))) => {
+            (width, width * view_height / view_width)
+        }
+        (None, Some(height), Some((view_width, view_height))) => {
+            (height * view_width / view_height, height)
+        }
+        (Some(width), None, None) => (width, 150.0),
+        (None, Some(height), None) => (300.0, height),
+        (None, None, Some(view_box)) => view_box,
+        (None, None, None) => (300.0, 150.0),
+    }
 }

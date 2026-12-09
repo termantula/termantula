@@ -20,6 +20,9 @@ image = { version = "0.25.10", default-features = false, features = ["png", "jpe
 # Drawing images with the terminal's graphics protocol (Kitty, Sixel,
 # iTerm2) or half blocks. Without `chafa-dyn`, which needs a system library.
 ratatui-image = { version = "12.0.0", default-features = false, features = ["crossterm"] }
+# Drawing SVG images. Without fonts (`text`), which would mean reading every
+# font on the system, and without images inside SVGs (`raster-images`).
+resvg = { version = "0.51.0", default-features = false }
 unicode-width = "0.2.3"
 url = "2.5.9"
 [lints]
