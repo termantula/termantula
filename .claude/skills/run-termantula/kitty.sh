@@ -3,7 +3,7 @@
 # (Xvfb), for checking what only a real terminal shows, such as images.
 # Run from the repository root. See SKILL.md for the commands.
 set -u
-BIN=./target/debug/termantula
+BIN=${TERMANTULA_BIN:-./target/debug/termantula}
 SOCKET=${TMPDIR:-/tmp}/termantula-kitty.sock
 DISPLAY_NUMBER=:99
 export DISPLAY=$DISPLAY_NUMBER

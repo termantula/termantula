@@ -90,6 +90,10 @@ $K stop
 | `shot <out.png>` | A screenshot of the window: what kitty actually drew, images included. |
 | `stop` | Closes kitty and the display. |
 
+It runs the debug build; to time or compare a release build, build it
+(`cargo build --release`) and set `TERMANTULA_BIN=./target/release/termantula`
+before `start`.
+
 Use it for what text can't check: images, colours and how a page looks.
 Positions and text are better checked with `--dump` and the tests, which
 are exact and fast. kitty here is Ubuntu's (0.32), older than current
