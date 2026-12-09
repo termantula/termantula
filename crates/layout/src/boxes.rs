@@ -405,9 +405,61 @@ impl Builder<'_> {
                 if is_list {
                     self.lists.pop();
                 }
-                vec![new]
+                self.set_apart_if_hidden(new, id)
             }
         }
+    }
+
+    /// Box `new`, for element `id`, with a space before or after it if it
+    /// is visually hidden text that we show (see
+    /// `ComputedStyle::visually_hidden`) and runs into a word there. Screen
+    /// readers read it as words of its own, but pages often put no space
+    /// between it and the word beside it (BBC's "By" before a byline's
+    /// name), as browsers don't show it.
+    fn set_apart_if_hidden(&mut self, new: BoxId, id: NodeId) -> Vec<BoxId> {
+        let style = &self.boxes[new.0].style;
+        if !(self.boxes[new.0].kind == BoxKind::Inline
+            && style.visually_hidden
+            && matches!(style.white_space, WhiteSpace::Normal | WhiteSpace::Nowrap))
+        {
+            return vec![new];
+        }
+        let style = style.clone();
+        let document = self.document;
+        let text = document.text_content(id);
+        let word = |c: Option<char>| c.is_some_and(char::is_alphanumeric);
+        // The text just before and after the element, beside it in its
+        // parent.
+        let siblings = document
+            .node(id)
+            .parent()
+            .map_or(&[][..], |parent| document.node(parent).children());
+        let at = siblings
+            .iter()
+            .position(|&sibling| sibling == id)
+            .unwrap_or(0);
+        let before = siblings[..at]
+            .iter()
+            .rev()
+            .map(|&sibling| document.text_content(sibling))
+            .find(|text| !text.is_empty())
+            .and_then(|text| text.chars().last());
+        let after = siblings
+            .get(at + 1..)
+            .unwrap_or(&[])
+            .iter()
+            .map(|&sibling| document.text_content(sibling))
+            .find(|text| !text.is_empty())
+            .and_then(|text| text.chars().next());
+        let mut boxes = Vec::new();
+        if word(before) && word(text.chars().next()) {
+            boxes.push(self.new_box(BoxKind::Text(" ".to_string()), None, style.clone()));
+        }
+        boxes.push(new);
+        if word(text.chars().last()) && word(after) {
+            boxes.push(self.new_box(BoxKind::Text(" ".to_string()), None, style));
+        }
+        boxes
     }
 
     /// Makes the box for an element, if it has one, but not its children.

@@ -898,3 +898,20 @@ fn a_link_number_stays_out_of_an_icon_in_a_flex_link() {
         [(0.0, "[1]".to_string()), (0.0, "     More".to_string())]
     );
 }
+
+#[test]
+fn hidden_text_shown_is_set_apart_from_the_words_beside_it() {
+    // BBC's byline: "By" is for screen readers, which read the two
+    // elements as two words.
+    let html = "<style>.sr { position: absolute; width: 1px; height: 1px; overflow: hidden; \
+                clip-path: inset(50%) }</style>\
+                <p><span class=sr>By</span><span>Vicky Wong</span></p>\
+                <p>One <span class=sr>two</span> three</p>";
+    assert_eq!(
+        lines(html),
+        [
+            (16.0, "By Vicky Wong".to_string()),
+            (48.0, "One two three".to_string())
+        ]
+    );
+}
