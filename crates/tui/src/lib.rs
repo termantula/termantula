@@ -179,8 +179,8 @@ fn event_loop(
     workers: &images::Workers,
     events: &mpsc::Receiver<AppEvent>,
 ) -> io::Result<()> {
-    save_cookies(loader.client(), &mut browser);
-    // What the first page's scripts asked for as it loaded.
+    // What the first page's scripts asked for as it loaded (and the
+    // cookies it set).
     start_asked(terminal, &mut browser, loader)?;
     loop {
         browser.update_images();
@@ -206,6 +206,7 @@ fn event_loop(
         if let Some(event) = event
             && let Flow::Quit = handle(event, terminal, &mut browser, loader)?
         {
+            save_cookies(loader.client(), &mut browser);
             return Ok(());
         }
         // Timers that are due run whatever woke the loop, so a busy stream
@@ -216,6 +217,7 @@ fn event_loop(
         // which often come together), before drawing again.
         while let Ok(event) = events.try_recv() {
             if let Flow::Quit = handle(event, terminal, &mut browser, loader)? {
+                save_cookies(loader.client(), &mut browser);
                 return Ok(());
             }
         }
@@ -248,16 +250,12 @@ fn handle(
             Event::Resize(width, height) => browser.resize(width, height),
             _ => {}
         },
-        AppEvent::Loaded(ticket, loaded) => {
-            match loaded {
-                Loaded::Page(page) => browser.finished(ticket, Ok(*page)),
-                Loaded::Failed(error) => browser.finished(ticket, Err(error_message(&error))),
-                Loaded::Answer(answer) => browser.fetched(ticket, answer.map(|answer| *answer)),
-                Loaded::Cancelled => {}
-            }
-            // Even a failed or cancelled load can have set cookies.
-            save_cookies(loader.client(), browser);
-        }
+        AppEvent::Loaded(ticket, loaded) => match loaded {
+            Loaded::Page(page) => browser.finished(ticket, Ok(*page)),
+            Loaded::Failed(error) => browser.finished(ticket, Err(error_message(&error))),
+            Loaded::Answer(answer) => browser.fetched(ticket, answer.map(|answer| *answer)),
+            Loaded::Cancelled => {}
+        },
         AppEvent::Image(done) => browser.image_done(done),
     }
     start_asked(terminal, browser, loader)?;
@@ -265,7 +263,8 @@ fn handle(
 }
 
 /// Starts the loads pages have asked for themselves, such as forms their
-/// scripts sent.
+/// scripts sent, and saves the cookies if servers or scripts changed them
+/// (even a failed or cancelled load can have set some).
 fn start_asked(
     terminal: &ratatui::DefaultTerminal,
     browser: &mut Browser,
@@ -281,6 +280,7 @@ fn start_asked(
     for (ticket, fetch) in browser.take_fetches() {
         loader.fetch(ticket, fetch.request);
     }
+    save_cookies(loader.client(), browser);
     Ok(())
 }
 

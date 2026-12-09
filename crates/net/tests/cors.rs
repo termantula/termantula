@@ -372,3 +372,44 @@ fn pages_cannot_read_files_or_use_forbidden_methods() {
     request.headers = vec![("X-Bad".to_string(), "line\nbreak".to_string())];
     blocked(client.send(&request));
 }
+
+#[test]
+fn scripts_see_and_set_cookies_but_not_http_only_ones() {
+    let (base, log) = serve(|request| match request.path.as_str() {
+        "/login" => response(
+            200,
+            "Set-Cookie: session=secret; Path=/; HttpOnly\r\nSet-Cookie: theme=dark; Path=/\r\n",
+            "",
+        ),
+        _ => response(200, "", ""),
+    });
+    let client = Client::new().expect("client");
+    let page = format!("{base}/page");
+    client
+        .send(&get(&page, &format!("{base}/login")))
+        .expect("login");
+
+    let cookies = client.cookies();
+    let url = Url::parse(&page).expect("URL");
+    assert_eq!(cookies.for_script(&url), "theme=dark");
+    cookies.set_from_script(&url, "lang=en; Path=/");
+    // Its default path is `/`, as `/page` is in it, so this replaces it.
+    cookies.set_from_script(&url, "theme=light");
+    // Neither may touch the server's own cookie.
+    cookies.set_from_script(&url, "session=stolen; Path=/");
+    cookies.set_from_script(&url, "sneaky=1; HttpOnly");
+    // A cookie for another site is refused.
+    cookies.set_from_script(&url, "other=1; Domain=example.com");
+    assert_eq!(cookies.for_script(&url), "lang=en; theme=light");
+    // An expiry date in the past removes one.
+    cookies.set_from_script(&url, "lang=; Path=/; Max-Age=0");
+
+    client
+        .send(&get(&page, &format!("{base}/next")))
+        .expect("next");
+    let sent = requests(&log);
+    assert_eq!(
+        sent[1].header("cookie"),
+        Some("session=secret; theme=light")
+    );
+}

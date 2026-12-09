@@ -14,7 +14,7 @@ use std::time::Duration;
 
 use url::Url;
 
-pub use cookies::{Initiator, data_folder, default_cookie_file, write_privately};
+pub use cookies::{Cookies, Initiator, data_folder, default_cookie_file, write_privately};
 pub use request::{
     Credentials, MAX_RESPONSE_BYTES, Mode, Redirect, Request, Response, ResponseType,
     forbidden_header, origin_of,
@@ -267,6 +267,12 @@ impl Client {
                 safe_method: false,
             },
         )
+    }
+
+    /// A handle on the client's cookies, for a page's scripts
+    /// (`document.cookie`).
+    pub fn cookies(&self) -> Cookies {
+        Cookies(Arc::clone(&self.cookies))
     }
 
     /// Saves the cookies that last beyond this run to the client's cookie

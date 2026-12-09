@@ -169,3 +169,35 @@ fn moving_within_the_page_fires_hashchange() {
     scripts.hash_changed(&url, &mut document);
     assert_eq!(console(&mut scripts), Vec::<String>::new());
 }
+
+#[test]
+fn document_cookie_reads_and_sets_the_browsers_cookies() {
+    let client = net::Client::new().expect("client");
+    let url = Url::parse("https://example.com/dir/page?q=1#top").expect("URL");
+    client.cookies().set_from_script(&url, "theme=dark; Path=/");
+
+    let mut document = Document::parse_with_scripting("<p>Page</p>", true);
+    let mut scripts = Scripts::new().expect("engine");
+    scripts.set_url(&url, &url);
+    scripts.set_cookies(client.cookies());
+    let _ = scripts.run(
+        "console.log(document.cookie);
+         document.cookie = 'lang=en; Path=/';
+         document.cookie = 'theme=light; Path=/';
+         console.log(document.cookie);",
+        "test.js",
+        &mut document,
+    );
+    assert_eq!(
+        console(&mut scripts),
+        ["theme=dark", "lang=en; theme=light"]
+    );
+    // The browser has them too, for the next request.
+    assert_eq!(client.cookies().for_script(&url), "lang=en; theme=light");
+}
+
+#[test]
+fn without_the_browsers_cookies_document_cookie_is_empty() {
+    let output = run("document.cookie = 'a=1'; console.log(JSON.stringify(document.cookie));");
+    assert_eq!(output, ["\"\""]);
+}

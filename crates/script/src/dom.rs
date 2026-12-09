@@ -32,6 +32,8 @@ pub(crate) struct Shared {
     pub(crate) fetches: Mutex<Vec<crate::FetchRequest>>,
     /// The number the next request gets.
     pub(crate) next_fetch: AtomicU64,
+    /// The browser's cookies, for `document.cookie`, if it has given them.
+    pub(crate) cookies: Mutex<Option<net::Cookies>>,
 }
 
 /// Where the page is: what its scripts' requests come from, and what

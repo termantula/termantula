@@ -1,5 +1,5 @@
 // Addresses: URL, URLSearchParams, and `location`, which also takes the
-// page somewhere else. Parsing follows the URL standard, in the browser
+// page somewhere else; and `document.cookie`. Parsing follows the URL standard, in the browser
 // (`native.parseUrl`); going somewhere is the browser's to do, so setting
 // `location.href` asks it to (`native.navigate`), once the script is done.
 // See https://url.spec.whatwg.org/#api and
@@ -219,6 +219,14 @@
         });
     }
     Object.defineProperty(Document.prototype, "referrer", { configurable: true, get: () => "" });
+    // The page's cookies, but those only its server may see (`HttpOnly`);
+    // setting it sets one, as a `Set-Cookie` header would.
+    // See https://html.spec.whatwg.org/multipage/dom.html#dom-document-cookie
+    Object.defineProperty(Document.prototype, "cookie", {
+        configurable: true,
+        get() { return native.cookie(); },
+        set(value) { native.setCookie(String(value)); },
+    });
 
     // See https://html.spec.whatwg.org/multipage/nav-history-apis.html#hashchangeevent
     class HashChangeEvent extends Event {

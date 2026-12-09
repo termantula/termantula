@@ -192,7 +192,8 @@ fn finish_loading(client: &Client, fetched: Fetched, viewport: Viewport, js: &Js
         scripting: js.allows(&page_url),
         ..viewport
     };
-    let mut page = Page::new(&document.body, document.url, viewport, |url| {
+    let cookies = Some(client.cookies());
+    let mut page = Page::new(&document.body, document.url, viewport, cookies, |url| {
         client
             .fetch_resource(url, &page_url)
             .map(|stylesheet| stylesheet.body)
@@ -208,7 +209,7 @@ impl Page {
     /// attributes are used: `<link rel=stylesheet>` files are not fetched.
     /// Its scripts run if `viewport.scripting` says so.
     pub fn from_html(html: &str, url: Url, viewport: Viewport) -> Page {
-        Page::new(html, url, viewport, |_| {
+        Page::new(html, url, viewport, None, |_| {
             Err("linked stylesheets are not loaded here".to_string())
         })
     }
@@ -294,11 +295,13 @@ impl Page {
 
     /// Parses `html` and styles it, using `fetch` to get the text of each
     /// linked stylesheet from its URL, and runs its scripts if
-    /// `viewport.scripting` says so.
+    /// `viewport.scripting` says so, with `cookies` for `document.cookie`
+    /// (without them it is empty).
     fn new(
         html: &str,
         url: Url,
         viewport: Viewport,
+        cookies: Option<net::Cookies>,
         fetch: impl Fn(&Url) -> Result<String, String> + Sync,
     ) -> Page {
         let document = Document::parse_with_scripting(html, viewport.scripting);
@@ -368,7 +371,7 @@ impl Page {
             id: NEXT_PAGE_ID.fetch_add(1, Ordering::Relaxed),
         };
         if viewport.scripting {
-            page.run_scripts();
+            page.run_scripts(cookies);
         }
         page
     }
@@ -380,7 +383,7 @@ impl Page {
     /// error in one script doesn't stop the next. Then the page is told it
     /// has loaded (`DOMContentLoaded`, then `load`), and the engine is
     /// kept, for the listeners the scripts added.
-    fn run_scripts(&mut self) {
+    fn run_scripts(&mut self, cookies: Option<net::Cookies>) {
         let mut engine = match script::Scripts::new() {
             Ok(engine) => engine,
             Err(error) => {
@@ -390,6 +393,9 @@ impl Page {
         };
         let base = paint::document_base_url(&self.document, &self.url);
         engine.set_url(&self.url, &base);
+        if let Some(cookies) = cookies {
+            engine.set_cookies(cookies);
+        }
         let name = self.url.to_string();
         for source in inline_scripts(&self.document) {
             // An error is on the console already.
@@ -924,7 +930,7 @@ mod tests {
         sheets: &[(&str, &str)],
     ) -> (Page, Vec<String>) {
         let requested = std::sync::Mutex::new(Vec::new());
-        let page = Page::new(html, url(page_url), Viewport::default(), |link| {
+        let page = Page::new(html, url(page_url), Viewport::default(), None, |link| {
             requested
                 .lock()
                 .expect("not poisoned")
@@ -974,6 +980,7 @@ mod tests {
             &html,
             url("https://example.com/"),
             Viewport::default(),
+            None,
             |_| {
                 let now = running.fetch_add(1, Ordering::SeqCst) + 1;
                 most.fetch_max(now, Ordering::SeqCst);
@@ -997,6 +1004,7 @@ mod tests {
             "<link rel=stylesheet href=a.css><link rel=stylesheet href=b.css><ul><p>x</p></ul>",
             url("https://example.com/"),
             Viewport::default(),
+            None,
             |link| {
                 if link.path() == "/a.css" {
                     std::thread::sleep(Duration::from_millis(100));
@@ -1478,6 +1486,61 @@ mod tests {
         let mut page = Page::from_html(html, url(&format!("{base}/page")), scripted());
         page.settle(Duration::from_secs(1), &Client::new().expect("client"));
         assert_eq!(lines(&page, 80), ["/first", "", "/second"]);
+    }
+
+    #[test]
+    fn scripts_share_the_browsers_cookies() {
+        use std::io::{BufRead, BufReader, Write};
+        // A server on this machine: the page sets a cookie, and `/next`
+        // answers with the cookies it was sent.
+        let listener = std::net::TcpListener::bind("127.0.0.1:0").expect("bind");
+        let base = format!("http://{}", listener.local_addr().expect("address"));
+        thread::spawn(move || {
+            for stream in listener.incoming().take(2) {
+                let Ok(mut stream) = stream else { return };
+                let mut reader = BufReader::new(&stream);
+                let mut line = String::new();
+                let _ = reader.read_line(&mut line);
+                let mut cookie = String::new();
+                let mut header = String::new();
+                while reader.read_line(&mut header).unwrap_or(0) > 2 {
+                    if let Some(value) = header.strip_prefix("cookie: ") {
+                        cookie = value.trim().to_string();
+                    }
+                    header.clear();
+                }
+                let (set, body) = if line.starts_with("GET /next") {
+                    ("", cookie)
+                } else {
+                    (
+                        "Set-Cookie: id=7; HttpOnly\r\nSet-Cookie: seen=1\r\n",
+                        "<p id=p>-</p><script>\
+                           const p = document.getElementById('p');\
+                           p.textContent = document.cookie;\
+                           document.cookie = 'lang=en';\
+                           fetch('/next').then((r) => r.text()).then((t) => p.textContent += ' | ' + t);\
+                         </script>"
+                            .to_string(),
+                    )
+                };
+                let _ = write!(
+                    stream,
+                    "HTTP/1.1 200 OK\r\n{set}Content-Length: {}\r\nConnection: close\r\n\r\n{body}",
+                    body.len()
+                );
+            }
+        });
+        let client = Client::new().expect("client");
+        let mut page = load(
+            &client,
+            &format!("{base}/page"),
+            &Initiator::User,
+            Viewport::default(),
+            &JsSettings::new(true),
+        )
+        .expect("page");
+        page.settle(Duration::from_secs(1), &client);
+        assert_eq!(lines(&page, 80), ["seen=1 | id=7; lang=en; seen=1"]);
     }
 
     #[test]

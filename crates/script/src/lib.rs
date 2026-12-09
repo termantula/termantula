@@ -364,6 +364,13 @@ impl Scripts {
         });
     }
 
+    /// Gives the scripts the browser's cookies, for `document.cookie` on
+    /// their page (see [`Scripts::set_url`]). Until then, it is always
+    /// empty, and setting it does nothing.
+    pub fn set_cookies(&mut self, cookies: net::Cookies) {
+        *lock(&self.shared.cookies) = Some(cookies);
+    }
+
     /// Tells the scripts their page has moved within itself, to `url`,
     /// which differs from its address only in its `#fragment`, as when you
     /// follow a link to `#history` or go back to where you were: their

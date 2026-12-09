@@ -5,8 +5,8 @@
 use std::fs;
 use std::io::{self, BufReader, Write};
 use std::path::{Path, PathBuf};
-use std::sync::Mutex;
 use std::sync::atomic::{AtomicBool, Ordering};
+use std::sync::{Arc, Mutex};
 
 use cookie_store::{CookieStore, RawCookie};
 use reqwest::header::HeaderValue;
@@ -91,6 +91,87 @@ impl Jar {
     }
 }
 
+/// A handle on a [`Client`](crate::Client)'s cookies for a page's scripts:
+/// `document.cookie`. Scripts see and set only what pages may: never
+/// `HttpOnly` cookies, which are the server's alone. Cheap to clone; every
+/// clone is the same jar.
+/// See https://html.spec.whatwg.org/multipage/dom.html#dom-document-cookie
+#[derive(Clone)]
+pub struct Cookies(pub(crate) Arc<Jar>);
+
+impl std::fmt::Debug for Cookies {
+    fn fmt(&self, formatter: &mut std::fmt::Formatter<'_>) -> std::fmt::Result {
+        formatter.debug_struct("Cookies").finish_non_exhaustive()
+    }
+}
+
+impl Cookies {
+    /// What `document.cookie` reads on the page at `url`: its cookies but
+    /// the `HttpOnly` ones, as `name=value; name2=value2`, in the order
+    /// they would be sent. Empty if it has none.
+    pub fn for_script(&self, url: &Url) -> String {
+        let store = self.0.lock();
+        let mut cookies: Vec<_> = store
+            .matches(url)
+            .into_iter()
+            .filter(|cookie| !cookie.http_only().unwrap_or(false))
+            .collect();
+        sort_for_sending(&mut cookies);
+        cookies
+            .iter()
+            .map(|cookie| {
+                // A cookie with no name is just its value.
+                if cookie.name().is_empty() {
+                    cookie.value().to_string()
+                } else {
+                    format!("{}={}", cookie.name(), cookie.value())
+                }
+            })
+            .collect::<Vec<_>>()
+            .join("; ")
+    }
+
+    /// What setting `document.cookie` to `text` does on the page at `url`:
+    /// stores the cookie as a `Set-Cookie` header from it would be, unless
+    /// it is `HttpOnly`, or would replace an `HttpOnly` cookie. An expiry
+    /// date in the past removes it.
+    pub fn set_from_script(&self, url: &Url, text: &str) {
+        if !matches!(url.scheme(), "http" | "https")
+            || !allowed_domain(text, url)
+            || !allowed_same_site(text)
+        {
+            return;
+        }
+        let Ok(cookie) = cookie_store::Cookie::parse(text, url) else {
+            return;
+        };
+        if cookie.http_only().unwrap_or(false) {
+            return;
+        }
+        let mut store = self.0.lock();
+        if let Some(domain) = cookie.domain.as_cow()
+            && store
+                .get(&domain, &cookie.path, cookie.name())
+                .is_some_and(|old| old.http_only().unwrap_or(false))
+        {
+            return;
+        }
+        if store.insert(cookie.into_owned(), url).is_ok() {
+            self.0.changed.store(true, Ordering::SeqCst);
+        }
+    }
+}
+
+/// Puts cookies in the order they are sent: those for longer paths first,
+/// as RFC 6265 says; then by name, so the order is always the same.
+/// See https://datatracker.ietf.org/doc/html/rfc6265#section-5.4
+fn sort_for_sending(cookies: &mut [&cookie_store::Cookie<'static>]) {
+    cookies.sort_by(|a, b| {
+        let path = |cookie: &cookie_store::Cookie| String::from(&cookie.path).len();
+        path(b).cmp(&path(a)).then_with(|| a.name().cmp(b.name()))
+    });
+}
+
 /// Who asked for a request. This decides which `SameSite` cookies are sent
 /// with it, so that another site can't make you do something on a site
 /// you're logged in to.
@@ -162,13 +243,7 @@ impl Jar {
                 _ => same_site || (context.navigation && context.safe_method),
             })
             .collect();
-        // Cookies for longer paths go first, as RFC 6265 says; then by
-        // name, so the order is always the same.
-        // See https://datatracker.ietf.org/doc/html/rfc6265#section-5.4
-        cookies.sort_by(|a, b| {
-            let path = |cookie: &cookie_store::Cookie| String::from(&cookie.path).len();
-            path(b).cmp(&path(a)).then_with(|| a.name().cmp(b.name()))
-        });
+        sort_for_sending(&mut cookies);
         let header = cookies
             .iter()
             .map(|cookie| format!("{}={}", cookie.name(), cookie.value()))

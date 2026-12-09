@@ -1,7 +1,8 @@
 //! Addresses as scripts see them: the native functions `URL`,
 //! `URLSearchParams` and `location` are built on (see location.js), with
 //! the URL standard's parsing from the `url` crate, and the requests that
-//! take the page somewhere else.
+//! take the page somewhere else; and the page's cookies
+//! (`document.cookie`).
 //! See https://url.spec.whatwg.org/#api
 
 use std::sync::Arc;
@@ -138,6 +139,33 @@ pub(crate) fn install<'js>(
                 && url.scheme() != "javascript"
             {
                 lock(&s.requests).push(PageRequest::Go { url, replace });
+            }
+        })?,
+    )?;
+
+    // `document.cookie`: the page's cookies but the `HttpOnly` ones, or
+    // nothing if the browser has given no cookies.
+    let s = Arc::clone(shared);
+    functions.set(
+        "cookie",
+        Function::new(ctx.clone(), move || -> String {
+            let cookies = lock(&s.cookies);
+            let urls = lock(&s.urls);
+            match (&*cookies, &*urls) {
+                (Some(cookies), Some(urls)) => cookies.for_script(&urls.page),
+                _ => String::new(),
+            }
+        })?,
+    )?;
+
+    let s = Arc::clone(shared);
+    functions.set(
+        "setCookie",
+        Function::new(ctx.clone(), move |text: String| {
+            let cookies = lock(&s.cookies);
+            let urls = lock(&s.urls);
+            if let (Some(cookies), Some(urls)) = (&*cookies, &*urls) {
+                cookies.set_from_script(&urls.page, &text);
             }
         })?,
     )?;
