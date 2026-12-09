@@ -13,6 +13,7 @@ mod dom;
 mod fetch;
 mod location;
 mod navigator;
+mod rendering;
 mod running;
 mod storage;
 mod view;
@@ -68,6 +69,8 @@ const HISTORY_JS: &str = include_str!("history.js");
 
 /// `MutationObserver` (see observe.js).
 const OBSERVE_JS: &str = include_str!("observe.js");
+/// `getComputedStyle` and the sizes of elements (see rendering.rs).
+const RENDERING_JS: &str = include_str!("rendering.js");
 /// `IntersectionObserver`, an approximation until scripts see layout.
 const INTERSECT_JS: &str = include_str!("intersect.js");
 
@@ -321,6 +324,8 @@ impl Scripts {
                 viewport.call::<_, ()>((internals.clone(),))?;
                 let navigator: Function = ctx.eval(navigator::NAVIGATOR_JS)?;
                 navigator.call::<_, ()>((internals.clone(),))?;
+                let rendering: Function = ctx.eval(RENDERING_JS)?;
+                rendering.call::<_, ()>((internals.clone(),))?;
                 let storage: Function = ctx.eval(storage::STORAGE_JS)?;
                 storage.call::<_, ()>((internals.clone(),))?;
                 match ctx.store_userdata(internals) {
@@ -447,6 +452,26 @@ impl Scripts {
     /// [`Scripts::resize`].
     pub fn set_viewport(&mut self, viewport: style::Viewport) {
         *lock(&self.shared.viewport) = viewport;
+        lock(&self.shared.rendering).forget();
+    }
+
+    /// Gives the scripts the page's stylesheets, once the browser has
+    /// loaded them, for `getComputedStyle` and the sizes of elements: the
+    /// same the browser draws the page with. Until then, they have the
+    /// page's `<style>` elements.
+    pub fn set_stylesheets(&mut self, sheets: Vec<style::Stylesheet>) {
+        let mut rendering = lock(&self.shared.rendering);
+        rendering.sheets = Some(std::sync::Arc::new(sheets));
+        rendering.forget();
+    }
+
+    /// Tells the scripts what the browser knows of the page's images: whether
+    /// they are shown, and the sizes of those loaded, which the sizes of
+    /// elements depend on.
+    pub fn set_images(&mut self, images: layout::Images) {
+        let mut rendering = lock(&self.shared.rendering);
+        rendering.images = images;
+        rendering.forget();
     }
 
     /// Tells the scripts their viewport has changed to `viewport`: media
@@ -648,6 +673,9 @@ impl Scripts {
         limit: Duration,
     ) -> Result<bool, ScriptError> {
         *lock(&self.shared.document) = std::mem::take(document);
+        // The browser, or the parser, may have changed it since scripts
+        // last saw it.
+        lock(&self.shared.rendering).forget();
         let result = self.run_lent(work, limit);
         *document = std::mem::take(&mut *lock(&self.shared.document));
         result

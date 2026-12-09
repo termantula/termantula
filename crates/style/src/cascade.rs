@@ -439,7 +439,7 @@ pub fn style_sources(document: &Document) -> Vec<StyleSource> {
 /// [`style_sources`]); the built-in user-agent stylesheet comes before them,
 /// and each element's `style` attribute after.
 pub fn compute_styles(document: &Document, author: &[Stylesheet], viewport: &Viewport) -> Styles {
-    let user_agent = Stylesheet::parse(USER_AGENT_CSS);
+    let cascade = Cascade::new(author, viewport);
     let mut styles = vec![None; document.len()];
 
     // Custom properties, kept like an arena: a list of sets, and for each
@@ -449,27 +449,6 @@ pub fn compute_styles(document: &Document, author: &[Stylesheet], viewport: &Vie
     let mut custom_sets: Vec<CustomProperties> = vec![CustomProperties::new()];
     let mut custom_set_of: Vec<usize> = vec![0; document.len()];
 
-    // The rules that apply at this viewport, with whether each is the
-    // page's, in order. Worked out once, not for every element.
-    let sheets =
-        std::iter::once((&user_agent, false)).chain(author.iter().map(|sheet| (sheet, true)));
-    let rules: Vec<(&Rule, bool)> = sheets
-        .flat_map(|(sheet, is_author)| sheet.rules.iter().map(move |rule| (rule, is_author)))
-        .filter(|(rule, _)| rule.media_matches(viewport))
-        .collect();
-    // Those for `::after` boxes.
-    let after_rules: Vec<(&Rule, bool)> = rules
-        .iter()
-        .copied()
-        .filter(|(rule, _)| {
-            rule.selectors
-                .iter()
-                .any(|selector| selector.pseudo_element.as_deref() == Some("after"))
-        })
-        .collect();
-
-    // The root element's parent's style.
-    let initial = ComputedStyle::INITIAL;
     // Parents come before their children, so each parent's style is ready
     // when its children need to inherit from it.
     for id in elements_in_order(document) {
@@ -480,6 +459,112 @@ pub fn compute_styles(document: &Document, author: &[Stylesheet], viewport: &Vie
         let parent_set = parent_id
             .and_then(|parent| custom_set_of.get(parent.index()).copied())
             .unwrap_or(0);
+        let empty = CustomProperties::new();
+        let inherited = custom_sets.get(parent_set).unwrap_or(&empty);
+        let (style, declared) = cascade.style_of(document, id, parent, inherited);
+        let set = match declared {
+            Some(custom) => {
+                custom_sets.push(custom);
+                custom_sets.len() - 1
+            }
+            None => parent_set,
+        };
+        if let Some(slot) = custom_set_of.get_mut(id.index()) {
+            *slot = set;
+        }
+        if let Some(slot) = styles.get_mut(id.index()) {
+            *slot = Some(style);
+        }
+    }
+    Styles { styles }
+}
+
+/// The computed style of `element` alone, as [`compute_styles`] would
+/// give it, but working out only its ancestors' styles, which it inherits
+/// from, rather than every element's: quicker when one is wanted.
+/// `None` if the element isn't in the document.
+pub fn compute_style(
+    document: &Document,
+    author: &[Stylesheet],
+    viewport: &Viewport,
+    element: NodeId,
+) -> Option<ComputedStyle> {
+    // The element and its ancestors, from the root element down.
+    let mut chain = Vec::new();
+    let mut id = element;
+    loop {
+        match document.node(id).data() {
+            NodeData::Element(_) => chain.push(id),
+            NodeData::Document => break,
+            _ => return None,
+        }
+        id = document.node(id).parent()?;
+    }
+    if id != document.root() {
+        return None;
+    }
+    let cascade = Cascade::new(author, viewport);
+    let mut parent: Option<ComputedStyle> = None;
+    let mut custom = CustomProperties::new();
+    for &id in chain.iter().rev() {
+        let (style, declared) = cascade.style_of(document, id, parent.as_ref(), &custom);
+        if let Some(declared) = declared {
+            custom = declared;
+        }
+        parent = Some(style);
+    }
+    parent
+}
+
+/// The browser's own stylesheet, parsed once.
+fn user_agent_sheet() -> &'static Stylesheet {
+    static SHEET: std::sync::OnceLock<Stylesheet> = std::sync::OnceLock::new();
+    SHEET.get_or_init(|| Stylesheet::parse(USER_AGENT_CSS))
+}
+
+/// The rules that apply at a viewport, ready to style elements with.
+struct Cascade<'a> {
+    /// Every rule that applies, with whether it is the page's, in order.
+    /// Worked out once, not for every element.
+    rules: Vec<(&'a Rule, bool)>,
+    /// Those for `::after` boxes.
+    after_rules: Vec<(&'a Rule, bool)>,
+}
+
+impl<'a> Cascade<'a> {
+    /// The rules of the browser's stylesheet and the page's `author`
+    /// stylesheets that apply at `viewport`.
+    fn new(author: &'a [Stylesheet], viewport: &Viewport) -> Cascade<'a> {
+        let sheets = std::iter::once((user_agent_sheet(), false))
+            .chain(author.iter().map(|sheet| (sheet, true)));
+        let rules: Vec<(&Rule, bool)> = sheets
+            .flat_map(|(sheet, is_author)| sheet.rules.iter().map(move |rule| (rule, is_author)))
+            .filter(|(rule, _)| rule.media_matches(viewport))
+            .collect();
+        let after_rules = rules
+            .iter()
+            .copied()
+            .filter(|(rule, _)| {
+                rule.selectors
+                    .iter()
+                    .any(|selector| selector.pseudo_element.as_deref() == Some("after"))
+            })
+            .collect();
+        Cascade { rules, after_rules }
+    }
+
+    /// The style of element `id`, whose parent's style is `parent` (`None`
+    /// for the root element) and who inherits the custom properties
+    /// `inherited`; and the custom properties it has, if it declares any
+    /// (else it has those it inherits).
+    fn style_of(
+        &self,
+        document: &Document,
+        id: NodeId,
+        parent: Option<&ComputedStyle>,
+        inherited: &CustomProperties,
+    ) -> (ComputedStyle, Option<CustomProperties>) {
+        let initial = ComputedStyle::INITIAL;
         let is_root = parent.is_none();
         let parent = parent.unwrap_or(&initial);
 
@@ -490,7 +575,7 @@ pub fn compute_styles(document: &Document, author: &[Stylesheet], viewport: &Vie
             .map(parse_declarations)
             .unwrap_or_default();
         let hints = crate::hints::hints(document, id);
-        let declarations = cascade(document, id, &rules, &hints, &style_attribute, None);
+        let declarations = cascade(document, id, &self.rules, &hints, &style_attribute, None);
 
         let declared: Vec<(&str, &str)> = declarations
             .iter()
@@ -499,18 +584,8 @@ pub fn compute_styles(document: &Document, author: &[Stylesheet], viewport: &Vie
                 _ => None,
             })
             .collect();
-        let set = if declared.is_empty() {
-            parent_set
-        } else {
-            let inherited = custom_sets.get(parent_set).cloned().unwrap_or_default();
-            custom_sets.push(custom::resolve(&declared, &inherited));
-            custom_sets.len() - 1
-        };
-        if let Some(slot) = custom_set_of.get_mut(id.index()) {
-            *slot = set;
-        }
-        let empty = CustomProperties::new();
-        let custom = custom_sets.get(set).unwrap_or(&empty);
+        let own = (!declared.is_empty()).then(|| custom::resolve(&declared, inherited));
+        let custom = own.as_ref().unwrap_or(inherited);
 
         let mut style = compute(&declarations, parent, custom);
         if is_root {
@@ -518,8 +593,8 @@ pub fn compute_styles(document: &Document, author: &[Stylesheet], viewport: &Vie
             // See https://www.w3.org/TR/css-display-3/#transformations
             style.display = blockify(style.display);
         }
-        if !after_rules.is_empty() {
-            let after = cascade(document, id, &after_rules, &[], &[], Some("after"));
+        if !self.after_rules.is_empty() {
+            let after = cascade(document, id, &self.after_rules, &[], &[], Some("after"));
             if !after.is_empty() {
                 let after = compute(&after, &style, custom);
                 if after.display != Display::None {
@@ -527,11 +602,8 @@ pub fn compute_styles(document: &Document, author: &[Stylesheet], viewport: &Vie
                 }
             }
         }
-        if let Some(slot) = styles.get_mut(id.index()) {
-            *slot = Some(style);
-        }
+        (style, own)
     }
-    Styles { styles }
 }
 
 /// Where a declaration comes from, in increasing order of priority.
@@ -972,5 +1044,45 @@ mod tests {
         assert_eq!(resolve_weight(FontWeight::Lighter, 400), 100);
         assert_eq!(resolve_weight(FontWeight::Lighter, 700), 400);
         assert_eq!(resolve_weight(FontWeight::Lighter, 900), 700);
+    }
+
+    /// Styling one element gives what styling them all gives it, on about
+    /// 100 elements spread through each test page (with its `<style>`
+    /// elements).
+    #[test]
+    fn one_elements_style_is_the_same_as_when_all_are_styled() {
+        let folders = ["../../tests/pages", "../../tests/pages/real"];
+        let mut checked = 0;
+        for folder in folders {
+            let folder = std::path::Path::new(env!("CARGO_MANIFEST_DIR")).join(folder);
+            let entries = std::fs::read_dir(&folder).expect("test pages");
+            for entry in entries.flatten() {
+                let path = entry.path();
+                if path.extension().and_then(|e| e.to_str()) != Some("html") {
+                    continue;
+                }
+                let html = std::fs::read_to_string(&path).expect("readable page");
+                let document = Document::parse(&html);
+                let sheets: Vec<Stylesheet> = style_sources(&document)
+                    .into_iter()
+                    .filter_map(|source| match source {
+                        StyleSource::Inline { css, media } => {
+                            Some(Stylesheet::parse_for_media(&css, &media))
+                        }
+                        StyleSource::Link { .. } => None,
+                    })
+                    .collect();
+                let viewport = Viewport::default();
+                let all = compute_styles(&document, &sheets, &viewport);
+                let elements = elements_in_order(&document);
+                let step = (elements.len() / 100).max(1);
+                for &id in elements.iter().step_by(step) {
+                    let one = compute_style(&document, &sheets, &viewport, id);
+                    assert_eq!(one.as_ref(), all.get(id), "{} {id:?}", path.display());
+                    checked += 1;
+                }
+            }
+        }
+        assert!(checked > 500, "only {checked} elements");
     }
 }

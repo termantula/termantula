@@ -37,6 +37,8 @@ pub(crate) struct Shared {
     /// `localStorage` and `sessionStorage`: kept only while the scripts
     /// run, unless the browser gives its own stores.
     pub(crate) storage: Mutex<[net::Storage; 2]>,
+    /// The page's styles and layout, as scripts see them.
+    pub(crate) rendering: Mutex<crate::rendering::Rendering>,
     /// The `<script>` element running, for `document.currentScript`.
     pub(crate) current_script: Mutex<Option<NodeId>>,
     /// The viewport, for `matchMedia` and `innerWidth`.
@@ -51,6 +53,15 @@ pub(crate) struct Shared {
     /// How many scripts from files of their own (`src`) are running,
     /// which `document.write` ignores unless the parser waits for them.
     pub(crate) external_scripts: std::sync::atomic::AtomicUsize,
+}
+
+impl Shared {
+    /// Notes that a script changed the document: the browser must style
+    /// it again, and so must scripts that ask how it looks.
+    pub(crate) fn touched(&self) {
+        self.changed.store(true, Ordering::Relaxed);
+        lock(&self.rendering).forget();
+    }
 }
 
 /// Where the page is: what its scripts' requests come from, and what
@@ -242,7 +253,7 @@ pub(crate) fn install<'js>(ctx: &Ctx<'js>, shared: &Arc<Shared>) -> rquickjs::Re
             let mut document = lock(&s.document);
             if let Some(id) = node(&document, id) {
                 document.set_attribute(id, &name, &value);
-                s.changed.store(true, Ordering::Relaxed);
+                s.touched();
             }
         })?,
     )?;
@@ -254,7 +265,7 @@ pub(crate) fn install<'js>(ctx: &Ctx<'js>, shared: &Arc<Shared>) -> rquickjs::Re
             let mut document = lock(&s.document);
             if let Some(id) = node(&document, id) {
                 document.remove_attribute(id, &name);
-                s.changed.store(true, Ordering::Relaxed);
+                s.touched();
             }
         })?,
     )?;
@@ -277,7 +288,7 @@ pub(crate) fn install<'js>(ctx: &Ctx<'js>, shared: &Arc<Shared>) -> rquickjs::Re
             let mut document = lock(&s.document);
             if let Some(id) = node(&document, id) {
                 document.set_text_content(id, &text);
-                s.changed.store(true, Ordering::Relaxed);
+                s.touched();
             }
         })?,
     )?;
@@ -307,7 +318,7 @@ pub(crate) fn install<'js>(ctx: &Ctx<'js>, shared: &Arc<Shared>) -> rquickjs::Re
             let mut document = lock(&s.document);
             if let Some(id) = node(&document, id) {
                 document.set_inner_html(id, &html);
-                s.changed.store(true, Ordering::Relaxed);
+                s.touched();
             }
         })?,
     )?;
@@ -450,7 +461,7 @@ pub(crate) fn install<'js>(ctx: &Ctx<'js>, shared: &Arc<Shared>) -> rquickjs::Re
                 };
                 match document.insert_before(parent, child, before) {
                     Ok(()) => {
-                        s.changed.store(true, Ordering::Relaxed);
+                        s.touched();
                         0
                     }
                     Err(InsertError::Hierarchy) => 1,
@@ -467,7 +478,7 @@ pub(crate) fn install<'js>(ctx: &Ctx<'js>, shared: &Arc<Shared>) -> rquickjs::Re
             let mut document = lock(&s.document);
             if let Some(id) = node(&document, id) {
                 document.detach(id);
-                s.changed.store(true, Ordering::Relaxed);
+                s.touched();
             }
         })?,
     )?;
@@ -500,7 +511,7 @@ fn install_forms<'js>(
             let mut document = lock(&s.document);
             if let Some(id) = node(&document, id) {
                 document.set_value(id, &value);
-                s.changed.store(true, Ordering::Relaxed);
+                s.touched();
             }
         })?,
     )?;
@@ -521,7 +532,7 @@ fn install_forms<'js>(
             let mut document = lock(&s.document);
             if let Some(id) = node(&document, id) {
                 document.set_checked(id, checked);
-                s.changed.store(true, Ordering::Relaxed);
+                s.touched();
             }
         })?,
     )?;
@@ -565,7 +576,7 @@ fn install_forms<'js>(
             let mut document = lock(&s.document);
             if let Some(id) = node(&document, id) {
                 document.set_option_selected(id, selected);
-                s.changed.store(true, Ordering::Relaxed);
+                s.touched();
             }
         })?,
     )?;
@@ -598,6 +609,7 @@ fn install_forms<'js>(
     crate::view::install(ctx, functions, shared)?;
     crate::navigator::install(ctx, functions)?;
     crate::storage::install(ctx, functions, shared)?;
+    crate::rendering::install(ctx, functions, shared)?;
     crate::running::install(ctx, functions, shared)
 }
 
@@ -669,7 +681,7 @@ fn install_submission<'js>(
             let mut document = lock(&s.document);
             if let Some(id) = node(&document, id) {
                 document.reset_form(id);
-                s.changed.store(true, Ordering::Relaxed);
+                s.touched();
             }
         })?,
     )?;

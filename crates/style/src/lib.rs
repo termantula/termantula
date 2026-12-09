@@ -14,6 +14,7 @@
 //! It depends only on the `dom` crate.
 
 mod cascade;
+mod computed;
 mod custom;
 mod flex;
 mod grid;
@@ -23,7 +24,10 @@ mod media;
 mod selector;
 mod values;
 
-pub use cascade::{ComputedStyle, StyleSource, Styles, compute_styles, style_sources};
+pub use cascade::{
+    ComputedStyle, StyleSource, Styles, compute_style, compute_styles, style_sources,
+};
+pub use computed::{COMPUTED_PROPERTIES, computed_value};
 pub use flex::{
     ContentAlign, FlexBasis, FlexDirection, FlexProperty, FlexStyle, FlexValue, FlexWrap, ItemAlign,
 };

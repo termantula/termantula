@@ -161,6 +161,12 @@ impl BoxTree {
         self.boxes.is_empty()
     }
 
+    /// Every box, in the order they were made (parents before their
+    /// children).
+    pub fn ids(&self) -> impl Iterator<Item = BoxId> + use<> {
+        (0..self.boxes.len()).map(BoxId)
+    }
+
     /// The tree as indented text, for debugging and tests, as printed by
     /// `termantula --dump-layout`.
     pub fn dump(&self, document: &Document) -> String {

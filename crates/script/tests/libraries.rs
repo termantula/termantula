@@ -71,3 +71,37 @@ fn jquery_reads_and_changes_the_page() {
         "<li class=\"x y\">two</li><li>three <b>3</b></li>"
     );
 }
+
+/// jQuery's showing and hiding, sizes and `:visible` read the styles and
+/// layout the browser works out.
+#[test]
+fn jquery_shows_hides_and_measures_elements() {
+    let (_, console) = with_jquery(
+        "<style>.box { width: 120px; padding: 0 8px; } .gone { display: none }</style>\
+         <div id=a class=box>A</div><p id=b class=gone>B</p><span id=c>C</span>",
+        "console.log($('#a').css('width'), $('#a').width(), $('#a').outerWidth(),
+             $('#a').css('display'), $('#b').css('display'));
+         console.log($('#a').is(':visible'), $('#b').is(':visible'), $('#c').is(':visible'),
+             $(':hidden', 'body').length);
+         $('#a').hide();
+         console.log($('#a').css('display'), $('#a').is(':visible'), $('#a').attr('style'));
+         $('#a').show();
+         $('#b').show();
+         console.log($('#a').css('display'), $('#b').css('display'), $('#b').is(':visible'));
+         $('#a').toggle();
+         console.log($('#a').is(':hidden'));
+         const offset = $('#c').offset();
+         console.log(typeof offset.top, offset.top >= 0, $(window).scrollTop());",
+    );
+    assert_eq!(
+        console,
+        [
+            "120px 120 136 block none",
+            "true false true 1",
+            "none false display: none",
+            "block block true",
+            "true",
+            "number true 0"
+        ]
+    );
+}

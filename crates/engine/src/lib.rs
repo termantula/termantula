@@ -453,6 +453,9 @@ impl Page {
     fn loaded(&mut self, mut engine: script::Scripts) {
         let base = paint::document_base_url(&self.document, &self.address);
         engine.set_url(&self.url, &base);
+        // They see the page styled and laid out as it is drawn.
+        engine.set_stylesheets(self.sheets.clone());
+        engine.set_images(self.images.clone());
         // `DOMContentLoaded` fired when the page was parsed; `load` waited
         // for its stylesheets.
         let _ = engine.loaded(&mut self.document);
@@ -691,6 +694,15 @@ impl Page {
     /// its `alt` text if its size isn't known until then.
     pub fn set_images_shown(&mut self, shown: bool) {
         self.images.shown = shown;
+        self.tell_images();
+    }
+
+    /// Tells the page's scripts what is known of its images, which the
+    /// sizes of its elements depend on.
+    fn tell_images(&mut self) {
+        if let Some(engine) = &mut self.scripts {
+            engine.set_images(self.images.clone());
+        }
     }
 
     /// The addresses of the images the page shows, in the order they
@@ -731,6 +743,9 @@ impl Page {
             self.images.failed.remove(&src);
             changed |= self.images.sizes.insert(src, size) != Some(size);
         }
+        if changed {
+            self.tell_images();
+        }
         changed
     }
 
@@ -740,6 +755,9 @@ impl Page {
         let mut changed = false;
         for src in self.image_srcs(url) {
             changed |= self.images.failed.insert(src);
+        }
+        if changed {
+            self.tell_images();
         }
         changed
     }
@@ -1248,6 +1266,30 @@ mod tests {
             scripting: true,
             ..Viewport::default()
         }
+    }
+
+    /// Scripts see the page styled as it is drawn: with its `<style>`
+    /// elements while it is parsed, and once it has loaded, with its
+    /// linked stylesheets too.
+    #[test]
+    fn scripts_see_the_linked_stylesheets_once_the_page_has_loaded() {
+        let page = Page::new(
+            "<link rel=stylesheet href=a.css><style>p { float: left }</style><p id=p></p>\
+             <script>\
+               const p = document.getElementById('p');\
+               const look = () => getComputedStyle(p).float + ' ' + getComputedStyle(p).color;\
+               p.textContent = look();\
+               addEventListener('load', () => p.textContent += ' / ' + look());\
+             </script>",
+            url("https://example.com/page"),
+            scripted(),
+            None,
+            |_| Ok("p { color: #f00 }".to_string()),
+        );
+        assert_eq!(
+            lines(&page, 80),
+            ["left rgb(0, 0, 0) / left rgb(255, 0, 0)"]
+        );
     }
 
     #[test]

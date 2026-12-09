@@ -127,7 +127,7 @@ pub(crate) fn install<'js>(
                     std::mem::swap(&mut *document, parser.document());
                     parser.write(&text);
                     std::mem::swap(&mut *document, parser.document());
-                    s.changed.store(true, Ordering::Relaxed);
+                    s.touched();
                     WRITTEN
                 }
                 None if s.external_scripts.load(Ordering::Relaxed) > 0 => IGNORED,
