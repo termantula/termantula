@@ -48,6 +48,7 @@ Rust (stable, 2024 edition) throughout. Use existing crates for solved problems 
 | Text width | `unicode-width`, `unicode-segmentation` | Wide CJK and emoji cells, grapheme clusters |
 | TUI | `ratatui` + `crossterm` | Rendering, input, mouse |
 | Images | `image` + `ratatui-image` | Kitty / Sixel / iTerm2 / half-block auto-detection |
+| SVG | `resvg` | Without its `text` and `raster-images` features; images inside SVGs may only come from `data:` URLs, never local files |
 | JavaScript (milestone 5) | `rquickjs` or `boa_engine` | Decide when we get there |
 | CLI args | `clap` |  |
 | Errors | `anyhow` (binaries), `thiserror` (libraries) |  |
