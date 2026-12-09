@@ -195,8 +195,14 @@ impl Tab {
             Some(Control::Checkbox) => format!("{name}: Enter to check or uncheck"),
             Some(Control::Radio) => format!("{name}: Enter to choose"),
             Some(Control::Select) => format!("{name}: Enter to choose"),
-            Some(Control::Button(ButtonKind::Submit)) => format!("{name}: sends the form"),
-            Some(Control::Button(ButtonKind::Reset)) => format!("{name}: resets the form"),
+            // A button that sends or resets a form does that only if it
+            // is in one; otherwise, as a plain button, only the page's
+            // scripts hear it.
+            Some(Control::Button(kind)) => match (kind, document.form_owner(node)) {
+                (ButtonKind::Submit, Some(_)) => format!("{name}: sends the form"),
+                (ButtonKind::Reset, Some(_)) => format!("{name}: resets the form"),
+                _ => format!("{name}: Enter to press"),
+            },
             _ => name,
         }
     }

@@ -2080,6 +2080,20 @@ mod tests {
     }
 
     #[test]
+    fn buttons_outside_forms_dont_say_they_send_one() {
+        let mut viewer = viewer(
+            "<button>Menu</button> <input type=reset value=Clear> \
+             <form><button type=button>Plain</button></form>",
+        );
+        press(&mut viewer, KeyCode::Tab);
+        assert!(screen(&viewer)[4].contains("Menu: Enter to press"));
+        press(&mut viewer, KeyCode::Tab);
+        assert!(screen(&viewer)[4].contains("Clear: Enter to press"));
+        press(&mut viewer, KeyCode::Tab);
+        assert!(screen(&viewer)[4].contains("Plain: Enter to press"));
+    }
+
+    #[test]
     fn submit_buttons_send_their_form() {
         let mut viewer = viewer(
             "<form method=post action=/login><input name=user value=me>\
