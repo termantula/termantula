@@ -150,10 +150,7 @@ fn placed(laid: &Laid, styles: &Styles, element: NodeId) -> Option<(Rect, Comput
 
 /// A length or percentage in pixels, a percentage being of `base`.
 fn pixels(value: LengthPercentage, base: f32) -> f32 {
-    match value {
-        LengthPercentage::Px(px) => px,
-        LengthPercentage::Percent(percent) => base * percent / 100.0,
-    }
+    value.resolve(base)
 }
 
 /// The width of the content box of `element`'s parent, which percentages
@@ -164,7 +161,7 @@ fn containing_width(laid: &Laid, styles: &Styles, document: &Document, element: 
         let (rect, style) = placed(laid, styles, parent)?;
         let padding: f32 = [1, 3]
             .into_iter()
-            .map(|side| pixels(style.padding[side], rect.width))
+            .map(|side| pixels(style.padding[side], rect.width).max(0.0))
             .sum();
         Some(rect.width - padding)
     });
@@ -200,7 +197,7 @@ fn resolved(
         return Some(computed);
     };
     let base = containing_width(&laid, &styles, document, element);
-    let padding: [f32; 4] = std::array::from_fn(|side| pixels(style.padding[side], base));
+    let padding: [f32; 4] = std::array::from_fn(|side| pixels(style.padding[side], base).max(0.0));
     if sizes {
         // `width` and `height` don't apply to inline boxes: theirs are
         // `auto`.
@@ -233,6 +230,7 @@ fn resolved(
     Some(px(match style.margin[index] {
         LengthPercentageAuto::Px(value) => value,
         LengthPercentageAuto::Percent(percent) => base * percent / 100.0,
+        LengthPercentageAuto::Calc { px, percent } => px + base * percent / 100.0,
         // Both side margins `auto` centre the box: each is half the room
         // left. Any other `auto` margin is taken as 0.
         LengthPercentageAuto::Auto

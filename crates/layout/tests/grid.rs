@@ -121,3 +121,11 @@ fn very_deeply_nested_grid_containers_lay_out() {
     );
     assert_eq!(screen(&html, 320.0), ["text"]);
 }
+
+#[test]
+fn calc_in_grid_columns_is_of_the_container() {
+    let html = "<div style='display: grid; grid-template-columns: calc(25% + 20px) 1fr'>\
+                <div id=a>a</div><div id=b>b</div></div>";
+    assert_eq!(rect(html, 320.0, "a").width, 100.0);
+    assert_eq!(rect(html, 320.0, "b").x, 100.0);
+}

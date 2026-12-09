@@ -253,7 +253,9 @@ impl Flow<'_> {
             .margin
             .map(|margin| resolve_auto(margin, width).unwrap_or(0.0));
         let [margin_top, margin_right, margin_bottom, margin_left] = margins;
-        let padding = style.padding.map(|padding| resolve(padding, width));
+        let padding = style
+            .padding
+            .map(|padding| resolve(padding, width).max(0.0));
         let horizontal = margin_left + margin_right;
         // The border box's width: as set, or as wide as its content, in
         // the room there is.

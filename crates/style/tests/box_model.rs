@@ -45,13 +45,29 @@ fn lengths_and_percentages() {
         margin("calc((100% - 50%) / 2)"),
         Some(Value::Margin(Side::Top, Percent(25.0)))
     );
-    // Not yet: lengths and percentages together. A number is never a length.
+    // Lengths and percentages together, kept apart until layout knows
+    // what the percentage is of.
+    assert_eq!(
+        margin("calc(100% - 1em)"),
+        Some(Value::Margin(
+            Side::Top,
+            Lpa::Calc {
+                px: -16.0,
+                percent: 100.0
+            }
+        ))
+    );
+    assert_eq!(
+        margin("calc((50% + 10px) * 2 - 20px)"),
+        Some(Value::Margin(Side::Top, Percent(100.0)))
+    );
+    // A number is never a length, and lengths don't multiply.
     for bad in [
         "12",
         "12zz",
         "red",
         "1px 2px",
-        "calc(100% - 1em)",
+        "calc(100% - 1)",
         "calc(0)",
         "calc(1px * 2px)",
         "",

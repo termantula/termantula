@@ -1029,7 +1029,7 @@ html  display: block; height: 100%
                             span#mwSw  display: inline; white-space: nowrap; color: #3366cc
                     figure#mwTA  display: table; color: #202122; background-color: #f8f9fa; margin: 8px 22.4px 20.8px 0px; min-width: 100px; text-align: center; float: left; clear: left; border-top: 1px solid #c8ccd1; border-right: 1px solid #c8ccd1; border-left: 1px solid #c8ccd1
                       a#mwTQ  display: block; color: #3366cc; text-align: center; position: relative; ::after content: ""
-                        img#mwTg  display: inline; color: #202122; background-color: #ffffff; margin: 3px 3px 3px 3px; width: 250px; max-width: 100%; text-align: center; vertical-align: middle; border-top: 1px solid #c8ccd1; border-right: 1px solid #c8ccd1; border-bottom: 1px solid #c8ccd1; border-left: 1px solid #c8ccd1
+                        img#mwTg  display: inline; color: #202122; background-color: #ffffff; margin: 3px 3px 3px 3px; width: 250px; max-width: calc(100% - 8px); text-align: center; vertical-align: middle; border-top: 1px solid #c8ccd1; border-right: 1px solid #c8ccd1; border-bottom: 1px solid #c8ccd1; border-left: 1px solid #c8ccd1
                       figcaption#mwTw  display: table-caption; color: #202122; background-color: #f8f9fa; padding: 0px 6px 6px 6px; caption-side: bottom; ::before content: ""; border-right: 1px solid #c8ccd1; border-bottom: 1px solid #c8ccd1; border-left: 1px solid #c8ccd1
                     p#mwUA  display: block; color: #202122; margin: 8px 0px 16px 0px
                       i#mwUQ  display: inline; color: #202122; font-style: italic
@@ -1044,7 +1044,7 @@ html  display: block; height: 100%
                         a#mwWg  display: inline; color: #3366cc; font-style: italic
                     figure#mwWw  display: table; color: #202122; background-color: #f8f9fa; margin: 8px 22.4px 20.8px 0px; min-width: 100px; text-align: center; float: left; clear: left; border-top: 1px solid #c8ccd1; border-right: 1px solid #c8ccd1; border-left: 1px solid #c8ccd1
                       a#mwXA  display: block; color: #3366cc; text-align: center; position: relative; ::after content: ""
-                        img#mwXQ  display: inline; color: #202122; background-color: #ffffff; margin: 3px 3px 3px 3px; width: 250px; max-width: 100%; text-align: center; vertical-align: middle; border-top: 1px solid #c8ccd1; border-right: 1px solid #c8ccd1; border-bottom: 1px solid #c8ccd1; border-left: 1px solid #c8ccd1
+                        img#mwXQ  display: inline; color: #202122; background-color: #ffffff; margin: 3px 3px 3px 3px; width: 250px; max-width: calc(100% - 8px); text-align: center; vertical-align: middle; border-top: 1px solid #c8ccd1; border-right: 1px solid #c8ccd1; border-bottom: 1px solid #c8ccd1; border-left: 1px solid #c8ccd1
                       figcaption#mwXg  display: table-caption; color: #202122; background-color: #f8f9fa; padding: 0px 6px 6px 6px; caption-side: bottom; ::before content: ""; border-right: 1px solid #c8ccd1; border-bottom: 1px solid #c8ccd1; border-left: 1px solid #c8ccd1
                     p#mwXw  display: block; color: #202122; margin: 8px 0px 16px 0px
                       i#mwYA  display: inline; color: #202122; font-style: italic
@@ -1135,11 +1135,11 @@ html  display: block; height: 100%
                       a#mwrQ  display: inline; color: #3366cc
                     figure#mwrg  display: table; color: #202122; background-color: #f8f9fa; margin: 8px 0px 20.8px 22.4px; min-width: 100px; text-align: center; float: right; clear: right; border-top: 1px solid #c8ccd1; border-right: 1px solid #c8ccd1; border-left: 1px solid #c8ccd1
                       a#mwrw  display: block; color: #3366cc; text-align: center; position: relative; ::after content: ""
-                        img#mwsA  display: inline; color: #202122; background-color: #ffffff; margin: 3px 3px 3px 3px; width: 250px; max-width: 100%; text-align: center; vertical-align: middle; border-top: 1px solid #c8ccd1; border-right: 1px solid #c8ccd1; border-bottom: 1px solid #c8ccd1; border-left: 1px solid #c8ccd1
+                        img#mwsA  display: inline; color: #202122; background-color: #ffffff; margin: 3px 3px 3px 3px; width: 250px; max-width: calc(100% - 8px); text-align: center; vertical-align: middle; border-top: 1px solid #c8ccd1; border-right: 1px solid #c8ccd1; border-bottom: 1px solid #c8ccd1; border-left: 1px solid #c8ccd1
                       figcaption#mwsQ  display: table-caption; color: #202122; background-color: #f8f9fa; padding: 0px 6px 6px 6px; caption-side: bottom; ::before content: ""; border-right: 1px solid #c8ccd1; border-bottom: 1px solid #c8ccd1; border-left: 1px solid #c8ccd1
                     figure#mwsg  display: table; color: #202122; background-color: #f8f9fa; margin: 8px 0px 20.8px 22.4px; min-width: 100px; text-align: center; float: right; clear: right; border-top: 1px solid #c8ccd1; border-right: 1px solid #c8ccd1; border-left: 1px solid #c8ccd1
                       a#mwsw  display: block; color: #3366cc; text-align: center; position: relative; ::after content: ""
-                        img#mwtA  display: inline; color: #202122; background-color: #ffffff; margin: 3px 3px 3px 3px; width: 250px; max-width: 100%; text-align: center; vertical-align: middle; border-top: 1px solid #c8ccd1; border-right: 1px solid #c8ccd1; border-bottom: 1px solid #c8ccd1; border-left: 1px solid #c8ccd1
+                        img#mwtA  display: inline; color: #202122; background-color: #ffffff; margin: 3px 3px 3px 3px; width: 250px; max-width: calc(100% - 8px); text-align: center; vertical-align: middle; border-top: 1px solid #c8ccd1; border-right: 1px solid #c8ccd1; border-bottom: 1px solid #c8ccd1; border-left: 1px solid #c8ccd1
                       figcaption#mwtQ  display: table-caption; color: #202122; background-color: #f8f9fa; padding: 0px 6px 6px 6px; caption-side: bottom; ::before content: ""; border-right: 1px solid #c8ccd1; border-bottom: 1px solid #c8ccd1; border-left: 1px solid #c8ccd1
                         i#mwtg  display: inline; color: #202122; font-style: italic; caption-side: bottom
                           a#mwtw  display: inline; color: #3366cc; font-style: italic; caption-side: bottom
@@ -1369,7 +1369,7 @@ html  display: block; height: 100%
                         h3#Appendages  display: inline; color: #101418; font-weight: 700; margin: 0px 0px 4px 0px
                       figure#mwAWE  display: table; color: #202122; background-color: #f8f9fa; margin: 8px 0px 20.8px 22.4px; min-width: 100px; text-align: center; float: right; clear: right; border-top: 1px solid #c8ccd1; border-right: 1px solid #c8ccd1; border-left: 1px solid #c8ccd1
                         a#mwAWI  display: block; color: #3366cc; text-align: center; position: relative; ::after content: ""
-                          img#mwAWM  display: inline; color: #202122; background-color: #ffffff; margin: 3px 3px 3px 3px; width: 250px; max-width: 100%; text-align: center; vertical-align: middle; border-top: 1px solid #c8ccd1; border-right: 1px solid #c8ccd1; border-bottom: 1px solid #c8ccd1; border-left: 1px solid #c8ccd1
+                          img#mwAWM  display: inline; color: #202122; background-color: #ffffff; margin: 3px 3px 3px 3px; width: 250px; max-width: calc(100% - 8px); text-align: center; vertical-align: middle; border-top: 1px solid #c8ccd1; border-right: 1px solid #c8ccd1; border-bottom: 1px solid #c8ccd1; border-left: 1px solid #c8ccd1
                         figcaption#mwAWQ  display: table-caption; color: #202122; background-color: #f8f9fa; padding: 0px 6px 6px 6px; caption-side: bottom; ::before content: ""; border-right: 1px solid #c8ccd1; border-bottom: 1px solid #c8ccd1; border-left: 1px solid #c8ccd1
                           i#mwAWU  display: inline; color: #202122; font-style: italic; caption-side: bottom
                             a#mwAWY  display: inline; color: #3366cc; font-style: italic; caption-side: bottom
@@ -1388,13 +1388,13 @@ html  display: block; height: 100%
                         a#mwAXM  display: inline; color: #3366cc
                       figure#mwAXQ  display: table; color: #202122; background-color: #f8f9fa; margin: 8px 0px 20.8px 22.4px; min-width: 100px; text-align: center; float: right; clear: right; border-top: 1px solid #c8ccd1; border-right: 1px solid #c8ccd1; border-left: 1px solid #c8ccd1
                         a#mwAXU  display: block; color: #3366cc; text-align: center; position: relative; ::after content: ""
-                          img#mwAXY  display: inline; color: #202122; background-color: #ffffff; margin: 3px 3px 3px 3px; width: 250px; max-width: 100%; text-align: center; vertical-align: middle; border-top: 1px solid #c8ccd1; border-right: 1px solid #c8ccd1; border-bottom: 1px solid #c8ccd1; border-left: 1px solid #c8ccd1
+                          img#mwAXY  display: inline; color: #202122; background-color: #ffffff; margin: 3px 3px 3px 3px; width: 250px; max-width: calc(100% - 8px); text-align: center; vertical-align: middle; border-top: 1px solid #c8ccd1; border-right: 1px solid #c8ccd1; border-bottom: 1px solid #c8ccd1; border-left: 1px solid #c8ccd1
                         figcaption#mwAXc  display: table-caption; color: #202122; background-color: #f8f9fa; padding: 0px 6px 6px 6px; caption-side: bottom; ::before content: ""; border-right: 1px solid #c8ccd1; border-bottom: 1px solid #c8ccd1; border-left: 1px solid #c8ccd1
                           i#mwAXg  display: inline; color: #202122; font-style: italic; caption-side: bottom
                             a#mwAXk  display: inline; color: #3366cc; font-style: italic; caption-side: bottom
                       figure#mwAXo  display: table; color: #202122; background-color: #f8f9fa; margin: 8px 0px 20.8px 22.4px; min-width: 100px; text-align: center; float: right; clear: right; border-top: 1px solid #c8ccd1; border-right: 1px solid #c8ccd1; border-left: 1px solid #c8ccd1
                         a#mwAXs  display: block; color: #3366cc; text-align: center; position: relative; ::after content: ""
-                          img#mwAXw  display: inline; color: #202122; background-color: #ffffff; margin: 3px 3px 3px 3px; width: 250px; max-width: 100%; text-align: center; vertical-align: middle; border-top: 1px solid #c8ccd1; border-right: 1px solid #c8ccd1; border-bottom: 1px solid #c8ccd1; border-left: 1px solid #c8ccd1
+                          img#mwAXw  display: inline; color: #202122; background-color: #ffffff; margin: 3px 3px 3px 3px; width: 250px; max-width: calc(100% - 8px); text-align: center; vertical-align: middle; border-top: 1px solid #c8ccd1; border-right: 1px solid #c8ccd1; border-bottom: 1px solid #c8ccd1; border-left: 1px solid #c8ccd1
                         figcaption#mwAX0  display: table-caption; color: #202122; background-color: #f8f9fa; padding: 0px 6px 6px 6px; caption-side: bottom; ::before content: ""; border-right: 1px solid #c8ccd1; border-bottom: 1px solid #c8ccd1; border-left: 1px solid #c8ccd1
                       p#mwAX4  display: block; color: #202122; margin: 8px 0px 16px 0px
                         a#mwAX8  display: inline; color: #3366cc
@@ -1408,11 +1408,11 @@ html  display: block; height: 100%
                         h3#Digestive_system  display: inline; color: #101418; font-weight: 700; margin: 0px 0px 4px 0px
                       figure#mwAYQ  display: table; color: #202122; background-color: #f8f9fa; margin: 8px 0px 20.8px 22.4px; min-width: 100px; text-align: center; float: right; clear: right; border-top: 1px solid #c8ccd1; border-right: 1px solid #c8ccd1; border-left: 1px solid #c8ccd1
                         a#mwAYU  display: block; color: #3366cc; text-align: center; position: relative; ::after content: ""
-                          img#mwAYY  display: inline; color: #202122; background-color: #ffffff; margin: 3px 3px 3px 3px; width: 250px; max-width: 100%; text-align: center; vertical-align: middle; border-top: 1px solid #c8ccd1; border-right: 1px solid #c8ccd1; border-bottom: 1px solid #c8ccd1; border-left: 1px solid #c8ccd1
+                          img#mwAYY  display: inline; color: #202122; background-color: #ffffff; margin: 3px 3px 3px 3px; width: 250px; max-width: calc(100% - 8px); text-align: center; vertical-align: middle; border-top: 1px solid #c8ccd1; border-right: 1px solid #c8ccd1; border-bottom: 1px solid #c8ccd1; border-left: 1px solid #c8ccd1
                         figcaption#mwAYc  display: table-caption; color: #202122; background-color: #f8f9fa; padding: 0px 6px 6px 6px; caption-side: bottom; ::before content: ""; border-right: 1px solid #c8ccd1; border-bottom: 1px solid #c8ccd1; border-left: 1px solid #c8ccd1
                       figure#mwAYg  display: table; color: #202122; background-color: #f8f9fa; margin: 8px 0px 20.8px 22.4px; min-width: 100px; text-align: center; float: right; clear: right; border-top: 1px solid #c8ccd1; border-right: 1px solid #c8ccd1; border-left: 1px solid #c8ccd1
                         a#mwAYk  display: block; color: #3366cc; text-align: center; position: relative; ::after content: ""
-                          img#mwAYo  display: inline; color: #202122; background-color: #ffffff; margin: 3px 3px 3px 3px; width: 250px; max-width: 100%; text-align: center; vertical-align: middle; border-top: 1px solid #c8ccd1; border-right: 1px solid #c8ccd1; border-bottom: 1px solid #c8ccd1; border-left: 1px solid #c8ccd1
+                          img#mwAYo  display: inline; color: #202122; background-color: #ffffff; margin: 3px 3px 3px 3px; width: 250px; max-width: calc(100% - 8px); text-align: center; vertical-align: middle; border-top: 1px solid #c8ccd1; border-right: 1px solid #c8ccd1; border-bottom: 1px solid #c8ccd1; border-left: 1px solid #c8ccd1
                         figcaption#mwAYs  display: table-caption; color: #202122; background-color: #f8f9fa; padding: 0px 6px 6px 6px; caption-side: bottom; ::before content: ""; border-right: 1px solid #c8ccd1; border-bottom: 1px solid #c8ccd1; border-left: 1px solid #c8ccd1
                           a#mwAYw  display: inline; color: #3366cc; caption-side: bottom
                       p#mwAY0  display: block; color: #202122; margin: 8px 0px 16px 0px
@@ -1435,7 +1435,7 @@ html  display: block; height: 100%
                         a#mwAZs  display: inline; color: #3366cc
                       figure#mwAZw  display: table; color: #202122; background-color: #f8f9fa; margin: 8px 0px 20.8px 22.4px; min-width: 100px; text-align: center; float: right; clear: right; border-top: 1px solid #c8ccd1; border-right: 1px solid #c8ccd1; border-left: 1px solid #c8ccd1
                         a#mwAZ0  display: block; color: #3366cc; text-align: center; position: relative; ::after content: ""
-                          img#mwAZ4  display: inline; color: #202122; background-color: #ffffff; margin: 3px 3px 3px 3px; width: 250px; max-width: 100%; text-align: center; vertical-align: middle; border-top: 1px solid #c8ccd1; border-right: 1px solid #c8ccd1; border-bottom: 1px solid #c8ccd1; border-left: 1px solid #c8ccd1
+                          img#mwAZ4  display: inline; color: #202122; background-color: #ffffff; margin: 3px 3px 3px 3px; width: 250px; max-width: calc(100% - 8px); text-align: center; vertical-align: middle; border-top: 1px solid #c8ccd1; border-right: 1px solid #c8ccd1; border-bottom: 1px solid #c8ccd1; border-left: 1px solid #c8ccd1
                         figcaption#mwAZ8  display: table-caption; color: #202122; background-color: #f8f9fa; padding: 0px 6px 6px 6px; caption-side: bottom; ::before content: ""; border-right: 1px solid #c8ccd1; border-bottom: 1px solid #c8ccd1; border-left: 1px solid #c8ccd1
                       p#mwAaA  display: block; color: #202122; margin: 8px 0px 16px 0px
                     section#mwAaE  display: block; color: #202122
@@ -1449,7 +1449,7 @@ html  display: block; height: 100%
                         h3#Circulatory_system  display: inline; color: #101418; font-weight: 700; margin: 0px 0px 4px 0px
                       figure#mwAaY  display: table; color: #202122; background-color: #f8f9fa; margin: 8px 0px 20.8px 22.4px; min-width: 100px; text-align: center; float: right; clear: right; border-top: 1px solid #c8ccd1; border-right: 1px solid #c8ccd1; border-left: 1px solid #c8ccd1
                         a#mwAac  display: block; color: #3366cc; text-align: center; position: relative; ::after content: ""
-                          img#mwAag  display: inline; color: #202122; background-color: #ffffff; margin: 3px 3px 3px 3px; width: 250px; max-width: 100%; text-align: center; vertical-align: middle; border-top: 1px solid #c8ccd1; border-right: 1px solid #c8ccd1; border-bottom: 1px solid #c8ccd1; border-left: 1px solid #c8ccd1
+                          img#mwAag  display: inline; color: #202122; background-color: #ffffff; margin: 3px 3px 3px 3px; width: 250px; max-width: calc(100% - 8px); text-align: center; vertical-align: middle; border-top: 1px solid #c8ccd1; border-right: 1px solid #c8ccd1; border-bottom: 1px solid #c8ccd1; border-left: 1px solid #c8ccd1
                         figcaption#mwAak  display: table-caption; color: #202122; background-color: #f8f9fa; padding: 0px 6px 6px 6px; caption-side: bottom; ::before content: ""; border-right: 1px solid #c8ccd1; border-bottom: 1px solid #c8ccd1; border-left: 1px solid #c8ccd1
                       p#mwAao  display: block; color: #202122; margin: 8px 0px 16px 0px
                         a#mwAas  display: inline; color: #3366cc
@@ -1496,7 +1496,7 @@ html  display: block; height: 100%
                             span#mwAc8  display: inline; white-space: nowrap; color: #3366cc
                     figure#mwAdA  display: table; color: #202122; background-color: #f8f9fa; margin: 8px 0px 20.8px 22.4px; min-width: 100px; text-align: center; float: right; clear: right; border-top: 1px solid #c8ccd1; border-right: 1px solid #c8ccd1; border-left: 1px solid #c8ccd1
                       a#mwAdE  display: block; color: #3366cc; text-align: center; position: relative; ::after content: ""
-                        img#mwAdI  display: inline; color: #202122; background-color: #ffffff; margin: 3px 3px 3px 3px; width: 250px; max-width: 100%; text-align: center; vertical-align: middle; border-top: 1px solid #c8ccd1; border-right: 1px solid #c8ccd1; border-bottom: 1px solid #c8ccd1; border-left: 1px solid #c8ccd1
+                        img#mwAdI  display: inline; color: #202122; background-color: #ffffff; margin: 3px 3px 3px 3px; width: 250px; max-width: calc(100% - 8px); text-align: center; vertical-align: middle; border-top: 1px solid #c8ccd1; border-right: 1px solid #c8ccd1; border-bottom: 1px solid #c8ccd1; border-left: 1px solid #c8ccd1
                       figcaption#mwAdM  display: table-caption; color: #202122; background-color: #f8f9fa; padding: 0px 6px 6px 6px; caption-side: bottom; ::before content: ""; border-right: 1px solid #c8ccd1; border-bottom: 1px solid #c8ccd1; border-left: 1px solid #c8ccd1
                     p#mwAdQ  display: block; color: #202122; margin: 8px 0px 16px 0px
                       a#mwAdU  display: inline; color: #3366cc
@@ -1523,7 +1523,7 @@ html  display: block; height: 100%
                       h2#Bites_and_urticating_bristles  display: inline; color: #101418; text-decoration-line: underline; margin: 0px 0px 4px 0px
                     figure#mwAec  display: table; color: #202122; background-color: #f8f9fa; margin: 8px 0px 20.8px 22.4px; min-width: 100px; text-align: center; float: right; clear: right; border-top: 1px solid #c8ccd1; border-right: 1px solid #c8ccd1; border-left: 1px solid #c8ccd1
                       a#mwAeg  display: block; color: #3366cc; text-align: center; position: relative; ::after content: ""
-                        img#mwAek  display: inline; color: #202122; background-color: #ffffff; margin: 3px 3px 3px 3px; width: 250px; max-width: 100%; text-align: center; vertical-align: middle; border-top: 1px solid #c8ccd1; border-right: 1px solid #c8ccd1; border-bottom: 1px solid #c8ccd1; border-left: 1px solid #c8ccd1
+                        img#mwAek  display: inline; color: #202122; background-color: #ffffff; margin: 3px 3px 3px 3px; width: 250px; max-width: calc(100% - 8px); text-align: center; vertical-align: middle; border-top: 1px solid #c8ccd1; border-right: 1px solid #c8ccd1; border-bottom: 1px solid #c8ccd1; border-left: 1px solid #c8ccd1
                       figcaption#mwAeo  display: table-caption; color: #202122; background-color: #f8f9fa; padding: 0px 6px 6px 6px; caption-side: bottom; ::before content: ""; border-right: 1px solid #c8ccd1; border-bottom: 1px solid #c8ccd1; border-left: 1px solid #c8ccd1
                         i#mwAes  display: inline; color: #202122; font-style: italic; caption-side: bottom
                         a#mwAew  display: inline; color: #3366cc; caption-side: bottom
@@ -1617,7 +1617,7 @@ html  display: block; height: 100%
                         a#mwAiw  display: inline; color: #3366cc; font-style: italic
                     figure#mwAi0  display: table; color: #202122; background-color: #f8f9fa; margin: 8px 0px 20.8px 22.4px; min-width: 100px; text-align: center; float: right; clear: right; border-top: 1px solid #c8ccd1; border-right: 1px solid #c8ccd1; border-left: 1px solid #c8ccd1
                       a#mwAi4  display: block; color: #3366cc; text-align: center; position: relative; ::after content: ""
-                        img#mwAi8  display: inline; color: #202122; background-color: #ffffff; margin: 3px 3px 3px 3px; width: 250px; max-width: 100%; text-align: center; vertical-align: middle; border-top: 1px solid #c8ccd1; border-right: 1px solid #c8ccd1; border-bottom: 1px solid #c8ccd1; border-left: 1px solid #c8ccd1
+                        img#mwAi8  display: inline; color: #202122; background-color: #ffffff; margin: 3px 3px 3px 3px; width: 250px; max-width: calc(100% - 8px); text-align: center; vertical-align: middle; border-top: 1px solid #c8ccd1; border-right: 1px solid #c8ccd1; border-bottom: 1px solid #c8ccd1; border-left: 1px solid #c8ccd1
                       figcaption#mwAjA  display: table-caption; color: #202122; background-color: #f8f9fa; padding: 0px 6px 6px 6px; caption-side: bottom; ::before content: ""; border-right: 1px solid #c8ccd1; border-bottom: 1px solid #c8ccd1; border-left: 1px solid #c8ccd1
                         i#mwAjE  display: inline; color: #202122; font-style: italic; caption-side: bottom
                           a#mwAjI  display: inline; color: #3366cc; font-style: italic; caption-side: bottom
@@ -1649,7 +1649,7 @@ html  display: block; height: 100%
                       h2#Life_cycle  display: inline; color: #101418; text-decoration-line: underline; margin: 0px 0px 4px 0px
                     figure#mwAkk  display: table; color: #202122; background-color: #f8f9fa; margin: 8px 0px 20.8px 22.4px; min-width: 100px; text-align: center; float: right; clear: right; border-top: 1px solid #c8ccd1; border-right: 1px solid #c8ccd1; border-left: 1px solid #c8ccd1
                       a#mwAko  display: block; color: #3366cc; text-align: center; position: relative; ::after content: ""
-                        img#mwAks  display: inline; color: #202122; background-color: #ffffff; margin: 3px 3px 3px 3px; width: 250px; max-width: 100%; text-align: center; vertical-align: middle; border-top: 1px solid #c8ccd1; border-right: 1px solid #c8ccd1; border-bottom: 1px solid #c8ccd1; border-left: 1px solid #c8ccd1
+                        img#mwAks  display: inline; color: #202122; background-color: #ffffff; margin: 3px 3px 3px 3px; width: 250px; max-width: calc(100% - 8px); text-align: center; vertical-align: middle; border-top: 1px solid #c8ccd1; border-right: 1px solid #c8ccd1; border-bottom: 1px solid #c8ccd1; border-left: 1px solid #c8ccd1
                       figcaption#mwAkw  display: table-caption; color: #202122; background-color: #f8f9fa; padding: 0px 6px 6px 6px; caption-side: bottom; ::before content: ""; border-right: 1px solid #c8ccd1; border-bottom: 1px solid #c8ccd1; border-left: 1px solid #c8ccd1
                     p#mwAk0  display: block; color: #202122; margin: 8px 0px 16px 0px
                       a#mwAk4  display: inline; color: #3366cc
@@ -1680,7 +1680,7 @@ html  display: block; height: 100%
                         h3#Reproduction  display: inline; color: #101418; font-weight: 700; margin: 0px 0px 4px 0px
                       figure#mwAmM  display: table; color: #202122; background-color: #f8f9fa; margin: 8px 0px 20.8px 22.4px; min-width: 100px; text-align: center; float: right; clear: right; border-top: 1px solid #c8ccd1; border-right: 1px solid #c8ccd1; border-left: 1px solid #c8ccd1
                         a#mwAmQ  display: block; color: #3366cc; text-align: center; position: relative; ::after content: ""
-                          img#mwAmU  display: inline; color: #202122; background-color: #ffffff; margin: 3px 3px 3px 3px; width: 250px; max-width: 100%; text-align: center; vertical-align: middle; border-top: 1px solid #c8ccd1; border-right: 1px solid #c8ccd1; border-bottom: 1px solid #c8ccd1; border-left: 1px solid #c8ccd1
+                          img#mwAmU  display: inline; color: #202122; background-color: #ffffff; margin: 3px 3px 3px 3px; width: 250px; max-width: calc(100% - 8px); text-align: center; vertical-align: middle; border-top: 1px solid #c8ccd1; border-right: 1px solid #c8ccd1; border-bottom: 1px solid #c8ccd1; border-left: 1px solid #c8ccd1
                         figcaption#mwAmY  display: table-caption; color: #202122; background-color: #f8f9fa; padding: 0px 6px 6px 6px; caption-side: bottom; ::before content: ""; border-right: 1px solid #c8ccd1; border-bottom: 1px solid #c8ccd1; border-left: 1px solid #c8ccd1
                           i#mwAmc  display: inline; color: #202122; font-style: italic; caption-side: bottom
                             a#mwAmg  display: inline; color: #3366cc; font-style: italic; caption-side: bottom

@@ -400,19 +400,14 @@ fn describe(style: &ComputedStyle) -> String {
 
 /// A length or percentage as CSS, like `16px` or `50%`.
 fn length_css(value: LengthPercentage) -> String {
-    match value {
-        LengthPercentage::Px(px) => format!("{px}px"),
-        LengthPercentage::Percent(percent) => format!("{percent}%"),
-    }
+    value.to_css()
 }
 
 /// A length, percentage or `auto` as CSS.
 fn auto_css(value: LengthPercentageAuto) -> String {
-    match value {
-        LengthPercentageAuto::Auto => "auto".to_string(),
-        LengthPercentageAuto::Px(px) => length_css(LengthPercentage::Px(px)),
-        LengthPercentageAuto::Percent(percent) => length_css(LengthPercentage::Percent(percent)),
-    }
+    value
+        .non_auto()
+        .map_or_else(|| "auto".to_string(), LengthPercentage::to_css)
 }
 
 /// A colour as `#rrggbb`, or `#rrggbbaa` if it is not opaque.

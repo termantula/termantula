@@ -375,19 +375,12 @@ struct Flow<'a> {
 /// The used size of a length or percentage, given the containing block's
 /// width.
 fn resolve(value: LengthPercentage, containing: f32) -> f32 {
-    match value {
-        LengthPercentage::Px(px) => px,
-        LengthPercentage::Percent(percent) => containing * percent / 100.0,
-    }
+    value.resolve(containing)
 }
 
 /// As [`resolve`], or `None` for `auto`.
 fn resolve_auto(value: LengthPercentageAuto, containing: f32) -> Option<f32> {
-    match value {
-        LengthPercentageAuto::Auto => None,
-        LengthPercentageAuto::Px(px) => Some(px),
-        LengthPercentageAuto::Percent(percent) => Some(containing * percent / 100.0),
-    }
+    value.resolve(containing)
 }
 
 /// The widths across a block box, from CSS 2.1 section 10.3.3.
@@ -404,8 +397,8 @@ fn block_widths(style: &ComputedStyle, containing: f32) -> Widths {
     let [_, margin_right, _, margin_left] = style.margin;
     let mut margin_left = resolve_auto(margin_left, containing);
     let margin_right = resolve_auto(margin_right, containing);
-    let padding_left = resolve(style.padding[3], containing);
-    let padding_right = resolve(style.padding[1], containing);
+    let padding_left = resolve(style.padding[3], containing).max(0.0);
+    let padding_right = resolve(style.padding[1], containing).max(0.0);
     // With `box-sizing: border-box`, the widths include the padding (and
     // the border, which we don't draw yet), so take it off to get the
     // content width. It can't go below 0.
@@ -531,9 +524,9 @@ impl Flow<'_> {
         let widths = block_widths(style, containing);
         let border_x = x + widths.margin_left;
         let content_x = border_x + widths.padding_left;
-        let padding_top = resolve(style.padding[0], containing);
-        let padding_bottom = resolve(style.padding[2], containing);
-        let padding_right = resolve(style.padding[1], containing);
+        let padding_top = resolve(style.padding[0], containing).max(0.0);
+        let padding_bottom = resolve(style.padding[2], containing).max(0.0);
+        let padding_right = resolve(style.padding[1], containing).max(0.0);
         let content_y = y + padding_top;
         let text = text_style(style, &parent_text);
         let starts = Starts {
@@ -923,6 +916,7 @@ fn margins_collapse_into(display: Display) -> bool {
 fn is_zero(value: LengthPercentage) -> bool {
     match value {
         LengthPercentage::Px(amount) | LengthPercentage::Percent(amount) => amount == 0.0,
+        LengthPercentage::Calc { px, percent } => px == 0.0 && percent == 0.0,
     }
 }
 

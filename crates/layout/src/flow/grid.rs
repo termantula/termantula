@@ -12,12 +12,26 @@ use taffy::{
     TrackSizingFunction,
 };
 
-/// Sets the grid container properties of `taffy_style` from `grid`.
-pub(super) fn container_style(grid: &GridStyle, taffy_style: &mut taffy::Style) {
-    taffy_style.grid_template_columns = track_list(&grid.template_columns);
-    taffy_style.grid_template_rows = track_list(&grid.template_rows);
-    taffy_style.grid_auto_columns = grid.auto_columns.iter().map(track).collect();
-    taffy_style.grid_auto_rows = grid.auto_rows.iter().map(track).collect();
+/// Sets the grid container properties of `taffy_style` from `grid`, for a
+/// container `width` pixels wide, if that is known (for `calc()` in its
+/// columns).
+pub(super) fn container_style(
+    grid: &GridStyle,
+    taffy_style: &mut taffy::Style,
+    width: Option<f32>,
+) {
+    taffy_style.grid_template_columns = track_list(&grid.template_columns, width);
+    taffy_style.grid_template_rows = track_list(&grid.template_rows, None);
+    taffy_style.grid_auto_columns = grid
+        .auto_columns
+        .iter()
+        .map(|size| track(size, width))
+        .collect();
+    taffy_style.grid_auto_rows = grid
+        .auto_rows
+        .iter()
+        .map(|size| track(size, None))
+        .collect();
     taffy_style.grid_auto_flow = match (grid.auto_flow.column, grid.auto_flow.dense) {
         (false, false) => GridAutoFlow::Row,
         (true, false) => GridAutoFlow::Column,
@@ -66,11 +80,12 @@ fn placement(line: &GridLine) -> GridPlacement {
     }
 }
 
-/// `grid-template-columns` or `grid-template-rows`, for `taffy`.
-fn track_list(list: &[TrackListItem]) -> Vec<GridTemplateComponent<String>> {
+/// `grid-template-columns` or `grid-template-rows`, for `taffy`, with
+/// `calc()` worked out against `basis` (see [`super::flex::length`]).
+fn track_list(list: &[TrackListItem], basis: Option<f32>) -> Vec<GridTemplateComponent<String>> {
     list.iter()
         .map(|item| match item {
-            TrackListItem::Track(size) => GridTemplateComponent::Single(track(size)),
+            TrackListItem::Track(size) => GridTemplateComponent::Single(track(size, basis)),
             TrackListItem::Repeat(repeat, tracks) => {
                 GridTemplateComponent::Repeat(GridTemplateRepetition {
                     count: match repeat {
@@ -78,7 +93,7 @@ fn track_list(list: &[TrackListItem]) -> Vec<GridTemplateComponent<String>> {
                         Repeat::AutoFill => RepetitionCount::AutoFill,
                         Repeat::AutoFit => RepetitionCount::AutoFit,
                     },
-                    tracks: tracks.iter().map(track).collect(),
+                    tracks: tracks.iter().map(|size| track(size, basis)).collect(),
                     // No line names: `taffy` wants none, or one set for
                     // each line.
                     line_names: Vec::new(),
@@ -88,9 +103,16 @@ fn track_list(list: &[TrackListItem]) -> Vec<GridTemplateComponent<String>> {
         .collect()
 }
 
-/// One track's size, for `taffy`.
-fn track(size: &TrackSize) -> TrackSizingFunction {
+/// One track's size, for `taffy`, with `calc()` worked out against
+/// `basis`.
+fn track(size: &TrackSize, basis: Option<f32>) -> TrackSizingFunction {
+    // What `calc()` comes to, in pixels.
+    let calc =
+        |value: LengthPercentage| basis.map_or(value.px().unwrap_or(0.0), |b| value.resolve(b));
     let min = match size.min {
+        TrackBreadth::Length(value @ LengthPercentage::Calc { .. }) => {
+            MinTrackSizingFunction::length(calc(value))
+        }
         TrackBreadth::Length(LengthPercentage::Px(px)) => MinTrackSizingFunction::length(px),
         TrackBreadth::Length(LengthPercentage::Percent(percent)) => {
             MinTrackSizingFunction::percent(percent / 100.0)
@@ -104,6 +126,12 @@ fn track(size: &TrackSize) -> TrackSizingFunction {
         }
     };
     let max = match size.max {
+        TrackBreadth::Length(value @ LengthPercentage::Calc { .. }) => {
+            MaxTrackSizingFunction::length(calc(value))
+        }
+        TrackBreadth::FitContent(value @ LengthPercentage::Calc { .. }) => {
+            MaxTrackSizingFunction::fit_content_px(calc(value))
+        }
         TrackBreadth::Length(LengthPercentage::Px(px)) => MaxTrackSizingFunction::length(px),
         TrackBreadth::Length(LengthPercentage::Percent(percent)) => {
             MaxTrackSizingFunction::percent(percent / 100.0)

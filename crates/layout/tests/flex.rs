@@ -180,3 +180,14 @@ fn items_placed_at_fractions_of_a_pixel_keep_their_text_on_one_line() {
                 <li><a href=/7>Travel</a></ul>";
     assert_eq!(screen(html, 640.0).len(), 1);
 }
+
+#[test]
+fn calc_in_a_flex_item_is_of_the_container() {
+    let html = "<div style='display: flex'>\
+                <div id=a style='flex: 0 0 calc(50% - 16px)'>a</div>\
+                <div id=b style='width: calc(25% + 8px); margin-left: calc(5% - 16px)'>b</div></div>";
+    let a = rect(html, 320.0, "a");
+    let b = rect(html, 320.0, "b");
+    assert_eq!((a.x, a.width), (0.0, 144.0));
+    assert_eq!((b.x, b.width), (144.0, 88.0));
+}

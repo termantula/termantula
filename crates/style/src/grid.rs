@@ -303,10 +303,7 @@ impl TrackBreadth {
 
 /// A length or percentage as CSS.
 fn length_css(value: LengthPercentage) -> String {
-    match value {
-        LengthPercentage::Px(px) => format!("{px}px"),
-        LengthPercentage::Percent(percent) => format!("{percent}%"),
-    }
+    value.to_css()
 }
 
 /// The grid properties we support, shorthands included.

@@ -133,7 +133,7 @@ impl Flow<'_> {
             .iter()
             .map(|&item| {
                 taffy
-                    .new_leaf_with_context(item_style(&tree.get(item).style), item)
+                    .new_leaf_with_context(item_style(&tree.get(item).style, width), item)
                     .ok()
             })
             .collect::<Option<Vec<_>>>()?;
@@ -195,7 +195,7 @@ impl Flow<'_> {
         let mut style = self.tree.get(id).style.clone();
         style.padding = style
             .padding
-            .map(|padding| LengthPercentage::Px(resolve(padding, containing)));
+            .map(|padding| LengthPercentage::Px(resolve(padding, containing).max(0.0)));
         style.width = LengthPercentageAuto::Px(size.width);
         style.box_sizing = BoxSizing::BorderBox;
         style.margin = [LengthPercentageAuto::Px(0.0); 4];
@@ -302,10 +302,7 @@ impl Flow<'_> {
             flex.direction,
             FlexDirection::Row | FlexDirection::RowReverse
         );
-        let gap = match flex.column_gap {
-            LengthPercentage::Px(px) => columns_for(px),
-            LengthPercentage::Percent(_) => 0,
-        };
+        let gap = flex.column_gap.px().map_or(0, columns_for);
         for (index, &item) in layout_box.children.iter().enumerate() {
             let item_sizes = self.outer_sizes(item);
             if row {
@@ -370,22 +367,31 @@ fn container_style(style: &ComputedStyle, width: Option<f32>) -> taffy::Style {
         align_items: item_align(flex.align_items),
         justify_items: item_align(flex.justify_items),
         gap: Size {
-            width: length(flex.column_gap),
-            height: length(flex.row_gap),
+            width: length(flex.column_gap, width),
+            height: length(flex.row_gap, None),
         },
         ..taffy::Style::default()
     };
     if style.display == Display::Grid {
-        grid::container_style(style.grid(), &mut taffy_style);
+        grid::container_style(style.grid(), &mut taffy_style, width);
     }
     taffy_style
 }
 
-/// The `taffy` style for a flex or grid item.
-fn item_style(style: &ComputedStyle) -> taffy::Style {
+/// The `taffy` style for a flex or grid item, in a container `width`
+/// pixels wide if that is known (for `calc()`). Margins and padding are
+/// percentages of the container's width, even above and below.
+fn item_style(style: &ComputedStyle, width: Option<f32>) -> taffy::Style {
     let flex = &style.flex;
-    let [top, right, bottom, left] = style.margin.map(length_auto);
-    let [padding_top, padding_right, padding_bottom, padding_left] = style.padding.map(length);
+    let [top, right, bottom, left] = style.margin.map(|margin| length_auto(margin, width));
+    let [padding_top, padding_right, padding_bottom, padding_left] =
+        style.padding.map(|padding| match padding {
+            // A padding can't be negative: a `calc()` that is comes to 0.
+            LengthPercentage::Calc { px, .. } => taffy::LengthPercentage::length(
+                width.map_or(px, |width| padding.resolve(width)).max(0.0),
+            ),
+            _ => length(padding, width),
+        });
     // A minimum width of 0 is how `auto` is parsed. For a flex item, `auto`
     // means it won't shrink narrower than its longest word; so does an
     // explicit 0 here, as text squeezed narrower would run into the next
@@ -393,7 +399,7 @@ fn item_style(style: &ComputedStyle) -> taffy::Style {
     // See https://www.w3.org/TR/css-flexbox-1/#min-size-auto
     let min_width = match style.min_width {
         LengthPercentage::Px(0.0) => taffy::LengthPercentageAuto::auto(),
-        other => length(other).into(),
+        other => length(other, width).into(),
     };
     let mut taffy_style = taffy::Style {
         margin: Sides {
@@ -409,7 +415,7 @@ fn item_style(style: &ComputedStyle) -> taffy::Style {
             bottom: padding_bottom,
         },
         size: Size {
-            width: length_auto(style.width).into(),
+            width: length_auto(style.width, width).into(),
             height: Dimension::auto(),
         },
         min_size: Size {
@@ -420,7 +426,7 @@ fn item_style(style: &ComputedStyle) -> taffy::Style {
             width: style
                 .max_width
                 .map_or(taffy::LengthPercentageAuto::auto(), |max| {
-                    length(max).into()
+                    length(max, width).into()
                 }),
             height: taffy::LengthPercentageAuto::auto(),
         },
@@ -432,7 +438,15 @@ fn item_style(style: &ComputedStyle) -> taffy::Style {
         flex_shrink: flex.shrink,
         flex_basis: match flex.basis {
             FlexBasis::Auto | FlexBasis::Content => Dimension::auto(),
-            FlexBasis::Length(basis) => taffy::LengthPercentageAuto::from(length(basis)).into(),
+            // A basis is of the main axis: the width, in a row.
+            FlexBasis::Length(basis) => {
+                let row = matches!(
+                    flex.direction,
+                    FlexDirection::Row | FlexDirection::RowReverse
+                );
+                let main = if row { width } else { None };
+                taffy::LengthPercentageAuto::from(length(basis, main)).into()
+            }
         },
         align_self: flex.align_self.map(item_align),
         justify_self: flex.justify_self.map(item_align),
@@ -442,23 +456,27 @@ fn item_style(style: &ComputedStyle) -> taffy::Style {
     taffy_style
 }
 
-/// A length or percentage, for `taffy`.
-fn length(value: LengthPercentage) -> taffy::LengthPercentage {
+/// A length or percentage, for `taffy`. A `calc()` of both is worked out
+/// here, against `basis`, the container's width if it is known (else its
+/// percentage is left out): `taffy` would need a tree of our own to
+/// work it out itself.
+pub(super) fn length(value: LengthPercentage, basis: Option<f32>) -> taffy::LengthPercentage {
     match value {
         LengthPercentage::Px(px) => taffy::LengthPercentage::length(px),
         LengthPercentage::Percent(percent) => taffy::LengthPercentage::percent(percent / 100.0),
+        LengthPercentage::Calc { px, .. } => {
+            taffy::LengthPercentage::length(basis.map_or(px, |basis| value.resolve(basis)))
+        }
     }
 }
 
-/// A length, percentage or `auto`, for `taffy`.
-fn length_auto(value: LengthPercentageAuto) -> taffy::LengthPercentageAuto {
-    match value {
-        LengthPercentageAuto::Auto => taffy::LengthPercentageAuto::auto(),
-        LengthPercentageAuto::Px(px) => taffy::LengthPercentageAuto::length(px),
-        LengthPercentageAuto::Percent(percent) => {
-            taffy::LengthPercentageAuto::percent(percent / 100.0)
-        }
-    }
+/// A length, percentage or `auto`, for `taffy`, as [`length`] makes them.
+fn length_auto(value: LengthPercentageAuto, basis: Option<f32>) -> taffy::LengthPercentageAuto {
+    value
+        .non_auto()
+        .map_or(taffy::LengthPercentageAuto::auto(), |value| {
+            length(value, basis).into()
+        })
 }
 
 /// `justify-content` or `align-content`, for `taffy`.

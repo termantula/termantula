@@ -852,3 +852,14 @@ fn table_cells_are_as_narrow_as_lists_with_separators_allow() {
         assert!(line.rect.x + line.rect.width <= 640.0, "{line:?}");
     }
 }
+
+#[test]
+fn calc_mixes_lengths_and_percentages() {
+    // 100% of 640px, less 4em; a margin of half, less 128px.
+    let html = "<div id=d style='width: calc(100% - 4em); margin-left: calc(50% - 128px)'>x</div>";
+    let (x, _, width, _) = rect(html, "d");
+    assert_eq!((x, width), (192.0, 576.0));
+    // A padding can't be negative: one that comes to less is 0.
+    let html = "<div id=d style='padding-left: calc(5% - 64px)'><p id=p>x</p></div>";
+    assert_eq!(rect(html, "p").0, 0.0);
+}

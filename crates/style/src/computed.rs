@@ -240,15 +240,23 @@ fn length(value: LengthPercentage) -> String {
     match value {
         LengthPercentage::Px(value) => px(value),
         LengthPercentage::Percent(percent) => format!("{}%", number(percent)),
+        LengthPercentage::Calc {
+            px: amount,
+            percent,
+        } if amount < 0.0 => {
+            format!("calc({}% - {})", number(percent), px(-amount))
+        }
+        LengthPercentage::Calc {
+            px: amount,
+            percent,
+        } => {
+            format!("calc({}% + {})", number(percent), px(amount))
+        }
     }
 }
 
 fn auto(value: LengthPercentageAuto) -> String {
-    match value {
-        LengthPercentageAuto::Auto => "auto".to_string(),
-        LengthPercentageAuto::Px(value) => px(value),
-        LengthPercentageAuto::Percent(percent) => format!("{}%", number(percent)),
-    }
+    value.non_auto().map_or_else(|| "auto".to_string(), length)
 }
 
 #[cfg(test)]

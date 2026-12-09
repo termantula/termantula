@@ -70,7 +70,9 @@ impl ImageBox {
 pub(crate) fn image_size(style: &ComputedStyle, natural: Option<(f32, f32)>) -> Option<(f32, f32)> {
     let px = |value: LengthPercentageAuto| match value {
         LengthPercentageAuto::Px(px) => Some(px),
-        LengthPercentageAuto::Auto | LengthPercentageAuto::Percent(_) => None,
+        LengthPercentageAuto::Auto
+        | LengthPercentageAuto::Percent(_)
+        | LengthPercentageAuto::Calc { .. } => None,
     };
     let width = px(style.width);
     let height = px(style.height);

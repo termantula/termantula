@@ -292,10 +292,7 @@ fn row_cells(tree: &BoxTree, row: BoxId) -> Vec<BoxId> {
 /// A fixed size in pixels, ignoring percentages, which can't be known
 /// before the width is.
 fn fixed(value: LengthPercentage) -> f32 {
-    match value {
-        LengthPercentage::Px(px) => px,
-        LengthPercentage::Percent(_) => 0.0,
-    }
+    value.px().unwrap_or(0.0)
 }
 
 /// Shares `amount` out in proportion to `weights`, in whole numbers. What
@@ -925,7 +922,9 @@ impl Flow<'_> {
         let layout_box = tree.get(id);
         let style = &layout_box.style;
         let link = layout_box.link.or(parent_link);
-        let [top, right, bottom, left] = style.padding.map(|padding| resolve(padding, width));
+        let [top, right, bottom, left] = style
+            .padding
+            .map(|padding| resolve(padding, width).max(0.0));
         // Padding above and below is rounded to whole lines, so that the
         // text of cells in a row starts on the same line even if their
         // padding differs by less than a line.

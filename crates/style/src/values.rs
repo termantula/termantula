@@ -348,6 +348,46 @@ pub enum LengthPercentage {
     Px(f32),
     /// A percentage, such as 50.0 for `50%`.
     Percent(f32),
+    /// Pixels plus a percentage, from `calc()`, such as
+    /// `calc(100% - 2em)`.
+    Calc {
+        /// The pixels.
+        px: f32,
+        /// The percentage, such as 100.0 for `100%`.
+        percent: f32,
+    },
+}
+
+impl LengthPercentage {
+    /// The length in pixels, with a percentage taken of `basis`.
+    pub fn resolve(self, basis: f32) -> f32 {
+        match self {
+            LengthPercentage::Px(px) => px,
+            LengthPercentage::Percent(percent) => basis * percent / 100.0,
+            LengthPercentage::Calc { px, percent } => px + basis * percent / 100.0,
+        }
+    }
+
+    /// The length in pixels, if it doesn't depend on what it is measured
+    /// against.
+    pub fn px(self) -> Option<f32> {
+        match self {
+            LengthPercentage::Px(px) => Some(px),
+            LengthPercentage::Percent(_) | LengthPercentage::Calc { .. } => None,
+        }
+    }
+
+    /// The value as CSS, like `16px`, `50%` or `calc(100% - 32px)`.
+    pub fn to_css(self) -> String {
+        match self {
+            LengthPercentage::Px(px) => format!("{px}px"),
+            LengthPercentage::Percent(percent) => format!("{percent}%"),
+            LengthPercentage::Calc { px, percent } if px < 0.0 => {
+                format!("calc({percent}% - {}px)", -px)
+            }
+            LengthPercentage::Calc { px, percent } => format!("calc({percent}% + {px}px)"),
+        }
+    }
 }
 
 /// A length, a percentage or `auto` (as for margins and `width`).
@@ -359,6 +399,43 @@ pub enum LengthPercentageAuto {
     Px(f32),
     /// A percentage, such as 50.0 for `50%`.
     Percent(f32),
+    /// Pixels plus a percentage, from `calc()`.
+    Calc {
+        /// The pixels.
+        px: f32,
+        /// The percentage, such as 100.0 for `100%`.
+        percent: f32,
+    },
+}
+
+impl LengthPercentageAuto {
+    /// The length or percentage, or `None` for `auto`.
+    pub fn non_auto(self) -> Option<LengthPercentage> {
+        match self {
+            LengthPercentageAuto::Auto => None,
+            LengthPercentageAuto::Px(px) => Some(LengthPercentage::Px(px)),
+            LengthPercentageAuto::Percent(percent) => Some(LengthPercentage::Percent(percent)),
+            LengthPercentageAuto::Calc { px, percent } => {
+                Some(LengthPercentage::Calc { px, percent })
+            }
+        }
+    }
+
+    /// The length in pixels, with a percentage taken of `basis`, or `None`
+    /// for `auto`.
+    pub fn resolve(self, basis: f32) -> Option<f32> {
+        self.non_auto().map(|length| length.resolve(basis))
+    }
+}
+
+impl From<LengthPercentage> for LengthPercentageAuto {
+    fn from(length: LengthPercentage) -> Self {
+        match length {
+            LengthPercentage::Px(px) => LengthPercentageAuto::Px(px),
+            LengthPercentage::Percent(percent) => LengthPercentageAuto::Percent(percent),
+            LengthPercentage::Calc { px, percent } => LengthPercentageAuto::Calc { px, percent },
+        }
+    }
 }
 
 /// Values of `box-sizing`: which box `width`, `min-width` and `max-width`
@@ -1051,8 +1128,13 @@ pub(crate) fn parse_length_percentage(input: &mut Parser) -> Result<LengthPercen
         Token::Number { value: 0.0, .. } => Ok(LengthPercentage::Px(0.0)),
         Token::Function(name) if name.eq_ignore_ascii_case("calc") => {
             match input.parse_nested_block(crate::media::parse_sum)? {
-                crate::media::Calc::Length(px) => Ok(LengthPercentage::Px(px)),
-                crate::media::Calc::Percent(percent) => Ok(LengthPercentage::Percent(percent)),
+                crate::media::Calc::Length { px, percent: 0.0 } => Ok(LengthPercentage::Px(px)),
+                crate::media::Calc::Length { px: 0.0, percent } => {
+                    Ok(LengthPercentage::Percent(percent))
+                }
+                crate::media::Calc::Length { px, percent } => {
+                    Ok(LengthPercentage::Calc { px, percent })
+                }
                 // A number is not a length, even 0.
                 crate::media::Calc::Number(_) => Err(input.new_error_for_next_token()),
             }
@@ -1069,10 +1151,7 @@ fn parse_length_percentage_auto(input: &mut Parser) -> Result<LengthPercentageAu
     {
         return Ok(LengthPercentageAuto::Auto);
     }
-    Ok(match parse_length_percentage(input)? {
-        LengthPercentage::Px(px) => LengthPercentageAuto::Px(px),
-        LengthPercentage::Percent(percent) => LengthPercentageAuto::Percent(percent),
-    })
+    Ok(parse_length_percentage(input)?.into())
 }
 
 /// Parses a padding: a length or percentage that is not negative.
@@ -1480,7 +1559,9 @@ fn parse_clip(input: &mut Parser) -> Result<bool, Error> {
             match parse_length_percentage_auto(input)? {
                 LengthPercentageAuto::Px(px) => sides.push(Some(px)),
                 LengthPercentageAuto::Auto => sides.push(None),
-                LengthPercentageAuto::Percent(_) => return Err(input.new_error_for_next_token()),
+                LengthPercentageAuto::Percent(_) | LengthPercentageAuto::Calc { .. } => {
+                    return Err(input.new_error_for_next_token());
+                }
             }
         }
         let [top, right, bottom, left] = sides[..] else {
@@ -1584,7 +1665,9 @@ fn parse_transform(input: &mut Parser) -> Result<bool, Error> {
             let mut away = false;
             while !input.is_exhausted() {
                 match input.try_parse(parse_length_percentage) {
-                    Ok(LengthPercentage::Percent(percent)) => {
+                    Ok(
+                        LengthPercentage::Percent(percent) | LengthPercentage::Calc { percent, .. },
+                    ) => {
                         away |= translate && percent.abs() >= 100.0;
                     }
                     Ok(LengthPercentage::Px(_)) => {}

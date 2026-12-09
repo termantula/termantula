@@ -177,7 +177,9 @@ impl Flow<'_> {
             .margin
             .map(|margin| resolve_auto(margin, block.width).unwrap_or(0.0));
         let [margin_top, margin_right, margin_bottom, margin_left] = margins;
-        let padding = style.padding.map(|padding| resolve(padding, block.width));
+        let padding = style
+            .padding
+            .map(|padding| resolve(padding, block.width).max(0.0));
         let horizontal = margin_left + margin_right;
 
         // The border box's width: as set; or between `left` and `right`;
@@ -299,6 +301,8 @@ pub(super) fn sized(
 fn known_height(value: LengthPercentageAuto) -> Option<f32> {
     match value {
         LengthPercentageAuto::Px(px) => Some(px),
-        LengthPercentageAuto::Auto | LengthPercentageAuto::Percent(_) => None,
+        LengthPercentageAuto::Auto
+        | LengthPercentageAuto::Percent(_)
+        | LengthPercentageAuto::Calc { .. } => None,
     }
 }
