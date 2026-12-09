@@ -6,10 +6,12 @@ Termantula parses HTML and CSS, lays out the page and draws it in the terminal
 itself. It does not embed Chromium, Firefox or WebKit. The aim is to render the
 document web well: articles, docs, Wikipedia, forums, blogs and search results.
 
-**Status:** early days. Milestone 1 ("it's a pager") is in progress: you can
-open a page in a full-screen view, follow its links and go back, or print it
-as plain text. There is no CSS yet. See [docs/SUPPORT.md](docs/SUPPORT.md) for
-what is supported.
+**Status:** early days, before the first release. Pages are styled with
+their CSS (block, inline, flex, grid and table layout), shown with images
+where the terminal can draw them, and their JavaScript runs. Tabs, history,
+link hints, search and forms work in the viewer, and any page can be
+printed as plain text. See [docs/SUPPORT.md](docs/SUPPORT.md) for what is
+supported.
 
 ## Building
 

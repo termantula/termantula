@@ -20,6 +20,10 @@ html  display: block
       li  display: list-item
       li  display: list-item
     p#count  display: block; margin: 16px 0px 16px 0px
+    p#card  display: block; margin: 16px 0px 16px 0px
+      b  display: inline; font-weight: 700
+      em  display: inline; font-style: italic
+      code  display: inline
     div#more  display: none
     script  display: none
     a  display: inline; color: #0000ee; text-decoration-line: underline

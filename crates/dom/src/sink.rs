@@ -27,20 +27,24 @@ pub(crate) struct Sink {
     /// an element, so that a parser bug cannot crash the browser. It is in a
     /// `RefCell` only so that it can be lent out the same way as a real name.
     fallback_name: RefCell<QualName>,
+    /// Whether it builds a fragment (for `innerHTML`) rather than a page:
+    /// then the scripts it makes never run.
+    fragment: bool,
 }
 
 impl Sink {
     /// Creates a sink holding just the root `#document` node.
     pub(crate) fn new() -> Sink {
+        Sink::with_document(Document::default(), false)
+    }
+
+    /// Creates a sink that adds to `document`, for a fragment (see
+    /// [`Sink::fragment`]) or not.
+    pub(crate) fn with_document(document: Document, fragment: bool) -> Sink {
         Sink {
-            document: RefCell::new(Document {
-                nodes: vec![Node {
-                    parent: None,
-                    children: Vec::new(),
-                    data: NodeData::Document,
-                }],
-            }),
+            document: RefCell::new(document),
             fallback_name: RefCell::new(QualName::new(None, ns!(), local_name!(""))),
+            fragment,
         }
     }
 
@@ -158,9 +162,12 @@ impl TreeSink for Sink {
             template_contents,
             mathml_annotation_xml_integration_point: flags.mathml_annotation_xml_integration_point,
             state: Default::default(),
+            // A script in a fragment is marked as started, so it never
+            // runs: scripts in `innerHTML` don't.
+            // See https://html.spec.whatwg.org/multipage/parsing.html#create-an-element-for-the-token
             script: crate::ScriptFlags {
                 parser_inserted: is_script,
-                already_started: false,
+                already_started: is_script && self.fragment,
             },
         }))
     }

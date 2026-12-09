@@ -32,6 +32,10 @@
   document.getElementById('count').textContent =
     `${document.querySelectorAll('li').length} items, made by a script.`;
   document.getElementById('more').classList.add('collapsed');
+  // Markup from a string, as many sites build their pages.
+  document.getElementById('count').insertAdjacentHTML('afterend',
+    '<p id="card">Written with <b>innerHTML</b>: <em>bold &amp; italic</em>.</p>');
+  document.getElementById('card').innerHTML += ' <code>+=</code> adds to it.';
   const link = document.createElement('a');
   link.setAttribute('href', '/elsewhere');
   link.append('A link made by a script');

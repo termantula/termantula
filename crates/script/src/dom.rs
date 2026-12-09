@@ -261,6 +261,51 @@ pub(crate) fn install<'js>(ctx: &Ctx<'js>, shared: &Arc<Shared>) -> rquickjs::Re
 
     let s = reader(shared);
     functions.set(
+        "innerHtml",
+        Function::new(ctx.clone(), move |id: u32| -> String {
+            let document = lock(&s.document);
+            node(&document, id).map_or_else(String::new, |id| document.inner_html(id))
+        })?,
+    )?;
+
+    let s = reader(shared);
+    functions.set(
+        "outerHtml",
+        Function::new(ctx.clone(), move |id: u32| -> String {
+            let document = lock(&s.document);
+            node(&document, id).map_or_else(String::new, |id| document.outer_html(id))
+        })?,
+    )?;
+
+    let s = reader(shared);
+    functions.set(
+        "setInnerHtml",
+        Function::new(ctx.clone(), move |id: u32, html: String| {
+            let mut document = lock(&s.document);
+            if let Some(id) = node(&document, id) {
+                document.set_inner_html(id, &html);
+                s.changed.store(true, Ordering::Relaxed);
+            }
+        })?,
+    )?;
+
+    // Returns a new fragment, outside the tree, holding what `html` makes
+    // when it is parsed inside `context`.
+    let s = reader(shared);
+    functions.set(
+        "parseFragment",
+        Function::new(
+            ctx.clone(),
+            move |context: u32, html: String| -> Option<u32> {
+                let mut document = lock(&s.document);
+                let context = node(&document, context)?;
+                Some(index(document.parse_fragment(context, &html)))
+            },
+        )?,
+    )?;
+
+    let s = reader(shared);
+    functions.set(
         "query",
         Function::new(
             ctx.clone(),

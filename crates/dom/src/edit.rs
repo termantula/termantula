@@ -42,7 +42,7 @@ impl Document {
     }
 
     /// Adds a new node, not yet in the tree.
-    fn add(&mut self, data: NodeData) -> NodeId {
+    pub(crate) fn add(&mut self, data: NodeData) -> NodeId {
         self.nodes.push(Node {
             parent: None,
             children: Vec::new(),

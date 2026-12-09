@@ -8,6 +8,7 @@
 
 mod edit;
 mod form;
+mod html;
 mod parser;
 mod sink;
 

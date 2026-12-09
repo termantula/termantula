@@ -79,6 +79,18 @@
         return child;
     };
 
+    // The nodes `html` makes, parsed as it would be inside `context`: as
+    // in a <body> if that is the <html> element, or not an element.
+    // See https://html.spec.whatwg.org/multipage/dynamic-markup-insertion.html#dom-element-insertadjacenthtml
+    const parseFragment = (context, html) => {
+        let id = idOf(context);
+        if (native.nodeType(id) === 1 && native.isHtml(id) && native.name(id) === "html") {
+            id = native.createElement("body");
+        }
+        const fragment = native.parseFragment(id, html);
+        return fragment === null || fragment === undefined ? [] : native.children(fragment).map(wrap);
+    };
+
     const query = (scope, selectors, all) => {
         const found = native.query(idOf(scope), String(selectors), all);
         if (found === null || found === undefined) {
@@ -639,6 +651,49 @@
         set hidden(value) { this.toggleAttribute("hidden", Boolean(value)); }
         get innerText() { return this.textContent; }
         set innerText(value) { this.textContent = value; }
+        // See https://html.spec.whatwg.org/multipage/dynamic-markup-insertion.html#dom-element-innerhtml
+        get innerHTML() { return native.innerHtml(this[ID]); }
+        set innerHTML(value) {
+            // Scripts in it don't run; one put into a <script> does.
+            native.setInnerHtml(this[ID], value === null ? "" : String(value));
+            hooks.childrenChanged?.(this);
+        }
+        // See https://html.spec.whatwg.org/multipage/dynamic-markup-insertion.html#dom-element-outerhtml
+        get outerHTML() { return native.outerHtml(this[ID]); }
+        set outerHTML(value) {
+            const parent = this.parentNode;
+            if (parent === null) return;
+            if (parent.nodeType === 9) {
+                throw new DOMException(
+                    "This element's parent is the document.", "NoModificationAllowedError");
+            }
+            // In a fragment, it is parsed as if in a <body>.
+            const html = value === null ? "" : String(value);
+            for (const child of parseFragment(parent, html)) insert(parent, child, this);
+            this.remove();
+        }
+        // See https://html.spec.whatwg.org/multipage/dynamic-markup-insertion.html#dom-element-insertadjacenthtml
+        insertAdjacentHTML(position, text) {
+            const where = String(position).toLowerCase();
+            const outside = where === "beforebegin" || where === "afterend";
+            if (!outside && where !== "afterbegin" && where !== "beforeend") {
+                throw new DOMException(
+                    `'${position}' is not one of 'beforeBegin', 'afterBegin', 'beforeEnd', or 'afterEnd'.`,
+                    "SyntaxError",
+                );
+            }
+            const parent = this.parentNode;
+            if (outside && (parent === null || parent.nodeType === 9)) {
+                throw new DOMException(
+                    "The element has no parent element.", "NoModificationAllowedError");
+            }
+            const nodes = parseFragment(outside ? parent : this, String(text));
+            const [into, before] = where === "beforebegin" ? [parent, this]
+                : where === "afterbegin" ? [this, this.firstChild]
+                : where === "beforeend" ? [this, null]
+                : [parent, this.nextSibling];
+            for (const node of nodes) insert(into, node, before);
+        }
         getAttribute(name) { return native.getAttribute(this[ID], String(name)) ?? null; }
         setAttribute(name, value) {
             native.setAttribute(this[ID], String(name), String(value));

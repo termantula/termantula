@@ -3,8 +3,8 @@ source: tests/pages.rs
 expression: layout
 input_file: tests/pages/scripts.html
 ---
-block <html> at 0,16 size 640x272
-  block <body> at 0,16 size 640x272
+block <html> at 0,16 size 640x304
+  block <body> at 0,16 size 640x304
     block <h1> at 0,16 size 640x16
       line at y 16: "Pages changed by their scripts"
     block <p> at 0,48 size 640x16
@@ -20,9 +20,11 @@ block <html> at 0,16 size 640x272
         line at y 144: "   * Plums"
     block <p#count> at 0,176 size 640x16
       line at y 176: "3 items, made by a script."
-    anonymous block at 0,208 size 640x16
-      line at y 208: "[1]A link made by a script"
-    block <p> at 0,240 size 640x16
-      line at y 240: "Added when the page had loaded."
+    block <p#card> at 0,208 size 640x16
+      line at y 208: "Written with innerHTML: bold & italic. += adds to it."
+    anonymous block at 0,240 size 640x16
+      line at y 240: "[1]A link made by a script"
     block <p> at 0,272 size 640x16
-      line at y 272: "Added by a timer, half a second later."
+      line at y 272: "Added when the page had loaded."
+    block <p> at 0,304 size 640x16
+      line at y 304: "Added by a timer, half a second later."

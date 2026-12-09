@@ -15,6 +15,8 @@ Italic, as @media (scripting) matches.
 
 3 items, made by a script.
 
+Written with innerHTML: bold & italic. += adds to it.
+
 [1]A link made by a script
 
 Added when the page had loaded.
