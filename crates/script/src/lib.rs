@@ -52,6 +52,10 @@ const REJECTION_MARK: &str = "__termantula_rejection";
 /// The timers: `setTimeout` and the like (see timers.js).
 const TIMERS_JS: &str = include_str!("timers.js");
 
+/// Elements' own classes, with their attributes as properties (see
+/// elements.js).
+const ELEMENTS_JS: &str = include_str!("elements.js");
+
 /// Form controls' classes, and what clicking a checkbox does (see
 /// forms.js).
 const FORMS_JS: &str = include_str!("forms.js");
@@ -282,6 +286,8 @@ impl Scripts {
                 })?;
                 let timers: Function = ctx.eval(TIMERS_JS)?;
                 timers.call::<_, ()>((internals.clone(), now))?;
+                let elements: Function = ctx.eval(ELEMENTS_JS)?;
+                elements.call::<_, ()>((internals.clone(),))?;
                 let forms: Function = ctx.eval(FORMS_JS)?;
                 forms.call::<_, ()>((internals.clone(),))?;
                 let addresses: Function = ctx.eval(location::LOCATION_JS)?;

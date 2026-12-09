@@ -23,28 +23,9 @@
     }
 
     // Properties that are attributes by another name: `input.name` is its
-    // `name` attribute, and `input.disabled` whether it has `disabled`.
-    // See https://html.spec.whatwg.org/multipage/common-dom-interfaces.html#reflect
-    const reflect = (prototype, names) => {
-        for (const name of names) {
-            const attribute = name.toLowerCase();
-            Object.defineProperty(prototype, name, {
-                configurable: true,
-                get() { return this.getAttribute(attribute) ?? ""; },
-                set(value) { this.setAttribute(attribute, String(value)); },
-            });
-        }
-    };
-    const reflectBoolean = (prototype, names) => {
-        for (const name of names) {
-            const attribute = name.toLowerCase();
-            Object.defineProperty(prototype, name, {
-                configurable: true,
-                get() { return this.hasAttribute(attribute); },
-                set(value) { this.toggleAttribute(attribute, Boolean(value)); },
-            });
-        }
-    };
+    // `name` attribute, and `input.disabled` whether it has `disabled`
+    // (see elements.js).
+    const { reflect, reflectBoolean } = internals;
     const formOf = (element) => wrap(native.formOwner(idOf(element)));
 
     // See https://html.spec.whatwg.org/multipage/input.html#attr-input-type
