@@ -917,6 +917,8 @@
             title.textContent = value;
         }
         get readyState() { return readyState; }
+        // See https://dom.spec.whatwg.org/#dom-document-compatmode
+        get compatMode() { return native.isQuirksMode() ? "BackCompat" : "CSS1Compat"; }
         get currentScript() { return wrap(native.currentScript()); }
         get defaultView() { return globalThis; }
         getElementById(id) {

@@ -19,6 +19,7 @@ impl Default for Document {
                 children: Vec::new(),
                 data: NodeData::Document,
             }],
+            quirks_mode: false,
         }
     }
 }

@@ -236,3 +236,10 @@ fn nodes_are_equal_when_their_trees_match() {
         ]
     );
 }
+
+#[test]
+fn compat_mode_says_whether_the_page_is_in_quirks_mode() {
+    let script = "console.log(document.compatMode)";
+    assert_eq!(console("<p>old", script), ["BackCompat"]);
+    assert_eq!(console("<!DOCTYPE html><p>new", script), ["CSS1Compat"]);
+}

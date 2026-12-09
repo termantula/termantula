@@ -2,8 +2,8 @@
 
 use dom::{Document, NodeId};
 use termantula_style::{
-    ComputedStyle, Display, FontStyle, Rgba, StyleSource, Styles, Stylesheet, Viewport, WhiteSpace,
-    compute_styles, style_sources,
+    ComputedStyle, Display, FontStyle, LengthPercentageAuto, Rgba, StyleSource, Styles, Stylesheet,
+    TextAlign, Viewport, WhiteSpace, compute_styles, style_sources,
 };
 
 /// A parsed page and its computed styles, using its `<style>` elements.
@@ -387,4 +387,25 @@ fn float_clear_and_overflow() {
     assert_eq!(page.style("gone").clear_after, Clear::None);
     // Not inherited.
     assert_eq!(page.style("o").float, Float::None);
+}
+
+#[test]
+fn tables_in_quirks_mode_dont_inherit_text_alignment() {
+    // Hacker News has no doctype, and centres its tables with `<center>`.
+    let body =
+        "<center><b><table><tr><td id=cell>x</td></tr></table></b></center><form id=f></form>";
+    let quirks = Page::new(body);
+    assert!(quirks.document.is_quirks_mode());
+    assert_eq!(quirks.style("cell").text_align, TextAlign::Start);
+    assert_eq!(quirks.style("cell").font_weight, 400);
+    assert_eq!(quirks.style("f").margin[2], LengthPercentageAuto::Px(16.0));
+
+    let standards = Page::new(&format!("<!DOCTYPE html>{body}"));
+    assert!(!standards.document.is_quirks_mode());
+    assert_eq!(standards.style("cell").text_align, TextAlign::Center);
+    assert_eq!(standards.style("cell").font_weight, 700);
+    assert_eq!(
+        standards.style("f").margin[2],
+        LengthPercentageAuto::Px(0.0)
+    );
 }

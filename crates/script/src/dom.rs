@@ -201,6 +201,14 @@ pub(crate) fn install<'js>(ctx: &Ctx<'js>, shared: &Arc<Shared>) -> rquickjs::Re
 
     let s = reader(shared);
     functions.set(
+        "isQuirksMode",
+        Function::new(ctx.clone(), move || -> bool {
+            lock(&s.document).is_quirks_mode()
+        })?,
+    )?;
+
+    let s = reader(shared);
+    functions.set(
         "isHtml",
         Function::new(ctx.clone(), move |id: u32| -> bool {
             let document = lock(&s.document);

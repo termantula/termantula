@@ -19,6 +19,21 @@ use crate::{
 /// The built-in stylesheet every page starts with.
 const USER_AGENT_CSS: &str = include_str!("ua.css");
 
+/// The rules the browser adds to its stylesheet for a page in quirks mode
+/// (see [`Document::is_quirks_mode`]). Old pages lay out with tables, and
+/// a table doesn't inherit its parent's font or alignment: a `<center>`
+/// around one centres it but not its text.
+/// See https://html.spec.whatwg.org/multipage/rendering.html#tables-2 and
+/// https://html.spec.whatwg.org/multipage/rendering.html#flow-content-3
+const QUIRKS_CSS: &str = "
+table {
+  font-weight: initial; font-style: initial; font-variant: initial;
+  font-size: initial; line-height: initial; white-space: initial;
+  text-align: initial;
+}
+form { margin-bottom: 1em; }
+";
+
 /// The style of one element after the cascade: a value for every property
 /// we support.
 ///
@@ -439,7 +454,7 @@ pub fn style_sources(document: &Document) -> Vec<StyleSource> {
 /// [`style_sources`]); the built-in user-agent stylesheet comes before them,
 /// and each element's `style` attribute after.
 pub fn compute_styles(document: &Document, author: &[Stylesheet], viewport: &Viewport) -> Styles {
-    let cascade = Cascade::new(author, viewport);
+    let cascade = Cascade::new(document, author, viewport);
     let mut styles = vec![None; document.len()];
 
     // Custom properties, kept like an arena: a list of sets, and for each
@@ -503,7 +518,7 @@ pub fn compute_style(
     if id != document.root() {
         return None;
     }
-    let cascade = Cascade::new(author, viewport);
+    let cascade = Cascade::new(document, author, viewport);
     let mut parent: Option<ComputedStyle> = None;
     let mut custom = CustomProperties::new();
     for &id in chain.iter().rev() {
@@ -522,6 +537,12 @@ fn user_agent_sheet() -> &'static Stylesheet {
     SHEET.get_or_init(|| Stylesheet::parse(USER_AGENT_CSS))
 }
 
+/// The browser's extra rules for pages in quirks mode, parsed once.
+fn quirks_sheet() -> &'static Stylesheet {
+    static SHEET: std::sync::OnceLock<Stylesheet> = std::sync::OnceLock::new();
+    SHEET.get_or_init(|| Stylesheet::parse(QUIRKS_CSS))
+}
+
 /// The rules that apply at a viewport, ready to style elements with.
 struct Cascade<'a> {
     /// Every rule that applies, with whether it is the page's, in order.
@@ -532,10 +553,14 @@ struct Cascade<'a> {
 }
 
 impl<'a> Cascade<'a> {
-    /// The rules of the browser's stylesheet and the page's `author`
-    /// stylesheets that apply at `viewport`.
-    fn new(author: &'a [Stylesheet], viewport: &Viewport) -> Cascade<'a> {
-        let sheets = std::iter::once((user_agent_sheet(), false))
+    /// The rules of the browser's stylesheet (for `document`, which may be
+    /// in quirks mode) and the page's `author` stylesheets that apply at
+    /// `viewport`.
+    fn new(document: &Document, author: &'a [Stylesheet], viewport: &Viewport) -> Cascade<'a> {
+        let quirks = document.is_quirks_mode().then(quirks_sheet);
+        let sheets = std::iter::once(user_agent_sheet())
+            .chain(quirks)
+            .map(|sheet| (sheet, false))
             .chain(author.iter().map(|sheet| (sheet, true)));
         let rules: Vec<(&Rule, bool)> = sheets
             .flat_map(|(sheet, is_author)| sheet.rules.iter().map(move |rule| (rule, is_author)))

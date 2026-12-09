@@ -270,8 +270,12 @@ impl TreeSink for Sink {
         x == y
     }
 
-    fn set_quirks_mode(&self, _mode: QuirksMode) {
-        // Quirks mode changes some CSS rules. We will need it in milestone 2.
+    fn set_quirks_mode(&self, mode: QuirksMode) {
+        // A fragment (for `innerHTML`) is parsed in the document's mode,
+        // which it doesn't change.
+        if !self.fragment {
+            self.document.borrow_mut().quirks_mode = mode == QuirksMode::Quirks;
+        }
     }
 
     fn add_attrs_if_missing(&self, target: &NodeId, attrs: Vec<html5ever::Attribute>) {

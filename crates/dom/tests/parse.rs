@@ -371,3 +371,22 @@ fn written_text_is_parsed_where_the_parser_waits() {
         "one1bold2from 2 after 2 later end"
     );
 }
+
+#[test]
+fn pages_without_a_modern_doctype_are_in_quirks_mode() {
+    assert!(parse("<p>old").is_quirks_mode());
+    assert!(
+        parse("<!DOCTYPE HTML PUBLIC \"-//W3C//DTD HTML 3.2 Final//EN\"><p>old").is_quirks_mode()
+    );
+    assert!(!parse("<!doctype html><p>new").is_quirks_mode());
+    // "Limited quirks" is near enough to standards to count as such.
+    assert!(
+        !parse("<!DOCTYPE html PUBLIC \"-//W3C//DTD XHTML 1.0 Transitional//EN\" \"http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd\"><p>")
+            .is_quirks_mode()
+    );
+    // Parsing a fragment for `innerHTML` keeps the document's mode.
+    let mut document = parse("<p id=p>old");
+    let p = document.element_by_id("p").expect("there is a p");
+    document.set_inner_html(p, "<b>new</b>");
+    assert!(document.is_quirks_mode());
+}

@@ -43,6 +43,9 @@ pub struct Document {
     /// Nodes that were removed from the tree while parsing stay in the list
     /// but are no longer reachable from the root.
     nodes: Vec<Node>,
+    /// Whether the page is in quirks mode, for old pages without a
+    /// doctype, which changes some style rules.
+    quirks_mode: bool,
 }
 
 /// One node in a [`Document`]: an element, some text, a comment and so on.
@@ -163,6 +166,14 @@ impl Document {
             stack.extend(node.children().iter().rev());
         }
         None
+    }
+
+    /// Whether the page is in quirks mode: it has no doctype, or an old
+    /// one, so browsers render it as they did before the standards (a
+    /// few style rules change). "Limited quirks" pages are not counted.
+    /// See https://dom.spec.whatwg.org/#concept-document-quirks
+    pub fn is_quirks_mode(&self) -> bool {
+        self.quirks_mode
     }
 
     /// The root `#document` node.
