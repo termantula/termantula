@@ -165,3 +165,17 @@ fn timers_change_the_document() {
     assert!(scripts.take_changed());
     assert!(document.dump().contains("\"Later text\""));
 }
+
+#[test]
+fn idle_callbacks_run_once_timers_have() {
+    let (mut document, mut scripts) = start(
+        "requestIdleCallback((deadline) => console.log('idle', deadline.didTimeout,
+             deadline.timeRemaining() > 0, deadline.timeRemaining() <= 50));
+         const cancelled = requestIdleCallback(() => console.log('never'));
+         cancelIdleCallback(cancelled);
+         console.log('script');",
+    );
+    assert_eq!(console(&mut scripts), ["script"]);
+    after(0, &mut document, &mut scripts);
+    assert_eq!(console(&mut scripts), ["idle false true true"]);
+}

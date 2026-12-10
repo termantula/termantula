@@ -152,6 +152,20 @@
     }
     reflectBoolean(HTMLOptionElement.prototype, ["disabled"]);
 
+    // `new Option(text, value, defaultSelected, selected)`: an `<option>`.
+    // See https://html.spec.whatwg.org/multipage/form-elements.html#dom-option
+    function Option(text = "", value, defaultSelected = false, selected = false) {
+        if (new.target === undefined) throw new TypeError("Option must be called with new");
+        const option = document.createElement("option");
+        if (String(text) !== "") option.textContent = String(text);
+        if (value !== undefined) option.setAttribute("value", String(value));
+        if (defaultSelected) option.setAttribute("selected", "");
+        if (selected) option.selected = true;
+        return option;
+    }
+    Option.prototype = HTMLOptionElement.prototype;
+    globalThis.Option = Option;
+
     class HTMLButtonElement extends HTMLElement {
         get type() {
             const type = (this.getAttribute("type") ?? "").trim().toLowerCase();

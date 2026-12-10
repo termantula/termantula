@@ -70,6 +70,25 @@
         frameCallbacks.delete(Number(id));
     };
 
+    // A page is idle once the timers due have run, so an idle callback is
+    // a timer due at once, told it has a frame's worth of time (50 ms, the
+    // most a browser gives) from when it starts.
+    // See https://w3c.github.io/requestidlecallback/
+    globalThis.requestIdleCallback = (callback) => {
+        if (typeof callback !== "function") {
+            throw new TypeError("requestIdleCallback needs a function");
+        }
+        const idle = () => {
+            const start = now();
+            callback.call(globalThis, {
+                didTimeout: false,
+                timeRemaining: () => Math.max(0, 50 - (now() - start)),
+            });
+        };
+        return addTimer(idle, 0, [], false);
+    };
+    globalThis.cancelIdleCallback = clearTimer;
+
     // `performance` on the page's clock, so animation frames and
     // `performance.now()` agree. (QuickJS's own can't be changed, so it is
     // replaced.) Its measurements are there to be called, and record

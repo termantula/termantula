@@ -131,3 +131,28 @@ fn a_page_without_a_doctype_has_none() {
     let (console, _) = run("<p>", "console.log(document.doctype);");
     assert_eq!(console, ["null"]);
 }
+
+#[test]
+fn image_and_option_make_elements() {
+    let (console, _) = run(
+        "<select id=s></select>",
+        "const image = new Image(40, 30.7);
+         console.log(image instanceof HTMLImageElement, image.tagName, image.width, image.height,
+             image.isConnected, Image.prototype === HTMLImageElement.prototype);
+         console.log(new Image().hasAttribute('width'));
+         const select = document.getElementById('s');
+         select.append(new Option('First', 'a'), new Option('Second', 'b', false, true));
+         const [first] = select.options;
+         console.log(first instanceof HTMLOptionElement, first.text, first.value, select.value);
+         try { Image(); } catch (error) { console.log(error.name); }",
+    );
+    assert_eq!(
+        console,
+        [
+            "true IMG 40 30 false true",
+            "false",
+            "true First a b",
+            "TypeError"
+        ]
+    );
+}

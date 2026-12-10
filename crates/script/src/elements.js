@@ -262,7 +262,19 @@
         }
         get naturalWidth() { return Math.round(native.imageOf(idOf(this))?.[0] ?? 0); }
         get naturalHeight() { return Math.round(native.imageOf(idOf(this))?.[1] ?? 0); }
+        // Its `width` and `height` attributes, or else its natural size.
+        // (Browsers give the size it is drawn at, if it is drawn.)
+        get width() { return dimension(this, "width") ?? this.naturalWidth; }
+        set width(value) { this.setAttribute("width", String(value >>> 0)); }
+        get height() { return dimension(this, "height") ?? this.naturalHeight; }
+        set height(value) { this.setAttribute("height", String(value >>> 0)); }
     }
+    // An attribute as a whole number of pixels, if it is one.
+    // See https://html.spec.whatwg.org/multipage/common-microsyntaxes.html#rules-for-parsing-non-negative-integers
+    const dimension = (element, attribute) => {
+        const match = /^[\t\n\f\r ]*\+?(\d+)/.exec(element.getAttribute(attribute) ?? "");
+        return match === null ? null : Number(match[1]);
+    };
     reflectUrl(HTMLImageElement.prototype, ["src"]);
     reflect(HTMLImageElement.prototype, [
         "alt", "srcset", "sizes", "useMap", "referrerPolicy", "decoding", "loading",
@@ -310,4 +322,16 @@
         elementClasses.set(name, element);
         globalThis[element.name] = element;
     }
+
+    // `new Image(width, height)`: an `<img>`, as `createElement` makes.
+    // See https://html.spec.whatwg.org/multipage/embedded-content.html#dom-image
+    function Image(width, height) {
+        if (new.target === undefined) throw new TypeError("Image must be called with new");
+        const image = document.createElement("img");
+        if (width !== undefined) image.setAttribute("width", String(width >>> 0));
+        if (height !== undefined) image.setAttribute("height", String(height >>> 0));
+        return image;
+    }
+    Image.prototype = HTMLImageElement.prototype;
+    globalThis.Image = Image;
 })
