@@ -130,6 +130,9 @@ pub enum PseudoClass {
     Disabled,
     /// `:enabled`.
     Enabled,
+    /// `:defined`: any element but a custom element (`<my-widget>`) no
+    /// script has defined yet.
+    Defined,
     /// `:not(selectors)`.
     Not(Vec<Selector>),
     /// `:is(selectors)` (also `:matches()` and `:-webkit-any()`).
@@ -447,6 +450,7 @@ fn pseudo_class(input: &mut Parser, name: &str) -> Result<PseudoClass, Error> {
         "checked" => PseudoClass::Checked,
         "disabled" => PseudoClass::Disabled,
         "enabled" => PseudoClass::Enabled,
+        "defined" => PseudoClass::Defined,
         _ => return Err(input.new_error_for_next_token()),
     })
 }

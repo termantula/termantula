@@ -505,6 +505,7 @@ pub(crate) fn install<'js>(ctx: &Ctx<'js>, shared: &Arc<Shared>) -> rquickjs::Re
         })?,
     )?;
 
+    install_custom_elements(ctx, &functions, shared)?;
     install_forms(ctx, &functions, shared)?;
     ctx.globals().set("__termantula_dom", functions)
 }
@@ -778,4 +779,63 @@ fn query(document: &Document, scope: NodeId, selectors: &[Selector], all: bool) 
         stack.extend(node.children().iter().rev());
     }
     found
+}
+
+/// The functions custom.js needs for custom elements: which names may be
+/// custom elements, which elements have such names, and marking those a
+/// script has defined, for `:defined`.
+fn install_custom_elements<'js>(
+    ctx: &Ctx<'js>,
+    functions: &Object<'js>,
+    shared: &Arc<Shared>,
+) -> rquickjs::Result<()> {
+    let reader = |shared: &Arc<Shared>| Arc::clone(shared);
+    let ids = |found: Vec<NodeId>| -> Vec<u32> { found.into_iter().map(index).collect() };
+    functions.set(
+        "isCustomName",
+        Function::new(ctx.clone(), |name: String| {
+            dom::is_custom_element_name(&name)
+        })?,
+    )?;
+
+    let s = reader(shared);
+    functions.set(
+        "setDefined",
+        Function::new(ctx.clone(), move |id: u32| {
+            let mut document = lock(&s.document);
+            if let Some(id) = node(&document, id) {
+                document.set_custom_defined(id);
+                s.touched();
+            }
+        })?,
+    )?;
+
+    let s = reader(shared);
+    functions.set(
+        "customWithin",
+        Function::new(ctx.clone(), move |id: u32| -> Vec<u32> {
+            let document = lock(&s.document);
+            node(&document, id)
+                .map(|id| ids(document.custom_elements_within(id)))
+                .unwrap_or_default()
+        })?,
+    )?;
+
+    let s = reader(shared);
+    functions.set(
+        "customFrom",
+        Function::new(ctx.clone(), move |start: u32| -> Vec<u32> {
+            let document = lock(&s.document);
+            ids(document.custom_elements_from(start as usize))
+        })?,
+    )?;
+
+    let s = reader(shared);
+    functions.set(
+        "nodeCount",
+        Function::new(ctx.clone(), move || -> u32 {
+            u32::try_from(lock(&s.document).len()).unwrap_or(u32::MAX)
+        })?,
+    )?;
+    Ok(())
 }

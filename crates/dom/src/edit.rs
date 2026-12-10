@@ -8,7 +8,7 @@
 
 use html5ever::{LocalName, Namespace, Prefix, QualName, ns};
 
-use crate::{ControlState, Document, Element, Node, NodeData, NodeId};
+use crate::{ControlState, Document, Element, Node, NodeData, NodeId, is_custom_element_name};
 
 impl Default for Document {
     /// An empty document: only the root node.
@@ -62,6 +62,7 @@ impl Document {
             mathml_annotation_xml_integration_point: false,
             state: ControlState::default(),
             script: crate::ScriptFlags::default(),
+            custom_defined: false,
         }))
     }
 
@@ -82,6 +83,7 @@ impl Document {
             mathml_annotation_xml_integration_point: false,
             state: ControlState::default(),
             script: crate::ScriptFlags::default(),
+            custom_defined: false,
         }))
     }
 
@@ -176,6 +178,9 @@ impl Document {
         let mut contents = None;
         if let NodeData::Element(element) = &mut data {
             element.script.parser_inserted = false;
+            // A copy is a new element, which scripts make a custom one
+            // themselves.
+            element.custom_defined = false;
             contents = element.template_contents;
             element.template_contents = None;
         }
@@ -191,6 +196,46 @@ impl Document {
             }
         }
         copy
+    }
+
+    /// Marks element `id` as a custom element a script has defined, so it
+    /// matches `:defined`.
+    pub fn set_custom_defined(&mut self, id: NodeId) {
+        if let NodeData::Element(element) = &mut self.nodes[id.0].data {
+            element.custom_defined = true;
+        }
+    }
+
+    /// The elements in `id`'s subtree (`id` itself included), in tree
+    /// order, whose names are custom element names.
+    pub fn custom_elements_within(&self, id: NodeId) -> Vec<NodeId> {
+        let mut found = Vec::new();
+        let mut stack = vec![id];
+        while let Some(next) = stack.pop() {
+            let node = &self.nodes[next.0];
+            if node
+                .as_element()
+                .is_some_and(|element| element.is_html() && is_custom_element_name(element.name()))
+            {
+                found.push(next);
+            }
+            stack.extend(node.children.iter().rev());
+        }
+        found
+    }
+
+    /// The elements made since the document had `start` nodes, in the
+    /// order they were made, whose names are custom element names: those
+    /// the parser has added since scripts last looked.
+    pub fn custom_elements_from(&self, start: usize) -> Vec<NodeId> {
+        (start..self.nodes.len())
+            .filter(|&index| {
+                self.nodes[index].as_element().is_some_and(|element| {
+                    element.is_html() && is_custom_element_name(element.name())
+                })
+            })
+            .map(NodeId)
+            .collect()
     }
 
     /// Makes a new text node, not yet in the tree.

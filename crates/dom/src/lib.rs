@@ -94,6 +94,11 @@ pub struct Element {
     state: ControlState,
     /// For a `<script>`: how far it has got towards running.
     script: ScriptFlags,
+    /// For an element with a custom element's name (`<my-widget>`):
+    /// whether a script has defined it and made it one, so it matches
+    /// `:defined`.
+    /// See https://dom.spec.whatwg.org/#concept-element-custom-element-state
+    custom_defined: bool,
 }
 
 /// Where a `<script>` element stands.
@@ -305,6 +310,13 @@ impl Element {
         self.qual_name.ns == html5ever::ns!(svg)
     }
 
+    /// Whether the element matches `:defined`: every element does except
+    /// one with a custom element's name that no script has defined yet.
+    /// See https://html.spec.whatwg.org/multipage/semantics-other.html#selector-defined
+    pub fn is_defined(&self) -> bool {
+        self.custom_defined || !self.is_html() || !is_custom_element_name(self.name())
+    }
+
     /// All of the element's attributes, in source order.
     pub fn attributes(&self) -> &[Attribute] {
         &self.attributes
@@ -317,4 +329,29 @@ impl Element {
             .find(|attribute| attribute.name == name)
             .map(|attribute| attribute.value.as_str())
     }
+}
+
+/// Whether `name` can name a custom element: it starts with a lowercase
+/// ASCII letter, has a hyphen, has no uppercase ASCII letters, and isn't
+/// one of the hyphenated names SVG and MathML already use.
+/// See https://html.spec.whatwg.org/multipage/custom-elements.html#valid-custom-element-name
+pub fn is_custom_element_name(name: &str) -> bool {
+    const RESERVED: [&str; 8] = [
+        "annotation-xml",
+        "color-profile",
+        "font-face",
+        "font-face-src",
+        "font-face-uri",
+        "font-face-format",
+        "font-face-name",
+        "missing-glyph",
+    ];
+    let allowed = |character: char| {
+        matches!(character, '-' | '.' | '_' | '0'..='9' | 'a'..='z' | '\u{b7}')
+            || (character >= '\u{c0}' && !matches!(character, '\u{d7}' | '\u{f7}' | '\u{37e}'))
+    };
+    name.starts_with(|character: char| character.is_ascii_lowercase())
+        && name.contains('-')
+        && name.chars().all(allowed)
+        && !RESERVED.contains(&name)
 }

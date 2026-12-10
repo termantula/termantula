@@ -65,6 +65,9 @@ const ELEMENTS_JS: &str = include_str!("elements.js");
 /// forms.js).
 const FORMS_JS: &str = include_str!("forms.js");
 
+/// `customElements` (see custom.js).
+const CUSTOM_JS: &str = include_str!("custom.js");
+
 /// `history` and `structuredClone` (see history.js).
 const HISTORY_JS: &str = include_str!("history.js");
 
@@ -356,6 +359,8 @@ impl Scripts {
                 elements.call::<_, ()>((internals.clone(),))?;
                 let forms: Function = ctx.eval(FORMS_JS)?;
                 forms.call::<_, ()>((internals.clone(),))?;
+                let custom: Function = ctx.eval(CUSTOM_JS)?;
+                custom.call::<_, ()>((internals.clone(),))?;
                 let observers: Function = ctx.eval(OBSERVE_JS)?;
                 observers.call::<_, ()>((internals.clone(),))?;
                 let intersections: Function = ctx.eval(INTERSECT_JS)?;
@@ -807,7 +812,11 @@ impl Scripts {
         let deadline = Arc::clone(&self.deadline);
         let messages = Arc::clone(&self.messages);
         let result = self.context.with(|ctx| {
+            // Custom elements the parser made since scripts last ran get
+            // their classes first (see custom.js).
+            let caught_up = internal::<Value>(&ctx, "catchUp", ());
             let outcome = match work {
+                _ if caught_up.is_err() => caught_up.map(|_| true),
                 Work::Script { source, name, kind } => {
                     running::evaluate(&ctx, source, name, kind).map(|()| true)
                 }

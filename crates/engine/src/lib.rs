@@ -1600,6 +1600,27 @@ mod tests {
     }
 
     #[test]
+    fn custom_elements_the_parser_makes_are_upgraded_before_the_next_script() {
+        let page = Page::from_html(
+            "<style>:not(:defined) { display: none }</style>\
+             <script>\
+               customElements.define('greet-me', class extends HTMLElement {\
+                 connectedCallback() { this.textContent = 'Hello, ' + this.getAttribute('name'); }\
+               });\
+             </script>\
+             <greet-me name=you></greet-me><never-defined>Hidden</never-defined>\
+             <script>\
+               const greeting = document.querySelector('greet-me');\
+               console.log(greeting.constructor === customElements.get('greet-me'));\
+             </script>",
+            url("https://example.com/"),
+            scripted(),
+        );
+        assert_eq!(console_texts(&page), ["true"]);
+        assert_eq!(lines(&page, 80), ["Hello, you"]);
+    }
+
+    #[test]
     fn rules_scripts_put_in_stylesheets_style_the_page() {
         // As CSS-in-JS libraries do: a <style> of their own, filled with
         // insertRule, while the page loads and after.

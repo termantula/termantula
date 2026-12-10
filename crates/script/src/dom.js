@@ -14,7 +14,13 @@
     // `inserted(parent, child)`, `childrenChanged(element)` and
     // `attributeChanged(element, name)`; and, only while it is wanted (by
     // mutation observers, see observe.js), `mutated(type, target, record)`
-    // for each change, with what a `MutationRecord` says about it.
+    // for each change, with what a `MutationRecord` says about it. For
+    // custom elements (see custom.js): `removed(nodes)` after nodes are
+    // taken out of their parents; `create(name)`, which may make a defined
+    // custom element for `createElement`; `cloned(node)` after a copy is
+    // made; and `watches(element, name)` saying whether to call
+    // `attributeSet(element, name, oldValue, newValue)` after an
+    // attribute changes.
     const hooks = {};
 
     // Takes `node` out of the tree, telling `hooks.mutated`.
@@ -22,6 +28,7 @@
         const parent = hooks.mutated ? node.parentNode : null;
         if (parent === null) {
             native.detach(node[ID]);
+            hooks.removed?.([node]);
             return;
         }
         const previousSibling = node.previousSibling;
@@ -30,13 +37,16 @@
         hooks.mutated?.("childList", parent, {
             removedNodes: [node], previousSibling, nextSibling,
         });
+        hooks.removed?.([node]);
     };
 
     // Replaces what is in `node` by doing `change`, telling
     // `hooks.mutated` what went and what came.
     const replaceChildren = (node, change) => {
         if (!hooks.mutated) {
+            const before = hooks.removed ? native.children(node[ID]) : null;
             change();
+            if (before !== null && before.length > 0) hooks.removed(before.map(wrap));
             return;
         }
         const removedNodes = node.childNodes;
@@ -47,6 +57,7 @@
                 addedNodes, removedNodes, previousSibling: null, nextSibling: null,
             });
         }
+        if (removedNodes.length > 0) hooks.removed?.(removedNodes);
     };
     // The classes of particular HTML elements, by tag name, such as
     // HTMLInputElement for "input" (see forms.js). Others are HTMLElement,
@@ -105,6 +116,8 @@
         const inserted = child.nodeType === 11 ? child.childNodes : [child];
         // Where it was, for mutation observers: it moves from there.
         let from = null;
+        const moved = hooks.removed && child.nodeType !== 11 && native.parent(child[ID]) !== null
+            && native.parent(child[ID]) !== undefined;
         if (hooks.mutated && child.nodeType !== 11 && child.parentNode !== null) {
             from = {
                 parent: child.parentNode,
@@ -140,6 +153,7 @@
                 nextSibling: inserted.at(-1).nextSibling,
             });
         }
+        if (moved) hooks.removed([child]);
         for (const node of inserted) hooks.inserted?.(parent, node);
         return child;
     };
@@ -607,7 +621,9 @@
             if (this.nodeType === 9) {
                 throw new DOMException("The document can't be cloned here.", "NotSupportedError");
             }
-            return wrap(native.cloneNode(this[ID], Boolean(deep)));
+            const copy = wrap(native.cloneNode(this[ID], Boolean(deep)));
+            hooks.cloned?.(copy);
+            return copy;
         }
         // See https://dom.spec.whatwg.org/#concept-node-equals
         isEqualNode(other) {
@@ -825,16 +841,20 @@
         }
         getAttribute(name) { return native.getAttribute(this[ID], String(name)) ?? null; }
         setAttribute(name, value) {
-            const oldValue = hooks.mutated ? this.getAttribute(name) : null;
+            const watched = hooks.watches?.(this, String(name)) ?? false;
+            const oldValue = hooks.mutated || watched ? this.getAttribute(name) : null;
             native.setAttribute(this[ID], String(name), String(value));
             hooks.mutated?.("attributes", this, { attributeName: String(name).toLowerCase(), oldValue });
             hooks.attributeChanged?.(this, String(name));
+            if (watched) hooks.attributeSet(this, String(name).toLowerCase(), oldValue, String(value));
         }
         removeAttribute(name) {
-            const oldValue = hooks.mutated ? this.getAttribute(name) : null;
+            const watched = hooks.watches?.(this, String(name)) ?? false;
+            const oldValue = hooks.mutated || watched ? this.getAttribute(name) : null;
             native.removeAttribute(this[ID], String(name));
             if (oldValue !== null) {
                 hooks.mutated?.("attributes", this, { attributeName: String(name).toLowerCase(), oldValue });
+                if (watched) hooks.attributeSet(this, String(name).toLowerCase(), oldValue, null);
             }
         }
         hasAttribute(name) { return this.getAttribute(name) !== null; }
@@ -863,6 +883,13 @@
         }
     }
     class HTMLElement extends Element {
+        // Only a custom element's class may be made with `new` (see
+        // custom.js), which `super()` in its constructor reaches.
+        constructor() {
+            // A constructor may give back another object, here the
+            // element, without calling `super()`.
+            return internals.constructElement(new.target);
+        }
         click() {
             if (this.hasAttribute("disabled")) return;
             internals.activate(this, new MouseEvent("click", {
@@ -1017,7 +1044,9 @@
             return wrap(native.elementById(String(id)));
         }
         get implementation() { return implementation; }
-        createElement(name) { return wrap(native.createElement(String(name))); }
+        createElement(name) {
+            return hooks.create?.(String(name).toLowerCase()) ?? wrap(native.createElement(String(name)));
+        }
         // A node from another document, to put in this one: taken out of
         // where it was (adopted) or copied (imported). All documents share
         // the page's nodes, so nothing else changes.
@@ -1147,6 +1176,17 @@
         dispatch,
         trusted,
         elementClasses,
+        // Gives node `id` its object, of the class whose prototype is
+        // `prototype`: for a custom element made with `new`.
+        wrapAs(id, prototype) {
+            const node = Object.create(prototype);
+            Object.defineProperty(node, ID, { value: id });
+            objects.set(id, node);
+            return node;
+        },
+        // What `new` on HTMLElement and its subclasses does, which
+        // custom.js changes for custom elements' classes.
+        constructElement: illegal,
         // Sends a click to `target`, and does what clicking it does around
         // that, such as checking a checkbox (see forms.js). Returns false
         // if a listener cancelled it.

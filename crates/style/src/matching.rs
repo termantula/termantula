@@ -272,6 +272,7 @@ fn pseudo_class_matches(
         }
         PseudoClass::Disabled => is_form_control(element) && document.is_disabled(id),
         PseudoClass::Enabled => is_form_control(element) && !document.is_disabled(id),
+        PseudoClass::Defined => element.is_defined(),
         PseudoClass::Not(list) => !list.iter().any(|selector| selector.matches(document, id)),
         PseudoClass::Is(list) | PseudoClass::Where(list) => {
             list.iter().any(|selector| selector.matches(document, id))

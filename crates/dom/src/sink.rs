@@ -169,6 +169,7 @@ impl TreeSink for Sink {
                 parser_inserted: is_script,
                 already_started: is_script && self.fragment,
             },
+            custom_defined: false,
         }))
     }
 
