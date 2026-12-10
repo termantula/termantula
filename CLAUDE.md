@@ -119,7 +119,7 @@ Because the output is a grid of characters, our "screenshots" are plain text we 
 - **Real-site corpus:** save a few real pages locally (a Wikipedia article, Hacker News, a blog, docs.rs, a news site) and snapshot them. Never hit the network in tests.
 - **Fuzzing (later):** `cargo-fuzz` targets for the HTML-to-layout pipeline. Nothing the web sends may cause a panic.
 - **Debug tooling early:** `--dump-styles` and `--dump-layout` now; in-viewer box outlines and a computed-style panel in milestone 6.
-- **Feature matrix:** keep `docs/SUPPORT.md` listing CSS properties and HTML elements as supported, partial or ignored. Update it in the same change as the code.
+- **Feature matrix:** keep `docs/SUPPORT.md` listing CSS properties, HTML elements and JS APIs as supported, partial or ignored, each with a note of at most 200 characters. Fuller notes (edge cases, approximations) go in `docs/support/<area>.md`, wrapped at 80 columns, under a heading named like the row. Update both in the same change as the code.
 - **CI from day one:** a GitHub Actions workflow running `cargo fmt --check`, `cargo clippy -- -D warnings` and `cargo test` on every push.
 - **Drive work from real pages:** pick a target site from `docs/GOALS.md`, see what breaks, fix it, add a fixture.
 
@@ -132,7 +132,7 @@ Large files and long docs cost tokens on every change. Keep reads and output sma
 - **Run checks quietly.** `cargo test -q --workspace 2>&1 | grep -E "^test .*FAILED|panicked|^error|test result: FAILED"` prints nothing when all pass; look closer only when it does. Same for clippy: `-q`, and read only the errors.
 - **Look at diffs, not files.** `git diff --stat`, then the diff of the files that matter. For snapshot changes, check the changed lines, not the whole snapshot.
 - **Don't paste big output into replies.** Summarise, and give the command to see it.
-- **Write facts once.** Behaviour details go in doc comments next to the code; `docs/SUPPORT.md` gets a short line; README links rather than repeats.
+- **Write facts once.** `docs/SUPPORT.md` gets a short line, `docs/support/<area>.md` the detail; README links rather than repeats. Search the detail file for the heading rather than reading it whole.
 
 ## Rules for the agent
 
@@ -143,7 +143,7 @@ Large files and long docs cost tokens on every change. Keep reads and output sma
 - Keep dependencies few. Ask before adding a crate not listed in this brief.
 - Write doc comments (`///`) on public types and functions, saying what they do, not how.
 - Follow the specs (WHATWG HTML, CSS 2.1, CSS Flexbox) where practical, and link the spec section in comments for non-obvious behaviour.
-- Match what other browsers do where practical. When a simpler approximation is the only way forward for now, say what it differs in, and record it in `docs/SUPPORT.md`.
+- Match what other browsers do where practical. When a simpler approximation is the only way forward for now, say what it differs in, and record it in `docs/support/<area>.md`.
 - Commit in small, logical steps with clear messages. Keep `main` always runnable.
 - **Until the first stable release, push finished work straight to `main`.** When a step is done and `cargo build`, `cargo test`, `cargo clippy` and `cargo fmt --check` all pass, push it to `main` without asking and without a pull request. Do the work on the session's branch first if one is assigned, then push the same commits to `main`. If `main` has commits you don't have, merge them in and re-run the checks before pushing. Never force-push `main`. I will remove this rule when the first stable release is out.
 - Licence: dual `MIT OR Apache-2.0`, with `LICENSE-MIT` and `LICENSE-APACHE` files.

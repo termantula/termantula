@@ -57,24 +57,12 @@ saved. Delete the file to forget them all. What sites keep with
 cookies and storage only while it loads the page, and never reads or
 writes these files.
 
-JavaScript is on, as in other browsers (`JS` in the status bar says a
-page's scripts ran, and `Busy` that they have been working for a while:
-each page runs on a thread of its own, so a slow one never freezes the
-viewer). Press `J` in the viewer to turn it off for a site,
-or on again, and the page loads again. Your choices are saved in
-`javascript.txt`, next to the cookies, and `--js off` turns scripts off on
-every other site. Scripts run as the page loads, their timers run, their
-listeners hear your clicks and form changes, and they can send forms and
-make requests (`fetch`, `XMLHttpRequest`) in the background, with the same
-rules for reading other sites as other browsers (CORS), read and set
-cookies with `document.cookie`, and send you elsewhere with `location`.
-Scripts from other files (`<script src>`) run too, but modules
-(`type=module`) don't, so some sites work better with `J` turning them off.
-A dump runs no scripts, whatever the file says, unless `--js on` (or
-`--dump-console`, which is about scripts): document pages read as well
-without them, and the dump is faster and the same every time. With scripts,
-it shows the page as its timers and requests leave it a second after it
-loads (without waiting that second).
+JavaScript runs in the viewer, as in other browsers (`JS` in the status bar
+says a page's scripts ran). Press `J` to turn it off for a site, or on again;
+your choices are saved in `javascript.txt`, next to the cookies, and
+`--js off` turns scripts off on every other site. Dumps run no scripts unless
+`--js on`. What scripts can do is in
+[docs/SUPPORT.md](docs/SUPPORT.md#javascript).
 
 Searches use [DuckDuckGo Lite](https://lite.duckduckgo.com/lite/). To
 use another search engine, give its search URL with `%s` where the query
