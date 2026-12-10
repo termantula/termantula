@@ -62,11 +62,22 @@ use selector::Error;
 /// A parsed stylesheet: its style rules, in order.
 #[derive(Debug, Clone, Default, PartialEq)]
 pub struct Stylesheet {
-    /// The rules we could parse, including those inside `@media` blocks.
-    /// Invalid rules, and other at-rules (`@supports`, `@font-face`...), are
-    /// skipped for now.
+    /// The rules we could parse, including those inside `@media`,
+    /// `@supports` and `@layer` blocks. Invalid rules, and other at-rules
+    /// (`@font-face`...), are skipped.
     pub rules: Vec<Rule>,
+    /// The cascade layers the stylesheet names, in the order it names them
+    /// (with `@layer a, b;` or in an `@layer` block), each as its path:
+    /// `["a", "b"]` for `a.b`, or for `@layer b` inside `@layer a`. The
+    /// first place a layer is named decides its place in the cascade.
+    pub layers: Vec<LayerPath>,
 }
+
+/// A cascade layer's name, as the names of the layers it is inside and its
+/// own: `["framework", "base"]` for `@layer framework.base`. Empty for no
+/// layer. A layer without a name (`@layer { ... }`) gets one no stylesheet
+/// can write.
+pub type LayerPath = Vec<String>;
 
 /// A style rule, such as `h1, h2 { color: navy }`.
 #[derive(Debug, Clone, PartialEq)]
@@ -79,6 +90,8 @@ pub struct Rule {
     /// of the stylesheet's `media` attribute): it applies only if they all
     /// match. Empty for a rule that always applies.
     pub media: Vec<MediaQueryList>,
+    /// The cascade layer the rule is in: empty if it isn't in one.
+    pub layer: LayerPath,
 }
 
 impl Rule {
@@ -94,9 +107,8 @@ impl Stylesheet {
     /// This never fails: like a browser, it skips what it cannot parse.
     pub fn parse(css: &str) -> Stylesheet {
         let mut parser = Parser::new(css);
-        Stylesheet {
-            rules: parse_rule_list(&mut parser),
-        }
+        let Parsed { rules, layers } = parse_rule_list(&mut parser);
+        Stylesheet { rules, layers }
     }
 
     /// Parses a stylesheet that applies only to `media`, the value of its
@@ -188,15 +200,38 @@ pub fn parse_declarations(css: &str) -> Vec<Declaration> {
     parse_declaration_list(&mut parser)
 }
 
+/// Rules parsed, and the layers they name, in order.
+#[derive(Default)]
+struct Parsed {
+    rules: Vec<Rule>,
+    layers: Vec<LayerPath>,
+}
+
+impl Parsed {
+    /// Those inside the layer `path`, which is named first.
+    fn in_layer(mut self, path: &LayerPath) -> Parsed {
+        for rule in &mut self.rules {
+            rule.layer.splice(0..0, path.iter().cloned());
+        }
+        for layer in &mut self.layers {
+            layer.splice(0..0, path.iter().cloned());
+        }
+        self.layers.insert(0, path.clone());
+        self
+    }
+}
+
 /// Parses a list of rules (a stylesheet, or the inside of `@media`) up to
 /// the end of `input`.
-fn parse_rule_list(input: &mut Parser) -> Vec<Rule> {
-    StyleSheetParser::new(input, &mut TopLevelParser)
-        // Each item is some rules (one style rule, or the rules inside an
-        // `@media` block) or an error; keep the rules.
-        .filter_map(|result| result.ok())
-        .flatten()
-        .collect()
+fn parse_rule_list(input: &mut Parser) -> Parsed {
+    let mut parsed = Parsed::default();
+    // Each item is some rules (one style rule, or the rules inside an
+    // `@media` block) and layer names, or an error; keep what parsed.
+    for item in StyleSheetParser::new(input, &mut TopLevelParser).flatten() {
+        parsed.rules.extend(item.rules);
+        parsed.layers.extend(item.layers);
+    }
+    parsed
 }
 
 /// Parses declarations up to the end of `input`.
@@ -218,7 +253,7 @@ struct TopLevelParser;
 impl<'i> QualifiedRuleParser<'i> for TopLevelParser {
     /// The part before the `{`: the selectors.
     type Prelude = Vec<Selector>;
-    type QualifiedRule = Vec<Rule>;
+    type QualifiedRule = Parsed;
     type Error = ();
 
     fn parse_prelude(&mut self, input: &mut Parser<'i>) -> Result<Vec<Selector>, Error> {
@@ -230,12 +265,16 @@ impl<'i> QualifiedRuleParser<'i> for TopLevelParser {
         selectors: Vec<Selector>,
         _start: &ParserState,
         input: &mut Parser<'i>,
-    ) -> Result<Vec<Rule>, Error> {
-        Ok(vec![Rule {
-            selectors,
-            declarations: parse_declaration_list(input),
-            media: Vec::new(),
-        }])
+    ) -> Result<Parsed, Error> {
+        Ok(Parsed {
+            rules: vec![Rule {
+                selectors,
+                declarations: parse_declaration_list(input),
+                media: Vec::new(),
+                layer: Vec::new(),
+            }],
+            layers: Vec::new(),
+        })
     }
 }
 
@@ -245,15 +284,19 @@ enum AtRulePrelude {
     Media(MediaQueryList),
     /// `@supports`, with whether its condition holds.
     Supports(bool),
+    /// `@layer`, with the layers it names: one for a block (none for a
+    /// layer without a name), any number for a statement (`@layer a, b;`).
+    Layer(Vec<LayerPath>),
 }
 
 /// `@media` blocks give the rules inside them, each marked with the block's
 /// media queries. `@supports` blocks give theirs if the condition holds,
-/// and none if it doesn't. Other at-rules are rejected, so they are
-/// skipped.
+/// and none if it doesn't. `@layer` blocks give theirs in the layer, and
+/// `@layer` statements just name layers. Other at-rules are rejected, so
+/// they are skipped.
 impl<'i> AtRuleParser<'i> for TopLevelParser {
     type Prelude = AtRulePrelude;
-    type AtRule = Vec<Rule>;
+    type AtRule = Parsed;
     type Error = ();
 
     fn parse_prelude(
@@ -267,6 +310,13 @@ impl<'i> AtRuleParser<'i> for TopLevelParser {
             Ok(AtRulePrelude::Supports(supports::parse_supports_condition(
                 input,
             )?))
+        } else if name.eq_ignore_ascii_case("layer") {
+            if input.is_exhausted() {
+                return Ok(AtRulePrelude::Layer(Vec::new()));
+            }
+            Ok(AtRulePrelude::Layer(
+                input.parse_comma_separated(parse_layer_name)?,
+            ))
         } else {
             Err(input.new_error_for_next_token())
         }
@@ -277,24 +327,67 @@ impl<'i> AtRuleParser<'i> for TopLevelParser {
         prelude: AtRulePrelude,
         _start: &ParserState,
         input: &mut Parser<'i>,
-    ) -> Result<Vec<Rule>, Error> {
+    ) -> Result<Parsed, Error> {
         match prelude {
             // The block holds rules, perhaps with more `@media` blocks
             // inside: the outer media queries go first.
             AtRulePrelude::Media(media) => {
-                let mut rules = parse_rule_list(input);
-                for rule in &mut rules {
+                let mut parsed = parse_rule_list(input);
+                for rule in &mut parsed.rules {
                     rule.media.insert(0, media.clone());
                 }
-                Ok(rules)
+                Ok(parsed)
             }
             AtRulePrelude::Supports(true) => Ok(parse_rule_list(input)),
             AtRulePrelude::Supports(false) => {
                 skip_all(input);
-                Ok(Vec::new())
+                Ok(Parsed::default())
+            }
+            AtRulePrelude::Layer(names) => {
+                let path = match <[LayerPath; 1]>::try_from(names) {
+                    Ok([path]) => path,
+                    // A block names one layer at most.
+                    Err(names) if !names.is_empty() => {
+                        return Err(input.new_error_for_next_token());
+                    }
+                    Err(_) => vec![anonymous_layer_name()],
+                };
+                Ok(parse_rule_list(input).in_layer(&path))
             }
         }
     }
+
+    fn rule_without_block(
+        &mut self,
+        prelude: AtRulePrelude,
+        _start: &ParserState,
+    ) -> Result<Parsed, ()> {
+        match prelude {
+            AtRulePrelude::Layer(layers) if !layers.is_empty() => Ok(Parsed {
+                rules: Vec::new(),
+                layers,
+            }),
+            _ => Err(()),
+        }
+    }
+}
+
+/// Parses a layer's name, such as `framework.base`.
+fn parse_layer_name(input: &mut Parser) -> Result<LayerPath, Error> {
+    let mut path = vec![input.expect_ident()?.to_string()];
+    while input.try_parse(|input| input.expect_delim('.')).is_ok() {
+        path.push(input.expect_ident()?.to_string());
+    }
+    Ok(path)
+}
+
+/// A name for a layer without one (`@layer { ... }`), different from every
+/// other: each such block is a layer of its own. It starts with a character
+/// a name in a stylesheet can't have.
+fn anonymous_layer_name() -> String {
+    static NEXT: std::sync::atomic::AtomicU64 = std::sync::atomic::AtomicU64::new(0);
+    let number = NEXT.fetch_add(1, std::sync::atomic::Ordering::Relaxed);
+    format!("\u{0}{number}")
 }
 
 /// Accepts any rule, whatever is in it, for [`split_rules`].

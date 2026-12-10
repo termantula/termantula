@@ -3,6 +3,7 @@
 //!
 //! See https://www.w3.org/TR/css-cascade-4/
 
+use std::collections::HashMap;
 use std::rc::Rc;
 
 use dom::{Document, NodeData, NodeId};
@@ -14,10 +15,10 @@ use crate::index::{AncestorKeys, SelectorIndex};
 
 use crate::{
     BorderStyle, BoxSizing, CaptionSide, Clear, Color, ContentPart, CssWideKeyword, Declaration,
-    Display, Float, FontStyle, FontWeight, LengthPercentage, LengthPercentageAuto, ListStyleType,
-    MEDIUM_BORDER, Overflow, Paint, Position, Property, Rgba, Rule, Specificity, Stylesheet,
-    TRANSPARENT, TextAlign, TextDecorationLine, Value, VerticalAlign, Viewport, Visibility,
-    WhiteSpace, parse_declarations,
+    Display, Float, FontStyle, FontWeight, LayerPath, LengthPercentage, LengthPercentageAuto,
+    ListStyleType, MEDIUM_BORDER, Overflow, Paint, Position, Property, Rgba, Rule, Specificity,
+    Stylesheet, TRANSPARENT, TextAlign, TextDecorationLine, Value, VerticalAlign, Viewport,
+    Visibility, WhiteSpace, parse_declarations,
 };
 
 /// The built-in stylesheet every page starts with.
@@ -629,6 +630,9 @@ struct Cascade<'a> {
     /// Every rule that applies, with whether it is the page's, in order.
     /// Worked out once, not for every element.
     rules: Vec<(&'a Rule, bool)>,
+    /// Each rule's cascade layer's place in the cascade: later layers win
+    /// (see [`layer_ranks`]).
+    layers: Vec<u32>,
     /// Their selectors for elements, filed by what they require.
     index: SelectorIndex<'a>,
     /// Those for `::before` boxes.
@@ -651,7 +655,14 @@ impl<'a> Cascade<'a> {
             .flat_map(|(sheet, is_author)| sheet.rules.iter().map(move |rule| (rule, is_author)))
             .filter(|(rule, _)| rule.media_matches(viewport))
             .collect();
+        let ranks = layer_ranks(author);
+        let unlayered = ranks.get(&Vec::new()).copied().unwrap_or(0);
+        let layers = rules
+            .iter()
+            .map(|(rule, _)| ranks.get(&rule.layer).copied().unwrap_or(unlayered))
+            .collect();
         Cascade {
+            layers,
             index: SelectorIndex::new(&rules, None),
             before_index: SelectorIndex::new(&rules, Some("before")),
             after_index: SelectorIndex::new(&rules, Some("after")),
@@ -686,7 +697,7 @@ impl<'a> Cascade<'a> {
         let declarations = cascade(
             document,
             id,
-            (&self.rules, &self.index, ancestors),
+            (&self.rules, &self.layers, &self.index, ancestors),
             &hints,
             &style_attribute,
             None,
@@ -745,7 +756,7 @@ impl<'a> Cascade<'a> {
         let declarations = cascade(
             document,
             id,
-            (&self.rules, index, ancestors),
+            (&self.rules, &self.layers, index, ancestors),
             &[],
             &[],
             Some(name),
@@ -788,6 +799,10 @@ struct Precedence {
     origin: Origin,
     /// Whether it comes from a `style` attribute, which beats any selector.
     style_attribute: bool,
+    /// Its cascade layer's place: for normal declarations, later layers
+    /// win, and rules in no layer beat them all; for `!important` ones,
+    /// it is the other way round.
+    layer: u32,
     specificity: Specificity,
     /// The position in the stylesheets: later wins.
     order: usize,
@@ -806,7 +821,7 @@ struct Precedence {
 fn cascade<'a>(
     document: &Document,
     element: NodeId,
-    (rules, index, ancestors): (&[(&'a Rule, bool)], &SelectorIndex, &AncestorKeys),
+    (rules, layers, index, ancestors): (&[(&'a Rule, bool)], &[u32], &SelectorIndex, &AncestorKeys),
     hints: &'a [Declaration],
     style_attribute: &'a [Declaration],
     pseudo_element: Option<&str>,
@@ -817,6 +832,7 @@ fn cascade<'a>(
             let precedence = Precedence {
                 origin: Origin::PresentationalHint,
                 style_attribute: false,
+                layer: 0,
                 specificity: Specificity::default(),
                 order: 0,
             };
@@ -852,10 +868,16 @@ fn cascade<'a>(
         let Some(&(rule, is_author)) = rules.get(rule_index as usize) else {
             continue;
         };
+        let rank = layers.get(rule_index as usize).copied().unwrap_or(0);
         for declaration in &rule.declarations {
             let precedence = Precedence {
                 origin: origin(is_author, declaration.important),
                 style_attribute: false,
+                layer: if declaration.important {
+                    u32::MAX - rank
+                } else {
+                    rank
+                },
                 specificity,
                 order: rule_index as usize + 1,
             };
@@ -866,6 +888,7 @@ fn cascade<'a>(
         let precedence = Precedence {
             origin: origin(true, declaration.important),
             style_attribute: true,
+            layer: 0,
             specificity: Specificity::default(),
             order: rules.len(),
         };
@@ -879,6 +902,51 @@ fn cascade<'a>(
         .into_iter()
         .map(|(_, declaration)| declaration)
         .collect()
+}
+
+/// The place in the cascade of each of the page's cascade layers, by its
+/// path, with the place of rules in no layer under the empty path. Layers
+/// are in the order they are first named, across the stylesheets in order;
+/// a layer's own rules come after those of the layers inside it, and rules
+/// in no layer come last of all. Later places win.
+/// See https://drafts.csswg.org/css-cascade-5/#layer-ordering
+fn layer_ranks(sheets: &[Stylesheet]) -> HashMap<LayerPath, u32> {
+    /// A layer, with the layers inside it in the order they were named.
+    #[derive(Default)]
+    struct Layer {
+        name: String,
+        inside: Vec<Layer>,
+    }
+    let mut root = Layer::default();
+    for path in sheets.iter().flat_map(|sheet| &sheet.layers) {
+        let mut layer = &mut root;
+        for name in path {
+            let index = match layer.inside.iter().position(|inner| &inner.name == name) {
+                Some(index) => index,
+                None => {
+                    layer.inside.push(Layer {
+                        name: name.clone(),
+                        inside: Vec::new(),
+                    });
+                    layer.inside.len() - 1
+                }
+            };
+            layer = &mut layer.inside[index];
+        }
+    }
+    // Numbered inner layers first, then the layer itself.
+    fn number(layer: &Layer, path: &mut LayerPath, ranks: &mut HashMap<LayerPath, u32>) {
+        for inner in &layer.inside {
+            path.push(inner.name.clone());
+            number(inner, path, ranks);
+            path.pop();
+        }
+        let next = u32::try_from(ranks.len()).unwrap_or(u32::MAX);
+        ranks.insert(path.clone(), next);
+    }
+    let mut ranks = HashMap::new();
+    number(&root, &mut Vec::new(), &mut ranks);
+    ranks
 }
 
 /// The origin of a declaration.

@@ -468,3 +468,75 @@ fn supports_blocks_apply_only_if_we_understand_their_condition() {
     // The rules after them are still read.
     assert_eq!(page.style("g").color, rgb(8, 8, 8));
 }
+
+#[test]
+fn later_layers_win_and_unlayered_rules_beat_them_all() {
+    let page = Page::new(
+        "<style>\
+           @layer base, theme;\
+           @layer theme { #a, #b, #c { color: #020202 } }\
+           @layer base { #a, #b, #c { color: #010101 } }\
+           #b { color: #030303 }\
+           @layer theme { p#c { color: #040404 } }\
+           @layer { #c { color: #050505 } }\
+         </style>\
+         <p id=a><p id=b><p id=c>",
+    );
+    // `theme` was named after `base`, so it wins whatever the order of
+    // their blocks.
+    assert_eq!(page.style("a").color, rgb(2, 2, 2));
+    // A rule in no layer beats any layer.
+    assert_eq!(page.style("b").color, rgb(3, 3, 3));
+    // An anonymous layer comes after `theme`, and beats its more specific
+    // selector: layers are decided before specificity.
+    assert_eq!(page.style("c").color, rgb(5, 5, 5));
+}
+
+#[test]
+fn important_declarations_reverse_the_layer_order() {
+    let page = Page::new(
+        "<style>\
+           @layer base, theme;\
+           @layer base { #a { color: #010101 !important } }\
+           @layer theme { #a { color: #020202 !important } }\
+           #a { color: #030303 !important }\
+         </style>\
+         <p id=a>",
+    );
+    assert_eq!(page.style("a").color, rgb(1, 1, 1));
+}
+
+#[test]
+fn nested_layers_come_before_their_parents_own_rules() {
+    let page = Page::new(
+        "<style>\
+           @layer outer {\
+             #a, #b { color: #010101 }\
+             @layer inner { #a, #b { color: #020202 } }\
+           }\
+           @layer outer.inner { #b { color: #030303 } }\
+           @media (min-width: 1px) { @layer outer.later { #b { color: #040404 } } }\
+         </style>\
+         <style>@layer outer.inner { #a { color: #050505 } }</style>\
+         <p id=a><p id=b>",
+    );
+    // `outer`'s own rule beats its sublayer, even before it.
+    assert_eq!(page.style("a").color, rgb(1, 1, 1));
+    assert_eq!(page.style("b").color, rgb(1, 1, 1));
+}
+
+#[test]
+fn layer_order_is_shared_by_all_of_a_pages_stylesheets() {
+    let page = Page::new(
+        "<style>@layer one, two;</style>\
+         <style>\
+           @layer two { #a { color: #020202 } }\
+           @layer one { #a { color: #010101 } }\
+           @layer one.deeper { #b { color: #030303 } }\
+           @layer two { #b { color: #040404 } }\
+         </style>\
+         <p id=a><p id=b>",
+    );
+    assert_eq!(page.style("a").color, rgb(2, 2, 2));
+    assert_eq!(page.style("b").color, rgb(4, 4, 4));
+}

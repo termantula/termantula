@@ -207,12 +207,16 @@ impl Sheet {
 
     /// Puts `parsed` together again from its rules, after a change.
     fn reparse(&mut self) {
-        let rules = self
-            .rules()
+        let parts = self.rules();
+        let rules = parts
             .iter()
-            .flat_map(|(_, parsed)| parsed.rules.clone());
-        let rules = rules.collect();
-        self.parsed = Stylesheet { rules };
+            .flat_map(|(_, parsed)| parsed.rules.clone())
+            .collect();
+        let layers = parts
+            .iter()
+            .flat_map(|(_, parsed)| parsed.layers.clone())
+            .collect();
+        self.parsed = Stylesheet { rules, layers };
     }
 }
 

@@ -82,7 +82,8 @@ with specificity; **parsed** means it is read but has no effect yet.
 | `inherit`, `initial`, `unset` | computed | `revert` and `revert-layer` are treated as `unset`. |
 | `@media` | computed | Nested `@media` works. Rules are re-checked when the terminal is resized. See *Media queries* below. |
 | `@supports` | computed | Its rules apply if its condition holds: `(property: value)` holds if Termantula understands that property and value (so the page's fallback is used for what it doesn't), with `not`, `and`, `or` and brackets, and `selector(...)`. Other functions, such as `font-tech()`, never hold. A condition that can't be parsed drops the block, as in browsers. Decided once, as the stylesheet is read. |
-| Other at-rules (`@import`, `@font-face`, `@layer`...) | ignored | Skipped with their contents. |
+| `@layer` | computed | Cascade layers, named (`@layer a.b { }`), listed (`@layer a, b;`) or anonymous (`@layer { }`), nested or dotted. Layers are ordered by where each is first named, across all of the page's stylesheets; a layer's own rules beat the layers inside it; rules in no layer beat every layer; `!important` reverses the order. Approximation: a layer first named inside an `@media` block that doesn't match still takes its place in the order (browsers skip it until the media query matches). |
+| Other at-rules (`@import`, `@font-face`...) | ignored | Skipped with their contents. |
 | Nested rules | ignored | |
 | Custom properties (`--x`) | computed | Inherited, and follow the cascade like other properties. `initial` removes the value; `inherit`, `unset` and `revert` take the parent's. Cycles make every property in them invalid. `@property` (typed properties) is ignored. |
 | `var()` | computed | With fallbacks, nested `var()`, and inside functions such as `rgb()`. A declaration that is invalid once the variables are in acts as `unset`. Values longer than 64 KiB after substitution are invalid. |
