@@ -1317,6 +1317,40 @@ mod tests {
         assert_eq!(lines(&page, 40), ["Before", "", "", "after"]);
     }
 
+    /// An image as wide as its container (`width: 100%`) doesn't make a
+    /// grid column wider once it loads: it is scaled down to fit, and the
+    /// text in the next column keeps its room, as in browsers.
+    #[test]
+    fn a_percentage_width_image_does_not_widen_its_grid_column() {
+        let mut page = Page::from_html(
+            "<style>body { margin: 0 }</style>\
+             <div style='display: grid; grid-template-columns: repeat(4, 1fr); width: 400px'>\
+               <div><div style='display: grid; grid-template-columns: 1fr'>\
+                 <div><img src=a.png style='width: 100%'></div></div></div>\
+               <div style='grid-column: 2 / span 3'>Text beside the picture</div>\
+             </div>",
+            url("https://example.com/"),
+            Viewport::default(),
+        );
+        page.set_images_shown(true);
+        assert!(page.image_loaded(&url("https://example.com/a.png"), 480, 270));
+        // 100 pixels wide (a quarter of the grid), and 56 tall.
+        let area = page
+            .paint(100)
+            .items
+            .into_iter()
+            .find_map(|item| match item {
+                paint::Item::Image { area, .. } => Some(area),
+                _ => None,
+            })
+            .expect("the image is drawn");
+        assert_eq!((area.column, area.width, area.height), (0, 13, 4));
+        assert_eq!(
+            lines(&page, 100)[0],
+            format!("{}Text beside the picture", " ".repeat(13))
+        );
+    }
+
     #[test]
     fn an_image_at_the_top_of_the_page_is_not_cut_off() {
         // The blank rows above the first text are left out, but an image is

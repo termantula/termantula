@@ -422,10 +422,21 @@ impl Flow<'_> {
             .filter(|image| image.size.is_some())
         {
             // As wide as it is drawn, which `outer_sizes` adds from its
-            // width.
+            // width. But one sized as a percentage of its container (as
+            // `width: 100%` is) can be as narrow as that: it doesn't widen
+            // a grid column or a flex item that holds it.
+            // See https://drafts.csswg.org/css-sizing-3/#min-percentage-contribution
             let columns = image.columns();
+            let style = &layout_box.style;
+            let compressible = matches!(
+                style.width,
+                LengthPercentageAuto::Percent(_) | LengthPercentageAuto::Calc { .. }
+            ) || matches!(
+                style.max_width,
+                Some(LengthPercentage::Percent(_) | LengthPercentage::Calc { .. })
+            );
             Sizes {
-                min: columns,
+                min: if compressible { 0 } else { columns },
                 max: columns,
             }
         } else if self.is_table(id) {
