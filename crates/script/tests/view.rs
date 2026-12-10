@@ -86,3 +86,18 @@ fn resizing_tells_lists_whose_answer_changed_then_the_window() {
         ]
     );
 }
+
+#[test]
+fn the_window_has_a_name_scripts_can_set() {
+    let mut document = Document::parse_with_scripting("<p>", true);
+    let mut scripts = Scripts::new().expect("engine");
+    let _ = scripts.run(
+        "console.log(JSON.stringify(window.name), typeof name.match);
+         window.name = 42;
+         console.log(JSON.stringify(name));
+         console.log(JSON.stringify(name.match(/\\d+/)[0]));",
+        "test.js",
+        &mut document,
+    );
+    assert_eq!(console(&mut scripts), ["\"\" function", "\"42\"", "\"42\""]);
+}

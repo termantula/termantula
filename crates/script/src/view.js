@@ -1,7 +1,7 @@
 // The viewport as scripts see it: its size (`innerWidth`, `innerHeight`),
-// media queries (`matchMedia`), and `resize` when it changes. Media
-// queries are answered by the browser, as for stylesheets
-// (`native.matchesMedia`).
+// media queries (`matchMedia`), and `resize` when it changes; and the
+// window's `name`. Media queries are answered by the browser, as for
+// stylesheets (`native.matchesMedia`).
 // See https://drafts.csswg.org/cssom-view/#the-mediaquerylist-interface
 //
 // This is a function: the browser calls it with what the DOM script gave
@@ -81,6 +81,19 @@
             get: () => native.viewportSize()[index],
         });
     }
+
+    // `window.name`: a name the page can give the window, "" to start
+    // with. Whatever it is set to becomes a string. (Browsers keep it
+    // across the pages of a site in the same tab; here each page starts
+    // with "".)
+    // See https://html.spec.whatwg.org/multipage/nav-history-apis.html#dom-name
+    let windowName = "";
+    Object.defineProperty(globalThis, "name", {
+        configurable: true,
+        enumerable: true,
+        get: () => windowName,
+        set: (value) => { windowName = String(value); },
+    });
 
     // The viewport has changed size: media query lists whose answer
     // changed hear `change`, then the window hears `resize`.
