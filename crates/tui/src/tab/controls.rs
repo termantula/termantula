@@ -1,6 +1,6 @@
 //! Using form controls: what Enter does when one is selected.
 
-use engine::{ButtonKind, Control, NodeId, Submission, SubmitError};
+use engine::{ButtonKind, Control, NodeId, Reply, Submission, SubmitError};
 
 use super::{LoadKind, Request};
 
@@ -56,27 +56,26 @@ impl Tab {
     /// Enter on form control `node`: edits, toggles or chooses it, or says
     /// why it can't be used.
     pub(super) fn use_control(&mut self, node: NodeId) -> Outcome {
-        let document = &self.content.document;
-        let Some(control) = document.control(node) else {
+        let Some(info) = self.controls.get(&node).cloned() else {
             return Outcome::Done;
         };
-        match control {
+        match info.control {
             Control::Text | Control::Password | Control::TextArea => {
-                if document.is_read_only(node) {
+                if info.read_only {
                     return Outcome::Message("This field is read-only".to_string());
                 }
                 Outcome::Edit(Edit {
                     node,
-                    label: format!("{}: ", self.control_name(node)),
-                    text: document.value(node),
-                    secret: control == Control::Password,
+                    label: format!("{}: ", info.name),
+                    text: info.value,
+                    secret: info.control == Control::Password,
                 })
             }
             // The click checked it (see `Page::click`).
             Control::Checkbox | Control::Radio => Outcome::Done,
             Control::Select => {
-                let options = document
-                    .select_options(node)
+                let options = info
+                    .options
                     .into_iter()
                     .map(|option| ChoiceOption {
                         node: option.node,
@@ -85,15 +84,11 @@ impl Tab {
                         disabled: option.disabled,
                     })
                     .collect();
-                let multiple = document
-                    .node(node)
-                    .as_element()
-                    .is_some_and(|element| element.attribute("multiple").is_some());
                 let (row, column) = self.selected_position();
                 Outcome::Choose(Choice {
                     node,
                     options,
-                    multiple,
+                    multiple: info.multiple,
                     row,
                     column,
                 })
@@ -104,15 +99,14 @@ impl Tab {
                 Outcome::Done
             }
             Control::Button(ButtonKind::Reset) => {
-                if let Some(form) = document.form_owner(node) {
-                    self.content.reset_form(form);
-                    self.rerender();
+                if let Some(form) = info.form {
+                    self.call(engine::Request::ResetForm(form));
                 }
                 Outcome::Done
             }
-            Control::Button(ButtonKind::Submit) => match self.content.submit(node) {
-                Some(result) => self.send(result),
-                None => Outcome::Message("This button is not in a form".to_string()),
+            Control::Button(ButtonKind::Submit) => match self.call(engine::Request::Submit(node)) {
+                Some(Reply::Submission(Some(result))) => self.send(result),
+                _ => Outcome::Message("This button is not in a form".to_string()),
             },
             // What it does is up to the page's scripts, which have had
             // its click.
@@ -129,21 +123,15 @@ impl Tab {
     /// Then, in a form with no other text field (a search box), sends the
     /// form, as Enter does in other browsers.
     pub(crate) fn set_value(&mut self, node: NodeId, value: &str) -> Outcome {
-        self.content.set_value(node, value);
-        self.rerender();
+        self.call(engine::Request::SetValue(node, value.to_string()));
         // Its `change` listeners may have sent the form already.
         if let Some(outcome) = self.take_navigation() {
             return outcome;
         }
-        match self.content.submit_from_field(node) {
-            Some(result) => self.send(result),
-            None => {
-                if self.scripting() {
-                    self.redraw_changed_page();
-                }
-                // Its listeners may have sent the page somewhere else.
-                self.take_navigation().unwrap_or(Outcome::Done)
-            }
+        match self.call(engine::Request::SubmitFromField(node)) {
+            Some(Reply::Submission(Some(result))) => self.send(result),
+            // Its listeners may have sent the page somewhere else.
+            _ => self.take_navigation().unwrap_or(Outcome::Done),
         }
     }
 
@@ -175,30 +163,31 @@ impl Tab {
     /// Chooses `option` in `<select>` `select`. Its `change` listeners may
     /// send its form, as many do.
     pub(crate) fn choose_option(&mut self, select: NodeId, option: NodeId) -> Outcome {
-        self.content.choose_option(select, option);
-        self.redraw_changed_page();
+        self.call(engine::Request::ChooseOption { select, option });
         self.take_navigation().unwrap_or(Outcome::Done)
     }
 
     /// What the status bar says about the selected control.
     pub(super) fn describe_control(&self, node: NodeId) -> String {
-        let document = &self.content.document;
-        let name = self.control_name(node);
-        match document.control(node) {
-            Some(Control::Text | Control::Password | Control::TextArea) => {
-                if document.is_read_only(node) {
+        let Some(info) = self.controls.get(&node) else {
+            return "Form field".to_string();
+        };
+        let name = info.name.clone();
+        match info.control {
+            Control::Text | Control::Password | Control::TextArea => {
+                if info.read_only {
                     format!("{name} (read-only)")
                 } else {
                     format!("{name}: Enter to edit")
                 }
             }
-            Some(Control::Checkbox) => format!("{name}: Enter to check or uncheck"),
-            Some(Control::Radio) => format!("{name}: Enter to choose"),
-            Some(Control::Select) => format!("{name}: Enter to choose"),
+            Control::Checkbox => format!("{name}: Enter to check or uncheck"),
+            Control::Radio => format!("{name}: Enter to choose"),
+            Control::Select => format!("{name}: Enter to choose"),
             // A button that sends or resets a form does that only if it
             // is in one; otherwise, as a plain button, only the page's
             // scripts hear it.
-            Some(Control::Button(kind)) => match (kind, document.form_owner(node)) {
+            Control::Button(kind) => match (kind, info.form) {
                 (ButtonKind::Submit, Some(_)) => format!("{name}: sends the form"),
                 (ButtonKind::Reset, Some(_)) => format!("{name}: resets the form"),
                 _ => format!("{name}: Enter to press"),
@@ -207,51 +196,12 @@ impl Tab {
         }
     }
 
-    /// A short name for control `node`, for the status bar and prompts:
-    /// what the page calls it (`aria-label`, `title`, `placeholder`), else
-    /// its `name` (for a button, its label), else what kind of control it
-    /// is.
+    /// A short name for control `node`, for the status bar and prompts
+    /// (see [`engine::ControlInfo::name`]).
     fn control_name(&self, node: NodeId) -> String {
-        let document = &self.content.document;
-        let element = document.node(node).as_element();
-        // A button's `name` is not what it says on it, so it is not used.
-        let attributes: &[&str] = match document.control(node) {
-            Some(Control::Button(_)) => &["aria-label", "title"],
-            _ => &["aria-label", "title", "placeholder", "name"],
-        };
-        let given = attributes
-            .iter()
-            .filter_map(|attribute| element.and_then(|element| element.attribute(attribute)))
-            .map(|text| text.split_whitespace().collect::<Vec<_>>().join(" "))
-            .find(|text| !text.is_empty());
-        if let Some(given) = given {
-            return given;
-        }
-        // A button is called what it says on it.
-        if let Some(Control::Button(kind)) = document.control(node) {
-            let label = match element.and_then(|element| element.attribute("value")) {
-                Some(value) if element.is_some_and(|e| e.name() == "input") => value.to_string(),
-                _ => document.text_content(node),
-            };
-            let label = label.split_whitespace().collect::<Vec<_>>().join(" ");
-            return match (label.is_empty(), kind) {
-                (false, _) => label,
-                (true, ButtonKind::Submit) => "Submit".to_string(),
-                (true, ButtonKind::Reset) => "Reset".to_string(),
-                (true, ButtonKind::Plain) => "Button".to_string(),
-            };
-        }
-        match document.control(node) {
-            Some(Control::Password) => "Password",
-            Some(Control::TextArea) => "Text area",
-            Some(Control::Checkbox) => "Checkbox",
-            Some(Control::Radio) => "Radio button",
-            Some(Control::Select) => "Menu",
-            Some(Control::Button(_)) => "Button",
-            Some(Control::File) => "File",
-            _ => "Text field",
-        }
-        .to_string()
+        self.controls
+            .get(&node)
+            .map_or_else(|| "a field".to_string(), |info| info.name.clone())
     }
 
     /// Where the selected link or control first shows on screen: its row in

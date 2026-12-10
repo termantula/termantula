@@ -455,7 +455,14 @@ mod tests {
     fn viewer(folder: &std::path::Path, html: &str) -> Browser {
         let url = Url::from_file_path(folder.join("page.html")).expect("file URL");
         let page = Page::from_html(html, url, engine::Viewport::default());
-        Browser::with_images(page, 40, 10, Background::Dark, Some(Picker::halfblocks()))
+        Browser::with_images(
+            page,
+            40,
+            10,
+            Background::Dark,
+            Some(Picker::halfblocks()),
+            engine::Spawner::manual(),
+        )
     }
 
     /// Does the image work the viewer asks for, here and now, as the
@@ -603,7 +610,14 @@ mod tests {
         let folder = folder("off");
         let url = Url::from_file_path(folder.join("page.html")).expect("file URL");
         let page = Page::from_html("<img src=a.png alt=A>", url, engine::Viewport::default());
-        let mut viewer = Browser::with_images(page, 40, 10, Background::Dark, None);
+        let mut viewer = Browser::with_images(
+            page,
+            40,
+            10,
+            Background::Dark,
+            None,
+            engine::Spawner::manual(),
+        );
         viewer.update_images();
         assert!(viewer.take_image_jobs().is_empty());
         assert_eq!(screen(&viewer)[0], "A");

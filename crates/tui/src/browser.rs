@@ -139,25 +139,37 @@ pub(crate) struct Browser {
     color_depth: ColorDepth,
     /// Which sites' scripts run.
     js: JsSettings,
+    /// Starts each tab's pages on threads of their own.
+    spawner: engine::Spawner,
 }
 
 impl Browser {
     /// Creates a browser showing `content` in one tab, for a terminal of the
-    /// given size and background, without images.
+    /// given size and background, without images. Its pages' timers run
+    /// only when asked (see [`engine::Spawner::manual`]).
     #[cfg(test)]
     pub(crate) fn new(content: Page, width: u16, height: u16, background: Background) -> Browser {
-        Browser::with_images(content, width, height, background, None)
+        Browser::with_images(
+            content,
+            width,
+            height,
+            background,
+            None,
+            engine::Spawner::manual(),
+        )
     }
 
     /// Creates a browser showing `content` in one tab, for a terminal of the
     /// given size and background, drawing images with `picker` (or showing
-    /// their `alt` text, if it is `None`).
+    /// their `alt` text, if it is `None`). Its pages run on threads
+    /// `spawner` starts.
     pub(crate) fn with_images(
         content: Page,
         width: u16,
         height: u16,
         background: Background,
         picker: Option<ratatui_image::picker::Picker>,
+        spawner: engine::Spawner,
     ) -> Browser {
         let images = Images::new(picker);
         let (tab, outcome) = Tab::new(
@@ -168,6 +180,7 @@ impl Browser {
             viewport(width, height),
             images.shown(),
             background.screen_colors(),
+            spawner.clone(),
         );
         let mut browser = Browser {
             tabs: vec![tab],
@@ -190,6 +203,7 @@ impl Browser {
             images,
             color_depth: ColorDepth::TrueColor,
             js: JsSettings::default(),
+            spawner,
         };
         browser.apply(outcome);
         // Its scripts may have sent a form as it loaded.
@@ -236,6 +250,7 @@ impl Browser {
                 viewport(self.width, self.height),
                 self.images.shown(),
                 self.background.screen_colors(),
+                self.spawner.clone(),
             );
             self.next_tab_id += 1;
             self.tabs.insert(index + 1, tab);
@@ -426,6 +441,10 @@ impl Browser {
     /// Then call [`Browser::run_timers`].
     pub(crate) fn next_timer(&mut self) -> Option<Duration> {
         let active = self.active;
+        // Pages in tabs off screen run their timers less often.
+        for (index, tab) in self.tabs.iter_mut().enumerate() {
+            tab.set_shown(index == active);
+        }
         self.tabs
             .iter_mut()
             .enumerate()
@@ -440,6 +459,21 @@ impl Browser {
         let mut asked = Vec::new();
         for (index, tab) in self.tabs.iter_mut().enumerate() {
             if let Some(outcome) = tab.run_timers(index == active) {
+                asked.push((index, outcome));
+            }
+        }
+        for (index, outcome) in asked {
+            self.navigate(index, outcome);
+        }
+    }
+
+    /// Shows what every tab's page has told since the last time (see
+    /// [`Tab::apply_updates`]), and acts on where their scripts asked to
+    /// go.
+    pub(crate) fn page_updates(&mut self) {
+        let mut asked = Vec::new();
+        for (index, tab) in self.tabs.iter_mut().enumerate() {
+            if let Some(outcome) = tab.take_navigation() {
                 asked.push((index, outcome));
             }
         }
@@ -2267,6 +2301,7 @@ mod tests {
             viewport,
             false,
             Background::Dark.screen_colors(),
+            engine::Spawner::manual(),
         );
         assert_eq!(tab.next_timer(true), Some(Duration::ZERO));
         let wait = tab.next_timer(false).expect("a timer");

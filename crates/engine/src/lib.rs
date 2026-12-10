@@ -5,9 +5,11 @@
 //! Frontends (the terminal viewer, `--dump`) use this crate rather than
 //! putting the stages together themselves. It never touches the terminal.
 
+mod controls;
 mod form;
 mod js;
 mod loader;
+mod page_thread;
 mod parsing;
 
 use std::collections::HashMap;
@@ -20,12 +22,14 @@ use dom::Document;
 use paint::DisplayList;
 use style::{StyleSource, Styles, Stylesheet};
 
-pub use dom::{ButtonKind, Control, NodeId};
+pub use controls::ControlInfo;
+pub use dom::{ButtonKind, Control, NodeId, SelectOption};
 pub use form::{Submission, SubmitError};
 pub use js::JsSettings;
 pub use loader::{Load, Loaded, Loader, Ticket};
 pub use net::{Client, FetchError, Initiator, Post, Response, Storage};
 pub use net::{DEFAULT_SEARCH_URL, address_from_input, default_cookie_file, default_storage_file};
+pub use page_thread::{Frame, PageHandle, Reply, Request, Spawner, Timers, Update, View};
 pub use script::{FetchRequest, Level, Message};
 pub use style::Viewport;
 use url::Url;

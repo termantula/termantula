@@ -14,7 +14,7 @@
 //! away are dropped to save memory, and loaded again if you go back to them,
 //! except pages that answered a form sent with POST, which are always kept.
 
-use engine::Page;
+use engine::PageHandle;
 use url::Url;
 
 /// How many parsed pages a tab keeps, counting the one on screen.
@@ -62,7 +62,7 @@ pub(crate) struct Position {
 struct Visit {
     /// The parsed page, while it is kept and not on screen. (The tab holds
     /// the page on screen.)
-    page: Option<Page>,
+    page: Option<PageHandle>,
     /// The places visited, in order. Never empty.
     places: Vec<Place>,
     /// The place we are at, or were at when we left this visit.
@@ -197,13 +197,13 @@ impl History {
 
     /// Takes the kept page at `position` out of the history, if it is still
     /// kept, to put it on screen with [`History::go`].
-    pub(crate) fn take_page(&mut self, position: Position) -> Option<Page> {
+    pub(crate) fn take_page(&mut self, position: Position) -> Option<PageHandle> {
         self.visits.get_mut(position.visit)?.page.take()
     }
 
     /// Moves to `position`. If that is on another page, `leaving` is the
     /// page on screen, which the history keeps (memory allowing).
-    pub(crate) fn go(&mut self, position: Position, leaving: Option<Page>) {
+    pub(crate) fn go(&mut self, position: Position, leaving: Option<PageHandle>) {
         let Some(visit) = self.visits.get(position.visit) else {
             return;
         };
@@ -221,7 +221,7 @@ impl History {
     /// Goes to a new page, at `place`. `leaving` is the page on screen,
     /// which the history keeps (memory allowing). Everything ahead is
     /// dropped.
-    pub(crate) fn push_page(&mut self, place: Place, leaving: Page) {
+    pub(crate) fn push_page(&mut self, place: Place, leaving: PageHandle) {
         self.drop_ahead();
         self.visits[self.current].page = Some(leaving);
         self.visits.push(Visit {
@@ -271,7 +271,7 @@ impl History {
                 self.visits[index]
                     .page
                     .as_ref()
-                    .is_some_and(|page| !page.posted)
+                    .is_some_and(|page| !page.posted())
             })
             .collect();
         // Nearest first.
@@ -301,8 +301,23 @@ mod tests {
             .expect("valid URL")
     }
 
-    fn page(path: &str) -> Page {
-        Page::from_html("<p>x</p>", url(path), engine::Viewport::default())
+    fn page(path: &str) -> PageHandle {
+        spawn(engine::Page::from_html(
+            "<p>x</p>",
+            url(path),
+            engine::Viewport::default(),
+        ))
+    }
+
+    /// `page` on a thread of its own, as tabs keep pages.
+    fn spawn(page: engine::Page) -> PageHandle {
+        let view = engine::View {
+            viewport: engine::Viewport::default(),
+            columns: 80,
+            images_shown: false,
+        };
+        let screen = crate::Background::Dark.screen_colors();
+        engine::Spawner::manual().spawn(page, view, screen, engine::Timers::Paused)
     }
 
     /// Goes one step in `direction`, taking the page there if it is kept,
@@ -431,9 +446,13 @@ mod tests {
     fn pages_from_a_post_are_always_kept() {
         let mut history = History::new(Place::top(url("/0")));
         for n in 1..=15 {
-            let mut left = page(&format!("/{}", n - 1));
+            let mut left = engine::Page::from_html(
+                "<p>x</p>",
+                url(&format!("/{}", n - 1)),
+                engine::Viewport::default(),
+            );
             left.posted = n == 2;
-            history.push_page(Place::top(url(&format!("/{n}"))), left);
+            history.push_page(Place::top(url(&format!("/{n}"))), spawn(left));
         }
         assert_eq!(history.kept_pages(), KEPT_PAGES, "the nearest, and /1");
         for _ in 0..13 {

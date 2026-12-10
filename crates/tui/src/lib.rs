@@ -69,6 +69,9 @@ enum AppEvent {
     Loaded(Ticket, Loaded),
     /// An image was fetched and decoded, or encoded, in the background.
     Image(images::Done),
+    /// A page, on its own thread, has something to tell (see
+    /// [`Browser::page_updates`]).
+    Page,
 }
 
 /// Shows `page` in a full-screen browser until the user quits. Links the
@@ -91,6 +94,10 @@ pub fn run(
         // the page any more.
         let _ = loads.send(AppEvent::Loaded(ticket, loaded));
     });
+    let pages = sender.clone();
+    let spawner = engine::Spawner::new(move || {
+        let _ = pages.send(AppEvent::Page);
+    });
     let images = sender.clone();
     let workers = images::Workers::new(client, move |done| {
         let _ = images.send(AppEvent::Image(done));
@@ -103,7 +110,7 @@ pub fn run(
     // keyboard input, so this comes before the input thread starts.
     let picker = picker(settings.images);
     let result = read_input(sender).and_then(|()| {
-        let browser = start_browser(&terminal, page, message, settings, picker)?;
+        let browser = start_browser(&terminal, page, message, settings, picker, spawner)?;
         event_loop(&mut terminal, browser, &loader, &workers, &events)
     });
     // Put the terminal back the way it was, even if the loop failed.
@@ -145,17 +152,24 @@ fn picker(mode: ImageMode) -> Option<Picker> {
 }
 
 /// The browser, showing `page` and set up as `settings` asks, for the
-/// terminal's size.
+/// terminal's size, with its pages on threads `spawner` starts.
 fn start_browser(
     terminal: &ratatui::DefaultTerminal,
     page: Page,
     message: Option<String>,
     settings: Settings,
     picker: Option<Picker>,
+    spawner: engine::Spawner,
 ) -> io::Result<Browser> {
     let size = terminal.size()?;
-    let mut browser =
-        Browser::with_images(page, size.width, size.height, settings.background, picker);
+    let mut browser = Browser::with_images(
+        page,
+        size.width,
+        size.height,
+        settings.background,
+        picker,
+        spawner,
+    );
     browser.set_search_url(settings.search_url);
     browser.set_color_depth(settings.colors);
     browser.set_js(settings.js);
@@ -210,8 +224,10 @@ fn event_loop(
             save_cookies(loader.client(), &mut browser);
             return Ok(());
         }
-        // Timers that are due run whatever woke the loop, so a busy stream
-        // of events doesn't hold them up.
+        // What pages have told, and the timers that are due, are handled
+        // whatever woke the loop, so a busy stream of events doesn't hold
+        // them up.
+        browser.page_updates();
         browser.run_timers();
         start_asked(terminal, &mut browser, loader)?;
         // Then everything else that has arrived (such as a page's images,
@@ -259,6 +275,7 @@ fn handle(
             Loaded::Cancelled => {}
         },
         AppEvent::Image(done) => browser.image_done(done),
+        AppEvent::Page => browser.page_updates(),
     }
     start_asked(terminal, browser, loader)?;
     Ok(Flow::Continue)

@@ -1,9 +1,12 @@
 //! A tab: one page on screen, how it is scrolled, the selected link, and
 //! the tab's history.
 
+use std::collections::HashMap;
 use std::time::{Duration, Instant};
 
-use engine::{Navigation, NodeId, Page};
+use engine::{
+    ControlInfo, FetchRequest, Navigation, NodeId, Page, PageHandle, Reply, Spawner, Timers, View,
+};
 use layout::ScreenColors;
 use paint::{DisplayList, Grid};
 use ratatui::Frame;
@@ -105,9 +108,24 @@ pub(crate) struct Tab {
     /// bar, which changes as tabs open and close. Loads are matched up with
     /// their tab by it.
     pub(crate) id: u64,
-    /// The loaded page: its document and styles.
-    content: Page,
-    /// The page's address. Unlike `content.url`, it changes when a `#id`
+    /// The loaded page, running on a thread of its own.
+    content: PageHandle,
+    /// Starts the pages this tab loads on threads of their own.
+    spawner: Spawner,
+    /// The page's title, as of its last frame.
+    page_title: Option<String>,
+    /// The form controls among the page's links, as of its last frame.
+    controls: HashMap<NodeId, ControlInfo>,
+    /// Where the page's scripts last asked to go, until the tab acts on
+    /// it (see [`Tab::take_navigation`]).
+    navigation: Option<Navigation>,
+    /// The requests the page's scripts have made, until the browser takes
+    /// them to send.
+    fetches: Vec<FetchRequest>,
+    /// Whether the page was last told it is on screen (see
+    /// [`Tab::set_shown`]): `None` if it hasn't been told yet.
+    shown: Option<bool>,
+    /// The page's address. Unlike `content.url()`, it changes when a `#id`
     /// link moves within the page.
     pub(crate) url: Url,
     /// The page painted at the current width: what to draw, and its links
@@ -135,7 +153,7 @@ pub(crate) struct Tab {
     viewport: engine::Viewport,
     /// Whether the page's images are shown.
     images_shown: bool,
-    /// The terminal's colours (see [`Page::set_screen_colors`]).
+    /// The terminal's colours (see [`engine::Page::set_screen_colors`]).
     screen: ScreenColors,
     /// The images the page waits for, to lay it out again when each has
     /// loaded (or failed to).
@@ -153,8 +171,9 @@ pub(crate) struct Tab {
     navigation_waiting: bool,
 }
 
-/// How often the timers of a page in a tab you aren't looking at may run.
-/// Browsers slow such tabs down the same way, to save work.
+/// How often the timers of a page in a tab you aren't looking at may run,
+/// when timers are run by hand (see [`Spawner::manual`]). Browsers slow
+/// such tabs down the same way, to save work.
 const BACKGROUND_TIMERS: Duration = Duration::from_secs(1);
 
 impl Tab {
@@ -167,30 +186,39 @@ impl Tab {
         self.content.session_storage()
     }
 
+    #[allow(clippy::too_many_arguments)]
     pub(crate) fn new(
         id: u64,
-        mut content: Page,
+        content: Page,
         width: u16,
         height: usize,
         viewport: engine::Viewport,
         images_shown: bool,
         screen: ScreenColors,
+        spawner: Spawner,
     ) -> (Tab, Outcome) {
-        content.resize(viewport);
-        content.set_images_shown(images_shown);
-        content.set_screen_colors(screen.clone());
-        let page = content.paint(usize::from(width));
-        let grid = Grid::new(&page);
-        let url = content.url.clone();
+        let view = View {
+            viewport,
+            columns: usize::from(width),
+            images_shown,
+        };
+        let content = spawner.spawn(content, view, screen.clone(), Timers::Running);
+        let url = content.url().clone();
         let mut tab = Tab {
             id,
-            rows: grid.lines().len(),
-            page,
-            grid,
+            rows: 0,
+            page: DisplayList::default(),
+            grid: Grid::new(&DisplayList::default()),
             history: History::new(Place::top(url.clone())),
             search: None,
             url,
             content,
+            spawner,
+            page_title: None,
+            controls: HashMap::new(),
+            navigation: None,
+            fetches: Vec::new(),
+            shown: None,
             scroll: 0,
             selected: None,
             width,
@@ -203,11 +231,77 @@ impl Tab {
             image_places: Vec::new(),
             navigation_waiting: false,
         };
+        tab.apply_updates();
         tab.history_changed();
         tab.wait_for_images();
-        tab.image_places = image_places(&tab.page);
         let outcome = tab.jump_to_fragment();
         (tab, outcome)
+    }
+
+    /// How the page is to be shown: at the tab's size, with or without
+    /// images.
+    fn view(&self) -> View {
+        View {
+            viewport: self.viewport,
+            columns: usize::from(self.width),
+            images_shown: self.images_shown,
+        }
+    }
+
+    /// Moves `content`, a page just loaded, onto a thread of its own, set
+    /// up to be shown in this tab.
+    fn spawn(&self, content: Page) -> PageHandle {
+        self.spawner
+            .spawn(content, self.view(), self.screen.clone(), Timers::Running)
+    }
+
+    /// Asks the page to do `request`, waits for its answer, and shows what
+    /// changed. `None` if the page can't answer.
+    fn call(&mut self, request: engine::Request) -> Option<Reply> {
+        let reply = self.content.call(request);
+        self.apply_updates();
+        reply
+    }
+
+    /// Shows what the page has told since the last time: draws its new
+    /// frame, adds the places its scripts made to the history, and keeps
+    /// where they asked to go and the requests they made.
+    pub(crate) fn apply_updates(&mut self) {
+        for update in self.content.updates() {
+            if let Some(frame) = update.frame {
+                self.show_frame(*frame);
+            }
+            self.apply_history_changes(update.history);
+            if update.navigation.is_some() {
+                self.navigation = update.navigation;
+            }
+            self.fetches.extend(update.fetches);
+        }
+    }
+
+    /// Tells the page whether it is on screen, so it runs its timers as
+    /// often as they ask, or at most once a second.
+    pub(crate) fn set_shown(&mut self, shown: bool) {
+        if self.shown != Some(shown) {
+            self.shown = Some(shown);
+            self.content.set_timers(if shown {
+                Timers::Running
+            } else {
+                Timers::Throttled
+            });
+        }
+    }
+
+    /// Puts `content` on screen in place of the page there, which is
+    /// returned, with its timers paused.
+    fn swap_content(&mut self, content: PageHandle) -> PageHandle {
+        let mut old = std::mem::replace(&mut self.content, content);
+        old.set_timers(Timers::Paused);
+        // The new page hasn't been told yet whether it is on screen.
+        self.shown = None;
+        self.navigation = None;
+        self.navigation_waiting = false;
+        old
     }
 
     /// Shows a loaded page. A new page goes into the history after the one
@@ -220,6 +314,7 @@ impl Tab {
             LoadKind::History(position) => match self.history.place_at(position) {
                 Some(place) => {
                     let place = place.clone();
+                    let content = self.spawn(content);
                     self.show_page(content, place, position)
                 }
                 // The history changed while the page loaded: show it as new.
@@ -229,13 +324,11 @@ impl Tab {
     }
 
     /// Shows a new page, after the one on screen in the history.
-    fn open(&mut self, mut content: Page) -> Outcome {
+    fn open(&mut self, content: Page) -> Outcome {
         self.save_place();
-        content.resize(self.viewport);
-        content.set_images_shown(self.images_shown);
-        content.set_screen_colors(self.screen.clone());
-        let url = content.url.clone();
-        let old = std::mem::replace(&mut self.content, content);
+        let content = self.spawn(content);
+        let url = content.url().clone();
+        let old = self.swap_content(content);
         self.history.push_page(Place::top(url.clone()), old);
         self.history_changed();
         self.url = url;
@@ -243,46 +336,43 @@ impl Tab {
         self.selected = None;
         // A search belongs to the page it was made on.
         self.search = None;
+        self.apply_updates();
         self.wait_for_images();
-        self.rerender();
         self.jump_to_fragment()
     }
 
     /// Shows a new page in place of the one on screen in the history.
-    fn replace(&mut self, mut content: Page) -> Outcome {
-        content.resize(self.viewport);
-        content.set_images_shown(self.images_shown);
-        content.set_screen_colors(self.screen.clone());
-        let url = content.url.clone();
-        self.content = content;
+    fn replace(&mut self, content: Page) -> Outcome {
+        let content = self.spawn(content);
+        let url = content.url().clone();
+        // The page it replaces is forgotten: dropping it ends its thread.
+        drop(self.swap_content(content));
         self.history.replace_page(Place::top(url.clone()));
         self.history_changed();
         self.url = url;
         self.scroll = 0;
         self.selected = None;
         self.search = None;
+        self.apply_updates();
         self.wait_for_images();
-        self.rerender();
         self.jump_to_fragment()
     }
 
     /// Shows `content`, a page from the history, at `place`, which is at
     /// `position` in the history.
-    fn show_page(&mut self, mut content: Page, place: Place, position: Position) -> Outcome {
+    fn show_page(&mut self, content: PageHandle, place: Place, position: Position) -> Outcome {
         self.save_place();
-        // The terminal may have been resized since.
-        content.resize(self.viewport);
-        // A page loaded again has its images hidden, as every new page does.
-        content.set_images_shown(self.images_shown);
-        content.set_screen_colors(self.screen.clone());
-        let old = std::mem::replace(&mut self.content, content);
+        let old = self.swap_content(content);
         self.history.go(position, Some(old));
         self.history_changed();
         self.url = place.url;
         self.search = None;
+        self.selected = None;
+        // The terminal may have been resized since, and images shown: it
+        // is painted again for how the tab is now.
+        self.call(engine::Request::View(self.view()));
         // It was in the history: some of its images may have loaded since.
         self.wait_for_images();
-        self.rerender();
         self.scroll = place.scroll.min(self.max_scroll());
         self.selected = place.selected.filter(|&link| link < self.page.links.len());
         Outcome::Done
@@ -292,7 +382,7 @@ impl Tab {
     /// place in it. A page that answers a form is not: loading it again
     /// would not send the form.
     pub(crate) fn reload(&mut self) -> Outcome {
-        if self.content.posted {
+        if self.content.posted() {
             return Outcome::Message(
                 "This page is the answer to a form, so it can't be loaded again".to_string(),
             );
@@ -300,7 +390,7 @@ impl Tab {
         self.save_place();
         // Where the page is now, if its scripts moved it (`pushState`).
         Outcome::Load(Request {
-            address: self.content.address().to_string(),
+            address: self.url.to_string(),
             post: None,
             initiator: engine::Initiator::User,
             kind: LoadKind::History(self.history.position()),
@@ -382,14 +472,14 @@ impl Tab {
     /// scripts' `history.length`.
     fn history_changed(&mut self) {
         let (length, index) = (self.history.len(), self.history.index());
-        self.content.set_history(length, index);
+        self.content
+            .send(engine::Request::SetHistory { length, index });
     }
 
     /// Adds the places the page's scripts made with `pushState` to the
     /// history, or changes the one on screen (`replaceState`). The page
     /// stays where it is: only its address changes.
-    fn apply_history_changes(&mut self) {
-        let changes = self.content.take_history_changes();
+    fn apply_history_changes(&mut self, changes: Vec<engine::HistoryChange>) {
         if changes.is_empty() {
             return;
         }
@@ -421,8 +511,7 @@ impl Tab {
         self.height = height;
         self.viewport = viewport;
         if changed {
-            self.content.resize(viewport);
-            self.rerender();
+            self.call(engine::Request::View(self.view()));
         }
         self.scroll = if was_at_bottom {
             self.max_scroll()
@@ -468,10 +557,12 @@ impl Tab {
     /// Notes that the page's images are all still to come (if they are
     /// shown), when the page changes.
     fn wait_for_images(&mut self) {
-        self.waiting_images = if self.images_shown {
-            self.content.image_sources()
-        } else {
-            Vec::new()
+        self.waiting_images = match self.images_shown {
+            true => match self.call(engine::Request::ImageSources) {
+                Some(Reply::ImageSources(sources)) => sources,
+                _ => Vec::new(),
+            },
+            false => Vec::new(),
         };
     }
 
@@ -483,24 +574,19 @@ impl Tab {
         if self.waiting_images.is_empty() {
             return;
         }
-        let page_url = self.content.url.clone();
-        let mut changed = Vec::new();
+        let page_url = self.content.url().clone();
+        let mut arrived = Vec::new();
         for url in std::mem::take(&mut self.waiting_images) {
-            let changes = match images.status(&url, &page_url) {
-                Status::Waiting => {
-                    self.waiting_images.push(url);
-                    continue;
-                }
-                Status::Failed => self.content.image_failed(&url),
-                Status::Loaded(width, height) => self.content.image_loaded(&url, width, height),
-            };
-            if changes {
-                changed.push(url);
+            match images.status(&url, &page_url) {
+                Status::Waiting => self.waiting_images.push(url),
+                Status::Failed => arrived.push((url, None)),
+                Status::Loaded(width, height) => arrived.push((url, Some((width, height)))),
             }
         }
-        if changed.is_empty() {
+        if arrived.is_empty() {
             return;
         }
+        let changed: Vec<Url> = arrived.iter().map(|(url, _)| url.clone()).collect();
         let first_row = |places: &[(Key, usize, usize)]| {
             places
                 .iter()
@@ -512,7 +598,7 @@ impl Tab {
         // after; it is in the new page if it loaded, the old if it failed.
         let before = first_row(&self.image_places);
         let (old_rows, old_scroll) = (self.rows, self.scroll);
-        self.rerender();
+        self.call(engine::Request::Images(arrived));
         let first = before
             .into_iter()
             .chain(first_row(&self.image_places))
@@ -622,9 +708,21 @@ impl Tab {
         }
     }
 
-    /// Lays out and paints the current document at the current width.
+    /// Draws `frame`, the page painted again, keeping the same link
+    /// selected, wherever it is now.
+    fn show_frame(&mut self, frame: engine::Frame) {
+        let selected = self.selected.and_then(|link| self.link_node(link));
+        self.page = frame.display;
+        self.page_title = frame.title;
+        self.controls = frame.controls;
+        self.rerender();
+        self.selected = selected.and_then(|selected| {
+            (0..self.page.links.len()).find(|&link| self.link_node(link) == Some(selected))
+        });
+    }
+
+    /// Draws the page as painted into cells.
     fn rerender(&mut self) {
-        self.page = self.content.paint(usize::from(self.width));
         self.image_places = image_places(&self.page);
         self.grid = Grid::new(&self.page);
         self.rows = self.grid.lines().len();
@@ -837,21 +935,11 @@ impl Tab {
     /// whether to go on to do what the click does: false if they
     /// cancelled it.
     fn click(&mut self, node: NodeId) -> bool {
-        let clicked = self.content.click(node);
-        if clicked.changed {
-            self.redraw_changed_page();
-        }
-        clicked.go_on
-    }
-
-    /// Draws the page again after its scripts changed it, keeping the same
-    /// link selected, wherever it is now.
-    fn redraw_changed_page(&mut self) {
-        let selected = self.selected.and_then(|link| self.link_node(link));
-        self.rerender();
-        self.selected = selected.and_then(|selected| {
-            (0..self.page.links.len()).find(|&link| self.link_node(link) == Some(selected))
-        });
+        // A page that can't answer does nothing with clicks.
+        matches!(
+            self.call(engine::Request::Click(node)),
+            Some(Reply::Clicked(true)) | None
+        )
     }
 
     /// How long until the page has timers to run (see
@@ -861,7 +949,14 @@ impl Tab {
         if self.navigation_waiting {
             return Some(Duration::ZERO);
         }
-        let wait = self.content.next_timer()?;
+        // Otherwise the page runs its own timers.
+        if !self.content.manual_timers() {
+            return None;
+        }
+        let Some(Reply::NextTimer(wait)) = self.call(engine::Request::NextTimer) else {
+            return None;
+        };
+        let wait = wait?;
         if shown {
             return Some(wait);
         }
@@ -883,14 +978,12 @@ impl Tab {
             return Some(outcome);
         }
         self.timers_ran = Instant::now();
-        if self.content.run_timers() {
-            self.redraw_changed_page();
-        }
+        self.call(engine::Request::RunTimers);
         self.take_navigation()
     }
 
     /// The number that tells the page on screen from every other (see
-    /// [`Page::id`]).
+    /// [`engine::Page::id`]).
     pub(crate) fn page_id(&self) -> u64 {
         self.content.id()
     }
@@ -898,7 +991,7 @@ impl Tab {
     /// The requests the page's scripts have made since the last time, for
     /// the browser to send.
     pub(crate) fn take_fetches(&mut self) -> Vec<engine::FetchRequest> {
-        self.content.take_fetches()
+        std::mem::take(&mut self.fetches)
     }
 
     /// Hands the page the answer to its scripts' request `id`, draws it
@@ -909,9 +1002,7 @@ impl Tab {
         id: u64,
         answer: Result<engine::Response, engine::FetchError>,
     ) -> Option<Outcome> {
-        if self.content.fetched(id, answer) {
-            self.redraw_changed_page();
-        }
+        self.call(engine::Request::Fetched(id, answer));
         self.take_navigation()
     }
 
@@ -919,8 +1010,8 @@ impl Tab {
     /// asked: load a form's answer (or say why it can't be sent), load
     /// another address, move within the page, or load it again.
     pub(crate) fn take_navigation(&mut self) -> Option<Outcome> {
-        self.apply_history_changes();
-        Some(match self.content.take_navigation()? {
+        self.apply_updates();
+        Some(match self.navigation.take()? {
             Navigation::Form(result) => self.send(result),
             Navigation::Go { url, replace } => {
                 if url.fragment().is_some() && same_document(&url, &self.url) {
@@ -966,9 +1057,7 @@ impl Tab {
     /// draws it again if they changed it. Where they ask to go is taken
     /// on the browser's next turn.
     fn tell_moved(&mut self, url: &Url, state: Option<u64>) {
-        if self.content.moved_within(url, state) {
-            self.redraw_changed_page();
-        }
+        self.call(engine::Request::MovedWithin(url.clone(), state));
         self.navigation_waiting = true;
     }
 
@@ -993,7 +1082,9 @@ impl Tab {
 
     /// The page's title, or its address if it has none.
     pub(crate) fn title(&self) -> String {
-        self.content.title().unwrap_or_else(|| self.url.to_string())
+        self.page_title
+            .clone()
+            .unwrap_or_else(|| self.url.to_string())
     }
 
     /// Scrolls to the element named by the URL's `#fragment`, if it has one.

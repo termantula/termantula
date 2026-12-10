@@ -22,7 +22,7 @@ pub use layout::Rgba;
 
 /// A page ready to draw: what to paint, in order, and what a viewer needs to
 /// move around it (its links and `#id` targets).
-#[derive(Debug, Clone, PartialEq)]
+#[derive(Debug, Clone, PartialEq, Default)]
 pub struct DisplayList {
     /// The things to draw, in order: a later item covers an earlier one.
     pub items: Vec<Item>,
