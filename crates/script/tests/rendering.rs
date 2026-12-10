@@ -203,3 +203,75 @@ fn scripts_see_what_the_browser_draws_the_page_with() {
         ["rgb(0, 128, 0) 640 0", "rgb(255, 0, 0) 400 100"]
     );
 }
+
+#[test]
+fn resize_observers_hear_of_sizes_as_they_change() {
+    let mut document = Document::parse_with_scripting(
+        "<div id=d style='width: 100px; padding: 8px 16px'>x</div><p id=p>p</p>",
+        true,
+    );
+    let mut scripts = Scripts::new().expect("engine");
+    let _ = scripts.run(
+        "const d = document.getElementById('d');
+         const observer = new ResizeObserver((entries, self) => {
+             for (const entry of entries) {
+                 const [border] = entry.borderBoxSize;
+                 console.log(entry.target.id, self === observer, entry.contentRect.x,
+                     entry.contentRect.width, border.inlineSize, entry.contentBoxSize[0].inlineSize);
+             }
+         });
+         observer.observe(d);
+         observer.observe(document.getElementById('p'), { box: 'border-box' });
+         console.log('observing');",
+        "test.js",
+        &mut document,
+    );
+    assert_eq!(messages(&mut scripts), ["observing"]);
+    // Each is reported once at first.
+    scripts.run_timers(&mut document);
+    assert_eq!(
+        messages(&mut scripts),
+        ["d true 16 100 132 100", "p true 0 640 640 640"]
+    );
+    // A change that changes no size is not reported; one that does is.
+    let _ = scripts.run("d.title = 'same size';", "test.js", &mut document);
+    scripts.run_timers(&mut document);
+    assert_eq!(messages(&mut scripts), Vec::<String>::new());
+    let _ = scripts.run(
+        "d.style.width = '200px'; observer.unobserve(document.getElementById('p'));
+         document.getElementById('p').style.width = '10px';",
+        "test.js",
+        &mut document,
+    );
+    scripts.run_timers(&mut document);
+    assert_eq!(messages(&mut scripts), ["d true 16 200 232 200"]);
+}
+
+#[test]
+fn a_resize_observer_that_keeps_resizing_is_stopped() {
+    let mut document =
+        Document::parse_with_scripting("<div id=d style='width: 10px'>x</div>", true);
+    let mut scripts = Scripts::new().expect("engine");
+    let _ = scripts.run(
+        "let calls = 0;
+         new ResizeObserver(([entry]) => {
+             calls++;
+             entry.target.style.width = entry.contentRect.width + 10 + 'px';
+         }).observe(document.getElementById('d'));",
+        "test.js",
+        &mut document,
+    );
+    for _ in 0..40 {
+        scripts.run_timers(&mut document);
+    }
+    assert_eq!(scripts.next_timer(), None, "nothing left to run");
+    let _ = scripts.run("console.log(calls)", "test.js", &mut document);
+    let console = messages(&mut scripts);
+    assert_eq!(
+        console,
+        [
+            "!Error: ResizeObserver loop completed with undelivered notifications.",
+            "17"
+        ]
+    );
+}

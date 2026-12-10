@@ -72,7 +72,10 @@ const HISTORY_JS: &str = include_str!("history.js");
 const OBSERVE_JS: &str = include_str!("observe.js");
 /// `getComputedStyle` and the sizes of elements (see rendering.rs).
 const RENDERING_JS: &str = include_str!("rendering.js");
-/// `TextEncoder`, `TextDecoder`, `Blob` and `File` (see encoding.js).
+/// `ResizeObserver` (see resize.js).
+const RESIZE_JS: &str = include_str!("resize.js");
+/// `TextEncoder`, `TextDecoder`, `Blob`, `File` and `FormData` (see
+/// encoding.js).
 const ENCODING_JS: &str = include_str!("encoding.js");
 /// `IntersectionObserver`, an approximation until scripts see layout.
 const INTERSECT_JS: &str = include_str!("intersect.js");
@@ -372,6 +375,8 @@ impl Scripts {
                 cssom.call::<_, ()>((internals.clone(),))?;
                 let rendering: Function = ctx.eval(RENDERING_JS)?;
                 rendering.call::<_, ()>((internals.clone(),))?;
+                let resize: Function = ctx.eval(RESIZE_JS)?;
+                resize.call::<_, ()>((internals.clone(),))?;
                 let storage: Function = ctx.eval(storage::STORAGE_JS)?;
                 storage.call::<_, ()>((internals.clone(),))?;
                 match ctx.store_userdata(internals) {
