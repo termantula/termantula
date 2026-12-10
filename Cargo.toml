@@ -50,3 +50,10 @@ repository = "https://github.com/termantula/termantula"
 [workspace.lints.rust]
 unsafe_code = "forbid"
 missing_docs = "warn"
+
+# Debug builds (`cargo build`, `cargo test`, without `--release`) are lightly
+# optimised: the tests run about 3.5 times as fast and pages load about 3
+# times as fast, for a clean build that takes twice as long. Rebuilding after
+# an edit takes as long as without it.
+[profile.dev]
+opt-level = 1
