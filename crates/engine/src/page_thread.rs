@@ -8,11 +8,13 @@
 //! page asked to go, requests its scripts made, and the answer to a
 //! request. Between requests, the thread runs the page's timers itself.
 //!
-//! When the handle is dropped, its end of the channel closes, and the
-//! thread, seeing that, drops the page and ends.
+//! When the handle is dropped, the page's scripts are stopped, if one is
+//! running, and its end of the channel closes: the thread, seeing that,
+//! drops the page and ends.
 
 use std::collections::HashMap;
 use std::sync::Arc;
+use std::sync::atomic::{AtomicU64, AtomicUsize, Ordering};
 use std::sync::mpsc::{self, Receiver, RecvTimeoutError, Sender};
 use std::thread;
 use std::time::{Duration, Instant};
@@ -223,6 +225,8 @@ pub struct Spawner {
     manual: bool,
     /// Whether requests are held until [`PageHandle::release`].
     held: bool,
+    /// How many pages it started are still running.
+    running: Arc<AtomicUsize>,
 }
 
 impl Spawner {
@@ -233,6 +237,7 @@ impl Spawner {
             wake: Arc::new(wake),
             manual: false,
             held: false,
+            running: Arc::default(),
         }
     }
 
@@ -244,6 +249,7 @@ impl Spawner {
             wake: Arc::new(|| {}),
             manual: true,
             held: false,
+            running: Arc::default(),
         }
     }
 
@@ -256,6 +262,13 @@ impl Spawner {
             held: true,
             ..Spawner::manual()
         }
+    }
+
+    /// How many of the pages it started are still running on their
+    /// threads: their handles not yet dropped, or their scripts not yet
+    /// stopped.
+    pub fn running(&self) -> usize {
+        self.running.load(Ordering::Relaxed)
     }
 
     /// Moves `page` onto a thread of its own, shown as `view` on a screen
@@ -276,7 +289,9 @@ impl Spawner {
         let first = Update::from(&mut page, Some(frame), None);
         let (requests, for_page) = mpsc::channel();
         let (for_viewer, updates) = mpsc::channel();
-        let handle = PageHandle {
+        let busy = Arc::new(AtomicU64::new(0));
+        let started = Instant::now();
+        let mut handle = PageHandle {
             id: page.id(),
             url: page.url.clone(),
             posted: page.posted,
@@ -288,6 +303,9 @@ impl Spawner {
             next_request: 0,
             manual: self.manual,
             held: self.held.then(Vec::new),
+            stopper: page.stopper(),
+            busy: Arc::clone(&busy),
+            started,
         };
         let thread = PageThread {
             page,
@@ -297,6 +315,9 @@ impl Spawner {
             requests: for_page,
             updates: for_viewer,
             wake: Arc::clone(&self.wake),
+            busy,
+            started,
+            _running: Running::count(&self.running),
         };
         let spawned = thread::Builder::new()
             .name("termantula-page".to_string())
@@ -305,10 +326,7 @@ impl Spawner {
         // Without a thread the page can't do anything more: requests go
         // unanswered, and the viewer keeps showing its first frame.
         if spawned.is_err() {
-            return PageHandle {
-                requests: None,
-                ..handle
-            };
+            handle.requests = None;
         }
         handle
     }
@@ -335,6 +353,23 @@ pub struct PageHandle {
     /// The requests held until [`PageHandle::release`], if requests are
     /// held (see [`Spawner::held`]).
     held: Option<Vec<(u64, Request)>>,
+    /// Stops the page's scripts when the handle is dropped.
+    stopper: Option<script::Stopper>,
+    /// When the page's thread started what it is doing now (see
+    /// [`PageThread::busy`]).
+    busy: Arc<AtomicU64>,
+    /// When the page's thread was started: what `busy` counts from.
+    started: Instant,
+}
+
+impl Drop for PageHandle {
+    /// Stops the page's scripts, so that its thread, which ends once its
+    /// handle is gone, doesn't run on for a long script first.
+    fn drop(&mut self) {
+        if let Some(stopper) = &self.stopper {
+            stopper.stop();
+        }
+    }
 }
 
 impl std::fmt::Debug for PageHandle {
@@ -378,6 +413,14 @@ impl PageHandle {
     /// [`Spawner::manual`]).
     pub fn manual_timers(&self) -> bool {
         self.manual
+    }
+
+    /// How long the page has been busy for, if it is: running a script,
+    /// or being laid out, since it last answered.
+    pub fn busy_for(&self) -> Option<Duration> {
+        let since = self.busy.load(Ordering::Relaxed).checked_sub(1)?;
+        let since = self.started + Duration::from_millis(since);
+        Some(Instant::now().saturating_duration_since(since))
     }
 
     /// Whether the page can still answer: false if its thread couldn't be
@@ -494,9 +537,46 @@ struct PageThread {
     requests: Receiver<(u64, Request)>,
     updates: Sender<Update>,
     wake: Arc<Wake>,
+    /// When it started what it is doing now, in milliseconds after
+    /// `started`, plus one; 0 when it is waiting.
+    busy: Arc<AtomicU64>,
+    /// When the thread was started.
+    started: Instant,
+    /// Counts the page as running for as long as the thread has it.
+    _running: Running,
+}
+
+/// Counts a page as running (see [`Spawner::running`]) until it is
+/// dropped.
+struct Running(Arc<AtomicUsize>);
+
+impl Running {
+    /// Counts one more page in `count`.
+    fn count(count: &Arc<AtomicUsize>) -> Running {
+        count.fetch_add(1, Ordering::Relaxed);
+        Running(Arc::clone(count))
+    }
+}
+
+impl Drop for Running {
+    fn drop(&mut self) {
+        self.0.fetch_sub(1, Ordering::Relaxed);
+    }
 }
 
 impl PageThread {
+    /// Notes that the page is busy from now on (`true`), or waiting.
+    fn set_busy(&self, busy: bool) {
+        let value = if busy {
+            // Milliseconds since the thread started fit in a u64 for
+            // half a billion years.
+            u64::try_from(self.started.elapsed().as_millis()).map_or(u64::MAX, |ms| ms + 1)
+        } else {
+            0
+        };
+        self.busy.store(value, Ordering::Relaxed);
+    }
+
     /// Answers requests and runs timers until the viewer drops its handle.
     fn run(mut self) {
         loop {
@@ -507,6 +587,7 @@ impl PageThread {
                     .recv()
                     .map_err(|_| RecvTimeoutError::Disconnected),
             };
+            self.set_busy(true);
             let (changed, reply) = match next {
                 Ok((number, request)) => {
                     let (changed, reply) = self.handle(request);
@@ -520,6 +601,7 @@ impl PageThread {
             };
             let frame = changed.then(|| Frame::of(&self.page, self.view.columns));
             let update = Update::from(&mut self.page, frame, reply);
+            self.set_busy(false);
             if update.is_empty() {
                 continue;
             }
@@ -732,5 +814,42 @@ mod tests {
             assert!(Instant::now() < deadline, "the timer never ran");
             std::thread::sleep(Duration::from_millis(10));
         }
+    }
+
+    /// A page whose timers keep it busy for most of the time.
+    const BUSY: &str = "<script>setInterval(() => {\
+        const end = Date.now() + 80; while (Date.now() < end) {}\
+    }, 0)</script>";
+
+    /// Waits up to ten seconds for `done`.
+    fn wait_until(mut done: impl FnMut() -> bool) -> bool {
+        let deadline = Instant::now() + Duration::from_secs(10);
+        while !done() {
+            if Instant::now() > deadline {
+                return false;
+            }
+            std::thread::sleep(Duration::from_millis(1));
+        }
+        true
+    }
+
+    #[test]
+    fn busy_pages_say_so() {
+        let spawner = Spawner::new(|| {});
+        let handle = spawner.spawn(scripted(BUSY), view(), screen(), Timers::Running);
+        assert!(wait_until(|| handle.busy_for().is_some()));
+        let idle = spawner.spawn(scripted("<p>Idle</p>"), view(), screen(), Timers::Running);
+        std::thread::sleep(Duration::from_millis(50));
+        assert_eq!(idle.busy_for(), None);
+    }
+
+    #[test]
+    fn dropping_a_page_stops_its_scripts_and_its_thread() {
+        let spawner = Spawner::new(|| {});
+        let handle = spawner.spawn(scripted(BUSY), view(), screen(), Timers::Running);
+        assert_eq!(spawner.running(), 1);
+        assert!(wait_until(|| handle.busy_for().is_some()));
+        drop(handle);
+        assert!(wait_until(|| spawner.running() == 0));
     }
 }

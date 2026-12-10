@@ -56,7 +56,9 @@ cookies and storage only while it loads the page, and never reads or
 writes these files.
 
 JavaScript is on, as in other browsers (`JS` in the status bar says a
-page's scripts ran). Press `J` in the viewer to turn it off for a site,
+page's scripts ran, and `Busy` that they have been working for a while:
+each page runs on a thread of its own, so a slow one never freezes the
+viewer). Press `J` in the viewer to turn it off for a site,
 or on again, and the page loads again. Your choices are saved in
 `javascript.txt`, next to the cookies, and `--js off` turns scripts off on
 every other site. Scripts run as the page loads, their timers run, their

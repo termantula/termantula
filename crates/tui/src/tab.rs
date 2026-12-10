@@ -1157,6 +1157,12 @@ impl Tab {
         self.take_navigation()
     }
 
+    /// How long the page has been busy for, running its scripts or being
+    /// laid out, if it is.
+    pub(crate) fn busy_for(&self) -> Option<Duration> {
+        self.content.busy_for()
+    }
+
     /// The number that tells the page on screen from every other (see
     /// [`engine::Page::id`]).
     pub(crate) fn page_id(&self) -> u64 {

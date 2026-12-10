@@ -26,6 +26,13 @@ const KEY_HELP: &str = "f/tab/enter links  / find  o open  t tab  H/L back/fwd  
 
 /// The URL bar's label.
 const OPEN_LABEL: &str = "Open: ";
+
+/// How long a page must be busy before the status bar says so.
+const BUSY_AFTER: Duration = Duration::from_millis(500);
+
+/// How often the screen is drawn again while the page on screen is busy,
+/// to keep the status bar's count of seconds up to date.
+const BUSY_REDRAW: Duration = Duration::from_millis(250);
 /// The URL bar's label when it opens a new tab.
 const NEW_TAB_LABEL: &str = "Open in new tab: ";
 
@@ -445,10 +452,14 @@ impl Browser {
         for (index, tab) in self.tabs.iter_mut().enumerate() {
             tab.set_shown(index == active);
         }
+        // While the page on screen is busy, the status bar counts the
+        // seconds.
+        let busy = self.tabs[active].busy_for().map(|_| BUSY_REDRAW);
         self.tabs
             .iter_mut()
             .enumerate()
             .filter_map(|(index, tab)| tab.next_timer(index == active))
+            .chain(busy)
             .min()
     }
 
@@ -930,9 +941,10 @@ impl Browser {
         };
         // The key help goes when there isn't room for it and the address.
         let js = if tab.scripting() { "JS  " } else { "" };
-        let mut right = format!(" {js}{}  {} ", tab.position(), KEY_HELP);
+        let busy = busy_label(tab.busy_for());
+        let mut right = format!(" {busy}{js}{}  {} ", tab.position(), KEY_HELP);
         if left.width() + 1 + right.width() > usize::from(status_area.width) {
-            right = format!(" {js}{} ", tab.position());
+            right = format!(" {busy}{js}{} ", tab.position());
         }
         frame.render_widget(
             Paragraph::new(format!(" {left}")).style(BAR_STYLE),
@@ -1019,6 +1031,18 @@ fn fit(text: &str, width: usize) -> String {
 fn page_height(height: u16, tab_count: usize) -> usize {
     let bars = if tab_count > 1 { 2 } else { 1 };
     usize::from(height).saturating_sub(bars)
+}
+
+/// What the status bar says of a page that has been `busy` for so long,
+/// if it has been long enough to say: `Busy`, then `Busy 3s` and so on.
+fn busy_label(busy: Option<Duration>) -> String {
+    match busy {
+        Some(busy) if busy >= BUSY_AFTER => match busy.as_secs() {
+            0 => "Busy  ".to_string(),
+            seconds => format!("Busy {seconds}s  "),
+        },
+        _ => String::new(),
+    }
 }
 
 /// The viewport for a terminal of this size, which `@media` rules are
@@ -1619,6 +1643,33 @@ mod tests {
             LoadKind::NewTab,
             Page::from_html(&html, url(), engine::Viewport::default()),
         );
+    }
+
+    #[test]
+    fn closing_a_tab_ends_its_pages_threads() {
+        let mut viewer = viewer("<p>First</p>");
+        open_tab(&mut viewer, "Second", 1);
+        open(&mut viewer, "/b", "Page b");
+        // The first tab's page, and the second's two: one on screen, one
+        // kept for Back.
+        assert_eq!(viewer.spawner.running(), 3);
+        press(&mut viewer, KeyCode::Char('x'));
+        let deadline = std::time::Instant::now() + Duration::from_secs(10);
+        while viewer.spawner.running() > 1 {
+            assert!(
+                std::time::Instant::now() < deadline,
+                "threads still running"
+            );
+            std::thread::sleep(Duration::from_millis(1));
+        }
+    }
+
+    #[test]
+    fn busy_pages_are_shown_after_half_a_second() {
+        assert_eq!(busy_label(None), "");
+        assert_eq!(busy_label(Some(Duration::from_millis(400))), "");
+        assert_eq!(busy_label(Some(Duration::from_millis(600))), "Busy  ");
+        assert_eq!(busy_label(Some(Duration::from_millis(3200))), "Busy 3s  ");
     }
 
     #[test]

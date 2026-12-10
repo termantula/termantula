@@ -24,7 +24,7 @@ pub use dom::PageRequest;
 pub use fetch::FetchRequest;
 
 use std::collections::HashMap;
-use std::sync::atomic::Ordering;
+use std::sync::atomic::{AtomicBool, Ordering};
 use std::sync::{Arc, Mutex, PoisonError};
 
 use ::dom::{Document, NodeId};
@@ -142,6 +142,18 @@ pub enum ScriptError {
     TooSlow(Duration),
 }
 
+/// Stops a page's scripts from another thread (see [`Scripts::stopper`]).
+/// Cheap to clone.
+#[derive(Debug, Clone)]
+pub struct Stopper(Arc<AtomicBool>);
+
+impl Stopper {
+    /// Stops the page's scripts, for good.
+    pub fn stop(&self) {
+        self.0.store(true, Ordering::Relaxed);
+    }
+}
+
 /// What kind of script a `<script>` holds: a classic script, or a module
 /// (`type="module"`).
 /// See https://html.spec.whatwg.org/multipage/webappapis.html#concept-script
@@ -225,6 +237,9 @@ pub struct Scripts {
     /// When the script running now must stop by, read by the engine's
     /// interrupt handler.
     deadline: Arc<Mutex<Instant>>,
+    /// Whether the page's scripts are to stop for good (see
+    /// [`Scripts::stopper`]), also read by the interrupt handler.
+    stopped: Arc<AtomicBool>,
     /// What scripts have written to the console, oldest first.
     messages: Arc<Mutex<Vec<Message>>>,
     /// Promises rejected with nothing yet to handle them: a number each is
@@ -245,10 +260,12 @@ impl Scripts {
         runtime.set_max_stack_size(STACK_LIMIT);
         let deadline = Arc::new(Mutex::new(Instant::now() + TIME_LIMIT));
         let handler_deadline = Arc::clone(&deadline);
+        let stopped = Arc::new(AtomicBool::new(false));
+        let handler_stopped = Arc::clone(&stopped);
         // The engine calls this now and then while a script runs; `true`
         // stops it.
         runtime.set_interrupt_handler(Some(Box::new(move || {
-            Instant::now() > *lock(&handler_deadline)
+            handler_stopped.load(Ordering::Relaxed) || Instant::now() > *lock(&handler_deadline)
         })));
         let messages: Arc<Mutex<Vec<Message>>> = Arc::new(Mutex::new(Vec::new()));
         // A promise rejected with nothing to handle it is noted, and
@@ -362,11 +379,19 @@ impl Scripts {
             context,
             _runtime: runtime,
             deadline,
+            stopped,
             messages,
             rejections,
             shared,
             clock,
         })
+    }
+
+    /// Something another thread can stop the page's scripts with: the one
+    /// running is stopped at once, and every one after it as soon as it
+    /// starts. For a page that is closed while its scripts are busy.
+    pub fn stopper(&self) -> Stopper {
+        Stopper(Arc::clone(&self.stopped))
     }
 
     /// Runs a script on `document`, `name` being where it came from (for

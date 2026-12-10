@@ -578,6 +578,12 @@ impl Page {
         self.after_scripts();
     }
 
+    /// Something another thread can stop the page's scripts with, for
+    /// good (see [`script::Scripts::stopper`]); `None` if they don't run.
+    fn stopper(&self) -> Option<script::Stopper> {
+        self.scripts.as_ref().map(script::Scripts::stopper)
+    }
+
     /// A number for this page that no other page has, which stays the same
     /// for as long as it lives: to know which page an answer to a request
     /// (see [`Page::take_fetches`]) is for.
