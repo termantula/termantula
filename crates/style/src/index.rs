@@ -18,6 +18,7 @@
 //! walk up the tree that matching does, which most candidates would fail.
 
 use std::collections::HashMap;
+use std::hash::{BuildHasherDefault, Hasher};
 
 use dom::Element;
 
@@ -28,13 +29,39 @@ use crate::selector::{Combinator, Compound, Selector};
 /// the index was made from and into that rule's selectors.
 pub(crate) type Entry = (u32, u32);
 
+/// Selectors filed under names. Looked up several times for every element,
+/// so with a quicker hash than the standard one ([`Fnv`]).
+type Map<'a> = HashMap<&'a str, Vec<Entry>, BuildHasherDefault<Fnv>>;
+
+/// The FNV-1a hash: quick for short keys such as class names. Unlike the
+/// standard hash, it isn't made hard to collide on purpose; a page that
+/// did so would only slow down its own styling.
+#[derive(Default)]
+struct Fnv(u64);
+
+impl Hasher for Fnv {
+    fn write(&mut self, bytes: &[u8]) {
+        if self.0 == 0 {
+            self.0 = 0xcbf2_9ce4_8422_2325;
+        }
+        for &byte in bytes {
+            self.0 ^= u64::from(byte);
+            self.0 = self.0.wrapping_mul(0x0100_0000_01b3);
+        }
+    }
+
+    fn finish(&self) -> u64 {
+        self.0
+    }
+}
+
 /// The selectors of a list of rules, filed by what they require.
 #[derive(Debug, Default)]
 pub(crate) struct SelectorIndex<'a> {
-    by_id: HashMap<&'a str, Vec<Entry>>,
-    by_class: HashMap<&'a str, Vec<Entry>>,
+    by_id: Map<'a>,
+    by_class: Map<'a>,
     /// By tag name, in lower case.
-    by_tag: HashMap<&'a str, Vec<Entry>>,
+    by_tag: Map<'a>,
     /// Those that require none of those.
     any: Vec<Entry>,
     /// For each rule and each of its selectors, the hashes of the ids,
@@ -97,8 +124,8 @@ impl<'a> SelectorIndex<'a> {
             && self.by_tag.is_empty()
     }
 
-    /// The selectors that might match `element`, in the order of their rules
-    /// (and, within a rule, of its selectors).
+    /// The selectors that might match `element`, in no particular order. A
+    /// selector may be listed twice, if the element has a class twice.
     pub(crate) fn candidates(&self, element: &Element) -> Vec<Entry> {
         let mut found: Vec<Entry> = self.any.clone();
         if !self.by_id.is_empty()
@@ -110,13 +137,7 @@ impl<'a> SelectorIndex<'a> {
         if !self.by_class.is_empty()
             && let Some(classes) = element.attribute("class")
         {
-            // A class listed twice must not bring its selectors twice.
-            let mut seen: Vec<&str> = Vec::new();
             for class in classes.split_ascii_whitespace() {
-                if seen.contains(&class) {
-                    continue;
-                }
-                seen.push(class);
                 if let Some(entries) = self.by_class.get(class) {
                     found.extend_from_slice(entries);
                 }
@@ -134,7 +155,6 @@ impl<'a> SelectorIndex<'a> {
         if let Some(entries) = entries {
             found.extend_from_slice(entries);
         }
-        found.sort_unstable();
         found
     }
 }
@@ -150,19 +170,38 @@ impl AncestorKeys {
     /// Those of the children of `element`, whose own ancestors' are
     /// `self`: these and its own.
     pub(crate) fn with(&self, element: &Element) -> AncestorKeys {
-        let mut keys = self.keys.clone();
-        keys.push(key(Kind::Tag, &element.name().to_ascii_lowercase()));
+        let name = element.name();
+        let mut own = vec![if name.bytes().any(|byte| byte.is_ascii_uppercase()) {
+            key(Kind::Tag, &name.to_ascii_lowercase())
+        } else {
+            key(Kind::Tag, name)
+        }];
         if let Some(id) = element.attribute("id") {
-            keys.push(key(Kind::Id, id));
+            own.push(key(Kind::Id, id));
         }
         if let Some(classes) = element.attribute("class") {
-            keys.extend(
+            own.extend(
                 classes
                     .split_ascii_whitespace()
                     .map(|class| key(Kind::Class, class)),
             );
         }
-        keys.sort_unstable();
+        own.sort_unstable();
+        // `self.keys` is sorted already, and `own` is short, so the two are
+        // merged rather than joined and sorted again.
+        let mut keys = Vec::with_capacity(self.keys.len() + own.len());
+        let (mut inherited, mut own) = (self.keys.as_slice(), own.as_slice());
+        while let (Some(&a), Some(&b)) = (inherited.first(), own.first()) {
+            if a <= b {
+                keys.push(a);
+                inherited = &inherited[1..];
+            } else {
+                keys.push(b);
+                own = &own[1..];
+            }
+        }
+        keys.extend_from_slice(inherited);
+        keys.extend_from_slice(own);
         keys.dedup();
         AncestorKeys { keys }
     }

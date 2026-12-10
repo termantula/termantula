@@ -828,32 +828,28 @@ fn cascade<'a>(
         .as_element()
         .map(|data| index.candidates(data))
         .unwrap_or_default();
-    // The candidates come rule by rule; each rule's matching selectors are
-    // next to each other.
-    let mut rest = candidates.as_slice();
-    while let Some(&(rule_index, _)) = rest.first() {
-        let count = rest
-            .iter()
-            .take_while(|(other, _)| *other == rule_index)
-            .count();
-        let (same_rule, after) = rest.split_at(count);
-        rest = after;
-        let Some(&(rule, is_author)) = rules.get(rule_index as usize) else {
-            continue;
-        };
-        // If several selectors in the list match, the most specific
-        // one counts.
-        let Some(specificity) = same_rule
-            .iter()
-            .filter(|&&entry| index.may_match(entry, ancestors))
-            .filter_map(|&(_, selector)| rule.selectors.get(selector as usize))
-            .filter(|selector| match pseudo_element {
+    // The rules with a selector that matches, with its specificity. Most
+    // candidates don't match, so only those that do are put in rule order.
+    let mut matched: Vec<(u32, Specificity)> = candidates
+        .into_iter()
+        .filter(|&entry| index.may_match(entry, ancestors))
+        .filter_map(|(rule_index, selector)| {
+            let (rule, _) = rules.get(rule_index as usize)?;
+            let selector = rule.selectors.get(selector as usize)?;
+            let matches = match pseudo_element {
                 None => selector.matches(document, element),
                 Some(name) => selector.matches_pseudo_element(document, element, name),
-            })
-            .map(|selector| selector.specificity())
-            .max()
-        else {
+            };
+            matches.then(|| (rule_index, selector.specificity()))
+        })
+        .collect();
+    // If several selectors of a rule match, the most specific one counts:
+    // sorted, it comes last among that rule's, and the others are dropped.
+    matched.sort_unstable();
+    matched.reverse();
+    matched.dedup_by_key(|(rule_index, _)| *rule_index);
+    for (rule_index, specificity) in matched {
+        let Some(&(rule, is_author)) = rules.get(rule_index as usize) else {
             continue;
         };
         for declaration in &rule.declarations {
