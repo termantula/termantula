@@ -15,6 +15,7 @@
 
 mod calc;
 mod cascade;
+mod color;
 mod computed;
 mod custom;
 mod flex;

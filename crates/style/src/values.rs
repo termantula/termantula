@@ -2088,7 +2088,8 @@ pub const TRANSPARENT: Rgba = Rgba {
 };
 
 /// Parses a colour: a name (`red`), `#rgb`, `#rrggbb` (with optional alpha),
-/// `rgb()`/`rgba()`, `hsl()`/`hsla()`, `transparent` or `currentcolor`.
+/// `rgb()`/`rgba()`, `hsl()`/`hsla()`, `transparent` or `currentcolor`, or
+/// one of the functions in [`crate::color`], such as `oklch()`.
 /// See https://www.w3.org/TR/css-color-4/
 pub(crate) fn parse_color(input: &mut Parser) -> Result<Color, Error> {
     let token = input.next()?.clone();
@@ -2108,6 +2109,9 @@ pub(crate) fn parse_color(input: &mut Parser) -> Result<Color, Error> {
         }
         Token::Function(name) if matches!(name.to_ascii_lowercase().as_str(), "hsl" | "hsla") => {
             input.parse_nested_block(parse_hsl_arguments)
+        }
+        Token::Function(name) if crate::color::is_color_function(&name) => {
+            input.parse_nested_block(|input| crate::color::parse_color_function(&name, input))
         }
         _ => Err(input.new_error_for_next_token()),
     }
@@ -2132,7 +2136,7 @@ fn parse_rgb_arguments(input: &mut Parser) -> Result<Color, Error> {
 /// Parses the optional alpha at the end of `rgb()` or `hsl()`: `, 0.5` in
 /// the comma syntax, `/ 50%` in the space syntax. Without one, the colour
 /// is opaque (1.0).
-fn parse_alpha(input: &mut Parser, commas: bool) -> Result<f32, Error> {
+pub(crate) fn parse_alpha(input: &mut Parser, commas: bool) -> Result<f32, Error> {
     let has_alpha = if commas {
         input.try_parse(|input| input.expect_comma()).is_ok()
     } else {
@@ -2169,7 +2173,7 @@ fn parse_hsl_arguments(input: &mut Parser) -> Result<Color, Error> {
 
 /// Parses a hue, in degrees: a number, an angle (`deg`, `grad`, `rad`,
 /// `turn`) or `none`.
-fn parse_hue(input: &mut Parser) -> Result<f32, Error> {
+pub(crate) fn parse_hue(input: &mut Parser) -> Result<f32, Error> {
     let token = input.next()?.clone();
     match token {
         Token::Number { value, .. } => Ok(value),
