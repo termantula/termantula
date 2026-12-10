@@ -103,7 +103,8 @@ pub(crate) fn image_size(style: &ComputedStyle, natural: Option<(f32, f32)>) -> 
         LengthPercentageAuto::Px(px) => Some(px),
         LengthPercentageAuto::Auto
         | LengthPercentageAuto::Percent(_)
-        | LengthPercentageAuto::Calc { .. } => None,
+        | LengthPercentageAuto::Calc { .. }
+        | LengthPercentageAuto::Clamp { .. } => None,
     };
     let width = px(style.width);
     let height = px(style.height);

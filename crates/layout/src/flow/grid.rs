@@ -110,9 +110,9 @@ fn track(size: &TrackSize, basis: Option<f32>) -> TrackSizingFunction {
     let calc =
         |value: LengthPercentage| basis.map_or(value.px().unwrap_or(0.0), |b| value.resolve(b));
     let min = match size.min {
-        TrackBreadth::Length(value @ LengthPercentage::Calc { .. }) => {
-            MinTrackSizingFunction::length(calc(value))
-        }
+        TrackBreadth::Length(
+            value @ (LengthPercentage::Calc { .. } | LengthPercentage::Clamp { .. }),
+        ) => MinTrackSizingFunction::length(calc(value)),
         TrackBreadth::Length(LengthPercentage::Px(px)) => MinTrackSizingFunction::length(px),
         TrackBreadth::Length(LengthPercentage::Percent(percent)) => {
             MinTrackSizingFunction::percent(percent / 100.0)
@@ -126,12 +126,12 @@ fn track(size: &TrackSize, basis: Option<f32>) -> TrackSizingFunction {
         }
     };
     let max = match size.max {
-        TrackBreadth::Length(value @ LengthPercentage::Calc { .. }) => {
-            MaxTrackSizingFunction::length(calc(value))
-        }
-        TrackBreadth::FitContent(value @ LengthPercentage::Calc { .. }) => {
-            MaxTrackSizingFunction::fit_content_px(calc(value))
-        }
+        TrackBreadth::Length(
+            value @ (LengthPercentage::Calc { .. } | LengthPercentage::Clamp { .. }),
+        ) => MaxTrackSizingFunction::length(calc(value)),
+        TrackBreadth::FitContent(
+            value @ (LengthPercentage::Calc { .. } | LengthPercentage::Clamp { .. }),
+        ) => MaxTrackSizingFunction::fit_content_px(calc(value)),
         TrackBreadth::Length(LengthPercentage::Px(px)) => MaxTrackSizingFunction::length(px),
         TrackBreadth::Length(LengthPercentage::Percent(percent)) => {
             MaxTrackSizingFunction::percent(percent / 100.0)

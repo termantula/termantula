@@ -395,9 +395,9 @@ fn item_style(style: &ComputedStyle, width: Option<f32>) -> taffy::Style {
     let [padding_top, padding_right, padding_bottom, padding_left] =
         style.padding.map(|padding| match padding {
             // A padding can't be negative: a `calc()` that is comes to 0.
-            LengthPercentage::Calc { px, .. } => taffy::LengthPercentage::length(
-                width.map_or(px, |width| padding.resolve(width)).max(0.0),
-            ),
+            LengthPercentage::Calc { .. } | LengthPercentage::Clamp { .. } => {
+                taffy::LengthPercentage::length(padding.resolve(width.unwrap_or(0.0)).max(0.0))
+            }
             _ => length(padding, width),
         });
     // A minimum width of 0 is how `auto` is parsed. For a flex item, `auto`
@@ -464,16 +464,16 @@ fn item_style(style: &ComputedStyle, width: Option<f32>) -> taffy::Style {
     taffy_style
 }
 
-/// A length or percentage, for `taffy`. A `calc()` of both is worked out
-/// here, against `basis`, the container's width if it is known (else its
-/// percentage is left out): `taffy` would need a tree of our own to
-/// work it out itself.
+/// A length or percentage, for `taffy`. A `calc()` of both, or a
+/// `clamp()`, is worked out here, against `basis`, the container's width if
+/// it is known (else its percentages are left out): `taffy` would need a
+/// tree of our own to work it out itself.
 pub(super) fn length(value: LengthPercentage, basis: Option<f32>) -> taffy::LengthPercentage {
     match value {
         LengthPercentage::Px(px) => taffy::LengthPercentage::length(px),
         LengthPercentage::Percent(percent) => taffy::LengthPercentage::percent(percent / 100.0),
-        LengthPercentage::Calc { px, .. } => {
-            taffy::LengthPercentage::length(basis.map_or(px, |basis| value.resolve(basis)))
+        LengthPercentage::Calc { .. } | LengthPercentage::Clamp { .. } => {
+            taffy::LengthPercentage::length(value.resolve(basis.unwrap_or(0.0)))
         }
     }
 }

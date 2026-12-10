@@ -303,6 +303,7 @@ fn known_height(value: LengthPercentageAuto) -> Option<f32> {
         LengthPercentageAuto::Px(px) => Some(px),
         LengthPercentageAuto::Auto
         | LengthPercentageAuto::Percent(_)
-        | LengthPercentageAuto::Calc { .. } => None,
+        | LengthPercentageAuto::Calc { .. }
+        | LengthPercentageAuto::Clamp { .. } => None,
     }
 }

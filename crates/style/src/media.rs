@@ -6,7 +6,9 @@
 
 use cssparser::{Parser, Token};
 
+use crate::calc::{self, Calc};
 use crate::selector::Error;
+use crate::values::Linear;
 
 /// What media queries such as `(min-width: 600px)` are tested against: the
 /// size of the area the page is shown in, in CSS pixels, and whether the
@@ -493,12 +495,14 @@ fn parse_value(input: &mut Parser) -> Result<Value, Error> {
             }
         }
         Token::Ident(keyword) => Value::Keyword(keyword.to_ascii_lowercase()),
-        Token::Function(name) if name.eq_ignore_ascii_case("calc") => {
-            match input.parse_nested_block(parse_sum)? {
+        Token::Function(name) if calc::is_math_function(&name) => {
+            match input.parse_nested_block(|input| calc::parse_math_function(&name, input))? {
                 Calc::Number(value) => Value::Number(value),
                 // A media query has nothing to take a percentage of.
-                Calc::Length { px, percent: 0.0 } => Value::Length(px),
-                Calc::Length { .. } => return Err(input.new_error_for_next_token()),
+                Calc::Length(Linear { px, percent: 0.0 }) => Value::Length(px),
+                Calc::Length(_) | Calc::Clamp { .. } => {
+                    return Err(input.new_error_for_next_token());
+                }
             }
         }
         _ => return Err(input.new_error_for_next_token()),
@@ -524,87 +528,4 @@ pub(crate) fn length_in_pixels(value: f32, unit: &str) -> Option<f32> {
         _ => return None,
     };
     Some(value * pixels_per_unit)
-}
-
-/// A value inside `calc()`: a number, or a length: pixels plus a
-/// percentage of what layout measures it against (either can be 0).
-#[derive(Debug, Clone, Copy, PartialEq)]
-pub(crate) enum Calc {
-    Number(f32),
-    Length { px: f32, percent: f32 },
-}
-
-/// Parses `a + b - c ...` inside `calc()`: the contents of the brackets.
-/// See https://www.w3.org/TR/css-values-4/#calc-func
-pub(crate) fn parse_sum(input: &mut Parser) -> Result<Calc, Error> {
-    let mut total = parse_product(input)?;
-    while let Ok(sign) = input.try_parse(|input| match input.next()? {
-        Token::Delim('+') => Ok(1.0),
-        Token::Delim('-') => Ok(-1.0),
-        _ => Err(input.new_error_for_next_token::<()>()),
-    }) {
-        let term = parse_product(input)?;
-        total = match (total, term) {
-            (Calc::Number(a), Calc::Number(b)) => Calc::Number(a + sign * b),
-            (Calc::Length { px, percent }, Calc::Length { px: b, percent: c }) => Calc::Length {
-                px: px + sign * b,
-                percent: percent + sign * c,
-            },
-            // A number and a length cannot be added.
-            _ => return Err(input.new_error_for_next_token()),
-        };
-    }
-    input.expect_exhausted()?;
-    Ok(total)
-}
-
-/// Parses `a * b / c ...` inside `calc()`.
-fn parse_product(input: &mut Parser) -> Result<Calc, Error> {
-    let mut total = parse_calc_value(input)?;
-    while let Ok(multiply) = input.try_parse(|input| match input.next()? {
-        Token::Delim('*') => Ok(true),
-        Token::Delim('/') => Ok(false),
-        _ => Err(input.new_error_for_next_token::<()>()),
-    }) {
-        let factor = parse_calc_value(input)?;
-        total = match (total, factor, multiply) {
-            (Calc::Number(a), Calc::Number(b), true) => Calc::Number(a * b),
-            (Calc::Length { px, percent }, Calc::Number(b), true)
-            | (Calc::Number(b), Calc::Length { px, percent }, true) => Calc::Length {
-                px: px * b,
-                percent: percent * b,
-            },
-            (Calc::Number(a), Calc::Number(b), false) if b != 0.0 => Calc::Number(a / b),
-            (Calc::Length { px, percent }, Calc::Number(b), false) if b != 0.0 => Calc::Length {
-                px: px / b,
-                percent: percent / b,
-            },
-            // Lengths cannot be multiplied together, or divide; nothing can
-            // be divided by zero.
-            _ => return Err(input.new_error_for_next_token()),
-        };
-    }
-    Ok(total)
-}
-
-/// Parses a number, a length, or a bracketed sum, inside `calc()`.
-fn parse_calc_value(input: &mut Parser) -> Result<Calc, Error> {
-    match input.next()?.clone() {
-        Token::Number { value, .. } => Ok(Calc::Number(value)),
-        Token::Percentage { unit_value, .. } => Ok(Calc::Length {
-            px: 0.0,
-            percent: unit_value * 100.0,
-        }),
-        Token::Dimension { value, unit, .. } => {
-            match length_in_pixels(value, &unit.to_ascii_lowercase()) {
-                Some(px) => Ok(Calc::Length { px, percent: 0.0 }),
-                None => Err(input.new_error_for_next_token()),
-            }
-        }
-        Token::ParenthesisBlock => input.parse_nested_block(parse_sum),
-        Token::Function(name) if name.eq_ignore_ascii_case("calc") => {
-            input.parse_nested_block(parse_sum)
-        }
-        _ => Err(input.new_error_for_next_token()),
-    }
 }

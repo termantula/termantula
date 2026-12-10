@@ -208,7 +208,9 @@ fn resolved(
     Some(px(match style.margin[index] {
         LengthPercentageAuto::Px(value) => value,
         LengthPercentageAuto::Percent(percent) => base * percent / 100.0,
-        LengthPercentageAuto::Calc { px, percent } => px + base * percent / 100.0,
+        LengthPercentageAuto::Calc { .. } | LengthPercentageAuto::Clamp { .. } => {
+            style.margin[index].resolve(base).unwrap_or(0.0)
+        }
         // Both side margins `auto` centre the box: each is half the room
         // left. Any other `auto` margin is taken as 0.
         LengthPercentageAuto::Auto

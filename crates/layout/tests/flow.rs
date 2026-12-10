@@ -865,6 +865,20 @@ fn calc_mixes_lengths_and_percentages() {
 }
 
 #[test]
+fn min_max_and_clamp_take_percentages_of_the_container() {
+    // Of 640px: 300px is less than 100%; 100% - 2rem less than 40rem.
+    let html = "<div id=d style='width: min(100%, 300px)'>x</div>";
+    assert_eq!(rect(html, "d").2, 300.0);
+    let html = "<div id=d style='width: min(100% - 2rem, 40rem)'>x</div>";
+    assert_eq!(rect(html, "d").2, 608.0);
+    // 10% is 64px, less than the lower bound; the margin is 10%.
+    let html =
+        "<div id=d style='width: clamp(100px, 10%, 200px); margin-left: max(10%, 8px)'>x</div>";
+    let (x, _, width, _) = rect(html, "d");
+    assert_eq!((x, width), (64.0, 100.0));
+}
+
+#[test]
 fn a_hidden_label_in_a_box_sized_for_an_icon_has_room() {
     // Lobsters' logo: a link the size of its background image, which we
     // don't draw, holding only a label for screen readers. The label

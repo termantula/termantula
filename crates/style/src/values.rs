@@ -1,6 +1,7 @@
 //! CSS properties and their values: the ones we support so far, and how to
 //! parse them. Unsupported properties and invalid values are skipped.
 
+use crate::calc::{self, Calc};
 use cssparser::{Parser, Token};
 
 use crate::flex::{FlexProperty, FlexValue};
@@ -348,6 +349,54 @@ impl Side {
     }
 }
 
+/// Pixels plus a percentage of what layout measures a length against,
+/// such as `calc(100% - 2em)`: a part of a `clamp()`.
+#[derive(Debug, Clone, Copy, PartialEq)]
+pub struct Linear {
+    /// The pixels. Infinite for no bound, in a clamp.
+    pub px: f32,
+    /// The percentage, such as 100.0 for `100%`.
+    pub percent: f32,
+}
+
+impl Linear {
+    /// The length in pixels, with the percentage taken of `basis`.
+    pub fn resolve(self, basis: f32) -> f32 {
+        if self.percent == 0.0 {
+            // Even when `basis` is infinite, or `px` is.
+            return self.px;
+        }
+        self.px + basis * self.percent / 100.0
+    }
+
+    /// This plus `other`.
+    pub(crate) fn plus(self, other: Linear) -> Linear {
+        Linear {
+            px: self.px + other.px,
+            percent: self.percent + other.percent,
+        }
+    }
+
+    /// This times `factor`.
+    pub(crate) fn times(self, factor: f32) -> Linear {
+        Linear {
+            px: self.px * factor,
+            percent: self.percent * factor,
+        }
+    }
+
+    /// The value as CSS, like `16px`, `50%` or `100% - 32px`, for inside a
+    /// math function.
+    fn to_css(self) -> String {
+        match (self.px, self.percent) {
+            (px, 0.0) => format!("{px}px"),
+            (0.0, percent) => format!("{percent}%"),
+            (px, percent) if px < 0.0 => format!("{percent}% - {}px", -px),
+            (px, percent) => format!("{percent}% + {px}px"),
+        }
+    }
+}
+
 /// A length in CSS pixels, or a percentage of the containing block's
 /// width (as for padding).
 #[derive(Debug, Clone, Copy, PartialEq)]
@@ -364,6 +413,18 @@ pub enum LengthPercentage {
         /// The percentage, such as 100.0 for `100%`.
         percent: f32,
     },
+    /// A length kept between two others, from `clamp()`, `min()` or
+    /// `max()`, such as `min(100%, 600px)`: `value`, but no more than `max`
+    /// and no less than `min`, which wins if they cross. A bound that
+    /// isn't there is infinite.
+    Clamp {
+        /// The lower bound.
+        min: Linear,
+        /// The length.
+        value: Linear,
+        /// The upper bound.
+        max: Linear,
+    },
 }
 
 impl LengthPercentage {
@@ -373,6 +434,10 @@ impl LengthPercentage {
             LengthPercentage::Px(px) => px,
             LengthPercentage::Percent(percent) => basis * percent / 100.0,
             LengthPercentage::Calc { px, percent } => px + basis * percent / 100.0,
+            LengthPercentage::Clamp { min, value, max } => value
+                .resolve(basis)
+                .min(max.resolve(basis))
+                .max(min.resolve(basis)),
         }
     }
 
@@ -381,8 +446,16 @@ impl LengthPercentage {
     pub fn px(self) -> Option<f32> {
         match self {
             LengthPercentage::Px(px) => Some(px),
-            LengthPercentage::Percent(_) | LengthPercentage::Calc { .. } => None,
+            LengthPercentage::Percent(_)
+            | LengthPercentage::Calc { .. }
+            | LengthPercentage::Clamp { .. } => None,
         }
+    }
+
+    /// Whether it is more than pixels: whether it depends on what it is
+    /// measured against.
+    pub fn has_percentage(self) -> bool {
+        self.px().is_none()
     }
 
     /// The value as CSS, like `16px`, `50%` or `calc(100% - 32px)`.
@@ -394,7 +467,20 @@ impl LengthPercentage {
                 format!("calc({percent}% - {}px)", -px)
             }
             LengthPercentage::Calc { px, percent } => format!("calc({percent}% + {px}px)"),
+            LengthPercentage::Clamp { min, value, max } => clamp_to_css(min, value, max),
         }
+    }
+}
+
+/// A clamp as CSS: `min(...)`, `max(...)` or `clamp(...)`, depending on
+/// which bounds it has.
+pub(crate) fn clamp_to_css(min: Linear, value: Linear, max: Linear) -> String {
+    let (value, min_css, max_css) = (value.to_css(), min.to_css(), max.to_css());
+    match (min.px.is_infinite(), max.px.is_infinite()) {
+        (true, true) => format!("calc({value})"),
+        (true, false) => format!("min({value}, {max_css})"),
+        (false, true) => format!("max({value}, {min_css})"),
+        (false, false) => format!("clamp({min_css}, {value}, {max_css})"),
     }
 }
 
@@ -414,6 +500,16 @@ pub enum LengthPercentageAuto {
         /// The percentage, such as 100.0 for `100%`.
         percent: f32,
     },
+    /// A length kept between two others, from `clamp()`, `min()` or
+    /// `max()`: see [`LengthPercentage::Clamp`].
+    Clamp {
+        /// The lower bound.
+        min: Linear,
+        /// The length.
+        value: Linear,
+        /// The upper bound.
+        max: Linear,
+    },
 }
 
 impl LengthPercentageAuto {
@@ -425,6 +521,9 @@ impl LengthPercentageAuto {
             LengthPercentageAuto::Percent(percent) => Some(LengthPercentage::Percent(percent)),
             LengthPercentageAuto::Calc { px, percent } => {
                 Some(LengthPercentage::Calc { px, percent })
+            }
+            LengthPercentageAuto::Clamp { min, value, max } => {
+                Some(LengthPercentage::Clamp { min, value, max })
             }
         }
     }
@@ -442,6 +541,9 @@ impl From<LengthPercentage> for LengthPercentageAuto {
             LengthPercentage::Px(px) => LengthPercentageAuto::Px(px),
             LengthPercentage::Percent(percent) => LengthPercentageAuto::Percent(percent),
             LengthPercentage::Calc { px, percent } => LengthPercentageAuto::Calc { px, percent },
+            LengthPercentage::Clamp { min, value, max } => {
+                LengthPercentageAuto::Clamp { min, value, max }
+            }
         }
     }
 }
@@ -1168,17 +1270,14 @@ pub(crate) fn parse_length_percentage(input: &mut Parser) -> Result<LengthPercen
         Token::Percentage { unit_value, .. } => Ok(LengthPercentage::Percent(unit_value * 100.0)),
         // A unitless length is allowed only for zero.
         Token::Number { value: 0.0, .. } => Ok(LengthPercentage::Px(0.0)),
-        Token::Function(name) if name.eq_ignore_ascii_case("calc") => {
-            match input.parse_nested_block(crate::media::parse_sum)? {
-                crate::media::Calc::Length { px, percent: 0.0 } => Ok(LengthPercentage::Px(px)),
-                crate::media::Calc::Length { px: 0.0, percent } => {
-                    Ok(LengthPercentage::Percent(percent))
-                }
-                crate::media::Calc::Length { px, percent } => {
-                    Ok(LengthPercentage::Calc { px, percent })
-                }
+        Token::Function(name) if calc::is_math_function(&name) => {
+            match input.parse_nested_block(|input| calc::parse_math_function(&name, input))? {
+                Calc::Length(Linear { px, percent: 0.0 }) => Ok(LengthPercentage::Px(px)),
+                Calc::Length(Linear { px: 0.0, percent }) => Ok(LengthPercentage::Percent(percent)),
+                Calc::Length(Linear { px, percent }) => Ok(LengthPercentage::Calc { px, percent }),
+                Calc::Clamp { min, value, max } => Ok(LengthPercentage::Clamp { min, value, max }),
                 // A number is not a length, even 0.
-                crate::media::Calc::Number(_) => Err(input.new_error_for_next_token()),
+                Calc::Number(_) => Err(input.new_error_for_next_token()),
             }
         }
         _ => Err(input.new_error_for_next_token()),
@@ -1601,7 +1700,9 @@ fn parse_clip(input: &mut Parser) -> Result<bool, Error> {
             match parse_length_percentage_auto(input)? {
                 LengthPercentageAuto::Px(px) => sides.push(Some(px)),
                 LengthPercentageAuto::Auto => sides.push(None),
-                LengthPercentageAuto::Percent(_) | LengthPercentageAuto::Calc { .. } => {
+                LengthPercentageAuto::Percent(_)
+                | LengthPercentageAuto::Calc { .. }
+                | LengthPercentageAuto::Clamp { .. } => {
                     return Err(input.new_error_for_next_token());
                 }
             }
@@ -1711,6 +1812,9 @@ fn parse_transform(input: &mut Parser) -> Result<bool, Error> {
                         LengthPercentage::Percent(percent) | LengthPercentage::Calc { percent, .. },
                     ) => {
                         away |= translate && percent.abs() >= 100.0;
+                    }
+                    Ok(LengthPercentage::Clamp { value, .. }) => {
+                        away |= translate && value.percent.abs() >= 100.0;
                     }
                     Ok(LengthPercentage::Px(_)) => {}
                     Err(_) => {

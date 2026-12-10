@@ -428,13 +428,13 @@ impl Flow<'_> {
             // See https://drafts.csswg.org/css-sizing-3/#min-percentage-contribution
             let columns = image.columns();
             let style = &layout_box.style;
-            let compressible = matches!(
-                style.width,
-                LengthPercentageAuto::Percent(_) | LengthPercentageAuto::Calc { .. }
-            ) || matches!(
-                style.max_width,
-                Some(LengthPercentage::Percent(_) | LengthPercentage::Calc { .. })
-            );
+            let compressible = style
+                .width
+                .non_auto()
+                .is_some_and(LengthPercentage::has_percentage)
+                || style
+                    .max_width
+                    .is_some_and(LengthPercentage::has_percentage);
             Sizes {
                 min: if compressible { 0 } else { columns },
                 max: columns,

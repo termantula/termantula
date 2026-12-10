@@ -252,6 +252,7 @@ fn length(value: LengthPercentage) -> String {
         } => {
             format!("calc({}% + {})", number(percent), px(amount))
         }
+        LengthPercentage::Clamp { min, value, max } => crate::values::clamp_to_css(min, value, max),
     }
 }
 

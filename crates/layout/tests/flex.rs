@@ -191,3 +191,14 @@ fn calc_in_a_flex_item_is_of_the_container() {
     assert_eq!((a.x, a.width), (0.0, 144.0));
     assert_eq!((b.x, b.width), (144.0, 88.0));
 }
+
+#[test]
+fn min_in_a_flex_item_is_of_the_container() {
+    let html = "<div style='display: flex'>\
+                <div id=a style='flex: 0 0 min(50%, 100px)'>a</div>\
+                <div id=b style='width: max(25%, 10px)'>b</div></div>";
+    let a = rect(html, 320.0, "a");
+    let b = rect(html, 320.0, "b");
+    assert_eq!((a.x, a.width), (0.0, 100.0));
+    assert_eq!((b.x, b.width), (100.0, 80.0));
+}

@@ -917,6 +917,11 @@ fn is_zero(value: LengthPercentage) -> bool {
     match value {
         LengthPercentage::Px(amount) | LengthPercentage::Percent(amount) => amount == 0.0,
         LengthPercentage::Calc { px, percent } => px == 0.0 && percent == 0.0,
+        // Zero whatever it is measured against, as `min(0px, 10%)` is for
+        // a padding, which can't be negative.
+        LengthPercentage::Clamp { .. } => {
+            value.resolve(0.0) <= 0.0 && value.resolve(f32::MAX) <= 0.0
+        }
     }
 }
 
