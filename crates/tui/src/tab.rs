@@ -725,8 +725,18 @@ impl Tab {
             .map(|index| self.styled_line(index, background))
             .collect();
         frame.render_widget(Paragraph::new(visible), area);
-        // Over the blank cells left for them.
-        for (key, row, column) in self.visible_images() {
+        // Over the blank cells left for them. An image whose first cell
+        // another image is drawn over is left out: in kitty, an image is
+        // sent to the terminal with its first cell, only the first time it
+        // is drawn, and it would never get there. It is sent once the
+        // image over it has gone, such as a placeholder taken away when
+        // the image under it has loaded.
+        let visible: Vec<&(Key, usize, usize)> = self.visible_images().collect();
+        for (index, &(key, row, column)) in visible.iter().enumerate() {
+            let first = ((*row).max(self.scroll), *column);
+            if drawn_over(first, &visible[index + 1..]) {
+                continue;
+            }
             images.draw(frame, area, key, *row as i64 - self.scroll as i64, *column);
         }
     }
@@ -1388,9 +1398,37 @@ fn percent_decode(text: &str) -> String {
     String::from_utf8_lossy(&decoded).into_owned()
 }
 
+/// Whether the cell at `(row, column)` on the page is inside any of
+/// `images`, each with its top-left corner on the page.
+fn drawn_over((row, column): (usize, usize), images: &[&(Key, usize, usize)]) -> bool {
+    images.iter().any(|(key, top, left)| {
+        (*top..top + usize::from(key.rows)).contains(&row)
+            && (*left..left + usize::from(key.columns)).contains(&column)
+    })
+}
+
 #[cfg(test)]
 mod tests {
     use super::*;
+
+    #[test]
+    fn images_drawn_over_are_found_by_their_first_cell() {
+        let url = Url::parse("https://example.com/a.png").expect("a URL");
+        let key = |columns, rows| Key {
+            url: url.clone(),
+            columns,
+            rows,
+        };
+        // 10 columns by 4 rows, from row 2 and column 5.
+        let placeholder = (key(10, 4), 2, 5);
+        let over = [&placeholder];
+        assert!(drawn_over((2, 5), &over));
+        assert!(drawn_over((5, 14), &over));
+        assert!(!drawn_over((6, 5), &over));
+        assert!(!drawn_over((2, 15), &over));
+        assert!(!drawn_over((1, 5), &over));
+        assert!(!drawn_over((2, 5), &[]));
+    }
 
     /// A tab 40 cells wide and `height` rows high showing `html`, with its
     /// scripts running if `scripting`, whose page holds on to what it is
