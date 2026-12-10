@@ -77,6 +77,9 @@ const RESIZE_JS: &str = include_str!("resize.js");
 /// `TextEncoder`, `TextDecoder`, `Blob`, `File` and `FormData` (see
 /// encoding.js).
 const ENCODING_JS: &str = include_str!("encoding.js");
+/// `Intl`, and the locale methods of numbers, dates and strings (see
+/// intl.js).
+const INTL_JS: &str = include_str!("intl.js");
 /// `IntersectionObserver`, an approximation until scripts see layout.
 const INTERSECT_JS: &str = include_str!("intersect.js");
 
@@ -369,6 +372,8 @@ impl Scripts {
                 viewport.call::<_, ()>((internals.clone(),))?;
                 let navigator: Function = ctx.eval(navigator::NAVIGATOR_JS)?;
                 navigator.call::<_, ()>((internals.clone(),))?;
+                let intl: Function = ctx.eval(INTL_JS)?;
+                intl.call::<_, ()>((internals.clone(),))?;
                 let random: Function = ctx.eval(crypto::CRYPTO_JS)?;
                 random.call::<_, ()>((internals.clone(),))?;
                 let cssom: Function = ctx.eval(sheets::CSSOM_JS)?;
