@@ -114,7 +114,7 @@ html  display: block; height: 100%
                   div#simpleSearch  display: block; color: #202122; margin: -1px -1px -1px -1px; position: relative; flex-grow: 1
                     div  display: block; color: #202122; min-width: 256px; box-sizing: border-box; position: relative; overflow: hidden hidden
                       input#searchInput  display: block; color: #202122; background-color: #ffffff; padding: 4px 8px 4px 32px; width: 100%; box-sizing: border-box; border-top: 1px solid #72777d; border-right: 1px solid #72777d; border-bottom: 1px solid #72777d; border-left: 1px solid #72777d
-                      span  display: block; color: #202122; width: 18px; height: 18px; min-width: 10px; position: absolute; opacity: 0.51; inset: 50% auto auto 8px
+                      span  display: block; color: #202122; width: 18px; height: 18px; min-width: 10px; position: absolute; opacity: 0.87; inset: 50% auto auto 8px
                     input  display: inline-block; color: #202122
                   button  display: inline-flex; white-space: nowrap; color: #404244; background-color: #f8f9fa; font-weight: 700; margin: -1px -1px -1px 0px; padding: 0px 11px 0px 11px; max-width: 448px; box-sizing: border-box; overflow: hidden hidden; border-top: 1px solid #72777d; border-right: 1px solid #72777d; border-bottom: 1px solid #72777d; border-left: 1px solid #72777d; justify-content: center; align-items: center; flex-shrink: 0; row-gap: 6px; column-gap: 6px
           nav  display: flex; color: #202122; position: relative; justify-content: end; align-items: center
@@ -177,10 +177,10 @@ html  display: block; height: 100%
           div  display: block; color: #202122; margin: 0px 0px 0px 12px
             div#mw-navigation  display: block; color: #202122
               nav#mw-panel  display: none; color: #202122
-                div#vector-main-menu-pinned-container  display: none; color: #202122; background-color: #ffffff; margin: 0px 0px 32px 0px; padding: 0px 16px 0px 16px
+                div#vector-main-menu-pinned-container  display: block; color: #202122; background-color: #ffffff; margin: 0px 0px 32px 0px; padding: 0px 16px 0px 16px
           div  display: block; color: #202122; box-sizing: border-box; ::after content: ""; overflow: hidden auto; inset: 24px auto auto auto
             nav#mw-panel-toc  display: block; color: #202122
-              div#vector-toc-pinned-container  display: none; color: #202122; background-color: #ffffff; margin: 0px 0px 32px 0px; padding: 0px 16px 0px 16px
+              div#vector-toc-pinned-container  display: block; color: #202122; background-color: #ffffff; margin: 0px 0px 32px 0px; padding: 0px 16px 0px 16px
                 div#vector-toc  display: block; color: #202122
                   div  display: block; color: #202122; margin: 0px 0px 6px 12px; padding: 0px 0px 6px 0px; border-bottom: 1px solid #eaecf0
                     h2  display: inline-block; color: #101418; font-weight: 700; text-decoration-line: underline; margin: 0px 8px 0px 0px; vertical-align: middle
@@ -747,9 +747,9 @@ html  display: block; height: 100%
             div  display: block; color: #202122
               div  display: block; color: #202122; box-sizing: border-box; ::after content: ""; overflow: hidden auto; inset: 24px auto auto auto
                 nav  display: none; color: #202122
-                  div#vector-page-tools-pinned-container  display: none; color: #202122; background-color: #ffffff; margin: 0px 0px 32px 0px; padding: 0px 16px 0px 16px
+                  div#vector-page-tools-pinned-container  display: block; color: #202122; background-color: #ffffff; margin: 0px 0px 32px 0px; padding: 0px 16px 0px 16px
                 nav  display: none; color: #202122
-                  div#vector-appearance-pinned-container  display: none; color: #202122; background-color: #ffffff; margin: 0px 0px 32px 0px; padding: 0px 16px 0px 16px
+                  div#vector-appearance-pinned-container  display: block; color: #202122; background-color: #ffffff; margin: 0px 0px 32px 0px; padding: 0px 16px 0px 16px
                     div#vector-appearance  display: block; color: #202122
                       div  display: block; color: #202122; margin: 0px 0px 6px 0px; padding: 0px 0px 6px 0px; border-bottom: 1px solid #eaecf0
                         div  display: inline-block; color: #202122; font-weight: 700; margin: 0px 8px 0px 0px; vertical-align: middle
@@ -1182,7 +1182,7 @@ html  display: block; height: 100%
                         span#mw0g  display: inline; color: #202122
                           i  display: inline; color: #202122; font-style: italic
                         link#mw0w  display: none; color: #202122
-                        abbr#mw1Q  display: inline; color: #202122; border-bottom: 1px dotted currentcolor
+                        abbr#mw1Q  display: inline; color: #202122; text-decoration-line: underline
                         span  display: inline; white-space: nowrap; color: #202122
                           span  display: inline; white-space: nowrap; color: #202122
                         span  display: inline; color: #202122
@@ -4270,7 +4270,7 @@ html  display: block; height: 100%
                   div  display: block; color: #202122; margin: -1px -1px -1px -1px; position: relative; flex-grow: 1
                     div  display: block; color: #202122; min-width: 256px; box-sizing: border-box; position: relative; overflow: hidden hidden
                       input  display: block; color: #202122; background-color: #ffffff; padding: 4px 8px 4px 32px; width: 100%; box-sizing: border-box; border-top: 1px solid #72777d; border-right: 1px solid #72777d; border-bottom: 1px solid #72777d; border-left: 1px solid #72777d
-                      span  display: block; color: #202122; width: 18px; height: 18px; min-width: 10px; position: absolute; opacity: 0.51; inset: 50% auto auto 8px
+                      span  display: block; color: #202122; width: 18px; height: 18px; min-width: 10px; position: absolute; opacity: 0.87; inset: 50% auto auto 8px
                     input  display: inline-block; color: #202122
                   button  display: inline-flex; white-space: nowrap; color: #404244; background-color: #f8f9fa; font-weight: 700; margin: -1px -1px -1px 0px; padding: 0px 11px 0px 11px; max-width: 448px; box-sizing: border-box; overflow: hidden hidden; border-top: 1px solid #72777d; border-right: 1px solid #72777d; border-bottom: 1px solid #72777d; border-left: 1px solid #72777d; justify-content: center; align-items: center; flex-shrink: 0; row-gap: 6px; column-gap: 6px
           div  display: block; color: #202122

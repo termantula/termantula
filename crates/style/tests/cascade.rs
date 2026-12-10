@@ -441,3 +441,30 @@ fn indexed_selectors_match_as_they_did() {
     // beats the later `.low`.
     assert_eq!(page.style("high").color, rgb(3, 3, 3));
 }
+
+#[test]
+fn supports_blocks_apply_only_if_we_understand_their_condition() {
+    let page = Page::new(
+        "<style>\
+           p { color: #010101 }\
+           @supports (display: grid) { #a { color: #020202 } }\
+           @supports (display: no-such-display) { #b { color: #030303 } }\
+           @supports not (no-such-property: 1) {\
+             #c { color: #040404 }\
+             @media (min-width: 1px) { #d { color: #050505 } }\
+           }\
+           @supports selector(:no-such-pseudo-class) { #e { color: #060606 } }\
+           @supports this is not a condition { #f { color: #070707 } }\
+           #g { color: #080808 }\
+         </style>\
+         <p id=a><p id=b><p id=c><p id=d><p id=e><p id=f><p id=g>",
+    );
+    assert_eq!(page.style("a").color, rgb(2, 2, 2));
+    assert_eq!(page.style("b").color, rgb(1, 1, 1));
+    assert_eq!(page.style("c").color, rgb(4, 4, 4));
+    assert_eq!(page.style("d").color, rgb(5, 5, 5));
+    assert_eq!(page.style("e").color, rgb(1, 1, 1));
+    assert_eq!(page.style("f").color, rgb(1, 1, 1));
+    // The rules after them are still read.
+    assert_eq!(page.style("g").color, rgb(8, 8, 8));
+}

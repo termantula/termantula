@@ -23,6 +23,7 @@ mod index;
 mod matching;
 mod media;
 mod selector;
+mod supports;
 mod values;
 
 pub use cascade::{
@@ -39,6 +40,7 @@ pub use grid::{
 };
 pub use matching::Specificity;
 pub use media::{MediaQueryList, Viewport};
+pub use supports::{supports_condition, supports_declaration};
 
 pub use selector::{
     AttributeOperator, AttributeSelector, Combinator, Compound, PseudoClass, Selector, Step,
@@ -237,11 +239,20 @@ impl<'i> QualifiedRuleParser<'i> for TopLevelParser {
     }
 }
 
+/// What comes before the `{` of an at-rule we understand.
+enum AtRulePrelude {
+    /// `@media`, with its media query list.
+    Media(MediaQueryList),
+    /// `@supports`, with whether its condition holds.
+    Supports(bool),
+}
+
 /// `@media` blocks give the rules inside them, each marked with the block's
-/// media queries. Other at-rules are rejected, so they are skipped.
+/// media queries. `@supports` blocks give theirs if the condition holds,
+/// and none if it doesn't. Other at-rules are rejected, so they are
+/// skipped.
 impl<'i> AtRuleParser<'i> for TopLevelParser {
-    /// The part before the `{`: the media query list.
-    type Prelude = MediaQueryList;
+    type Prelude = AtRulePrelude;
     type AtRule = Vec<Rule>;
     type Error = ();
 
@@ -249,9 +260,13 @@ impl<'i> AtRuleParser<'i> for TopLevelParser {
         &mut self,
         name: CowRcStr<'i>,
         input: &mut Parser<'i>,
-    ) -> Result<MediaQueryList, Error> {
+    ) -> Result<AtRulePrelude, Error> {
         if name.eq_ignore_ascii_case("media") {
-            Ok(media::parse_media_query_list(input))
+            Ok(AtRulePrelude::Media(media::parse_media_query_list(input)))
+        } else if name.eq_ignore_ascii_case("supports") {
+            Ok(AtRulePrelude::Supports(supports::parse_supports_condition(
+                input,
+            )?))
         } else {
             Err(input.new_error_for_next_token())
         }
@@ -259,17 +274,26 @@ impl<'i> AtRuleParser<'i> for TopLevelParser {
 
     fn parse_block(
         &mut self,
-        media: MediaQueryList,
+        prelude: AtRulePrelude,
         _start: &ParserState,
         input: &mut Parser<'i>,
     ) -> Result<Vec<Rule>, Error> {
-        // The block holds rules, perhaps with more `@media` blocks inside:
-        // the outer media queries go first.
-        let mut rules = parse_rule_list(input);
-        for rule in &mut rules {
-            rule.media.insert(0, media.clone());
+        match prelude {
+            // The block holds rules, perhaps with more `@media` blocks
+            // inside: the outer media queries go first.
+            AtRulePrelude::Media(media) => {
+                let mut rules = parse_rule_list(input);
+                for rule in &mut rules {
+                    rule.media.insert(0, media.clone());
+                }
+                Ok(rules)
+            }
+            AtRulePrelude::Supports(true) => Ok(parse_rule_list(input)),
+            AtRulePrelude::Supports(false) => {
+                skip_all(input);
+                Ok(Vec::new())
+            }
         }
-        Ok(rules)
     }
 }
 

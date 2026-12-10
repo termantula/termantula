@@ -29,6 +29,21 @@ pub(crate) fn install<'js>(
     functions: &Object<'js>,
     shared: &Arc<Shared>,
 ) -> rquickjs::Result<()> {
+    // `CSS.supports`: whether a declaration, or an `@supports` condition,
+    // is one the browser understands.
+    functions.set(
+        "supportsDeclaration",
+        Function::new(ctx.clone(), |property: String, value: String| {
+            style::supports_declaration(&property, &value)
+        })?,
+    )?;
+    functions.set(
+        "supportsCondition",
+        Function::new(ctx.clone(), |condition: String| {
+            style::supports_condition(&condition)
+        })?,
+    )?;
+
     // The elements whose sheets the page has, in order.
     let s = Arc::clone(shared);
     functions.set(

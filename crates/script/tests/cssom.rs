@@ -150,3 +150,38 @@ fn the_rules_of_a_stylesheet_from_another_site_are_hidden() {
         ]
     );
 }
+
+#[test]
+fn css_supports_answers_as_supports_rules_do() {
+    let console = console_after(
+        "<p>",
+        "console.log(CSS.supports('display', 'grid'), CSS.supports('display', 'nonsense'));
+         console.log(CSS.supports('(display: flex) and (not (display: nonsense))'));
+         console.log(CSS.supports('display: flex'), CSS.supports('selector(a > b)'));
+         console.log(CSS.supports('no-such-property: 1'), CSS.supports('not a condition'));",
+    );
+    assert_eq!(console, ["true false", "true", "true true", "false false"]);
+}
+
+#[test]
+fn css_escape_makes_any_text_an_identifier() {
+    let console = console_after(
+        "<p>",
+        r#"for (const text of ["plain-name_1", "1st", "-2x", "-", "a b.c#d", "\0", "\x01z", "é"]) {
+               console.log(CSS.escape(text));
+           }"#,
+    );
+    assert_eq!(
+        console,
+        [
+            "plain-name_1",
+            "\\31 st",
+            "-\\32 x",
+            "\\-",
+            "a\\ b\\.c\\#d",
+            "\u{FFFD}",
+            "\\1 z",
+            "é"
+        ]
+    );
+}

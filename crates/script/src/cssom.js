@@ -269,7 +269,41 @@
         },
     });
 
+    // `CSS.supports(property, value)` and `CSS.supports(condition)`, as
+    // `@supports` answers, and `CSS.escape`, which makes any text an
+    // identifier a selector can hold (`#${CSS.escape(id)}`).
+    // See https://drafts.csswg.org/css-conditional-3/#the-css-namespace and
+    // https://drafts.csswg.org/cssom/#the-css.escape()-method
+    const CSS = {
+        supports(...args) {
+            if (args.length === 0) throw new TypeError("CSS.supports needs an argument");
+            if (args.length >= 2) return native.supportsDeclaration(String(args[0]), String(args[1]));
+            // A bare declaration, without its brackets, is allowed too.
+            const condition = String(args[0]);
+            return native.supportsCondition(condition) || native.supportsCondition(`(${condition})`);
+        },
+        escape(value) {
+            if (arguments.length === 0) throw new TypeError("CSS.escape needs an argument");
+            const text = String(value);
+            let escaped = "";
+            for (let index = 0; index < text.length; index++) {
+                const unit = text.charCodeAt(index);
+                const char = text[index];
+                const hex = () => `\\${unit.toString(16)} `;
+                if (unit === 0) escaped += "\uFFFD";
+                else if ((unit >= 0x1 && unit <= 0x1f) || unit === 0x7f) escaped += hex();
+                else if (index === 0 && unit >= 0x30 && unit <= 0x39) escaped += hex();
+                else if (index === 1 && unit >= 0x30 && unit <= 0x39 && text[0] === "-") escaped += hex();
+                else if (index === 0 && char === "-" && text.length === 1) escaped += "\\-";
+                else if (unit >= 0x80 || /[-_0-9A-Za-z]/.test(char)) escaped += char;
+                else escaped += `\\${char}`;
+            }
+            return escaped;
+        },
+    };
+
     Object.assign(globalThis, {
+        CSS,
         StyleSheet, CSSStyleSheet, StyleSheetList, MediaList, CSSRuleList, CSSRule,
         CSSStyleRule, CSSImportRule, CSSMediaRule, CSSFontFaceRule, CSSPageRule,
         CSSKeyframesRule, CSSNamespaceRule, CSSSupportsRule,
