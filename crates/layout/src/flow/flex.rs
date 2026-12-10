@@ -164,11 +164,16 @@ impl Flow<'_> {
             match context {
                 Some(item) => {
                     let item = *item;
+                    // When `taffy` asks only how wide an item is (its
+                    // min- or max-content width), its height, which takes
+                    // laying out all of its content, isn't needed.
+                    let width_only = inputs.run_mode == taffy::RunMode::ComputeSize
+                        && inputs.axis == taffy::RequestedAxis::Horizontal;
                     compute_leaf_layout(
                         inputs,
                         style,
                         |_, _| 0.0,
-                        |known, available| self.measure(item, known, available),
+                        |known, available| self.measure(item, known, available, width_only),
                     )
                 }
                 None => LayoutOutput::HIDDEN,
@@ -213,12 +218,14 @@ impl Flow<'_> {
 
     /// The size of flex item `id`'s content box, for `taffy`: its width is
     /// `known` or fits in `available`, and its height is that of its
-    /// content at that width.
+    /// content at that width, unless only its width is wanted
+    /// (`width_only`), when the height is 0.
     fn measure(
         &mut self,
         id: BoxId,
         known: Size<Option<f32>>,
         available: Size<AvailableSpace>,
+        width_only: bool,
     ) -> Size<f32> {
         let sizes = self.content_sizes(id);
         let min = sizes.min as f32 * CELL_WIDTH;
@@ -235,6 +242,7 @@ impl Flow<'_> {
         };
         let height = match known.height {
             Some(height) => height,
+            None if width_only => 0.0,
             None => self.content_height(id, width),
         };
         Size { width, height }

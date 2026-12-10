@@ -261,6 +261,14 @@ const NO_LINE_END: &str = "（「『【〔〈《｛［〘〖〝‘“([{";
 /// wide character (CJK text, which has no spaces between words), except
 /// before closing punctuation or after opening punctuation.
 fn break_pieces(word: &str) -> Vec<Range<usize>> {
+    // No ASCII character is wide, so an ASCII word, the usual kind, is
+    // one piece: no need to look at it character by character.
+    if word.is_ascii() {
+        return vec![Range {
+            start: 0,
+            end: word.len(),
+        }];
+    }
     let mut pieces = Vec::new();
     let mut start = 0;
     let mut previous: Option<&str> = None;
@@ -305,6 +313,9 @@ fn link_number_len(word: &str) -> Option<usize> {
 /// Whether a line may break between two grapheme clusters inside a word.
 fn can_break_between(before: &str, after: &str) -> bool {
     let next_to_wide = display_width(before) == 2 || display_width(after) == 2;
+    if !next_to_wide {
+        return false;
+    }
     let after_starts = after
         .chars()
         .next()
@@ -313,7 +324,7 @@ fn can_break_between(before: &str, after: &str) -> bool {
         .chars()
         .last()
         .is_some_and(|c| NO_LINE_END.contains(c));
-    next_to_wide && !after_starts && !before_ends
+    !after_starts && !before_ends
 }
 
 #[cfg(test)]
@@ -354,6 +365,15 @@ mod tests {
         // Each of these CJK characters is two columns wide.
         assert_eq!(display_width("日本語"), 6);
         assert_eq!(wrap("日本語 日本語", 8), ["日本語", "日本語"]);
+    }
+
+    #[test]
+    fn words_break_only_next_to_wide_characters() {
+        let whole = |end| vec![Range { start: 0, end }];
+        assert_eq!(break_pieces("unbreakable"), whole(11));
+        assert_eq!(break_pieces("café"), whole(5));
+        // Between the wide characters, and between them and the rest.
+        assert_eq!(break_pieces("ab日本cd"), [0..2, 2..5, 5..8, 8..10]);
     }
 
     #[test]
