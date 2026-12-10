@@ -326,3 +326,31 @@ fn blobs_are_sent_and_read() {
          })();");
     assert_eq!(output, ["true 3 text/x hé", "text/y ab"]);
 }
+
+#[test]
+fn form_data_is_sent_as_multipart() {
+    let (_, mut scripts) = page(
+        "const data = new FormData();
+         data.append('name', 'a\"b');
+         data.append('file', new Blob(['hi'], { type: 'text/plain' }), 'f.txt');
+         fetch('/upload', { method: 'POST', body: data });",
+    );
+    let FetchRequest { request, .. } = only(scripts.take_fetches());
+    let (_, content_type) = request
+        .headers
+        .iter()
+        .find(|(name, _)| name == "content-type")
+        .expect("a content type");
+    let boundary = content_type
+        .strip_prefix("multipart/form-data; boundary=")
+        .expect("multipart");
+    let body = String::from_utf8(request.body.expect("a body")).expect("text");
+    assert_eq!(
+        body,
+        format!(
+            "--{boundary}\r\nContent-Disposition: form-data; name=\"name\"\r\n\r\na\"b\r\n\
+             --{boundary}\r\nContent-Disposition: form-data; name=\"file\"; filename=\"f.txt\"\r\n\
+             Content-Type: text/plain\r\n\r\nhi\r\n--{boundary}--\r\n"
+        )
+    );
+}

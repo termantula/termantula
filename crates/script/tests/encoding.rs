@@ -81,3 +81,49 @@ fn blobs_hold_bytes() {
         ]
     );
 }
+
+#[test]
+fn form_data_holds_a_forms_fields() {
+    let mut document = Document::parse_with_scripting(
+        "<form id=f><input name=q value=terminal><input type=checkbox name=c>\
+         <input type=checkbox name=c value=on checked><input type=file name=upload>\
+         <button name=go value=1>Go</button><button id=b name=other value=2>Other</button></form>",
+        true,
+    );
+    let mut scripts = Scripts::new().expect("engine");
+    let _ = scripts.run(
+        "const form = document.getElementById('f');
+         const data = new FormData(form);
+         console.log(JSON.stringify([...data.keys()]), data.get('q'), data.get('missing'));
+         const file = data.get('upload');
+         console.log(file instanceof File, JSON.stringify(file.name), file.size, file.type);
+         console.log(JSON.stringify([...new FormData(form, document.getElementById('b')).keys()]));
+         data.append('q', 'more');
+         data.append('blob', new Blob(['x']));
+         data.set('c', 'only');
+         console.log(JSON.stringify(data.getAll('q')), data.get('blob').name, data.has('c'));
+         data.delete('q');
+         const pairs = [];
+         data.forEach((value, name) => pairs.push(name + '=' + value));
+         console.log(pairs.join('&'));
+         try { new FormData(document.body); } catch (error) { console.log(error.name); }",
+        "test.js",
+        &mut document,
+    );
+    let console: Vec<String> = scripts
+        .take_messages()
+        .into_iter()
+        .map(|message| message.text)
+        .collect();
+    assert_eq!(
+        console,
+        [
+            "[\"q\",\"c\",\"upload\"] terminal null",
+            "true \"\" 0 application/octet-stream",
+            "[\"q\",\"c\",\"upload\",\"other\"]",
+            "[\"terminal\",\"more\"] blob true",
+            "c=only&upload=[object File]&blob=[object File]",
+            "TypeError",
+        ]
+    );
+}

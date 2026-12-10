@@ -1,13 +1,16 @@
 // Text and bytes: `TextEncoder` and `TextDecoder` (UTF-8 only, as nearly
-// every page uses), and `Blob` and `File`, which hold bytes in memory.
+// every page uses), `Blob` and `File`, which hold bytes in memory, and
+// `FormData`, a form's fields as strings and Files.
+// See https://xhr.spec.whatwg.org/#interface-formdata
 // See https://encoding.spec.whatwg.org/#interface-textencoder and
 // https://w3c.github.io/FileAPI/#blob-section
 //
 // This is a function: the browser calls it with what the DOM script gave
-// it (see dom.js). It gives fetch.js `blobBytes`, to send and make Blobs.
+// it (see dom.js). It gives fetch.js `blobBytes`, to send and make Blobs,
+// and `multipart`, to send FormData.
 ((internals) => {
     "use strict";
-    const { native } = internals;
+    const { native, idOf } = internals;
 
     // The bytes of a buffer or a view of one, as a Uint8Array over them.
     const viewOf = (source) => {
@@ -176,7 +179,127 @@
         get [Symbol.toStringTag]() { return "File"; }
     }
 
-    Object.assign(globalThis, { TextEncoder, TextDecoder, Blob, File });
-    // A Blob's bytes, for fetch.js.
+    // ---- FormData ----
+
+    const formEntries = new WeakMap();
+
+    // A value as FormData keeps it: a string, or a File (a Blob becomes a
+    // File named `filename`, or "blob").
+    const entryValue = (value, filename) => {
+        if (!(value instanceof Blob)) {
+            if (filename !== undefined) {
+                throw new TypeError("Only a Blob can have a file name");
+            }
+            return String(value).toWellFormed();
+        }
+        if (value instanceof File && filename === undefined) return value;
+        const name = filename === undefined ? "blob" : String(filename);
+        const options = { type: value.type };
+        if (value instanceof File) options.lastModified = value.lastModified;
+        return new File([value], name, options);
+    };
+
+    class FormData {
+        // The fields of `form`, if given, as it would send them with
+        // `submitter` pressed.
+        constructor(form = undefined, submitter = null) {
+            const entries = [];
+            formEntries.set(this, entries);
+            if (form === undefined) return;
+            if (!(form instanceof HTMLFormElement)) {
+                throw new TypeError("FormData is made from a form");
+            }
+            if (submitter !== null && submitter !== undefined && submitter.form !== form) {
+                throw new DOMException("The submitter is not in this form.", "NotFoundError");
+            }
+            const by = submitter === null || submitter === undefined ? null : idOf(submitter);
+            for (const [name, value, kind] of native.formData(idOf(form), by)) {
+                // A file input sends an empty file, as no file can be
+                // chosen.
+                entries.push([name, kind === "file"
+                    ? new File([], value, { type: "application/octet-stream" })
+                    : value]);
+            }
+        }
+        append(name, value, filename = undefined) {
+            formEntries.get(this).push([String(name), entryValue(value, filename)]);
+        }
+        delete(name) {
+            name = String(name);
+            const entries = formEntries.get(this);
+            formEntries.set(this, entries.filter(([key]) => key !== name));
+        }
+        get(name) {
+            name = String(name);
+            return formEntries.get(this).find(([key]) => key === name)?.[1] ?? null;
+        }
+        getAll(name) {
+            name = String(name);
+            return formEntries.get(this).filter(([key]) => key === name).map(([, value]) => value);
+        }
+        has(name) {
+            name = String(name);
+            return formEntries.get(this).some(([key]) => key === name);
+        }
+        // Replaces the first entry named `name` and drops the others, or
+        // adds one if there is none.
+        set(name, value, filename = undefined) {
+            name = String(name);
+            const entry = [name, entryValue(value, filename)];
+            const entries = formEntries.get(this);
+            const first = entries.findIndex(([key]) => key === name);
+            if (first === -1) {
+                entries.push(entry);
+                return;
+            }
+            formEntries.set(this, entries.flatMap((old, index) =>
+                index === first ? [entry] : old[0] === name ? [] : [old]));
+        }
+        *entries() {
+            // Each time from the list as it is then, as browsers do.
+            for (let index = 0; index < formEntries.get(this).length; index++) {
+                const [name, value] = formEntries.get(this)[index];
+                yield [name, value];
+            }
+        }
+        *keys() { for (const [name] of this.entries()) yield name; }
+        *values() { for (const [, value] of this.entries()) yield value; }
+        [Symbol.iterator]() { return this.entries(); }
+        forEach(callback, thisArg = undefined) {
+            for (const [name, value] of this.entries()) callback.call(thisArg, value, name, this);
+        }
+        get [Symbol.toStringTag]() { return "FormData"; }
+    }
+
+    // FormData as a `multipart/form-data` body: its bytes and its type.
+    // See https://html.spec.whatwg.org/multipage/form-control-infrastructure.html#multipart/form-data-encoding-algorithm
+    const multipart = (formData) => {
+        // Only needs to be unlikely to be in the data.
+        const boundary = "----TermantulaFormBoundary"
+            + Math.random().toString(36).slice(2) + Math.random().toString(36).slice(2);
+        const escape = (text) => text.replace(/\n/g, "%0A").replace(/\r/g, "%0D")
+            .replace(/"/g, "%22");
+        const lines = (text) => text.replace(/\r\n|\r|\n/g, "\r\n");
+        const parts = [];
+        for (const [name, value] of formEntries.get(formData)) {
+            let head = `--${boundary}\r\nContent-Disposition: form-data; name="${escape(lines(name))}"`;
+            if (value instanceof File) {
+                head += `; filename="${escape(value.name)}"\r\n`
+                    + `Content-Type: ${value.type || "application/octet-stream"}\r\n\r\n`;
+                parts.push(head, value, "\r\n");
+            } else {
+                parts.push(`${head}\r\n\r\n`, lines(value), "\r\n");
+            }
+        }
+        parts.push(`--${boundary}--\r\n`);
+        return {
+            bytes: blobData.get(new Blob(parts)),
+            type: `multipart/form-data; boundary=${boundary}`,
+        };
+    };
+
+    Object.assign(globalThis, { TextEncoder, TextDecoder, Blob, File, FormData });
+    // A Blob's bytes, and FormData as a body, for fetch.js.
     internals.blobBytes = (blob) => blobData.get(blob);
+    internals.multipart = multipart;
 })

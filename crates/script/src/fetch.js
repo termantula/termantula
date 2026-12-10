@@ -121,6 +121,10 @@
         if (body instanceof Blob) {
             return { data: Array.from(internals.blobBytes(body)), type: body.type || null };
         }
+        if (body instanceof FormData) {
+            const { bytes, type } = internals.multipart(body);
+            return { data: Array.from(bytes), type };
+        }
         if (ArrayBuffer.isView(body)) {
             const bytes = new Uint8Array(body.buffer, body.byteOffset, body.byteLength);
             return { data: Array.from(bytes), type: null };

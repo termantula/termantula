@@ -625,6 +625,31 @@ fn install_forms<'js>(
         })?,
     )?;
 
+    // The data a form sends, as [name, value, "file" or "text"] for each
+    // entry: for `FormData`.
+    let s = Arc::clone(shared);
+    functions.set(
+        "formData",
+        Function::new(
+            ctx.clone(),
+            move |id: u32, submitter: Option<u32>| -> Vec<Vec<String>> {
+                let document = lock(&s.document);
+                let Some(form) = node(&document, id) else {
+                    return Vec::new();
+                };
+                let submitter = submitter.and_then(|id| node(&document, id));
+                document
+                    .form_data(form, submitter)
+                    .into_iter()
+                    .map(|entry| {
+                        let kind = if entry.file { "file" } else { "text" };
+                        vec![entry.name, entry.value, kind.to_string()]
+                    })
+                    .collect()
+            },
+        )?,
+    )?;
+
     install_submission(ctx, functions, shared)?;
     crate::fetch::install(ctx, functions, shared)?;
     crate::location::install(ctx, functions, shared)?;
