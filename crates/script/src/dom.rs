@@ -155,7 +155,7 @@ pub(crate) fn install<'js>(ctx: &Ctx<'js>, shared: &Arc<Shared>) -> rquickjs::Re
                 NodeData::Comment(_) => 8,
                 NodeData::Document => 9,
                 NodeData::Doctype { .. } => 10,
-                NodeData::Fragment => 11,
+                NodeData::Fragment | NodeData::ShadowRoot(_) => 11,
             }
         })?,
     )?;
@@ -506,6 +506,7 @@ pub(crate) fn install<'js>(ctx: &Ctx<'js>, shared: &Arc<Shared>) -> rquickjs::Re
     )?;
 
     install_custom_elements(ctx, &functions, shared)?;
+    install_shadow(ctx, &functions, shared)?;
     install_forms(ctx, &functions, shared)?;
     ctx.globals().set("__termantula_dom", functions)
 }
@@ -835,6 +836,125 @@ fn install_custom_elements<'js>(
         "nodeCount",
         Function::new(ctx.clone(), move || -> u32 {
             u32::try_from(lock(&s.document).len()).unwrap_or(u32::MAX)
+        })?,
+    )?;
+    Ok(())
+}
+
+/// The functions dom.js needs for shadow trees: attaching them, finding
+/// them, and which `<slot>` shows which node.
+fn install_shadow<'js>(
+    ctx: &Ctx<'js>,
+    functions: &Object<'js>,
+    shared: &Arc<Shared>,
+) -> rquickjs::Result<()> {
+    let reader = |shared: &Arc<Shared>| Arc::clone(shared);
+
+    // Gives the new shadow root's id, or -1 if the element can't have one.
+    let s = reader(shared);
+    functions.set(
+        "attachShadow",
+        Function::new(
+            ctx.clone(),
+            move |id: u32,
+                  open: bool,
+                  delegates_focus: bool,
+                  clonable: bool,
+                  serializable: bool|
+                  -> i64 {
+                let mut document = lock(&s.document);
+                let Some(id) = node(&document, id) else {
+                    return -1;
+                };
+                let init = dom::ShadowRootInit {
+                    mode: if open {
+                        dom::ShadowRootMode::Open
+                    } else {
+                        dom::ShadowRootMode::Closed
+                    },
+                    delegates_focus,
+                    clonable,
+                    serializable,
+                };
+                match document.attach_shadow(id, init) {
+                    Ok(root) => {
+                        s.touched();
+                        i64::from(index(root))
+                    }
+                    Err(dom::ShadowError::NotSupported) => -1,
+                }
+            },
+        )?,
+    )?;
+
+    // An element's shadow root, open or closed (dom.js hides closed ones).
+    let s = reader(shared);
+    functions.set(
+        "shadowRoot",
+        Function::new(ctx.clone(), move |id: u32| -> Option<u32> {
+            let document = lock(&s.document);
+            node(&document, id)
+                .and_then(|id| document.shadow_root(id))
+                .map(index)
+        })?,
+    )?;
+
+    // What a shadow root says of itself, as numbers: its host, then 1 or
+    // 0 for whether it is open, delegatesFocus, clonable and
+    // serializable; or nothing for any other node.
+    let s = reader(shared);
+    functions.set(
+        "shadowInfo",
+        Function::new(ctx.clone(), move |id: u32| -> Option<Vec<u32>> {
+            let document = lock(&s.document);
+            let shadow = document.shadow(node(&document, id)?)?;
+            Some(vec![
+                index(shadow.host()),
+                u32::from(shadow.mode == dom::ShadowRootMode::Open),
+                u32::from(shadow.delegates_focus),
+                u32::from(shadow.clonable),
+                u32::from(shadow.serializable),
+            ])
+        })?,
+    )?;
+
+    let s = reader(shared);
+    functions.set(
+        "rootOf",
+        Function::new(ctx.clone(), move |id: u32, composed: bool| -> Option<u32> {
+            let document = lock(&s.document);
+            node(&document, id).map(|id| index(document.root_of(id, composed)))
+        })?,
+    )?;
+
+    let s = reader(shared);
+    functions.set(
+        "isConnected",
+        Function::new(ctx.clone(), move |id: u32| -> bool {
+            let document = lock(&s.document);
+            node(&document, id).is_some_and(|id| document.is_connected(id))
+        })?,
+    )?;
+
+    let s = reader(shared);
+    functions.set(
+        "assignedNodes",
+        Function::new(ctx.clone(), move |id: u32| -> Vec<u32> {
+            let document = lock(&s.document);
+            node(&document, id)
+                .map(|id| document.assigned_nodes(id).into_iter().map(index).collect())
+                .unwrap_or_default()
+        })?,
+    )?;
+
+    let s = reader(shared);
+    functions.set(
+        "assignedSlot",
+        Function::new(ctx.clone(), move |id: u32| -> Option<u32> {
+            let document = lock(&s.document);
+            node(&document, id)
+                .and_then(|id| document.assigned_slot(id))
+                .map(index)
         })?,
     )?;
     Ok(())

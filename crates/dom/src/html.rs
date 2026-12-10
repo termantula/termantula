@@ -13,12 +13,17 @@ impl Document {
     /// Parses `html` as it would be parsed inside element `context` (as
     /// the contents of a `<textarea>` are text, say), into a new fragment
     /// node, outside the tree, that holds what it made. Scripts in it never
-    /// run. A `context` that isn't an element is taken to be a `<body>`.
+    /// run. A shadow root's context is its host; any other `context` that
+    /// isn't an element is taken to be a `<body>`.
     ///
     /// It is parsed as for a page whose scripts run, since only scripts
     /// parse fragments.
     /// See https://html.spec.whatwg.org/multipage/parsing.html#parsing-html-fragments
     pub fn parse_fragment(&mut self, context: NodeId, html: &str) -> NodeId {
+        // A shadow root's HTML is parsed as if inside its host.
+        let context = self
+            .shadow(context)
+            .map_or(context, crate::ShadowRoot::host);
         let context = if self.node(context).as_element().is_some() {
             context
         } else {
@@ -188,7 +193,7 @@ impl Document {
                     html.push_str(name);
                     html.push('>');
                 }
-                NodeData::Document | NodeData::Fragment => {
+                NodeData::Document | NodeData::Fragment | NodeData::ShadowRoot(_) => {
                     steps.extend(self.serialized_children(id).into_iter().map(Step::Node));
                 }
             }

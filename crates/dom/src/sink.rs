@@ -12,7 +12,7 @@ use html5ever::interface::{ElementFlags, NodeOrText, QuirksMode, TreeSink};
 use html5ever::tendril::StrTendril;
 use html5ever::{QualName, local_name, ns};
 
-use crate::{Attribute, Document, Element, Node, NodeData, NodeId};
+use crate::{Attribute, Document, Element, Node, NodeData, NodeId, ShadowRootInit, ShadowRootMode};
 
 /// Builds a [`Document`] from the parser's instructions.
 pub(crate) struct Sink {
@@ -160,6 +160,7 @@ impl TreeSink for Sink {
             qual_name: name,
             attributes,
             template_contents,
+            shadow_root: None,
             mathml_annotation_xml_integration_point: flags.mathml_annotation_xml_integration_point,
             state: Default::default(),
             // A script in a fragment is marked as started, so it never
@@ -305,6 +306,56 @@ impl TreeSink for Sink {
             nodes[child.0].parent = Some(*new_parent);
         }
         nodes[new_parent.0].children.extend(children);
+    }
+
+    // Shadow roots in the markup (`<template shadowrootmode=open>`), but
+    // not in fragments: `innerHTML` doesn't make them.
+    fn allow_declarative_shadow_roots(&self, _intended_parent: &NodeId) -> bool {
+        !self.fragment
+    }
+
+    // The template becomes the shadow root of the element it is in: what
+    // the parser puts in the template goes into the shadow root.
+    // See https://html.spec.whatwg.org/multipage/parsing.html#parsing-main-inhead
+    fn attach_declarative_shadow(
+        &self,
+        location: &NodeId,
+        template: &NodeId,
+        attrs: &[html5ever::Attribute],
+    ) -> bool {
+        let attribute = |name: &str| {
+            attrs
+                .iter()
+                .find(|attribute| &*attribute.name.local == name)
+                .map(|attribute| attribute.value.to_ascii_lowercase())
+        };
+        let mode = match attribute("shadowrootmode").as_deref() {
+            Some("open") => ShadowRootMode::Open,
+            Some("closed") => ShadowRootMode::Closed,
+            _ => return false,
+        };
+        let init = ShadowRootInit {
+            mode,
+            delegates_focus: attribute("shadowrootdelegatesfocus").is_some(),
+            clonable: attribute("shadowrootclonable").is_some(),
+            serializable: attribute("shadowrootserializable").is_some(),
+        };
+        let mut document = self.document.borrow_mut();
+        if document.shadow_root(*location).is_some() {
+            return false;
+        }
+        // The checks `attachShadow` makes, on an element that has no
+        // shadow root yet.
+        let Ok(root) = document.attach_shadow(*location, init) else {
+            return false;
+        };
+        if let NodeData::ShadowRoot(shadow) = &mut document.nodes[root.0].data {
+            shadow.declarative = true;
+        }
+        if let NodeData::Element(element) = &mut document.nodes[template.0].data {
+            element.template_contents = Some(root);
+        }
+        true
     }
 
     fn is_mathml_annotation_xml_integration_point(&self, handle: &NodeId) -> bool {

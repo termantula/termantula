@@ -94,7 +94,7 @@ fn dataset_holds_the_data_attributes_in_camel_case() {
             "[\"x\",\"longName\"] true false",
             "3 false undefined",
             "SyntaxError",
-            "true [object Object]",
+            "true [object DOMStringMap]",
         ]
     );
     let html = document.dump();

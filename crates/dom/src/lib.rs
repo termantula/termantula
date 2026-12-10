@@ -10,12 +10,14 @@ mod edit;
 mod form;
 mod html;
 mod parser;
+mod shadow;
 mod sink;
 mod xml;
 
 pub use edit::InsertError;
 pub use form::{ButtonKind, Control, FormEntry, SelectOption};
 pub use parser::Parser;
+pub use shadow::{ShadowError, ShadowRoot, ShadowRootInit, ShadowRootMode};
 
 use std::fmt::Write;
 
@@ -65,6 +67,8 @@ pub enum NodeData {
     /// A document fragment. In HTML, this holds the contents of a
     /// `<template>`, which are not part of the page itself.
     Fragment,
+    /// The root of an element's shadow tree (see [`ShadowRoot`]).
+    ShadowRoot(ShadowRoot),
     /// A `<!DOCTYPE ...>` declaration, with its name (usually `html`).
     Doctype {
         /// The doctype's name, such as `html`.
@@ -85,8 +89,11 @@ pub struct Element {
     /// MathML). Kept private so html5ever's types stay out of our API.
     qual_name: QualName,
     attributes: Vec<Attribute>,
-    /// For `<template>`: the fragment node that holds its contents.
+    /// For `<template>`: the fragment node that holds its contents. For
+    /// a `<template shadowrootmode>` in the page, the shadow root it made.
     template_contents: Option<NodeId>,
+    /// The element's shadow root, if it has one.
+    shadow_root: Option<NodeId>,
     /// Needed by the parser for `<annotation-xml>` inside MathML.
     mathml_annotation_xml_integration_point: bool,
     /// For a form control: what the user has done to it, which overrides
@@ -232,6 +239,14 @@ impl Document {
         let _ = match &node.data {
             NodeData::Document => writeln!(out, "{indent}#document"),
             NodeData::Fragment => writeln!(out, "{indent}#fragment"),
+            NodeData::ShadowRoot(shadow) => writeln!(
+                out,
+                "{indent}#shadow-root ({})",
+                match shadow.mode {
+                    ShadowRootMode::Open => "open",
+                    ShadowRootMode::Closed => "closed",
+                }
+            ),
             NodeData::Doctype { name } => writeln!(out, "{indent}<!DOCTYPE {name}>"),
             NodeData::Element(element) => {
                 let _ = write!(out, "{indent}<{}", element.name());
@@ -245,6 +260,14 @@ impl Document {
             NodeData::Comment(text) => writeln!(out, "{indent}<!--{text}-->"),
         };
 
+        // A shadow root comes first, as in browsers' developer tools.
+        if let NodeData::Element(Element {
+            shadow_root: Some(root),
+            ..
+        }) = &node.data
+        {
+            self.dump_node(*root, depth + 1, out);
+        }
         for &child in &node.children {
             self.dump_node(child, depth + 1, out);
         }

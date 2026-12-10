@@ -59,6 +59,7 @@ impl Document {
             qual_name: QualName::new(None, ns!(html), LocalName::from(name.to_ascii_lowercase())),
             attributes: Vec::new(),
             template_contents: None,
+            shadow_root: None,
             mathml_annotation_xml_integration_point: false,
             state: ControlState::default(),
             script: crate::ScriptFlags::default(),
@@ -80,6 +81,7 @@ impl Document {
             qual_name: QualName::new(prefix, Namespace::from(namespace), LocalName::from(local)),
             attributes: Vec::new(),
             template_contents: None,
+            shadow_root: None,
             mathml_annotation_xml_integration_point: false,
             state: ControlState::default(),
             script: crate::ScriptFlags::default(),
@@ -176,7 +178,9 @@ impl Document {
     fn clone_one(&mut self, id: NodeId, deep: bool) -> NodeId {
         let mut data = self.nodes[id.0].data.clone();
         let mut contents = None;
+        let mut shadow = None;
         if let NodeData::Element(element) = &mut data {
+            shadow = element.shadow_root.take();
             element.script.parser_inserted = false;
             // A copy is a new element, which scripts make a custom one
             // themselves.
@@ -185,6 +189,25 @@ impl Document {
             element.template_contents = None;
         }
         let copy = self.add(data);
+        // A clonable shadow root is copied with its host, contents and all.
+        // See https://dom.spec.whatwg.org/#concept-node-clone
+        if let Some(shadow) =
+            shadow.and_then(|root| self.shadow(root).map(|data| (root, data.clone())))
+            && shadow.1.clonable
+        {
+            let (root, data) = shadow;
+            let init = crate::ShadowRootInit {
+                mode: data.mode,
+                delegates_focus: data.delegates_focus,
+                clonable: true,
+                serializable: data.serializable,
+            };
+            let new_root = self.add_shadow_root(copy, init, data.declarative);
+            for child in self.nodes[root.0].children.clone() {
+                let child_copy = self.clone_node(child, true);
+                self.place(new_root, child_copy, None);
+            }
+        }
         if let Some(contents) = contents {
             let new_contents = if deep {
                 self.clone_node(contents, true)
@@ -206,8 +229,10 @@ impl Document {
         }
     }
 
-    /// The elements in `id`'s subtree (`id` itself included), in tree
-    /// order, whose names are custom element names.
+    /// The elements in `id`'s subtree (`id` itself included), and in the
+    /// shadow trees in it, in shadow-including tree order, whose names are
+    /// custom element names.
+    /// See https://dom.spec.whatwg.org/#concept-shadow-including-tree-order
     pub fn custom_elements_within(&self, id: NodeId) -> Vec<NodeId> {
         let mut found = Vec::new();
         let mut stack = vec![id];
@@ -220,6 +245,10 @@ impl Document {
                 found.push(next);
             }
             stack.extend(node.children.iter().rev());
+            // A shadow tree comes before the host's children.
+            if let Some(root) = node.as_element().and_then(|element| element.shadow_root) {
+                stack.push(root);
+            }
         }
         found
     }
@@ -253,10 +282,17 @@ impl Document {
     ) -> Result<(), InsertError> {
         let can_have_children = matches!(
             self.node(parent).data,
-            NodeData::Document | NodeData::Fragment | NodeData::Element(_)
+            NodeData::Document
+                | NodeData::Fragment
+                | NodeData::ShadowRoot(_)
+                | NodeData::Element(_)
         );
-        let can_be_a_child = !matches!(self.node(child).data, NodeData::Document);
-        if !can_have_children || !can_be_a_child || self.is_inclusive_ancestor(child, parent) {
+        let can_be_a_child = !matches!(
+            self.node(child).data,
+            NodeData::Document | NodeData::ShadowRoot(_)
+        );
+        // A host can't go into its own shadow tree either.
+        if !can_have_children || !can_be_a_child || self.is_host_including_ancestor(child, parent) {
             return Err(InsertError::Hierarchy);
         }
         if before.is_some_and(|before| self.node(before).parent != Some(parent)) {
@@ -357,7 +393,7 @@ impl Document {
         match &self.node(id).data {
             NodeData::Text(text) | NodeData::Comment(text) => text.clone(),
             NodeData::Document | NodeData::Doctype { .. } => String::new(),
-            NodeData::Element(_) | NodeData::Fragment => {
+            NodeData::Element(_) | NodeData::Fragment | NodeData::ShadowRoot(_) => {
                 let mut text = String::new();
                 let mut stack: Vec<NodeId> = self.node(id).children.iter().rev().copied().collect();
                 while let Some(node) = stack.pop() {
@@ -379,7 +415,7 @@ impl Document {
         match &mut self.nodes[id.0].data {
             NodeData::Text(old) | NodeData::Comment(old) => *old = text.to_string(),
             NodeData::Document | NodeData::Doctype { .. } => {}
-            NodeData::Element(_) | NodeData::Fragment => {
+            NodeData::Element(_) | NodeData::Fragment | NodeData::ShadowRoot(_) => {
                 for child in std::mem::take(&mut self.nodes[id.0].children) {
                     self.nodes[child.0].parent = None;
                 }

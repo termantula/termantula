@@ -89,7 +89,7 @@
             : type === 8 ? Comment.prototype
             : type === 9 ? Document.prototype
             : type === 10 ? DocumentType.prototype
-            : type === 11 ? DocumentFragment.prototype
+            : type === 11 ? (native.shadowInfo(id) ? ShadowRoot : DocumentFragment).prototype
             : Node.prototype;
         node = Object.create(prototype);
         Object.defineProperty(node, ID, { value: id });
@@ -584,12 +584,15 @@
         get lastChild() { return this.childNodes.at(-1) ?? null; }
         get previousSibling() { return sibling(this, -1); }
         get nextSibling() { return sibling(this, 1); }
-        get isConnected() {
-            const root = native.root();
-            for (let id = this[ID]; id !== null && id !== undefined; id = native.parent(id)) {
-                if (id === root) return true;
-            }
-            return false;
+        // In the document, perhaps inside shadow trees in it.
+        get isConnected() { return native.isConnected(this[ID]); }
+        // The top of the node's tree: the document, a shadow root, or the
+        // top of a tree outside the document. `composed` goes past shadow
+        // roots to their hosts' trees.
+        // See https://dom.spec.whatwg.org/#dom-node-getrootnode
+        getRootNode(options) {
+            const composed = options !== null && typeof options === "object" && Boolean(options.composed);
+            return wrap(native.rootOf(this[ID], composed));
         }
         get textContent() {
             const type = this.nodeType;
@@ -882,6 +885,53 @@
             return null;
         }
     }
+    // Shadow trees, on elements.
+    Object.defineProperties(Element.prototype, {
+        // See https://dom.spec.whatwg.org/#dom-element-attachshadow
+        attachShadow: {
+            configurable: true, writable: true,
+            value(init) {
+                if (init === null || typeof init !== "object" || (init.mode !== "open" && init.mode !== "closed")) {
+                    throw new TypeError("Failed to execute 'attachShadow' on 'Element': The provided value must be 'open' or 'closed'.");
+                }
+                const id = native.attachShadow(this[ID], init.mode === "open", Boolean(init.delegatesFocus),
+                    Boolean(init.clonable), Boolean(init.serializable));
+                if (id < 0) {
+                    throw new DOMException(
+                        "Failed to execute 'attachShadow' on 'Element': This element does not support attachShadow",
+                        "NotSupportedError");
+                }
+                const root = wrap(id);
+                hooks.childrenChanged?.(root);
+                return root;
+            },
+        },
+        // Only an open shadow root.
+        shadowRoot: {
+            configurable: true,
+            get() {
+                const root = native.shadowRoot(this[ID]);
+                return root !== null && root !== undefined && native.shadowInfo(root)[1] ? wrap(root) : null;
+            },
+        },
+        slot: {
+            configurable: true,
+            get() { return this.getAttribute("slot") ?? ""; },
+            set(value) { this.setAttribute("slot", value); },
+        },
+    });
+    // The `<slot>` showing a node, if its shadow root is open.
+    const assignedSlot = {
+        configurable: true,
+        get() {
+            const slot = native.assignedSlot(this[ID]);
+            if (slot === null || slot === undefined) return null;
+            const root = native.rootOf(slot, false);
+            return native.shadowInfo(root)?.[1] ? wrap(slot) : null;
+        },
+    };
+    Object.defineProperty(Element.prototype, "assignedSlot", assignedSlot);
+
     class HTMLElement extends Element {
         // Only a custom element's class may be made with `new` (see
         // custom.js), which `super()` in its constructor reaches.
@@ -992,6 +1042,7 @@
         get systemId() { return ""; }
     }
     class Text extends CharacterData {}
+    Object.defineProperty(Text.prototype, "assignedSlot", assignedSlot);
     class Comment extends CharacterData {}
 
     // Nodes gathered outside the tree, to be inserted all at once: what
@@ -1010,6 +1061,58 @@
                 ?? null;
         }
     }
+
+    // The root of an element's shadow tree: what `attachShadow` gives.
+    // See https://dom.spec.whatwg.org/#interface-shadowroot
+    const shadowFacts = (root) => native.shadowInfo(root[ID]) ?? [];
+    class ShadowRoot extends DocumentFragment {
+        constructor() { illegal(); }
+        get host() { return wrap(shadowFacts(this)[0]); }
+        get mode() { return shadowFacts(this)[1] ? "open" : "closed"; }
+        get delegatesFocus() { return shadowFacts(this)[2] === 1; }
+        get clonable() { return shadowFacts(this)[3] === 1; }
+        get serializable() { return shadowFacts(this)[4] === 1; }
+        get slotAssignment() { return "named"; }
+        get activeElement() { return null; }
+        get innerHTML() { return native.innerHtml(this[ID]); }
+        set innerHTML(value) {
+            const html = value === null ? "" : String(value);
+            replaceChildren(this, () => native.setInnerHtml(this[ID], html));
+            hooks.childrenChanged?.(this);
+        }
+        getHTML() { return this.innerHTML; }
+        setHTMLUnsafe(html) { this.innerHTML = html; }
+    }
+    defineHandlers(ShadowRoot.prototype, ["slotchange"]);
+
+    // `<slot>`: shows the host's children with its name in a shadow tree.
+    // See https://html.spec.whatwg.org/multipage/scripting.html#the-slot-element
+    class HTMLSlotElement extends HTMLElement {
+        get name() { return this.getAttribute("name") ?? ""; }
+        set name(value) { this.setAttribute("name", value); }
+        // With `flatten`, a slot inside another slot gives what that one
+        // shows, and a slot showing nothing its own children.
+        assignedNodes(options) {
+            const flatten = options !== null && typeof options === "object" && Boolean(options.flatten);
+            const assigned = native.assignedNodes(this[ID]).map(wrap);
+            if (!flatten) return assigned;
+            // A slot outside a shadow tree shows nothing.
+            if (!native.shadowInfo(native.rootOf(this[ID], false))) return [];
+            const flat = [];
+            for (const node of assigned.length > 0 ? assigned : this.childNodes) {
+                if (node instanceof HTMLSlotElement) flat.push(...node.assignedNodes({ flatten: true }));
+                else if (node.nodeType === 1 || node.nodeType === 3) flat.push(node);
+            }
+            return flat;
+        }
+        assignedElements(options) {
+            return this.assignedNodes(options).filter((node) => node.nodeType === 1);
+        }
+        // For `slotAssignment: "manual"`, which isn't supported: slots
+        // always go by name.
+        assign() {}
+    }
+    elementClasses.set("slot", HTMLSlotElement);
 
     class Document extends Node {
         get documentElement() { return this.firstElementChild; }
@@ -1131,10 +1234,17 @@
         dispatch(document, trusted(new Event("readystatechange")));
     };
 
-    Object.assign(globalThis, {
+    const classes = {
         EventTarget, Node, Element, HTMLElement, SVGElement, CharacterData, DocumentType, Text, Comment, Document,
-        DocumentFragment, DOMImplementation, DOMParser, DOMTokenList, DOMStringMap, DOMException, Event, CustomEvent, UIEvent, MouseEvent,
-    });
+        DocumentFragment, ShadowRoot, HTMLSlotElement, DOMImplementation, DOMParser, DOMTokenList, DOMStringMap, DOMException, Event, CustomEvent, UIEvent, MouseEvent,
+    };
+    Object.assign(globalThis, classes);
+    // `Object.prototype.toString` names their objects' classes:
+    // "[object ShadowRoot]". DOMException is an Error, and keeps its own.
+    for (const [name, constructor] of Object.entries(classes)) {
+        if (constructor === DOMException) continue;
+        Object.defineProperty(constructor.prototype, Symbol.toStringTag, { value: name, configurable: true });
+    }
     globalThis.document = wrap(native.root());
 
     // The window is an event target too: the end of most events' paths.
