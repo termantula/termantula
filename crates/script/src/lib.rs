@@ -45,8 +45,9 @@ const STACK_LIMIT: usize = 1024 * 1024;
 /// for the page having loaded, which often do a script's work.
 const TIME_LIMIT: Duration = Duration::from_secs(2);
 
-/// How long the listeners for one event from you, such as a click, may
-/// run. They run while the browser waits, so this is much shorter.
+/// How long the listeners for one event, such as a click, and the timers
+/// due at once, may run, unless [`Scripts::set_event_time_limit`] says
+/// otherwise. A dump waits for them, so this is much shorter.
 const EVENT_TIME_LIMIT: Duration = Duration::from_millis(100);
 
 /// The property a rejected promise is marked with, to know it again if a
@@ -240,6 +241,9 @@ pub struct Scripts {
     /// Whether the page's scripts are to stop for good (see
     /// [`Scripts::stopper`]), also read by the interrupt handler.
     stopped: Arc<AtomicBool>,
+    /// How long listeners and timers may run (see
+    /// [`Scripts::set_event_time_limit`]).
+    event_limit: Duration,
     /// What scripts have written to the console, oldest first.
     messages: Arc<Mutex<Vec<Message>>>,
     /// Promises rejected with nothing yet to handle them: a number each is
@@ -380,11 +384,19 @@ impl Scripts {
             _runtime: runtime,
             deadline,
             stopped,
+            event_limit: EVENT_TIME_LIMIT,
             messages,
             rejections,
             shared,
             clock,
         })
+    }
+
+    /// Lets listeners for an event, and the timers due at once, run for
+    /// `limit` before they are stopped, rather than 100 ms: for a page
+    /// that runs on a thread of its own, which nothing waits for.
+    pub fn set_event_time_limit(&mut self, limit: Duration) {
+        self.event_limit = limit;
     }
 
     /// Something another thread can stop the page's scripts with: the one
@@ -547,18 +559,20 @@ impl Scripts {
 
     /// Tells the scripts their viewport has changed to `viewport`: media
     /// query lists whose answer changed hear `change`, then the window
-    /// hears `resize`. Their listeners may run for at most 100 ms.
+    /// hears `resize`. Their listeners may run for at most 100 ms (see
+    /// [`Scripts::set_event_time_limit`]).
     pub fn resize(&mut self, viewport: style::Viewport, document: &mut Document) {
         self.set_viewport(viewport);
-        let _ = self.lend(document, Work::Resized, EVENT_TIME_LIMIT);
+        let _ = self.lend(document, Work::Resized, self.event_limit);
     }
 
     /// Fires a simple event of type `kind` (one that doesn't bubble and
     /// can't be cancelled) at `node`, such as `load` at a `<script>` that
-    /// has run. Its listeners may run for at most 100 ms.
+    /// has run. Its listeners may run for at most 100 ms (see
+    /// [`Scripts::set_event_time_limit`]).
     pub fn fire(&mut self, node: NodeId, kind: &str, document: &mut Document) {
         let work = Work::Fire(dom::index(node), kind);
-        let _ = self.lend(document, work, EVENT_TIME_LIMIT);
+        let _ = self.lend(document, work, self.event_limit);
     }
 
     /// Tells the page you clicked `node`: the `click` event. Returns
@@ -567,24 +581,26 @@ impl Scripts {
     /// errors are written to the console.
     pub fn click(&mut self, node: NodeId, document: &mut Document) -> bool {
         let work = Work::Click(dom::index(node));
-        self.lend(document, work, EVENT_TIME_LIMIT).unwrap_or(true)
+        self.lend(document, work, self.event_limit).unwrap_or(true)
     }
 
     /// Tells the page you changed form field `node`: typed in it, or chose
     /// one of its options. (Clicking a checkbox is [`Scripts::click`].)
-    /// Its `input` and `change` listeners run, for at most 100 ms.
+    /// Its `input` and `change` listeners run, for at most 100 ms (see
+    /// [`Scripts::set_event_time_limit`]).
     pub fn changed(&mut self, node: NodeId, document: &mut Document) {
         let work = Work::Changed(dom::index(node));
-        let _ = self.lend(document, work, EVENT_TIME_LIMIT);
+        let _ = self.lend(document, work, self.event_limit);
     }
 
     /// Asks to send form `form` as pressing Enter in one of its fields does
     /// when it has no submit button: its controls are checked, its
-    /// `submit` listeners run (for at most 100 ms) and may cancel it, and
+    /// `submit` listeners run (for at most 100 ms, or as
+    /// [`Scripts::set_event_time_limit`] says) and may cancel it, and
     /// then the request is among [`Scripts::take_page_requests`].
     pub fn submit(&mut self, form: NodeId, document: &mut Document) {
         let work = Work::Submit(dom::index(form));
-        let _ = self.lend(document, work, EVENT_TIME_LIMIT);
+        let _ = self.lend(document, work, self.event_limit);
     }
 
     /// Tells the scripts where their page is: `page`, its address, which
@@ -639,7 +655,7 @@ impl Scripts {
             new: &new,
             state,
         };
-        let _ = self.lend(document, work, EVENT_TIME_LIMIT);
+        let _ = self.lend(document, work, self.event_limit);
     }
 
     /// Tells the scripts how many places the tab's history has, for
@@ -673,7 +689,8 @@ impl Scripts {
     /// Hands the scripts the answer to their request `id` (see
     /// [`Scripts::take_fetches`]), or why there is none, which is written to
     /// the console. Their promises are settled, and their listeners run,
-    /// for at most 100 ms; a script that was asked for runs, for at most 2
+    /// for at most 100 ms (see [`Scripts::set_event_time_limit`]); a script
+    /// that was asked for runs, for at most 2
     /// seconds.
     pub fn fetched(
         &mut self,
@@ -694,7 +711,7 @@ impl Scripts {
         let limit = if lock(&self.shared.script_loads).remove(&id) {
             TIME_LIMIT
         } else {
-            EVENT_TIME_LIMIT
+            self.event_limit
         };
         let _ = self.lend(document, Work::Fetched { id, answer }, limit);
     }
@@ -723,10 +740,11 @@ impl Scripts {
 
     /// Runs the timers that are due, and the animation frame callbacks if
     /// a frame is due, on `document`. Their errors are written to the
-    /// console. Together they may run for 100 ms; one that runs longer is
+    /// console. Together they may run for 100 ms (see
+    /// [`Scripts::set_event_time_limit`]); one that runs longer is
     /// stopped, and its timer cleared.
     pub fn run_timers(&mut self, document: &mut Document) {
-        let _ = self.lend(document, Work::Timers, EVENT_TIME_LIMIT);
+        let _ = self.lend(document, Work::Timers, self.event_limit);
     }
 
     /// Moves the page's clock on by `time`, as if that much time had

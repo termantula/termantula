@@ -33,6 +33,12 @@ use crate::{
 /// scripts lay the page out and style it, which recurse down the tree.
 const STACK_SIZE: usize = 8 * 1024 * 1024;
 
+/// How long a page's listeners for an event, or its timers due at once,
+/// may run before they are stopped. Nothing waits for a page on its own
+/// thread, so this is long: about when browsers offer to stop a page
+/// whose scripts are slow. (A dump, which waits, allows 100 ms.)
+const EVENT_TIME_LIMIT: Duration = Duration::from_secs(10);
+
 /// How often the timers of a page in a tab you aren't looking at may run.
 /// Browsers slow such tabs down the same way, to save work.
 const THROTTLED_TIMERS: Duration = Duration::from_secs(1);
@@ -282,6 +288,7 @@ impl Spawner {
         screen: layout::ScreenColors,
         timers: Timers,
     ) -> PageHandle {
+        page.set_event_time_limit(EVENT_TIME_LIMIT);
         page.resize(view.viewport);
         page.set_images_shown(view.images_shown);
         page.set_screen_colors(screen);
@@ -851,5 +858,19 @@ mod tests {
         assert!(wait_until(|| handle.busy_for().is_some()));
         drop(handle);
         assert!(wait_until(|| spawner.running() == 0));
+    }
+
+    #[test]
+    fn timers_may_run_for_longer_than_a_dump_allows() {
+        let page = scripted(
+            "<p id=out>Waiting</p>\
+             <script>setTimeout(() => {\
+               const end = Date.now() + 300; while (Date.now() < end) {}\
+               document.getElementById('out').textContent = 'Done';\
+             }, 0)</script>",
+        );
+        let mut handle = Spawner::manual().spawn(page, view(), screen(), Timers::Running);
+        handle.call(Request::RunTimers);
+        assert_eq!(first_line(&handle.updates()).as_deref(), Some("Done"));
     }
 }

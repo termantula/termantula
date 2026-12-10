@@ -578,6 +578,15 @@ impl Page {
         self.after_scripts();
     }
 
+    /// Lets the page's listeners for an event, and its timers due at
+    /// once, run for `limit` before they are stopped, rather than 100 ms
+    /// (see [`script::Scripts::set_event_time_limit`]).
+    fn set_event_time_limit(&mut self, limit: Duration) {
+        if let Some(engine) = &mut self.scripts {
+            engine.set_event_time_limit(limit);
+        }
+    }
+
     /// Something another thread can stop the page's scripts with, for
     /// good (see [`script::Scripts::stopper`]); `None` if they don't run.
     fn stopper(&self) -> Option<script::Stopper> {
