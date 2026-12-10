@@ -783,36 +783,52 @@ impl Page {
     /// whether that changes anything (it doesn't if this was known).
     pub fn image_loaded(&mut self, url: &Url, width: u32, height: u32) -> bool {
         let size = (width as f32, height as f32);
-        let mut changed = false;
-        for src in self.image_srcs(url) {
+        let mut newly = Vec::new();
+        for (src, elements) in self.images_at(url) {
             self.images.failed.remove(&src);
-            changed |= self.images.sizes.insert(src, size) != Some(size);
+            if self.images.sizes.insert(src, size) != Some(size) {
+                newly.extend(elements);
+            }
         }
-        if changed {
-            self.tell_images();
-        }
-        changed
+        self.images_settled(&newly, "load")
     }
 
     /// Notes that the image at `url` could not be loaded: it is shown as
     /// its `alt` text. Returns whether that changes anything.
     pub fn image_failed(&mut self, url: &Url) -> bool {
-        let mut changed = false;
-        for src in self.image_srcs(url) {
-            changed |= self.images.failed.insert(src);
+        let mut newly = Vec::new();
+        for (src, elements) in self.images_at(url) {
+            if self.images.failed.insert(src) {
+                newly.extend(elements);
+            }
         }
-        if changed {
-            self.tell_images();
+        self.images_settled(&newly, "error")
+    }
+
+    /// Tells the scripts that the images of `elements` have loaded (`kind`
+    /// is `load`) or failed to (`error`), with that event at each. Returns
+    /// whether the page changed: if there were any, it is drawn with them.
+    /// See https://html.spec.whatwg.org/multipage/images.html#updating-the-image-data
+    fn images_settled(&mut self, elements: &[NodeId], kind: &str) -> bool {
+        if elements.is_empty() {
+            return false;
         }
-        changed
+        self.tell_images();
+        if let Some(engine) = &mut self.scripts {
+            for &element in elements {
+                engine.fire(element, kind, &mut self.document);
+            }
+            self.after_scripts();
+        }
+        true
     }
 
     /// The `src` attributes, as written, of the page's images whose address
-    /// is `url`.
-    fn image_srcs(&self, url: &Url) -> Vec<String> {
+    /// is `url`, each with the `<img>` elements that have it.
+    fn images_at(&self, url: &Url) -> Vec<(String, Vec<NodeId>)> {
         let base = paint::document_base_url(&self.document, &self.address);
         let document = &self.document;
-        let mut srcs: Vec<String> = Vec::new();
+        let mut found: Vec<(String, Vec<NodeId>)> = Vec::new();
         let mut stack = vec![document.root()];
         while let Some(id) = stack.pop() {
             let node = document.node(id);
@@ -820,13 +836,15 @@ impl Page {
                 && element.name() == "img"
                 && let Some(src) = element.attribute("src").map(str::trim)
                 && base.join(src).as_ref() == Ok(url)
-                && !srcs.iter().any(|known| known == src)
             {
-                srcs.push(src.to_string());
+                match found.iter_mut().find(|(known, _)| known == src) {
+                    Some((_, elements)) => elements.push(id),
+                    None => found.push((src.to_string(), vec![id])),
+                }
             }
             stack.extend(node.children().iter().rev());
         }
-        srcs
+        found
     }
 
     /// The page's title: the text of its first `<title>` element, with
@@ -1328,6 +1346,39 @@ mod tests {
             scripting: true,
             ..Viewport::default()
         }
+    }
+
+    /// Images tell scripts when they have loaded: `complete`, the natural
+    /// size, and `load` or `error`, as a page waits for to take away a
+    /// placeholder.
+    #[test]
+    fn scripts_hear_when_images_load() {
+        let mut page = Page::new(
+            "<p id=p></p><img id=a src=a.png><img id=b src=b.png><img id=none>\
+             <script>\
+               const p = document.getElementById('p');\
+               const [a, b, none] = ['a', 'b', 'none'].map((id) => document.getElementById(id));\
+               const look = () => [a.complete, a.naturalWidth, a.naturalHeight, b.complete].join(' ');\
+               p.textContent = look() + ' ' + none.complete;\
+               a.addEventListener('load', () => p.textContent += ' / load ' + look());\
+               b.onerror = () => p.textContent += ' / error ' + look();\
+             </script>",
+            url("https://example.com/"),
+            scripted(),
+            None,
+            |_| Err("no stylesheets".to_string()),
+        );
+        page.set_images_shown(true);
+        assert_eq!(lines(&page, 80)[0], "false 0 0 false true");
+        assert!(page.image_loaded(&url("https://example.com/a.png"), 80, 32));
+        assert!(page.image_failed(&url("https://example.com/b.png")));
+        assert_eq!(
+            lines(&page, 80)[0],
+            "false 0 0 false true / load true 80 32 false / error true 80 32 true"
+        );
+        // Told again: the events don't fire again.
+        assert!(!page.image_loaded(&url("https://example.com/a.png"), 80, 32));
+        assert!(lines(&page, 80)[0].ends_with("/ error true 80 32 true"));
     }
 
     /// Scripts see the page styled as it is drawn: with its `<style>`

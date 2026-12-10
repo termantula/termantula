@@ -299,6 +299,12 @@ impl Element {
         self.qual_name.ns == html5ever::ns!(html)
     }
 
+    /// Whether the element is in the SVG namespace, as `<svg>` and the
+    /// elements inside it are.
+    pub fn is_svg(&self) -> bool {
+        self.qual_name.ns == html5ever::ns!(svg)
+    }
+
     /// All of the element's attributes, in source order.
     pub fn attributes(&self) -> &[Attribute] {
         &self.attributes

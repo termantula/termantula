@@ -101,3 +101,31 @@ fn the_window_has_a_name_scripts_can_set() {
     );
     assert_eq!(console(&mut scripts), ["\"\" function", "\"42\"", "\"42\""]);
 }
+
+#[test]
+fn the_window_is_its_own_top_and_parent() {
+    let mut document = Document::parse_with_scripting("<p>", true);
+    let mut scripts = Scripts::new().expect("engine");
+    let _ = scripts.run(
+        "console.log(top === window, parent === window, frames === window, frameElement);
+         parent = 5;
+         console.log(parent, top === window);",
+        "test.js",
+        &mut document,
+    );
+    assert_eq!(console(&mut scripts), ["true true true null", "5 true"]);
+}
+
+#[test]
+fn the_screen_is_the_size_of_the_viewport() {
+    let mut document = Document::parse_with_scripting("<p>", true);
+    let mut scripts = Scripts::new().expect("engine");
+    scripts.set_viewport(viewport(800.0, 600.0));
+    let _ = scripts.run(
+        "console.log(screen.width, screen.height, screen.availWidth, screen.colorDepth);
+         console.log(screen instanceof Screen, screen === window.screen);",
+        "test.js",
+        &mut document,
+    );
+    assert_eq!(console(&mut scripts), ["800 600 800 24", "true true"]);
+}

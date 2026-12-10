@@ -73,3 +73,61 @@ fn other_attributes_have_properties_too() {
     );
     assert_eq!(console, ["refresh 5 en", "Tip rtl let x = 1;", "New"]);
 }
+
+#[test]
+fn dataset_holds_the_data_attributes_in_camel_case() {
+    let (console, document) = run(
+        "<!DOCTYPE html><html data-dpl-id=7><p id=p data-x=1 data-long-name=2 title=t>",
+        "const p = document.getElementById('p');
+         console.log(document.documentElement.dataset.dplId, p.dataset.x, p.dataset.longName);
+         console.log(JSON.stringify(Object.keys(p.dataset)), 'x' in p.dataset, 'title' in p.dataset);
+         p.dataset.newOne = 3;
+         delete p.dataset.x;
+         console.log(p.getAttribute('data-new-one'), p.hasAttribute('data-x'), p.dataset.x);
+         try { p.dataset['bad-name'] = 1; } catch (error) { console.log(error.name); }
+         console.log(p.dataset === p.dataset, String(p.dataset));",
+    );
+    assert_eq!(
+        console,
+        [
+            "7 1 2",
+            "[\"x\",\"longName\"] true false",
+            "3 false undefined",
+            "SyntaxError",
+            "true [object Object]",
+        ]
+    );
+    let html = document.dump();
+    assert!(html.contains("data-new-one=\"3\""), "{html}");
+}
+
+#[test]
+fn svg_elements_and_the_doctype_have_their_own_classes() {
+    let (console, _) = run(
+        "<!DOCTYPE html><p id=p><svg id=s data-a=1><circle /></svg>",
+        "const svg = document.getElementById('s');
+         console.log(svg instanceof SVGElement, svg instanceof HTMLElement, svg instanceof Element);
+         console.log(svg.firstChild instanceof SVGElement, svg.dataset.a, typeof svg.onclick);
+         const p = document.getElementById('p');
+         console.log(p instanceof SVGElement, p instanceof HTMLElement);
+         const doctype = document.doctype;
+         console.log(doctype instanceof DocumentType, doctype.name, doctype.nodeName, doctype.nodeType);
+         console.log(typeof DocumentType.prototype.remove, document.firstChild === doctype);",
+    );
+    assert_eq!(
+        console,
+        [
+            "true false true",
+            "true 1 object",
+            "false true",
+            "true html html 10",
+            "function true",
+        ]
+    );
+}
+
+#[test]
+fn a_page_without_a_doctype_has_none() {
+    let (console, _) = run("<p>", "console.log(document.doctype);");
+    assert_eq!(console, ["null"]);
+}

@@ -194,8 +194,11 @@ pub(crate) fn install<'js>(ctx: &Ctx<'js>, shared: &Arc<Shared>) -> rquickjs::Re
         "name",
         Function::new(ctx.clone(), move |id: u32| -> Option<String> {
             let document = lock(&s.document);
-            let element = document.node(node(&document, id)?).as_element()?;
-            Some(element.name().to_string())
+            match document.node(node(&document, id)?).data() {
+                NodeData::Element(element) => Some(element.name().to_string()),
+                NodeData::Doctype { name } => Some(name.to_string()),
+                _ => None,
+            }
         })?,
     )?;
 
@@ -215,6 +218,17 @@ pub(crate) fn install<'js>(ctx: &Ctx<'js>, shared: &Arc<Shared>) -> rquickjs::Re
             node(&document, id)
                 .and_then(|id| document.node(id).as_element())
                 .is_some_and(|element| element.is_html())
+        })?,
+    )?;
+
+    let s = reader(shared);
+    functions.set(
+        "isSvg",
+        Function::new(ctx.clone(), move |id: u32| -> bool {
+            let document = lock(&s.document);
+            node(&document, id)
+                .and_then(|id| document.node(id).as_element())
+                .is_some_and(|element| element.is_svg())
         })?,
     )?;
 

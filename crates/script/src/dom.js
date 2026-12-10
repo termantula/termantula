@@ -49,7 +49,8 @@
         }
     };
     // The classes of particular HTML elements, by tag name, such as
-    // HTMLInputElement for "input" (see forms.js). Others are HTMLElement.
+    // HTMLInputElement for "input" (see forms.js). Others are HTMLElement,
+    // except SVGElement for those in SVG.
     const elementClasses = new Map();
 
     class DOMException extends Error {
@@ -70,10 +71,13 @@
         if (node) return node;
         const type = native.nodeType(id);
         const prototype = type === 1
-            ? (native.isHtml(id) && elementClasses.get(native.name(id)) || HTMLElement).prototype
+            ? (native.isHtml(id) ? elementClasses.get(native.name(id)) ?? HTMLElement
+                : native.isSvg(id) ? SVGElement
+                : HTMLElement).prototype
             : type === 3 ? Text.prototype
             : type === 8 ? Comment.prototype
             : type === 9 ? Document.prototype
+            : type === 10 ? DocumentType.prototype
             : type === 11 ? DocumentFragment.prototype
             : Node.prototype;
         node = Object.create(prototype);
@@ -543,6 +547,7 @@
                 case 3: return "#text";
                 case 8: return "#comment";
                 case 9: return "#document";
+                case 10: return this.name;
                 case 11: return "#document-fragment";
                 default: return "";
             }
@@ -869,10 +874,95 @@
     }
     defineHandlers(HTMLElement.prototype);
 
+    // Elements in SVG (`<svg>` and those inside it).
+    // See https://svgwg.org/svg2-draft/types.html#InterfaceSVGElement
+    class SVGElement extends Element {
+        focus() {}
+        blur() {}
+    }
+    defineHandlers(SVGElement.prototype);
+
+    for (const prototype of [HTMLElement.prototype, SVGElement.prototype]) {
+        Object.defineProperty(prototype, "dataset", {
+            configurable: true,
+            enumerable: true,
+            get() {
+                let map = datasets.get(this);
+                if (!map) {
+                    map = new Proxy(new DOMStringMap(), datasetHandler(this));
+                    datasets.set(this, map);
+                }
+                return map;
+            },
+        });
+    }
+
+    // `element.dataset`: its `data-*` attributes, by their names after
+    // `data-` in camel case: `data-dpl-id` is `dataset.dplId`.
+    // See https://html.spec.whatwg.org/multipage/dom.html#dom-dataset
+    class DOMStringMap {}
+    const datasets = new WeakMap();
+    // `dplId` → `data-dpl-id`, or null if it isn't a name `dataset` has
+    // (it has a `-` before a lower-case letter).
+    const dataAttribute = (key) => {
+        if (typeof key !== "string" || /-[a-z]/.test(key)) return null;
+        return "data-" + key.replace(/[A-Z]/g, (letter) => "-" + letter.toLowerCase());
+    };
+    // `data-dpl-id` → `dplId`, or null if it isn't a `data-` attribute.
+    const dataKey = (name) => {
+        if (!name.startsWith("data-")) return null;
+        const rest = name.slice(5);
+        if (/[A-Z]/.test(rest)) return null;
+        return rest.replace(/-([a-z])/g, (_, letter) => letter.toUpperCase());
+    };
+    const datasetHandler = (element) => ({
+        get(target, key, receiver) {
+            const name = dataAttribute(key);
+            if (name !== null && element.hasAttribute(name)) return element.getAttribute(name);
+            return Reflect.get(target, key, receiver);
+        },
+        set(target, key, value) {
+            if (typeof key !== "string") return Reflect.set(target, key, value);
+            const name = dataAttribute(key);
+            if (name === null) {
+                throw new DOMException(`'${key}' can't be a data attribute's name.`, "SyntaxError");
+            }
+            element.setAttribute(name, String(value));
+            return true;
+        },
+        has(target, key) {
+            const name = dataAttribute(key);
+            return (name !== null && element.hasAttribute(name)) || Reflect.has(target, key);
+        },
+        deleteProperty(target, key) {
+            const name = dataAttribute(key);
+            if (name !== null) element.removeAttribute(name);
+            return true;
+        },
+        ownKeys() {
+            return element.getAttributeNames().map(dataKey).filter((key) => key !== null);
+        },
+        getOwnPropertyDescriptor(target, key) {
+            const name = dataAttribute(key);
+            if (name === null || !element.hasAttribute(name)) return undefined;
+            return {
+                value: element.getAttribute(name), writable: true, enumerable: true, configurable: true,
+            };
+        },
+        defineProperty() { return false; },
+    });
+
     class CharacterData extends Node {
         get data() { return this.textContent; }
         set data(value) { this.textContent = value; }
         get length() { return this.data.length; }
+    }
+    // `<!DOCTYPE html>`. The parser keeps only its name.
+    // See https://dom.spec.whatwg.org/#interface-documenttype
+    class DocumentType extends Node {
+        get name() { return native.name(this[ID]) ?? ""; }
+        get publicId() { return ""; }
+        get systemId() { return ""; }
     }
     class Text extends CharacterData {}
     class Comment extends CharacterData {}
@@ -896,6 +986,7 @@
 
     class Document extends Node {
         get documentElement() { return this.firstElementChild; }
+        get doctype() { return [...this.childNodes].find((node) => node.nodeType === 10) ?? null; }
         get head() {
             return this.documentElement?.children.find((node) => node.localName === "head") ?? null;
         }
@@ -969,8 +1060,8 @@
     };
 
     Object.assign(globalThis, {
-        EventTarget, Node, Element, HTMLElement, CharacterData, Text, Comment, Document,
-        DocumentFragment, DOMImplementation, DOMTokenList, DOMException, Event, CustomEvent, UIEvent, MouseEvent,
+        EventTarget, Node, Element, HTMLElement, SVGElement, CharacterData, DocumentType, Text, Comment, Document,
+        DocumentFragment, DOMImplementation, DOMTokenList, DOMStringMap, DOMException, Event, CustomEvent, UIEvent, MouseEvent,
     });
     globalThis.document = wrap(native.root());
 

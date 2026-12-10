@@ -246,7 +246,23 @@
     };
 
     // See https://html.spec.whatwg.org/multipage/embedded-content.html#htmlimageelement
-    class HTMLImageElement extends HTMLElement {}
+    // `complete` and the natural size come from the browser, which fetches
+    // the image while it is shown; when it has, `load` (or `error`) fires
+    // at the element.
+    // See https://html.spec.whatwg.org/multipage/embedded-content.html#dom-img-complete
+    class HTMLImageElement extends HTMLElement {
+        get complete() {
+            const src = this.getAttribute("src");
+            if (this.hasAttribute("srcset")) {
+                if (src === null || src.trim() === "") return false;
+            } else if (src === null || src.trim() === "") {
+                return true;
+            }
+            return Boolean(native.imageOf(idOf(this)));
+        }
+        get naturalWidth() { return Math.round(native.imageOf(idOf(this))?.[0] ?? 0); }
+        get naturalHeight() { return Math.round(native.imageOf(idOf(this))?.[1] ?? 0); }
+    }
     reflectUrl(HTMLImageElement.prototype, ["src"]);
     reflect(HTMLImageElement.prototype, [
         "alt", "srcset", "sizes", "useMap", "referrerPolicy", "decoding", "loading",

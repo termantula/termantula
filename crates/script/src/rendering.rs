@@ -270,6 +270,29 @@ pub(crate) fn install<'js>(
         })?,
     )?;
 
+    // The natural width and height of the image of `id`, an `<img>`, once
+    // it has loaded; 0 and 0 if it couldn't be. `None` while it hasn't
+    // (or images aren't shown, so it isn't fetched).
+    let s = Arc::clone(shared);
+    functions.set(
+        "imageOf",
+        Function::new(ctx.clone(), move |id: u32| -> Option<Vec<f64>> {
+            let src = {
+                let document = lock(&s.document);
+                let element = node(&document, id)?;
+                let src = document.node(element).as_element()?.attribute("src")?;
+                src.trim().to_string()
+            };
+            let rendering = lock(&s.rendering);
+            let images = &rendering.images;
+            if images.failed.contains(&src) {
+                return Some(vec![0.0, 0.0]);
+            }
+            let &(width, height) = images.sizes.get(&src)?;
+            Some(vec![f64::from(width), f64::from(height)])
+        })?,
+    )?;
+
     // The size of the whole page laid out: its width and height.
     let s = Arc::clone(shared);
     functions.set(

@@ -1,7 +1,7 @@
-// The viewport as scripts see it: its size (`innerWidth`, `innerHeight`),
-// media queries (`matchMedia`), and `resize` when it changes; and the
-// window's `name`. Media queries are answered by the browser, as for
-// stylesheets (`native.matchesMedia`).
+// The viewport as scripts see it: its size (`innerWidth`, `innerHeight`,
+// `screen`), media queries (`matchMedia`), and `resize` when it changes;
+// and the window's `name`, `top` and `parent`. Media queries are answered
+// by the browser, as for stylesheets (`native.matchesMedia`).
 // See https://drafts.csswg.org/cssom-view/#the-mediaquerylist-interface
 //
 // This is a function: the browser calls it with what the DOM script gave
@@ -82,6 +82,48 @@
         });
     }
 
+    // The window is a page's own, never in a frame: its `top` and `parent`
+    // are itself. A page may set `parent` and `frames` to something else,
+    // as in browsers.
+    // See https://html.spec.whatwg.org/multipage/nav-history-apis.html#dom-top
+    Object.defineProperty(globalThis, "top", {
+        enumerable: true,
+        get: () => globalThis,
+    });
+    for (const name of ["parent", "frames"]) {
+        Object.defineProperty(globalThis, name, {
+            configurable: true,
+            enumerable: true,
+            get: () => globalThis,
+            set: (value) => {
+                Object.defineProperty(globalThis, name, {
+                    value, writable: true, configurable: true, enumerable: true,
+                });
+            },
+        });
+    }
+    globalThis.frameElement = null;
+
+    // `screen`: here, the screen is the size of the viewport, in colour.
+    // See https://drafts.csswg.org/cssom-view/#the-screen-interface
+    class Screen {
+        constructor() { if (!making) throw new TypeError("Illegal constructor"); }
+        get width() { return native.viewportSize()[0]; }
+        get height() { return native.viewportSize()[1]; }
+        get availWidth() { return this.width; }
+        get availHeight() { return this.height; }
+        get colorDepth() { return 24; }
+        get pixelDepth() { return 24; }
+    }
+    making = true;
+    const screen = new Screen();
+    making = false;
+    Object.defineProperty(globalThis, "screen", {
+        configurable: true,
+        enumerable: true,
+        get: () => screen,
+    });
+
     // `window.name`: a name the page can give the window, "" to start
     // with. Whatever it is set to becomes a string. (Browsers keep it
     // across the pages of a site in the same tab; here each page starts
@@ -107,5 +149,5 @@
         dispatch(globalThis, trusted(new Event("resize")));
     };
 
-    Object.assign(globalThis, { matchMedia, MediaQueryList, MediaQueryListEvent });
+    Object.assign(globalThis, { matchMedia, MediaQueryList, MediaQueryListEvent, Screen });
 })
