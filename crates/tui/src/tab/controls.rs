@@ -1,8 +1,8 @@
 //! Using form controls: what Enter does when one is selected.
 
-use engine::{ButtonKind, Control, NodeId, Reply, Submission, SubmitError};
+use engine::{ButtonKind, Control, NodeId, Submission, SubmitError};
 
-use super::{LoadKind, Request};
+use super::{After, LoadKind, Request};
 
 use super::{Outcome, Tab};
 
@@ -98,16 +98,13 @@ impl Tab {
             Control::Button(ButtonKind::Reset | ButtonKind::Submit) if self.scripting() => {
                 Outcome::Done
             }
-            Control::Button(ButtonKind::Reset) => {
-                if let Some(form) = info.form {
-                    self.call(engine::Request::ResetForm(form));
-                }
-                Outcome::Done
-            }
-            Control::Button(ButtonKind::Submit) => match self.call(engine::Request::Submit(node)) {
-                Some(Reply::Submission(Some(result))) => self.send(result),
-                _ => Outcome::Message("This button is not in a form".to_string()),
+            Control::Button(ButtonKind::Reset) => match info.form {
+                Some(form) => self.send_then(engine::Request::ResetForm(form), After::Nothing),
+                None => Outcome::Done,
             },
+            Control::Button(ButtonKind::Submit) => {
+                self.send_then(engine::Request::Submit(node), After::SubmitButton)
+            }
             // What it does is up to the page's scripts, which have had
             // its click.
             Control::Button(ButtonKind::Plain) if self.scripting() => Outcome::Done,
@@ -123,16 +120,9 @@ impl Tab {
     /// Then, in a form with no other text field (a search box), sends the
     /// form, as Enter does in other browsers.
     pub(crate) fn set_value(&mut self, node: NodeId, value: &str) -> Outcome {
-        self.call(engine::Request::SetValue(node, value.to_string()));
-        // Its `change` listeners may have sent the form already.
-        if let Some(outcome) = self.take_navigation() {
-            return outcome;
-        }
-        match self.call(engine::Request::SubmitFromField(node)) {
-            Some(Reply::Submission(Some(result))) => self.send(result),
-            // Its listeners may have sent the page somewhere else.
-            _ => self.take_navigation().unwrap_or(Outcome::Done),
-        }
+        self.content
+            .send(engine::Request::SetValue(node, value.to_string()));
+        self.send_then(engine::Request::SubmitFromField(node), After::SubmitField)
     }
 
     /// Loads the page a form sends to, or says why it can't be sent. A
@@ -163,8 +153,10 @@ impl Tab {
     /// Chooses `option` in `<select>` `select`. Its `change` listeners may
     /// send its form, as many do.
     pub(crate) fn choose_option(&mut self, select: NodeId, option: NodeId) -> Outcome {
-        self.call(engine::Request::ChooseOption { select, option });
-        self.take_navigation().unwrap_or(Outcome::Done)
+        self.send_then(
+            engine::Request::ChooseOption { select, option },
+            After::Navigation,
+        )
     }
 
     /// What the status bar says about the selected control.

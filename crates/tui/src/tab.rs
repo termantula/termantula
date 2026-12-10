@@ -102,6 +102,60 @@ pub(crate) enum LoadKind {
     Replace,
 }
 
+/// What a tab does once its page has answered a request: the rest of
+/// what you asked for, which waits for the page's scripts.
+#[derive(Debug)]
+enum After {
+    /// Nothing more.
+    Nothing,
+    /// Go where the page's scripts asked to, if they did.
+    Navigation,
+    /// After a click: unless the page's scripts cancelled it, or sent the
+    /// page somewhere, do what it does.
+    Clicked(Then),
+    /// Send the form a submit button sends (its [`Reply::Submission`]).
+    SubmitButton,
+    /// Send the form Enter in a text field sends, if it sends one, unless
+    /// its listeners already sent the page somewhere.
+    SubmitField,
+    /// The page was painted for a new size: keep roughly the same part of
+    /// it on screen.
+    Resized {
+        /// How many rows it had before.
+        old_rows: usize,
+        /// Whether it was scrolled to the bottom.
+        was_at_bottom: bool,
+    },
+    /// The page was laid out with images that arrived: keep what is on
+    /// screen there, even if images above it changed size.
+    Images {
+        /// The images.
+        changed: Vec<Url>,
+        /// The row of the first of them, before.
+        before: Option<usize>,
+        /// How many rows the page had, and how it was scrolled, before.
+        old_rows: usize,
+        old_scroll: usize,
+    },
+    /// The page came back from the history, painted again: scroll back to
+    /// where it was.
+    Place {
+        scroll: usize,
+        selected: Option<usize>,
+    },
+    /// Wait for the images the page shows (its [`Reply::ImageSources`]).
+    ImageSources,
+}
+
+/// What a click on a link or a form control goes on to do.
+#[derive(Debug)]
+enum Then {
+    /// Follow the link to this address.
+    Link(Url),
+    /// Use the control (see [`Tab::use_control`]).
+    Control(NodeId),
+}
+
 /// One page on screen and its history.
 pub(crate) struct Tab {
     /// Names the tab for as long as it is open, unlike its place in the tab
@@ -122,6 +176,12 @@ pub(crate) struct Tab {
     /// The requests the page's scripts have made, until the browser takes
     /// them to send.
     fetches: Vec<FetchRequest>,
+    /// The requests sent to the page that it hasn't answered yet, by
+    /// number, each with what to do once it has.
+    waiting: Vec<(u64, After)>,
+    /// What the tab asks for now that the page has answered, for the
+    /// browser to act on (see [`Tab::poll`]).
+    later: Vec<Outcome>,
     /// Whether the page was last told it is on screen (see
     /// [`Tab::set_shown`]): `None` if it hasn't been told yet.
     shown: Option<bool>,
@@ -218,6 +278,8 @@ impl Tab {
             controls: HashMap::new(),
             navigation: None,
             fetches: Vec::new(),
+            waiting: Vec::new(),
+            later: Vec::new(),
             shown: None,
             scroll: 0,
             selected: None,
@@ -231,7 +293,7 @@ impl Tab {
             image_places: Vec::new(),
             navigation_waiting: false,
         };
-        tab.apply_updates();
+        tab.apply_updates(None);
         tab.history_changed();
         tab.wait_for_images();
         let outcome = tab.jump_to_fragment();
@@ -256,17 +318,33 @@ impl Tab {
     }
 
     /// Asks the page to do `request`, waits for its answer, and shows what
-    /// changed. `None` if the page can't answer.
+    /// changed. `None` if the page can't answer. Only for pages whose
+    /// timers run only when asked: others are never waited for.
     fn call(&mut self, request: engine::Request) -> Option<Reply> {
         let reply = self.content.call(request);
-        self.apply_updates();
+        self.apply_updates(None);
         reply
     }
 
+    /// Asks the page to do `request`, and to do `after` once it has
+    /// answered. If it has already (as it always has when its timers run
+    /// only when asked), what that asks for is returned; otherwise
+    /// [`Outcome::Done`], and what it asks for comes later, from
+    /// [`Tab::poll`].
+    fn send_then(&mut self, request: engine::Request, after: After) -> Outcome {
+        let number = self.content.send(request);
+        self.waiting.push((number, after));
+        self.apply_updates(Some(number)).unwrap_or(Outcome::Done)
+    }
+
     /// Shows what the page has told since the last time: draws its new
-    /// frame, adds the places its scripts made to the history, and keeps
-    /// where they asked to go and the requests they made.
-    pub(crate) fn apply_updates(&mut self) {
+    /// frame, adds the places its scripts made to the history, keeps
+    /// where they asked to go and the requests they made, and goes on
+    /// with what waited for its answers. What the answer to request
+    /// `number` asks for is returned; what others ask for is kept for
+    /// [`Tab::poll`].
+    fn apply_updates(&mut self, number: Option<u64>) -> Option<Outcome> {
+        let mut answer = None;
         for update in self.content.updates() {
             if let Some(frame) = update.frame {
                 self.show_frame(*frame);
@@ -276,7 +354,111 @@ impl Tab {
                 self.navigation = update.navigation;
             }
             self.fetches.extend(update.fetches);
+            let Some((answered, reply)) = update.reply else {
+                continue;
+            };
+            let Some(index) = self.waiting.iter().position(|(n, _)| *n == answered) else {
+                continue;
+            };
+            let (_, after) = self.waiting.remove(index);
+            let outcome = self.go_on(after, reply);
+            if Some(answered) == number {
+                answer = outcome;
+            } else {
+                // `Done` asks for nothing.
+                self.later
+                    .extend(outcome.filter(|outcome| *outcome != Outcome::Done));
+            }
         }
+        answer
+    }
+
+    /// Does `after`, now that the page has answered with `reply`, and
+    /// returns what it asks for, if anything.
+    fn go_on(&mut self, after: After, reply: Reply) -> Option<Outcome> {
+        match after {
+            After::Nothing => None,
+            After::Navigation => self.take_navigation(),
+            After::Clicked(then) => {
+                // Its listeners may have sent a form instead.
+                if let Some(outcome) = self.take_navigation() {
+                    return Some(outcome);
+                }
+                if !matches!(reply, Reply::Clicked(true)) {
+                    return None;
+                }
+                Some(match then {
+                    Then::Link(target) => self.follow(target),
+                    Then::Control(node) => self.use_control(node),
+                })
+            }
+            After::SubmitButton => Some(match reply {
+                Reply::Submission(Some(result)) => self.send(result),
+                _ => Outcome::Message("This button is not in a form".to_string()),
+            }),
+            After::SubmitField => {
+                // Its `change` listeners may have sent the form already,
+                // or the page somewhere else.
+                if let Some(outcome) = self.take_navigation() {
+                    return Some(outcome);
+                }
+                match reply {
+                    Reply::Submission(Some(result)) => Some(self.send(result)),
+                    _ => None,
+                }
+            }
+            After::Resized {
+                old_rows,
+                was_at_bottom,
+            } => {
+                self.scroll = if was_at_bottom {
+                    self.max_scroll()
+                } else {
+                    (self.scroll * self.rows / old_rows.max(1)).min(self.max_scroll())
+                };
+                None
+            }
+            After::Images {
+                changed,
+                before,
+                old_rows,
+                old_scroll,
+            } => {
+                let first = before
+                    .into_iter()
+                    .chain(first_row(&self.image_places, &changed))
+                    .min();
+                if first.is_some_and(|row| row < old_scroll) {
+                    // It changed above the screen: move with what is on
+                    // screen.
+                    let moved = (self.scroll + self.rows).saturating_sub(old_rows);
+                    self.scroll = moved.min(self.max_scroll());
+                }
+                None
+            }
+            After::Place { scroll, selected } => {
+                self.scroll = scroll.min(self.max_scroll());
+                self.selected = selected.filter(|&link| link < self.page.links.len());
+                None
+            }
+            After::ImageSources => {
+                if let Reply::ImageSources(sources) = reply {
+                    self.waiting_images = sources;
+                }
+                None
+            }
+        }
+    }
+
+    /// Shows what the page has told since the last time (see
+    /// [`Tab::apply_updates`]), and returns what the tab now asks for:
+    /// the rest of what you asked for, which waited for the page, and
+    /// where its scripts asked to go.
+    pub(crate) fn poll(&mut self) -> Vec<Outcome> {
+        self.apply_updates(None);
+        let mut outcomes = std::mem::take(&mut self.later);
+        outcomes.extend(self.take_navigation());
+        outcomes
     }
 
     /// Tells the page whether it is on screen, so it runs its timers as
@@ -297,8 +479,10 @@ impl Tab {
     fn swap_content(&mut self, content: PageHandle) -> PageHandle {
         let mut old = std::mem::replace(&mut self.content, content);
         old.set_timers(Timers::Paused);
-        // The new page hasn't been told yet whether it is on screen.
+        // The new page hasn't been told yet whether it is on screen, and
+        // what waited for the old one's answers is dropped.
         self.shown = None;
+        self.waiting.clear();
         self.navigation = None;
         self.navigation_waiting = false;
         old
@@ -336,7 +520,7 @@ impl Tab {
         self.selected = None;
         // A search belongs to the page it was made on.
         self.search = None;
-        self.apply_updates();
+        self.apply_updates(None);
         self.wait_for_images();
         self.jump_to_fragment()
     }
@@ -353,7 +537,7 @@ impl Tab {
         self.scroll = 0;
         self.selected = None;
         self.search = None;
-        self.apply_updates();
+        self.apply_updates(None);
         self.wait_for_images();
         self.jump_to_fragment()
     }
@@ -369,12 +553,17 @@ impl Tab {
         self.search = None;
         self.selected = None;
         // The terminal may have been resized since, and images shown: it
-        // is painted again for how the tab is now.
-        self.call(engine::Request::View(self.view()));
+        // is painted again for how the tab is now, then scrolled back to
+        // where it was.
+        self.send_then(
+            engine::Request::View(self.view()),
+            After::Place {
+                scroll: place.scroll,
+                selected: place.selected,
+            },
+        );
         // It was in the history: some of its images may have loaded since.
         self.wait_for_images();
-        self.scroll = place.scroll.min(self.max_scroll());
-        self.selected = place.selected.filter(|&link| link < self.page.links.len());
         Outcome::Done
     }
 
@@ -504,20 +693,22 @@ impl Tab {
     /// Repaints the page for a new size, keeping roughly the same part of it
     /// on screen.
     pub(crate) fn resize(&mut self, width: u16, height: usize, viewport: engine::Viewport) {
-        let old_rows = self.rows.max(1);
         let was_at_bottom = self.scroll > 0 && self.scroll >= self.max_scroll();
         let changed = (width, height, viewport) != (self.width, self.height, self.viewport);
         self.width = width;
         self.height = height;
         self.viewport = viewport;
-        if changed {
-            self.call(engine::Request::View(self.view()));
+        if !changed {
+            return;
         }
-        self.scroll = if was_at_bottom {
-            self.max_scroll()
-        } else {
-            (self.scroll * self.rows / old_rows).min(self.max_scroll())
+        // Until the page is painted at the new width, the old frame is
+        // shown, scrolled as it was.
+        self.scroll = self.scroll.min(self.max_scroll());
+        let after = After::Resized {
+            old_rows: self.rows,
+            was_at_bottom,
         };
+        self.send_then(engine::Request::View(self.view()), after);
     }
 
     /// Draws the page's visible lines in `area`, with colours adjusted for
@@ -557,13 +748,10 @@ impl Tab {
     /// Notes that the page's images are all still to come (if they are
     /// shown), when the page changes.
     fn wait_for_images(&mut self) {
-        self.waiting_images = match self.images_shown {
-            true => match self.call(engine::Request::ImageSources) {
-                Some(Reply::ImageSources(sources)) => sources,
-                _ => Vec::new(),
-            },
-            false => Vec::new(),
-        };
+        self.waiting_images = Vec::new();
+        if self.images_shown {
+            self.send_then(engine::Request::ImageSources, After::ImageSources);
+        }
     }
 
     /// Lays the page out again with the images that have loaded (or failed
@@ -587,27 +775,15 @@ impl Tab {
             return;
         }
         let changed: Vec<Url> = arrived.iter().map(|(url, _)| url.clone()).collect();
-        let first_row = |places: &[(Key, usize, usize)]| {
-            places
-                .iter()
-                .filter(|(key, _, _)| changed.contains(&key.url))
-                .map(|(_, row, _)| *row)
-                .min()
-        };
         // The rows above the first changed image are the same before and
         // after; it is in the new page if it loaded, the old if it failed.
-        let before = first_row(&self.image_places);
-        let (old_rows, old_scroll) = (self.rows, self.scroll);
-        self.call(engine::Request::Images(arrived));
-        let first = before
-            .into_iter()
-            .chain(first_row(&self.image_places))
-            .min();
-        if first.is_some_and(|row| row < old_scroll) {
-            // It changed above the screen: move with what is on screen.
-            let moved = (old_scroll + self.rows).saturating_sub(old_rows);
-            self.scroll = moved.min(self.max_scroll());
-        }
+        let after = After::Images {
+            before: first_row(&self.image_places, &changed),
+            changed,
+            old_rows: self.rows,
+            old_scroll: self.scroll,
+        };
+        self.send_then(engine::Request::Images(arrived), after);
     }
 
     /// What to show in the status bar: the selected link's address, or
@@ -860,31 +1036,38 @@ impl Tab {
     }
 
     /// Enter: follows the selected link, or uses the selected form control.
+    /// The page's scripts hear the click first, and may cancel it, so
+    /// what it does may come later (see [`Tab::poll`]).
     pub(crate) fn follow_selected(&mut self) -> Outcome {
         if let Some(node) = self.selected_control() {
-            let go_on = self.click(node);
-            if let Some(outcome) = self.take_navigation() {
-                return outcome;
-            }
-            if !go_on {
-                return Outcome::Done;
-            }
-            return self.use_control(node);
+            return self.click_then(node, Then::Control(node));
         }
         let target = match self.selected_link() {
             Ok(target) => target,
             Err(message) => return Outcome::Message(message),
         };
-        if let Some(node) = self.selected.and_then(|link| self.link_node(link)) {
-            let go_on = self.click(node);
-            // Its listeners may have sent a form instead.
-            if let Some(outcome) = self.take_navigation() {
-                return outcome;
-            }
-            if !go_on {
-                return Outcome::Done;
-            }
+        match self.selected.and_then(|link| self.link_node(link)) {
+            Some(node) => self.click_then(node, Then::Link(target)),
+            None => self.follow(target),
         }
+    }
+
+    /// Tells the page's scripts you clicked `node`, then, unless they
+    /// cancel it, does `then`. A page that can't answer does `then` at
+    /// once.
+    fn click_then(&mut self, node: NodeId, then: Then) -> Outcome {
+        if !self.content.alive() {
+            return match then {
+                Then::Link(target) => self.follow(target),
+                Then::Control(node) => self.use_control(node),
+            };
+        }
+        self.send_then(engine::Request::Click(node), After::Clicked(then))
+    }
+
+    /// Follows a link to `target`: loads it, or scrolls, if it is another
+    /// place on this page.
+    fn follow(&mut self, target: Url) -> Outcome {
         // `javascript:` links are for their click listeners: running the
         // link's own code is not supported yet.
         if target.scheme() == "javascript" {
@@ -930,18 +1113,6 @@ impl Tab {
         }
     }
 
-    /// Tells the page's scripts you clicked `node`, and draws the page
-    /// again if they changed it, keeping the same link selected. Returns
-    /// whether to go on to do what the click does: false if they
-    /// cancelled it.
-    fn click(&mut self, node: NodeId) -> bool {
-        // A page that can't answer does nothing with clicks.
-        matches!(
-            self.call(engine::Request::Click(node)),
-            Some(Reply::Clicked(true)) | None
-        )
-    }
-
     /// How long until the page has timers to run (see
     /// [`Tab::run_timers`]): `None` if it has none. If the tab isn't the
     /// one on screen (`shown`), at most once a second.
@@ -977,6 +1148,10 @@ impl Tab {
         {
             return Some(outcome);
         }
+        // Otherwise the page runs its own timers.
+        if !self.content.manual_timers() {
+            return None;
+        }
         self.timers_ran = Instant::now();
         self.call(engine::Request::RunTimers);
         self.take_navigation()
@@ -1002,15 +1177,16 @@ impl Tab {
         id: u64,
         answer: Result<engine::Response, engine::FetchError>,
     ) -> Option<Outcome> {
-        self.call(engine::Request::Fetched(id, answer));
-        self.take_navigation()
+        match self.send_then(engine::Request::Fetched(id, answer), After::Navigation) {
+            Outcome::Done => None,
+            outcome => Some(outcome),
+        }
     }
 
     /// What to do about where the page's scripts asked to go, if they
     /// asked: load a form's answer (or say why it can't be sent), load
     /// another address, move within the page, or load it again.
     pub(crate) fn take_navigation(&mut self) -> Option<Outcome> {
-        self.apply_updates();
         Some(match self.navigation.take()? {
             Navigation::Form(result) => self.send(result),
             Navigation::Go { url, replace } => {
@@ -1057,7 +1233,10 @@ impl Tab {
     /// draws it again if they changed it. Where they ask to go is taken
     /// on the browser's next turn.
     fn tell_moved(&mut self, url: &Url, state: Option<u64>) {
-        self.call(engine::Request::MovedWithin(url.clone(), state));
+        self.send_then(
+            engine::Request::MovedWithin(url.clone(), state),
+            After::Nothing,
+        );
         self.navigation_waiting = true;
     }
 
@@ -1158,6 +1337,15 @@ fn image_places(page: &DisplayList) -> Vec<(Key, usize, usize)> {
         .collect()
 }
 
+/// The first row any of `images` is on, among `places`.
+fn first_row(places: &[(Key, usize, usize)], images: &[Url]) -> Option<usize> {
+    places
+        .iter()
+        .filter(|(key, _, _)| images.contains(&key.url))
+        .map(|(_, row, _)| *row)
+        .min()
+}
+
 /// Whether two URLs are the same document, ignoring their `#fragment`s.
 fn same_document(a: &Url, b: &Url) -> bool {
     let mut a = a.clone();
@@ -1197,6 +1385,114 @@ fn percent_decode(text: &str) -> String {
 #[cfg(test)]
 mod tests {
     use super::*;
+
+    /// A tab 40 cells wide and `height` rows high showing `html`, with its
+    /// scripts running if `scripting`, whose page holds on to what it is
+    /// asked until [`answer`] (see [`Spawner::held`]).
+    fn held_tab(html: &str, height: usize, scripting: bool) -> Tab {
+        let viewport = engine::Viewport {
+            scripting,
+            ..engine::viewport_for_cells(40, height)
+        };
+        let url = Url::parse("https://example.com/").expect("valid URL");
+        let page = Page::from_html(html, url, viewport);
+        let screen = crate::Background::Dark.screen_colors();
+        Tab::new(
+            1,
+            page,
+            40,
+            height,
+            viewport,
+            false,
+            screen,
+            Spawner::held(),
+        )
+        .0
+    }
+
+    /// Lets the tab's page answer what it was asked, and what the tab asks
+    /// it then, and returns what the tab asks the browser for.
+    fn answer(tab: &mut Tab) -> Vec<Outcome> {
+        let mut outcomes = Vec::new();
+        while tab.content.release() {
+            outcomes.extend(tab.poll());
+        }
+        outcomes
+    }
+
+    fn row(tab: &Tab, index: usize) -> String {
+        tab.grid.lines().get(index).cloned().unwrap_or_default()
+    }
+
+    #[test]
+    fn clicks_are_followed_once_the_page_answers() {
+        let mut tab = held_tab(
+            "<a href=/next id=a>Next</a>\
+             <script>document.getElementById('a').onclick = () => {}</script>",
+            5,
+            true,
+        );
+        tab.select_next();
+        // Its scripts haven't heard the click yet: nothing happens.
+        assert_eq!(tab.follow_selected(), Outcome::Done);
+        let outcomes = answer(&mut tab);
+        let [Outcome::Load(request)] = outcomes.as_slice() else {
+            panic!("expected a load, got {outcomes:?}");
+        };
+        assert_eq!(request.address, "https://example.com/next");
+    }
+
+    #[test]
+    fn a_click_its_scripts_cancel_is_not_followed() {
+        let mut tab = held_tab(
+            "<p id=out>Waiting</p><p><a href=/next id=a>Next</a></p>\
+             <script>document.getElementById('a').onclick = (e) => {\
+               e.preventDefault(); document.getElementById('out').textContent = 'Stopped';\
+             }</script>",
+            5,
+            true,
+        );
+        tab.select_next();
+        assert_eq!(tab.follow_selected(), Outcome::Done);
+        assert_eq!(row(&tab, 0), "Waiting");
+        assert_eq!(answer(&mut tab), Vec::new());
+        assert_eq!(row(&tab, 0), "Stopped");
+        assert_eq!(tab.selected, Some(0), "the link stays selected");
+    }
+
+    #[test]
+    fn a_form_is_sent_once_the_page_has_worked_it_out() {
+        let mut tab = held_tab(
+            "<form action=/search><input name=q value=spiders><button>Go</button></form>",
+            5,
+            false,
+        );
+        tab.select_next();
+        tab.select_next();
+        assert_eq!(tab.follow_selected(), Outcome::Done);
+        let outcomes = answer(&mut tab);
+        let [Outcome::Load(request)] = outcomes.as_slice() else {
+            panic!("expected a load, got {outcomes:?}");
+        };
+        assert_eq!(request.address, "https://example.com/search?q=spiders");
+    }
+
+    #[test]
+    fn a_resized_page_keeps_its_place_when_it_is_painted_again() {
+        // 30 lines, each two lines at half the width.
+        let html: String = (0..30)
+            .map(|n| format!("<div>Line {n:02} with some more words</div>"))
+            .collect();
+        let mut tab = held_tab(&html, 10, false);
+        tab.scroll_down(10);
+        assert_eq!((tab.rows, tab.scroll), (30, 10));
+        tab.resize(20, 10, engine::viewport_for_cells(20, 10));
+        // Until the page is painted again, it is drawn as it was.
+        assert_eq!((tab.rows, tab.scroll), (30, 10));
+        answer(&mut tab);
+        assert_eq!((tab.rows, tab.scroll), (60, 20));
+        assert_eq!(row(&tab, 20), "Line 10 with some");
+    }
 
     #[test]
     fn percent_decoding() {

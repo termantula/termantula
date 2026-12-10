@@ -467,18 +467,34 @@ impl Browser {
         }
     }
 
-    /// Shows what every tab's page has told since the last time (see
-    /// [`Tab::apply_updates`]), and acts on where their scripts asked to
-    /// go.
+    /// Shows what every tab's page has told since the last time, and acts
+    /// on what the tabs then ask for (see [`Tab::poll`]): the rest of what
+    /// you asked for, which waited for the page, and where their scripts
+    /// asked to go.
     pub(crate) fn page_updates(&mut self) {
         let mut asked = Vec::new();
         for (index, tab) in self.tabs.iter_mut().enumerate() {
-            if let Some(outcome) = tab.take_navigation() {
+            for outcome in tab.poll() {
                 asked.push((index, outcome));
             }
         }
         for (index, outcome) in asked {
-            self.navigate(index, outcome);
+            self.act_later(index, outcome);
+        }
+    }
+
+    /// Acts on what the tab at `index` asks for after its page answered
+    /// late. A text field to edit or a menu to choose from opens only in
+    /// the tab on screen, and only if nothing else has opened since.
+    fn act_later(&mut self, index: usize, outcome: Outcome) {
+        match outcome {
+            Outcome::Edit(_) | Outcome::Choose(_) => {
+                let free = self.prompt.is_none() && self.menu.is_none() && self.hints.is_none();
+                if index == self.active && free {
+                    self.apply(outcome);
+                }
+            }
+            outcome => self.navigate(index, outcome),
         }
     }
 

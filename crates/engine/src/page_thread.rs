@@ -221,6 +221,8 @@ pub struct Spawner {
     wake: Arc<Wake>,
     /// Whether pages' timers run only when asked.
     manual: bool,
+    /// Whether requests are held until [`PageHandle::release`].
+    held: bool,
 }
 
 impl Spawner {
@@ -230,6 +232,7 @@ impl Spawner {
         Spawner {
             wake: Arc::new(wake),
             manual: false,
+            held: false,
         }
     }
 
@@ -240,6 +243,18 @@ impl Spawner {
         Spawner {
             wake: Arc::new(|| {}),
             manual: true,
+            held: false,
+        }
+    }
+
+    /// Starts pages whose timers run only when asked, as
+    /// [`Spawner::manual`] does, but whose handles hold on to the requests
+    /// they are sent until [`PageHandle::release`] is called, so that
+    /// tests can see what a viewer does before a page has answered.
+    pub fn held() -> Spawner {
+        Spawner {
+            held: true,
+            ..Spawner::manual()
         }
     }
 
@@ -272,6 +287,7 @@ impl Spawner {
             waiting: vec![first],
             next_request: 0,
             manual: self.manual,
+            held: self.held.then(Vec::new),
         };
         let thread = PageThread {
             page,
@@ -316,6 +332,9 @@ pub struct PageHandle {
     /// The number the next request gets.
     next_request: u64,
     manual: bool,
+    /// The requests held until [`PageHandle::release`], if requests are
+    /// held (see [`Spawner::held`]).
+    held: Option<Vec<(u64, Request)>>,
 }
 
 impl std::fmt::Debug for PageHandle {
@@ -361,11 +380,28 @@ impl PageHandle {
         self.manual
     }
 
+    /// Whether the page can still answer: false if its thread couldn't be
+    /// started, or has ended.
+    pub fn alive(&self) -> bool {
+        self.requests.is_some()
+    }
+
     /// Sends `request` and returns at once, with the number its answer
-    /// will come back with.
+    /// will come back with, in an [`Update`]'s `reply`. (If the page's
+    /// timers run only when asked, it waits for the answer instead, so
+    /// that it is among the [`PageHandle::updates`] at once.)
     pub fn send(&mut self, request: Request) -> u64 {
         let number = self.next_request;
         self.next_request += 1;
+        match &mut self.held {
+            Some(held) => held.push((number, request)),
+            None => self.send_now(number, request),
+        }
+        number
+    }
+
+    /// Sends request `number` to the page's thread.
+    fn send_now(&mut self, number: u64, request: Request) {
         if let Some(requests) = &self.requests
             && requests.send((number, request)).is_err()
         {
@@ -373,29 +409,58 @@ impl PageHandle {
             // be answered.
             self.requests = None;
         }
-        number
+        if self.manual {
+            self.wait_for(number);
+        }
+    }
+
+    /// Sends the requests held so far (see [`Spawner::held`]) and waits
+    /// for their answers. Returns whether there were any.
+    pub fn release(&mut self) -> bool {
+        let held = self.held.as_mut().map(std::mem::take).unwrap_or_default();
+        let any = !held.is_empty();
+        for (number, request) in held {
+            self.send_now(number, request);
+        }
+        any
     }
 
     /// Sends `request` and waits for its answer. The updates that came
     /// with it, and before it, are kept for [`PageHandle::updates`].
     /// `None` if the page can't answer, because its thread has ended.
+    /// Requests held until now are sent first.
     pub fn call(&mut self, request: Request) -> Option<Reply> {
-        let number = self.send(request);
-        self.requests.as_ref()?;
-        loop {
-            let Ok(mut update) = self.updates.recv() else {
-                self.requests = None;
-                return None;
-            };
-            let reply = match update.reply.take() {
+        self.release();
+        let number = self.next_request;
+        self.next_request += 1;
+        self.send_now(number, request);
+        if !self.manual {
+            self.wait_for(number);
+        }
+        self.waiting
+            .iter_mut()
+            .find_map(|update| match update.reply.take() {
                 Some((answered, reply)) if answered == number => Some(reply),
-                _ => None,
+                other => {
+                    update.reply = other;
+                    None
+                }
+            })
+    }
+
+    /// Waits until the answer to request `number` has come, keeping it
+    /// and the updates before it for [`PageHandle::updates`], or until
+    /// the page's thread ends.
+    fn wait_for(&mut self, number: u64) {
+        while self.requests.is_some() {
+            let Ok(update) = self.updates.recv() else {
+                self.requests = None;
+                return;
             };
-            if !update.is_empty() {
-                self.waiting.push(update);
-            }
-            if reply.is_some() {
-                return reply;
+            let answered = update.reply.as_ref().map(|(answered, _)| *answered);
+            self.waiting.push(update);
+            if answered == Some(number) {
+                return;
             }
         }
     }
