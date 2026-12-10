@@ -1018,6 +1018,25 @@
         }
         get implementation() { return implementation; }
         createElement(name) { return wrap(native.createElement(String(name))); }
+        // A node from another document, to put in this one: taken out of
+        // where it was (adopted) or copied (imported). All documents share
+        // the page's nodes, so nothing else changes.
+        // See https://dom.spec.whatwg.org/#dom-document-adoptnode
+        adoptNode(node) {
+            if (!(node instanceof Node)) throw new TypeError("parameter 1 is not of type 'Node'");
+            if (node.nodeType === 9) {
+                throw new DOMException("A document can't be adopted.", "NotSupportedError");
+            }
+            node.parentNode?.removeChild(node);
+            return node;
+        }
+        importNode(node, deep = false) {
+            if (!(node instanceof Node)) throw new TypeError("parameter 1 is not of type 'Node'");
+            if (node.nodeType === 9) {
+                throw new DOMException("A document can't be imported.", "NotSupportedError");
+            }
+            return node.cloneNode(typeof deep === "object" ? false : Boolean(deep));
+        }
         createElementNS(namespace, name) {
             return wrap(native.createElementNs(namespace === null ? "" : String(namespace), String(name)));
         }
@@ -1049,6 +1068,30 @@
     }
     const implementation = Object.create(DOMImplementation.prototype);
 
+    // Parses markup into a document of its own, without running its
+    // scripts. HTML only: an XML type gives a document saying it couldn't
+    // be parsed, as an XML parser would for markup it can't read.
+    // See https://html.spec.whatwg.org/multipage/dynamic-markup-insertion.html#dom-parsing-and-serialization
+    class DOMParser {
+        parseFromString(markup, type) {
+            type = String(type);
+            const parsed = implementation.createHTMLDocument("");
+            if (type === "text/html") {
+                // Parsed as the inside of <html>: the head and the body.
+                parsed.documentElement.innerHTML = String(markup);
+                return parsed;
+            }
+            if (["text/xml", "application/xml", "application/xhtml+xml", "image/svg+xml"]
+                .includes(type)) {
+                const error = parsed.createElement("parsererror");
+                error.textContent = "XML documents are not supported.";
+                parsed.documentElement.replaceWith(error);
+                return parsed;
+            }
+            throw new TypeError(`'${type}' is not a type DOMParser can parse.`);
+        }
+    }
+
     // How far the page has loaded: `loading` while it is parsed (and its
     // scripts run), `interactive` once it is, then `complete` once what it
     // links to has loaded too.
@@ -1061,7 +1104,7 @@
 
     Object.assign(globalThis, {
         EventTarget, Node, Element, HTMLElement, SVGElement, CharacterData, DocumentType, Text, Comment, Document,
-        DocumentFragment, DOMImplementation, DOMTokenList, DOMStringMap, DOMException, Event, CustomEvent, UIEvent, MouseEvent,
+        DocumentFragment, DOMImplementation, DOMParser, DOMTokenList, DOMStringMap, DOMException, Event, CustomEvent, UIEvent, MouseEvent,
     });
     globalThis.document = wrap(native.root());
 

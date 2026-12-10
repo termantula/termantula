@@ -202,3 +202,33 @@ fn elements_can_be_made_in_other_namespaces() {
         ["linearGradient linearGradient DIV true"]
     );
 }
+
+#[test]
+fn dom_parser_makes_a_document_of_its_own() {
+    assert_eq!(
+        console(
+            "<p>Page</p>",
+            "const parsed = new DOMParser().parseFromString(
+                 '<!doctype html><title>Parsed</title><p id=x>x<script>console.log(\\'ran\\')</script><b>b</b>',
+                 'text/html');
+             console.log(parsed instanceof Document, parsed === document, parsed.title,
+                 parsed.getElementById('x').id, parsed.querySelector('b').textContent);
+             console.log([...parsed.documentElement.children].map((e) => e.tagName).join(),
+                 parsed.querySelectorAll('script').length, document.querySelectorAll('b').length);
+             const p = parsed.getElementById('x');
+             document.body.append(document.adoptNode(p));
+             console.log(document.getElementById('x') === p, parsed.querySelectorAll('p').length);
+             const xml = new DOMParser().parseFromString('<a><b/></a>', 'application/xml');
+             console.log(xml.documentElement.tagName.toLowerCase());
+             try { new DOMParser().parseFromString('x', 'text/plain'); }
+             catch (error) { console.log(error.name); }",
+        ),
+        [
+            "true false Parsed x b",
+            "HEAD,BODY 1 0",
+            "true 0",
+            "parsererror",
+            "TypeError"
+        ]
+    );
+}
