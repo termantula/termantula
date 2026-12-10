@@ -64,9 +64,9 @@ fn skips_rules_with_invalid_selectors() {
 }
 
 #[test]
-fn skips_at_rules_other_than_media() {
+fn skips_at_rules_we_do_not_use() {
     let sheet = Stylesheet::parse(
-        "@import url(x.css); @supports (display: grid) { p { color: red } } \
+        "@import url(x.css); @keyframes spin { from { color: red } } \
          @font-face { font-family: x } b { color: blue }",
     );
     assert_eq!(sheet.rules.len(), 1);
