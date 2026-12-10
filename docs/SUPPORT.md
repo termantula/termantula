@@ -193,8 +193,10 @@ JavaScript is on, as in other browsers, unless turned off for a site: `J`
 in the viewer turns it off or on for the page's site (its host; local files count as one site)
 and loads the page again. Choices are kept in `javascript.txt` in the user
 data folder, next to `cookies.json`. `--js off` makes it off for sites with
-no choice. A dump uses neither the file nor the key: it runs scripts unless
-`--js off`. Scripts run as the parser reaches
+no choice. A dump uses neither the file nor the key, and runs no scripts
+unless `--js on` (`--dump-console` runs them unless `--js off`): document
+pages read as well without them, and the dump is faster and the same every
+time. Unlike browsers, then, a dump shows `<noscript>` content. Scripts run as the parser reaches
 them; then, once the page and its stylesheets have loaded, it hears
 `DOMContentLoaded` and `load`, its timers run,
 and it hears the clicks you make (Enter or a link hint on a link or form control). A click a

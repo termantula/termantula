@@ -121,9 +121,9 @@ CI) or **manual**.
   document tasks.
 - At least one other program uses the engine as a library to show HTML.
 
-## Open decisions
+## Decisions
 
-- **JavaScript default.** It is on everywhere today. The options are:
-  keep it on (most sites work the first time), turn it off (faster and
-  cleaner on documents), or turn it off for dumps and extraction but leave
-  it on in the viewer.
+- **JavaScript default** (Dec 2026): on in the viewer, as in other
+  browsers, with per-site choices; off in dumps and extraction, unless
+  `--js on`, so their output is fast and repeatable. (`--dump-console`
+  runs scripts, as it is about them.)

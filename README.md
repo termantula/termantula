@@ -32,7 +32,7 @@ cargo run -- --dump-dom https://example.com      # print the parsed tree
 cargo run -- --dump-styles https://example.com   # print each element's computed style
 cargo run -- --dump-layout https://example.com   # print the CSS box tree
 cargo run -- --dump-console page.html            # run the page's scripts, print their console
-cargo run -- --dump --js off page.html           # the page without its scripts
+cargo run -- --dump --js on page.html            # the page after its scripts run
 cargo run -- --light-background https://example.com  # for a terminal with a light background
 ```
 
@@ -70,8 +70,11 @@ rules for reading other sites as other browsers (CORS), read and set
 cookies with `document.cookie`, and send you elsewhere with `location`.
 Scripts from other files (`<script src>`) run too, but modules
 (`type=module`) don't, so some sites work better with `J` turning them off.
-A dump runs scripts unless `--js off`, whatever the file says, and shows the page as its timers and requests leave it a second
-after it loads (without waiting that second).
+A dump runs no scripts, whatever the file says, unless `--js on` (or
+`--dump-console`, which is about scripts): document pages read as well
+without them, and the dump is faster and the same every time. With scripts,
+it shows the page as its timers and requests leave it a second after it
+loads (without waiting that second).
 
 Searches use [DuckDuckGo Lite](https://lite.duckduckgo.com/lite/). To
 use another search engine, give its search URL with `%s` where the query

@@ -71,7 +71,8 @@ struct Args {
     /// Whether pages' scripts run. In the viewer, this is for sites you
     /// haven't chosen for with the J key; your choices are kept in
     /// javascript.txt in the user data folder. A dump uses this alone.
-    /// [default: on]
+    /// [default: on in the viewer and with --dump-console, off in other
+    /// dumps]
     #[arg(long, value_name = "HOW", value_parser = ["on", "off"])]
     js: Option<String>,
 }
@@ -106,7 +107,6 @@ fn main() -> anyhow::Result<()> {
     // print the text.
     let dumping =
         args.dump || args.dump_dom || args.dump_styles || args.dump_layout || args.dump_console;
-    let js_default = scripts_run(args.js.as_deref());
     if !dumping && std::io::stdout().is_terminal() {
         // The viewer keeps cookies between runs, so you stay logged in.
         let (client, cookie_warning) = match engine::default_cookie_file() {
@@ -121,7 +121,9 @@ fn main() -> anyhow::Result<()> {
             Some(file) => client.with_storage_file(file),
             None => (client, None),
         };
-        // And which sites' scripts you chose to run.
+        // And which sites' scripts you chose to run. The others run their
+        // scripts, as in other browsers, unless --js off.
+        let js_default = scripts_run(args.js.as_deref(), true);
         let (js, js_warning) = match engine::JsSettings::default_file() {
             Some(file) => engine::JsSettings::from_file(file, js_default),
             None => (engine::JsSettings::new(js_default), None),
@@ -169,9 +171,11 @@ fn main() -> anyhow::Result<()> {
 
     // A dump keeps cookies and storage only while the page loads, and
     // doesn't use the viewer's choices of sites to run scripts on, so it is
-    // the same wherever it runs: scripts run unless --js off.
+    // the same wherever it runs. Scripts are off unless --js on: document
+    // pages read as well or better without them, and the dump is faster and
+    // the same every time. (--dump-console is about scripts, so they run.)
     let client = engine::Client::new()?;
-    let js = engine::JsSettings::new(js_default);
+    let js = engine::JsSettings::new(scripts_run(args.js.as_deref(), args.dump_console));
     let session = engine::Storage::in_memory();
     let mut page = engine::load(
         &client,
@@ -217,9 +221,13 @@ fn main() -> anyhow::Result<()> {
 }
 
 /// Whether pages' scripts run on sites with no choice of their own, given
-/// `--js`: unless it is `off`, as in other browsers.
-fn scripts_run(js: Option<&str>) -> bool {
-    js != Some("off")
+/// `--js` (`on`, `off`, or not given, which means `default`).
+fn scripts_run(js: Option<&str>, default: bool) -> bool {
+    match js {
+        Some("on") => true,
+        Some("off") => false,
+        _ => default,
+    }
 }
 
 /// Writes `text` to standard output.
@@ -239,9 +247,10 @@ mod tests {
     use super::*;
 
     #[test]
-    fn scripts_run_unless_turned_off() {
-        assert!(scripts_run(None));
-        assert!(scripts_run(Some("on")));
-        assert!(!scripts_run(Some("off")));
+    fn js_option_overrides_the_default() {
+        assert!(scripts_run(None, true));
+        assert!(!scripts_run(None, false));
+        assert!(scripts_run(Some("on"), false));
+        assert!(!scripts_run(Some("off"), true));
     }
 }
