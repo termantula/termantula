@@ -589,3 +589,69 @@ fn imported_rules_go_in_their_import_media_and_layer() {
     assert_eq!(color("b"), rgb(2, 2, 2));
     assert_eq!(color("c"), rgb(3, 3, 3));
 }
+
+#[test]
+fn nested_rules_apply_relative_to_their_parent() {
+    let page = Page::new(
+        "<style>\
+           .card {\
+             color: #010101;\
+             .title { color: #020202 }\
+             > p { color: #030303 }\
+             & + p { color: #040404 }\
+             &.wide { color: #050505 }\
+             section & { color: #060606 }\
+           }\
+           .m {\
+             @media (min-width: 1px) { color: #070707; i { color: #080808 } }\
+             @media print { color: #090909 }\
+           }\
+         </style>\
+         <div class=card id=a><h1 class=title id=b>t</h1><p id=c>x</p><div><p id=d>y</p></div></div>\
+         <p id=e>after</p>\
+         <div class='card wide' id=f></div>\
+         <section><div class=card id=g></div></section>\
+         <div class=m id=h><i id=i>i</i></div>",
+    );
+    assert_eq!(page.style("a").color, rgb(1, 1, 1));
+    assert_eq!(page.style("b").color, rgb(2, 2, 2));
+    assert_eq!(page.style("c").color, rgb(3, 3, 3));
+    // Not a child, so it inherits.
+    assert_eq!(page.style("d").color, rgb(1, 1, 1));
+    assert_eq!(page.style("e").color, rgb(4, 4, 4));
+    assert_eq!(page.style("f").color, rgb(5, 5, 5));
+    assert_eq!(page.style("g").color, rgb(6, 6, 6));
+    assert_eq!(page.style("h").color, rgb(7, 7, 7));
+    assert_eq!(page.style("i").color, rgb(8, 8, 8));
+}
+
+#[test]
+fn declarations_after_nested_rules_come_after_them() {
+    let page = Page::new(
+        "<style>\
+           #a { color: #010101; & { color: #020202 } color: #030303 }\
+           #b { color: #010101; & { color: #020202 } }\
+           #c { color: #010101; unknown: 1; &:no-such-class { color: #020202 } }\
+         </style>\
+         <p id=a><p id=b><p id=c>",
+    );
+    assert_eq!(page.style("a").color, rgb(3, 3, 3));
+    assert_eq!(page.style("b").color, rgb(2, 2, 2));
+    assert_eq!(page.style("c").color, rgb(1, 1, 1));
+}
+
+#[test]
+fn the_parent_selector_counts_as_its_most_specific_selector() {
+    // `.c` here is `:is(#i, div) .c`, which is as specific as `#i .c`.
+    let page = Page::new(
+        "<style>\
+           #i, div { .c { color: #010101 } }\
+           .c.c { color: #020202 }\
+           @layer l { .n { .o { color: #030303 } } }\
+         </style>\
+         <div><span class=c id=s>s</span></div>\
+         <p class=n><span class=o id=o>o</span></p>",
+    );
+    assert_eq!(page.style("s").color, rgb(1, 1, 1));
+    assert_eq!(page.style("o").color, rgb(3, 3, 3));
+}

@@ -369,15 +369,7 @@ impl<'i> QualifiedRuleParser<'i> for TopLevelParser {
         _start: &ParserState,
         input: &mut Parser<'i>,
     ) -> Result<Parsed, Error> {
-        Ok(Parsed {
-            rules: vec![Rule {
-                selectors,
-                declarations: parse_declaration_list(input),
-                media: Vec::new(),
-                layer: Vec::new(),
-            }],
-            ..Parsed::default()
-        })
+        Ok(parse_style_block(selectors, input))
     }
 }
 
@@ -409,24 +401,7 @@ impl<'i> AtRuleParser<'i> for TopLevelParser {
         name: CowRcStr<'i>,
         input: &mut Parser<'i>,
     ) -> Result<AtRulePrelude, Error> {
-        if name.eq_ignore_ascii_case("media") {
-            Ok(AtRulePrelude::Media(media::parse_media_query_list(input)))
-        } else if name.eq_ignore_ascii_case("supports") {
-            Ok(AtRulePrelude::Supports(supports::parse_supports_condition(
-                input,
-            )?))
-        } else if name.eq_ignore_ascii_case("layer") {
-            if input.is_exhausted() {
-                return Ok(AtRulePrelude::Layer(Vec::new()));
-            }
-            Ok(AtRulePrelude::Layer(
-                input.parse_comma_separated(parse_layer_name)?,
-            ))
-        } else if name.eq_ignore_ascii_case("import") {
-            parse_import(input).map(AtRulePrelude::Import)
-        } else {
-            Err(input.new_error_for_next_token())
-        }
+        parse_at_rule_prelude(&name, input, true)
     }
 
     fn parse_block(
@@ -435,35 +410,7 @@ impl<'i> AtRuleParser<'i> for TopLevelParser {
         _start: &ParserState,
         input: &mut Parser<'i>,
     ) -> Result<Parsed, Error> {
-        match prelude {
-            // The block holds rules, perhaps with more `@media` blocks
-            // inside: the outer media queries go first.
-            AtRulePrelude::Media(media) => {
-                let mut parsed = parse_rule_list(input);
-                for rule in &mut parsed.rules {
-                    rule.media.insert(0, media.clone());
-                }
-                Ok(parsed)
-            }
-            AtRulePrelude::Supports(true) => Ok(parse_rule_list(input)),
-            AtRulePrelude::Supports(false) => {
-                skip_all(input);
-                Ok(Parsed::default())
-            }
-            AtRulePrelude::Layer(names) => {
-                let path = match <[LayerPath; 1]>::try_from(names) {
-                    Ok([path]) => path,
-                    // A block names one layer at most.
-                    Err(names) if !names.is_empty() => {
-                        return Err(input.new_error_for_next_token());
-                    }
-                    Err(_) => vec![anonymous_layer_name()],
-                };
-                Ok(parse_rule_list(input).in_layer(&path))
-            }
-            // `@import` has no block.
-            AtRulePrelude::Import(_) => Err(input.new_error_for_next_token()),
-        }
+        parse_at_rule_block(prelude, input, parse_rule_list)
     }
 
     fn rule_without_block(
@@ -471,19 +418,252 @@ impl<'i> AtRuleParser<'i> for TopLevelParser {
         prelude: AtRulePrelude,
         _start: &ParserState,
     ) -> Result<Parsed, ()> {
-        match prelude {
-            AtRulePrelude::Layer(layers) if !layers.is_empty() => Ok(Parsed {
-                layers,
-                statement: true,
-                ..Parsed::default()
-            }),
-            AtRulePrelude::Import(import) => Ok(Parsed {
-                imports: import.into_iter().collect(),
-                statement: true,
-                ..Parsed::default()
-            }),
-            _ => Err(()),
+        at_rule_without_block(prelude)
+    }
+}
+
+/// Parses the prelude of an at-rule we understand: `@media`, `@supports`
+/// and `@layer`, and at the top level of a stylesheet, `@import`.
+fn parse_at_rule_prelude(
+    name: &str,
+    input: &mut Parser,
+    top_level: bool,
+) -> Result<AtRulePrelude, Error> {
+    if name.eq_ignore_ascii_case("media") {
+        Ok(AtRulePrelude::Media(media::parse_media_query_list(input)))
+    } else if name.eq_ignore_ascii_case("supports") {
+        Ok(AtRulePrelude::Supports(supports::parse_supports_condition(
+            input,
+        )?))
+    } else if name.eq_ignore_ascii_case("layer") {
+        if input.is_exhausted() {
+            return Ok(AtRulePrelude::Layer(Vec::new()));
         }
+        Ok(AtRulePrelude::Layer(
+            input.parse_comma_separated(parse_layer_name)?,
+        ))
+    } else if top_level && name.eq_ignore_ascii_case("import") {
+        parse_import(input).map(AtRulePrelude::Import)
+    } else {
+        Err(input.new_error_for_next_token())
+    }
+}
+
+/// The rules in an at-rule's block, which `contents` parses: those in an
+/// `@media` block are marked with its media queries; those in an
+/// `@supports` block are there only if its condition holds; those in an
+/// `@layer` block are put in the layer.
+fn parse_at_rule_block(
+    prelude: AtRulePrelude,
+    input: &mut Parser,
+    contents: impl FnOnce(&mut Parser) -> Parsed,
+) -> Result<Parsed, Error> {
+    match prelude {
+        // The block holds rules, perhaps with more `@media` blocks
+        // inside: the outer media queries go first.
+        AtRulePrelude::Media(media) => {
+            let mut parsed = contents(input);
+            for rule in &mut parsed.rules {
+                rule.media.insert(0, media.clone());
+            }
+            Ok(parsed)
+        }
+        AtRulePrelude::Supports(true) => Ok(contents(input)),
+        AtRulePrelude::Supports(false) => {
+            skip_all(input);
+            Ok(Parsed::default())
+        }
+        AtRulePrelude::Layer(names) => {
+            let path = match <[LayerPath; 1]>::try_from(names) {
+                Ok([path]) => path,
+                // A block names one layer at most.
+                Err(names) if !names.is_empty() => {
+                    return Err(input.new_error_for_next_token());
+                }
+                Err(_) => vec![anonymous_layer_name()],
+            };
+            Ok(contents(input).in_layer(&path))
+        }
+        // `@import` has no block.
+        AtRulePrelude::Import(_) => Err(input.new_error_for_next_token()),
+    }
+}
+
+/// What an at-rule without a block gives: `@layer a, b;` names layers, and
+/// `@import` imports a stylesheet. Others are invalid.
+fn at_rule_without_block(prelude: AtRulePrelude) -> Result<Parsed, ()> {
+    match prelude {
+        AtRulePrelude::Layer(layers) if !layers.is_empty() => Ok(Parsed {
+            layers,
+            statement: true,
+            ..Parsed::default()
+        }),
+        AtRulePrelude::Import(import) => Ok(Parsed {
+            imports: import.into_iter().collect(),
+            statement: true,
+            ..Parsed::default()
+        }),
+        _ => Err(()),
+    }
+}
+
+/// Parses a style rule's block: the rule itself, with the declarations
+/// before any nested rule, then the rules nested in it.
+fn parse_style_block(selectors: Vec<Selector>, input: &mut Parser) -> Parsed {
+    let (declarations, mut nested) = parse_style_body(&selectors, input);
+    nested.rules.insert(
+        0,
+        Rule {
+            selectors,
+            declarations,
+            media: Vec::new(),
+            layer: Vec::new(),
+        },
+    );
+    nested
+}
+
+/// Parses the block of an at-rule nested in a style rule with the
+/// selectors `parent`, such as `@media` in `p { @media print { ... } }`:
+/// declarations in it apply to what the style rule does.
+fn parse_nested_at_rule_block(parent: &[Selector], input: &mut Parser) -> Parsed {
+    let (declarations, mut nested) = parse_style_body(parent, input);
+    if !declarations.is_empty() {
+        nested.rules.insert(0, parent_rule(parent, declarations));
+    }
+    nested
+}
+
+/// Parses what is inside the block of a style rule with the selectors
+/// `parent`, or an at-rule nested in one: the declarations before any
+/// nested rule, and the rules after them. These are the nested rules, and
+/// declarations after nested rules as rules of their own, so that they come
+/// after them in the cascade.
+/// See https://drafts.csswg.org/css-nesting-1/#nested-declarations-rule
+fn parse_style_body(parent: &[Selector], input: &mut Parser) -> (Vec<Declaration>, Parsed) {
+    let mut first = Vec::new();
+    let mut nested = Parsed::default();
+    let mut after = Vec::new();
+    let mut seen_rule = false;
+    for item in RuleBodyParser::new(input, &mut StyleBodyParser { parent }).flatten() {
+        match item {
+            BodyItem::Declaration(declaration) if seen_rule => after.push(declaration),
+            BodyItem::Declaration(declaration) => first.push(declaration),
+            BodyItem::Rules(parsed) => {
+                if !after.is_empty() {
+                    let declarations = std::mem::take(&mut after);
+                    nested.rules.push(parent_rule(parent, declarations));
+                }
+                nested.rules.extend(parsed.rules);
+                nested.layers.extend(parsed.layers);
+                seen_rule = true;
+            }
+        }
+    }
+    if !after.is_empty() {
+        nested.rules.push(parent_rule(parent, after));
+    }
+    (first, nested)
+}
+
+/// A rule for declarations that apply to the rule with the selectors
+/// `parent`.
+fn parent_rule(parent: &[Selector], declarations: Vec<Declaration>) -> Rule {
+    Rule {
+        selectors: parent.to_vec(),
+        declarations,
+        media: Vec::new(),
+        layer: Vec::new(),
+    }
+}
+
+/// An item in a style rule's block.
+enum BodyItem {
+    Declaration(Declaration),
+    /// The rules of a nested rule, or a nested at-rule.
+    Rules(Parsed),
+}
+
+/// Parses the items in the block of a style rule with the selectors
+/// `parent`.
+struct StyleBodyParser<'a> {
+    parent: &'a [Selector],
+}
+
+impl<'i> DeclarationParser<'i> for StyleBodyParser<'_> {
+    type Declaration = BodyItem;
+    type Error = ();
+
+    fn parse_value(
+        &mut self,
+        name: CowRcStr<'i>,
+        input: &mut Parser<'i>,
+        _start: &ParserState,
+    ) -> Result<BodyItem, Error> {
+        parse_declaration(&name, input).map(BodyItem::Declaration)
+    }
+}
+
+impl<'i> QualifiedRuleParser<'i> for StyleBodyParser<'_> {
+    type Prelude = Vec<Selector>;
+    type QualifiedRule = BodyItem;
+    type Error = ();
+
+    fn parse_prelude(&mut self, input: &mut Parser<'i>) -> Result<Vec<Selector>, Error> {
+        selector::parse_nested_selector_list(input, self.parent)
+    }
+
+    fn parse_block(
+        &mut self,
+        selectors: Vec<Selector>,
+        _start: &ParserState,
+        input: &mut Parser<'i>,
+    ) -> Result<BodyItem, Error> {
+        Ok(BodyItem::Rules(parse_style_block(selectors, input)))
+    }
+}
+
+impl<'i> AtRuleParser<'i> for StyleBodyParser<'_> {
+    type Prelude = AtRulePrelude;
+    type AtRule = BodyItem;
+    type Error = ();
+
+    fn parse_prelude(
+        &mut self,
+        name: CowRcStr<'i>,
+        input: &mut Parser<'i>,
+    ) -> Result<AtRulePrelude, Error> {
+        parse_at_rule_prelude(&name, input, false)
+    }
+
+    fn parse_block(
+        &mut self,
+        prelude: AtRulePrelude,
+        _start: &ParserState,
+        input: &mut Parser<'i>,
+    ) -> Result<BodyItem, Error> {
+        let parent = self.parent;
+        parse_at_rule_block(prelude, input, |input| {
+            parse_nested_at_rule_block(parent, input)
+        })
+        .map(BodyItem::Rules)
+    }
+
+    fn rule_without_block(
+        &mut self,
+        prelude: AtRulePrelude,
+        _start: &ParserState,
+    ) -> Result<BodyItem, ()> {
+        at_rule_without_block(prelude).map(BodyItem::Rules)
+    }
+}
+
+impl<'i> RuleBodyItemParser<'i, BodyItem, ()> for StyleBodyParser<'_> {
+    fn parse_declarations(&self) -> bool {
+        true
+    }
+    fn parse_qualified(&self) -> bool {
+        true
     }
 }
 
@@ -608,19 +788,24 @@ impl<'i> DeclarationParser<'i> for DeclarationListParser {
         input: &mut Parser<'i>,
         _start: &ParserState,
     ) -> Result<Declaration, Error> {
-        // The value is everything before `!important`, if that is there.
-        let value = input.parse_until_before(cssparser::Delimiter::Bang, |input| {
-            custom::parse_declaration_value(&name, input)
-        })?;
-        let important = input.try_parse(cssparser::parse_important).is_ok();
-        input.expect_exhausted()?;
-        Ok(Declaration { value, important })
+        parse_declaration(&name, input)
     }
 }
 
-// A list of declarations may also contain nested rules and at-rules. We do
-// not support those (yet), so these use the default methods, which reject
-// them.
+/// Parses the value of a declaration of the property `name`, perhaps with
+/// `!important`.
+fn parse_declaration(name: &str, input: &mut Parser) -> Result<Declaration, Error> {
+    // The value is everything before `!important`, if that is there.
+    let value = input.parse_until_before(cssparser::Delimiter::Bang, |input| {
+        custom::parse_declaration_value(name, input)
+    })?;
+    let important = input.try_parse(cssparser::parse_important).is_ok();
+    input.expect_exhausted()?;
+    Ok(Declaration { value, important })
+}
+
+// A `style` attribute's declarations can't have rules nested in them, so
+// these use the default methods, which reject them.
 impl<'i> AtRuleParser<'i> for DeclarationListParser {
     type Prelude = ();
     type AtRule = Declaration;

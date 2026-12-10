@@ -138,19 +138,97 @@ pub enum PseudoClass {
     Where(Vec<Selector>),
 }
 
+/// Where a selector is being parsed: what `&`, the nesting selector, stands
+/// for, and whether the selector used it.
+/// See https://drafts.csswg.org/css-nesting-1/#nest-selector
+struct Nesting<'a> {
+    /// The selectors of the rule this one is nested in, or `None` at the top
+    /// level, where `&` stands for the root element.
+    parent: Option<&'a [Selector]>,
+    /// Whether `&` was used.
+    used: bool,
+}
+
+impl Nesting<'_> {
+    /// The pseudo-class `&` is the same as: `:is()` of the parent's
+    /// selectors (which can't stand for pseudo-elements), or `:root`.
+    fn ampersand(&mut self) -> PseudoClass {
+        self.used = true;
+        match self.parent {
+            Some(parent) => PseudoClass::Is(
+                parent
+                    .iter()
+                    .filter(|selector| selector.pseudo_element.is_none())
+                    .cloned()
+                    .collect(),
+            ),
+            None => PseudoClass::Root,
+        }
+    }
+}
+
 /// Parses a comma-separated selector list, such as `h1, h2.title`. If any
 /// selector in the list is invalid, the whole list is.
 pub(crate) fn parse_selector_list(input: &mut Parser) -> Result<Vec<Selector>, Error> {
-    input.parse_comma_separated(parse_selector)
+    let mut nesting = Nesting {
+        parent: None,
+        used: false,
+    };
+    input.parse_comma_separated(|input| parse_selector(input, &mut nesting))
+}
+
+/// Parses the selector list of a rule nested in a rule with the selectors
+/// `parent`, such as `&:hover`, `.child` or `> li`. One without `&` is
+/// relative to the parent: `.child` is `& .child`, and `> li` is `& > li`.
+/// See https://drafts.csswg.org/css-nesting-1/#syntax
+pub(crate) fn parse_nested_selector_list(
+    input: &mut Parser,
+    parent: &[Selector],
+) -> Result<Vec<Selector>, Error> {
+    input.parse_comma_separated(|input| {
+        input.skip_whitespace();
+        let state = input.state();
+        let leading = match input.next() {
+            Ok(Token::Delim('>')) => Some(Combinator::Child),
+            Ok(Token::Delim('+')) => Some(Combinator::NextSibling),
+            Ok(Token::Delim('~')) => Some(Combinator::SubsequentSibling),
+            _ => {
+                input.reset(&state);
+                None
+            }
+        };
+        let mut nesting = Nesting {
+            parent: Some(parent),
+            used: false,
+        };
+        let mut selector = parse_selector(input, &mut nesting)?;
+        if leading.is_some() || !nesting.used {
+            if let Some(first) = selector.steps.first_mut() {
+                first.combinator = leading.unwrap_or(Combinator::Descendant);
+            }
+            let ampersand = Compound {
+                pseudo_classes: vec![nesting.ampersand()],
+                ..Compound::default()
+            };
+            selector.steps.insert(
+                0,
+                Step {
+                    combinator: Combinator::Descendant,
+                    compound: ampersand,
+                },
+            );
+        }
+        Ok(selector)
+    })
 }
 
 /// Parses one complex selector, such as `ul > li a`.
-fn parse_selector(input: &mut Parser) -> Result<Selector, Error> {
+fn parse_selector(input: &mut Parser, nesting: &mut Nesting) -> Result<Selector, Error> {
     let mut steps = Vec::new();
     let mut combinator = Combinator::Descendant;
 
     loop {
-        let (compound, pseudo_element) = parse_compound(input)?;
+        let (compound, pseudo_element) = parse_compound(input, nesting)?;
         steps.push(Step {
             combinator,
             compound,
@@ -208,7 +286,10 @@ fn parse_selector(input: &mut Parser) -> Result<Selector, Error> {
 
 /// Parses a compound selector such as `a.external:hover`, and a
 /// pseudo-element after it if there is one.
-fn parse_compound(input: &mut Parser) -> Result<(Compound, Option<String>), Error> {
+fn parse_compound(
+    input: &mut Parser,
+    nesting: &mut Nesting,
+) -> Result<(Compound, Option<String>), Error> {
     let mut compound = Compound::default();
     let mut pseudo_element = None;
     let mut empty = true;
@@ -235,6 +316,7 @@ fn parse_compound(input: &mut Parser) -> Result<(Compound, Option<String>), Erro
         };
         match token {
             Token::IDHash(id) => compound.ids.push(id.to_string()),
+            Token::Delim('&') => compound.pseudo_classes.push(nesting.ampersand()),
             Token::Delim('.') => {
                 let class = match input.next_including_whitespace()? {
                     Token::Ident(class) => class.to_string(),
@@ -265,8 +347,9 @@ fn parse_compound(input: &mut Parser) -> Result<(Compound, Option<String>), Erro
                 }
                 Token::Function(name) => {
                     let name = name.to_ascii_lowercase();
-                    let pseudo_class =
-                        input.parse_nested_block(|input| functional_pseudo_class(input, &name))?;
+                    let pseudo_class = input.parse_nested_block(|input| {
+                        functional_pseudo_class(input, &name, nesting)
+                    })?;
                     compound.pseudo_classes.push(pseudo_class);
                 }
                 _ => return Err(input.new_error_for_next_token()),
@@ -370,7 +453,11 @@ fn pseudo_class(input: &mut Parser, name: &str) -> Result<PseudoClass, Error> {
 
 /// Parses the inside of a pseudo-class with arguments, like `:not(.a, .b)`
 /// or `:nth-child(2n+1)`.
-fn functional_pseudo_class(input: &mut Parser, name: &str) -> Result<PseudoClass, Error> {
+fn functional_pseudo_class(
+    input: &mut Parser,
+    name: &str,
+    nesting: &mut Nesting,
+) -> Result<PseudoClass, Error> {
     let pseudo_class = match name {
         "nth-child" | "nth-last-child" | "nth-of-type" | "nth-last-of-type" => {
             // `cssparser` parses the `an+b` syntax for us, including `odd`
@@ -383,13 +470,17 @@ fn functional_pseudo_class(input: &mut Parser, name: &str) -> Result<PseudoClass
                 _ => PseudoClass::NthLastOfType(a, b),
             }
         }
-        "not" => PseudoClass::Not(parse_selector_list(input)?),
+        "not" => {
+            PseudoClass::Not(input.parse_comma_separated(|input| parse_selector(input, nesting))?)
+        }
         // `:is()` and `:where()` are "forgiving": invalid selectors inside
         // them are dropped instead of invalidating the whole rule.
-        "is" | "matches" | "-webkit-any" => {
-            PseudoClass::Is(input.parse_comma_separated_ignoring_errors(parse_selector))
-        }
-        "where" => PseudoClass::Where(input.parse_comma_separated_ignoring_errors(parse_selector)),
+        "is" | "matches" | "-webkit-any" => PseudoClass::Is(
+            input.parse_comma_separated_ignoring_errors(|input| parse_selector(input, nesting)),
+        ),
+        "where" => PseudoClass::Where(
+            input.parse_comma_separated_ignoring_errors(|input| parse_selector(input, nesting)),
+        ),
         _ => return Err(input.new_error_for_next_token()),
     };
     input.expect_exhausted()?;
