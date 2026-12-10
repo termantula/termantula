@@ -11,10 +11,10 @@ repository.workspace = true
 # `crossterm` (terminal input and output) is used through ratatui's re-export,
 # `ratatui::crossterm`, so the two versions always match.
 ratatui = { version = "0.30.2", default-features = false, features = ["crossterm"] }
-engine = { package = "termantula-engine", path = "../engine", version = "0.2.0" }
-layout = { package = "termantula-layout", path = "../layout", version = "0.2.0" }
-net = { package = "termantula-net", path = "../net", version = "0.2.0" }
-paint = { package = "termantula-paint", path = "../paint", version = "0.2.0" }
+engine = { package = "termantula-engine", path = "../engine", version = "0.3.0" }
+layout = { package = "termantula-layout", path = "../layout", version = "0.3.0" }
+net = { package = "termantula-net", path = "../net", version = "0.3.0" }
+paint = { package = "termantula-paint", path = "../paint", version = "0.3.0" }
 # Decoding images, in the formats web pages use.
 image = { version = "0.25.10", default-features = false, features = ["png", "jpeg", "gif", "webp", "bmp", "ico"] }
 # Drawing images with the terminal's graphics protocol (Kitty, Sixel,

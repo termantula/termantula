@@ -139,16 +139,19 @@ All crates share one version, set in `[workspace.package]` in the root
 
 1. Bump `version` in `[workspace.package]`, and the matching `version` on
    every internal dependency (search the `Cargo.toml` files for the current
-   version, e.g. `version = "0.2.0"`). Run `cargo build` to update
-   `Cargo.lock`.
+   version, e.g. `version = "0.3.0"`). Run `cargo build` to update
+   `Cargo.lock`. If a crate was added since the last release, add it to
+   the list in `.github/workflows/release.yml`, after the crates it uses.
 2. Check that it packages: `cargo publish --workspace --dry-run`.
 3. Merge the change into `main`.
-4. Either push a tag (`git tag v0.2.0 && git push origin v0.2.0`), or open
-   **Actions → Release → Run workflow** on `main`.
+4. Either push a tag (`git tag v0.3.0 && git push origin v0.3.0`), create a
+   GitHub release with a new tag (which pushes the tag), or open
+   **Actions → Release → Run workflow** on `main`. The version comes from
+   `Cargo.toml`, never from the tag.
 
 The [Release workflow](.github/workflows/release.yml) runs the tests, then
 publishes the crates in dependency order using the `CARGO_REGISTRY_TOKEN`
-secret. A tag must match the version, e.g. `v0.2.0` for `0.2.0`. Crates whose
+secret. A tag must match the version, e.g. `v0.3.0` for `0.3.0`. Crates whose
 version is already on crates.io are skipped, so a failed release can simply
 be re-run.
 

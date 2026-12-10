@@ -9,7 +9,7 @@ repository.workspace = true
 
 [dependencies]
 cssparser = "0.38.0"
-dom = { package = "termantula-dom", path = "../dom", version = "0.2.0" }
+dom = { package = "termantula-dom", path = "../dom", version = "0.3.0" }
 
 [lints]
 workspace = true
