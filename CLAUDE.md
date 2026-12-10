@@ -20,9 +20,18 @@ This brief is the standing instructions for an AI coding agent building Termantu
 
 Termantula is a terminal web browser with its own engine, written in Rust. It parses HTML and CSS, runs layout and renders to the terminal itself. It does not wrap Chromium, Firefox or WebKit (unlike Browsh or Carbonyl).
 
+**Identity:** an engine of our own for document-style pages (articles, technical docs, Wikipedia, blogs, forums, READMEs, RFCs, search results), with three uses:
+
+1. **A terminal reader:** cleaner than classic text browsers, far lighter than Chromium-based ones.
+2. **A text extractor:** clean text and Markdown for people, scripts and LLM agents, without headless Chromium.
+3. **A library:** the engine crates render HTML for other programs (mail clients, doc viewers, feed readers).
+
+It is not a lighter, incomplete Chromium. **Judge work by one question: does it make a target page read better?** Add a web-platform API or CSS feature when a page in the target set needs it, not for completeness. The target sites, success tests and open decisions are in [`docs/GOALS.md`](docs/GOALS.md); keep it up to date.
+
 **Goals:**
 
 - Render the document web well: articles, docs, Wikipedia, forums, blogs, search results.
+- Extract a page's main content as clean text, Markdown or JSON (a mode separate from `--dump`, which stays a faithful rendering).
 - A keyboard-first TUI: Vim-style navigation, link hints, tabs, history, a URL bar.
 - A hybrid renderer: text as terminal cells, plus real images via the Kitty graphics protocol or Sixel, with a half-block fallback.
 - An engine that knows nothing about terminals: it outputs a display list, and the terminal is just one frontend.
@@ -134,7 +143,7 @@ Because the output is a grid of characters, our "screenshots" are plain text we 
 - **Debug tooling early:** `--dump-styles` and `--dump-layout` now; in-viewer box outlines and a computed-style panel in milestone 6.
 - **Feature matrix:** keep `docs/SUPPORT.md` listing CSS properties and HTML elements as supported, partial or ignored. Update it in the same change as the code.
 - **CI from day one:** a GitHub Actions workflow running `cargo fmt --check`, `cargo clippy -- -D warnings` and `cargo test` on every push.
-- **Drive work from real pages:** pick a target site, see what breaks, fix it, add a fixture.
+- **Drive work from real pages:** pick a target site from `docs/GOALS.md`, see what breaks, fix it, add a fixture.
 
 ## Rules for the agent
 
