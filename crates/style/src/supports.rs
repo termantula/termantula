@@ -71,14 +71,9 @@ fn condition(input: &mut Parser) -> Result<bool, Error> {
 fn in_parens(input: &mut Parser) -> Result<bool, Error> {
     let token = input.next()?.clone();
     match token {
-        Token::ParenthesisBlock => input.parse_nested_block(|input| {
-            if let Ok(holds) = input.try_parse(parse_supports_condition) {
-                return Ok(holds);
-            }
-            let supported = declaration(input);
-            skip_rest(input);
-            Ok(supported)
-        }),
+        Token::ParenthesisBlock => {
+            input.parse_nested_block(|input| Ok(condition_or_declaration(input)))
+        }
         Token::Function(name) if name.eq_ignore_ascii_case("selector") => {
             input.parse_nested_block(|input| {
                 let supported =
@@ -95,6 +90,18 @@ fn in_parens(input: &mut Parser) -> Result<bool, Error> {
         }),
         _ => Err(input.new_error_for_next_token()),
     }
+}
+
+/// Whether the rest of `input`, the inside of brackets, is a condition that
+/// holds or a supported declaration: as in `(display: grid)`, or
+/// `supports(display: grid)` in an `@import`.
+pub(crate) fn condition_or_declaration(input: &mut Parser) -> bool {
+    if let Ok(holds) = input.try_parse(parse_supports_condition) {
+        return holds;
+    }
+    let supported = declaration(input);
+    skip_rest(input);
+    supported
 }
 
 /// Reads what is left of `input`, as a block must be read to its end.

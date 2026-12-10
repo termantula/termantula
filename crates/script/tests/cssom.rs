@@ -185,3 +185,57 @@ fn css_escape_makes_any_text_an_identifier() {
         ]
     );
 }
+
+#[test]
+fn imported_rules_stay_when_a_script_changes_the_stylesheet() {
+    let mut document = Document::parse_with_scripting(
+        "<style id=s>@import 'x.css'; p { font-weight: bold }</style><p id=p>",
+        true,
+    );
+    let mut scripts = Scripts::new().expect("engine");
+    let owner = document.element_by_id("s").expect("style element");
+    let imported = style::Stylesheet::parse("p { color: rgb(1, 2, 3) }");
+    scripts.set_imported_stylesheets([(owner, [("x.css".to_string(), imported)].into())].into());
+    let _ = scripts.run(
+        "const p = document.getElementById('p');
+         console.log(getComputedStyle(p).color);
+         document.getElementById('s').sheet.insertRule('p { font-style: italic }', 2);
+         const style = getComputedStyle(p);
+         console.log(style.color, style.fontWeight, style.fontStyle);",
+        "test.js",
+        &mut document,
+    );
+    let console: Vec<String> = scripts
+        .take_messages()
+        .into_iter()
+        .map(|message| message.text)
+        .collect();
+    assert_eq!(console, ["rgb(1, 2, 3)", "rgb(1, 2, 3) 700 italic"]);
+}
+
+#[test]
+fn imports_loaded_later_keep_rules_scripts_added() {
+    let mut document =
+        Document::parse_with_scripting("<style id=s>@import 'x.css';</style><p id=p>", true);
+    let mut scripts = Scripts::new().expect("engine");
+    let owner = document.element_by_id("s").expect("style element");
+    let _ = scripts.run(
+        "document.getElementById('s').sheet.insertRule('p { font-weight: bold }', 1);",
+        "test.js",
+        &mut document,
+    );
+    let imported = style::Stylesheet::parse("p { color: rgb(1, 2, 3) }");
+    scripts.set_imported_stylesheets([(owner, [("x.css".to_string(), imported)].into())].into());
+    let _ = scripts.run(
+        "const style = getComputedStyle(document.getElementById('p'));
+         console.log(style.color, style.fontWeight);",
+        "test.js",
+        &mut document,
+    );
+    let console: Vec<String> = scripts
+        .take_messages()
+        .into_iter()
+        .map(|message| message.text)
+        .collect();
+    assert_eq!(console, ["rgb(1, 2, 3) 700"]);
+}

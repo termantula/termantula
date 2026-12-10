@@ -412,7 +412,11 @@ impl Page {
         let mut sheets = Vec::new();
         // The linked ones' CSS, by their `<link>`, for the scripts.
         let mut linked = HashMap::new();
+        // The stylesheets each imports, by its element, for the scripts.
+        let mut imported = HashMap::new();
         for (owner, source) in sources {
+            // Each stylesheet's own URL, which its `@import`s are relative to.
+            let mut sheet_url = base.clone();
             let (css, media) = match source {
                 StyleSource::Inline { css, media } => (css, media),
                 StyleSource::Link { href, media } => {
@@ -424,10 +428,13 @@ impl Page {
                             "{} stylesheets are not allowed on this page",
                             link.scheme()
                         )),
-                        Ok(_) => fetched
-                            .next()
-                            .flatten()
-                            .unwrap_or_else(|| Err("not fetched".to_string())),
+                        Ok(link) => {
+                            sheet_url = link;
+                            fetched
+                                .next()
+                                .flatten()
+                                .unwrap_or_else(|| Err("not fetched".to_string()))
+                        }
                     };
                     match result {
                         Ok(css) => {
@@ -441,7 +448,15 @@ impl Page {
                     }
                 }
             };
-            sheets.push(Stylesheet::parse_for_media(&css, &media));
+            let sheet = Stylesheet::parse_for_media(&css, &media);
+            if sheet.imports.is_empty() {
+                sheets.push(sheet);
+                continue;
+            }
+            let mut chain = vec![sheet_url.clone()];
+            let loaded = load_imports(&sheet, &sheet_url, &url, &fetch, &mut chain, &mut warnings);
+            sheets.push(sheet.with_imports(&media, |href| loaded.get(href)));
+            imported.insert(owner, loaded);
         }
 
         let styles = style::compute_styles(&document, &sheets, &viewport);
@@ -464,7 +479,7 @@ impl Page {
             session,
         };
         if let Some(engine) = scripts {
-            page.loaded(engine, linked);
+            page.loaded(engine, linked, imported);
         }
         page
     }
@@ -473,10 +488,16 @@ impl Page {
     /// loaded, with its stylesheets (`load`), keeping what they write to
     /// the console in [`Page::console`], and keeps their engine, for the
     /// listeners they added. If they changed the page, it is styled again.
-    fn loaded(&mut self, mut engine: script::Scripts, linked: HashMap<NodeId, String>) {
+    fn loaded(
+        &mut self,
+        mut engine: script::Scripts,
+        linked: HashMap<NodeId, String>,
+        imported: HashMap<NodeId, HashMap<String, Stylesheet>>,
+    ) {
         let base = paint::document_base_url(&self.document, &self.address);
         engine.set_url(&self.url, &base);
         // They see the page styled and laid out as it is drawn.
+        engine.set_imported_stylesheets(imported);
         engine.set_linked_stylesheets(linked);
         engine.set_images(self.images.clone());
         // `DOMContentLoaded` fired when the page was parsed; `load` waited
@@ -977,6 +998,65 @@ fn may_load_image(page_url: &Url, url: &Url) -> bool {
     url.scheme() == "data" || may_load(page_url, url)
 }
 
+/// How deep `@import`s may go: a stylesheet importing one that imports
+/// another, and so on. Browsers have no limit but loops; this keeps a
+/// server making up new stylesheets forever from stopping the page.
+const MAX_IMPORT_DEPTH: usize = 8;
+
+/// The stylesheets `sheet` imports with `@import`, fetched relative to
+/// `sheet_url`, each with the stylesheets it imports in turn, by the
+/// `@import`'s URL as written. `chain` is the URLs of `sheet` and the
+/// stylesheets importing it: a stylesheet that imports one of them is
+/// left out, so loops end. Those that fail are left out, with a warning.
+fn load_imports(
+    sheet: &Stylesheet,
+    sheet_url: &Url,
+    page_url: &Url,
+    fetch: &(impl Fn(&Url) -> Result<String, String> + Sync),
+    chain: &mut Vec<Url>,
+    warnings: &mut Vec<String>,
+) -> HashMap<String, Stylesheet> {
+    let mut wanted = Vec::new();
+    for import in &sheet.imports {
+        match sheet_url.join(&import.href) {
+            Ok(url) if !may_load(page_url, &url) => warnings.push(format!(
+                "skipped stylesheet {}: {} stylesheets are not allowed on this page",
+                import.href,
+                url.scheme()
+            )),
+            Ok(url) if chain.contains(&url) || chain.len() >= MAX_IMPORT_DEPTH => {
+                warnings.push(format!(
+                    "skipped stylesheet {}: imported in a loop",
+                    import.href
+                ));
+            }
+            Ok(url) => wanted.push((import.href.clone(), url)),
+            Err(_) => warnings.push(format!(
+                "skipped stylesheet {}: not a valid URL",
+                import.href
+            )),
+        }
+    }
+    let urls: Vec<Url> = wanted.iter().map(|(_, url)| url.clone()).collect();
+    let fetched = fetch_all(&urls, fetch);
+    let mut loaded = HashMap::new();
+    for ((href, url), result) in wanted.into_iter().zip(fetched) {
+        let css = match result.unwrap_or_else(|| Err("not fetched".to_string())) {
+            Ok(css) => css,
+            Err(error) => {
+                warnings.push(format!("skipped stylesheet {href}: {error}"));
+                continue;
+            }
+        };
+        let imported = Stylesheet::parse(&css);
+        chain.push(url.clone());
+        let inner = load_imports(&imported, &url, page_url, fetch, chain, warnings);
+        chain.pop();
+        loaded.insert(href, imported.with_imports("", |href| inner.get(href)));
+    }
+    loaded
+}
+
 /// Whether a page at `page_url` may load `url`, such as a stylesheet or
 /// script: from the web, or from a file if it is a file itself.
 fn may_load(page_url: &Url, url: &Url) -> bool {
@@ -1096,6 +1176,50 @@ mod tests {
         );
         assert_eq!(lines(&page, 80), ["   * x"], "b.css comes last, so it wins");
         assert!(page.warnings.is_empty());
+    }
+
+    #[test]
+    fn imported_stylesheets_come_before_the_rules_importing_them() {
+        let (page, requested) = page_with_sheets(
+            "<link rel=stylesheet href=css/main.css>\
+             <style>@import 'only-print.css' print;</style>\
+             <ul><p>x</p><p class=hide>y</p></ul>",
+            "https://example.com/page.html",
+            &[
+                (
+                    "https://example.com/css/main.css",
+                    "@import 'base.css'; p { display: list-item }",
+                ),
+                (
+                    "https://example.com/css/base.css",
+                    "@import url(deep/more.css); p { display: none } @import 'too-late.css';",
+                ),
+                (
+                    "https://example.com/css/deep/more.css",
+                    "@import '../main.css'; .hide { display: none !important }",
+                ),
+                (
+                    "https://example.com/only-print.css",
+                    "p { display: none !important }",
+                ),
+            ],
+        );
+        // Each is relative to the stylesheet importing it; one after a
+        // rule isn't loaded, nor is one importing itself in the end.
+        assert_eq!(
+            requested,
+            [
+                "https://example.com/css/base.css",
+                "https://example.com/css/deep/more.css",
+                "https://example.com/css/main.css",
+                "https://example.com/only-print.css",
+            ]
+        );
+        assert_eq!(lines(&page, 80), ["   * x"]);
+        assert_eq!(
+            page.warnings,
+            ["skipped stylesheet ../main.css: imported in a loop"]
+        );
     }
 
     #[test]

@@ -154,6 +154,9 @@ pub(crate) struct Sheets {
     /// has loaded them. Until then, and for links it couldn't load or that
     /// were added since, links have no sheet.
     linked: Option<HashMap<NodeId, String>>,
+    /// The stylesheets each sheet imports, loaded, by its owner and then by
+    /// the `@import`'s URL as written.
+    imported: HashMap<NodeId, Arc<Imported>>,
     /// Each sheet, by its owner.
     owned: HashMap<NodeId, Sheet>,
     /// The owners in document order, as last found.
@@ -164,6 +167,9 @@ pub(crate) struct Sheets {
     /// The sheets in order, for the cascade, as last put together.
     list: Option<Arc<Vec<Stylesheet>>>,
 }
+
+/// The stylesheets a sheet imports, by the `@import`'s URL as written.
+pub type Imported = HashMap<String, Stylesheet>;
 
 /// One stylesheet.
 #[derive(Debug)]
@@ -177,16 +183,22 @@ struct Sheet {
     /// Its top-level rules, as text and parsed, once a script has asked
     /// for them or changed them.
     rules: Option<Vec<(String, Stylesheet)>>,
+    /// The stylesheets it imports, which the browser loaded.
+    imported: Arc<Imported>,
 }
 
 impl Sheet {
-    /// A sheet made from `css`, for `media`.
-    fn new(css: String, media: String) -> Sheet {
+    /// A sheet made from `css`, for `media`, with the rules of the
+    /// stylesheets it imports, from `imported`.
+    fn new(css: String, media: String, imported: Arc<Imported>) -> Sheet {
+        let parsed = Stylesheet::parse_for_media(&css, &media)
+            .with_imports(&media, |href| imported.get(href));
         Sheet {
-            parsed: Stylesheet::parse_for_media(&css, &media),
+            parsed,
             css,
             media,
             rules: None,
+            imported,
         }
     }
 
@@ -207,16 +219,12 @@ impl Sheet {
 
     /// Puts `parsed` together again from its rules, after a change.
     fn reparse(&mut self) {
-        let parts = self.rules();
-        let rules = parts
-            .iter()
-            .flat_map(|(_, parsed)| parsed.rules.clone())
-            .collect();
-        let layers = parts
-            .iter()
-            .flat_map(|(_, parsed)| parsed.layers.clone())
-            .collect();
-        self.parsed = Stylesheet { rules, layers };
+        let mut sheet = Stylesheet::default();
+        for (_, parsed) in self.rules().iter() {
+            sheet.append(parsed);
+        }
+        let imported = &self.imported;
+        self.parsed = sheet.with_imports(&self.media, |href| imported.get(href));
     }
 }
 
@@ -232,6 +240,23 @@ impl Sheets {
     /// elements, once the browser has loaded them.
     pub(crate) fn set_linked(&mut self, linked: HashMap<NodeId, String>) {
         self.linked = Some(linked);
+        self.forget();
+    }
+
+    /// Takes the stylesheets the page's sheets import, by the element each
+    /// importing sheet comes from, once the browser has loaded them.
+    pub(crate) fn set_imported(&mut self, imported: HashMap<NodeId, Imported>) {
+        self.imported = imported
+            .into_iter()
+            .map(|(owner, sheets)| (owner, Arc::new(sheets)))
+            .collect();
+        // Sheets already made take them, keeping what scripts did to them.
+        for (owner, sheet) in &mut self.owned {
+            if let Some(imported) = self.imported.get(owner) {
+                sheet.imported = imported.clone();
+                sheet.reparse();
+            }
+        }
         self.forget();
     }
 
@@ -334,7 +359,10 @@ impl Sheets {
             };
             let sheet = match self.owned.remove(&owner) {
                 Some(sheet) if sheet.css == css && sheet.media == media => sheet,
-                _ => Sheet::new(css, media),
+                _ => {
+                    let imported = self.imported.get(&owner).cloned().unwrap_or_default();
+                    Sheet::new(css, media, imported)
+                }
             };
             owned.insert(owner, sheet);
             order.push(owner);

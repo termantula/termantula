@@ -541,6 +541,16 @@ impl Scripts {
         rendering.forget();
     }
 
+    /// Gives the scripts the stylesheets the page's stylesheets import with
+    /// `@import`, loaded (with their own imports in them), by the element
+    /// each importing stylesheet comes from, and then by the `@import`'s URL
+    /// as written. Give them before [`Scripts::set_linked_stylesheets`].
+    pub fn set_imported_stylesheets(&mut self, imported: HashMap<NodeId, sheets::Imported>) {
+        let mut rendering = lock(&self.shared.rendering);
+        rendering.sheets.set_imported(imported);
+        rendering.forget();
+    }
+
     /// The page's stylesheets as they stand, in order, for styling it: its
     /// `<style>` elements and loaded linked stylesheets, with the rules its
     /// scripts added to them and took away, and those its scripts added.

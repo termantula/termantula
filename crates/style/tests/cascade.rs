@@ -540,3 +540,52 @@ fn layer_order_is_shared_by_all_of_a_pages_stylesheets() {
     assert_eq!(page.style("a").color, rgb(2, 2, 2));
     assert_eq!(page.style("b").color, rgb(4, 4, 4));
 }
+
+#[test]
+fn imports_are_read_only_before_other_rules() {
+    let sheet = Stylesheet::parse(
+        "@charset 'utf-8';\
+         @layer first;\
+         @import url(a.css);\
+         @import 'b.css' layer(theme) supports(display: grid) screen;\
+         @import 'c.css' supports(display: no-such-display);\
+         @import url('d.css') layer;\
+         p { color: red }\
+         @import 'e.css';",
+    );
+    let hrefs: Vec<&str> = sheet
+        .imports
+        .iter()
+        .map(|import| import.href.as_str())
+        .collect();
+    assert_eq!(hrefs, ["a.css", "b.css", "d.css"]);
+}
+
+#[test]
+fn imported_rules_go_in_their_import_media_and_layer() {
+    let imported =
+        Stylesheet::parse("@layer inner { #a { color: #010101 } } #b { color: #020202 }");
+    let page = Page::new("<p id=a><p id=b><p id=c>");
+    let main = Stylesheet::parse(
+        "@layer theme;\
+         @import 'x.css' layer(base);\
+         @import 'x.css' print;\
+         @layer base { #c { color: #030303 } }\
+         @layer theme { #a, #b, #c { color: #040404 } }",
+    )
+    .with_imports("", |href| (href == "x.css").then_some(&imported));
+    assert_eq!(
+        main.layers
+            .iter()
+            .map(|path| path.join("."))
+            .collect::<Vec<_>>(),
+        ["theme", "base", "base.inner", "inner", "base", "theme"]
+    );
+    let styles = compute_styles(&page.document, &[main], &Viewport::default());
+    let color = |id| styles.get(page.find(id)).and_then(|style| style.color);
+    // `theme` was named before `base`, so the imported layer wins; the
+    // print import doesn't apply on screen.
+    assert_eq!(color("a"), rgb(1, 1, 1));
+    assert_eq!(color("b"), rgb(2, 2, 2));
+    assert_eq!(color("c"), rgb(3, 3, 3));
+}

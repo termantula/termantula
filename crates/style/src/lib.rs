@@ -71,6 +71,24 @@ pub struct Stylesheet {
     /// `["a", "b"]` for `a.b`, or for `@layer b` inside `@layer a`. The
     /// first place a layer is named decides its place in the cascade.
     pub layers: Vec<LayerPath>,
+    /// The stylesheets it imports with `@import`, in order, whose rules come
+    /// before its own once they are loaded: see [`Stylesheet::with_imports`].
+    pub imports: Vec<Import>,
+}
+
+/// An `@import` rule, such as `@import url(print.css) layer(base) print;`.
+/// See https://drafts.csswg.org/css-cascade-5/#at-import
+#[derive(Debug, Clone, PartialEq)]
+pub struct Import {
+    /// The stylesheet's URL as written: relative to the importing
+    /// stylesheet's own URL.
+    pub href: String,
+    /// The media queries its rules apply for, if it has them.
+    media: Option<MediaQueryList>,
+    /// The layer its rules go in, if it has one.
+    layer: Option<LayerPath>,
+    /// How many of the importing stylesheet's layers were named before it.
+    layers_before: usize,
 }
 
 /// A cascade layer's name, as the names of the layers it is inside and its
@@ -107,8 +125,22 @@ impl Stylesheet {
     /// This never fails: like a browser, it skips what it cannot parse.
     pub fn parse(css: &str) -> Stylesheet {
         let mut parser = Parser::new(css);
-        let Parsed { rules, layers } = parse_rule_list(&mut parser);
-        Stylesheet { rules, layers }
+        let mut sheet = Stylesheet::default();
+        // `@import` rules must come before all others but `@layer`
+        // statements; any later are ignored.
+        let mut imports_allowed = true;
+        for item in StyleSheetParser::new(&mut parser, &mut TopLevelParser).flatten() {
+            if imports_allowed {
+                for mut import in item.imports {
+                    import.layers_before = sheet.layers.len();
+                    sheet.imports.push(import);
+                }
+            }
+            imports_allowed &= item.statement;
+            sheet.rules.extend(item.rules);
+            sheet.layers.extend(item.layers);
+        }
+        sheet
     }
 
     /// Parses a stylesheet that applies only to `media`, the value of its
@@ -122,6 +154,72 @@ impl Stylesheet {
             }
         }
         sheet
+    }
+
+    /// Adds `other`'s rules, layers and imports after this one's, as if its
+    /// CSS came after this one's.
+    pub fn append(&mut self, other: &Stylesheet) {
+        let named = self.layers.len();
+        self.imports
+            .extend(other.imports.iter().map(|import| Import {
+                layers_before: import.layers_before + named,
+                ..import.clone()
+            }));
+        self.rules.extend(other.rules.iter().cloned());
+        self.layers.extend(other.layers.iter().cloned());
+    }
+
+    /// This stylesheet, with the rules of those it imports put before its
+    /// own, as they would be if their CSS were there. `imported` finds each
+    /// loaded stylesheet by its `@import`'s `href` (with its own imports
+    /// already in it); one it doesn't find is left out. `media` is the
+    /// stylesheet's `media` attribute, as for [`Stylesheet::parse_for_media`]:
+    /// the imported rules apply only for it too.
+    pub fn with_imports<'a>(
+        self,
+        media: &str,
+        imported: impl Fn(&str) -> Option<&'a Stylesheet>,
+    ) -> Stylesheet {
+        let attribute = (!media.trim().is_empty()).then(|| MediaQueryList::parse(media));
+        let mut rules = Vec::new();
+        let mut layers = Vec::new();
+        let mut own_layers = self.layers.into_iter();
+        let mut named = 0;
+        for import in self.imports {
+            let Some(sheet) = imported(&import.href) else {
+                continue;
+            };
+            // The layers this stylesheet named before the `@import` come
+            // before those of the stylesheet it imports.
+            let before = import.layers_before.saturating_sub(named);
+            layers.extend(own_layers.by_ref().take(before));
+            named = named.max(import.layers_before);
+            let mut parsed = Parsed {
+                rules: sheet.rules.clone(),
+                layers: sheet.layers.clone(),
+                ..Parsed::default()
+            };
+            if let Some(path) = &import.layer {
+                parsed = parsed.in_layer(path);
+            }
+            for rule in &mut parsed.rules {
+                if let Some(media) = &import.media {
+                    rule.media.insert(0, media.clone());
+                }
+                if let Some(media) = &attribute {
+                    rule.media.insert(0, media.clone());
+                }
+            }
+            rules.extend(parsed.rules);
+            layers.extend(parsed.layers);
+        }
+        layers.extend(own_layers);
+        rules.extend(self.rules);
+        Stylesheet {
+            rules,
+            layers,
+            imports: Vec::new(),
+        }
     }
 }
 
@@ -200,11 +298,16 @@ pub fn parse_declarations(css: &str) -> Vec<Declaration> {
     parse_declaration_list(&mut parser)
 }
 
-/// Rules parsed, and the layers they name, in order.
+/// Rules parsed, and the layers they name and stylesheets they import, in
+/// order.
 #[derive(Default)]
 struct Parsed {
     rules: Vec<Rule>,
     layers: Vec<LayerPath>,
+    imports: Vec<Import>,
+    /// Whether this came from an `@import` or `@layer` statement, which
+    /// later `@import`s may follow.
+    statement: bool,
 }
 
 impl Parsed {
@@ -273,7 +376,7 @@ impl<'i> QualifiedRuleParser<'i> for TopLevelParser {
                 media: Vec::new(),
                 layer: Vec::new(),
             }],
-            layers: Vec::new(),
+            ..Parsed::default()
         })
     }
 }
@@ -287,6 +390,8 @@ enum AtRulePrelude {
     /// `@layer`, with the layers it names: one for a block (none for a
     /// layer without a name), any number for a statement (`@layer a, b;`).
     Layer(Vec<LayerPath>),
+    /// `@import`, unless its `supports()` condition doesn't hold.
+    Import(Option<Import>),
 }
 
 /// `@media` blocks give the rules inside them, each marked with the block's
@@ -317,6 +422,8 @@ impl<'i> AtRuleParser<'i> for TopLevelParser {
             Ok(AtRulePrelude::Layer(
                 input.parse_comma_separated(parse_layer_name)?,
             ))
+        } else if name.eq_ignore_ascii_case("import") {
+            parse_import(input).map(AtRulePrelude::Import)
         } else {
             Err(input.new_error_for_next_token())
         }
@@ -354,6 +461,8 @@ impl<'i> AtRuleParser<'i> for TopLevelParser {
                 };
                 Ok(parse_rule_list(input).in_layer(&path))
             }
+            // `@import` has no block.
+            AtRulePrelude::Import(_) => Err(input.new_error_for_next_token()),
         }
     }
 
@@ -364,12 +473,53 @@ impl<'i> AtRuleParser<'i> for TopLevelParser {
     ) -> Result<Parsed, ()> {
         match prelude {
             AtRulePrelude::Layer(layers) if !layers.is_empty() => Ok(Parsed {
-                rules: Vec::new(),
                 layers,
+                statement: true,
+                ..Parsed::default()
+            }),
+            AtRulePrelude::Import(import) => Ok(Parsed {
+                imports: import.into_iter().collect(),
+                statement: true,
+                ..Parsed::default()
             }),
             _ => Err(()),
         }
     }
+}
+
+/// Parses what follows `@import`: a URL, then perhaps `layer` or
+/// `layer(name)`, `supports(...)` and media queries. Nothing if the
+/// `supports()` condition doesn't hold.
+fn parse_import(input: &mut Parser) -> Result<Option<Import>, Error> {
+    let href = input.expect_url_or_string()?.to_string();
+    let layer = if input
+        .try_parse(|input| input.expect_ident_matching("layer"))
+        .is_ok()
+    {
+        Some(vec![anonymous_layer_name()])
+    } else if input
+        .try_parse(|input| input.expect_function_matching("layer"))
+        .is_ok()
+    {
+        Some(input.parse_nested_block(|input| {
+            let path = parse_layer_name(input)?;
+            input.expect_exhausted()?;
+            Ok(path)
+        })?)
+    } else {
+        None
+    };
+    let supported = input
+        .try_parse(|input| input.expect_function_matching("supports"))
+        .is_err()
+        || input.parse_nested_block(|input| Ok(supports::condition_or_declaration(input)))?;
+    let media = (!input.is_exhausted()).then(|| media::parse_media_query_list(input));
+    Ok(supported.then_some(Import {
+        href,
+        media,
+        layer,
+        layers_before: 0,
+    }))
 }
 
 /// Parses a layer's name, such as `framework.base`.
