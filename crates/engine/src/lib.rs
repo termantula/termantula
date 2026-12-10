@@ -1621,6 +1621,36 @@ mod tests {
     }
 
     #[test]
+    fn shadow_trees_are_drawn_in_place_of_their_hosts_children() {
+        // One shadow tree from the page's HTML, one a script attaches, as
+        // a component library's custom element does.
+        let page = Page::from_html(
+            "<style>p { display: none }</style>\
+             <div><template shadowrootmode=open>\
+               <style>div { display: block } p { display: inline }</style>\
+               <div>Top</div><p>[<slot name=title>No title</slot>]</p>\
+               <div><slot>Fallback</slot></div><p>[<slot name=nothing>Empty</slot>]</p>\
+             </template><b slot=title>Title</b><i>Body</i> text<u slot=x>Not shown</u></div>\
+             <x-greeting>Reader</x-greeting>\
+             <script>\
+               customElements.define('x-greeting', class extends HTMLElement {\
+                 constructor() {\
+                   super();\
+                   this.attachShadow({ mode: 'closed' }).innerHTML =\
+                     '<style>:host { display: block }</style>Hello, <slot></slot>!';\
+                 }\
+               });\
+             </script>",
+            url("https://example.com/"),
+            scripted(),
+        );
+        assert_eq!(
+            lines(&page, 80),
+            ["Top", "[Title]", "Body text", "[Empty]", "Hello, Reader!"]
+        );
+    }
+
+    #[test]
     fn rules_scripts_put_in_stylesheets_style_the_page() {
         // As CSS-in-JS libraries do: a <style> of their own, filled with
         // insertRule, while the page loads and after.

@@ -45,24 +45,62 @@ impl Selector {
     /// A selector with a pseudo-element (`p::before`) never matches: it
     /// styles generated content, not the element itself.
     pub fn matches(&self, document: &Document, element: NodeId) -> bool {
-        if self.pseudo_element.is_some() {
-            return false;
-        }
-        match self.steps.len() {
-            0 => false,
-            len => matches_up_to(&self.steps, len - 1, document, element),
-        }
+        self.matches_in(document, element, None, false)
     }
 
     /// Whether this selector matches pseudo-element `name` (such as
     /// `after`) of `element`, which must be an element in `document`.
     pub fn matches_pseudo_element(&self, document: &Document, element: NodeId, name: &str) -> bool {
-        if self.pseudo_element.as_deref() != Some(name) {
+        self.matches_in(document, element, Some(name), false)
+    }
+
+    /// Whether this selector, from a stylesheet in a shadow tree, matches
+    /// that tree's host `host` (or its pseudo-element `pseudo_element`).
+    /// Seen from inside, the host is "featureless": only `:host` matches
+    /// it.
+    /// See https://drafts.csswg.org/css-scoping-1/#host-element-in-tree
+    pub(crate) fn matches_host(
+        &self,
+        document: &Document,
+        host: NodeId,
+        pseudo_element: Option<&str>,
+    ) -> bool {
+        self.matches_in(document, host, pseudo_element, true)
+    }
+
+    /// Whether this `::slotted()` selector, from a stylesheet in a shadow
+    /// tree, matches `element`: a slot in that tree that matches the
+    /// selector shows `element`, which matches the compound in brackets.
+    pub(crate) fn matches_slotted(&self, document: &Document, element: NodeId) -> bool {
+        let Some(compound) = &self.slotted else {
+            return false;
+        };
+        let Some(slot) = document.assigned_slot(element) else {
+            return false;
+        };
+        compound_matches(compound, document, element, false)
+            && match self.steps.len() {
+                0 => false,
+                len => matches_up_to(&self.steps, len - 1, document, slot, false),
+            }
+    }
+
+    /// Whether this selector matches `element`, or its pseudo-element
+    /// `pseudo_element`; with `featureless`, as a shadow host seen from
+    /// inside its shadow tree.
+    fn matches_in(
+        &self,
+        document: &Document,
+        element: NodeId,
+        pseudo_element: Option<&str>,
+        featureless: bool,
+    ) -> bool {
+        if self.pseudo_element.as_deref() != pseudo_element {
             return false;
         }
         match self.steps.len() {
             0 => false,
-            len => matches_up_to(&self.steps, len - 1, document, element),
+            len => matches_up_to(&self.steps, len - 1, document, element, featureless),
         }
     }
 
@@ -75,50 +113,85 @@ impl Selector {
         if self.pseudo_element.is_some() {
             specificity.types += 1;
         }
+        if let Some(compound) = &self.slotted {
+            specificity = specificity + compound_specificity(compound);
+        }
         specificity
     }
 }
 
-/// Whether `steps[..=last]` matches with `steps[last]` on `element`.
+/// Whether `steps[..=last]` matches with `steps[last]` on `element`
+/// (a featureless shadow host, with `featureless`).
 ///
 /// Selectors are matched from right to left, like browsers do: the last
 /// compound is checked against the element itself, then the combinator
 /// says where to look for the one before it.
-fn matches_up_to(steps: &[Step], last: usize, document: &Document, element: NodeId) -> bool {
-    if !compound_matches(&steps[last].compound, document, element) {
+fn matches_up_to(
+    steps: &[Step],
+    last: usize,
+    document: &Document,
+    element: NodeId,
+    featureless: bool,
+) -> bool {
+    if !compound_matches(&steps[last].compound, document, element, featureless) {
         return false;
     }
     if last == 0 {
         return true;
     }
     let previous = last - 1;
+    let up = |(parent, featureless)| matches_up_to(steps, previous, document, parent, featureless);
+    // A featureless host has no siblings, as seen from its shadow tree.
+    let siblings = || previous_sibling_elements(document, element).filter(move |_| !featureless);
     match steps[last].combinator {
-        Combinator::Child => parent_element(document, element)
-            .is_some_and(|parent| matches_up_to(steps, previous, document, parent)),
+        Combinator::Child => parent_element(document, element, featureless).is_some_and(up),
         Combinator::Descendant => {
             // Try each ancestor in turn, nearest first.
-            let mut ancestor = parent_element(document, element);
-            while let Some(id) = ancestor {
-                if matches_up_to(steps, previous, document, id) {
+            let mut ancestor = parent_element(document, element, featureless);
+            while let Some(found) = ancestor {
+                if up(found) {
                     return true;
                 }
-                ancestor = parent_element(document, id);
+                ancestor = parent_element(document, found.0, found.1);
             }
             false
         }
-        Combinator::NextSibling => previous_sibling_elements(document, element)
+        Combinator::NextSibling => siblings()
             .next()
-            .is_some_and(|sibling| matches_up_to(steps, previous, document, sibling)),
-        Combinator::SubsequentSibling => previous_sibling_elements(document, element)
-            .any(|sibling| matches_up_to(steps, previous, document, sibling)),
+            .is_some_and(|sibling| up((sibling, false))),
+        Combinator::SubsequentSibling => siblings().any(|sibling| up((sibling, false))),
     }
 }
 
-/// Whether every condition in `compound` holds for `element`.
-fn compound_matches(compound: &Compound, document: &Document, id: NodeId) -> bool {
+/// Whether every condition in `compound` holds for `element`; with
+/// `featureless`, for a shadow host seen from inside its shadow tree,
+/// which only `:host` matches.
+fn compound_matches(
+    compound: &Compound,
+    document: &Document,
+    id: NodeId,
+    featureless: bool,
+) -> bool {
     let Some(element) = document.node(id).as_element() else {
         return false;
     };
+    if featureless {
+        return compound.tag.is_none()
+            && compound.ids.is_empty()
+            && compound.classes.is_empty()
+            && compound.attributes.is_empty()
+            && !compound.pseudo_classes.is_empty()
+            && compound
+                .pseudo_classes
+                .iter()
+                .all(|pseudo_class| match pseudo_class {
+                    PseudoClass::Host(None) => true,
+                    PseudoClass::Host(Some(list)) => {
+                        list.iter().any(|selector| selector.matches(document, id))
+                    }
+                    _ => false,
+                });
+    }
     if let Some(tag) = &compound.tag {
         // Our selectors store tag names in lower case; SVG has some mixed
         // case names, like `foreignObject`.
@@ -277,6 +350,8 @@ fn pseudo_class_matches(
         PseudoClass::Is(list) | PseudoClass::Where(list) => {
             list.iter().any(|selector| selector.matches(document, id))
         }
+        // Only a featureless host matches `:host` (see `compound_matches`).
+        PseudoClass::Host(_) => false,
     }
 }
 
@@ -330,12 +405,19 @@ fn nth_matches(a: i32, b: i32, position: i64) -> bool {
     difference % a == 0 && difference / a >= 0
 }
 
-/// The element's parent, if that is an element (not the document).
-fn parent_element(document: &Document, id: NodeId) -> Option<NodeId> {
-    document
-        .node(id)
-        .parent()
-        .filter(|&parent| document.node(parent).as_element().is_some())
+/// The element's parent, if that is an element (not the document), and
+/// whether it is featureless. Above the top of a shadow tree is its host,
+/// featureless; above a featureless host is nothing.
+/// See https://drafts.csswg.org/css-scoping-1/#selectors-data-model
+fn parent_element(document: &Document, id: NodeId, featureless: bool) -> Option<(NodeId, bool)> {
+    if featureless {
+        return None;
+    }
+    let parent = document.node(id).parent()?;
+    if document.node(parent).as_element().is_some() {
+        return Some((parent, false));
+    }
+    document.shadow(parent).map(|shadow| (shadow.host(), true))
 }
 
 /// The elements before this one with the same parent, nearest first.
@@ -373,6 +455,17 @@ fn compound_specificity(compound: &Compound) -> Specificity {
                     .unwrap_or_default(),
                 // `:where()` adds nothing; that is its purpose.
                 PseudoClass::Where(_) => Specificity::default(),
+                // A pseudo-class, and the most specific selector in it.
+                PseudoClass::Host(Some(list)) => {
+                    Specificity {
+                        classes: 1,
+                        ..Specificity::default()
+                    } + list
+                        .iter()
+                        .map(Selector::specificity)
+                        .max()
+                        .unwrap_or_default()
+                }
                 _ => Specificity {
                     classes: 1,
                     ..Specificity::default()

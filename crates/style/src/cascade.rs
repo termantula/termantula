@@ -11,7 +11,8 @@ use dom::{Document, NodeData, NodeId};
 use crate::custom::{self, CustomProperties};
 use crate::flex::FlexStyle;
 use crate::grid::GridStyle;
-use crate::index::{AncestorKeys, SelectorIndex};
+use crate::index::{AncestorKeys, Entry, SelectorIndex};
+use crate::selector::PseudoClass;
 
 use crate::{
     BorderStyle, BoxSizing, CaptionSide, Clear, Color, ContentPart, CssWideKeyword, Declaration,
@@ -254,7 +255,8 @@ impl Styles {
         self.styles.get(node.index()).and_then(Option::as_ref)
     }
 
-    /// A readable, indented list of the document's elements and their
+    /// A readable, indented list of the document's elements (in the flat
+    /// tree, with shadow trees in place of their hosts' children) and their
     /// styles, for debugging and tests. Each element shows its `display`,
     /// and any other property that is not at its initial value.
     pub fn dump(&self, document: &Document) -> String {
@@ -275,7 +277,7 @@ impl Styles {
                 out.push('\n');
                 child_depth = depth + 1;
             }
-            for &child in node.children().iter().rev() {
+            for &child in document.flat_children(id).iter().rev() {
                 stack.push((child, child_depth));
             }
         }
@@ -517,8 +519,20 @@ pub fn style_sources_with_owners(document: &Document) -> Vec<(NodeId, StyleSourc
 /// [`style_sources`]); the built-in user-agent stylesheet comes before them,
 /// and each element's `style` attribute after.
 pub fn compute_styles(document: &Document, author: &[Stylesheet], viewport: &Viewport) -> Styles {
-    let cascade = Cascade::new(document, author, viewport);
+    // Each tree's rules: the document's, then those of each set of
+    // shadow-tree stylesheets.
+    let order = styling_order(document);
+    let shadow_sheets = ShadowSheets::new(document, &order);
+    let mut cascades = vec![Cascade::new(document, author, viewport)];
+    cascades.extend(
+        shadow_sheets
+            .sets
+            .iter()
+            .map(|sheets| Cascade::new(document, sheets, viewport)),
+    );
     let mut styles = vec![None; document.len()];
+    // Which of `cascades` each element's tree uses.
+    let mut tree_of: Vec<usize> = vec![0; document.len()];
 
     // Custom properties, kept like an arena: a list of sets, and for each
     // node the index of its set in the list. Most elements declare none, so
@@ -532,10 +546,58 @@ pub fn compute_styles(document: &Document, author: &[Stylesheet], viewport: &Vie
     let mut child_keys: Vec<Option<Rc<AncestorKeys>>> = vec![None; document.len()];
     let no_ancestors = Rc::new(AncestorKeys::default());
 
-    // Parents come before their children, so each parent's style is ready
-    // when its children need to inherit from it.
-    for id in elements_in_order(document) {
-        let parent_id = document.node(id).parent();
+    // Parents come before their children, in the flat tree too (see
+    // `styling_order`), so each parent's style is ready when its children
+    // need to inherit from it.
+    for (id, root) in order {
+        let tree = match root {
+            Some(root) => shadow_sheets.cascade_of(root),
+            None => 0,
+        };
+        if let Some(slot) = tree_of.get_mut(id.index()) {
+            *slot = tree;
+        }
+        let Some(cascade) = cascades.get(tree) else {
+            continue;
+        };
+        let dom_parent = document.node(id).parent();
+        // A shadow host's child goes where its slot is, and inherits from
+        // it. One that no slot shows isn't drawn; it inherits from the
+        // host, as it would in other browsers if a slot came to show it.
+        let slot = dom_parent
+            .filter(|&parent| document.shadow_root(parent).is_some())
+            .and_then(|_| document.assigned_slot(id));
+        let parent_id = match dom_parent.and_then(|parent| document.shadow(parent)) {
+            Some(shadow) => Some(shadow.host()),
+            None => slot.or(dom_parent),
+        };
+
+        // Rules from other trees that reach this element: `:host` rules
+        // of its own shadow tree, and `::slotted()` rules of its slot's.
+        let mut outer = Vec::new();
+        if let Some(shadow_root) = document.shadow_root(id)
+            && let Some(inner) = cascades.get(shadow_sheets.cascade_of(shadow_root))
+            && inner.has_host_rules
+        {
+            outer.push(Scope {
+                cascade: inner,
+                ancestors: &no_ancestors,
+                reach: Reach::Host,
+            });
+        }
+        if let Some(slot) = slot
+            && let Some(inner) = tree_of
+                .get(slot.index())
+                .and_then(|&tree| cascades.get(tree))
+            && !inner.slotted.is_empty()
+        {
+            outer.push(Scope {
+                cascade: inner,
+                ancestors: &no_ancestors,
+                reach: Reach::Slotted,
+            });
+        }
+
         // Borrowed, not copied: the borrow ends before this element's
         // style is stored below.
         let parent = parent_id.and_then(|parent| styles.get(parent.index())?.as_ref());
@@ -544,10 +606,13 @@ pub fn compute_styles(document: &Document, author: &[Stylesheet], viewport: &Vie
             .unwrap_or(0);
         let empty = CustomProperties::new();
         let inherited = custom_sets.get(parent_set).unwrap_or(&empty);
-        let ancestors = parent_id
+        // Selectors look up the element's own tree, so its ancestors are
+        // those in its tree.
+        let ancestors = dom_parent
             .and_then(|parent| child_keys.get(parent.index())?.clone())
             .unwrap_or_else(|| Rc::clone(&no_ancestors));
-        let (style, declared) = cascade.style_of(document, id, parent, inherited, &ancestors);
+        let (style, declared) =
+            cascade.style_of(document, id, parent, inherited, &ancestors, &outer);
         if let Some(element) = document.node(id).as_element()
             && !document.node(id).children().is_empty()
             && let Some(slot) = child_keys.get_mut(id.index())
@@ -569,6 +634,101 @@ pub fn compute_styles(document: &Document, author: &[Stylesheet], viewport: &Vie
         }
     }
     Styles { styles }
+}
+
+/// The stylesheets of the document's shadow trees: the `<style>` elements
+/// in each, which apply only in that tree. Trees with the same stylesheets,
+/// as every copy of a component has, share one set, parsed once.
+struct ShadowSheets {
+    /// Each different set of stylesheets.
+    sets: Vec<Vec<Stylesheet>>,
+    /// The index in `sets` of each shadow root's set.
+    set_of: HashMap<NodeId, usize>,
+}
+
+impl ShadowSheets {
+    /// Those of the shadow roots in `order` (see [`styling_order`]).
+    fn new(document: &Document, order: &[(NodeId, Option<NodeId>)]) -> ShadowSheets {
+        let mut sheets = ShadowSheets {
+            sets: Vec::new(),
+            set_of: HashMap::new(),
+        };
+        // The stylesheets of each root, as (css, media) pairs, in order.
+        let mut sources: HashMap<NodeId, Vec<(String, String)>> = HashMap::new();
+        for &(id, root) in order {
+            let Some(root) = root else {
+                continue;
+            };
+            let list = sources.entry(root).or_default();
+            let Some(element) = document.node(id).as_element() else {
+                continue;
+            };
+            if element.is_html() && element.name() == "style" {
+                let css: String = document
+                    .node(id)
+                    .children()
+                    .iter()
+                    .filter_map(|&child| document.node(child).as_text())
+                    .collect();
+                let media = element.attribute("media").unwrap_or("").to_string();
+                list.push((css, media));
+            }
+        }
+        let mut by_sources: HashMap<Vec<(String, String)>, usize> = HashMap::new();
+        for &(_, root) in order {
+            let Some(root) = root else {
+                continue;
+            };
+            if sheets.set_of.contains_key(&root) {
+                continue;
+            }
+            let list = sources.remove(&root).unwrap_or_default();
+            let index = match by_sources.get(&list) {
+                Some(&index) => index,
+                None => {
+                    let parsed = list
+                        .iter()
+                        .map(|(css, media)| Stylesheet::parse_for_media(css, media))
+                        .collect();
+                    sheets.sets.push(parsed);
+                    by_sources.insert(list, sheets.sets.len() - 1);
+                    sheets.sets.len() - 1
+                }
+            };
+            sheets.set_of.insert(root, index);
+        }
+        sheets
+    }
+
+    /// The index in the list of cascades (the document's first, then one
+    /// for each set) of shadow root `root`'s.
+    fn cascade_of(&self, root: NodeId) -> usize {
+        self.set_of.get(&root).map_or(0, |&set| set + 1)
+    }
+}
+
+/// The elements of the document and of the shadow trees in it, each with
+/// its tree's shadow root (`None` for the document's own tree), in an
+/// order where each comes after its parent in the flat tree: a shadow
+/// host, then its shadow tree, then its own children, which the shadow
+/// tree's slots show. Skips `<template>` contents, which are not part of
+/// the page.
+fn styling_order(document: &Document) -> Vec<(NodeId, Option<NodeId>)> {
+    let mut found = Vec::new();
+    let mut stack = vec![(document.root(), None)];
+    while let Some((id, root)) = stack.pop() {
+        let node = document.node(id);
+        if matches!(node.data(), NodeData::Element(_)) {
+            found.push((id, root));
+        }
+        // Children are pushed in reverse so the first is visited first.
+        stack.extend(node.children().iter().rev().map(|&child| (child, root)));
+        // And the shadow root last, so that it is visited before them.
+        if let Some(shadow_root) = document.shadow_root(id) {
+            stack.push((shadow_root, Some(shadow_root)));
+        }
+    }
+    found
 }
 
 /// The computed style of `element` alone, as [`compute_styles`] would
@@ -601,7 +761,7 @@ pub fn compute_style(
     let mut ancestors = AncestorKeys::default();
     for &id in chain.iter().rev() {
         let (style, declared) =
-            cascade.style_of(document, id, parent.as_ref(), &custom, &ancestors);
+            cascade.style_of(document, id, parent.as_ref(), &custom, &ancestors, &[]);
         if let Some(element) = document.node(id).as_element() {
             ancestors = ancestors.with(element);
         }
@@ -639,6 +799,31 @@ struct Cascade<'a> {
     before_index: SelectorIndex<'a>,
     /// Those for `::after` boxes.
     after_index: SelectorIndex<'a>,
+    /// The `::slotted()` selectors, which style elements in another tree.
+    slotted: Vec<Entry>,
+    /// Whether any selector has `:host` in it, which styles an element in
+    /// another tree.
+    has_host_rules: bool,
+}
+
+/// How the rules of a tree reach an element.
+#[derive(Debug, Clone, Copy, PartialEq, Eq)]
+enum Reach {
+    /// The element is in the tree.
+    Own,
+    /// The element is the tree's shadow host: `:host` rules.
+    Host,
+    /// The element is shown by a slot in the tree: `::slotted()` rules.
+    Slotted,
+}
+
+/// The rules of one tree, as they reach an element.
+#[derive(Clone, Copy)]
+struct Scope<'s, 'a> {
+    cascade: &'s Cascade<'a>,
+    /// The ids, classes and tags of the element's ancestors in the tree.
+    ancestors: &'s AncestorKeys,
+    reach: Reach,
 }
 
 impl<'a> Cascade<'a> {
@@ -661,12 +846,38 @@ impl<'a> Cascade<'a> {
             .iter()
             .map(|(rule, _)| ranks.get(&rule.layer).copied().unwrap_or(unlayered))
             .collect();
+        let mut slotted = Vec::new();
+        let mut has_host_rules = false;
+        for (rule_index, (rule, _)) in rules.iter().enumerate() {
+            for (selector_index, selector) in rule.selectors.iter().enumerate() {
+                if selector.slotted.is_some() {
+                    slotted.push((rule_index as u32, selector_index as u32));
+                }
+                has_host_rules |= selector.steps.iter().any(|step| {
+                    step.compound
+                        .pseudo_classes
+                        .iter()
+                        .any(|pseudo_class| matches!(pseudo_class, PseudoClass::Host(_)))
+                });
+            }
+        }
         Cascade {
             layers,
             index: SelectorIndex::new(&rules, None),
             before_index: SelectorIndex::new(&rules, Some("before")),
             after_index: SelectorIndex::new(&rules, Some("after")),
             rules,
+            slotted,
+            has_host_rules,
+        }
+    }
+
+    /// The index of the selectors for `pseudo_element`, or for elements.
+    fn index(&self, pseudo_element: Option<&str>) -> &SelectorIndex<'a> {
+        match pseudo_element {
+            Some("before") => &self.before_index,
+            Some("after") => &self.after_index,
+            _ => &self.index,
         }
     }
 
@@ -674,7 +885,8 @@ impl<'a> Cascade<'a> {
     /// for the root element) and who inherits the custom properties
     /// `inherited`; and the custom properties it has, if it declares any
     /// (else it has those it inherits). `ancestors` are its ancestors' ids,
-    /// classes and tags, to rule out selectors quickly.
+    /// classes and tags, to rule out selectors quickly. `outer` are the
+    /// rules of other trees that reach it.
     fn style_of(
         &self,
         document: &Document,
@@ -682,7 +894,14 @@ impl<'a> Cascade<'a> {
         parent: Option<&ComputedStyle>,
         inherited: &CustomProperties,
         ancestors: &AncestorKeys,
+        outer: &[Scope],
     ) -> (ComputedStyle, Option<CustomProperties>) {
+        let mut scopes = vec![Scope {
+            cascade: self,
+            ancestors,
+            reach: Reach::Own,
+        }];
+        scopes.extend_from_slice(outer);
         let initial = ComputedStyle::INITIAL;
         let is_root = parent.is_none();
         let parent = parent.unwrap_or(&initial);
@@ -694,14 +913,7 @@ impl<'a> Cascade<'a> {
             .map(parse_declarations)
             .unwrap_or_default();
         let hints = crate::hints::hints(document, id);
-        let declarations = cascade(
-            document,
-            id,
-            (&self.rules, &self.layers, &self.index, ancestors),
-            &hints,
-            &style_attribute,
-            None,
-        );
+        let declarations = cascade(document, id, &scopes, &hints, &style_attribute, None);
 
         let declared: Vec<(&str, &str)> = declarations
             .iter()
@@ -719,8 +931,8 @@ impl<'a> Cascade<'a> {
             // See https://www.w3.org/TR/css-display-3/#transformations
             style.display = blockify(style.display);
         }
-        let before = self.pseudo_style(document, id, ancestors, &style, custom, "before");
-        let after = self.pseudo_style(document, id, ancestors, &style, custom, "after");
+        let before = pseudo_style(document, id, &scopes, &style, custom, "before");
+        let after = pseudo_style(document, id, &scopes, &style, custom, "after");
         if let Some(after) = &after
             && after.display != Display::None
         {
@@ -732,46 +944,36 @@ impl<'a> Cascade<'a> {
         style.after = after.filter(|pseudo| makes_box(pseudo)).map(Box::new);
         (style, own)
     }
+}
 
-    /// The style of element `id`'s `::before` or `::after` (`name`), if any
-    /// rule is for it. It inherits from the element's `style`.
-    /// See https://www.w3.org/TR/css-pseudo-4/#generated-content
-    fn pseudo_style(
-        &self,
-        document: &Document,
-        id: NodeId,
-        ancestors: &AncestorKeys,
-        style: &ComputedStyle,
-        custom: &CustomProperties,
-        name: &str,
-    ) -> Option<ComputedStyle> {
-        let index = if name == "before" {
-            &self.before_index
-        } else {
-            &self.after_index
-        };
-        if index.is_empty() {
-            return None;
-        }
-        let declarations = cascade(
-            document,
-            id,
-            (&self.rules, &self.layers, index, ancestors),
-            &[],
-            &[],
-            Some(name),
-        );
-        if declarations.is_empty() {
-            return None;
-        }
-        let mut pseudo = compute(&declarations, style, custom);
-        // An absolutely positioned or floated one is block-level, as an
-        // element is.
-        if pseudo.position.is_out_of_flow() || pseudo.float != Float::None {
-            pseudo.display = blockify(pseudo.display);
-        }
-        Some(pseudo)
+/// The style of element `id`'s `::before` or `::after` (`name`), if any
+/// rule of `scopes` is for it. It inherits from the element's `style`.
+/// See https://www.w3.org/TR/css-pseudo-4/#generated-content
+fn pseudo_style(
+    document: &Document,
+    id: NodeId,
+    scopes: &[Scope],
+    style: &ComputedStyle,
+    custom: &CustomProperties,
+    name: &str,
+) -> Option<ComputedStyle> {
+    let none = scopes
+        .iter()
+        .all(|scope| scope.reach == Reach::Slotted || scope.cascade.index(Some(name)).is_empty());
+    if none {
+        return None;
     }
+    let declarations = cascade(document, id, scopes, &[], &[], Some(name));
+    if declarations.is_empty() {
+        return None;
+    }
+    let mut pseudo = compute(&declarations, style, custom);
+    // An absolutely positioned or floated one is block-level, as an
+    // element is.
+    if pseudo.position.is_out_of_flow() || pseudo.float != Float::None {
+        pseudo.display = blockify(pseudo.display);
+    }
+    Some(pseudo)
 }
 
 /// Where a declaration comes from, in increasing order of priority.
@@ -797,6 +999,11 @@ enum Origin {
 #[derive(Debug, Clone, Copy, PartialEq, Eq, PartialOrd, Ord)]
 struct Precedence {
     origin: Origin,
+    /// For declarations from different trees (a shadow tree's rules for
+    /// its host, or for the elements its slots show): normal ones from the
+    /// element's own tree win, and `!important` ones from the other tree.
+    /// See https://drafts.csswg.org/css-cascade-5/#cascade-context
+    context: bool,
     /// Whether it comes from a `style` attribute, which beats any selector.
     style_attribute: bool,
     /// Its cascade layer's place: for normal declarations, later layers
@@ -810,10 +1017,10 @@ struct Precedence {
 
 /// The declarations that apply to `element`, sorted from lowest to highest
 /// precedence, so that applying them in order leaves the winner in place.
-/// `rules` are the rules that apply at this viewport, in order, each with
-/// whether it is the page's; `hints` holds the declarations its HTML
-/// attributes stand for, and `style_attribute` those of its `style`
-/// attribute. With `pseudo_element`, they are those for that
+/// `scopes` are the rules that apply at this viewport, from the element's
+/// own tree and any others that reach it; `hints` holds the declarations
+/// its HTML attributes stand for, and `style_attribute` those of its
+/// `style` attribute. With `pseudo_element`, they are those for that
 /// pseudo-element of the element instead (`after` for `::after`).
 ///
 /// The `'a` says that the declarations returned are borrowed from the
@@ -821,16 +1028,20 @@ struct Precedence {
 fn cascade<'a>(
     document: &Document,
     element: NodeId,
-    (rules, layers, index, ancestors): (&[(&'a Rule, bool)], &[u32], &SelectorIndex, &AncestorKeys),
+    scopes: &[Scope<'_, 'a>],
     hints: &'a [Declaration],
     style_attribute: &'a [Declaration],
     pseudo_element: Option<&str>,
 ) -> Vec<&'a Declaration> {
+    // `context` is true for the element's own tree's normal declarations
+    // and for other trees' important ones (see `Precedence`).
+    let context = |own: bool, important: bool| own != important;
     let mut found: Vec<(Precedence, &Declaration)> = hints
         .iter()
         .map(|declaration| {
             let precedence = Precedence {
                 origin: Origin::PresentationalHint,
+                context: true,
                 style_attribute: false,
                 layer: 0,
                 specificity: Specificity::default(),
@@ -839,58 +1050,97 @@ fn cascade<'a>(
             (precedence, declaration)
         })
         .collect();
-    let candidates = document
-        .node(element)
-        .as_element()
-        .map(|data| index.candidates(data))
-        .unwrap_or_default();
-    // The rules with a selector that matches, with its specificity. Most
-    // candidates don't match, so only those that do are put in rule order.
-    let mut matched: Vec<(u32, Specificity)> = candidates
-        .into_iter()
-        .filter(|&entry| index.may_match(entry, ancestors))
-        .filter_map(|(rule_index, selector)| {
+    let mut order_end = 0;
+    for scope in scopes {
+        let Scope {
+            cascade: Cascade { rules, layers, .. },
+            ancestors,
+            reach,
+        } = *scope;
+        order_end = order_end.max(rules.len());
+        let own = reach == Reach::Own;
+        let selector_at = |(rule_index, selector): Entry| {
             let (rule, _) = rules.get(rule_index as usize)?;
-            let selector = rule.selectors.get(selector as usize)?;
-            let matches = match pseudo_element {
-                None => selector.matches(document, element),
-                Some(name) => selector.matches_pseudo_element(document, element, name),
-            };
-            matches.then(|| (rule_index, selector.specificity()))
-        })
-        .collect();
-    // If several selectors of a rule match, the most specific one counts:
-    // sorted, it comes last among that rule's, and the others are dropped.
-    matched.sort_unstable();
-    matched.reverse();
-    matched.dedup_by_key(|(rule_index, _)| *rule_index);
-    for (rule_index, specificity) in matched {
-        let Some(&(rule, is_author)) = rules.get(rule_index as usize) else {
-            continue;
+            rule.selectors.get(selector as usize)
         };
-        let rank = layers.get(rule_index as usize).copied().unwrap_or(0);
-        for declaration in &rule.declarations {
-            let precedence = Precedence {
-                origin: origin(is_author, declaration.important),
-                style_attribute: false,
-                layer: if declaration.important {
-                    u32::MAX - rank
-                } else {
-                    rank
-                },
-                specificity,
-                order: rule_index as usize + 1,
+        // The rules with a selector that matches, with its specificity.
+        // Most candidates don't match, so only those that do are put in
+        // rule order.
+        let mut matched: Vec<(u32, Specificity)> = match reach {
+            Reach::Own | Reach::Host => {
+                let index = scope.cascade.index(pseudo_element);
+                let candidates = document
+                    .node(element)
+                    .as_element()
+                    .map(|data| index.candidates(data))
+                    .unwrap_or_default();
+                candidates
+                    .into_iter()
+                    .filter(|&entry| index.may_match(entry, ancestors))
+                    .filter_map(|entry| {
+                        let selector = selector_at(entry)?;
+                        let matches = match (reach, pseudo_element) {
+                            (Reach::Host, _) => {
+                                selector.matches_host(document, element, pseudo_element)
+                            }
+                            (_, None) => selector.matches(document, element),
+                            (_, Some(name)) => {
+                                selector.matches_pseudo_element(document, element, name)
+                            }
+                        };
+                        matches.then(|| (entry.0, selector.specificity()))
+                    })
+                    .collect()
+            }
+            Reach::Slotted if pseudo_element.is_none() => scope
+                .cascade
+                .slotted
+                .iter()
+                .filter_map(|&entry| {
+                    let selector = selector_at(entry)?;
+                    selector
+                        .matches_slotted(document, element)
+                        .then(|| (entry.0, selector.specificity()))
+                })
+                .collect(),
+            Reach::Slotted => Vec::new(),
+        };
+        // If several selectors of a rule match, the most specific one
+        // counts: sorted, it comes last among that rule's, and the others
+        // are dropped.
+        matched.sort_unstable();
+        matched.reverse();
+        matched.dedup_by_key(|(rule_index, _)| *rule_index);
+        for (rule_index, specificity) in matched {
+            let Some(&(rule, is_author)) = rules.get(rule_index as usize) else {
+                continue;
             };
-            found.push((precedence, declaration));
+            let rank = layers.get(rule_index as usize).copied().unwrap_or(0);
+            for declaration in &rule.declarations {
+                let precedence = Precedence {
+                    origin: origin(is_author, declaration.important),
+                    context: context(own, declaration.important),
+                    style_attribute: false,
+                    layer: if declaration.important {
+                        u32::MAX - rank
+                    } else {
+                        rank
+                    },
+                    specificity,
+                    order: rule_index as usize + 1,
+                };
+                found.push((precedence, declaration));
+            }
         }
     }
     for declaration in style_attribute {
         let precedence = Precedence {
             origin: origin(true, declaration.important),
+            context: context(true, declaration.important),
             style_attribute: true,
             layer: 0,
             specificity: Specificity::default(),
-            order: rules.len(),
+            order: order_end,
         };
         found.push((precedence, declaration));
     }

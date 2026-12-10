@@ -19,6 +19,11 @@ pub struct Selector {
     /// A pseudo-element at the end, such as `::before`. Rules with one style
     /// generated content, not the element itself.
     pub pseudo_element: Option<String>,
+    /// For `::slotted(compound)` (whose `pseudo_element` is `slotted`):
+    /// the compound that the elements a matching `<slot>` shows must
+    /// match. It styles them, from inside the slot's shadow tree.
+    /// See https://drafts.csswg.org/css-scoping-1/#slotted-pseudo
+    pub slotted: Option<Compound>,
 }
 
 /// One compound selector and how it relates to the one before it.
@@ -139,6 +144,11 @@ pub enum PseudoClass {
     Is(Vec<Selector>),
     /// `:where(selectors)`: like `:is()`, but adds no specificity.
     Where(Vec<Selector>),
+    /// `:host`, or `:host(selectors)`: in a shadow tree's stylesheet, the
+    /// shadow host (if it matches the selectors). It matches nothing
+    /// else, not even the host for selectors outside its shadow tree.
+    /// See https://drafts.csswg.org/css-scoping-1/#host-selector
+    Host(Option<Vec<Selector>>),
 }
 
 /// Where a selector is being parsed: what `&`, the nesting selector, stands
@@ -231,7 +241,7 @@ fn parse_selector(input: &mut Parser, nesting: &mut Nesting) -> Result<Selector,
     let mut combinator = Combinator::Descendant;
 
     loop {
-        let (compound, pseudo_element) = parse_compound(input, nesting)?;
+        let (compound, pseudo_element, slotted) = parse_compound(input, nesting)?;
         steps.push(Step {
             combinator,
             compound,
@@ -242,6 +252,7 @@ fn parse_selector(input: &mut Parser, nesting: &mut Nesting) -> Result<Selector,
             return Ok(Selector {
                 steps,
                 pseudo_element,
+                slotted,
             });
         }
 
@@ -275,6 +286,7 @@ fn parse_selector(input: &mut Parser, nesting: &mut Nesting) -> Result<Selector,
                 None => Ok(Selector {
                     steps,
                     pseudo_element: None,
+                    slotted: None,
                 }),
             };
         }
@@ -287,14 +299,16 @@ fn parse_selector(input: &mut Parser, nesting: &mut Nesting) -> Result<Selector,
     }
 }
 
+/// What [`parse_compound`] finds: the compound, the name of a
+/// pseudo-element after it, and the argument of `::slotted()`.
+type Parsed = (Compound, Option<String>, Option<Compound>);
+
 /// Parses a compound selector such as `a.external:hover`, and a
 /// pseudo-element after it if there is one.
-fn parse_compound(
-    input: &mut Parser,
-    nesting: &mut Nesting,
-) -> Result<(Compound, Option<String>), Error> {
+fn parse_compound(input: &mut Parser, nesting: &mut Nesting) -> Result<Parsed, Error> {
     let mut compound = Compound::default();
     let mut pseudo_element = None;
+    let mut slotted = None;
     let mut empty = true;
 
     // An optional type selector (`div` or `*`) comes first.
@@ -333,6 +347,23 @@ fn parse_compound(
             }
             Token::Colon => match input.next_including_whitespace()?.clone() {
                 Token::Colon => {
+                    let state = input.state();
+                    if let Token::Function(name) = input.next_including_whitespace()?
+                        && name.eq_ignore_ascii_case("slotted")
+                    {
+                        slotted = Some(input.parse_nested_block(|input| {
+                            let (compound, pseudo_element, _) = parse_compound(input, nesting)?;
+                            input.skip_whitespace();
+                            input.expect_exhausted()?;
+                            match pseudo_element {
+                                Some(_) => Err(input.new_error_for_next_token()),
+                                None => Ok(compound),
+                            }
+                        })?);
+                        pseudo_element = Some("slotted".to_string());
+                        break;
+                    }
+                    input.reset(&state);
                     pseudo_element = Some(parse_pseudo_element_name(input)?);
                     break;
                 }
@@ -368,7 +399,7 @@ fn parse_compound(
     if empty && pseudo_element.is_none() {
         return Err(input.new_error_for_next_token());
     }
-    Ok((compound, pseudo_element))
+    Ok((compound, pseudo_element, slotted))
 }
 
 /// Parses the inside of `[...]`, such as `href^="https:" i`.
@@ -451,6 +482,7 @@ fn pseudo_class(input: &mut Parser, name: &str) -> Result<PseudoClass, Error> {
         "disabled" => PseudoClass::Disabled,
         "enabled" => PseudoClass::Enabled,
         "defined" => PseudoClass::Defined,
+        "host" => PseudoClass::Host(None),
         _ => return Err(input.new_error_for_next_token()),
     })
 }
@@ -485,6 +517,8 @@ fn functional_pseudo_class(
         "where" => PseudoClass::Where(
             input.parse_comma_separated_ignoring_errors(|input| parse_selector(input, nesting)),
         ),
+        // One compound selector, in fact; a complex one never matches.
+        "host" => PseudoClass::Host(Some(vec![parse_selector(input, nesting)?])),
         _ => return Err(input.new_error_for_next_token()),
     };
     input.expect_exhausted()?;
@@ -630,6 +664,26 @@ mod tests {
             one("::selection").pseudo_element.as_deref(),
             Some("selection")
         );
+    }
+
+    #[test]
+    fn host_and_slotted() {
+        let host = one(":host(.dark) p");
+        assert!(matches!(
+            host.steps[0].compound.pseudo_classes[0],
+            PseudoClass::Host(Some(_))
+        ));
+        assert_eq!(
+            one(":host").steps[0].compound.pseudo_classes,
+            [PseudoClass::Host(None)]
+        );
+        let slotted = one("slot[name=x]::slotted( span.a )");
+        assert_eq!(slotted.pseudo_element.as_deref(), Some("slotted"));
+        let compound = slotted.slotted.expect("compound");
+        assert_eq!(compound.tag.as_deref(), Some("span"));
+        assert_eq!(compound.classes, ["a"]);
+        assert!(parse("::slotted(a b)").is_none());
+        assert!(parse("::slotted()").is_none());
     }
 
     #[test]

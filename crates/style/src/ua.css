@@ -22,6 +22,11 @@ param, rp, script, style, template, title {
 [hidden], dialog:not([open]) {
   display: none;
 }
+
+/* A slot shows what is assigned to it in its place (15.3.3) */
+slot {
+  display: contents;
+}
 @media (scripting) {
   noscript {
     display: none !important;

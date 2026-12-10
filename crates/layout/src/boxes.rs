@@ -366,7 +366,7 @@ impl Builder<'_> {
         while let Some(node) = stack.pop() {
             match self.document.node(node).data() {
                 NodeData::Text(text) => {
-                    let parent = self.document.node(node).parent();
+                    let parent = self.document.flat_parent(node);
                     if let Some(style) = parent.and_then(|parent| self.styles.get(parent)) {
                         let style = style.clone();
                         boxes.push(self.new_box(BoxKind::Text(text.clone()), Some(node), style));
@@ -377,7 +377,7 @@ impl Builder<'_> {
                         style.display != Display::None && style.visibility == Visibility::Visible
                     });
                     if shown {
-                        stack.extend(self.document.node(node).children().iter().rev());
+                        stack.extend(self.document.flat_children(node).iter().rev());
                     }
                 }
                 _ => {}
@@ -713,7 +713,7 @@ impl Builder<'_> {
                     return true;
                 }
             }
-            stack.extend(document.node(node).children());
+            stack.extend(document.flat_children(node).iter());
         }
         false
     }
@@ -928,7 +928,9 @@ impl Builder<'_> {
         let closed_details = element.name() == "details" && element.attribute("open").is_none();
         let document = self.document;
         let mut boxes = Vec::new();
-        for &child in document.node(id).children() {
+        // Those in the flat tree: a shadow host shows its shadow tree, and
+        // a slot what is assigned to it.
+        for &child in document.flat_children(id).iter() {
             match document.node(child).data() {
                 NodeData::Text(text) if !closed_details => {
                     boxes.extend(self.text_box(text, child, id));

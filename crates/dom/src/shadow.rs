@@ -8,6 +8,8 @@
 //! most of them (`querySelector`, `textContent`...). The host points to
 //! its shadow root, and the shadow root to its host.
 
+use std::borrow::Cow;
+
 use crate::{Document, NodeData, NodeId};
 
 /// What a shadow root says of itself: its host and how it was attached.
@@ -246,6 +248,49 @@ impl Document {
             .collect()
     }
 
+    /// The children of `id` in the flat tree, the tree that is drawn: a
+    /// shadow host's are its shadow root's children; a `<slot>` in a
+    /// shadow tree's are the nodes assigned to it, or its own children
+    /// (its fallback content) if none are; anyone else's are its own.
+    ///
+    /// A [`Cow`] is either borrowed or owned: here, a borrowed slice
+    /// when the node's own list will do, which is nearly always, so
+    /// walking the tree copies nothing.
+    /// See https://drafts.csswg.org/css-scoping-1/#flat-tree
+    pub fn flat_children(&self, id: NodeId) -> Cow<'_, [NodeId]> {
+        let node = self.node(id);
+        let Some(element) = node.as_element() else {
+            return Cow::Borrowed(&node.children);
+        };
+        if let Some(root) = element.shadow_root {
+            return Cow::Borrowed(&self.node(root).children);
+        }
+        if element.is_html()
+            && element.name() == "slot"
+            && self.shadow(self.root_of(id, false)).is_some()
+        {
+            let assigned = self.assigned_nodes(id);
+            if !assigned.is_empty() {
+                return Cow::Owned(assigned);
+            }
+        }
+        Cow::Borrowed(&node.children)
+    }
+
+    /// The parent of `id` in the flat tree: a shadow root's children have
+    /// the host, and a shadow host's children have the slot they are
+    /// assigned to, or none if no slot shows them (they aren't drawn).
+    pub fn flat_parent(&self, id: NodeId) -> Option<NodeId> {
+        let parent = self.node(id).parent?;
+        if let Some(shadow) = self.shadow(parent) {
+            return Some(shadow.host);
+        }
+        if self.shadow_root(parent).is_some() {
+            return self.assigned_slot(id);
+        }
+        Some(parent)
+    }
+
     /// A `<slot>`'s name: its `name` attribute, or "".
     fn slot_name(&self, slot: NodeId) -> &str {
         self.node(slot)
@@ -369,6 +414,33 @@ mod tests {
         assert_eq!(document.assigned_slot(id(&document, "x")), None);
         // A host can't go into its own shadow tree.
         assert!(document.insert_before(title, host, None).is_err());
+    }
+
+    #[test]
+    fn the_flat_tree_shows_shadow_content_and_slotted_children() {
+        let document = Document::parse(concat!(
+            "<div id=host><template shadowrootmode=open>",
+            "<p id=top><slot id=named name=n></slot></p><slot id=empty name=none>F</slot>",
+            "</template><b id=b slot=n>B</b><i id=i>I</i></div>",
+        ));
+        let host = id(&document, "host");
+        let root = document.shadow_root(host).expect("root");
+        let top = document.node(root).children()[0];
+        let empty = document.node(root).children()[1];
+        let named = document.node(top).children()[0];
+        let b = id(&document, "b");
+        assert_eq!(&*document.flat_children(host), [top, empty]);
+        assert_eq!(&*document.flat_children(named), [b]);
+        // A slot nothing is assigned to shows its own children.
+        assert_eq!(
+            &*document.flat_children(empty),
+            document.node(empty).children()
+        );
+        assert_eq!(document.flat_parent(top), Some(host));
+        assert_eq!(document.flat_parent(b), Some(named));
+        // `<i>` has no slot to go in: no default slot.
+        assert_eq!(document.flat_parent(id(&document, "i")), None);
+        assert_eq!(document.flat_parent(named), Some(top));
     }
 
     #[test]

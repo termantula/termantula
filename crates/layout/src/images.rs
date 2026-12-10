@@ -237,13 +237,13 @@ fn backgrounds_behind(
         Some(color) => (root_element, Some(color)),
         None => (body, body.and_then(background)),
     };
-    let mut node = document.node(id).parent();
+    let mut node = document.flat_parent(id);
     while let Some(ancestor) = node {
         if let Some(color) = background(ancestor) {
             let behind = (Some(ancestor) != canvas.0).then_some(color);
             return (behind, canvas.1);
         }
-        node = document.node(ancestor).parent();
+        node = document.flat_parent(ancestor);
     }
     (None, canvas.1)
 }
