@@ -116,6 +116,14 @@ pub(crate) fn install<'js>(
         })?,
     )?;
 
+    // As `decodeUtf8`, but `null` if the bytes aren't valid UTF-8.
+    functions.set(
+        "decodeUtf8Strict",
+        Function::new(ctx.clone(), |bytes: Vec<u8>| -> Option<String> {
+            String::from_utf8(bytes).ok()
+        })?,
+    )?;
+
     Ok(())
 }
 

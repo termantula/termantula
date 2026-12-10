@@ -118,6 +118,9 @@
         if (body instanceof ArrayBuffer) {
             return { data: Array.from(new Uint8Array(body)), type: null };
         }
+        if (body instanceof Blob) {
+            return { data: Array.from(internals.blobBytes(body)), type: body.type || null };
+        }
         if (ArrayBuffer.isView(body)) {
             const bytes = new Uint8Array(body.buffer, body.byteOffset, body.byteLength);
             return { data: Array.from(bytes), type: null };
@@ -171,6 +174,10 @@
             json() { return consume(this).then((data) => JSON.parse(data.asText())); },
             arrayBuffer() { return consume(this).then((data) => data.asBytes()); },
             bytes() { return consume(this).then((data) => new Uint8Array(data.asBytes())); },
+            blob() {
+                const type = this.headers.get("content-type") ?? "";
+                return consume(this).then((data) => new Blob([data.asBytes()], { type }));
+            },
         });
         Object.defineProperty(prototype, "bodyUsed", {
             configurable: true,
@@ -543,6 +550,9 @@
                         return null;
                     }
                 case "arraybuffer": return this.#answer.body.asBytes();
+                case "blob": return new Blob([this.#answer.body.asBytes()], {
+                    type: this.getResponseHeader("content-type") ?? "",
+                });
                 default: return null;
             }
         }

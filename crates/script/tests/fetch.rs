@@ -315,3 +315,14 @@ fn xml_http_requests_fail_and_abort() {
         ["!blocked", "error 4 0", "loadend null"]
     );
 }
+
+#[test]
+fn blobs_are_sent_and_read() {
+    let output = run("(async () => {
+            const blob = await new Response('hé', { headers: { 'Content-Type': 'Text/X' } }).blob();
+            console.log(blob instanceof Blob, blob.size, blob.type, await blob.text());
+            const request = new Request('/b', { method: 'POST', body: new Blob(['ab'], { type: 'text/y' }) });
+            console.log(request.headers.get('content-type'), await request.text());
+         })();");
+    assert_eq!(output, ["true 3 text/x hé", "text/y ab"]);
+}
