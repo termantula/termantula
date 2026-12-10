@@ -4,7 +4,7 @@ Dec 7, 2026 · @Joshua Smith
 
 ## How to use this brief
 
-This brief is the standing instructions for an AI coding agent building Termantula with me. Give it to the agent at the start of every session, or commit it to the repo as `CLAUDE.md` / `AGENTS.md`.
+This brief is the standing instructions for an AI coding agent building Termantula with me.
 
 **About the developer.** I am new to Rust. I can program, but ownership, borrowing, lifetimes, traits and Cargo workspaces are still unfamiliar. The project is as much about learning as about the result.
 
@@ -58,7 +58,7 @@ Rust (stable, 2024 edition) throughout. Use existing crates for solved problems 
 | TUI | `ratatui` + `crossterm` | Rendering, input, mouse |
 | Images | `image` + `ratatui-image` | Kitty / Sixel / iTerm2 / half-block auto-detection |
 | SVG | `resvg` | Without its `text` and `raster-images` features; images inside SVGs may only come from `data:` URLs, never local files |
-| JavaScript (milestone 5) | `rquickjs` or `boa_engine` | Decide when we get there |
+| JavaScript | `rquickjs` | QuickJS; DOM shims in `crates/script/src/*.js` |
 | CLI args | `clap` |  |
 | Errors | `anyhow` (binaries), `thiserror` (libraries) |  |
 | Logging | `tracing` | Logs to a file, never to the terminal UI |
@@ -71,7 +71,7 @@ The engine is a one-way pipeline. Each stage is its own crate and depends only o
 ```
 URL → net → dom → style → layout → paint (display list) → tui
                                      ↑
-                                     script (later) mutates dom, triggers re-style/re-layout
+                                     script mutates dom, triggers re-style/re-layout
 ```
 
 Cargo workspace layout:
@@ -87,7 +87,7 @@ termantula/
     paint/            fragments → display list (text runs, boxes, borders, images)
     engine/           a Page: load, restyle, relayout, hit-testing, events
     tui/              ratatui frontend: grid painter, input, tabs, link hints, images
-    script/           JS engine + DOM bindings (milestone 5; don't create yet)
+    script/           JS engine (QuickJS) + DOM bindings
   src/main.rs         the termantula binary (CLI, --dump modes)
   tests/pages/        HTML fixtures and snapshots
 ```
@@ -101,32 +101,10 @@ termantula/
 
 ## Milestones
 
-Build vertically: get the whole pipeline working end to end on a tiny subset first, then widen each stage. Don't perfect one stage before the next one exists. Each milestone ends with something usable.
+Each milestone ends with something usable.
 
-1. **"It's a pager"**: fetch, parse and show readable text.
-   - `termantula <url>` fetches a page and shows its text in a scrollable TUI, with headings, paragraphs and lists laid out sensibly.
-   - Links are highlighted; Tab cycles through them, Enter follows, Backspace goes back.
-   - `termantula --dump <url|file>` prints the rendered text to stdout with no TUI.
-   - `<script>`, `<style>` and `<head>` content is not shown.
-2. **"It has style"**: the CSS cascade and normal flow layout.
-   - Author stylesheets (`<style>`, `<link rel=stylesheet>`, `style=""`) plus a built-in user-agent stylesheet.
-   - Selector matching (type, class, id, descendant, child, attribute, common pseudo-classes) with specificity.
-   - `display` (block, inline, none, list-item), `color`, `background-color`, `font-weight`, `font-style`, `text-decoration`, margin, padding, width, `text-align`, `white-space`.
-   - Block and inline layout with word wrapping and correct widths for wide characters.
-   - `--dump-layout` prints the box tree with positions.
-3. **"It's a browser"**: a real UI.
-   - URL bar, back/forward history, multiple tabs.
-   - Vim-style keys (j/k, gg/G, / search) and link hints (press f, type letters to follow).
-   - Forms: text inputs, buttons, checkboxes, selects; GET and POST submission; cookies persisted.
-   - Tables rendered with box-drawing characters.
-4. **"It's pretty"**: modern layout and images.
-   - Flexbox and grid via `taffy`; `position` and `float` at least approximated.
-   - Images via `ratatui-image`, with protocol auto-detection and a half-block fallback.
-   - Truecolor with a 256-colour fallback.
-5. **"It's alive"**: JavaScript.
-   - An embedded JS engine and a minimal DOM API (`document.querySelector`, element properties, `addEventListener`, `setTimeout`, `fetch`).
-   - DOM changes trigger re-style and re-layout.
-   - A per-site toggle to switch JS off.
+Milestones 1–5 are done: 1 pager (fetch, parse, text, `--dump`), 2 style (cascade, block and inline layout), 3 browser (URL bar, history, tabs, link hints, forms, tables), 4 pretty (flex, grid, floats, position, images, truecolor), 5 alive (JavaScript via QuickJS, per-site toggle).
+
 6. **"It's polished"**: rough edges, once the core works.
    - Form fields edited in place, with a cursor, instead of in a prompt on the bottom row; a `textarea` shows and edits its lines.
    - Debug tools in the viewer: a key to toggle box outlines, and a panel showing the computed style of the element under the cursor. (Until then, `--dump-styles` and `--dump-layout` cover this.)
@@ -135,7 +113,7 @@ Build vertically: get the whole pipeline working end to end on a tiny subset fir
 
 Because the output is a grid of characters, our "screenshots" are plain text we can diff. Use that everywhere.
 
-- **Snapshot tests:** each fixture in `tests/pages/` renders headlessly at a fixed width (80 columns) to a text grid, compared with `insta`. Add a colour/style layer to snapshots from milestone 2.
+- **Snapshot tests:** each fixture in `tests/pages/` renders headlessly at a fixed width (80 columns) to a text grid, compared with `insta`.
 - **Layout dumps:** `--dump-layout` output is snapshot-tested too, so layout regressions show up as readable diffs.
 - **Unit tests** inside each crate for parsing, selector matching, cascade order and line breaking.
 - **Real-site corpus:** save a few real pages locally (a Wikipedia article, Hacker News, a blog, docs.rs, a news site) and snapshot them. Never hit the network in tests.
@@ -145,9 +123,20 @@ Because the output is a grid of characters, our "screenshots" are plain text we 
 - **CI from day one:** a GitHub Actions workflow running `cargo fmt --check`, `cargo clippy -- -D warnings` and `cargo test` on every push.
 - **Drive work from real pages:** pick a target site from `docs/GOALS.md`, see what breaks, fix it, add a fixture.
 
+## Working efficiently
+
+Large files and long docs cost tokens on every change. Keep reads and output small:
+
+- **Search, then read a range.** Find the symbol with a search, then read only the lines around it. Don't read a whole file over ~300 lines unless the change really spans it.
+- **Edit with short, unique anchors.** Don't re-read a file after editing it. In `docs/SUPPORT.md`, find the row with a search and change only the sentence that changed.
+- **Run checks quietly.** `cargo test -q --workspace 2>&1 | grep -E "^test .*FAILED|panicked|^error|test result: FAILED"` prints nothing when all pass; look closer only when it does. Same for clippy: `-q`, and read only the errors.
+- **Look at diffs, not files.** `git diff --stat`, then the diff of the files that matter. For snapshot changes, check the changed lines, not the whole snapshot.
+- **Don't paste big output into replies.** Summarise, and give the command to see it.
+- **Write facts once.** Behaviour details go in doc comments next to the code; `docs/SUPPORT.md` gets a short line; README links rather than repeats.
+
 ## Rules for the agent
 
-- Every change must leave `cargo build`, `cargo test`, `cargo clippy` and `cargo fmt --check` passing.
+- Every change must leave the CI checks passing: `cargo fmt --all --check`, `cargo clippy --workspace --all-targets -- -D warnings`, `cargo test --workspace`. (Plain `cargo test` at the root skips most crates.)
 - Add or update a test with every behaviour change. A bug fix starts with a failing fixture.
 - No `unwrap()` or `expect()` on anything that comes from the network or a web page. Handle the error or skip the content.
 - No `unsafe`.
@@ -158,18 +147,5 @@ Because the output is a grid of characters, our "screenshots" are plain text we 
 - Commit in small, logical steps with clear messages. Keep `main` always runnable.
 - **Until the first stable release, push finished work straight to `main`.** When a step is done and `cargo build`, `cargo test`, `cargo clippy` and `cargo fmt --check` all pass, push it to `main` without asking and without a pull request. Do the work on the session's branch first if one is assigned, then push the same commits to `main`. If `main` has commits you don't have, merge them in and re-run the checks before pushing. Never force-push `main`. I will remove this rule when the first stable release is out.
 - Licence: dual `MIT OR Apache-2.0`, with `LICENSE-MIT` and `LICENSE-APACHE` files.
-- Don't publish to crates.io until I ask; the name will be claimed once milestone 1 works.
+- Don't publish a release to crates.io until I ask.
 - If something in this brief seems wrong or blocks progress, say so and propose a change rather than silently working around it.
-
-## First task
-
-The repo `github.com/termantula/termantula` exists. Start milestone 1 with the smallest end-to-end slice, in this order, checking in with me after each step:
-
-- [x] **Set up the workspace.** Convert the repo to a Cargo workspace with the `net`, `dom`, `layout` and `tui` crates (the others come later). Add a `.gitignore`, the licence files, a short `README.md` and the CI workflow. Explain what a workspace is and how the crates depend on each other.
-- [x] **Fetch.** In `net`, a function that fetches a URL and returns the body as a string, following redirects. Also accept a local file path, for tests.
-- [x] **Parse.** In `dom`, parse the HTML with `html5ever` into our own arena-based tree (`Vec<Node>` plus `NodeId`). Explain the arena pattern and why we use it.
-- [x] **Dump text.** Walk the tree and produce wrapped plain text at a given width, treating block elements as line breaks, skipping `script`/`style`/`head` and numbering links like `[1]`. Wire it to `termantula --dump <url>`.
-- [x] **First snapshot test.** Add `tests/pages/basic.html` and an `insta` snapshot of its dump.
-- [x] **Minimal TUI.** In `tui`, show the dumped text in a scrollable ratatui view (j/k, arrows, q to quit). Following links comes next.
-
-When this is done, `termantula --dump https://example.com` and `termantula https://example.com` both work, and CI is green.
