@@ -1,7 +1,17 @@
 //! Work the page's scripts ask for after loading: timers, settling a dump,
 //! answering their fetches, and their navigation and history requests.
 
+use std::time::Instant;
+
 use super::*;
+
+/// How long one of a dump's tasks (a timer, or the callbacks for a fetch)
+/// may run before it is stopped: as long as a script in the page.
+const DUMP_TASK_TIME_LIMIT: Duration = Duration::from_secs(2);
+
+/// How long all the work a dump waits for may take together (see
+/// [`Page::settle`]): past this, it shows the page as it is.
+const DUMP_WORK_TIME_LIMIT: Duration = Duration::from_secs(10);
 
 impl Page {
     /// How long until the page's next timer (`setTimeout`...) or animation
@@ -26,13 +36,29 @@ impl Page {
     /// comes due. For a dump, which shows the page once, as it is after
     /// its timers have shown what they are going to. The requests its
     /// scripts make (see [`Page::take_fetches`]) are sent with `client`
-    /// as they come, and answered before the clock moves on.
+    /// as they come, and answered before the clock moves on. Each task may
+    /// run for 2 seconds, and all of them for 10 together, not counting
+    /// the time the requests take.
     pub fn settle(&mut self, time: Duration, client: &Client) {
+        self.settle_within(time, client, DUMP_WORK_TIME_LIMIT);
+    }
+
+    /// [`Page::settle`], with the work it waits for taking at most
+    /// `budget`.
+    pub(super) fn settle_within(&mut self, time: Duration, client: &Client, budget: Duration) {
         let mut skipped = Duration::ZERO;
         let mut sent = 0;
+        // The time the page's work has taken so far.
+        let mut spent = Duration::ZERO;
         // An interval every 4 ms for a second is 250 runs; more than this
         // is a page that never settles.
         for _ in 0..1000 {
+            let left = budget.saturating_sub(spent);
+            if left.is_zero() {
+                break;
+            }
+            // The last task may only have what is left.
+            self.set_event_time_limit(left.min(DUMP_TASK_TIME_LIMIT));
             // Requests are answered first, without moving the clock on,
             // as if the network were very fast.
             let fetches = self.take_fetches();
@@ -44,7 +70,9 @@ impl Page {
                     } else {
                         client.send(&request).map_err(|error| describe(&error))
                     };
+                    let started = Instant::now();
                     self.answer(id, answer);
+                    spent += started.elapsed();
                 }
                 continue;
             }
@@ -59,8 +87,10 @@ impl Page {
                 break;
             }
             engine.skip(wait);
+            let started = Instant::now();
             engine.run_timers(&mut self.document);
             self.after_scripts();
+            spent += started.elapsed();
         }
         self.after_scripts();
     }

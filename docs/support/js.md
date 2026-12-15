@@ -17,13 +17,13 @@ reaches them; then, once the page and its stylesheets have loaded, it hears
 `DOMContentLoaded` and `load`, its timers run, and it hears the clicks you make
 (Enter or a link hint on a link or form control). A click a listener cancels
 (`preventDefault`) isn't followed. Listeners for a click may run for 10 seconds
-(100 ms in a dump), and are stopped past that. Where scripts run, `<noscript>`
-is hidden, and the status bar says `JS`. In the viewer, each page runs on a
-thread of its own, so its scripts never stop you scrolling or switching tabs:
-what a click or a form does follows once its scripts have heard it, and a page
-busy for more than half a second says `Busy` in the status bar, with the
-seconds. Closing a tab, or a page leaving the history, stops its scripts at
-once.
+(2 seconds in a dump), and are stopped past that. Where scripts run,
+`<noscript>` is hidden, and the status bar says `JS`. In the viewer, each page
+runs on a thread of its own, so its scripts never stop you scrolling or
+switching tabs: what a click or a form does follows once its scripts have heard
+it, and a page busy for more than half a second says `Busy` in the status bar,
+with the seconds. Closing a tab, or a page leaving the history, stops its
+scripts at once.
 
 ## JavaScript
 
@@ -201,8 +201,10 @@ viewer, each page runs on a thread of its own, which runs its timers, so they
 don't hold up drawing or scrolling: on time in the tab on screen, and at most
 once a second in other tabs; pages in the history are paused. A dump runs the
 page's timers due in its first second, at once, without waiting. Due timers may
-run for 10 seconds in all in the viewer, and 100 ms in a dump; one that runs
-longer is stopped and cleared.
+run for 10 seconds in all in the viewer, and 2 seconds in a dump; one that runs
+longer is stopped and cleared. A dump stops waiting once the timers and the
+callbacks for the page's requests have run for 10 seconds together (the time
+the requests take isn't counted), and shows the page as it is.
 
 ### `fetch`
 

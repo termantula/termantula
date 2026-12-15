@@ -1473,3 +1473,39 @@ fn resizing_restyles_when_a_media_query_flips() {
         "480px wide: neither query matches"
     );
 }
+
+#[test]
+fn a_dump_lets_a_timer_work_for_up_to_two_seconds() {
+    // 300 ms of work: more than the 100 ms a dump's tasks once had.
+    let html = "<p id=status>Waiting</p>\
+                <script>setTimeout(() => {\
+                  const end = performance.now() + 300; while (performance.now() < end) {}\
+                  document.getElementById('status').textContent = 'Done';\
+                }, 10)</script>";
+    let mut page = Page::from_html(html, url("https://example.com/"), scripted());
+    page.settle(Duration::from_secs(1), &Client::new().expect("client"));
+    assert!(page.paint(80).dump().contains("Done"));
+    assert!(page.console.is_empty(), "{:?}", page.console);
+}
+
+#[test]
+fn a_dump_stops_a_page_that_keeps_working() {
+    use std::time::Instant;
+    // 100 runs of 200 ms each in the second the dump waits: 20 s of work.
+    let html = "<script>setInterval(() => {\
+                  const end = performance.now() + 200; while (performance.now() < end) {}\
+                }, 10)</script>";
+    let mut page = Page::from_html(html, url("https://example.com/"), scripted());
+    let started = Instant::now();
+    let budget = Duration::from_millis(500);
+    page.settle_within(
+        Duration::from_secs(1),
+        &Client::new().expect("client"),
+        budget,
+    );
+    assert!(
+        started.elapsed() < Duration::from_secs(2),
+        "{:?}",
+        started.elapsed()
+    );
+}

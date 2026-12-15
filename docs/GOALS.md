@@ -207,3 +207,9 @@ CI) or **manual**.
   makes the same gap anywhere on a page (an RFC's headings had a blank line
   under some and none under others). Layout dumps no longer match browsers'
   pixels exactly above and below boxes.
+- **Script time in dumps** (Dec 2026): with `--js on`, each timer or
+  request callback may run for 2 seconds, as a script in the page may, and
+  all of them for 10 seconds together. At 100 ms each, Wikipedia's module
+  loading was cut off and its navboxes stayed open; with 2 seconds the dump
+  takes no longer, as the work simply finishes. A page that keeps working
+  can make a dump up to 10 seconds slower.
