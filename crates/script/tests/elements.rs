@@ -156,3 +156,33 @@ fn image_and_option_make_elements() {
         ]
     );
 }
+
+#[test]
+fn links_give_the_parts_of_their_address() {
+    let (console, _) = run(
+        "<a id=a href='../x?q=1&r=2#top'>a</a><a id=none>b</a><area id=far href='http://u:p@example.org:8080/y'>",
+        "const $ = (id) => document.getElementById(id);
+         const a = $('a');
+         console.log(a.protocol, a.host, a.hostname, a.port, a.pathname, a.search, a.hash, a.origin);
+         const far = $('far');
+         console.log(far.username, far.password, far.host, far.port, far.origin);
+         // Without an address: empty, but `protocol` is ':'.
+         console.log(JSON.stringify([$('none').protocol, $('none').host, $('none').search]));
+         // Setting a part changes the `href` attribute.
+         a.search = '?q=3';
+         a.hash = 'end';
+         console.log(a.getAttribute('href'));
+         $('none').pathname = '/z';
+         console.log($('none').hasAttribute('href'));",
+    );
+    assert_eq!(
+        console,
+        [
+            "https: example.com example.com  /x ?q=1&r=2 #top https://example.com",
+            "u p example.org:8080 8080 http://example.org:8080",
+            "[\":\",\"\",\"\"]",
+            "https://example.com/x?q=3#end",
+            "false",
+        ]
+    );
+}

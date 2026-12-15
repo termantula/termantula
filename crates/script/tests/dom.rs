@@ -262,3 +262,54 @@ fn nodes_compare_their_places_in_the_document() {
         ]
     );
 }
+
+#[test]
+fn elements_list_their_attributes() {
+    assert_eq!(
+        console(
+            "<p id=p class='a b' data-x=1>x</p>",
+            "const p = document.getElementById('p');
+             const list = p.attributes;
+             console.log(list.length, list[0].name, list.item(1).value, list[3]);
+             console.log([...list].map((attr) => attr.nodeName + '=' + attr.value).join(' '));
+             // As highlight.js copies an element's tags.
+             console.log([].map.call(list, (attr) => attr.name).join());
+             console.log(list.getNamedItem('CLASS').value, list.getNamedItem('nope'), list['data-x'].value);
+             const attr = list.getNamedItem('id');
+             console.log(attr.ownerElement === p, attr.nodeType, attr instanceof Attr, list instanceof NamedNodeMap);
+             attr.value = 'q';
+             console.log(p.id);
+             list.removeNamedItem('data-x');
+             console.log(p.hasAttribute('data-x'), p.attributes.length);
+             try { list.removeNamedItem('nope') } catch (e) { console.log(e.name) }",
+        ),
+        [
+            "3 id a b undefined",
+            "id=p class=a b data-x=1",
+            "id,class,data-x",
+            "a b null 1",
+            "true 2 true true",
+            "q",
+            "false 2",
+            "NotFoundError",
+        ]
+    );
+}
+
+#[test]
+fn the_scrolling_element_is_the_root_or_in_quirks_mode_the_body() {
+    assert_eq!(
+        console(
+            "<!DOCTYPE html><p>x</p>",
+            "console.log(document.scrollingElement === document.documentElement, document.scrollingElement.scrollTop);",
+        ),
+        ["true 0"]
+    );
+    assert_eq!(
+        console(
+            "<p>x</p>",
+            "console.log(document.compatMode, document.scrollingElement === document.body);",
+        ),
+        ["BackCompat true"]
+    );
+}

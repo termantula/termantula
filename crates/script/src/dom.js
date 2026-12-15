@@ -767,6 +767,72 @@
 
     // The words of an element's `class` attribute, as `classList`.
     // See https://dom.spec.whatwg.org/#interface-domtokenlist
+    // One of an element's attributes, as `element.attributes` lists it. Its
+    // value is read from the element, and setting it sets the attribute.
+    // See https://dom.spec.whatwg.org/#interface-attr
+    const attrKey = Symbol("attr");
+    class Attr {
+        #element;
+        #name;
+        constructor(key, element, name) {
+            if (key !== attrKey) illegal();
+            this.#element = element;
+            this.#name = name;
+        }
+        get name() { return this.#name; }
+        get nodeName() { return this.#name; }
+        get localName() { return this.#name; }
+        get namespaceURI() { return null; }
+        get prefix() { return null; }
+        get nodeType() { return 2; }
+        get specified() { return true; }
+        get ownerElement() { return this.#element; }
+        get ownerDocument() { return this.#element.ownerDocument; }
+        get value() { return this.#element.getAttribute(this.#name) ?? ""; }
+        set value(value) { this.#element.setAttribute(this.#name, value); }
+        get nodeValue() { return this.value; }
+        set nodeValue(value) { this.value = value; }
+        get textContent() { return this.value; }
+        set textContent(value) { this.value = value; }
+    }
+
+    // `element.attributes`: its attributes in order, by index and by name.
+    // Unlike browsers, it is a new list each time it is read, and doesn't
+    // follow later changes.
+    // See https://dom.spec.whatwg.org/#interface-namednodemap
+    class NamedNodeMap {
+        #element;
+        #attrs;
+        constructor(key, element) {
+            if (key !== attrKey) illegal();
+            this.#element = element;
+            this.#attrs = element.getAttributeNames()
+                .map((name) => new Attr(attrKey, element, name));
+            this.#attrs.forEach((attr, index) => {
+                Object.defineProperty(this, index, { value: attr, enumerable: true });
+                if (!(attr.name in this)) Object.defineProperty(this, attr.name, { value: attr });
+            });
+        }
+        get length() { return this.#attrs.length; }
+        item(index) { return this.#attrs[index] ?? null; }
+        getNamedItem(name) {
+            name = String(name).toLowerCase();
+            return this.#attrs.find((attr) => attr.name === name) ?? null;
+        }
+        getNamedItemNS(_namespace, name) { return this.getNamedItem(name); }
+        removeNamedItem(name) {
+            const attr = this.getNamedItem(name);
+            if (attr === null) {
+                throw new DOMException(`There is no attribute '${name}'.`, "NotFoundError");
+            }
+            const removed = new Attr(attrKey, this.#element, attr.name);
+            this.#element.removeAttribute(attr.name);
+            return removed;
+        }
+        [Symbol.iterator]() { return this.#attrs[Symbol.iterator](); }
+    }
+    const attributeMap = (element) => new NamedNodeMap(attrKey, element);
+
     class DOMTokenList {
         #element;
         constructor(element) { this.#element = element; }
@@ -944,6 +1010,7 @@
             return on;
         }
         getAttributeNames() { return native.attributeNames(this[ID]); }
+        get attributes() { return attributeMap(this); }
         matches(selectors) {
             const result = native.matches(this[ID], String(selectors));
             if (result === null || result === undefined) {
@@ -1213,6 +1280,12 @@
         get readyState() { return readyState; }
         // See https://dom.spec.whatwg.org/#dom-document-compatmode
         get compatMode() { return native.isQuirksMode() ? "BackCompat" : "CSS1Compat"; }
+        // The element whose scrolling is the page's: the root, or in quirks
+        // mode the `<body>`.
+        // See https://drafts.csswg.org/cssom-view/#dom-document-scrollingelement
+        get scrollingElement() {
+            return native.isQuirksMode() ? this.body : this.documentElement;
+        }
         get currentScript() { return wrap(native.currentScript()); }
         get defaultView() { return globalThis; }
         getElementById(id) {
@@ -1309,7 +1382,7 @@
 
     const classes = {
         EventTarget, Node, Element, HTMLElement, SVGElement, CharacterData, DocumentType, Text, Comment, Document,
-        DocumentFragment, ShadowRoot, HTMLSlotElement, DOMImplementation, DOMParser, DOMTokenList, DOMStringMap, DOMException, Event, CustomEvent, UIEvent, MouseEvent,
+        DocumentFragment, ShadowRoot, HTMLSlotElement, DOMImplementation, DOMParser, DOMTokenList, DOMStringMap, Attr, NamedNodeMap, DOMException, Event, CustomEvent, UIEvent, MouseEvent,
     };
     Object.assign(globalThis, classes);
     // `Object.prototype.toString` names their objects' classes:

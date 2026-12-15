@@ -236,8 +236,8 @@ What scripts can use of the DOM:
 | `DOMParser` | partial | `parseFromString(markup, 'text/html')` without running scripts; `adoptNode` and `importNode`. |
 | Text | supported | `textContent` (read and set), `innerText` (as `textContent`), `data` on text and comments. |
 | HTML as text | supported | `innerHTML`, `outerHTML` and `insertAdjacentHTML`, parsed as HTML; scripts in them don't run, as in browsers. |
-| Attributes | supported | `getAttribute` and its kin, `dataset`, `classList` and the common reflected properties (`id`, `className`, `hidden`…). |
-| Element classes | partial | The common `HTML…Element` classes and their properties. |
+| Attributes | supported | `getAttribute` and its kin, `attributes`, `dataset`, `classList` and the common reflected properties (`id`, `className`, `hidden`…). |
+| Element classes | partial | The common `HTML…Element` classes and their properties, and the parts of a link's address (`a.hostname`…). |
 | `element.style` | partial | Reads and writes declarations in the `style` attribute (`style.color`, `style.backgroundColor`, `style.setProperty`...), not the computed style. |
 | Events | partial | `addEventListener` with `capture`, `once`, `passive`; capture and bubble phases; `Event`, `CustomEvent` and the usual subclasses. |
 | Event handlers | partial | `onclick`, `onload`, `oninput`, `oninvalid` and the like, as properties and as attributes (`<button onclick="...">`, `<body onload="...">` for the window's); returning `false` cancels the event. |

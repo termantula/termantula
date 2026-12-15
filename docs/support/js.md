@@ -32,7 +32,8 @@ scripts at once.
 *partial.*
 
 `documentElement`, `head`, `body`, `forms`, `URL`, `documentURI`, `location`,
-`referrer` (always empty), `title` (read and set), `compatMode`, `readyState`
+`referrer` (always empty), `title` (read and set), `compatMode`,
+`scrollingElement` (the root, or `<body>` in quirks mode), `readyState`
 (`loading` while the page is parsed, `interactive` once it is, before deferred
 scripts run, then `complete` at `load`, with a `readystatechange` event at each,
 and `onreadystatechange`), `currentScript`, `defaultView`, `getElementById`,
@@ -112,7 +113,9 @@ is open, as all removed nodes do here.
 `toggleAttribute`, `getAttributeNames`, `dataset` (`data-*` attributes in camel
 case), `id`, `className`, `hidden`, `title`, `lang`, `dir`, `accessKey`,
 `classList` (`add`, `remove`, `toggle`, `replace`, `contains`, `item`, `length`,
-`value`).
+`value`), and `attributes` (each an `Attr`, with `name` and `value`, by index or
+name, with `getNamedItem` and `removeNamedItem`). Unlike browsers, `attributes`
+is a new list each time it is read, and doesn't follow later changes.
 
 ### Element classes
 
@@ -133,7 +136,8 @@ Image()` with a `src`) never loads either. `new Image(width, height)` and `new
 Option(text, value, defaultSelected, selected)` make elements, as in browsers.
 Elements in SVG are `SVGElement`, and the doctype is `DocumentType`
 (`document.doctype`, with its `name`; `publicId` and `systemId` are always
-empty). A link's URL parts (`a.hostname`, `a.pathname`...), `crossOrigin`,
+empty). A link (`<a>`, `<area>`) has the parts of its address, read and set
+(`a.protocol`, `a.hostname`, `a.pathname`, `a.search`...). `crossOrigin`,
 `relList`, and most numbers (`iframe.width`...) are not there yet; other
 elements are `HTMLElement`.
 

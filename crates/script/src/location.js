@@ -202,6 +202,39 @@
         }
         Object.defineProperty(Location.prototype, name, descriptor);
     }
+    // ---- links' addresses ----
+
+    // `a.protocol`, `a.search`...: the parts of the address that a link's
+    // `href` names. With none, or one that isn't valid, each is "" (and
+    // `protocol` is ":"), and setting one does nothing.
+    // See https://html.spec.whatwg.org/multipage/links.html#htmlhyperlinkelementutils
+    const linkHref = (link) => {
+        const value = link.getAttribute("href");
+        return value === null ? null : native.resolveUrl(value) ?? null;
+    };
+    for (const { prototype } of [globalThis.HTMLAnchorElement, globalThis.HTMLAreaElement]) {
+        for (const name of PARTS.filter((part) => part !== "href")) {
+            const descriptor = {
+                configurable: true,
+                enumerable: true,
+                get() {
+                    const href = linkHref(this);
+                    if (href === null) return name === "protocol" ? ":" : "";
+                    return partsOf(href)[name];
+                },
+            };
+            if (name !== "origin") {
+                descriptor.set = function (value) {
+                    const href = linkHref(this);
+                    if (href === null) return;
+                    const changed = native.setUrlPart(href, name, String(value));
+                    if (changed != null) this.setAttribute("href", changed);
+                };
+            }
+            Object.defineProperty(prototype, name, descriptor);
+        }
+    }
+
     const location = new Location();
     // `location = "..."` goes there, as setting `location.href` does.
     const locationProperty = {
