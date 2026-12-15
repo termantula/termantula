@@ -10,7 +10,7 @@
 ((internals) => {
     "use strict";
     const { native, elementClasses, idOf, hooks, wrap } = internals;
-    const { HTMLElement } = globalThis;
+    const { HTMLElement, Event } = globalThis;
     // Kept, in case the page replaces it.
     const later = globalThis.setTimeout;
 
@@ -312,6 +312,28 @@
         set text(value) { this.textContent = value; }
     }
 
+    // A dialog box, shown while it has the `open` attribute. Shown as a
+    // modal or not, it is drawn in the page where it is.
+    // See https://html.spec.whatwg.org/multipage/interactive-elements.html#the-dialog-element
+    // Kept by element: elements' objects are made by the DOM script, not
+    // by their class, so they can't have private fields.
+    const returnValues = new WeakMap();
+    class HTMLDialogElement extends HTMLElement {
+        get returnValue() { return returnValues.get(this) ?? ""; }
+        set returnValue(value) { returnValues.set(this, String(value)); }
+        show() { this.open = true; }
+        showModal() { this.open = true; }
+        close(returnValue = undefined) {
+            if (!this.open) return;
+            this.open = false;
+            if (returnValue !== undefined) this.returnValue = returnValue;
+            // Heard afterwards, as a task.
+            later(() => this.dispatchEvent(new Event("close")), 0);
+        }
+        requestClose(returnValue = undefined) { this.close(returnValue); }
+    }
+    reflectBoolean(HTMLDialogElement.prototype, ["open"]);
+
     // Its contents are kept apart from the page, in a fragment.
     // See https://html.spec.whatwg.org/multipage/scripting.html#the-template-element
     class HTMLTemplateElement extends HTMLElement {
@@ -323,6 +345,7 @@
 
     const classes = {
         template: HTMLTemplateElement,
+        dialog: HTMLDialogElement,
         a: HTMLAnchorElement, area: HTMLAreaElement, link: HTMLLinkElement,
         script: HTMLScriptElement, img: HTMLImageElement, iframe: HTMLIFrameElement,
         meta: HTMLMetaElement, base: HTMLBaseElement, style: HTMLStyleElement,

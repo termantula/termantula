@@ -37,9 +37,9 @@ scripts at once.
 (`loading` while the page is parsed, `interactive` once it is, before deferred
 scripts run, then `complete` at `load`, with a `readystatechange` event at each,
 and `onreadystatechange`), `currentScript`, `defaultView`, `getElementById`,
-`createElement`, `createElementNS` (elements in other namespaces, such as SVG's,
-are `HTMLElement`s too), `createTextNode`, `createDocumentFragment`,
-`implementation`.
+`createElement`, `createComment`, `createElementNS` (elements in other
+namespaces, such as SVG's, are `HTMLElement`s too), `createTextNode`,
+`createDocumentFragment`, `implementation`.
 
 ### Finding nodes
 
@@ -48,6 +48,9 @@ are `HTMLElement`s too), `createTextNode`, `createDocumentFragment`,
 `querySelector`, `querySelectorAll` (the same selectors as stylesheets; an
 invalid one throws a `SyntaxError`), `getElementsByTagName`,
 `getElementsByClassName`, `matches`, `closest`. Lists are arrays, not live.
+`document.createTreeWalker` (with `whatToShow`, a filter function or object, and
+every way to move), as Lit walks its templates; `NodeFilter`'s constants. Not
+yet `createNodeIterator`.
 
 ### The tree
 
@@ -111,12 +114,13 @@ is open, as all removed nodes do here.
 *supported.*
 
 `getAttribute`, `setAttribute`, `removeAttribute`, `hasAttribute`,
-`toggleAttribute`, `getAttributeNames`, `dataset` (`data-*` attributes in camel
-case), `id`, `className`, `hidden`, `title`, `lang`, `dir`, `accessKey`,
-`classList` (`add`, `remove`, `toggle`, `replace`, `contains`, `item`, `length`,
-`value`), and `attributes` (each an `Attr`, with `name` and `value`, by index or
-name, with `getNamedItem` and `removeNamedItem`). Unlike browsers, `attributes`
-is a new list each time it is read, and doesn't follow later changes.
+`toggleAttribute`, `getAttributeNames`, `hasAttributes`, `dataset` (`data-*`
+attributes in camel case), `id`, `className`, `hidden`, `title`, `lang`, `dir`,
+`accessKey`, `classList` (`add`, `remove`, `toggle`, `replace`, `contains`,
+`item`, `length`, `value`), and `attributes` (each an `Attr`, with `name` and
+`value`, by index or name, with `getNamedItem` and `removeNamedItem`). Unlike
+browsers, `attributes` is a new list each time it is read, and doesn't follow
+later changes.
 
 ### Element classes
 
@@ -124,24 +128,26 @@ is a new list each time it is read, and doesn't follow later changes.
 
 `HTMLAnchorElement`, `HTMLAreaElement`, `HTMLLinkElement`, `HTMLScriptElement`,
 `HTMLImageElement`, `HTMLIFrameElement`, `HTMLMetaElement`, `HTMLBaseElement`,
-`HTMLStyleElement`, `HTMLTitleElement`, `HTMLTemplateElement` (whose `content`
-is the fragment that holds what is in it, kept apart from the page) (and the
-form controls' below), with their attributes as properties: `a.href`,
-`link.rel`, `script.async`, `img.alt`, `meta.httpEquiv`... Addresses (`href`,
-`src`) read as the full URL, resolved against the page's base URL. An image has
-`complete`, `naturalWidth` and `naturalHeight`, and `width` and `height` (its
-attributes, or else its natural size; browsers give the size it is drawn at),
-and hears `load` or `error` once the viewer has fetched it (pages wait for this
-to take a placeholder away). Images aren't fetched in a dump or with `--images
-off`, so there they never load; nor are images that aren't in the page, so one
-made only to preload (`new Image()` with a `src`) never loads either. `new
-Image(width, height)` and `new Option(text, value, defaultSelected, selected)`
-make elements, as in browsers. Elements in SVG are `SVGElement`, and the doctype
-is `DocumentType` (`document.doctype`, with its `name`; `publicId` and
-`systemId` are always empty). A link (`<a>`, `<area>`) has the parts of its
-address, read and set (`a.protocol`, `a.hostname`, `a.pathname`, `a.search`...).
-`crossOrigin`, `relList`, and most numbers (`iframe.width`...) are not there
-yet; other elements are `HTMLElement`.
+`HTMLStyleElement`, `HTMLTitleElement`, `HTMLDialogElement` (`open`, `show`,
+`showModal`, which shows it in place, `close` with a `returnValue` and a `close`
+event), `HTMLTemplateElement` (whose `content` is the fragment that holds what
+is in it, kept apart from the page) (and the form controls' below), with their
+attributes as properties: `a.href`, `link.rel`, `script.async`, `img.alt`,
+`meta.httpEquiv`... Addresses (`href`, `src`) read as the full URL, resolved
+against the page's base URL. An image has `complete`, `naturalWidth` and
+`naturalHeight`, and `width` and `height` (its attributes, or else its natural
+size; browsers give the size it is drawn at), and hears `load` or `error` once
+the viewer has fetched it (pages wait for this to take a placeholder away).
+Images aren't fetched in a dump or with `--images off`, so there they never
+load; nor are images that aren't in the page, so one made only to preload (`new
+Image()` with a `src`) never loads either. `new Image(width, height)` and `new
+Option(text, value, defaultSelected, selected)` make elements, as in browsers.
+Elements in SVG are `SVGElement`, and the doctype is `DocumentType`
+(`document.doctype`, with its `name`; `publicId` and `systemId` are always
+empty). A link (`<a>`, `<area>`) has the parts of its address, read and set
+(`a.protocol`, `a.hostname`, `a.pathname`, `a.search`...). `crossOrigin`,
+`relList`, and most numbers (`iframe.width`...) are not there yet; other
+elements are `HTMLElement`.
 
 ### Events
 

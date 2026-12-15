@@ -33,7 +33,7 @@ Longer notes: [support/html.md](support/html.md#html-elements).
 | `blockquote`, `dd` | partial | Indented by their 40px (5 column) left margin. |
 | `q` | supported | In quotation marks (`“` and `”`), from `::before` and `::after` in the built-in stylesheet. |
 | `details`, `summary` | partial | Closed: only the summary is shown. `open`: everything. Not toggleable yet, and no disclosure triangle. |
-| `dialog` | partial | Shown only with `open` (`dialog:not([open]) { display: none }`). |
+| `dialog` | partial | Shown only with `open` (`dialog:not([open]) { display: none }`); `showModal()` shows it in place, not over the page. |
 | `img` | partial | Kitty, Sixel or iTerm2, else half blocks; `alt` text in dumps and until loaded; emoji images as emoji. PNG, JPEG, GIF, WebP, BMP, ICO, SVG; not AVIF, `srcset` or `<picture>`. |
 | `table`, `thead`, `tbody`, `tfoot`, `tr`, `td`, `th`, `caption` | partial | A grid with `colspan`/`rowspan`, lines where CSS gives borders, and cell backgrounds; most table attributes work; `col` and `colgroup` are ignored. |
 | `noscript` | supported | Shown where scripts don't run; hidden where they do, its content then being text, as browsers parse it. |
@@ -229,7 +229,7 @@ What scripts can use of the DOM:
 | --- | --- | --- |
 | `window`, `console` | partial | `window` is the global object. `console.log`, `info`, `debug`, `warn` and `error` are kept; an error shows the stack of where it was thrown. |
 | `document` | partial | Its tree, `title`, `URL`, `readyState`, `create*` methods and more. |
-| Finding nodes | supported | `querySelector(All)`, `getElementsBy*`, `matches`, `closest`; the same selectors as stylesheets. |
+| Finding nodes | supported | `querySelector(All)`, `getElementsBy*`, `matches`, `closest`, `createTreeWalker`; the same selectors as stylesheets. |
 | The tree | supported | Parents, children, siblings, `contains`, `compareDocumentPosition`, `nodeType` (and `Node.ELEMENT_NODE`…), `nodeName`, `nodeValue` and so on. |
 | Changing the tree | supported | `appendChild`, `insertBefore`, `remove`, `append`, `insertAdjacentElement`, `cloneNode`… The page is restyled and laid out again after changes. |
 | Other documents | partial | `document.implementation.createHTMLDocument`, as jQuery uses to parse HTML away from the page. |

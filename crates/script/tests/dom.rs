@@ -281,6 +281,7 @@ fn elements_list_their_attributes() {
              console.log(p.id);
              list.removeNamedItem('data-x');
              console.log(p.hasAttribute('data-x'), p.attributes.length);
+             console.log(p.hasAttributes(), document.createElement('i').hasAttributes());
              try { list.removeNamedItem('nope') } catch (e) { console.log(e.name) }",
         ),
         [
@@ -291,6 +292,7 @@ fn elements_list_their_attributes() {
             "true 2 true true",
             "q",
             "false 2",
+            "true false",
             "NotFoundError",
         ]
     );
@@ -328,5 +330,58 @@ fn nodes_find_their_element_siblings() {
              console.log('nextElementSibling' in document);",
         ),
         ["true true", "null null", "true true", "false"]
+    );
+}
+
+#[test]
+fn tree_walkers_visit_nodes_in_order() {
+    assert_eq!(
+        console(
+            "<div id=r><p>a<!--c--><b>b</b></p><i>i</i></div>",
+            "const root = document.getElementById('r');
+             const name = (node) => node === null ? 'null' : node.nodeName;
+             // Elements and comments (1 + 128), as Lit walks its templates.
+             const walker = document.createTreeWalker(root, 129);
+             const seen = [];
+             while (walker.nextNode()) seen.push(name(walker.currentNode));
+             console.log(seen.join(' '));
+             console.log(name(walker.previousNode()), name(walker.parentNode()), name(walker.parentNode()));
+             // Every node, with a filter that skips <b> but not what is in it.
+             const all = document.createTreeWalker(root, NodeFilter.SHOW_ALL,
+                 (node) => node.nodeName === 'B' ? NodeFilter.FILTER_SKIP : NodeFilter.FILTER_ACCEPT);
+             const order = [];
+             for (let node = all.nextNode(); node; node = all.nextNode()) order.push(name(node));
+             console.log(order.join(' '));
+             // Text only, with an object as the filter.
+             const text = document.createTreeWalker(root, NodeFilter.SHOW_TEXT,
+                 { acceptNode: (node) => node.data === 'b' ? 2 : 1 });
+             console.log(name(text.firstChild()), text.currentNode.data, name(text.nextSibling()), text.currentNode.data);
+             const fromP = document.createTreeWalker(root.firstChild, NodeFilter.SHOW_ELEMENT);
+             console.log(name(fromP.firstChild()), name(fromP.nextSibling()), name(fromP.lastChild()));
+             walker.currentNode = root.lastChild;
+             console.log(name(walker.previousSibling()), walker.root === root, walker.whatToShow);",
+        ),
+        [
+            "P #comment B I",
+            "B P DIV",
+            "P #text #comment #text I #text",
+            "#text a #text i",
+            "B null null",
+            "P true 129",
+        ]
+    );
+}
+
+#[test]
+fn documents_make_comments() {
+    assert_eq!(
+        console(
+            "<p id=p>x</p>",
+            "const comment = document.createComment('note');
+             document.getElementById('p').append(comment, document.createComment(''));
+             console.log(comment.nodeType, comment.data, comment instanceof Comment);
+             console.log(document.getElementById('p').innerHTML);",
+        ),
+        ["8 note true", "x<!--note--><!---->"]
     );
 }

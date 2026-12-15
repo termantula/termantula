@@ -186,3 +186,39 @@ fn links_give_the_parts_of_their_address() {
         ]
     );
 }
+
+#[test]
+fn dialogs_open_and_close() {
+    let mut document = Document::parse_with_scripting("<dialog id=d>Hello</dialog>", true);
+    let mut scripts = Scripts::new().expect("engine");
+    let _ = scripts.run(
+        "const d = document.getElementById('d');
+         d.addEventListener('close', () => console.log('closed', d.returnValue, d.open));
+         console.log(d instanceof HTMLDialogElement, d.open, 'closedBy' in HTMLDialogElement.prototype);
+         d.showModal();
+         console.log(d.open, d.hasAttribute('open'));
+         d.close('done');
+         console.log(d.open, d.returnValue);
+         d.close('again');
+         console.log(d.returnValue);",
+        "test.js",
+        &mut document,
+    );
+    // The `close` event comes after, as a task, once.
+    scripts.run_timers(&mut document);
+    let console: Vec<String> = scripts
+        .take_messages()
+        .into_iter()
+        .map(|message| message.text)
+        .collect();
+    assert_eq!(
+        console,
+        [
+            "true false false",
+            "true true",
+            "false done",
+            "done",
+            "closed done false"
+        ]
+    );
+}

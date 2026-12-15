@@ -475,6 +475,14 @@ pub(crate) fn install<'js>(ctx: &Ctx<'js>, shared: &Arc<Shared>) -> rquickjs::Re
 
     let s = reader(shared);
     functions.set(
+        "createComment",
+        Function::new(ctx.clone(), move |text: String| -> u32 {
+            index(lock(&s.document).create_comment(&text))
+        })?,
+    )?;
+
+    let s = reader(shared);
+    functions.set(
         "insertBefore",
         Function::new(
             ctx.clone(),

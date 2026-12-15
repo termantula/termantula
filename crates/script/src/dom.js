@@ -1011,6 +1011,7 @@
         }
         getAttributeNames() { return native.attributeNames(this[ID]); }
         get attributes() { return attributeMap(this); }
+        hasAttributes() { return native.attributeNames(this[ID]).length > 0; }
         matches(selectors) {
             const result = native.matches(this[ID], String(selectors));
             if (result === null || result === undefined) {
@@ -1327,6 +1328,7 @@
         open() { return this; }
         close() {}
         createTextNode(text) { return wrap(native.createText(String(text))); }
+        createComment(text) { return wrap(native.createComment(String(text))); }
         createDocumentFragment() { return new DocumentFragment(); }
     }
 
@@ -1380,6 +1382,160 @@
         dispatch(document, trusted(new Event("readystatechange")));
     };
 
+    // What a TreeWalker shows, and what its filter answers.
+    // See https://dom.spec.whatwg.org/#interface-nodefilter
+    const NodeFilter = {
+        FILTER_ACCEPT: 1, FILTER_REJECT: 2, FILTER_SKIP: 3,
+        SHOW_ALL: 0xFFFFFFFF, SHOW_ELEMENT: 0x1, SHOW_ATTRIBUTE: 0x2, SHOW_TEXT: 0x4,
+        SHOW_CDATA_SECTION: 0x8, SHOW_PROCESSING_INSTRUCTION: 0x40, SHOW_COMMENT: 0x80,
+        SHOW_DOCUMENT: 0x100, SHOW_DOCUMENT_TYPE: 0x200, SHOW_DOCUMENT_FRAGMENT: 0x400,
+    };
+    const [ACCEPT, REJECT, SKIP] = [1, 2, 3];
+
+    // Walks the nodes under `root`: those `whatToShow` names (a mask of
+    // node types) that `filter` accepts. One it rejects is passed over with
+    // all it holds; one it skips, without what it holds.
+    // See https://dom.spec.whatwg.org/#interface-treewalker
+    class TreeWalker {
+        #root;
+        #whatToShow;
+        #filter;
+        #current;
+        constructor(key, root, whatToShow, filter) {
+            if (key !== walkerKey) illegal();
+            this.#root = root;
+            this.#whatToShow = whatToShow;
+            this.#filter = filter;
+            this.#current = root;
+        }
+        get root() { return this.#root; }
+        get whatToShow() { return this.#whatToShow; }
+        get filter() { return this.#filter; }
+        get currentNode() { return this.#current; }
+        set currentNode(node) {
+            idOf(node);
+            this.#current = node;
+        }
+        #accepts(node) {
+            if (!(this.#whatToShow & (1 << (node.nodeType - 1)))) return SKIP;
+            const filter = this.#filter;
+            if (filter === null) return ACCEPT;
+            const answer = typeof filter === "function"
+                ? filter.call(undefined, node) : filter.acceptNode(node);
+            return Number(answer);
+        }
+        #take(node) {
+            this.#current = node;
+            return node;
+        }
+        parentNode() {
+            let node = this.#current;
+            while (node !== null && node !== this.#root) {
+                node = node.parentNode;
+                if (node !== null && this.#accepts(node) === ACCEPT) return this.#take(node);
+            }
+            return null;
+        }
+        // See https://dom.spec.whatwg.org/#concept-traverse-children
+        #children(first) {
+            let node = first ? this.#current.firstChild : this.#current.lastChild;
+            while (node !== null) {
+                const result = this.#accepts(node);
+                if (result === ACCEPT) return this.#take(node);
+                if (result === SKIP) {
+                    const child = first ? node.firstChild : node.lastChild;
+                    if (child !== null) {
+                        node = child;
+                        continue;
+                    }
+                }
+                while (node !== null) {
+                    const sibling = first ? node.nextSibling : node.previousSibling;
+                    if (sibling !== null) {
+                        node = sibling;
+                        break;
+                    }
+                    const parent = node.parentNode;
+                    if (parent === null || parent === this.#root || parent === this.#current) return null;
+                    node = parent;
+                }
+            }
+            return null;
+        }
+        firstChild() { return this.#children(true); }
+        lastChild() { return this.#children(false); }
+        // See https://dom.spec.whatwg.org/#concept-traverse-siblings
+        #siblings(next) {
+            let node = this.#current;
+            if (node === this.#root) return null;
+            for (;;) {
+                let sibling = next ? node.nextSibling : node.previousSibling;
+                while (sibling !== null) {
+                    node = sibling;
+                    const result = this.#accepts(node);
+                    if (result === ACCEPT) return this.#take(node);
+                    sibling = next ? node.firstChild : node.lastChild;
+                    if (result === REJECT || sibling === null) {
+                        sibling = next ? node.nextSibling : node.previousSibling;
+                    }
+                }
+                node = node.parentNode;
+                if (node === null || node === this.#root) return null;
+                if (this.#accepts(node) === ACCEPT) return null;
+            }
+        }
+        nextSibling() { return this.#siblings(true); }
+        previousSibling() { return this.#siblings(false); }
+        previousNode() {
+            let node = this.#current;
+            while (node !== this.#root) {
+                let sibling = node.previousSibling;
+                while (sibling !== null) {
+                    node = sibling;
+                    let result = this.#accepts(node);
+                    while (result !== REJECT && node.lastChild !== null) {
+                        node = node.lastChild;
+                        result = this.#accepts(node);
+                    }
+                    if (result === ACCEPT) return this.#take(node);
+                    sibling = node.previousSibling;
+                }
+                if (node === this.#root || node.parentNode === null) return null;
+                node = node.parentNode;
+                if (this.#accepts(node) === ACCEPT) return this.#take(node);
+            }
+            return null;
+        }
+        nextNode() {
+            let node = this.#current;
+            let result = ACCEPT;
+            for (;;) {
+                while (result !== REJECT && node.firstChild !== null) {
+                    node = node.firstChild;
+                    result = this.#accepts(node);
+                    if (result === ACCEPT) return this.#take(node);
+                }
+                let temp = node;
+                let sibling = null;
+                while (temp !== null) {
+                    if (temp === this.#root) return null;
+                    sibling = temp.nextSibling;
+                    if (sibling !== null) break;
+                    temp = temp.parentNode;
+                }
+                if (sibling === null) return null;
+                node = sibling;
+                result = this.#accepts(node);
+                if (result === ACCEPT) return this.#take(node);
+            }
+        }
+    }
+    const walkerKey = Symbol("walker");
+    Document.prototype.createTreeWalker = function (root, whatToShow = 0xFFFFFFFF, filter = null) {
+        idOf(root);
+        return new TreeWalker(walkerKey, root, Number(whatToShow) >>> 0, filter ?? null);
+    };
+
     // The element after or before a node among its siblings, on elements
     // and on text and comments.
     // See https://dom.spec.whatwg.org/#interface-nondocumenttypechildnode
@@ -1406,9 +1562,11 @@
 
     const classes = {
         EventTarget, Node, Element, HTMLElement, SVGElement, CharacterData, DocumentType, Text, Comment, Document,
-        DocumentFragment, ShadowRoot, HTMLSlotElement, DOMImplementation, DOMParser, DOMTokenList, DOMStringMap, Attr, NamedNodeMap, DOMException, Event, CustomEvent, UIEvent, MouseEvent,
+        DocumentFragment, ShadowRoot, HTMLSlotElement, DOMImplementation, DOMParser, DOMTokenList, DOMStringMap, Attr, NamedNodeMap, TreeWalker, DOMException, Event, CustomEvent, UIEvent, MouseEvent,
     };
     Object.assign(globalThis, classes);
+    // Not a class: an object of constants.
+    globalThis.NodeFilter = NodeFilter;
     // `Object.prototype.toString` names their objects' classes:
     // "[object ShadowRoot]". DOMException is an Error, and keeps its own.
     for (const [name, constructor] of Object.entries(classes)) {

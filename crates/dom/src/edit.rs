@@ -270,6 +270,11 @@ impl Document {
             .collect()
     }
 
+    /// Makes a new comment, not yet in the tree.
+    pub fn create_comment(&mut self, text: &str) -> NodeId {
+        self.add(NodeData::Comment(text.to_string()))
+    }
+
     /// Makes a new text node, not yet in the tree.
     pub fn create_text(&mut self, text: &str) -> NodeId {
         self.add(NodeData::Text(text.to_string()))
