@@ -7,7 +7,8 @@ writes tests/pages/real/<name>.html: the page's HTML with
 
 - each <link rel=stylesheet> replaced by a <style> holding the stylesheet's
   text (with the link's `media`), so the test sees the page's CSS without
-  the network;
+  the network; the sheets it brings in with `@import` are put in its place
+  too (in an `@media` block if the import has a media list);
 - the contents of each <script> removed (the tags stay, so the document
   tree keeps its shape), as Termantula does not run them;
 - a first-line comment saying where and when it was saved, and under what
@@ -49,6 +50,35 @@ class TagAttributes(html.parser.HTMLParser):
         self.attributes = {key.lower(): value or "" for key, value in attributes}
 
 
+IMPORT = re.compile(
+    r"""@import\s+(?:url\(\s*)?["']?([^"')\s;]+)["']?\s*\)?\s*([^;]*);""",
+    re.IGNORECASE,
+)
+
+
+def inline_imports(css, base, depth=0):
+    """`css` from `base`, with each `@import` replaced by the sheet it names."""
+
+    def replace(match):
+        href, media = match.group(1), match.group(2).strip()
+        url = urllib.parse.urljoin(base, href)
+        if depth > 5:
+            return match.group(0)
+        try:
+            imported, final_url = fetch(url)
+        except Exception as error:  # Skipped, as browsers do.
+            print(f"  skipped import {url}: {error}", file=sys.stderr)
+            return f"/* import {href} could not be saved */"
+        print(f"  inlined import {url} ({len(imported)} characters)", file=sys.stderr)
+        imported = re.sub(r"@charset\s+[^;]*;", "", imported, flags=re.IGNORECASE)
+        imported = inline_imports(imported, final_url, depth + 1)
+        if media:
+            return f"/* from {href} */\n@media {media} {{\n{imported}\n}}"
+        return f"/* from {href} */\n{imported}"
+
+    return IMPORT.sub(replace, css)
+
+
 def inline_stylesheet(match, base):
     """A <link> tag, replaced by a <style> with its stylesheet if it is one."""
     tag = match.group(0)
@@ -59,7 +89,8 @@ def inline_stylesheet(match, base):
         return tag
     url = urllib.parse.urljoin(base, href)
     try:
-        css, _ = fetch(url)
+        css, css_url = fetch(url)
+        css = inline_imports(css, css_url)
     except Exception as error:  # A missing stylesheet is skipped, as browsers do.
         print(f"  skipped {url}: {error}", file=sys.stderr)
         return f"<!-- stylesheet {href} could not be saved -->"

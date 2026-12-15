@@ -5,8 +5,8 @@ and compared with the snapshots in `snapshots/`. The tests never touch the
 network.
 
 Each page was saved with `scripts/save-page.py`, which inlines linked
-stylesheets, empties `<script>` elements and writes a first-line comment
-with the source URL, the date and the licence. To add or refresh a page:
+stylesheets (and those they `@import`), empties `<script>` elements and writes
+a first-line comment with the source URL, the date and the licence. To add or refresh a page:
 
     python3 -I scripts/save-page.py <url> <name> "<licence>"
     INSTA_UPDATE=always cargo test --test pages
@@ -42,7 +42,7 @@ milestone 6; fix one, add or update its snapshot, and strike it here.
 | --- | --- | --- |
 | `github-ripgrep-readme` | good: tables, lists, code | No gap between headings and their first paragraph. github-markdown-css is written for GitHub's older heading markup (the anchor inside the heading), so it doesn't hide the permalink icons as github.com does; in dumps they show nothing either way. ~~Permalink anchors numbered and cut off at the left edge~~ (fixed: links with nothing shown get no number). |
 | `mdn-details` | good: headings, definition lists, code | "Try it", "Result" and the compatibility table are empty (MDN draws them with scripts). Code lines wrap, as MDN's `pre-wrap` asks. |
-| `python-json` | good: signatures, parameter lists, doctests | An empty `*` item opens the breadcrumb; no gap between consecutive admonitions ("Note", "Warning"). |
+| `python-json` | good: signatures, parameter lists, doctests | Nothing noted yet. (`basic.css`, which its stylesheet imports, was missing from the saved page until December 2026.) |
 | `rfc9309-robots` | good: ABNF and examples exact | "Stream:" puts its value on the next line while other fields sit beside their labels; no gap between some headings and their paragraph. |
 | `urlo-release-ub` | good: every post, with author, date and code | Each post's number on a line of its own; emoji shown as their codes (`:slight_smile:`, the image's alt text). |
 
