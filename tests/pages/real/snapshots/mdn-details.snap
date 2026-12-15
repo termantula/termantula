@@ -3,9 +3,9 @@ source: tests/pages.rs
 expression: text
 input_file: tests/pages/real/mdn-details.html
 ---
- [3]                                                                    []   []
+                                                                        []   []
 
-  [  [4]Elements[5]<details>                               []   [English (US) ]
+  [  [3]Elements[4]<details>                               []   [English (US) ]
   ]
 
 <details> HTML details disclosure element
@@ -15,35 +15,35 @@ input_file: tests/pages/real/mdn-details.html
         Baseline  Widely available  *
 
 
-The <details> [6]HTML element creates a disclosure widget in which information
+The <details> [5]HTML element creates a disclosure widget in which information
 is visible only when the widget is toggled into an open state. A summary or
-label must be provided using the [7]<summary> element.
+label must be provided using the [6]<summary> element.
 
 A disclosure widget is typically presented onscreen using a small triangle that
 rotates (or twists) to indicate open/closed state, with a label next to the
 triangle. The contents of the <summary> element are used as the label for the
-disclosure widget. The contents of the <details> provide the [8]accessible
+disclosure widget. The contents of the <details> provide the [7]accessible
 description for the <summary>.
 
 
 In this article
 
-[9]Try it
-[10]Attributes
-[11]Usage notes
-[12]Examples
-[13]Technical summary
-[14]Specifications
-[15]Browser compatibility
-[16]See also
+[8]Try it
+[9]Attributes
+[10]Usage notes
+[11]Examples
+[12]Technical summary
+[13]Specifications
+[14]Browser compatibility
+[15]See also
 
-[17]Try it
+[16]Try it
 
-[18]Attributes
+[17]Attributes
 
-This element includes the [19]global attributes.
+This element includes the [18]global attributes.
 
-[20]open
+[19]open
   This Boolean attribute indicates whether the details — that is, the contents
   of the <details> element — are currently visible. The details are shown when
   this attribute exists, or hidden when this attribute is absent. By default
@@ -52,7 +52,7 @@ This element includes the [19]global attributes.
   Note: You have to remove this attribute entirely to make the details hidden.
   open="false" makes the details visible because this attribute is Boolean.
 
-[21]name
+[20]name
 
   This attribute enables multiple <details> elements to be connected, with only
   one open at a time. This allows developers to easily create UI features such
@@ -67,10 +67,10 @@ This element includes the [19]global attributes.
   Note: <details> elements don't have to be adjacent to one another in the
   source to be part of the same group.
 
-[22]Usage notes
+[21]Usage notes
 
 A <details> widget can be in one of two states. The default closed state
-displays only the triangle and the label inside <summary> (or a [23]user
+displays only the triangle and the label inside <summary> (or a [22]user
 agent-defined default string if no <summary>).
 
 When the user clicks on the widget or focuses it then presses the space bar, it
@@ -79,27 +79,27 @@ rotates or twists around to represent opening or closing the widget is why these
 are sometimes called "twisty".
 
 You can programmatically open and close the widget by setting/removing its
-[24]open attribute.
+[23]open attribute.
 
-[25]Styling the <details> element
+[24]Styling the <details> element
 
 The <details> element can be thought of as a container of two elements: the
 <summary> element, which is visible both when expanded and collapsed; and the
-[26]::details-content pseudo-element, whose contents are hidden when collapsed.
+[25]::details-content pseudo-element, whose contents are hidden when collapsed.
 
-The <summary> element is automatically given a [27]display value of list-item.
-You can style the marker just like a list marker, using [28]list-style-type,
-[29]list-style-position, [30]::marker, etc. See also [31]Changing the summary's
+The <summary> element is automatically given a [26]display value of list-item.
+You can style the marker just like a list marker, using [27]list-style-type,
+[28]list-style-position, [29]::marker, etc. See also [30]Changing the summary's
 icon.
 
-The [32]::details-content pseudo-element enables you to animate the transition
-between open and closed. See the [33]::details-content reference page for an
+The [31]::details-content pseudo-element enables you to animate the transition
+between open and closed. See the [32]::details-content reference page for an
 example.
 
-[34]Events
+[33]Events
 
 In addition to the usual events supported by HTML elements, the <details>
-element supports the [35]toggle event, which is dispatched to the <details>
+element supports the [34]toggle event, which is dispatched to the <details>
 element whenever its state changes between open and closed. It is sent after the
 state is changed, although if the state changes multiple times before the
 browser can dispatch the event, the events are coalesced so that only one is
@@ -120,9 +120,9 @@ changes state:
   });
 
 
-[36]Examples
+[35]Examples
 
-[37]A basic disclosure example
+[36]A basic disclosure example
 
 This example shows a basic <details> element with a <summary>.
 
@@ -145,7 +145,7 @@ Result
 
 
 
-[38]Creating an open disclosure box
+[37]Creating an open disclosure box
 
 To start the <details> box in its open state, add the Boolean open attribute:
 
@@ -168,7 +168,7 @@ Result
 
 
 
-[39]Multiple named disclosure boxes
+[38]Multiple named disclosure boxes
 
 We include several <details> boxes, all with the same name so only one can be
 open at a time:
@@ -211,7 +211,7 @@ Result
 Try opening all the disclosure widgets. When you open one, all the others
 automatically close.
 
-[40]Customizing the appearance
+[39]Customizing the appearance
 
 This example uses CSS to customize the appearance of the disclosure box.
 
@@ -270,7 +270,7 @@ CSS
 This CSS creates a look similar to a tabbed interface, where clicking the tab
 opens it to reveal its contents.
 
-Note: In browsers that don't support the [41]:open pseudo-class, you can use the
+Note: In browsers that don't support the [40]:open pseudo-class, you can use the
 attribute selector details[open] to style the <details> element when it is in
 the open state.
 
@@ -278,19 +278,19 @@ Result
 
 
 
-See the [42]<summary> page for an [43]example of customizing the disclosure
+See the [41]<summary> page for an [42]example of customizing the disclosure
 widget.
 
-[44]Technical summary
+[43]Technical summary
 
 ────────────────────────────────────────────────────────────────────────────────
 
-  [45]Content           [46]Flow content, sectioning root, interactive content,
+  [44]Content           [45]Flow content, sectioning root, interactive content,
   categories            palpable content.
 
 ────────────────────────────────────────────────────────────────────────────────
 
-  Permitted content     One [47]<summary> element followed by [48]flow content.
+  Permitted content     One [46]<summary> element followed by [47]flow content.
 
 ────────────────────────────────────────────────────────────────────────────────
 
@@ -298,11 +298,11 @@ widget.
 
 ────────────────────────────────────────────────────────────────────────────────
 
-  Permitted parents     Any element that accepts [49]flow content.
+  Permitted parents     Any element that accepts [48]flow content.
 
 ────────────────────────────────────────────────────────────────────────────────
 
-  Implicit ARIA role    [50]group
+  Implicit ARIA role    [49]group
 
 ────────────────────────────────────────────────────────────────────────────────
 
@@ -311,28 +311,28 @@ widget.
 
 ────────────────────────────────────────────────────────────────────────────────
 
-  DOM interface         [51]HTMLDetailsElement
+  DOM interface         [50]HTMLDetailsElement
 
 ────────────────────────────────────────────────────────────────────────────────
 
-[52]Specifications
+[51]Specifications
 ┌──────────────────────────────────────────────────────────────────────────────┐
 │                                                                              │
 │  Specification                                                               │
 │                                                                              │
 ├──────────────────────────────────────────────────────────────────────────────┤
 │                                                                              │
-│  [53]HTML                                                                    │
+│  [52]HTML                                                                    │
 │  # the-details-element                                                       │
 │                                                                              │
 └──────────────────────────────────────────────────────────────────────────────┘
 
-[54]Browser compatibility
+[53]Browser compatibility
 
-[55]See also
+[54]See also
 
-   * [56]<summary>
-   * [57]::details-content
+   * [55]<summary>
+   * [56]::details-content
 
 
 
@@ -345,144 +345,140 @@ widget.
    [
    No ]
 
-  [58]Learn how to contribute
+  [57]Learn how to contribute
 
 
-  This page was last modified on Nov 12, 2026 by [59]MDN contributors.
-  [60]View this page on GitHub • [61]Report a problem with this content
+  This page was last modified on Nov 12, 2026 by [58]MDN contributors.
+  [59]View this page on GitHub • [60]Report a problem with this content
 
 
 
 
 
-[62]
 
 Your blueprint for a better internet.
 
 
-[63]  [64] [65]  [66] [67]
+[61]  [62] [63]  [64] [65]
 
 
 MDN                                      Contribute
 
-[68] About                               [74] MDN Community
+[66] About                               [72] MDN Community
 
-[69] Blog                                [75] Community resources
+[67] Blog                                [73] Community resources
 
-[70] Mozilla careers                     [76] Writing guidelines
-[71] Advertise with us                   [77] MDN Discord
+[68] Mozilla careers                     [74] Writing guidelines
+[69] Advertise with us                   [75] MDN Discord
 
-[72] MDN Plus                            [78] MDN on GitHub
+[70] MDN Plus                            [76] MDN on GitHub
 
-[73] Product help
+[71] Product help
 
 
 Developers
 
-[79] Web technologies
-[80] Learn web development
+[77] Web technologies
+[78] Learn web development
 
-[81] Guides
+[79] Guides
 
-[82] Tutorials
+[80] Tutorials
 
-[83] Glossary
-[84] Hacks blog
-[85]   [86]Website Privacy Notice  [87]Telemetry Settings  [88]Legal
-       [89]Community Participation Guidelines
+[81] Glossary
+[82] Hacks blog
+   [83]Website Privacy Notice  [84]Telemetry Settings  [85]Legal
+   [86]Community Participation Guidelines
 
 Portions of this content are ©1998–2026 by individual mozilla.org contributors.
-Content available under [90]a Creative Commons license.
+Content available under [87]a Creative Commons license.
 
 References
 
    1. https://developer.mozilla.org/en-US/docs/Web/HTML/Reference/Elements/details#content
    2. https://developer.mozilla.org/en-US/docs/Web/HTML/Reference/Elements/details#mdn-search
-   3. https://developer.mozilla.org/en-US/
-   4. https://developer.mozilla.org/en-US/docs/Web/HTML/Reference/Elements
-   5. https://developer.mozilla.org/en-US/docs/Web/HTML/Reference/Elements/details
-   6. https://developer.mozilla.org/en-US/docs/Web/HTML
-   7. https://developer.mozilla.org/en-US/docs/Web/HTML/Reference/Elements/summary
-   8. https://developer.mozilla.org/en-US/docs/Glossary/Accessible_description
-   9. https://developer.mozilla.org/en-US/docs/Web/HTML/Reference/Elements/details#try_it
-  10. https://developer.mozilla.org/en-US/docs/Web/HTML/Reference/Elements/details#attributes
-  11. https://developer.mozilla.org/en-US/docs/Web/HTML/Reference/Elements/details#usage_notes
-  12. https://developer.mozilla.org/en-US/docs/Web/HTML/Reference/Elements/details#examples
-  13. https://developer.mozilla.org/en-US/docs/Web/HTML/Reference/Elements/details#technical_summary
-  14. https://developer.mozilla.org/en-US/docs/Web/HTML/Reference/Elements/details#specifications
-  15. https://developer.mozilla.org/en-US/docs/Web/HTML/Reference/Elements/details#browser_compatibility
-  16. https://developer.mozilla.org/en-US/docs/Web/HTML/Reference/Elements/details#see_also
-  17. https://developer.mozilla.org/en-US/docs/Web/HTML/Reference/Elements/details#try_it
-  18. https://developer.mozilla.org/en-US/docs/Web/HTML/Reference/Elements/details#attributes
-  19. https://developer.mozilla.org/en-US/docs/Web/HTML/Reference/Global_attributes
-  20. https://developer.mozilla.org/en-US/docs/Web/HTML/Reference/Elements/details#open
-  21. https://developer.mozilla.org/en-US/docs/Web/HTML/Reference/Elements/details#name
-  22. https://developer.mozilla.org/en-US/docs/Web/HTML/Reference/Elements/details#usage_notes
-  23. https://developer.mozilla.org/en-US/docs/Glossary/User_agent
-  24. https://developer.mozilla.org/en-US/docs/Web/HTML/Reference/Elements/details#open
-  25. https://developer.mozilla.org/en-US/docs/Web/HTML/Reference/Elements/details#styling_the_details_element
-  26. https://developer.mozilla.org/en-US/docs/Web/CSS/Reference/Selectors/::details-content
-  27. https://developer.mozilla.org/en-US/docs/Web/CSS/Reference/Properties/display
-  28. https://developer.mozilla.org/en-US/docs/Web/CSS/Reference/Properties/list-style-type
-  29. https://developer.mozilla.org/en-US/docs/Web/CSS/Reference/Properties/list-style-position
-  30. https://developer.mozilla.org/en-US/docs/Web/CSS/Reference/Selectors/::marker
-  31. https://developer.mozilla.org/en-US/docs/Web/HTML/Reference/Elements/summary#changing_the_summarys_icon
-  32. https://developer.mozilla.org/en-US/docs/Web/CSS/Reference/Selectors/::details-content
-  33. https://developer.mozilla.org/en-US/docs/Web/CSS/Reference/Selectors/::details-content#transition_example
-  34. https://developer.mozilla.org/en-US/docs/Web/HTML/Reference/Elements/details#events
-  35. https://developer.mozilla.org/en-US/docs/Web/API/HTMLElement/toggle_event
-  36. https://developer.mozilla.org/en-US/docs/Web/HTML/Reference/Elements/details#examples
-  37. https://developer.mozilla.org/en-US/docs/Web/HTML/Reference/Elements/details#a_basic_disclosure_example
-  38. https://developer.mozilla.org/en-US/docs/Web/HTML/Reference/Elements/details#creating_an_open_disclosure_box
-  39. https://developer.mozilla.org/en-US/docs/Web/HTML/Reference/Elements/details#multiple_named_disclosure_boxes
-  40. https://developer.mozilla.org/en-US/docs/Web/HTML/Reference/Elements/details#customizing_the_appearance
-  41. https://developer.mozilla.org/en-US/docs/Web/CSS/Reference/Selectors/:open
-  42. https://developer.mozilla.org/en-US/docs/Web/HTML/Reference/Elements/summary
-  43. https://developer.mozilla.org/en-US/docs/Web/HTML/Reference/Elements/summary#changing_the_summarys_icon
-  44. https://developer.mozilla.org/en-US/docs/Web/HTML/Reference/Elements/details#technical_summary
-  45. https://developer.mozilla.org/en-US/docs/Web/HTML/Guides/Content_categories
-  46. https://developer.mozilla.org/en-US/docs/Web/HTML/Guides/Content_categories#flow_content
-  47. https://developer.mozilla.org/en-US/docs/Web/HTML/Reference/Elements/summary
+   3. https://developer.mozilla.org/en-US/docs/Web/HTML/Reference/Elements
+   4. https://developer.mozilla.org/en-US/docs/Web/HTML/Reference/Elements/details
+   5. https://developer.mozilla.org/en-US/docs/Web/HTML
+   6. https://developer.mozilla.org/en-US/docs/Web/HTML/Reference/Elements/summary
+   7. https://developer.mozilla.org/en-US/docs/Glossary/Accessible_description
+   8. https://developer.mozilla.org/en-US/docs/Web/HTML/Reference/Elements/details#try_it
+   9. https://developer.mozilla.org/en-US/docs/Web/HTML/Reference/Elements/details#attributes
+  10. https://developer.mozilla.org/en-US/docs/Web/HTML/Reference/Elements/details#usage_notes
+  11. https://developer.mozilla.org/en-US/docs/Web/HTML/Reference/Elements/details#examples
+  12. https://developer.mozilla.org/en-US/docs/Web/HTML/Reference/Elements/details#technical_summary
+  13. https://developer.mozilla.org/en-US/docs/Web/HTML/Reference/Elements/details#specifications
+  14. https://developer.mozilla.org/en-US/docs/Web/HTML/Reference/Elements/details#browser_compatibility
+  15. https://developer.mozilla.org/en-US/docs/Web/HTML/Reference/Elements/details#see_also
+  16. https://developer.mozilla.org/en-US/docs/Web/HTML/Reference/Elements/details#try_it
+  17. https://developer.mozilla.org/en-US/docs/Web/HTML/Reference/Elements/details#attributes
+  18. https://developer.mozilla.org/en-US/docs/Web/HTML/Reference/Global_attributes
+  19. https://developer.mozilla.org/en-US/docs/Web/HTML/Reference/Elements/details#open
+  20. https://developer.mozilla.org/en-US/docs/Web/HTML/Reference/Elements/details#name
+  21. https://developer.mozilla.org/en-US/docs/Web/HTML/Reference/Elements/details#usage_notes
+  22. https://developer.mozilla.org/en-US/docs/Glossary/User_agent
+  23. https://developer.mozilla.org/en-US/docs/Web/HTML/Reference/Elements/details#open
+  24. https://developer.mozilla.org/en-US/docs/Web/HTML/Reference/Elements/details#styling_the_details_element
+  25. https://developer.mozilla.org/en-US/docs/Web/CSS/Reference/Selectors/::details-content
+  26. https://developer.mozilla.org/en-US/docs/Web/CSS/Reference/Properties/display
+  27. https://developer.mozilla.org/en-US/docs/Web/CSS/Reference/Properties/list-style-type
+  28. https://developer.mozilla.org/en-US/docs/Web/CSS/Reference/Properties/list-style-position
+  29. https://developer.mozilla.org/en-US/docs/Web/CSS/Reference/Selectors/::marker
+  30. https://developer.mozilla.org/en-US/docs/Web/HTML/Reference/Elements/summary#changing_the_summarys_icon
+  31. https://developer.mozilla.org/en-US/docs/Web/CSS/Reference/Selectors/::details-content
+  32. https://developer.mozilla.org/en-US/docs/Web/CSS/Reference/Selectors/::details-content#transition_example
+  33. https://developer.mozilla.org/en-US/docs/Web/HTML/Reference/Elements/details#events
+  34. https://developer.mozilla.org/en-US/docs/Web/API/HTMLElement/toggle_event
+  35. https://developer.mozilla.org/en-US/docs/Web/HTML/Reference/Elements/details#examples
+  36. https://developer.mozilla.org/en-US/docs/Web/HTML/Reference/Elements/details#a_basic_disclosure_example
+  37. https://developer.mozilla.org/en-US/docs/Web/HTML/Reference/Elements/details#creating_an_open_disclosure_box
+  38. https://developer.mozilla.org/en-US/docs/Web/HTML/Reference/Elements/details#multiple_named_disclosure_boxes
+  39. https://developer.mozilla.org/en-US/docs/Web/HTML/Reference/Elements/details#customizing_the_appearance
+  40. https://developer.mozilla.org/en-US/docs/Web/CSS/Reference/Selectors/:open
+  41. https://developer.mozilla.org/en-US/docs/Web/HTML/Reference/Elements/summary
+  42. https://developer.mozilla.org/en-US/docs/Web/HTML/Reference/Elements/summary#changing_the_summarys_icon
+  43. https://developer.mozilla.org/en-US/docs/Web/HTML/Reference/Elements/details#technical_summary
+  44. https://developer.mozilla.org/en-US/docs/Web/HTML/Guides/Content_categories
+  45. https://developer.mozilla.org/en-US/docs/Web/HTML/Guides/Content_categories#flow_content
+  46. https://developer.mozilla.org/en-US/docs/Web/HTML/Reference/Elements/summary
+  47. https://developer.mozilla.org/en-US/docs/Web/HTML/Guides/Content_categories#flow_content
   48. https://developer.mozilla.org/en-US/docs/Web/HTML/Guides/Content_categories#flow_content
-  49. https://developer.mozilla.org/en-US/docs/Web/HTML/Guides/Content_categories#flow_content
-  50. https://developer.mozilla.org/en-US/docs/Web/Accessibility/ARIA/Reference/Roles/group_role
-  51. https://developer.mozilla.org/en-US/docs/Web/API/HTMLDetailsElement
-  52. https://developer.mozilla.org/en-US/docs/Web/HTML/Reference/Elements/details#specifications
-  53. https://html.spec.whatwg.org/multipage/interactive-elements.html#the-details-element
-  54. https://developer.mozilla.org/en-US/docs/Web/HTML/Reference/Elements/details#browser_compatibility
-  55. https://developer.mozilla.org/en-US/docs/Web/HTML/Reference/Elements/details#see_also
-  56. https://developer.mozilla.org/en-US/docs/Web/HTML/Reference/Elements/summary
-  57. https://developer.mozilla.org/en-US/docs/Web/CSS/Reference/Selectors/::details-content
-  58. https://developer.mozilla.org/en-US/docs/MDN/Community/Getting_started
-  59. https://developer.mozilla.org/en-US/docs/Web/HTML/Reference/Elements/details/contributors.txt
-  60. https://github.com/mdn/content/blob/main/files/en-us/web/html/reference/elements/details/index.md?plain=1
-  61. https://github.com/mdn/content/issues/new?template=page-report.yml&mdn-url=https%3A%2F%2Fdeveloper.mozilla.org%2Fen-US%2Fdocs%2FWeb%2FHTML%2FReference%2FElements%2Fdetails&metadata=%3C%21--+Do+not+make+changes+below+this+line+--%3E%0A%3Cdetails%3E%0A%3Csummary%3EPage+report+details%3C%2Fsummary%3E%0A%0A*+Folder%3A+%60en-us%2Fweb%2Fhtml%2Freference%2Felements%2Fdetails%60%0A*+MDN+URL%3A+https%3A%2F%2Fdeveloper.mozilla.org%2Fen-US%2Fdocs%2FWeb%2FHTML%2FReference%2FElements%2Fdetails%0A*+GitHub+URL%3A+https%3A%2F%2Fgithub.com%2Fmdn%2Fcontent%2Fblob%2Fmain%2Ffiles%2Fen-us%2Fweb%2Fhtml%2Freference%2Felements%2Fdetails%2Findex.md%0A*+Last+commit%3A+https%3A%2F%2Fgithub.com%2Fmdn%2Fcontent%2Fcommit%2F7484d45816002fbf082a59c5d95c38a1eb2b2e4b%0A*+Document+last+modified%3A+2026-11-12T05%3A38%3A54.000Z%0A%0A%3C%2Fdetails%3E
-  62. https://developer.mozilla.org/
-  63. https://github.com/mdn/
-  64. https://bsky.app/profile/developer.mozilla.org
-  65. https://x.com/mozdevnet
-  66. https://mastodon.social/@mdn
-  67. https://developer.mozilla.org/en-US/blog/rss.xml
-  68. https://developer.mozilla.org/en-US/about
-  69. https://developer.mozilla.org/en-US/blog/
-  70. https://www.mozilla.org/en-US/careers/listings/
-  71. https://developer.mozilla.org/en-US/advertising
-  72. https://developer.mozilla.org/en-US/plus
-  73. https://support.mozilla.org/products/mdn-plus
-  74. https://developer.mozilla.org/en-US/community
-  75. https://developer.mozilla.org/en-US/docs/MDN/Community
-  76. https://developer.mozilla.org/en-US/docs/MDN/Writing_guidelines
-  77. https://developer.mozilla.org/discord
-  78. https://github.com/mdn
-  79. https://developer.mozilla.org/en-US/docs/Web
-  80. https://developer.mozilla.org/en-US/docs/Learn_web_development
-  81. https://developer.mozilla.org/en-US/docs/MDN/Guides
-  82. https://developer.mozilla.org/en-US/docs/MDN/Tutorials
-  83. https://developer.mozilla.org/en-US/docs/Glossary
-  84. https://hacks.mozilla.org/
-  85. https://www.mozilla.org/
-  86. https://www.mozilla.org/privacy/websites/
-  87. https://www.mozilla.org/en-US/privacy/websites/data-preferences/
-  88. https://www.mozilla.org/about/legal/terms/mozilla
-  89. https://www.mozilla.org/about/governance/policies/participation/
-  90. https://developer.mozilla.org/docs/MDN/Writing_guidelines/Attrib_copyright_license
+  49. https://developer.mozilla.org/en-US/docs/Web/Accessibility/ARIA/Reference/Roles/group_role
+  50. https://developer.mozilla.org/en-US/docs/Web/API/HTMLDetailsElement
+  51. https://developer.mozilla.org/en-US/docs/Web/HTML/Reference/Elements/details#specifications
+  52. https://html.spec.whatwg.org/multipage/interactive-elements.html#the-details-element
+  53. https://developer.mozilla.org/en-US/docs/Web/HTML/Reference/Elements/details#browser_compatibility
+  54. https://developer.mozilla.org/en-US/docs/Web/HTML/Reference/Elements/details#see_also
+  55. https://developer.mozilla.org/en-US/docs/Web/HTML/Reference/Elements/summary
+  56. https://developer.mozilla.org/en-US/docs/Web/CSS/Reference/Selectors/::details-content
+  57. https://developer.mozilla.org/en-US/docs/MDN/Community/Getting_started
+  58. https://developer.mozilla.org/en-US/docs/Web/HTML/Reference/Elements/details/contributors.txt
+  59. https://github.com/mdn/content/blob/main/files/en-us/web/html/reference/elements/details/index.md?plain=1
+  60. https://github.com/mdn/content/issues/new?template=page-report.yml&mdn-url=https%3A%2F%2Fdeveloper.mozilla.org%2Fen-US%2Fdocs%2FWeb%2FHTML%2FReference%2FElements%2Fdetails&metadata=%3C%21--+Do+not+make+changes+below+this+line+--%3E%0A%3Cdetails%3E%0A%3Csummary%3EPage+report+details%3C%2Fsummary%3E%0A%0A*+Folder%3A+%60en-us%2Fweb%2Fhtml%2Freference%2Felements%2Fdetails%60%0A*+MDN+URL%3A+https%3A%2F%2Fdeveloper.mozilla.org%2Fen-US%2Fdocs%2FWeb%2FHTML%2FReference%2FElements%2Fdetails%0A*+GitHub+URL%3A+https%3A%2F%2Fgithub.com%2Fmdn%2Fcontent%2Fblob%2Fmain%2Ffiles%2Fen-us%2Fweb%2Fhtml%2Freference%2Felements%2Fdetails%2Findex.md%0A*+Last+commit%3A+https%3A%2F%2Fgithub.com%2Fmdn%2Fcontent%2Fcommit%2F7484d45816002fbf082a59c5d95c38a1eb2b2e4b%0A*+Document+last+modified%3A+2026-11-12T05%3A38%3A54.000Z%0A%0A%3C%2Fdetails%3E
+  61. https://github.com/mdn/
+  62. https://bsky.app/profile/developer.mozilla.org
+  63. https://x.com/mozdevnet
+  64. https://mastodon.social/@mdn
+  65. https://developer.mozilla.org/en-US/blog/rss.xml
+  66. https://developer.mozilla.org/en-US/about
+  67. https://developer.mozilla.org/en-US/blog/
+  68. https://www.mozilla.org/en-US/careers/listings/
+  69. https://developer.mozilla.org/en-US/advertising
+  70. https://developer.mozilla.org/en-US/plus
+  71. https://support.mozilla.org/products/mdn-plus
+  72. https://developer.mozilla.org/en-US/community
+  73. https://developer.mozilla.org/en-US/docs/MDN/Community
+  74. https://developer.mozilla.org/en-US/docs/MDN/Writing_guidelines
+  75. https://developer.mozilla.org/discord
+  76. https://github.com/mdn
+  77. https://developer.mozilla.org/en-US/docs/Web
+  78. https://developer.mozilla.org/en-US/docs/Learn_web_development
+  79. https://developer.mozilla.org/en-US/docs/MDN/Guides
+  80. https://developer.mozilla.org/en-US/docs/MDN/Tutorials
+  81. https://developer.mozilla.org/en-US/docs/Glossary
+  82. https://hacks.mozilla.org/
+  83. https://www.mozilla.org/privacy/websites/
+  84. https://www.mozilla.org/en-US/privacy/websites/data-preferences/
+  85. https://www.mozilla.org/about/legal/terms/mozilla
+  86. https://www.mozilla.org/about/governance/policies/participation/
+  87. https://developer.mozilla.org/docs/MDN/Writing_guidelines/Attrib_copyright_license

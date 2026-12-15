@@ -3,9 +3,7 @@ source: tests/pages.rs
 expression: text_styles
 input_file: tests/pages/real/mdn-details.html
 ---
-1:1 " "  on #ffffff
-1:2 "[3]"  #044c9f on #ffffff underline
-1:5 "                                                                    "  on #ffffff
+1:1 "                                                                        "  on #ffffff
 1:73 "[]"  #000000 on #ffffff
 1:75 "   "  on #ffffff
 1:78 "[]"  #000000 on #ffffff
@@ -14,7 +12,7 @@ input_file: tests/pages/real/mdn-details.html
 3:1 "  "  on #f7f7f8
 3:3 "["  #000000 on #f7f7f8
 3:4 "  "  on #f7f7f8
-3:6 "[4]Elements[5]<details>"  #000000 on #f7f7f8
+3:6 "[3]Elements[4]<details>"  #000000 on #f7f7f8
 3:29 "                               "  on #f7f7f8
 3:60 "[]"  #000000 on #f7f7f8
 3:62 "   "  on #f7f7f8
@@ -51,11 +49,11 @@ input_file: tests/pages/real/mdn-details.html
 13:1 "The "  #000000
 13:5 "<details>"  #000000 on #edeef0 bold
 13:14 " "  #000000
-13:15 "[6]HTML"  #044c9f underline
+13:15 "[5]HTML"  #044c9f underline
 13:22 " element creates a disclosure widget in which information"  #000000
 14:1 "is visible only when the widget is toggled into an open state. A summary or"  #000000
 15:1 "label must be provided using the "  #000000
-15:34 "[7]"  #044c9f underline
+15:34 "[6]"  #044c9f underline
 15:37 "<summary>"  #044c9f on #edeef0 underline
 15:46 " element."  #000000
 17:1 "A disclosure widget is typically presented onscreen using a small triangle that"  #000000
@@ -66,26 +64,26 @@ input_file: tests/pages/real/mdn-details.html
 20:1 "disclosure widget. The contents of the "  #000000
 20:40 "<details>"  #000000 on #edeef0
 20:49 " provide the "  #000000
-20:62 "[8]accessible"  #044c9f underline
+20:62 "[7]accessible"  #044c9f underline
 21:1 "description"  #044c9f underline
 21:12 " for the "  #000000
 21:21 "<summary>"  #000000 on #edeef0
 21:30 "."  #000000
 24:1 "In this article"  #000000 underline
-26:1 "[9]Try it"  #000000
-27:1 "[10]Attributes"  #000000
-28:1 "[11]Usage notes"  #000000
-29:1 "[12]Examples"  #000000
-30:1 "[13]Technical summary"  #000000
-31:1 "[14]Specifications"  #000000
-32:1 "[15]Browser compatibility"  #000000
-33:1 "[16]See also"  #000000
-35:1 "[17]Try it"  #000000 underline
-37:1 "[18]Attributes"  #000000 underline
+26:1 "[8]Try it"  #000000
+27:1 "[9]Attributes"  #000000
+28:1 "[10]Usage notes"  #000000
+29:1 "[11]Examples"  #000000
+30:1 "[12]Technical summary"  #000000
+31:1 "[13]Specifications"  #000000
+32:1 "[14]Browser compatibility"  #000000
+33:1 "[15]See also"  #000000
+35:1 "[16]Try it"  #000000 underline
+37:1 "[17]Attributes"  #000000 underline
 39:1 "This element includes the "  #000000
-39:27 "[19]global attributes"  #044c9f underline
+39:27 "[18]global attributes"  #044c9f underline
 39:48 "."  #000000
-41:1 "[20]"  #000000
+41:1 "[19]"  #000000
 41:5 "open"  #000000 on #edeef0
 42:3 "This Boolean attribute indicates whether the details — that is, the contents"  #000000
 43:3 "of the "  #000000
@@ -100,7 +98,7 @@ input_file: tests/pages/real/mdn-details.html
 48:15 " makes the details visible because this attribute is Boolean."  #000000 on #ecf4fe
 48:76 "     "  on #ecf4fe
 49:3 "                                                                              "  on #ecf4fe
-50:1 "[21]"  #000000
+50:1 "[20]"  #000000
 50:5 "name"  #000000 on #edeef0
 52:3 "This attribute enables multiple "  #000000
 52:35 "<details>"  #000000 on #edeef0
@@ -132,7 +130,7 @@ input_file: tests/pages/real/mdn-details.html
 62:75 "      "  on #ecf4fe
 63:3 "source to be part of the same group."  #000000 on #ecf4fe
 63:39 "                                          "  on #ecf4fe
-65:1 "[22]Usage notes"  #000000 underline
+65:1 "[21]Usage notes"  #000000 underline
 67:1 "A "  #000000
 67:3 "<details>"  #000000 on #edeef0
 67:12 " widget can be in one of two states. The default "  #000000
@@ -141,7 +139,7 @@ input_file: tests/pages/real/mdn-details.html
 68:1 "displays only the triangle and the label inside "  #000000
 68:49 "<summary>"  #000000 on #edeef0
 68:58 " (or a "  #000000
-68:65 "[23]user"  #044c9f underline
+68:65 "[22]user"  #044c9f underline
 69:1 "agent"  #044c9f underline
 69:6 "-defined default string if no "  #000000
 69:36 "<summary>"  #000000 on #edeef0
@@ -151,10 +149,10 @@ input_file: tests/pages/real/mdn-details.html
 73:1 "rotates or twists around to represent opening or closing the widget is why these"  #000000
 74:1 "are sometimes called \"twisty\"."  #000000
 76:1 "You can programmatically open and close the widget by setting/removing its"  #000000
-77:1 "[24]"  #044c9f
+77:1 "[23]"  #044c9f
 77:5 "open"  #044c9f on #edeef0
 77:9 " attribute."  #000000
-79:1 "[25]Styling the "  #000000
+79:1 "[24]Styling the "  #000000
 79:17 "<details>"  #000000 on #edeef0
 79:26 " element"  #000000
 81:1 "The "  #000000
@@ -162,45 +160,45 @@ input_file: tests/pages/real/mdn-details.html
 81:14 " element can be thought of as a container of two elements: the"  #000000
 82:1 "<summary>"  #000000 on #edeef0
 82:10 " element, which is visible both when expanded and collapsed; and the"  #000000
-83:1 "[26]"  #044c9f underline
+83:1 "[25]"  #044c9f underline
 83:5 "::details-content"  #044c9f on #edeef0 underline
 83:22 " pseudo-element, whose contents are hidden when collapsed."  #000000
 85:1 "The "  #000000
 85:5 "<summary>"  #000000 on #edeef0
 85:14 " element is automatically given a "  #000000
-85:48 "[27]"  #044c9f underline
+85:48 "[26]"  #044c9f underline
 85:52 "display"  #044c9f on #edeef0 underline
 85:59 " value of "  #000000
 85:69 "list-item"  #000000 on #edeef0
 85:78 "."  #000000
 86:1 "You can style the marker just like a list marker, using "  #000000
-86:57 "[28]"  #044c9f underline
+86:57 "[27]"  #044c9f underline
 86:61 "list-style-type"  #044c9f on #edeef0 underline
 86:76 ","  #000000
-87:1 "[29]"  #044c9f underline
+87:1 "[28]"  #044c9f underline
 87:5 "list-style-position"  #044c9f on #edeef0 underline
 87:24 ", "  #000000
-87:26 "[30]"  #044c9f underline
+87:26 "[29]"  #044c9f underline
 87:30 "::marker"  #044c9f on #edeef0 underline
 87:38 ", etc. See also "  #000000
-87:54 "[31]Changing the summary's"  #044c9f underline
+87:54 "[30]Changing the summary's"  #044c9f underline
 88:1 "icon"  #044c9f underline
 88:5 "."  #000000
 90:1 "The "  #000000
-90:5 "[32]"  #044c9f underline
+90:5 "[31]"  #044c9f underline
 90:9 "::details-content"  #044c9f on #edeef0 underline
 90:26 " pseudo-element enables you to animate the transition"  #000000
 91:1 "between open and closed. See the "  #000000
-91:34 "[33]"  #044c9f underline
+91:34 "[32]"  #044c9f underline
 91:38 "::details-content"  #044c9f on #edeef0 underline
 91:55 " reference page"  #044c9f underline
 91:70 " for an"  #000000
 92:1 "example."  #000000
-94:1 "[34]Events"  #000000
+94:1 "[33]Events"  #000000
 96:1 "In addition to the usual events supported by HTML elements, the "  #000000
 96:65 "<details>"  #000000 on #edeef0
 97:1 "element supports the "  #000000
-97:22 "[35]"  #044c9f underline
+97:22 "[34]"  #044c9f underline
 97:26 "toggle"  #044c9f on #edeef0 underline
 97:32 " event, which is dispatched to the "  #000000
 97:67 "<details>"  #000000 on #edeef0
@@ -239,8 +237,8 @@ input_file: tests/pages/real/mdn-details.html
 115:3 "});"  #000000 on #edeef0
 115:6 "                                                                           "  on #edeef0
 116:1 "                                                                                "  on #edeef0
-118:1 "[36]Examples"  #000000 underline
-120:1 "[37]A basic disclosure example"  #000000
+118:1 "[35]Examples"  #000000 underline
+120:1 "[36]A basic disclosure example"  #000000
 122:1 "This example shows a basic "  #000000
 122:28 "<details>"  #000000 on #edeef0
 122:37 " element with a "  #000000
@@ -281,7 +279,7 @@ input_file: tests/pages/real/mdn-details.html
 136:13 "                                                                    "  on #edeef0
 137:1 "                                                                                "  on #edeef0
 139:1 "Result"  #000000
-143:1 "[38]Creating an open disclosure box"  #000000
+143:1 "[37]Creating an open disclosure box"  #000000
 145:1 "To start the "  #000000
 145:14 "<details>"  #000000 on #edeef0
 145:23 " box in its open state, add the Boolean "  #000000
@@ -322,7 +320,7 @@ input_file: tests/pages/real/mdn-details.html
 159:13 "                                                                    "  on #edeef0
 160:1 "                                                                                "  on #edeef0
 162:1 "Result"  #000000
-166:1 "[39]Multiple named disclosure boxes"  #000000
+166:1 "[38]Multiple named disclosure boxes"  #000000
 168:1 "We include several "  #000000
 168:20 "<details>"  #000000 on #edeef0
 168:29 " boxes, all with the same name so only one can be"  #000000
@@ -412,7 +410,7 @@ input_file: tests/pages/real/mdn-details.html
 202:1 "Result"  #000000
 206:1 "Try opening all the disclosure widgets. When you open one, all the others"  #000000
 207:1 "automatically close."  #000000
-209:1 "[40]Customizing the appearance"  #000000
+209:1 "[39]Customizing the appearance"  #000000
 211:1 "This example uses CSS to customize the appearance of the disclosure box."  #000000
 213:1 "HTML"  #000000
 215:3 "html"  #000000
@@ -537,7 +535,7 @@ input_file: tests/pages/real/mdn-details.html
 267:1 "                                                                                "  on #ecf4fe
 268:1 "Note:"  #000000 on #ecf4fe bold
 268:6 " In browsers that don't support the "  #000000 on #ecf4fe
-268:42 "[41]"  #044c9f on #ecf4fe underline
+268:42 "[40]"  #044c9f on #ecf4fe underline
 268:46 ":open"  #044c9f on #edeef0 underline
 268:51 " pseudo-class, you can use the"  #000000 on #ecf4fe
 269:1 "attribute selector "  #000000 on #ecf4fe
@@ -550,19 +548,19 @@ input_file: tests/pages/real/mdn-details.html
 270:16 "                                                                 "  on #ecf4fe
 272:1 "Result"  #000000
 276:1 "See the "  #000000
-276:9 "[42]"  #044c9f underline
+276:9 "[41]"  #044c9f underline
 276:13 "<summary>"  #044c9f on #edeef0 underline
 276:22 " page for an "  #000000
-276:35 "[43]example of customizing the disclosure"  #044c9f underline
+276:35 "[42]example of customizing the disclosure"  #044c9f underline
 277:1 "widget"  #044c9f underline
 277:7 "."  #000000
-279:1 "[44]Technical summary"  #000000 underline
+279:1 "[43]Technical summary"  #000000 underline
 281:1 "────────────────────────────────────────────────────────────────────────────────"  #c3c7cb
 282:1 "                                                                                "  on #f7f7f8
 283:1 "  "  on #f7f7f8
-283:3 "[45]Content"  #044c9f on #f7f7f8 bold underline
+283:3 "[44]Content"  #044c9f on #f7f7f8 bold underline
 283:14 "           "  on #f7f7f8
-283:25 "[46]Flow content"  #044c9f on #f7f7f8 underline
+283:25 "[45]Flow content"  #044c9f on #f7f7f8 underline
 283:41 ", sectioning root, interactive content,"  #000000 on #f7f7f8
 283:80 " "  on #f7f7f8
 284:1 "  "  on #f7f7f8
@@ -577,10 +575,10 @@ input_file: tests/pages/real/mdn-details.html
 288:3 "Permitted content"  #000000 on #ffffff bold
 288:20 "     "  on #ffffff
 288:25 "One "  #000000 on #ffffff
-288:29 "[47]"  #044c9f on #ffffff underline
+288:29 "[46]"  #044c9f on #ffffff underline
 288:33 "<summary>"  #044c9f on #edeef0 underline
 288:42 " element followed by "  #000000 on #ffffff
-288:63 "[48]flow content"  #044c9f on #ffffff underline
+288:63 "[47]flow content"  #044c9f on #ffffff underline
 288:79 "."  #000000 on #ffffff
 288:80 " "  on #ffffff
 289:1 "                                                                                "  on #ffffff
@@ -598,7 +596,7 @@ input_file: tests/pages/real/mdn-details.html
 296:3 "Permitted parents"  #000000 on #ffffff bold
 296:20 "     "  on #ffffff
 296:25 "Any element that accepts "  #000000 on #ffffff
-296:50 "[49]flow content"  #044c9f on #ffffff underline
+296:50 "[48]flow content"  #044c9f on #ffffff underline
 296:66 "."  #000000 on #ffffff
 296:67 "              "  on #ffffff
 297:1 "                                                                                "  on #ffffff
@@ -607,7 +605,7 @@ input_file: tests/pages/real/mdn-details.html
 300:1 "  "  on #f7f7f8
 300:3 "Implicit ARIA role"  #000000 on #f7f7f8 bold
 300:21 "    "  on #f7f7f8
-300:25 "[50]"  #044c9f on #f7f7f8 underline
+300:25 "[49]"  #044c9f on #f7f7f8 underline
 300:29 "group"  #044c9f on #edeef0 underline
 300:34 "                                               "  on #f7f7f8
 301:1 "                                                                                "  on #f7f7f8
@@ -629,12 +627,12 @@ input_file: tests/pages/real/mdn-details.html
 309:1 "  "  on #f7f7f8
 309:3 "DOM interface"  #000000 on #f7f7f8 bold
 309:16 "         "  on #f7f7f8
-309:25 "[51]"  #044c9f on #f7f7f8 underline
+309:25 "[50]"  #044c9f on #f7f7f8 underline
 309:29 "HTMLDetailsElement"  #044c9f on #edeef0 underline
 309:47 "                                  "  on #f7f7f8
 310:1 "                                                                                "  on #f7f7f8
 311:1 "────────────────────────────────────────────────────────────────────────────────"  #c3c7cb
-313:1 "[52]Specifications"  #000000 underline
+313:1 "[51]Specifications"  #000000 underline
 314:1 "┌──────────────────────────────────────────────────────────────────────────────┐"  #c3c7cb
 315:1 "│"  #c3c7cb on #ffffff
 315:2 "                                                                              "  on #ffffff
@@ -653,7 +651,7 @@ input_file: tests/pages/real/mdn-details.html
 319:80 "│"  #c3c7cb on #f7f7f8
 320:1 "│"  #c3c7cb on #f7f7f8
 320:2 "  "  on #f7f7f8
-320:4 "[53]HTML"  #044c9f on #f7f7f8 underline
+320:4 "[52]HTML"  #044c9f on #f7f7f8 underline
 320:12 "                                                                    "  on #f7f7f8
 320:80 "│"  #c3c7cb on #f7f7f8
 321:1 "│"  #c3c7cb on #f7f7f8
@@ -665,13 +663,13 @@ input_file: tests/pages/real/mdn-details.html
 322:2 "                                                                              "  on #f7f7f8
 322:80 "│"  #c3c7cb on #f7f7f8
 323:1 "└──────────────────────────────────────────────────────────────────────────────┘"  #c3c7cb
-325:1 "[54]Browser compatibility"  #000000 underline
-327:1 "[55]See also"  #000000 underline
+325:1 "[53]Browser compatibility"  #000000 underline
+327:1 "[54]See also"  #000000 underline
 329:4 "* "  #000000
-329:6 "[56]"  #044c9f underline
+329:6 "[55]"  #044c9f underline
 329:10 "<summary>"  #044c9f on #edeef0 underline
 330:4 "* "  #000000
-330:6 "[57]"  #044c9f underline
+330:6 "[56]"  #044c9f underline
 330:10 "::details-content"  #044c9f on #edeef0 underline
 333:1 "                                                                                "  on #f7f7f8
 334:1 "  "  on #f7f7f8
@@ -696,107 +694,104 @@ input_file: tests/pages/real/mdn-details.html
 341:8 "                                                                         "  on #f7f7f8
 342:1 "                                                                                "  on #f7f7f8
 343:1 "  "  on #f7f7f8
-343:3 "[58]Learn how to contribute"  #044c9f on #f7f7f8 underline
+343:3 "[57]Learn how to contribute"  #044c9f on #f7f7f8 underline
 343:30 "                                                   "  on #f7f7f8
 344:1 "                                                                                "  on #f7f7f8
 345:1 "                                                                                "  on #f7f7f8
 346:1 "  "  on #f7f7f8
 346:3 "This page was last modified on Nov 12, 2026 by "  #000000 on #f7f7f8
-346:50 "[59]MDN contributors"  #044c9f on #f7f7f8 underline
+346:50 "[58]MDN contributors"  #044c9f on #f7f7f8 underline
 346:70 "."  #000000 on #f7f7f8
 346:71 "          "  on #f7f7f8
 347:1 "  "  on #f7f7f8
-347:3 "[60]View this page on GitHub"  #044c9f on #f7f7f8 underline
+347:3 "[59]View this page on GitHub"  #044c9f on #f7f7f8 underline
 347:31 " • "  #000000 on #f7f7f8
-347:34 "[61]Report a problem with this content"  #044c9f on #f7f7f8 underline
+347:34 "[60]Report a problem with this content"  #044c9f on #f7f7f8 underline
 347:72 "         "  on #f7f7f8
 348:1 "                                                                                "  on #f7f7f8
-353:1 "[62]"  #51565d on #f7f7f8 underline
-353:5 "                                                                            "  on #f7f7f8
-354:1 "                                                                                "  on #f7f7f8
-355:1 "Your blueprint for a better internet."  #51565d on #f7f7f8
-355:38 "                                           "  on #f7f7f8
+353:1 "                                                                                "  on #f7f7f8
+354:1 "Your blueprint for a better internet."  #51565d on #f7f7f8
+354:38 "                                           "  on #f7f7f8
+355:1 "                                                                                "  on #f7f7f8
 356:1 "                                                                                "  on #f7f7f8
-357:1 "                                                                                "  on #f7f7f8
-358:1 "[63]"  #51565d on #f7f7f8 underline
-358:5 "  "  on #f7f7f8
-358:7 "[64]"  #51565d on #f7f7f8 underline
-358:11 " "  on #f7f7f8
-358:12 "[65]"  #51565d on #f7f7f8 underline
-358:16 "  "  on #f7f7f8
-358:18 "[66]"  #51565d on #f7f7f8 underline
-358:22 " "  on #f7f7f8
-358:23 "[67]"  #51565d on #f7f7f8 underline
-358:27 "                                                      "  on #f7f7f8
+357:1 "[61]"  #51565d on #f7f7f8 underline
+357:5 "  "  on #f7f7f8
+357:7 "[62]"  #51565d on #f7f7f8 underline
+357:11 " "  on #f7f7f8
+357:12 "[63]"  #51565d on #f7f7f8 underline
+357:16 "  "  on #f7f7f8
+357:18 "[64]"  #51565d on #f7f7f8 underline
+357:22 " "  on #f7f7f8
+357:23 "[65]"  #51565d on #f7f7f8 underline
+357:27 "                                                      "  on #f7f7f8
+358:1 "                                                                                "  on #f7f7f8
 359:1 "                                                                                "  on #f7f7f8
-360:1 "                                                                                "  on #f7f7f8
-361:1 "MDN"  #51565d on #f7f7f8
-361:4 "                                      "  on #f7f7f8
-361:42 "Contribute"  #51565d on #f7f7f8
-361:52 "                             "  on #f7f7f8
-362:1 "                                                                                "  on #f7f7f8
-363:1 "[68] About"  #51565d on #f7f7f8 underline
-363:11 "                               "  on #f7f7f8
-363:42 "[74] MDN Community"  #51565d on #f7f7f8 underline
-363:60 "                     "  on #f7f7f8
-364:1 "                                                                                "  on #f7f7f8
-365:1 "[69] Blog"  #51565d on #f7f7f8 underline
-365:10 "                                "  on #f7f7f8
-365:42 "[75] Community resources"  #51565d on #f7f7f8 underline
-365:66 "               "  on #f7f7f8
-366:1 "                                                                                "  on #f7f7f8
-367:1 "[70] Mozilla careers"  #51565d on #f7f7f8 underline
-367:21 "                     "  on #f7f7f8
-367:42 "[76] Writing guidelines"  #51565d on #f7f7f8 underline
-367:65 "                "  on #f7f7f8
-368:1 "[71] Advertise with us"  #51565d on #f7f7f8 underline
-368:23 "                   "  on #f7f7f8
-368:42 "[77] MDN Discord"  #51565d on #f7f7f8 underline
-368:58 "                       "  on #f7f7f8
-369:1 "                                                                                "  on #f7f7f8
-370:1 "[72] MDN Plus"  #51565d on #f7f7f8 underline
-370:14 "                            "  on #f7f7f8
-370:42 "[78] MDN on GitHub"  #51565d on #f7f7f8 underline
-370:60 "                     "  on #f7f7f8
-371:1 "                                                                                "  on #f7f7f8
-372:1 "[73] Product help"  #51565d on #f7f7f8 underline
-372:18 "                                                               "  on #f7f7f8
+360:1 "MDN"  #51565d on #f7f7f8
+360:4 "                                      "  on #f7f7f8
+360:42 "Contribute"  #51565d on #f7f7f8
+360:52 "                             "  on #f7f7f8
+361:1 "                                                                                "  on #f7f7f8
+362:1 "[66] About"  #51565d on #f7f7f8 underline
+362:11 "                               "  on #f7f7f8
+362:42 "[72] MDN Community"  #51565d on #f7f7f8 underline
+362:60 "                     "  on #f7f7f8
+363:1 "                                                                                "  on #f7f7f8
+364:1 "[67] Blog"  #51565d on #f7f7f8 underline
+364:10 "                                "  on #f7f7f8
+364:42 "[73] Community resources"  #51565d on #f7f7f8 underline
+364:66 "               "  on #f7f7f8
+365:1 "                                                                                "  on #f7f7f8
+366:1 "[68] Mozilla careers"  #51565d on #f7f7f8 underline
+366:21 "                     "  on #f7f7f8
+366:42 "[74] Writing guidelines"  #51565d on #f7f7f8 underline
+366:65 "                "  on #f7f7f8
+367:1 "[69] Advertise with us"  #51565d on #f7f7f8 underline
+367:23 "                   "  on #f7f7f8
+367:42 "[75] MDN Discord"  #51565d on #f7f7f8 underline
+367:58 "                       "  on #f7f7f8
+368:1 "                                                                                "  on #f7f7f8
+369:1 "[70] MDN Plus"  #51565d on #f7f7f8 underline
+369:14 "                            "  on #f7f7f8
+369:42 "[76] MDN on GitHub"  #51565d on #f7f7f8 underline
+369:60 "                     "  on #f7f7f8
+370:1 "                                                                                "  on #f7f7f8
+371:1 "[71] Product help"  #51565d on #f7f7f8 underline
+371:18 "                                                               "  on #f7f7f8
+372:1 "                                                                                "  on #f7f7f8
 373:1 "                                                                                "  on #f7f7f8
-374:1 "                                                                                "  on #f7f7f8
-375:1 "Developers"  #51565d on #f7f7f8
-375:11 "                                                                      "  on #f7f7f8
-376:1 "                                                                                "  on #f7f7f8
-377:1 "[79] Web technologies"  #51565d on #f7f7f8 underline
-377:22 "                                                           "  on #f7f7f8
-378:1 "[80] Learn web development"  #51565d on #f7f7f8 underline
-378:27 "                                                      "  on #f7f7f8
-379:1 "                                                                                "  on #f7f7f8
-380:1 "[81] Guides"  #51565d on #f7f7f8 underline
-380:12 "                                                                     "  on #f7f7f8
-381:1 "                                                                                "  on #f7f7f8
-382:1 "[82] Tutorials"  #51565d on #f7f7f8 underline
-382:15 "                                                                  "  on #f7f7f8
-383:1 "                                                                                "  on #f7f7f8
-384:1 "[83] Glossary"  #51565d on #f7f7f8 underline
-384:14 "                                                                   "  on #f7f7f8
-385:1 "[84] Hacks blog"  #51565d on #f7f7f8 underline
-385:16 "                                                                 "  on #f7f7f8
-386:1 "[85]"  #51565d on #f7f7f8 underline
-386:5 "   "  on #f7f7f8
-386:8 "[86]Website Privacy Notice"  #51565d on #f7f7f8 underline
-386:34 "  "  on #f7f7f8
-386:36 "[87]Telemetry Settings"  #51565d on #f7f7f8 underline
-386:58 "  "  on #f7f7f8
-386:60 "[88]Legal"  #51565d on #f7f7f8 underline
-386:69 "            "  on #f7f7f8
-387:1 "       "  on #f7f7f8
-387:8 "[89]Community Participation Guidelines"  #51565d on #f7f7f8 underline
-387:46 "                                   "  on #f7f7f8
-388:1 "                                                                                "  on #f7f7f8
-389:1 "Portions of this content are ©1998–2026 by individual mozilla.org contributors."  #51565d on #f7f7f8
-389:80 " "  on #f7f7f8
-390:1 "Content available under "  #51565d on #f7f7f8
-390:25 "[90]a Creative Commons license"  #51565d on #f7f7f8 underline
-390:55 "."  #51565d on #f7f7f8
-390:56 "                         "  on #f7f7f8
-391:1 "                                                                                "  on #f7f7f8
+374:1 "Developers"  #51565d on #f7f7f8
+374:11 "                                                                      "  on #f7f7f8
+375:1 "                                                                                "  on #f7f7f8
+376:1 "[77] Web technologies"  #51565d on #f7f7f8 underline
+376:22 "                                                           "  on #f7f7f8
+377:1 "[78] Learn web development"  #51565d on #f7f7f8 underline
+377:27 "                                                      "  on #f7f7f8
+378:1 "                                                                                "  on #f7f7f8
+379:1 "[79] Guides"  #51565d on #f7f7f8 underline
+379:12 "                                                                     "  on #f7f7f8
+380:1 "                                                                                "  on #f7f7f8
+381:1 "[80] Tutorials"  #51565d on #f7f7f8 underline
+381:15 "                                                                  "  on #f7f7f8
+382:1 "                                                                                "  on #f7f7f8
+383:1 "[81] Glossary"  #51565d on #f7f7f8 underline
+383:14 "                                                                   "  on #f7f7f8
+384:1 "[82] Hacks blog"  #51565d on #f7f7f8 underline
+384:16 "                                                                 "  on #f7f7f8
+385:1 "   "  on #f7f7f8
+385:4 "[83]Website Privacy Notice"  #51565d on #f7f7f8 underline
+385:30 "  "  on #f7f7f8
+385:32 "[84]Telemetry Settings"  #51565d on #f7f7f8 underline
+385:54 "  "  on #f7f7f8
+385:56 "[85]Legal"  #51565d on #f7f7f8 underline
+385:65 "                "  on #f7f7f8
+386:1 "   "  on #f7f7f8
+386:4 "[86]Community Participation Guidelines"  #51565d on #f7f7f8 underline
+386:42 "                                       "  on #f7f7f8
+387:1 "                                                                                "  on #f7f7f8
+388:1 "Portions of this content are ©1998–2026 by individual mozilla.org contributors."  #51565d on #f7f7f8
+388:80 " "  on #f7f7f8
+389:1 "Content available under "  #51565d on #f7f7f8
+389:25 "[87]a Creative Commons license"  #51565d on #f7f7f8 underline
+389:55 "."  #51565d on #f7f7f8
+389:56 "                         "  on #f7f7f8
+390:1 "                                                                                "  on #f7f7f8

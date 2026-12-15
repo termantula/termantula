@@ -721,6 +721,7 @@ impl Builder<'_> {
     /// Fills in the children of box `new`, made for `element`.
     fn fill(&mut self, new: BoxId, id: NodeId, element: &Element) {
         let mut children = self.link_number(new, id, element);
+        let numbered = !children.is_empty();
         let button = element.name() == "button" && element.is_html();
         if button {
             self.add_control(new, id);
@@ -732,7 +733,66 @@ impl Builder<'_> {
         if button {
             children.push(self.text_in(new, "]"));
         }
+        if numbered {
+            self.drop_hidden_link(new, id, &mut children);
+        }
         self.finish(new, children);
+    }
+
+    /// Takes back the number of link box `new`, made for element `id`,
+    /// whose `children` start with the number `link_number` gave it (call
+    /// this only if it gave one), if the page hid all that
+    /// is in the link: it has content, but none of it is shown, like a
+    /// heading's permalink icon kept hidden until it is hovered. Browsers
+    /// show nothing there, so there is nothing to number or select. A link
+    /// with no content at all keeps its number, as its stylesheet may draw
+    /// it with a background image, which Termantula doesn't draw.
+    fn drop_hidden_link(&mut self, new: BoxId, id: NodeId, children: &mut Vec<BoxId>) {
+        let Some(index) = self.boxes[new.0].link else {
+            return;
+        };
+        // Only the last link noted can be taken back. Nothing in a link
+        // whose content is all hidden notes another, so it is the last.
+        let last_numbered = matches!(
+            self.links.last(),
+            Some(Target::Link { number, .. }) if *number == self.link_count
+        );
+        if index + 1 != self.links.len() || !last_numbered || children.is_empty() {
+            return;
+        }
+        let document = self.document;
+        let has_content = document.flat_children(id).iter().any(|&child| {
+            let node = document.node(child);
+            node.as_element().is_some()
+                || node.as_text().is_some_and(|text| !text.trim().is_empty())
+        });
+        if !has_content || self.shows_something(&children[1..]) {
+            return;
+        }
+        self.links.pop();
+        self.link_count -= 1;
+        self.boxes[new.0].link = None;
+        children.remove(0);
+    }
+
+    /// Whether `boxes`, or what they hold, show anything: text other than
+    /// spaces, an image, or a rule.
+    fn shows_something(&self, boxes: &[BoxId]) -> bool {
+        let mut stack: Vec<BoxId> = boxes.to_vec();
+        while let Some(id) = stack.pop() {
+            let layout_box = &self.boxes[id.0];
+            let shown = match &layout_box.kind {
+                BoxKind::Text(text) | BoxKind::Generated(text) => !text.trim().is_empty(),
+                BoxKind::Rule => true,
+                _ => layout_box.image.is_some(),
+            };
+            if shown {
+                return true;
+            }
+            stack.extend(layout_box.children.iter());
+            stack.extend(layout_box.positioned.iter().map(|&(_, child)| child));
+        }
+        false
     }
 
     /// The box of the `::before` (`before`) or `::after` of `element`, whose

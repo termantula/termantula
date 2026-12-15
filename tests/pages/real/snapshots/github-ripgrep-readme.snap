@@ -5,44 +5,43 @@ input_file: tests/pages/real/github-ripgrep-readme.html
 ---
   ripgrep (rg)
   ripgrep is a line-oriented search tool that recursively searches the current
-1]    directory for a regex pattern. By default, ripgrep will respect
-  gitignore rules and automatically skip hidden files/directories and binary
-  files. (To disable all automatic filtering by default, use rg -uuu.) ripgrep
-  has first class support on Windows, macOS and Linux, with binary downloads
-  available for [2]every release. ripgrep is similar to other popular search
-  tools like The Silver Searcher, ack and grep.
+  directory for a regex pattern. By default, ripgrep will respect gitignore
+  rules and automatically skip hidden files/directories and binary files. (To
+  disable all automatic filtering by default, use rg -uuu.) ripgrep has first
+  class support on Windows, macOS and Linux, with binary downloads available
+  for [1]every release. ripgrep is similar to other popular search tools like
+  The Silver Searcher, ack and grep.
 
-  [3]Build status [4]Crates.io [5]Packaging status
+  [2]Build status [3]Crates.io [4]Packaging status
 
-  Dual-licensed under MIT or the [6]UNLICENSE.
+  Dual-licensed under MIT or the [5]UNLICENSE.
 
 
   CHANGELOG
-  Please see the [8]CHANGELOG for a release history.
-7]
+  Please see the [6]CHANGELOG for a release history.
+
   Documentation quick links
-    * [10]Installation
-9]  * [11]User Guide
+    * [7]Installation
+    * [8]User Guide
 
-    * [12]Frequently Asked Questions
-    * [13]Regex syntax
-    * [14]Configuration files
-    * [15]Shell completions
+    * [9]Frequently Asked Questions
+    * [10]Regex syntax
+    * [11]Configuration files
+    * [12]Shell completions
 
-    * [16]Building
-    * [17]Translations
+    * [13]Building
+    * [14]Translations
 
   Screenshot of search results
-  [19]A screenshot of a sample search with ripgrep
-18]
+  [15]A screenshot of a sample search with ripgrep
+
 
   Quick examples comparing tools
-  This example searches the entire [21]Linux kernel source tree (after running
-20]    make defconfig && make -j8) for [A-Z]+_SUSPEND, where all matches must
-  be words. Timings were collected on a system with an Intel i9-12900K 5.2
-  GHz.
+  This example searches the entire [16]Linux kernel source tree (after running
+  make defconfig && make -j8) for [A-Z]+_SUSPEND, where all matches must be
+  words. Timings were collected on a system with an Intel i9-12900K 5.2 GHz.
 
-  Please remember that a single benchmark is never enough! See my [22]blog
+  Please remember that a single benchmark is never enough! See my [17]blog
   post on ripgrep for a very detailed comparison with more benchmarks and
   analysis.
 
@@ -53,27 +52,27 @@ input_file: tests/pages/real/github-ripgrep-readme.html
   │  ripgrep          │  rg -n -w '[A-Z]+_SUSPEND'  │  536     │  0.082s     │
   │  (Unicode)        │                             │          │  (1.00x)    │
   ├───────────────────┼─────────────────────────────┼──────────┼─────────────┤
-  │  [23]hypergrep    │  hgrep -n -w                │  536     │  0.167s     │
+  │  [18]hypergrep    │  hgrep -n -w                │  536     │  0.167s     │
   │                   │  '[A-Z]+_SUSPEND'           │          │  (2.04x)    │
   ├───────────────────┼─────────────────────────────┼──────────┼─────────────┤
-  │  [24]git grep     │  git grep -P -n -w          │  536     │  0.273s     │
+  │  [19]git grep     │  git grep -P -n -w          │  536     │  0.273s     │
   │                   │  '[A-Z]+_SUSPEND'           │          │  (3.34x)    │
   ├───────────────────┼─────────────────────────────┼──────────┼─────────────┤
-  │  [25]The Silver   │  ag -w '[A-Z]+_SUSPEND'     │  534     │  0.443s     │
+  │  [20]The Silver   │  ag -w '[A-Z]+_SUSPEND'     │  534     │  0.443s     │
   │  Searcher         │                             │          │  (5.43x)    │
   ├───────────────────┼─────────────────────────────┼──────────┼─────────────┤
   │                   │  ugrep -r --ignore-files    │          │  0.639s     │
-  │  [26]ugrep        │  --no-hidden -I -w          │  536     │  (7.82x)    │
+  │  [21]ugrep        │  --no-hidden -I -w          │  536     │  (7.82x)    │
   │                   │  '[A-Z]+_SUSPEND'           │          │             │
   ├───────────────────┼─────────────────────────────┼──────────┼─────────────┤
-  │  [27]git grep     │  LC_ALL=C git grep -E -n    │  536     │  0.727s     │
+  │  [22]git grep     │  LC_ALL=C git grep -E -n    │  536     │  0.727s     │
   │                   │  -w '[A-Z]+_SUSPEND'        │          │  (8.91x)    │
   ├───────────────────┼─────────────────────────────┼──────────┼─────────────┤
-  │  [28]git grep     │  LC_ALL=en_US.UTF-8 git     │          │  2.670s     │
+  │  [23]git grep     │  LC_ALL=en_US.UTF-8 git     │          │  2.670s     │
   │  (Unicode)        │  grep -E -n -w              │  536     │  (32.70x)   │
   │                   │  '[A-Z]+_SUSPEND'           │          │             │
   ├───────────────────┼─────────────────────────────┼──────────┼─────────────┤
-  │  [29]ack          │  ack -w '[A-Z]+_SUSPEND'    │  2677    │  2.935s     │
+  │  [24]ack          │  ack -w '[A-Z]+_SUSPEND'    │  2677    │  2.935s     │
   │                   │                             │          │  (35.94x)   │
   └───────────────────┴─────────────────────────────┴──────────┴─────────────┘
 
@@ -90,17 +89,17 @@ input_file: tests/pages/real/github-ripgrep-readme.html
   │              │  '[A-Z]+_SUSPEND'               │          │  (1.00x)     │
   ├──────────────┼─────────────────────────────────┼──────────┼──────────────┤
   │              │  ugrep -r -n --include='*.c'    │          │  0.607s      │
-  │  [30]ugrep   │  --include='*.h' -w             │  447     │  (9.62x)     │
+  │  [25]ugrep   │  --include='*.h' -w             │  447     │  (9.62x)     │
   │              │  '[A-Z]+_SUSPEND'               │          │              │
   ├──────────────┼─────────────────────────────────┼──────────┼──────────────┤
-  │  [31]GNU     │  grep -E -r -n --include='*.c'  │          │  0.674s      │
+  │  [26]GNU     │  grep -E -r -n --include='*.c'  │          │  0.674s      │
   │  grep        │  --include='*.h' -w             │  447     │  (10.69x)    │
   │              │  '[A-Z]+_SUSPEND'               │          │              │
   └──────────────┴─────────────────────────────────┴──────────┴──────────────┘
 
   Now we'll move to searching on single large file. Here is a straight-up
   comparison between ripgrep, ugrep and GNU grep on a file cached in memory
-  (~13GB, [32]OpenSubtitles.raw.en.gz, decompressed):
+  (~13GB, [27]OpenSubtitles.raw.en.gz, decompressed):
 
   ┌─────────────────┬───────────────────────────────┬──────────┬─────────────┐
   │      Tool       │            Command            │   Line   │    Time     │
@@ -109,10 +108,10 @@ input_file: tests/pages/real/github-ripgrep-readme.html
   │  ripgrep        │  rg -w 'Sherlock [A-Z]\w+'    │  7882    │  1.042s     │
   │  (Unicode)      │                               │          │  (1.00x)    │
   ├─────────────────┼───────────────────────────────┼──────────┼─────────────┤
-  │  [33]ugrep      │  ugrep -w 'Sherlock           │  7882    │  1.339s     │
+  │  [28]ugrep      │  ugrep -w 'Sherlock           │  7882    │  1.339s     │
   │                 │  [A-Z]\w+'                    │          │  (1.28x)    │
   ├─────────────────┼───────────────────────────────┼──────────┼─────────────┤
-  │  [34]GNU grep   │  LC_ALL=en_US.UTF-8 egrep -w  │  7882    │  6.577s     │
+  │  [29]GNU grep   │  LC_ALL=en_US.UTF-8 egrep -w  │  7882    │  6.577s     │
   │  (Unicode)      │  'Sherlock [A-Z]\w+'          │          │  (6.31x)    │
   └─────────────────┴───────────────────────────────┴──────────┴─────────────┘
 
@@ -129,11 +128,11 @@ input_file: tests/pages/real/github-ripgrep-readme.html
   │  ripgrep       │  rg -w '[A-Z]\w+ Sherlock     │  485     │  1.053s      │
   │  (Unicode)     │  [A-Z]\w+'                    │          │  (1.00x)     │
   ├────────────────┼───────────────────────────────┼──────────┼──────────────┤
-  │  [35]GNU grep  │  LC_ALL=en_US.UTF-8 grep -E   │          │  6.234s      │
+  │  [30]GNU grep  │  LC_ALL=en_US.UTF-8 grep -E   │          │  6.234s      │
   │  (Unicode)     │  -w '[A-Z]\w+ Sherlock        │  485     │  (5.92x)     │
   │                │  [A-Z]\w+'                    │          │              │
   ├────────────────┼───────────────────────────────┼──────────┼──────────────┤
-  │  [36]ugrep     │  ugrep -w '[A-Z]\w+ Sherlock  │  485     │  28.973s     │
+  │  [31]ugrep     │  ugrep -w '[A-Z]\w+ Sherlock  │  485     │  28.973s     │
   │                │  [A-Z]\w+'                    │          │  (27.51x)    │
   └────────────────┴───────────────────────────────┴──────────┴──────────────┘
 
@@ -147,13 +146,13 @@ input_file: tests/pages/real/github-ripgrep-readme.html
   │  ripgrep        │  rg '[A-Za-z]{30}'          │  6749     │  15.569s     │
   │                 │                             │           │  (1.00x)     │
   ├─────────────────┼─────────────────────────────┼───────────┼──────────────┤
-  │  [37]ugrep      │  ugrep -E '[A-Za-z]{30}'    │  6749     │  21.857s     │
+  │  [32]ugrep      │  ugrep -E '[A-Za-z]{30}'    │  6749     │  21.857s     │
   │                 │                             │           │  (1.40x)     │
   ├─────────────────┼─────────────────────────────┼───────────┼──────────────┤
-  │  [38]GNU grep   │  LC_ALL=C grep -E           │  6749     │  32.409s     │
+  │  [33]GNU grep   │  LC_ALL=C grep -E           │  6749     │  32.409s     │
   │                 │  '[A-Za-z]{30}'             │           │  (2.08x)     │
   ├─────────────────┼─────────────────────────────┼───────────┼──────────────┤
-  │  [39]GNU grep   │  LC_ALL=en_US.UTF-8 grep    │  6795     │  8m30s       │
+  │  [34]GNU grep   │  LC_ALL=en_US.UTF-8 grep    │  6795     │  8m30s       │
   │  (Unicode)      │  -E '[A-Za-z]{30}'          │           │  (32.74x)    │
   └─────────────────┴─────────────────────────────┴───────────┴──────────────┘
 
@@ -167,22 +166,22 @@ input_file: tests/pages/real/github-ripgrep-readme.html
   ├────────────────┼─────────────────────┼──────────────┼───────────────────┤
   │  ripgrep       │  rg the             │  83499915    │  6.948s (1.00x)   │
   ├────────────────┼─────────────────────┼──────────────┼───────────────────┤
-  │  [40]ugrep     │  ugrep the          │  83499915    │  11.721s (1.69x)  │
+  │  [35]ugrep     │  ugrep the          │  83499915    │  11.721s (1.69x)  │
   ├────────────────┼─────────────────────┼──────────────┼───────────────────┤
-  │  [41]GNU grep  │  LC_ALL=C grep the  │  83499915    │  15.217s (2.19x)  │
+  │  [36]GNU grep  │  LC_ALL=C grep the  │  83499915    │  15.217s (2.19x)  │
   └────────────────┴─────────────────────┴──────────────┴───────────────────┘
 
 
   Why should I use ripgrep?
     * It can replace many use cases served by other search tools because it
-42]    contains most of their features and is generally faster. (See [43]the
+      contains most of their features and is generally faster. (See [37]the
       FAQ for more details on whether ripgrep can truly replace grep.)
     * Like other tools specialized to code search, ripgrep defaults to
-      [44]recursive search and does [45]automatic filtering. Namely, ripgrep
+      [38]recursive search and does [39]automatic filtering. Namely, ripgrep
       won't search files ignored by your .gitignore/.ignore/.rgignore files,
       it won't search hidden files and it won't search binary files. Automatic
       filtering can be disabled with rg -uuu.
-    * ripgrep can [46]search specific types of files. For example, rg -tpy foo
+    * ripgrep can [40]search specific types of files. For example, rg -tpy foo
       limits your search to Python files and rg -Tjs foo excludes JavaScript
       files from your search. ripgrep can be taught about new file types with
       custom matching rules.
@@ -198,27 +197,27 @@ input_file: tests/pages/real/github-ripgrep-readme.html
       PCRE2 always) or --auto-hybrid-regex (use PCRE2 only if needed). An
       alternative syntax is provided via the --engine (default|pcre2|auto)
       option.
-    * ripgrep has [47]rudimentary support for replacements, which permit
+    * ripgrep has [41]rudimentary support for replacements, which permit
       rewriting output based on what was matched.
-    * ripgrep supports [48]searching files in text encodings other than UTF-8,
+    * ripgrep supports [42]searching files in text encodings other than UTF-8,
       such as UTF-16, latin-1, GBK, EUC-JP, Shift_JIS and more. (Some support
       for automatically detecting UTF-16 is provided. Other text encodings
       must be specifically specified with the -E/--encoding flag.)
     * ripgrep supports searching files compressed in a common format (brotli,
       bzip2, gzip, lz4, lzma, xz, or zstandard) with the -z/--search-zip flag.
 
-    * ripgrep supports [49]arbitrary input preprocessing filters which could
+    * ripgrep supports [43]arbitrary input preprocessing filters which could
       be PDF text extraction, less supported decompression, decrypting,
       automatic encoding detection and so on.
-    * ripgrep can be configured via a [50]configuration file.
+    * ripgrep can be configured via a [44]configuration file.
 
   In other words, use ripgrep if you like speed, filtering by default, fewer
   bugs and Unicode support.
 
   Why shouldn't I use ripgrep?
   Despite initially not wanting to add every feature under the sun to ripgrep,
-51]    over time, ripgrep has grown support for most features found in other
-  file searching tools. This includes searching for results spanning across
+  over time, ripgrep has grown support for most features found in other file
+  searching tools. This includes searching for results spanning across
   multiple lines, and opt-in support for PCRE2, which provides look-around and
   backreference support.
 
@@ -239,11 +238,11 @@ input_file: tests/pages/real/github-ripgrep-readme.html
 
   Is it really faster than everything else?
   Generally, yes. A large number of benchmarks with detailed analysis for each
-52]    is [53]available on my blog.
+  is [45]available on my blog.
 
   Summarizing, ripgrep is fast because:
 
-    * It is built on top of [54]Rust's regex engine. Rust's regex engine uses
+    * It is built on top of [46]Rust's regex engine. Rust's regex engine uses
       finite automata, SIMD and aggressive literal optimizations to make
       searching very fast. (PCRE2 support can be opted into with the
       -P/--pcre2 flag.)
@@ -254,17 +253,17 @@ input_file: tests/pages/real/github-ripgrep-readme.html
       incrementally with an intermediate buffer. The former is better for
       single files and the latter is better for large directories. ripgrep
       chooses the best searching strategy for you automatically.
-    * Applies your ignore patterns in .gitignore files using a [55]RegexSet.
+    * Applies your ignore patterns in .gitignore files using a [47]RegexSet.
       That means a single file path can be matched against multiple glob
       patterns simultaneously.
 
     * It uses a lock-free parallel recursive directory iterator, courtesy of
-      [56]crossbeam and [57]ignore.
+      [48]crossbeam and [49]ignore.
 
   Feature comparison
-  Andy Lester, author of [59]ack, has published an excellent table comparing
-58]    the features of ack, ag, git-grep, GNU grep and ripgrep:
-  [60]https://beyondgrep.com/feature-comparison/
+  Andy Lester, author of [50]ack, has published an excellent table comparing
+  the features of ack, ag, git-grep, GNU grep and ripgrep:
+  [51]https://beyondgrep.com/feature-comparison/
 
   Note that ripgrep has grown a few significant new features recently that are
   not yet present in Andy's table. This includes, but is not limited to,
@@ -274,15 +273,15 @@ input_file: tests/pages/real/github-ripgrep-readme.html
 
   Playground
   If you'd like to try ripgrep before installing, there's an unofficial
-61]    [62]playground and an [63]interactive tutorial.
+  [52]playground and an [53]interactive tutorial.
 
   If you have any questions about these, please open an issue in the
-  [64]tutorial repo.
+  [54]tutorial repo.
 
   Installation
   The binary name for ripgrep is rg.
-65]
-  [66]Archives of precompiled binaries for ripgrep are available for Windows,
+
+  [55]Archives of precompiled binaries for ripgrep are available for Windows,
   macOS and Linux. Linux and Windows binaries are static executables. Users of
   platforms not explicitly mentioned below are advised to download one of
   these archives.
@@ -295,28 +294,28 @@ input_file: tests/pages/real/github-ripgrep-readme.html
 
 
   If you're a MacPorts user, then you can install ripgrep from the
-  [67]official ports:
+  [56]official ports:
 
 
     sudo port install ripgrep
 
 
   If you're a Windows Chocolatey user, then you can install ripgrep from the
-  [68]official repo:
+  [57]official repo:
 
 
     choco install ripgrep
 
 
   If you're a Windows Scoop user, then you can install ripgrep from the
-  [69]official bucket:
+  [58]official bucket:
 
 
     scoop install ripgrep
 
 
   If you're a Windows Winget user, then you can install ripgrep from the
-  [70]winget-pkgs repository:
+  [59]winget-pkgs repository:
 
 
     winget install BurntSushi.ripgrep.MSVC
@@ -329,7 +328,7 @@ input_file: tests/pages/real/github-ripgrep-readme.html
     sudo pacman -S ripgrep
 
 
-  If you're a Gentoo user, you can install ripgrep from the [71]official repo:
+  If you're a Gentoo user, you can install ripgrep from the [60]official repo:
 
 
     sudo emerge sys-apps/ripgrep
@@ -348,7 +347,7 @@ input_file: tests/pages/real/github-ripgrep-readme.html
     sudo zypper install ripgrep
 
 
-  If you're a CentOS Stream 10 user, you can install ripgrep from the [72]EPEL
+  If you're a CentOS Stream 10 user, you can install ripgrep from the [61]EPEL
   repository:
 
 
@@ -357,7 +356,7 @@ input_file: tests/pages/real/github-ripgrep-readme.html
     sudo dnf install ripgrep
 
 
-  If you're a Red Hat 10 user, you can install ripgrep from the [73]EPEL
+  If you're a Red Hat 10 user, you can install ripgrep from the [62]EPEL
   repository:
 
 
@@ -366,7 +365,7 @@ input_file: tests/pages/real/github-ripgrep-readme.html
     sudo dnf install ripgrep
 
 
-  If you're a Rocky Linux 10 user, you can install ripgrep from the [74]EPEL
+  If you're a Rocky Linux 10 user, you can install ripgrep from the [63]EPEL
   repository:
 
 
@@ -374,7 +373,7 @@ input_file: tests/pages/real/github-ripgrep-readme.html
     sudo dnf install ripgrep
 
 
-  If you're a Nix user, you can install ripgrep from [75]nixpkgs:
+  If you're a Nix user, you can install ripgrep from [64]nixpkgs:
 
 
     nix-env --install ripgrep
@@ -395,14 +394,14 @@ input_file: tests/pages/real/github-ripgrep-readme.html
 
   If you're a Debian user (or a user of a Debian derivative like Ubuntu), then
   ripgrep can be installed using a binary .deb file provided in each
-  [76]ripgrep release.
+  [65]ripgrep release.
 
 
     curl -LO https://github.com/BurntSushi/ripgrep/releases/download/14.1.1/ripgrep_14.1.1-1_amd64.deb
     sudo dpkg -i ripgrep_14.1.1-1_amd64.deb
 
 
-  If you run Debian stable, ripgrep is [77]officially maintained by Debian,
+  If you run Debian stable, ripgrep is [66]officially maintained by Debian,
   although its version may be older than the deb package available in the
   previous step.
 
@@ -410,7 +409,7 @@ input_file: tests/pages/real/github-ripgrep-readme.html
     sudo apt-get install ripgrep
 
 
-  If you're an Ubuntu Cosmic (18.10) (or newer) user, ripgrep is [78]available
+  If you're an Ubuntu Cosmic (18.10) (or newer) user, ripgrep is [67]available
   using the same packaging as Debian:
 
 
@@ -422,13 +421,13 @@ input_file: tests/pages/real/github-ripgrep-readme.html
   that I don't know how to fix and don't have the time to fix. Therefore, it
   is no longer a recommended installation option.)
 
-  If you're an ALT user, you can install ripgrep from the [79]official repo:
+  If you're an ALT user, you can install ripgrep from the [68]official repo:
 
 
     sudo apt-get install ripgrep
 
 
-  If you're a FreeBSD user, then you can install ripgrep from the [80]official
+  If you're a FreeBSD user, then you can install ripgrep from the [69]official
   ports:
 
 
@@ -436,20 +435,20 @@ input_file: tests/pages/real/github-ripgrep-readme.html
 
 
   If you're an OpenBSD user, then you can install ripgrep from the
-  [81]official ports:
+  [70]official ports:
 
 
     doas pkg_add ripgrep
 
 
-  If you're a NetBSD user, then you can install ripgrep from [82]pkgsrc:
+  If you're a NetBSD user, then you can install ripgrep from [71]pkgsrc:
 
 
     sudo pkgin install ripgrep
 
 
   If you're a Haiku x86_64 user, then you can install ripgrep from the
-  [83]official ports:
+  [72]official ports:
 
 
     sudo pkgman install ripgrep
@@ -463,7 +462,7 @@ input_file: tests/pages/real/github-ripgrep-readme.html
 
 
   If you're a Void Linux user, then you can install ripgrep from the
-  [84]official repository:
+  [73]official repository:
 
 
     sudo xbps-install -Syv ripgrep
@@ -481,7 +480,7 @@ input_file: tests/pages/real/github-ripgrep-readme.html
     cargo install ripgrep
 
 
-  Alternatively, one can use [85]cargo binstall to install a ripgrep binary
+  Alternatively, one can use [74]cargo binstall to install a ripgrep binary
   directly from GitHub:
 
 
@@ -490,10 +489,9 @@ input_file: tests/pages/real/github-ripgrep-readme.html
 
 
   Building
-  ripgrep is written in Rust, so you'll need to grab a [87]Rust installation
-86]    in order to compile it. ripgrep compiles with Rust 1.96.0 (stable) or
-  newer. In general, ripgrep tracks the latest stable release of the Rust
-  compiler.
+  ripgrep is written in Rust, so you'll need to grab a [75]Rust installation
+  in order to compile it. ripgrep compiles with Rust 1.96.0 (stable) or newer.
+  In general, ripgrep tracks the latest stable release of the Rust compiler.
 
   To build ripgrep:
 
@@ -509,7 +507,7 @@ input_file: tests/pages/real/github-ripgrep-readme.html
   Rust nightly compiler. This only benefited UTF-16 transcoding. Since it
   required unstable features, this build mode was prone to breakage. Because
   of that, support for it has been removed. If you want SIMD optimizations for
-  UTF-16 transcoding, then you'll have to petition the [88]encoding_rs project
+  UTF-16 transcoding, then you'll have to petition the [76]encoding_rs project
   to use stable APIs.
 
   Finally, optional PCRE2 support can be built with ripgrep by enabling the
@@ -544,7 +542,7 @@ input_file: tests/pages/real/github-ripgrep-readme.html
 
   Running tests
   ripgrep is relatively well-tested, including both unit tests and integration
-89]    tests. To run the full test suite, use:
+  tests. To run the full test suite, use:
 
 
     cargo test --all
@@ -554,120 +552,104 @@ input_file: tests/pages/real/github-ripgrep-readme.html
 
 
   Related tools
-    * [91]delta is a syntax highlighting pager that supports the rg --json
-90]    output format. So all you need to do to make it work is rg --json
-      pattern | delta. See [92]delta's manual section on grep for more
+    * [77]delta is a syntax highlighting pager that supports the rg --json
+      output format. So all you need to do to make it work is rg --json
+      pattern | delta. See [78]delta's manual section on grep for more
       details.
 
   Vulnerability reporting
-  For reporting a security vulnerability, please [94]contact Andrew Gallant.
-93]    The contact page has my email address and PGP public key if you wish to
-  send an encrypted message.
+  For reporting a security vulnerability, please [79]contact Andrew Gallant.
+  The contact page has my email address and PGP public key if you wish to send
+  an encrypted message.
 
 
   Translations
   The following is a list of known translations of ripgrep's documentation.
-95]    These are unofficially maintained and may not be up to date.
+  These are unofficially maintained and may not be up to date.
 
-    * [96]Chinese
-    * [97]Spanish
+    * [80]Chinese
+    * [81]Spanish
 
 References
 
-   1. https://github.com/BurntSushi/ripgrep#ripgrep-rg
-   2. https://github.com/BurntSushi/ripgrep/releases
-   3. https://github.com/BurntSushi/ripgrep/actions
-   4. https://crates.io/crates/ripgrep
-   5. https://repology.org/project/ripgrep/badges
-   6. https://unlicense.org/
-   7. https://github.com/BurntSushi/ripgrep#changelog
-   8. https://github.com/BurntSushi/ripgrep/blob/master/CHANGELOG.md
-   9. https://github.com/BurntSushi/ripgrep#documentation-quick-links
-  10. https://github.com/BurntSushi/ripgrep#installation
-  11. https://github.com/BurntSushi/ripgrep/blob/master/GUIDE.md
-  12. https://github.com/BurntSushi/ripgrep/blob/master/FAQ.md
-  13. https://docs.rs/regex/1/regex/#syntax
-  14. https://github.com/BurntSushi/ripgrep/blob/master/GUIDE.md#configuration-file
-  15. https://github.com/BurntSushi/ripgrep/blob/master/FAQ.md#complete
-  16. https://github.com/BurntSushi/ripgrep#building
-  17. https://github.com/BurntSushi/ripgrep#translations
-  18. https://github.com/BurntSushi/ripgrep#screenshot-of-search-results
-  19. https://burntsushi.net/stuff/ripgrep1.png
-  20. https://github.com/BurntSushi/ripgrep#quick-examples-comparing-tools
-  21. https://github.com/BurntSushi/linux
-  22. https://blog.burntsushi.net/ripgrep/
-  23. https://github.com/p-ranav/hypergrep
-  24. https://www.kernel.org/pub/software/scm/git/docs/git-grep.html
-  25. https://github.com/ggreer/the_silver_searcher
-  26. https://github.com/Genivia/ugrep
-  27. https://www.kernel.org/pub/software/scm/git/docs/git-grep.html
-  28. https://www.kernel.org/pub/software/scm/git/docs/git-grep.html
-  29. https://github.com/beyondgrep/ack3
-  30. https://github.com/Genivia/ugrep
-  31. https://www.gnu.org/software/grep/
-  32. https://object.pouta.csc.fi/OPUS-OpenSubtitles/v2018/mono/en.txt.gz
-  33. https://github.com/Genivia/ugrep
+   1. https://github.com/BurntSushi/ripgrep/releases
+   2. https://github.com/BurntSushi/ripgrep/actions
+   3. https://crates.io/crates/ripgrep
+   4. https://repology.org/project/ripgrep/badges
+   5. https://unlicense.org/
+   6. https://github.com/BurntSushi/ripgrep/blob/master/CHANGELOG.md
+   7. https://github.com/BurntSushi/ripgrep#installation
+   8. https://github.com/BurntSushi/ripgrep/blob/master/GUIDE.md
+   9. https://github.com/BurntSushi/ripgrep/blob/master/FAQ.md
+  10. https://docs.rs/regex/1/regex/#syntax
+  11. https://github.com/BurntSushi/ripgrep/blob/master/GUIDE.md#configuration-file
+  12. https://github.com/BurntSushi/ripgrep/blob/master/FAQ.md#complete
+  13. https://github.com/BurntSushi/ripgrep#building
+  14. https://github.com/BurntSushi/ripgrep#translations
+  15. https://burntsushi.net/stuff/ripgrep1.png
+  16. https://github.com/BurntSushi/linux
+  17. https://blog.burntsushi.net/ripgrep/
+  18. https://github.com/p-ranav/hypergrep
+  19. https://www.kernel.org/pub/software/scm/git/docs/git-grep.html
+  20. https://github.com/ggreer/the_silver_searcher
+  21. https://github.com/Genivia/ugrep
+  22. https://www.kernel.org/pub/software/scm/git/docs/git-grep.html
+  23. https://www.kernel.org/pub/software/scm/git/docs/git-grep.html
+  24. https://github.com/beyondgrep/ack3
+  25. https://github.com/Genivia/ugrep
+  26. https://www.gnu.org/software/grep/
+  27. https://object.pouta.csc.fi/OPUS-OpenSubtitles/v2018/mono/en.txt.gz
+  28. https://github.com/Genivia/ugrep
+  29. https://www.gnu.org/software/grep/
+  30. https://www.gnu.org/software/grep/
+  31. https://github.com/Genivia/ugrep
+  32. https://github.com/Genivia/ugrep
+  33. https://www.gnu.org/software/grep/
   34. https://www.gnu.org/software/grep/
-  35. https://www.gnu.org/software/grep/
-  36. https://github.com/Genivia/ugrep
-  37. https://github.com/Genivia/ugrep
-  38. https://www.gnu.org/software/grep/
-  39. https://www.gnu.org/software/grep/
-  40. https://github.com/Genivia/ugrep
-  41. https://www.gnu.org/software/grep/
-  42. https://github.com/BurntSushi/ripgrep#why-should-i-use-ripgrep
-  43. https://github.com/BurntSushi/ripgrep/blob/master/FAQ.md#posix4ever
-  44. https://github.com/BurntSushi/ripgrep/blob/master/GUIDE.md#recursive-search
-  45. https://github.com/BurntSushi/ripgrep/blob/master/GUIDE.md#automatic-filtering
-  46. https://github.com/BurntSushi/ripgrep/blob/master/GUIDE.md#manual-filtering-file-types
-  47. https://github.com/BurntSushi/ripgrep/blob/master/GUIDE.md#replacements
-  48. https://github.com/BurntSushi/ripgrep/blob/master/GUIDE.md#file-encoding
-  49. https://github.com/BurntSushi/ripgrep/blob/master/GUIDE.md#preprocessor
-  50. https://github.com/BurntSushi/ripgrep/blob/master/GUIDE.md#configuration-file
-  51. https://github.com/BurntSushi/ripgrep#why-shouldnt-i-use-ripgrep
-  52. https://github.com/BurntSushi/ripgrep#is-it-really-faster-than-everything-else
-  53. https://blog.burntsushi.net/ripgrep/
-  54. https://github.com/rust-lang/regex
-  55. https://docs.rs/regex/1/regex/struct.RegexSet.html
-  56. https://docs.rs/crossbeam
-  57. https://docs.rs/ignore
-  58. https://github.com/BurntSushi/ripgrep#feature-comparison
-  59. https://beyondgrep.com/
-  60. https://beyondgrep.com/feature-comparison/
-  61. https://github.com/BurntSushi/ripgrep#playground
-  62. https://codapi.org/ripgrep/
-  63. https://codapi.org/try/ripgrep/
-  64. https://github.com/nalgeon/tryxinyminutes
-  65. https://github.com/BurntSushi/ripgrep#installation
-  66. https://github.com/BurntSushi/ripgrep/releases
-  67. https://www.macports.org/ports.php?by=name&substr=ripgrep
-  68. https://chocolatey.org/packages/ripgrep
-  69. https://github.com/ScoopInstaller/Main/blob/master/bucket/ripgrep.json
-  70. https://github.com/microsoft/winget-pkgs/tree/master/manifests/b/BurntSushi/ripgrep
-  71. https://packages.gentoo.org/packages/sys-apps/ripgrep
-  72. https://docs.fedoraproject.org/en-US/epel/getting-started/
-  73. https://docs.fedoraproject.org/en-US/epel/getting-started/
-  74. https://docs.fedoraproject.org/en-US/epel/getting-started/
-  75. https://github.com/NixOS/nixpkgs/blob/master/pkgs/by-name/ri/ripgrep/package.nix
-  76. https://github.com/BurntSushi/ripgrep/releases
-  77. https://tracker.debian.org/pkg/rust-ripgrep
-  78. https://launchpad.net/ubuntu/+source/rust-ripgrep
-  79. https://packages.altlinux.org/en/search?name=ripgrep
-  80. https://www.freshports.org/textproc/ripgrep/
-  81. https://openports.se/textproc/ripgrep
-  82. https://pkgsrc.se/textproc/ripgrep
-  83. https://github.com/haikuports/haikuports/tree/master/sys-apps/ripgrep
-  84. https://voidlinux.org/packages/?arch=x86_64&q=ripgrep
-  85. https://github.com/cargo-bins/cargo-binstall
-  86. https://github.com/BurntSushi/ripgrep#building
-  87. https://www.rust-lang.org/
-  88. https://github.com/hsivonen/encoding_rs
-  89. https://github.com/BurntSushi/ripgrep#running-tests
-  90. https://github.com/BurntSushi/ripgrep#related-tools
-  91. https://github.com/dandavison/delta
-  92. https://dandavison.github.io/delta/grep.html
-  93. https://github.com/BurntSushi/ripgrep#vulnerability-reporting
-  94. https://blog.burntsushi.net/about/
-  95. https://github.com/BurntSushi/ripgrep#translations
-  96. https://github.com/chinanf-boy/ripgrep-zh#%E6%9B%B4%E6%96%B0-
-  97. https://github.com/UltiRequiem/traducciones/tree/master/ripgrep
+  35. https://github.com/Genivia/ugrep
+  36. https://www.gnu.org/software/grep/
+  37. https://github.com/BurntSushi/ripgrep/blob/master/FAQ.md#posix4ever
+  38. https://github.com/BurntSushi/ripgrep/blob/master/GUIDE.md#recursive-search
+  39. https://github.com/BurntSushi/ripgrep/blob/master/GUIDE.md#automatic-filtering
+  40. https://github.com/BurntSushi/ripgrep/blob/master/GUIDE.md#manual-filtering-file-types
+  41. https://github.com/BurntSushi/ripgrep/blob/master/GUIDE.md#replacements
+  42. https://github.com/BurntSushi/ripgrep/blob/master/GUIDE.md#file-encoding
+  43. https://github.com/BurntSushi/ripgrep/blob/master/GUIDE.md#preprocessor
+  44. https://github.com/BurntSushi/ripgrep/blob/master/GUIDE.md#configuration-file
+  45. https://blog.burntsushi.net/ripgrep/
+  46. https://github.com/rust-lang/regex
+  47. https://docs.rs/regex/1/regex/struct.RegexSet.html
+  48. https://docs.rs/crossbeam
+  49. https://docs.rs/ignore
+  50. https://beyondgrep.com/
+  51. https://beyondgrep.com/feature-comparison/
+  52. https://codapi.org/ripgrep/
+  53. https://codapi.org/try/ripgrep/
+  54. https://github.com/nalgeon/tryxinyminutes
+  55. https://github.com/BurntSushi/ripgrep/releases
+  56. https://www.macports.org/ports.php?by=name&substr=ripgrep
+  57. https://chocolatey.org/packages/ripgrep
+  58. https://github.com/ScoopInstaller/Main/blob/master/bucket/ripgrep.json
+  59. https://github.com/microsoft/winget-pkgs/tree/master/manifests/b/BurntSushi/ripgrep
+  60. https://packages.gentoo.org/packages/sys-apps/ripgrep
+  61. https://docs.fedoraproject.org/en-US/epel/getting-started/
+  62. https://docs.fedoraproject.org/en-US/epel/getting-started/
+  63. https://docs.fedoraproject.org/en-US/epel/getting-started/
+  64. https://github.com/NixOS/nixpkgs/blob/master/pkgs/by-name/ri/ripgrep/package.nix
+  65. https://github.com/BurntSushi/ripgrep/releases
+  66. https://tracker.debian.org/pkg/rust-ripgrep
+  67. https://launchpad.net/ubuntu/+source/rust-ripgrep
+  68. https://packages.altlinux.org/en/search?name=ripgrep
+  69. https://www.freshports.org/textproc/ripgrep/
+  70. https://openports.se/textproc/ripgrep
+  71. https://pkgsrc.se/textproc/ripgrep
+  72. https://github.com/haikuports/haikuports/tree/master/sys-apps/ripgrep
+  73. https://voidlinux.org/packages/?arch=x86_64&q=ripgrep
+  74. https://github.com/cargo-bins/cargo-binstall
+  75. https://www.rust-lang.org/
+  76. https://github.com/hsivonen/encoding_rs
+  77. https://github.com/dandavison/delta
+  78. https://dandavison.github.io/delta/grep.html
+  79. https://blog.burntsushi.net/about/
+  80. https://github.com/chinanf-boy/ripgrep-zh#%E6%9B%B4%E6%96%B0-
+  81. https://github.com/UltiRequiem/traducciones/tree/master/ripgrep

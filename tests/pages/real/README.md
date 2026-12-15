@@ -40,11 +40,17 @@ milestone 6; fix one, add or update its snapshot, and strike it here.
 
 | Page | Main content | Problems |
 | --- | --- | --- |
-| `github-ripgrep-readme` | good: tables, lists, code | Each heading's hidden permalink anchor (an icon with `visibility: hidden`, floated left with a negative margin) gets a link number, cut off at the left edge (`1]`), which pushes the next line's text sideways. |
+| `github-ripgrep-readme` | good: tables, lists, code | No gap between headings and their first paragraph. github-markdown-css is written for GitHub's older heading markup (the anchor inside the heading), so it doesn't hide the permalink icons as github.com does; in dumps they show nothing either way. ~~Permalink anchors numbered and cut off at the left edge~~ (fixed: links with nothing shown get no number). |
 | `mdn-details` | good: headings, definition lists, code | Icon-only buttons drawn as empty `[]`; the breadcrumb squashed into a box; "Try it", "Result" and the compatibility table are empty (MDN draws them with scripts). Code lines wrap, as MDN's `pre-wrap` asks. |
 | `python-json` | good: signatures, parameter lists, doctests | An empty `*` item opens the breadcrumb; no gap between consecutive admonitions ("Note", "Warning"). |
 | `rfc9309-robots` | good: ABNF and examples exact | "Stream:" puts its value on the next line while other fields sit beside their labels; no gap between some headings and their paragraph. |
 | `urlo-release-ub` | good: every post, with author, date and code | Each post's number on a line of its own; emoji shown as their codes (`:slight_smile:`, the image's alt text). |
+
+Older pages:
+
+- `wikipedia-tarantula`: the species box's geological timeline is a row of
+  absolutely positioned labels that overlap into one unreadable line
+  (`PreꞒ O P K N`), and which of them shows changes with the box's width.
 
 ### With JavaScript, on the live sites
 

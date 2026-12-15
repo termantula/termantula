@@ -96,6 +96,79 @@ fn noscript_content_is_shown() {
 }
 
 #[test]
+fn links_whose_content_is_all_hidden_get_no_number() {
+    // A heading's permalink icon, hidden until hovered (as on GitHub):
+    // browsers show nothing, so it gets no number and isn't a link to
+    // select. The links after it are numbered from 1.
+    let page = render(
+        r##"<style>.icon { visibility: hidden }</style>
+           <h2>Title<a href="#title"><svg class="icon"></svg></a></h2>
+           <p><a href="#gone"><span style="display: none">Hidden</span> </a>See
+           <a href="/about">about</a>.</p>"##,
+        80,
+    );
+    assert_eq!(page.lines, ["Title", "", "See [1]about."]);
+    let urls: Vec<&str> = page
+        .list
+        .links
+        .iter()
+        .filter_map(|link| link.url())
+        .collect();
+    assert_eq!(urls, ["https://example.com/about"]);
+}
+
+#[test]
+fn icon_links_are_numbered_where_their_icon_is_drawn() {
+    // A link that is only an SVG icon: the viewer draws the icon, so the
+    // link keeps its number, to be selected; a dump draws no images, so
+    // there is nothing to number.
+    let html = r#"<p><a href="/"><svg width="16" height="16"></svg></a> Home</p>"#;
+    assert_eq!(text(html), "Home");
+    let document = Document::parse(html);
+    let styles = compute_styles(&document, &[], &Viewport::default());
+    let images = layout::Images {
+        shown: true,
+        ..Default::default()
+    };
+    let layout = layout::layout_page_with_images(&document, &styles, 320.0, &images);
+    let base = Url::parse("https://example.com/dir/page").expect("valid URL");
+    let list = paint(&layout, &document, &base);
+    let urls: Vec<&str> = list.links.iter().filter_map(|link| link.url()).collect();
+    assert_eq!(urls, ["https://example.com/"]);
+}
+
+#[test]
+fn buttons_with_hidden_content_stay_buttons() {
+    // Only links lose a number: a button keeps its brackets, and the
+    // link after it its number.
+    assert_eq!(
+        text(
+            r#"<p><button><span style="display: none">Menu</span></button> <a href="/">Go</a></p>"#
+        ),
+        "[] [1]Go"
+    );
+}
+
+#[test]
+fn labels_with_hidden_content_are_left_alone() {
+    // A label standing in for its hidden checkbox is selectable too, but
+    // has no number to take back.
+    let page = render(
+        r#"<p><label><input type="checkbox" style="display: none"><span style="display: none">Menu</span></label> <a href="/">Go</a></p>"#,
+        80,
+    );
+    assert_eq!(page.lines, ["[1]Go"]);
+}
+
+#[test]
+fn empty_links_keep_their_number() {
+    // A link with no content at all may be drawn by its stylesheet (an
+    // icon as a background image, which Termantula doesn't draw), so it
+    // keeps its number, to be followed.
+    assert_eq!(text(r#"<p>Share: <a href="/share"></a></p>"#), "Share: [1]");
+}
+
+#[test]
 fn links_are_numbered_and_resolved() {
     let page = render(
         r#"<p>See <a href="/about">about</a>, <a href="other">other</a>

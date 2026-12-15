@@ -3,14 +3,12 @@ source: tests/pages.rs
 expression: text_styles
 input_file: tests/pages/real/rust-book-ownership.html
 ---
-1:1 "                     "  on #ffffff
-1:22 "The Rust Programming Language"  #747474 on #ffffff underline
-1:51 "                     "  on #ffffff
-1:72 "[1] [2]"  #0000ee on #ffffff
-1:79 "  "  on #ffffff
+1:1 "                         "  on #ffffff
+1:26 "The Rust Programming Language"  #747474 on #ffffff underline
+1:55 "                          "  on #ffffff
 2:1 "                                                                                "  on #ffffff
 3:1 "   "  on #ffffff
-3:4 "[3]What Is Ownership?"  #000000 on #ffffff bold underline
+3:4 "[1]What Is Ownership?"  #000000 on #ffffff bold underline
 3:25 "                                                        "  on #ffffff
 4:1 "                                                                                "  on #ffffff
 5:1 "   "  on #ffffff
@@ -70,7 +68,7 @@ input_file: tests/pages/real/rust-book-ownership.html
 24:1 "                                                                                "  on #ffffff
 25:1 "  "  on #ffffff
 25:3 "   "  on #f1f6f9
-25:6 "[4]The Stack and the Heap"  #000000 on #f1f6f9 bold
+25:6 "[2]The Stack and the Heap"  #000000 on #f1f6f9 bold
 25:31 "                                                "  on #f1f6f9
 25:79 "  "  on #ffffff
 26:1 "  "  on #ffffff
@@ -403,7 +401,7 @@ input_file: tests/pages/real/rust-book-ownership.html
 92:79 "  "  on #ffffff
 93:1 "                                                                                "  on #ffffff
 94:1 "   "  on #ffffff
-94:4 "[5]Ownership Rules"  #000000 on #ffffff bold
+94:4 "[3]Ownership Rules"  #000000 on #ffffff bold
 94:22 "                                                           "  on #ffffff
 95:1 "                                                                                "  on #ffffff
 96:1 "   "  on #ffffff
@@ -426,7 +424,7 @@ input_file: tests/pages/real/rust-book-ownership.html
 101:69 "            "  on #ffffff
 102:1 "                                                                                "  on #ffffff
 103:1 "   "  on #ffffff
-103:4 "[6]Variable Scope"  #000000 on #ffffff bold
+103:4 "[4]Variable Scope"  #000000 on #ffffff bold
 103:21 "                                                            "  on #ffffff
 104:1 "                                                                                "  on #ffffff
 105:1 "   "  on #ffffff
@@ -511,7 +509,7 @@ input_file: tests/pages/real/rust-book-ownership.html
 136:1 "                                                                                "  on #ffffff
 137:1 "                                                                                "  on #ffffff
 138:1 "   "  on #ffffff
-138:4 "[7]Listing 4-1"  #20609f on #ffffff bold
+138:4 "[5]Listing 4-1"  #20609f on #ffffff bold
 138:18 ": A variable and the scope in which it is valid"  #000000 on #ffffff bold
 138:65 "                "  on #ffffff
 139:1 "                                                                                "  on #ffffff
@@ -541,7 +539,7 @@ input_file: tests/pages/real/rust-book-ownership.html
 147:57 "                        "  on #ffffff
 148:1 "                                                                                "  on #ffffff
 149:1 "   "  on #ffffff
-149:4 "[8]The String Type"  #000000 on #ffffff bold
+149:4 "[6]The String Type"  #000000 on #ffffff bold
 149:22 "                                                           "  on #ffffff
 150:1 "                                                                                "  on #ffffff
 151:1 "   "  on #ffffff
@@ -549,7 +547,7 @@ input_file: tests/pages/real/rust-book-ownership.html
 151:74 "       "  on #ffffff
 152:1 "   "  on #ffffff
 152:4 "complex than those we covered in the "  #000000 on #ffffff
-152:41 "[9]“Data Types”"  #20609f on #ffffff
+152:41 "[7]“Data Types”"  #20609f on #ffffff
 152:56 " section of Chapter 3."  #000000 on #ffffff
 152:78 "   "  on #ffffff
 153:1 "   "  on #ffffff
@@ -582,9 +580,9 @@ input_file: tests/pages/real/rust-book-ownership.html
 162:74 "       "  on #ffffff
 163:1 "   "  on #ffffff
 163:4 "aspects of String in "  #000000 on #ffffff
-163:25 "[10]Chapter 8"  #20609f on #ffffff
-163:38 "."  #000000 on #ffffff
-163:39 "                                          "  on #ffffff
+163:25 "[8]Chapter 8"  #20609f on #ffffff
+163:37 "."  #000000 on #ffffff
+163:38 "                                           "  on #ffffff
 164:1 "                                                                                "  on #ffffff
 165:1 "   "  on #ffffff
 165:4 "We’ve already seen string literals, where a string value is hardcoded into"  #000000 on #ffffff
@@ -637,12 +635,12 @@ input_file: tests/pages/real/rust-book-ownership.html
 183:75 "      "  on #ffffff
 184:1 "   "  on #ffffff
 184:4 "string_from. We’ll discuss this syntax more in the "  #000000 on #ffffff
-184:55 "[11]“Methods”"  #20609f on #ffffff
-184:68 " section of"  #000000 on #ffffff
-184:79 "  "  on #ffffff
+184:55 "[9]“Methods”"  #20609f on #ffffff
+184:67 " section of"  #000000 on #ffffff
+184:78 "   "  on #ffffff
 185:1 "   "  on #ffffff
 185:4 "Chapter 5, and when we talk about namespacing with modules in "  #000000 on #ffffff
-185:66 "[12]“Paths"  #20609f on #ffffff
+185:66 "[10]“Paths"  #20609f on #ffffff
 185:76 "     "  on #ffffff
 186:1 "   "  on #ffffff
 186:4 "for Referring to an Item in the Module Tree”"  #20609f on #ffffff
@@ -683,7 +681,7 @@ input_file: tests/pages/real/rust-book-ownership.html
 201:70 "           "  on #ffffff
 202:1 "                                                                                "  on #ffffff
 203:1 "   "  on #ffffff
-203:4 "[13]Memory and Allocation"  #000000 on #ffffff bold
+203:4 "[11]Memory and Allocation"  #000000 on #ffffff bold
 203:29 "                                                    "  on #ffffff
 204:1 "                                                                                "  on #ffffff
 205:1 "   "  on #ffffff
@@ -855,7 +853,7 @@ input_file: tests/pages/real/rust-book-ownership.html
 263:76 "     "  on #ffffff
 264:1 "                                                                                "  on #ffffff
 265:1 "   "  on #ffffff
-265:4 "[14]Variables and Data Interacting with Move"  #000000 on #ffffff bold
+265:4 "[12]Variables and Data Interacting with Move"  #000000 on #ffffff bold
 265:48 "                                 "  on #ffffff
 266:1 "                                                                                "  on #ffffff
 267:1 "   "  on #ffffff
@@ -881,7 +879,7 @@ input_file: tests/pages/real/rust-book-ownership.html
 275:1 "                                                                                "  on #ffffff
 276:1 "                                                                                "  on #ffffff
 277:1 "   "  on #ffffff
-277:4 "[15]Listing 4-2"  #20609f on #ffffff bold
+277:4 "[13]Listing 4-2"  #20609f on #ffffff bold
 277:19 ": Assigning the integer value of variable x to y"  #000000 on #ffffff bold
 277:67 "              "  on #ffffff
 278:1 "                                                                                "  on #ffffff
@@ -1242,7 +1240,7 @@ input_file: tests/pages/real/rust-book-ownership.html
 409:16 "                                                                 "  on #ffffff
 410:1 "                                                                                "  on #ffffff
 411:1 "   "  on #ffffff
-411:4 "[16]Scope and Assignment"  #000000 on #ffffff bold
+411:4 "[14]Scope and Assignment"  #000000 on #ffffff bold
 411:28 "                                                     "  on #ffffff
 412:1 "                                                                                "  on #ffffff
 413:1 "   "  on #ffffff
@@ -1321,7 +1319,7 @@ input_file: tests/pages/real/rust-book-ownership.html
 442:52 "                             "  on #ffffff
 443:1 "                                                                                "  on #ffffff
 444:1 "   "  on #ffffff
-444:4 "[17]Variables and Data Interacting with Clone"  #000000 on #ffffff bold
+444:4 "[15]Variables and Data Interacting with Clone"  #000000 on #ffffff bold
 444:49 "                                "  on #ffffff
 445:1 "                                                                                "  on #ffffff
 446:1 "   "  on #ffffff
@@ -1382,7 +1380,7 @@ input_file: tests/pages/real/rust-book-ownership.html
 467:36 "                                             "  on #ffffff
 468:1 "                                                                                "  on #ffffff
 469:1 "   "  on #ffffff
-469:4 "[18]Stack-Only Data: Copy"  #000000 on #ffffff bold
+469:4 "[16]Stack-Only Data: Copy"  #000000 on #ffffff bold
 469:29 "                                                    "  on #ffffff
 470:1 "                                                                                "  on #ffffff
 471:1 "   "  on #ffffff
@@ -1448,7 +1446,7 @@ input_file: tests/pages/real/rust-book-ownership.html
 495:78 "   "  on #ffffff
 496:1 "   "  on #ffffff
 496:4 "traits in "  #000000 on #ffffff
-496:14 "[19]Chapter 10"  #20609f on #ffffff
+496:14 "[17]Chapter 10"  #20609f on #ffffff
 496:28 "). If a type implements the Copy trait, variables"  #000000 on #ffffff
 496:77 "    "  on #ffffff
 497:1 "   "  on #ffffff
@@ -1472,7 +1470,7 @@ input_file: tests/pages/real/rust-book-ownership.html
 503:79 "  "  on #ffffff
 504:1 "   "  on #ffffff
 504:4 "Copy annotation to your type to implement the trait, see "  #000000 on #ffffff
-504:61 "[20]“Derivable"  #20609f on #ffffff
+504:61 "[18]“Derivable"  #20609f on #ffffff
 504:75 "      "  on #ffffff
 505:1 "   "  on #ffffff
 505:4 "Traits”"  #20609f on #ffffff
@@ -1515,7 +1513,7 @@ input_file: tests/pages/real/rust-book-ownership.html
 518:73 "        "  on #ffffff
 519:1 "                                                                                "  on #ffffff
 520:1 "   "  on #ffffff
-520:4 "[21]Ownership and Functions"  #000000 on #ffffff bold
+520:4 "[19]Ownership and Functions"  #000000 on #ffffff bold
 520:31 "                                                  "  on #ffffff
 521:1 "                                                                                "  on #ffffff
 522:1 "   "  on #ffffff
@@ -1595,7 +1593,7 @@ input_file: tests/pages/real/rust-book-ownership.html
 553:1 "                                                                                "  on #ffffff
 554:1 "                                                                                "  on #ffffff
 555:1 "   "  on #ffffff
-555:4 "[22]Listing 4-3"  #20609f on #ffffff bold
+555:4 "[20]Listing 4-3"  #20609f on #ffffff bold
 555:19 ": Functions with ownership and scope annotated"  #000000 on #ffffff bold
 555:65 "                "  on #ffffff
 556:1 "                                                                                "  on #ffffff
@@ -1613,7 +1611,7 @@ input_file: tests/pages/real/rust-book-ownership.html
 560:56 "                         "  on #ffffff
 561:1 "                                                                                "  on #ffffff
 562:1 "   "  on #ffffff
-562:4 "[23]Return Values and Scope"  #000000 on #ffffff bold
+562:4 "[21]Return Values and Scope"  #000000 on #ffffff bold
 562:31 "                                                  "  on #ffffff
 563:1 "                                                                                "  on #ffffff
 564:1 "   "  on #ffffff
@@ -1709,7 +1707,7 @@ input_file: tests/pages/real/rust-book-ownership.html
 601:1 "                                                                                "  on #ffffff
 602:1 "                                                                                "  on #ffffff
 603:1 "   "  on #ffffff
-603:4 "[24]Listing 4-4"  #20609f on #ffffff bold
+603:4 "[22]Listing 4-4"  #20609f on #ffffff bold
 603:19 ": Transferring ownership of return values"  #000000 on #ffffff bold
 603:60 "                     "  on #ffffff
 604:1 "                                                                                "  on #ffffff
@@ -1791,7 +1789,7 @@ input_file: tests/pages/real/rust-book-ownership.html
 636:1 "                                                                                "  on #ffffff
 637:1 "                                                                                "  on #ffffff
 638:1 "   "  on #ffffff
-638:4 "[25]Listing 4-5"  #20609f on #ffffff bold
+638:4 "[23]Listing 4-5"  #20609f on #ffffff bold
 638:19 ": Returning ownership of parameters"  #000000 on #ffffff bold
 638:54 "                           "  on #ffffff
 639:1 "                                                                                "  on #ffffff
@@ -1805,16 +1803,7 @@ input_file: tests/pages/real/rust-book-ownership.html
 642:4 "transferring ownership: references."  #000000 on #ffffff
 642:39 "                                          "  on #ffffff
 643:1 "                                                                                "  on #ffffff
-644:1 "  "  on #ffffff
-644:3 "    "  on #fafafa
-644:7 "[26]"  #20609f on #fafafa
-644:11 "    "  on #fafafa
-644:15 "                                                    "  on #ffffff
-644:67 "   "  on #fafafa
-644:70 "[27]"  #20609f on #fafafa
-644:74 "     "  on #fafafa
-644:79 "  "  on #ffffff
+644:1 "                                                                                "  on #ffffff
 645:1 "                                                                                "  on #ffffff
 646:1 "                                                                                "  on #ffffff
 647:1 "                                                                                "  on #ffffff
-648:1 "                                                                                "  on #ffffff

@@ -3,23 +3,22 @@ source: tests/pages.rs
 expression: layout
 input_file: tests/pages/real/rust-book-ownership.html
 ---
-block <html> at 0,0 size 640x10354
-  block <body> at 0,0 size 640x10354
-    block <div#mdbook-body-container> at 0,0 size 640x10354
-      block <div#mdbook-page-wrapper> at 0,0 size 640x10354
-        block <div> at 0,0 size 640x10354
+block <html> at 0,0 size 640x10338
+  block <body> at 0,0 size 640x10338
+    block <div#mdbook-body-container> at 0,0 size 640x10338
+      block <div#mdbook-page-wrapper> at 0,0 size 640x10338
+        block <div> at 0,0 size 640x10338
           block <div#mdbook-menu-bar-hover-placeholder> at 0,0 size 640x0
           block <div#mdbook-menu-bar> at 0,0 size 640x16
             block <div> at 5,0 size 16x16
               block <label#mdbook-sidebar-toggle> control at 5,0 size 16x0
-            block <h1> at 26,0 size 528x16
-              line at y 0: "                     The Rust Programming Language"
-            block <div> at 569,0 size 56x16
-              line at y 0: "                                                                       [1] [2]"
-          block <div#mdbook-content> at 15,32 size 610x10322
+            block <h1> at 26,0 size 584x16
+              line at y 0: "                         The Rust Programming Language"
+            block <div> at 625,0 size 0x16
+          block <div#mdbook-content> at 15,32 size 610x10306
             block <main> at 20,32 size 600x10240
               block <h2#what-is-ownership> at 20,32 size 600x16
-                line at y 32: "   [3]What Is Ownership?"
+                line at y 32: "   [1]What Is Ownership?"
               block <p> at 20,64 size 600x144
                 line at y 64: "   Ownership is a set of rules that govern how a Rust program manages memory."
                 line at y 80: "   All programs have to manage the way they use a computer’s memory while"
@@ -42,7 +41,7 @@ block <html> at 0,0 size 640x10354
                 line at y 352: "   common data structure: strings."
               block <section> at 20,388 size 600x1072
                 block <h3#the-stack-and-the-heap> at 40,388 size 560x16
-                  line at y 388: "     [4]The Stack and the Heap"
+                  line at y 388: "     [2]The Stack and the Heap"
                 block <p> at 40,420 size 560x96
                   line at y 420: "     Many programming languages don’t require you to think about the stack"
                   line at y 436: "     and the heap very often. But in a systems programming language like"
@@ -110,7 +109,7 @@ block <html> at 0,0 size 640x10354
                   line at y 1428: "     knowing that the main purpose of ownership is to manage heap data can"
                   line at y 1444: "     help explain why it works the way it does."
               block <h3#ownership-rules> at 20,1480 size 600x16
-                line at y 1480: "   [5]Ownership Rules"
+                line at y 1480: "   [3]Ownership Rules"
               block <p> at 20,1512 size 600x32
                 line at y 1512: "   First, let’s take a look at the ownership rules. Keep these rules in mind"
                 line at y 1528: "   as we work through the examples that illustrate them:"
@@ -122,7 +121,7 @@ block <html> at 0,0 size 640x10354
                 block <li> marker "* " at 60,1592 size 560x16
                   line at y 1592: "      * When the owner goes out of scope, the value will be dropped."
               block <h3#variable-scope> at 20,1624 size 600x16
-                line at y 1624: "   [6]Variable Scope"
+                line at y 1624: "   [4]Variable Scope"
               block <p> at 20,1656 size 600x80
                 line at y 1656: "   Now that we’re past basic Rust syntax, we won’t include all the fn main() {"
                 line at y 1672: "   code in the examples, so if you’re following along, make sure to put the"
@@ -156,7 +155,7 @@ block <html> at 0,0 size 640x10354
                     line at y 2120: "         }                      // this scope is now over, and s is no longer valid"
                     line at y 2136: "     }"
                 block <figcaption> at 20,2184 size 600x16
-                  line at y 2184: "   [7]Listing 4-1: A variable and the scope in which it is valid"
+                  line at y 2184: "   [5]Listing 4-1: A variable and the scope in which it is valid"
               block <p> at 20,2216 size 600x16
                 line at y 2216: "   In other words, there are two important points in time here:"
               block <ul> at 20,2248 size 600x32
@@ -169,10 +168,10 @@ block <html> at 0,0 size 640x10354
                 line at y 2312: "   is similar to that in other programming languages. Now we’ll build on top"
                 line at y 2328: "   of this understanding by introducing the String type."
               block <h3#the-string-type> at 20,2360 size 600x16
-                line at y 2360: "   [8]The String Type"
+                line at y 2360: "   [6]The String Type"
               block <p> at 20,2392 size 600x128
                 line at y 2392: "   To illustrate the rules of ownership, we need a data type that is more"
-                line at y 2408: "   complex than those we covered in the [9]“Data Types” section of Chapter 3."
+                line at y 2408: "   complex than those we covered in the [7]“Data Types” section of Chapter 3."
                 line at y 2424: "   The types covered previously are of a known size, can be stored on the"
                 line at y 2440: "   stack and popped off the stack when their scope is over, and can be quickly"
                 line at y 2456: "   and trivially copied to make a new, independent instance if another part of"
@@ -183,7 +182,7 @@ block <html> at 0,0 size 640x10354
                 line at y 2536: "   We’ll concentrate on the parts of String that relate to ownership. These"
                 line at y 2552: "   aspects also apply to other complex data types, whether they are provided"
                 line at y 2568: "   by the standard library or created by you. We’ll discuss non-ownership"
-                line at y 2584: "   aspects of String in [10]Chapter 8."
+                line at y 2584: "   aspects of String in [8]Chapter 8."
               block <p> at 20,2616 size 600x144
                 line at y 2616: "   We’ve already seen string literals, where a string value is hardcoded into"
                 line at y 2632: "   our program. String literals are convenient, but they aren’t suitable for"
@@ -203,8 +202,8 @@ block <html> at 0,0 size 640x10354
               block <p> at 20,2888 size 600x80
                 line at y 2888: "   The double colon :: operator allows us to namespace this particular from"
                 line at y 2904: "   function under the String type rather than using some sort of name like"
-                line at y 2920: "   string_from. We’ll discuss this syntax more in the [11]“Methods” section of"
-                line at y 2936: "   Chapter 5, and when we talk about namespacing with modules in [12]“Paths"
+                line at y 2920: "   string_from. We’ll discuss this syntax more in the [9]“Methods” section of"
+                line at y 2936: "   Chapter 5, and when we talk about namespacing with modules in [10]“Paths"
                 line at y 2952: "   for Referring to an Item in the Module Tree” in Chapter 7."
               block <p> at 20,2984 size 600x16
                 line at y 2984: "   This kind of string can be mutated:"
@@ -221,7 +220,7 @@ block <html> at 0,0 size 640x10354
                 line at y 3176: "   So, what’s the difference here? Why can String be mutated but literals"
                 line at y 3192: "   cannot? The difference is in how these two types deal with memory."
               block <h3#memory-and-allocation> at 20,3224 size 600x16
-                line at y 3224: "   [13]Memory and Allocation"
+                line at y 3224: "   [11]Memory and Allocation"
               block <p> at 20,3256 size 600x96
                 line at y 3256: "   In the case of a string literal, we know the contents at compile time, so"
                 line at y 3272: "   the text is hardcoded directly into the final executable. This is why"
@@ -286,7 +285,7 @@ block <html> at 0,0 size 640x10354
                 line at y 4192: "   we’ve allocated on the heap. Let’s explore some of those situations now."
               block <p> at 20,4224 size 600x0
               block <h4#variables-and-data-interacting-with-move> at 20,4224 size 600x16
-                line at y 4224: "   [14]Variables and Data Interacting with Move"
+                line at y 4224: "   [12]Variables and Data Interacting with Move"
               block <p> at 20,4256 size 600x32
                 line at y 4256: "   Multiple variables can interact with the same data in different ways in"
                 line at y 4272: "   Rust. Listing 4-2 shows an example using an integer."
@@ -298,7 +297,7 @@ block <html> at 0,0 size 640x10354
                     line at y 4352: "         let y = x;"
                     line at y 4368: "     }"
                 block <figcaption> at 20,4416 size 600x16
-                  line at y 4416: "   [15]Listing 4-2: Assigning the integer value of variable x to y"
+                  line at y 4416: "   [13]Listing 4-2: Assigning the integer value of variable x to y"
               block <p> at 20,4448 size 600x80
                 line at y 4448: "   We can probably guess what this is doing: “Bind the value 5 to x; then,"
                 line at y 4464: "   make a copy of the value in x and bind it to y.” We now have two variables,"
@@ -429,7 +428,7 @@ block <html> at 0,0 size 640x10354
                 line at y 6512: "   automatic copying can be assumed to be inexpensive in terms of runtime"
                 line at y 6528: "   performance."
               block <h4#scope-and-assignment> at 20,6560 size 600x16
-                line at y 6560: "   [16]Scope and Assignment"
+                line at y 6560: "   [14]Scope and Assignment"
               block <p> at 20,6592 size 600x80
                 line at y 6592: "   The inverse of this is true for the relationship between scoping,"
                 line at y 6608: "   ownership, and memory being freed via the drop function as well. When you"
@@ -462,7 +461,7 @@ block <html> at 0,0 size 640x10354
                 line at y 7056: "   the value at the end, it will be \"ahoy, world!\"."
               block <p> at 20,7088 size 600x0
               block <h4#variables-and-data-interacting-with-clone> at 20,7088 size 600x16
-                line at y 7088: "   [17]Variables and Data Interacting with Clone"
+                line at y 7088: "   [15]Variables and Data Interacting with Clone"
               block <p> at 20,7120 size 600x64
                 line at y 7120: "   If we do want to deeply copy the heap data of the String, not just the"
                 line at y 7136: "   stack data, we can use a common method called clone. We’ll discuss method"
@@ -486,7 +485,7 @@ block <html> at 0,0 size 640x10354
                 line at y 7440: "   executed and that code may be expensive. It’s a visual indicator that"
                 line at y 7456: "   something different is going on."
               block <h4#stack-only-data-copy> at 20,7488 size 600x16
-                line at y 7488: "   [18]Stack-Only Data: Copy"
+                line at y 7488: "   [16]Stack-Only Data: Copy"
               block <p> at 20,7520 size 600x32
                 line at y 7520: "   There’s another wrinkle we haven’t talked about yet. This code using"
                 line at y 7536: "   integers—part of which was shown in Listing 4-2—works and is valid:"
@@ -512,7 +511,7 @@ block <html> at 0,0 size 640x10354
               block <p> at 20,7888 size 600x80
                 line at y 7888: "   Rust has a special annotation called the Copy trait that we can place on"
                 line at y 7904: "   types that are stored on the stack, as integers are (we’ll talk more about"
-                line at y 7920: "   traits in [19]Chapter 10). If a type implements the Copy trait, variables"
+                line at y 7920: "   traits in [17]Chapter 10). If a type implements the Copy trait, variables"
                 line at y 7936: "   that use it do not move, but rather are trivially copied, making them still"
                 line at y 7952: "   valid after assignment to another variable."
               block <p> at 20,7984 size 600x96
@@ -520,7 +519,7 @@ block <html> at 0,0 size 640x10354
                 line at y 8000: "   parts, has implemented the Drop trait. If the type needs something special"
                 line at y 8016: "   to happen when the value goes out of scope and we add the Copy annotation"
                 line at y 8032: "   to that type, we’ll get a compile-time error. To learn about how to add the"
-                line at y 8048: "   Copy annotation to your type to implement the trait, see [20]“Derivable"
+                line at y 8048: "   Copy annotation to your type to implement the trait, see [18]“Derivable"
                 line at y 8064: "   Traits” in Appendix C."
               block <p> at 20,8096 size 600x80
                 line at y 8096: "   So, what types implement the Copy trait? You can check the documentation"
@@ -541,7 +540,7 @@ block <html> at 0,0 size 640x10354
                   line at y 8256: "      * Tuples, if they only contain types that also implement Copy. For"
                   line at y 8272: "        example, (i32, i32) implements Copy, but (i32, String) does not."
               block <h3#ownership-and-functions> at 20,8304 size 600x16
-                line at y 8304: "   [21]Ownership and Functions"
+                line at y 8304: "   [19]Ownership and Functions"
               block <p> at 20,8336 size 600x64
                 line at y 8336: "   The mechanics of passing a value to a function are similar to those when"
                 line at y 8352: "   assigning a value to a variable. Passing a variable to a function will move"
@@ -576,14 +575,14 @@ block <html> at 0,0 size 640x10354
                     line at y 8800: "         println!(\"{some_integer}\");"
                     line at y 8816: "     } // Here, some_integer goes out of scope. Nothing special happens."
                 block <figcaption> at 20,8864 size 600x16
-                  line at y 8864: "   [22]Listing 4-3: Functions with ownership and scope annotated"
+                  line at y 8864: "   [20]Listing 4-3: Functions with ownership and scope annotated"
               block <p> at 20,8896 size 600x64
                 line at y 8896: "   If we tried to use s after the call to takes_ownership, Rust would throw a"
                 line at y 8912: "   compile-time error. These static checks protect us from mistakes. Try"
                 line at y 8928: "   adding code to main that uses s and x to see where you can use them and"
                 line at y 8944: "   where the ownership rules prevent you from doing so."
               block <h3#return-values-and-scope> at 20,8976 size 600x16
-                line at y 8976: "   [23]Return Values and Scope"
+                line at y 8976: "   [21]Return Values and Scope"
               block <p> at 20,9008 size 600x48
                 line at y 9008: "   Returning values can also transfer ownership. Listing 4-4 shows an example"
                 line at y 9024: "   of a function that returns some value, with similar annotations as those in"
@@ -624,7 +623,7 @@ block <html> at 0,0 size 640x10354
                     line at y 9568: "         a_string  // a_string is returned and moves out to the calling function"
                     line at y 9584: "     }"
                 block <figcaption> at 20,9632 size 600x16
-                  line at y 9632: "   [24]Listing 4-4: Transferring ownership of return values"
+                  line at y 9632: "   [22]Listing 4-4: Transferring ownership of return values"
               block <p> at 20,9664 size 600x64
                 line at y 9664: "   The ownership of a variable follows the same pattern every time: Assigning"
                 line at y 9680: "   a value to another variable moves it. When a variable that includes data on"
@@ -659,17 +658,15 @@ block <html> at 0,0 size 640x10354
                     line at y 10128: "         (s, length)"
                     line at y 10144: "     }"
                 block <figcaption> at 20,10192 size 600x16
-                  line at y 10192: "   [25]Listing 4-5: Returning ownership of parameters"
+                  line at y 10192: "   [23]Listing 4-5: Returning ownership of parameters"
               block <p> at 20,10224 size 600x48
                 line at y 10224: "   But this is too much ceremony and a lot of work for a concept that should"
                 line at y 10240: "   be common. Luckily for us, Rust has a feature for using a value without"
                 line at y 10256: "   transferring ownership: references."
             block <nav> at 20,10288 size 600x0
               anonymous block at 20,10288 size 600x0
-                float <a> link 26 "ch04-00-understanding-ownership.html" at 20,10288 size 90x16
-                  line at y 10288: "      [26]"
-                float <a> link 27 "ch04-02-references-and-borrowing.html" at 530,10288 size 90x16
-                  line at y 10288: "                                                                     [27]"
-              block <div> at 20,10304 size 600x0
+                float <a> at 20,10288 size 90x0
+                float <a> at 530,10288 size 90x0
+              block <div> at 20,10288 size 600x0
       block <nav#mdbook-sidebar> at 0,0 size 0x0
         block <mdbook-sidebar-scrollbox> at 0,0 size 20x20

@@ -29,6 +29,13 @@ number wider than its line runs past the end. In a flex link (`display: flex`),
 the number goes into the first item if that holds text, otherwise it is an item
 of its own, so it doesn't wrap inside an icon.
 
+A link with content of which nothing is shown gets no number, and can't be
+selected: browsers show nothing there. Examples are a heading's permalink
+icon hidden until hovered, and an icon-only link in a dump, which draws no
+images (the viewer draws the icon, so there the link keeps its number). A
+link with no content at all keeps its number, as its stylesheet may draw it
+with a background image, which Termantula doesn't.
+
 ### `ul`, `ol`, `menu`, `dir`, `li`
 
 *partial.*

@@ -3,895 +3,877 @@ source: tests/pages.rs
 expression: layout
 input_file: tests/pages/real/github-ripgrep-readme.html
 ---
-block <html> at 0,0 size 640x9119
-  block <body> at 0,0 size 640x9119
-    block <div#file> at 0,0 size 640x9119
-      block <article> at 0,0 size 640x9119
+block <html> at 0,0 size 640x9087
+  block <body> at 0,0 size 640x9087
+    block <div#file> at 0,0 size 640x9087
+      block <article> at 0,0 size 640x9087
         block <div> at 15,15 size 610x20.80
           block <h2> at 15,15 size 610x20.80
             line at y 15: "  ripgrep (rg)"
           anonymous block at 15,51.80 size 610x0
-            float <a#user-content-ripgrep-rg> link 1 "#ripgrep-rg" at -5,51.80 size 52x16.00
-              line at y 51.80: "[1]"
+            float <a#user-content-ripgrep-rg> at -5,51.80 size 28x0
         block <p> at 15,35.80 size 610x112
           line at y 35.80: "  ripgrep is a line-oriented search tool that recursively searches the current"
-          line at y 51.80: "      directory for a regex pattern. By default, ripgrep will respect"
-          line at y 67.80: "  gitignore rules and automatically skip hidden files/directories and binary"
-          line at y 83.80: "  files. (To disable all automatic filtering by default, use rg -uuu.) ripgrep"
-          line at y 99.80: "  has first class support on Windows, macOS and Linux, with binary downloads"
-          line at y 115.80: "  available for [2]every release. ripgrep is similar to other popular search"
-          line at y 131.80: "  tools like The Silver Searcher, ack and grep."
+          line at y 51.80: "  directory for a regex pattern. By default, ripgrep will respect gitignore"
+          line at y 67.80: "  rules and automatically skip hidden files/directories and binary files. (To"
+          line at y 83.80: "  disable all automatic filtering by default, use rg -uuu.) ripgrep has first"
+          line at y 99.80: "  class support on Windows, macOS and Linux, with binary downloads available"
+          line at y 115.80: "  for [1]every release. ripgrep is similar to other popular search tools like"
+          line at y 131.80: "  The Silver Searcher, ack and grep."
         block <p> at 15,163.80 size 610x16
-          line at y 163.80: "  [3]Build status [4]Crates.io [5]Packaging status"
+          line at y 163.80: "  [2]Build status [3]Crates.io [4]Packaging status"
         block <p> at 15,195.80 size 610x16
-          line at y 195.80: "  Dual-licensed under MIT or the [6]UNLICENSE."
+          line at y 195.80: "  Dual-licensed under MIT or the [5]UNLICENSE."
         block <div> at 15,235.80 size 610x16
           block <h3> at 15,235.80 size 610x16
             line at y 235.80: "  CHANGELOG"
           anonymous block at 15,267.80 size 610x0
-            float <a#user-content-changelog> link 7 "#changelog" at -5,267.80 size 52x16
-              line at y 267.80: "[7]"
+            float <a#user-content-changelog> at -5,267.80 size 28x0
         block <p> at 15,251.80 size 610x16.00
-          line at y 251.80: "  Please see the [8]CHANGELOG for a release history."
+          line at y 251.80: "  Please see the [6]CHANGELOG for a release history."
         block <div> at 15,291.80 size 610x16
           block <h3> at 15,291.80 size 610x16
             line at y 291.80: "  Documentation quick links"
           anonymous block at 15,323.80 size 610x0
-            float <a#user-content-documentation-quick-links> link 9 "#documentation-quick-links" at -5,323.80 size 52x16
-              line at y 323.80: "[9]"
+            float <a#user-content-documentation-quick-links> at -5,323.80 size 28x0
         block <ul> at 15,307.80 size 610x156
           block <li> marker "* " at 47,307.80 size 578x16
-            line at y 307.80: "    * [10]Installation"
+            line at y 307.80: "    * [7]Installation"
           block <li> marker "* " at 47,327.80 size 578x16
-            line at y 327.80: "    * [11]User Guide"
+            line at y 327.80: "    * [8]User Guide"
           block <li> marker "* " at 47,347.80 size 578x16
-            line at y 347.80: "    * [12]Frequently Asked Questions"
+            line at y 347.80: "    * [9]Frequently Asked Questions"
           block <li> marker "* " at 47,367.80 size 578x16
-            line at y 367.80: "    * [13]Regex syntax"
+            line at y 367.80: "    * [10]Regex syntax"
           block <li> marker "* " at 47,387.80 size 578x16
-            line at y 387.80: "    * [14]Configuration files"
+            line at y 387.80: "    * [11]Configuration files"
           block <li> marker "* " at 47,407.80 size 578x16
-            line at y 407.80: "    * [15]Shell completions"
+            line at y 407.80: "    * [12]Shell completions"
           block <li> marker "* " at 47,427.80 size 578x16
-            line at y 427.80: "    * [16]Building"
+            line at y 427.80: "    * [13]Building"
           block <li> marker "* " at 47,447.80 size 578x16
-            line at y 447.80: "    * [17]Translations"
+            line at y 447.80: "    * [14]Translations"
         block <div> at 15,487.80 size 610x16
           block <h3> at 15,487.80 size 610x16
             line at y 487.80: "  Screenshot of search results"
           anonymous block at 15,519.80 size 610x0
-            float <a#user-content-screenshot-of-search-results> link 18 "#screenshot-of-search-results" at -5,519.80 size 60x16
-              line at y 519.80: "[18]"
+            float <a#user-content-screenshot-of-search-results> at -5,519.80 size 28x0
         block <p> at 15,503.80 size 610x16
-          line at y 503.80: "  [19]A screenshot of a sample search with ripgrep"
+          line at y 503.80: "  [15]A screenshot of a sample search with ripgrep"
         block <div> at 15,543.80 size 610x16
           block <h3> at 15,543.80 size 610x16
             line at y 543.80: "  Quick examples comparing tools"
           anonymous block at 15,575.80 size 610x0
-            float <a#user-content-quick-examples-comparing-tools> link 20 "#quick-examples-comparing-tools" at -5,575.80 size 60x16
-              line at y 575.80: "[20]"
-        block <p> at 15,559.80 size 610x64
-          line at y 559.80: "  This example searches the entire [21]Linux kernel source tree (after running"
-          line at y 575.80: "       make defconfig && make -j8) for [A-Z]+_SUSPEND, where all matches must"
-          line at y 591.80: "  be words. Timings were collected on a system with an Intel i9-12900K 5.2"
-          line at y 607.80: "  GHz."
-        block <p> at 15,639.80 size 610x48
-          line at y 639.80: "  Please remember that a single benchmark is never enough! See my [22]blog"
-          line at y 655.80: "  post on ripgrep for a very detailed comparison with more benchmarks and"
-          line at y 671.80: "  analysis."
-        block <markdown-accessiblity-table> at 15,703.80 size 610x480.20
-          block <table> at 15,703.80 size 610x480.20
-            anonymous table at 15,703.80 size 608x480.20
-              block <thead> at 15,720 size 608x32
-                block <tr> at 15,720 size 608x32
-                  block <th> at 23,720 size 152x32
-                    line at y 720: "          Tool"
-                  block <th> at 183,720 size 232x32
-                    line at y 720: "                                  Command"
-                  block <th> at 423,720 size 80x32
-                    line at y 720: "                                                        Line"
-                    line at y 736: "                                                       count"
-                  block <th> at 511,720 size 104x32
-                    line at y 720: "                                                                    Time"
-              block <tbody> at 15,768 size 608x400
-                block <tr> at 15,768 size 608x32
-                  block <td> at 23,768 size 152x32
-                    line at y 768: "     ripgrep"
-                    line at y 784: "     (Unicode)"
-                  block <td> at 183,768 size 232x32
-                    line at y 768: "                         rg -n -w '[A-Z]+_SUSPEND'"
-                  block <td> at 423,768 size 80x32
-                    line at y 768: "                                                       536"
-                  block <td> at 511,768 size 104x32
-                    line at y 768: "                                                                  0.082s"
-                    line at y 784: "                                                                  (1.00x)"
-                block <tr> at 15,816 size 608x32
-                  block <td> at 23,816 size 152x32
-                    line at y 816: "     [23]hypergrep"
-                  block <td> at 183,816 size 232x32
-                    line at y 816: "                         hgrep -n -w"
-                    line at y 832: "                         '[A-Z]+_SUSPEND'"
-                  block <td> at 423,816 size 80x32
-                    line at y 816: "                                                       536"
-                  block <td> at 511,816 size 104x32
-                    line at y 816: "                                                                  0.167s"
-                    line at y 832: "                                                                  (2.04x)"
-                block <tr> at 15,864 size 608x32
-                  block <td> at 23,864 size 152x32
-                    line at y 864: "     [24]git grep"
-                  block <td> at 183,864 size 232x32
-                    line at y 864: "                         git grep -P -n -w"
-                    line at y 880: "                         '[A-Z]+_SUSPEND'"
-                  block <td> at 423,864 size 80x32
-                    line at y 864: "                                                       536"
-                  block <td> at 511,864 size 104x32
-                    line at y 864: "                                                                  0.273s"
-                    line at y 880: "                                                                  (3.34x)"
-                block <tr> at 15,912 size 608x32
-                  block <td> at 23,912 size 152x32
-                    line at y 912: "     [25]The Silver"
-                    line at y 928: "     Searcher"
-                  block <td> at 183,912 size 232x32
-                    line at y 912: "                         ag -w '[A-Z]+_SUSPEND'"
-                  block <td> at 423,912 size 80x32
-                    line at y 912: "                                                       534"
-                  block <td> at 511,912 size 104x32
-                    line at y 912: "                                                                  0.443s"
-                    line at y 928: "                                                                  (5.43x)"
-                block <tr> at 15,960 size 608x48
-                  block <td> at 23,960 size 152x48
-                    line at y 976: "     [26]ugrep"
-                  block <td> at 183,960 size 232x48
-                    line at y 960: "                         ugrep -r --ignore-files"
-                    line at y 976: "                         --no-hidden -I -w"
-                    line at y 992: "                         '[A-Z]+_SUSPEND'"
-                  block <td> at 423,960 size 80x48
-                    line at y 976: "                                                       536"
-                  block <td> at 511,960 size 104x48
-                    line at y 960: "                                                                  0.639s"
-                    line at y 976: "                                                                  (7.82x)"
-                block <tr> at 15,1024 size 608x32
-                  block <td> at 23,1024 size 152x32
-                    line at y 1024: "     [27]git grep"
-                  block <td> at 183,1024 size 232x32
-                    line at y 1024: "                         LC_ALL=C git grep -E -n"
-                    line at y 1040: "                         -w '[A-Z]+_SUSPEND'"
-                  block <td> at 423,1024 size 80x32
-                    line at y 1024: "                                                       536"
-                  block <td> at 511,1024 size 104x32
-                    line at y 1024: "                                                                  0.727s"
-                    line at y 1040: "                                                                  (8.91x)"
-                block <tr> at 15,1072 size 608x48
-                  block <td> at 23,1072 size 152x48
-                    line at y 1072: "     [28]git grep"
-                    line at y 1088: "     (Unicode)"
-                  block <td> at 183,1072 size 232x48
-                    line at y 1072: "                         LC_ALL=en_US.UTF-8 git"
-                    line at y 1088: "                         grep -E -n -w"
-                    line at y 1104: "                         '[A-Z]+_SUSPEND'"
-                  block <td> at 423,1072 size 80x48
-                    line at y 1088: "                                                       536"
-                  block <td> at 511,1072 size 104x48
-                    line at y 1072: "                                                                  2.670s"
-                    line at y 1088: "                                                                  (32.70x)"
-                block <tr> at 15,1136 size 608x32
-                  block <td> at 23,1136 size 152x32
-                    line at y 1136: "     [29]ack"
-                  block <td> at 183,1136 size 232x32
-                    line at y 1136: "                         ack -w '[A-Z]+_SUSPEND'"
-                  block <td> at 423,1136 size 80x32
-                    line at y 1136: "                                                       2677"
-                  block <td> at 511,1136 size 104x32
-                    line at y 1136: "                                                                  2.935s"
-                    line at y 1152: "                                                                  (35.94x)"
-        block <p> at 15,1200 size 610x64
-          line at y 1200: "  Here's another benchmark on the same corpus as above that disregards"
-          line at y 1216: "  gitignore files and searches with a whitelist instead. The corpus is the"
-          line at y 1232: "  same as in the previous benchmark, and the flags passed to each command"
-          line at y 1248: "  ensure that they are doing equivalent work:"
-        block <markdown-accessiblity-table> at 15,1280 size 610x240
-          block <table> at 15,1280 size 610x240
-            anonymous table at 15,1280 size 608x240
-              block <thead> at 15,1296 size 608x32
-                block <tr> at 15,1296 size 608x32
-                  block <th> at 23,1296 size 112x32
-                    line at y 1296: "        Tool"
-                  block <th> at 143,1296 size 264x32
-                    line at y 1296: "                               Command"
-                  block <th> at 415,1296 size 80x32
-                    line at y 1296: "                                                       Line"
-                    line at y 1312: "                                                      count"
-                  block <th> at 503,1296 size 112x32
-                    line at y 1296: "                                                                    Time"
-              block <tbody> at 15,1344 size 608x160
-                block <tr> at 15,1344 size 608x32
-                  block <td> at 23,1344 size 112x32
-                    line at y 1344: "     ripgrep"
-                  block <td> at 143,1344 size 264x32
-                    line at y 1344: "                    rg -uuu -tc -n -w"
-                    line at y 1360: "                    '[A-Z]+_SUSPEND'"
-                  block <td> at 415,1344 size 80x32
-                    line at y 1344: "                                                      447"
-                  block <td> at 503,1344 size 112x32
-                    line at y 1344: "                                                                 0.063s"
-                    line at y 1360: "                                                                 (1.00x)"
-                block <tr> at 15,1392 size 608x48
-                  block <td> at 23,1392 size 112x48
-                    line at y 1408: "     [30]ugrep"
-                  block <td> at 143,1392 size 264x48
-                    line at y 1392: "                    ugrep -r -n --include='*.c'"
-                    line at y 1408: "                    --include='*.h' -w"
-                    line at y 1424: "                    '[A-Z]+_SUSPEND'"
-                  block <td> at 415,1392 size 80x48
-                    line at y 1408: "                                                      447"
-                  block <td> at 503,1392 size 112x48
-                    line at y 1392: "                                                                 0.607s"
-                    line at y 1408: "                                                                 (9.62x)"
-                block <tr> at 15,1456 size 608x48
-                  block <td> at 23,1456 size 112x48
-                    line at y 1456: "     [31]GNU"
-                    line at y 1472: "     grep"
-                  block <td> at 143,1456 size 264x48
-                    line at y 1456: "                    grep -E -r -n --include='*.c'"
-                    line at y 1472: "                    --include='*.h' -w"
-                    line at y 1488: "                    '[A-Z]+_SUSPEND'"
-                  block <td> at 415,1456 size 80x48
-                    line at y 1472: "                                                      447"
-                  block <td> at 503,1456 size 112x48
-                    line at y 1456: "                                                                 0.674s"
-                    line at y 1472: "                                                                 (10.69x)"
-        block <p> at 15,1536 size 610x48
-          line at y 1536: "  Now we'll move to searching on single large file. Here is a straight-up"
-          line at y 1552: "  comparison between ripgrep, ugrep and GNU grep on a file cached in memory"
-          line at y 1568: "  (~13GB, [32]OpenSubtitles.raw.en.gz, decompressed):"
-        block <markdown-accessiblity-table> at 15,1600 size 610x208
-          block <table> at 15,1600 size 610x208
-            anonymous table at 15,1600 size 608x208
-              block <thead> at 15,1616 size 608x32
-                block <tr> at 15,1616 size 608x32
-                  block <th> at 23,1616 size 136x32
-                    line at y 1616: "         Tool"
-                  block <th> at 167,1616 size 248x32
-                    line at y 1616: "                                 Command"
-                  block <th> at 423,1616 size 80x32
-                    line at y 1616: "                                                        Line"
-                    line at y 1632: "                                                       count"
-                  block <th> at 511,1616 size 104x32
-                    line at y 1616: "                                                                    Time"
-              block <tbody> at 15,1664 size 608x128
-                block <tr> at 15,1664 size 608x32
-                  block <td> at 23,1664 size 136x32
-                    line at y 1664: "     ripgrep"
-                    line at y 1680: "     (Unicode)"
-                  block <td> at 167,1664 size 248x32
-                    line at y 1664: "                       rg -w 'Sherlock [A-Z]\\w+'"
-                  block <td> at 423,1664 size 80x32
-                    line at y 1664: "                                                       7882"
-                  block <td> at 511,1664 size 104x32
-                    line at y 1664: "                                                                  1.042s"
-                    line at y 1680: "                                                                  (1.00x)"
-                block <tr> at 15,1712 size 608x32
-                  block <td> at 23,1712 size 136x32
-                    line at y 1712: "     [33]ugrep"
-                  block <td> at 167,1712 size 248x32
-                    line at y 1712: "                       ugrep -w 'Sherlock"
-                    line at y 1728: "                       [A-Z]\\w+'"
-                  block <td> at 423,1712 size 80x32
-                    line at y 1712: "                                                       7882"
-                  block <td> at 511,1712 size 104x32
-                    line at y 1712: "                                                                  1.339s"
-                    line at y 1728: "                                                                  (1.28x)"
-                block <tr> at 15,1760 size 608x32
-                  block <td> at 23,1760 size 136x32
-                    line at y 1760: "     [34]GNU grep"
-                    line at y 1776: "     (Unicode)"
-                  block <td> at 167,1760 size 248x32
-                    line at y 1760: "                       LC_ALL=en_US.UTF-8 egrep -w"
-                    line at y 1776: "                       'Sherlock [A-Z]\\w+'"
-                  block <td> at 423,1760 size 80x32
-                    line at y 1760: "                                                       7882"
-                  block <td> at 511,1760 size 104x32
-                    line at y 1760: "                                                                  6.577s"
-                    line at y 1776: "                                                                  (6.31x)"
-        block <p> at 15,1824 size 610x48
-          line at y 1824: "  In the above benchmark, passing the -n flag (for showing line numbers)"
-          line at y 1840: "  increases the times to 1.664s for ripgrep and 9.484s for GNU grep. ugrep"
-          line at y 1856: "  times are unaffected by the presence or absence of -n."
-        block <p> at 15,1888 size 610x16
-          line at y 1888: "  Beware of performance cliffs though:"
-        block <markdown-accessiblity-table> at 15,1920 size 610x224
-          block <table> at 15,1920 size 610x224
-            anonymous table at 15,1920 size 608x224
-              block <thead> at 15,1936 size 608x32
-                block <tr> at 15,1936 size 608x32
-                  block <th> at 23,1936 size 128x32
-                    line at y 1936: "         Tool"
-                  block <th> at 159,1936 size 248x32
-                    line at y 1936: "                                Command"
-                  block <th> at 415,1936 size 80x32
-                    line at y 1936: "                                                       Line"
-                    line at y 1952: "                                                      count"
-                  block <th> at 503,1936 size 112x32
-                    line at y 1936: "                                                                    Time"
-              block <tbody> at 15,1984 size 608x144
-                block <tr> at 15,1984 size 608x32
-                  block <td> at 23,1984 size 128x32
-                    line at y 1984: "     ripgrep"
-                    line at y 2000: "     (Unicode)"
-                  block <td> at 159,1984 size 248x32
-                    line at y 1984: "                      rg -w '[A-Z]\\w+ Sherlock"
-                    line at y 2000: "                      [A-Z]\\w+'"
-                  block <td> at 415,1984 size 80x32
-                    line at y 1984: "                                                      485"
-                  block <td> at 503,1984 size 112x32
-                    line at y 1984: "                                                                 1.053s"
-                    line at y 2000: "                                                                 (1.00x)"
-                block <tr> at 15,2032 size 608x48
-                  block <td> at 23,2032 size 128x48
-                    line at y 2032: "     [35]GNU grep"
-                    line at y 2048: "     (Unicode)"
-                  block <td> at 159,2032 size 248x48
-                    line at y 2032: "                      LC_ALL=en_US.UTF-8 grep -E"
-                    line at y 2048: "                      -w '[A-Z]\\w+ Sherlock"
-                    line at y 2064: "                      [A-Z]\\w+'"
-                  block <td> at 415,2032 size 80x48
-                    line at y 2048: "                                                      485"
-                  block <td> at 503,2032 size 112x48
-                    line at y 2032: "                                                                 6.234s"
-                    line at y 2048: "                                                                 (5.92x)"
-                block <tr> at 15,2096 size 608x32
-                  block <td> at 23,2096 size 128x32
-                    line at y 2096: "     [36]ugrep"
-                  block <td> at 159,2096 size 248x32
-                    line at y 2096: "                      ugrep -w '[A-Z]\\w+ Sherlock"
-                    line at y 2112: "                      [A-Z]\\w+'"
-                  block <td> at 415,2096 size 80x32
-                    line at y 2096: "                                                      485"
-                  block <td> at 503,2096 size 112x32
-                    line at y 2096: "                                                                 28.973s"
-                    line at y 2112: "                                                                 (27.51x)"
-        block <p> at 15,2160 size 610x32
-          line at y 2160: "  And performance can drop precipitously across the board when searching big"
-          line at y 2176: "  files for patterns without any opportunities for literal optimizations:"
-        block <markdown-accessiblity-table> at 15,2208 size 610x256
-          block <table> at 15,2208 size 610x256
-            anonymous table at 15,2208 size 608x256
-              block <thead> at 15,2224 size 608x32
-                block <tr> at 15,2224 size 608x32
-                  block <th> at 23,2224 size 136x32
-                    line at y 2224: "         Tool"
-                  block <th> at 167,2224 size 232x32
-                    line at y 2224: "                                Command"
-                  block <th> at 407,2224 size 88x32
-                    line at y 2224: "                                                      Line"
-                    line at y 2240: "                                                      count"
-                  block <th> at 503,2224 size 112x32
-                    line at y 2224: "                                                                    Time"
-              block <tbody> at 15,2272 size 608x176
-                block <tr> at 15,2272 size 608x32
-                  block <td> at 23,2272 size 136x32
-                    line at y 2272: "     ripgrep"
-                  block <td> at 167,2272 size 232x32
-                    line at y 2272: "                       rg '[A-Za-z]{30}'"
-                  block <td> at 407,2272 size 88x32
-                    line at y 2272: "                                                     6749"
-                  block <td> at 503,2272 size 112x32
-                    line at y 2272: "                                                                 15.569s"
-                    line at y 2288: "                                                                 (1.00x)"
-                block <tr> at 15,2320 size 608x32
-                  block <td> at 23,2320 size 136x32
-                    line at y 2320: "     [37]ugrep"
-                  block <td> at 167,2320 size 232x32
-                    line at y 2320: "                       ugrep -E '[A-Za-z]{30}'"
-                  block <td> at 407,2320 size 88x32
-                    line at y 2320: "                                                     6749"
-                  block <td> at 503,2320 size 112x32
-                    line at y 2320: "                                                                 21.857s"
-                    line at y 2336: "                                                                 (1.40x)"
-                block <tr> at 15,2368 size 608x32
-                  block <td> at 23,2368 size 136x32
-                    line at y 2368: "     [38]GNU grep"
-                  block <td> at 167,2368 size 232x32
-                    line at y 2368: "                       LC_ALL=C grep -E"
-                    line at y 2384: "                       '[A-Za-z]{30}'"
-                  block <td> at 407,2368 size 88x32
-                    line at y 2368: "                                                     6749"
-                  block <td> at 503,2368 size 112x32
-                    line at y 2368: "                                                                 32.409s"
-                    line at y 2384: "                                                                 (2.08x)"
-                block <tr> at 15,2416 size 608x32
-                  block <td> at 23,2416 size 136x32
-                    line at y 2416: "     [39]GNU grep"
-                    line at y 2432: "     (Unicode)"
-                  block <td> at 167,2416 size 232x32
-                    line at y 2416: "                       LC_ALL=en_US.UTF-8 grep"
-                    line at y 2432: "                       -E '[A-Za-z]{30}'"
-                  block <td> at 407,2416 size 88x32
-                    line at y 2416: "                                                     6795"
-                  block <td> at 503,2416 size 112x32
-                    line at y 2416: "                                                                 8m30s"
-                    line at y 2432: "                                                                 (32.74x)"
-        block <p> at 15,2480 size 610x64
-          line at y 2480: "  Finally, high match counts also tend to both tank performance and smooth out"
-          line at y 2496: "  the differences between tools (because performance is dominated by how"
-          line at y 2512: "  quickly one can handle a match and not the algorithm used to detect the"
-          line at y 2528: "  match, generally speaking):"
-        block <markdown-accessiblity-table> at 15,2560 size 610x144
-          block <table> at 15,2560 size 610x144
-            anonymous table at 15,2560 size 600x144
-              block <thead> at 15,2576 size 600x16
-                block <tr> at 15,2576 size 600x16
-                  block <th> at 23,2576 size 128x16
-                    line at y 2576: "         Tool"
-                  block <th> at 159,2576 size 168x16
-                    line at y 2576: "                           Command"
-                  block <th> at 335,2576 size 112x16
-                    line at y 2576: "                                            Line count"
-                  block <th> at 455,2576 size 152x16
-                    line at y 2576: "                                                                Time"
-              block <tbody> at 15,2608 size 600x80
-                block <tr> at 15,2608 size 600x16
-                  block <td> at 23,2608 size 128x16
-                    line at y 2608: "     ripgrep"
-                  block <td> at 159,2608 size 168x16
-                    line at y 2608: "                      rg the"
-                  block <td> at 335,2608 size 112x16
-                    line at y 2608: "                                            83499915"
-                  block <td> at 455,2608 size 152x16
-                    line at y 2608: "                                                           6.948s (1.00x)"
-                block <tr> at 15,2640 size 600x16
-                  block <td> at 23,2640 size 128x16
-                    line at y 2640: "     [40]ugrep"
-                  block <td> at 159,2640 size 168x16
-                    line at y 2640: "                      ugrep the"
-                  block <td> at 335,2640 size 112x16
-                    line at y 2640: "                                            83499915"
-                  block <td> at 455,2640 size 152x16
-                    line at y 2640: "                                                           11.721s (1.69x)"
-                block <tr> at 15,2672 size 600x16
-                  block <td> at 23,2672 size 128x16
-                    line at y 2672: "     [41]GNU grep"
-                  block <td> at 159,2672 size 168x16
-                    line at y 2672: "                      LC_ALL=C grep the"
-                  block <td> at 335,2672 size 112x16
-                    line at y 2672: "                                            83499915"
-                  block <td> at 455,2672 size 152x16
-                    line at y 2672: "                                                           15.217s (2.19x)"
-        block <div> at 15,2728 size 610x16
-          block <h3> at 15,2728 size 610x16
-            line at y 2728: "  Why should I use ripgrep?"
-          anonymous block at 15,2760 size 610x0
-            float <a#user-content-why-should-i-use-ripgrep> link 42 "#why-should-i-use-ripgrep" at -5,2760 size 60x16
-              line at y 2760: "[42]"
-        block <ul> at 15,2744 size 610x596
-          block <li> marker "* " at 47,2744 size 578x48
-            line at y 2744: "    * It can replace many use cases served by other search tools because it"
-            line at y 2760: "       contains most of their features and is generally faster. (See [43]the"
-            line at y 2776: "      FAQ for more details on whether ripgrep can truly replace grep.)"
-          block <li> marker "* " at 47,2796 size 578x80
-            line at y 2796: "    * Like other tools specialized to code search, ripgrep defaults to"
-            line at y 2812: "      [44]recursive search and does [45]automatic filtering. Namely, ripgrep"
-            line at y 2828: "      won't search files ignored by your .gitignore/.ignore/.rgignore files,"
-            line at y 2844: "      it won't search hidden files and it won't search binary files. Automatic"
-            line at y 2860: "      filtering can be disabled with rg -uuu."
-          block <li> marker "* " at 47,2880 size 578x64
-            line at y 2880: "    * ripgrep can [46]search specific types of files. For example, rg -tpy foo"
-            line at y 2896: "      limits your search to Python files and rg -Tjs foo excludes JavaScript"
-            line at y 2912: "      files from your search. ripgrep can be taught about new file types with"
-            line at y 2928: "      custom matching rules."
-          block <li> marker "* " at 47,2948 size 578x64
-            line at y 2948: "    * ripgrep supports many features found in grep, such as showing the"
-            line at y 2964: "      context of search results, searching multiple patterns, highlighting"
-            line at y 2980: "      matches with color and full Unicode support. Unlike GNU grep, ripgrep"
-            line at y 2996: "      stays fast while supporting Unicode (which is always on)."
-          block <li> marker "* " at 47,3016 size 578x112
-            line at y 3016: "    * ripgrep has optional support for switching its regex engine to use"
-            line at y 3032: "      PCRE2. Among other things, this makes it possible to use look-around and"
-            line at y 3048: "      backreferences in your patterns, which are not supported in ripgrep's"
-            line at y 3064: "      default regex engine. PCRE2 support can be enabled with -P/--pcre2 (use"
-            line at y 3080: "      PCRE2 always) or --auto-hybrid-regex (use PCRE2 only if needed). An"
-            line at y 3096: "      alternative syntax is provided via the --engine (default|pcre2|auto)"
-            line at y 3112: "      option."
-          block <li> marker "* " at 47,3132 size 578x32
-            line at y 3132: "    * ripgrep has [47]rudimentary support for replacements, which permit"
-            line at y 3148: "      rewriting output based on what was matched."
-          block <li> marker "* " at 47,3168 size 578x64
-            line at y 3168: "    * ripgrep supports [48]searching files in text encodings other than UTF-8,"
-            line at y 3184: "      such as UTF-16, latin-1, GBK, EUC-JP, Shift_JIS and more. (Some support"
-            line at y 3200: "      for automatically detecting UTF-16 is provided. Other text encodings"
-            line at y 3216: "      must be specifically specified with the -E/--encoding flag.)"
-          block <li> marker "* " at 47,3236 size 578x32
-            line at y 3236: "    * ripgrep supports searching files compressed in a common format (brotli,"
-            line at y 3252: "      bzip2, gzip, lz4, lzma, xz, or zstandard) with the -z/--search-zip flag."
-          block <li> marker "* " at 47,3272 size 578x48
-            line at y 3272: "    * ripgrep supports [49]arbitrary input preprocessing filters which could"
-            line at y 3288: "      be PDF text extraction, less supported decompression, decrypting,"
-            line at y 3304: "      automatic encoding detection and so on."
-          block <li> marker "* " at 47,3324 size 578x16
-            line at y 3324: "    * ripgrep can be configured via a [50]configuration file."
-        block <p> at 15,3356 size 610x32
-          line at y 3356: "  In other words, use ripgrep if you like speed, filtering by default, fewer"
-          line at y 3372: "  bugs and Unicode support."
-        block <div> at 15,3412 size 610x16
-          block <h3> at 15,3412 size 610x16
-            line at y 3412: "  Why shouldn't I use ripgrep?"
-          anonymous block at 15,3444 size 610x0
-            float <a#user-content-why-shouldnt-i-use-ripgrep> link 51 "#why-shouldnt-i-use-ripgrep" at -5,3444 size 60x16
-              line at y 3444: "[51]"
-        block <p> at 15,3428 size 610x80
-          line at y 3428: "  Despite initially not wanting to add every feature under the sun to ripgrep,"
-          line at y 3444: "       over time, ripgrep has grown support for most features found in other"
-          line at y 3460: "  file searching tools. This includes searching for results spanning across"
-          line at y 3476: "  multiple lines, and opt-in support for PCRE2, which provides look-around and"
-          line at y 3492: "  backreference support."
-        block <p> at 15,3524 size 610x32
-          line at y 3524: "  At this point, the primary reasons not to use ripgrep probably consist of"
-          line at y 3540: "  one or more of the following:"
-        block <ul> at 15,3572 size 610x156
-          block <li> marker "* " at 47,3572 size 578x48
-            line at y 3572: "    * You need a portable and ubiquitous tool. While ripgrep works on Windows,"
-            line at y 3588: "      macOS and Linux, it is not ubiquitous and it does not conform to any"
-            line at y 3604: "      standard such as POSIX. The best tool for this job is good old grep."
-          block <li> marker "* " at 47,3624 size 578x32
-            line at y 3624: "    * There still exists some other feature (or bug) not listed in this README"
-            line at y 3640: "      that you rely on that's in another tool that isn't in ripgrep."
-          block <li> marker "* " at 47,3660 size 578x32
-            line at y 3660: "    * There is a performance edge case where ripgrep doesn't do well where"
-            line at y 3676: "      another tool does do well. (Please file a bug report!)"
-          block <li> marker "* " at 47,3696 size 578x32
-            line at y 3696: "    * ripgrep isn't possible to install on your machine or isn't available for"
-            line at y 3712: "      your platform. (Please file a bug report!)"
-        block <div> at 15,3752 size 610x16
-          block <h3> at 15,3752 size 610x16
-            line at y 3752: "  Is it really faster than everything else?"
-          anonymous block at 15,3784 size 610x0
-            float <a#user-content-is-it-really-faster-than-everything-else> link 52 "#is-it-really-faster-than-everything-else" at -5,3784 size 60x16
-              line at y 3784: "[52]"
-        block <p> at 15,3768 size 610x32
-          line at y 3768: "  Generally, yes. A large number of benchmarks with detailed analysis for each"
-          line at y 3784: "       is [53]available on my blog."
-        block <p> at 15,3816 size 610x16
-          line at y 3816: "  Summarizing, ripgrep is fast because:"
-        block <ul> at 15,3848 size 610x272
-          block <li> marker "* " at 47,3848 size 578x64
-            line at y 3848: "    * It is built on top of [54]Rust's regex engine. Rust's regex engine uses"
-            line at y 3864: "      finite automata, SIMD and aggressive literal optimizations to make"
-            line at y 3880: "      searching very fast. (PCRE2 support can be opted into with the"
-            line at y 3896: "      -P/--pcre2 flag.)"
-          block <li> marker "* " at 47,3916 size 578x48
-            line at y 3916: "    * Rust's regex library maintains performance with full Unicode support by"
-            line at y 3932: "      building UTF-8 decoding directly into its deterministic finite automaton"
-            line at y 3948: "      engine."
-          block <li> marker "* " at 47,3968 size 578x64
-            line at y 3968: "    * It supports searching with either memory maps or by searching"
-            line at y 3984: "      incrementally with an intermediate buffer. The former is better for"
-            line at y 4000: "      single files and the latter is better for large directories. ripgrep"
-            line at y 4016: "      chooses the best searching strategy for you automatically."
-          block <li> marker "* " at 47,4036 size 578x48
-            line at y 4036: "    * Applies your ignore patterns in .gitignore files using a [55]RegexSet."
-            line at y 4052: "      That means a single file path can be matched against multiple glob"
-            line at y 4068: "      patterns simultaneously."
-          block <li> marker "* " at 47,4088 size 578x32
-            line at y 4088: "    * It uses a lock-free parallel recursive directory iterator, courtesy of"
-            line at y 4104: "      [56]crossbeam and [57]ignore."
-        block <div> at 15,4144 size 610x16
-          block <h3> at 15,4144 size 610x16
-            line at y 4144: "  Feature comparison"
-          anonymous block at 15,4176 size 610x0
-            float <a#user-content-feature-comparison> link 58 "#feature-comparison" at -5,4176 size 60x16
-              line at y 4176: "[58]"
-        block <p> at 15,4160 size 610x48
-          line at y 4160: "  Andy Lester, author of [59]ack, has published an excellent table comparing"
-          line at y 4176: "       the features of ack, ag, git-grep, GNU grep and ripgrep:"
-          line at y 4192: "  [60]https://beyondgrep.com/feature-comparison/"
-        block <p> at 15,4224 size 610x64
-          line at y 4224: "  Note that ripgrep has grown a few significant new features recently that are"
-          line at y 4240: "  not yet present in Andy's table. This includes, but is not limited to,"
-          line at y 4256: "  configuration files, passthru, support for searching compressed files,"
-          line at y 4272: "  multiline search and opt-in fancy regex support via PCRE2."
-        block <div> at 15,4312 size 610x16
-          block <h3> at 15,4312 size 610x16
-            line at y 4312: "  Playground"
-          anonymous block at 15,4344 size 610x0
-            float <a#user-content-playground> link 61 "#playground" at -5,4344 size 60x16
-              line at y 4344: "[61]"
-        block <p> at 15,4328 size 610x32
-          line at y 4328: "  If you'd like to try ripgrep before installing, there's an unofficial"
-          line at y 4344: "       [62]playground and an [63]interactive tutorial."
-        block <p> at 15,4376 size 610x32
-          line at y 4376: "  If you have any questions about these, please open an issue in the"
-          line at y 4392: "  [64]tutorial repo."
-        block <div> at 15,4432 size 610x16
-          block <h3> at 15,4432 size 610x16
-            line at y 4432: "  Installation"
-          anonymous block at 15,4464 size 610x0
-            float <a#user-content-installation> link 65 "#installation" at -5,4464 size 60x16
-              line at y 4464: "[65]"
-        block <p> at 15,4448 size 610x16
-          line at y 4448: "  The binary name for ripgrep is rg."
-        block <p> at 15,4480 size 610x64
-          line at y 4480: "  [66]Archives of precompiled binaries for ripgrep are available for Windows,"
-          line at y 4496: "  macOS and Linux. Linux and Windows binaries are static executables. Users of"
-          line at y 4512: "  platforms not explicitly mentioned below are advised to download one of"
-          line at y 4528: "  these archives."
-        block <p> at 15,4560 size 610x32
-          line at y 4560: "  If you're a macOS Homebrew or a Linuxbrew user, then you can install ripgrep"
-          line at y 4576: "  from homebrew-core:"
-        block <div> at 15,4608 size 610x48
-          block <pre> at 15,4608 size 610x48
-            line at y 4624: "    brew install ripgrep"
-        block <p> at 15,4672 size 610x32
-          line at y 4672: "  If you're a MacPorts user, then you can install ripgrep from the"
-          line at y 4688: "  [67]official ports:"
-        block <div> at 15,4720 size 610x48
-          block <pre> at 15,4720 size 610x48
-            line at y 4736: "    sudo port install ripgrep"
-        block <p> at 15,4784 size 610x32
-          line at y 4784: "  If you're a Windows Chocolatey user, then you can install ripgrep from the"
-          line at y 4800: "  [68]official repo:"
-        block <div> at 15,4832 size 610x48
-          block <pre> at 15,4832 size 610x48
-            line at y 4848: "    choco install ripgrep"
-        block <p> at 15,4896 size 610x32
-          line at y 4896: "  If you're a Windows Scoop user, then you can install ripgrep from the"
-          line at y 4912: "  [69]official bucket:"
-        block <div> at 15,4944 size 610x48
-          block <pre> at 15,4944 size 610x48
-            line at y 4960: "    scoop install ripgrep"
-        block <p> at 15,5008 size 610x32
-          line at y 5008: "  If you're a Windows Winget user, then you can install ripgrep from the"
-          line at y 5024: "  [70]winget-pkgs repository:"
-        block <div> at 15,5056 size 610x48
-          block <pre> at 15,5056 size 610x48
-            line at y 5072: "    winget install BurntSushi.ripgrep.MSVC"
-        block <p> at 15,5120 size 610x32
-          line at y 5120: "  If you're an Arch Linux user, then you can install ripgrep from the official"
-          line at y 5136: "  repos:"
-        block <div> at 15,5168 size 610x48
-          block <pre> at 15,5168 size 610x48
-            line at y 5184: "    sudo pacman -S ripgrep"
-        block <p> at 15,5232 size 610x16
-          line at y 5232: "  If you're a Gentoo user, you can install ripgrep from the [71]official repo:"
-        block <div> at 15,5264 size 610x48
-          block <pre> at 15,5264 size 610x48
-            line at y 5280: "    sudo emerge sys-apps/ripgrep"
-        block <p> at 15,5328 size 610x16
-          line at y 5328: "  If you're a Fedora user, you can install ripgrep from official repositories."
-        block <div> at 15,5360 size 610x48
-          block <pre> at 15,5360 size 610x48
-            line at y 5376: "    sudo dnf install ripgrep"
-        block <p> at 15,5424 size 610x32
-          line at y 5424: "  If you're an openSUSE user, ripgrep is included in openSUSE Tumbleweed and"
-          line at y 5440: "  openSUSE Leap since 15.1."
-        block <div> at 15,5472 size 610x48
-          block <pre> at 15,5472 size 610x48
-            line at y 5488: "    sudo zypper install ripgrep"
-        block <p> at 15,5536 size 610x32
-          line at y 5536: "  If you're a CentOS Stream 10 user, you can install ripgrep from the [72]EPEL"
-          line at y 5552: "  repository:"
-        block <div> at 15,5584 size 610x80
-          block <pre> at 15,5584 size 610x80
-            line at y 5600: "    sudo dnf config-manager --set-enabled crb"
-            line at y 5616: "    sudo dnf install https://dl.fedoraproject.org/pub/epel/epel-release-latest-10.noarch.rpm"
-            line at y 5632: "    sudo dnf install ripgrep"
-        block <p> at 15,5680 size 610x32
-          line at y 5680: "  If you're a Red Hat 10 user, you can install ripgrep from the [73]EPEL"
-          line at y 5696: "  repository:"
-        block <div> at 15,5728 size 610x80
-          block <pre> at 15,5728 size 610x80
-            line at y 5744: "    sudo subscription-manager repos --enable codeready-builder-for-rhel-10-$(arch)-rpms"
-            line at y 5760: "    sudo dnf install https://dl.fedoraproject.org/pub/epel/epel-release-latest-10.noarch.rpm"
-            line at y 5776: "    sudo dnf install ripgrep"
-        block <p> at 15,5824 size 610x32
-          line at y 5824: "  If you're a Rocky Linux 10 user, you can install ripgrep from the [74]EPEL"
-          line at y 5840: "  repository:"
-        block <div> at 15,5872 size 610x64
-          block <pre> at 15,5872 size 610x64
-            line at y 5888: "    sudo dnf install https://dl.fedoraproject.org/pub/epel/epel-release-latest-10.noarch.rpm"
-            line at y 5904: "    sudo dnf install ripgrep"
-        block <p> at 15,5952 size 610x16
-          line at y 5952: "  If you're a Nix user, you can install ripgrep from [75]nixpkgs:"
-        block <div> at 15,5984 size 610x48
-          block <pre> at 15,5984 size 610x48
-            line at y 6000: "    nix-env --install ripgrep"
-        block <p> at 15,6048 size 610x16
-          line at y 6048: "  If you're a Flox user, you can install ripgrep as follows:"
-        block <div> at 15,6080 size 610x48
-          block <pre> at 15,6080 size 610x48
-            line at y 6096: "    flox install ripgrep"
-        block <p> at 15,6144 size 610x32
-          line at y 6144: "  If you're a Guix user, you can install ripgrep from the official package"
-          line at y 6160: "  collection:"
-        block <div> at 15,6192 size 610x48
-          block <pre> at 15,6192 size 610x48
-            line at y 6208: "    guix install ripgrep"
-        block <p> at 15,6256 size 610x48
-          line at y 6256: "  If you're a Debian user (or a user of a Debian derivative like Ubuntu), then"
-          line at y 6272: "  ripgrep can be installed using a binary .deb file provided in each"
-          line at y 6288: "  [76]ripgrep release."
-        block <div> at 15,6320 size 610x64
-          block <pre> at 15,6320 size 610x64
-            line at y 6336: "    curl -LO https://github.com/BurntSushi/ripgrep/releases/download/14.1.1/ripgrep_14.1.1-1_amd64.deb"
-            line at y 6352: "    sudo dpkg -i ripgrep_14.1.1-1_amd64.deb"
-        block <p> at 15,6400 size 610x48
-          line at y 6400: "  If you run Debian stable, ripgrep is [77]officially maintained by Debian,"
-          line at y 6416: "  although its version may be older than the deb package available in the"
-          line at y 6432: "  previous step."
-        block <div> at 15,6464 size 610x48
-          block <pre> at 15,6464 size 610x48
-            line at y 6480: "    sudo apt-get install ripgrep"
-        block <p> at 15,6528 size 610x32
-          line at y 6528: "  If you're an Ubuntu Cosmic (18.10) (or newer) user, ripgrep is [78]available"
-          line at y 6544: "  using the same packaging as Debian:"
-        block <div> at 15,6576 size 610x48
-          block <pre> at 15,6576 size 610x48
-            line at y 6592: "    sudo apt-get install ripgrep"
-        block <p> at 15,6640 size 610x64
-          line at y 6640: "  (N.B. Various snaps for ripgrep on Ubuntu are also available, but none of"
-          line at y 6656: "  them seem to work right and generate a number of very strange bug reports"
-          line at y 6672: "  that I don't know how to fix and don't have the time to fix. Therefore, it"
-          line at y 6688: "  is no longer a recommended installation option.)"
-        block <p> at 15,6720 size 610x16
-          line at y 6720: "  If you're an ALT user, you can install ripgrep from the [79]official repo:"
-        block <div> at 15,6752 size 610x48
-          block <pre> at 15,6752 size 610x48
-            line at y 6768: "    sudo apt-get install ripgrep"
-        block <p> at 15,6816 size 610x32
-          line at y 6816: "  If you're a FreeBSD user, then you can install ripgrep from the [80]official"
-          line at y 6832: "  ports:"
-        block <div> at 15,6864 size 610x48
-          block <pre> at 15,6864 size 610x48
-            line at y 6880: "    sudo pkg install ripgrep"
-        block <p> at 15,6928 size 610x32
-          line at y 6928: "  If you're an OpenBSD user, then you can install ripgrep from the"
-          line at y 6944: "  [81]official ports:"
-        block <div> at 15,6976 size 610x48
-          block <pre> at 15,6976 size 610x48
-            line at y 6992: "    doas pkg_add ripgrep"
-        block <p> at 15,7040 size 610x16
-          line at y 7040: "  If you're a NetBSD user, then you can install ripgrep from [82]pkgsrc:"
-        block <div> at 15,7072 size 610x48
-          block <pre> at 15,7072 size 610x48
-            line at y 7088: "    sudo pkgin install ripgrep"
-        block <p> at 15,7136 size 610x32
-          line at y 7136: "  If you're a Haiku x86_64 user, then you can install ripgrep from the"
-          line at y 7152: "  [83]official ports:"
-        block <div> at 15,7184 size 610x48
-          block <pre> at 15,7184 size 610x48
-            line at y 7200: "    sudo pkgman install ripgrep"
-        block <p> at 15,7248 size 610x32
-          line at y 7248: "  If you're a Haiku x86_gcc2 user, then you can install ripgrep from the same"
-          line at y 7264: "  port as Haiku x86_64 using the x86 secondary architecture build:"
-        block <div> at 15,7296 size 610x48
-          block <pre> at 15,7296 size 610x48
-            line at y 7312: "    sudo pkgman install ripgrep_x86"
-        block <p> at 15,7360 size 610x32
-          line at y 7360: "  If you're a Void Linux user, then you can install ripgrep from the"
-          line at y 7376: "  [84]official repository:"
-        block <div> at 15,7408 size 610x48
-          block <pre> at 15,7408 size 610x48
-            line at y 7424: "    sudo xbps-install -Syv ripgrep"
-        block <p> at 15,7472 size 610x16
-          line at y 7472: "  If you're a Rust programmer, ripgrep can be installed with cargo."
-        block <ul> at 15,7504 size 610x84
-          block <li> marker "* " at 47,7504 size 578x32
-            line at y 7504: "    * Note that the minimum supported version of Rust for ripgrep is 1.96.0,"
-            line at y 7520: "      although ripgrep may work with older versions."
-          block <li> marker "* " at 47,7540 size 578x48
-            line at y 7540: "    * Note that the binary may be bigger than expected because it contains"
-            line at y 7556: "      debug symbols. This is intentional. To remove debug symbols and"
-            line at y 7572: "      therefore reduce the file size, run strip on the binary."
-        block <div> at 15,7604 size 610x48
-          block <pre> at 15,7604 size 610x48
-            line at y 7620: "    cargo install ripgrep"
-        block <p> at 15,7668 size 610x32
-          line at y 7668: "  Alternatively, one can use [85]cargo binstall to install a ripgrep binary"
-          line at y 7684: "  directly from GitHub:"
-        block <div> at 15,7716 size 610x48
-          block <pre> at 15,7716 size 610x48
-            line at y 7732: "    cargo binstall ripgrep"
-        block <div> at 15,7788 size 610x16
-          block <h3> at 15,7788 size 610x16
-            line at y 7788: "  Building"
-          anonymous block at 15,7820 size 610x0
-            float <a#user-content-building> link 86 "#building" at -5,7820 size 60x16
-              line at y 7820: "[86]"
-        block <p> at 15,7804 size 610x64
-          line at y 7804: "  ripgrep is written in Rust, so you'll need to grab a [87]Rust installation"
-          line at y 7820: "       in order to compile it. ripgrep compiles with Rust 1.96.0 (stable) or"
-          line at y 7836: "  newer. In general, ripgrep tracks the latest stable release of the Rust"
-          line at y 7852: "  compiler."
-        block <p> at 15,7884 size 610x16
-          line at y 7884: "  To build ripgrep:"
-        block <div> at 15,7916 size 610x112
-          block <pre> at 15,7916 size 610x112
-            line at y 7932: "    git clone https://github.com/BurntSushi/ripgrep"
-            line at y 7948: "    cd ripgrep"
-            line at y 7964: "    cargo build --release"
-            line at y 7980: "    ./target/release/rg --version"
-            line at y 7996: "    0.1.3"
-        block <p> at 15,8044 size 610x96
-          line at y 8044: "  NOTE: In the past, ripgrep supported a simd-accel Cargo feature when using a"
-          line at y 8060: "  Rust nightly compiler. This only benefited UTF-16 transcoding. Since it"
-          line at y 8076: "  required unstable features, this build mode was prone to breakage. Because"
-          line at y 8092: "  of that, support for it has been removed. If you want SIMD optimizations for"
-          line at y 8108: "  UTF-16 transcoding, then you'll have to petition the [88]encoding_rs project"
-          line at y 8124: "  to use stable APIs."
-        block <p> at 15,8156 size 610x32
-          line at y 8156: "  Finally, optional PCRE2 support can be built with ripgrep by enabling the"
-          line at y 8172: "  pcre2 feature:"
-        block <div> at 15,8204 size 610x48
-          block <pre> at 15,8204 size 610x48
-            line at y 8220: "    cargo build --release --features 'pcre2'"
-        block <p> at 15,8268 size 610x112
-          line at y 8268: "  Enabling the PCRE2 feature works with a stable Rust compiler and will"
-          line at y 8284: "  attempt to automatically find and link with your system's PCRE2 library via"
-          line at y 8300: "  pkg-config. If one doesn't exist, then ripgrep will build PCRE2 from source"
-          line at y 8316: "  using your system's C compiler and then statically link it into the final"
-          line at y 8332: "  executable. Static linking can be forced even when there is an available"
-          line at y 8348: "  PCRE2 system library by either building ripgrep with the MUSL target or by"
-          line at y 8364: "  setting PCRE2_SYS_STATIC=1."
-        block <p> at 15,8396 size 610x64
-          line at y 8396: "  ripgrep can be built with the MUSL target on Linux by first installing the"
-          line at y 8412: "  MUSL library on your system (consult your friendly neighborhood package"
-          line at y 8428: "  manager). Then you just need to add MUSL support to your Rust toolchain and"
-          line at y 8444: "  rebuild ripgrep, which yields a fully static executable:"
-        block <div> at 15,8476 size 610x64
-          block <pre> at 15,8476 size 610x64
-            line at y 8492: "    rustup target add x86_64-unknown-linux-musl"
-            line at y 8508: "    cargo build --release --target x86_64-unknown-linux-musl"
-        block <p> at 15,8556 size 610x64
-          line at y 8556: "  Applying the --features flag from above works as expected. If you want to"
-          line at y 8572: "  build a static executable with MUSL and with PCRE2, then you will need to"
-          line at y 8588: "  have musl-gcc installed, which might be in a separate package from the"
-          line at y 8604: "  actual MUSL library, depending on your Linux distribution."
-        block <div> at 15,8644 size 610x16
-          block <h3> at 15,8644 size 610x16
-            line at y 8644: "  Running tests"
-          anonymous block at 15,8676 size 610x0
-            float <a#user-content-running-tests> link 89 "#running-tests" at -5,8676 size 60x16
-              line at y 8676: "[89]"
-        block <p> at 15,8660 size 610x32
-          line at y 8660: "  ripgrep is relatively well-tested, including both unit tests and integration"
-          line at y 8676: "       tests. To run the full test suite, use:"
-        block <div> at 15,8708 size 610x48
-          block <pre> at 15,8708 size 610x48
-            line at y 8724: "    cargo test --all"
-        block <p> at 15,8772 size 610x16
-          line at y 8772: "  from the repository root."
-        block <div> at 15,8812 size 610x16
-          block <h3> at 15,8812 size 610x16
-            line at y 8812: "  Related tools"
-          anonymous block at 15,8844 size 610x0
-            float <a#user-content-related-tools> link 90 "#related-tools" at -5,8844 size 60x16
-              line at y 8844: "[90]"
-        block <ul> at 15,8828 size 610x64
-          block <li> marker "* " at 47,8828 size 578x64
-            line at y 8828: "    * [91]delta is a syntax highlighting pager that supports the rg --json"
-            line at y 8844: "       output format. So all you need to do to make it work is rg --json"
-            line at y 8860: "      pattern | delta. See [92]delta's manual section on grep for more"
-            line at y 8876: "      details."
-        block <div> at 15,8916 size 610x16
-          block <h3> at 15,8916 size 610x16
-            line at y 8916: "  Vulnerability reporting"
-          anonymous block at 15,8948 size 610x0
-            float <a#user-content-vulnerability-reporting> link 93 "#vulnerability-reporting" at -5,8948 size 60x16
-              line at y 8948: "[93]"
-        block <p> at 15,8932 size 610x48
-          line at y 8932: "  For reporting a security vulnerability, please [94]contact Andrew Gallant."
-          line at y 8948: "       The contact page has my email address and PGP public key if you wish to"
-          line at y 8964: "  send an encrypted message."
-        block <div> at 15,9004 size 610x16
-          block <h3> at 15,9004 size 610x16
-            line at y 9004: "  Translations"
-          anonymous block at 15,9036 size 610x0
-            float <a#user-content-translations> link 95 "#translations" at -5,9036 size 60x16
-              line at y 9036: "[95]"
-        block <p> at 15,9020 size 610x32
-          line at y 9020: "  The following is a list of known translations of ripgrep's documentation."
-          line at y 9036: "       These are unofficially maintained and may not be up to date."
-        block <ul> at 15,9068 size 610x36
-          block <li> marker "* " at 47,9068 size 578x16
-            line at y 9068: "    * [96]Chinese"
-          block <li> marker "* " at 47,9088 size 578x16
-            line at y 9088: "    * [97]Spanish"
+            float <a#user-content-quick-examples-comparing-tools> at -5,575.80 size 28x0
+        block <p> at 15,559.80 size 610x48
+          line at y 559.80: "  This example searches the entire [16]Linux kernel source tree (after running"
+          line at y 575.80: "  make defconfig && make -j8) for [A-Z]+_SUSPEND, where all matches must be"
+          line at y 591.80: "  words. Timings were collected on a system with an Intel i9-12900K 5.2 GHz."
+        block <p> at 15,623.80 size 610x48
+          line at y 623.80: "  Please remember that a single benchmark is never enough! See my [17]blog"
+          line at y 639.80: "  post on ripgrep for a very detailed comparison with more benchmarks and"
+          line at y 655.80: "  analysis."
+        block <markdown-accessiblity-table> at 15,687.80 size 610x480.20
+          block <table> at 15,687.80 size 610x480.20
+            anonymous table at 15,687.80 size 608x480.20
+              block <thead> at 15,704 size 608x32
+                block <tr> at 15,704 size 608x32
+                  block <th> at 23,704 size 152x32
+                    line at y 704: "          Tool"
+                  block <th> at 183,704 size 232x32
+                    line at y 704: "                                  Command"
+                  block <th> at 423,704 size 80x32
+                    line at y 704: "                                                        Line"
+                    line at y 720: "                                                       count"
+                  block <th> at 511,704 size 104x32
+                    line at y 704: "                                                                    Time"
+              block <tbody> at 15,752 size 608x400
+                block <tr> at 15,752 size 608x32
+                  block <td> at 23,752 size 152x32
+                    line at y 752: "     ripgrep"
+                    line at y 768: "     (Unicode)"
+                  block <td> at 183,752 size 232x32
+                    line at y 752: "                         rg -n -w '[A-Z]+_SUSPEND'"
+                  block <td> at 423,752 size 80x32
+                    line at y 752: "                                                       536"
+                  block <td> at 511,752 size 104x32
+                    line at y 752: "                                                                  0.082s"
+                    line at y 768: "                                                                  (1.00x)"
+                block <tr> at 15,800 size 608x32
+                  block <td> at 23,800 size 152x32
+                    line at y 800: "     [18]hypergrep"
+                  block <td> at 183,800 size 232x32
+                    line at y 800: "                         hgrep -n -w"
+                    line at y 816: "                         '[A-Z]+_SUSPEND'"
+                  block <td> at 423,800 size 80x32
+                    line at y 800: "                                                       536"
+                  block <td> at 511,800 size 104x32
+                    line at y 800: "                                                                  0.167s"
+                    line at y 816: "                                                                  (2.04x)"
+                block <tr> at 15,848 size 608x32
+                  block <td> at 23,848 size 152x32
+                    line at y 848: "     [19]git grep"
+                  block <td> at 183,848 size 232x32
+                    line at y 848: "                         git grep -P -n -w"
+                    line at y 864: "                         '[A-Z]+_SUSPEND'"
+                  block <td> at 423,848 size 80x32
+                    line at y 848: "                                                       536"
+                  block <td> at 511,848 size 104x32
+                    line at y 848: "                                                                  0.273s"
+                    line at y 864: "                                                                  (3.34x)"
+                block <tr> at 15,896 size 608x32
+                  block <td> at 23,896 size 152x32
+                    line at y 896: "     [20]The Silver"
+                    line at y 912: "     Searcher"
+                  block <td> at 183,896 size 232x32
+                    line at y 896: "                         ag -w '[A-Z]+_SUSPEND'"
+                  block <td> at 423,896 size 80x32
+                    line at y 896: "                                                       534"
+                  block <td> at 511,896 size 104x32
+                    line at y 896: "                                                                  0.443s"
+                    line at y 912: "                                                                  (5.43x)"
+                block <tr> at 15,944 size 608x48
+                  block <td> at 23,944 size 152x48
+                    line at y 960: "     [21]ugrep"
+                  block <td> at 183,944 size 232x48
+                    line at y 944: "                         ugrep -r --ignore-files"
+                    line at y 960: "                         --no-hidden -I -w"
+                    line at y 976: "                         '[A-Z]+_SUSPEND'"
+                  block <td> at 423,944 size 80x48
+                    line at y 960: "                                                       536"
+                  block <td> at 511,944 size 104x48
+                    line at y 944: "                                                                  0.639s"
+                    line at y 960: "                                                                  (7.82x)"
+                block <tr> at 15,1008 size 608x32
+                  block <td> at 23,1008 size 152x32
+                    line at y 1008: "     [22]git grep"
+                  block <td> at 183,1008 size 232x32
+                    line at y 1008: "                         LC_ALL=C git grep -E -n"
+                    line at y 1024: "                         -w '[A-Z]+_SUSPEND'"
+                  block <td> at 423,1008 size 80x32
+                    line at y 1008: "                                                       536"
+                  block <td> at 511,1008 size 104x32
+                    line at y 1008: "                                                                  0.727s"
+                    line at y 1024: "                                                                  (8.91x)"
+                block <tr> at 15,1056 size 608x48
+                  block <td> at 23,1056 size 152x48
+                    line at y 1056: "     [23]git grep"
+                    line at y 1072: "     (Unicode)"
+                  block <td> at 183,1056 size 232x48
+                    line at y 1056: "                         LC_ALL=en_US.UTF-8 git"
+                    line at y 1072: "                         grep -E -n -w"
+                    line at y 1088: "                         '[A-Z]+_SUSPEND'"
+                  block <td> at 423,1056 size 80x48
+                    line at y 1072: "                                                       536"
+                  block <td> at 511,1056 size 104x48
+                    line at y 1056: "                                                                  2.670s"
+                    line at y 1072: "                                                                  (32.70x)"
+                block <tr> at 15,1120 size 608x32
+                  block <td> at 23,1120 size 152x32
+                    line at y 1120: "     [24]ack"
+                  block <td> at 183,1120 size 232x32
+                    line at y 1120: "                         ack -w '[A-Z]+_SUSPEND'"
+                  block <td> at 423,1120 size 80x32
+                    line at y 1120: "                                                       2677"
+                  block <td> at 511,1120 size 104x32
+                    line at y 1120: "                                                                  2.935s"
+                    line at y 1136: "                                                                  (35.94x)"
+        block <p> at 15,1184 size 610x64
+          line at y 1184: "  Here's another benchmark on the same corpus as above that disregards"
+          line at y 1200: "  gitignore files and searches with a whitelist instead. The corpus is the"
+          line at y 1216: "  same as in the previous benchmark, and the flags passed to each command"
+          line at y 1232: "  ensure that they are doing equivalent work:"
+        block <markdown-accessiblity-table> at 15,1264 size 610x240
+          block <table> at 15,1264 size 610x240
+            anonymous table at 15,1264 size 608x240
+              block <thead> at 15,1280 size 608x32
+                block <tr> at 15,1280 size 608x32
+                  block <th> at 23,1280 size 112x32
+                    line at y 1280: "        Tool"
+                  block <th> at 143,1280 size 264x32
+                    line at y 1280: "                               Command"
+                  block <th> at 415,1280 size 80x32
+                    line at y 1280: "                                                       Line"
+                    line at y 1296: "                                                      count"
+                  block <th> at 503,1280 size 112x32
+                    line at y 1280: "                                                                    Time"
+              block <tbody> at 15,1328 size 608x160
+                block <tr> at 15,1328 size 608x32
+                  block <td> at 23,1328 size 112x32
+                    line at y 1328: "     ripgrep"
+                  block <td> at 143,1328 size 264x32
+                    line at y 1328: "                    rg -uuu -tc -n -w"
+                    line at y 1344: "                    '[A-Z]+_SUSPEND'"
+                  block <td> at 415,1328 size 80x32
+                    line at y 1328: "                                                      447"
+                  block <td> at 503,1328 size 112x32
+                    line at y 1328: "                                                                 0.063s"
+                    line at y 1344: "                                                                 (1.00x)"
+                block <tr> at 15,1376 size 608x48
+                  block <td> at 23,1376 size 112x48
+                    line at y 1392: "     [25]ugrep"
+                  block <td> at 143,1376 size 264x48
+                    line at y 1376: "                    ugrep -r -n --include='*.c'"
+                    line at y 1392: "                    --include='*.h' -w"
+                    line at y 1408: "                    '[A-Z]+_SUSPEND'"
+                  block <td> at 415,1376 size 80x48
+                    line at y 1392: "                                                      447"
+                  block <td> at 503,1376 size 112x48
+                    line at y 1376: "                                                                 0.607s"
+                    line at y 1392: "                                                                 (9.62x)"
+                block <tr> at 15,1440 size 608x48
+                  block <td> at 23,1440 size 112x48
+                    line at y 1440: "     [26]GNU"
+                    line at y 1456: "     grep"
+                  block <td> at 143,1440 size 264x48
+                    line at y 1440: "                    grep -E -r -n --include='*.c'"
+                    line at y 1456: "                    --include='*.h' -w"
+                    line at y 1472: "                    '[A-Z]+_SUSPEND'"
+                  block <td> at 415,1440 size 80x48
+                    line at y 1456: "                                                      447"
+                  block <td> at 503,1440 size 112x48
+                    line at y 1440: "                                                                 0.674s"
+                    line at y 1456: "                                                                 (10.69x)"
+        block <p> at 15,1520 size 610x48
+          line at y 1520: "  Now we'll move to searching on single large file. Here is a straight-up"
+          line at y 1536: "  comparison between ripgrep, ugrep and GNU grep on a file cached in memory"
+          line at y 1552: "  (~13GB, [27]OpenSubtitles.raw.en.gz, decompressed):"
+        block <markdown-accessiblity-table> at 15,1584 size 610x208
+          block <table> at 15,1584 size 610x208
+            anonymous table at 15,1584 size 608x208
+              block <thead> at 15,1600 size 608x32
+                block <tr> at 15,1600 size 608x32
+                  block <th> at 23,1600 size 136x32
+                    line at y 1600: "         Tool"
+                  block <th> at 167,1600 size 248x32
+                    line at y 1600: "                                 Command"
+                  block <th> at 423,1600 size 80x32
+                    line at y 1600: "                                                        Line"
+                    line at y 1616: "                                                       count"
+                  block <th> at 511,1600 size 104x32
+                    line at y 1600: "                                                                    Time"
+              block <tbody> at 15,1648 size 608x128
+                block <tr> at 15,1648 size 608x32
+                  block <td> at 23,1648 size 136x32
+                    line at y 1648: "     ripgrep"
+                    line at y 1664: "     (Unicode)"
+                  block <td> at 167,1648 size 248x32
+                    line at y 1648: "                       rg -w 'Sherlock [A-Z]\\w+'"
+                  block <td> at 423,1648 size 80x32
+                    line at y 1648: "                                                       7882"
+                  block <td> at 511,1648 size 104x32
+                    line at y 1648: "                                                                  1.042s"
+                    line at y 1664: "                                                                  (1.00x)"
+                block <tr> at 15,1696 size 608x32
+                  block <td> at 23,1696 size 136x32
+                    line at y 1696: "     [28]ugrep"
+                  block <td> at 167,1696 size 248x32
+                    line at y 1696: "                       ugrep -w 'Sherlock"
+                    line at y 1712: "                       [A-Z]\\w+'"
+                  block <td> at 423,1696 size 80x32
+                    line at y 1696: "                                                       7882"
+                  block <td> at 511,1696 size 104x32
+                    line at y 1696: "                                                                  1.339s"
+                    line at y 1712: "                                                                  (1.28x)"
+                block <tr> at 15,1744 size 608x32
+                  block <td> at 23,1744 size 136x32
+                    line at y 1744: "     [29]GNU grep"
+                    line at y 1760: "     (Unicode)"
+                  block <td> at 167,1744 size 248x32
+                    line at y 1744: "                       LC_ALL=en_US.UTF-8 egrep -w"
+                    line at y 1760: "                       'Sherlock [A-Z]\\w+'"
+                  block <td> at 423,1744 size 80x32
+                    line at y 1744: "                                                       7882"
+                  block <td> at 511,1744 size 104x32
+                    line at y 1744: "                                                                  6.577s"
+                    line at y 1760: "                                                                  (6.31x)"
+        block <p> at 15,1808 size 610x48
+          line at y 1808: "  In the above benchmark, passing the -n flag (for showing line numbers)"
+          line at y 1824: "  increases the times to 1.664s for ripgrep and 9.484s for GNU grep. ugrep"
+          line at y 1840: "  times are unaffected by the presence or absence of -n."
+        block <p> at 15,1872 size 610x16
+          line at y 1872: "  Beware of performance cliffs though:"
+        block <markdown-accessiblity-table> at 15,1904 size 610x224
+          block <table> at 15,1904 size 610x224
+            anonymous table at 15,1904 size 608x224
+              block <thead> at 15,1920 size 608x32
+                block <tr> at 15,1920 size 608x32
+                  block <th> at 23,1920 size 128x32
+                    line at y 1920: "         Tool"
+                  block <th> at 159,1920 size 248x32
+                    line at y 1920: "                                Command"
+                  block <th> at 415,1920 size 80x32
+                    line at y 1920: "                                                       Line"
+                    line at y 1936: "                                                      count"
+                  block <th> at 503,1920 size 112x32
+                    line at y 1920: "                                                                    Time"
+              block <tbody> at 15,1968 size 608x144
+                block <tr> at 15,1968 size 608x32
+                  block <td> at 23,1968 size 128x32
+                    line at y 1968: "     ripgrep"
+                    line at y 1984: "     (Unicode)"
+                  block <td> at 159,1968 size 248x32
+                    line at y 1968: "                      rg -w '[A-Z]\\w+ Sherlock"
+                    line at y 1984: "                      [A-Z]\\w+'"
+                  block <td> at 415,1968 size 80x32
+                    line at y 1968: "                                                      485"
+                  block <td> at 503,1968 size 112x32
+                    line at y 1968: "                                                                 1.053s"
+                    line at y 1984: "                                                                 (1.00x)"
+                block <tr> at 15,2016 size 608x48
+                  block <td> at 23,2016 size 128x48
+                    line at y 2016: "     [30]GNU grep"
+                    line at y 2032: "     (Unicode)"
+                  block <td> at 159,2016 size 248x48
+                    line at y 2016: "                      LC_ALL=en_US.UTF-8 grep -E"
+                    line at y 2032: "                      -w '[A-Z]\\w+ Sherlock"
+                    line at y 2048: "                      [A-Z]\\w+'"
+                  block <td> at 415,2016 size 80x48
+                    line at y 2032: "                                                      485"
+                  block <td> at 503,2016 size 112x48
+                    line at y 2016: "                                                                 6.234s"
+                    line at y 2032: "                                                                 (5.92x)"
+                block <tr> at 15,2080 size 608x32
+                  block <td> at 23,2080 size 128x32
+                    line at y 2080: "     [31]ugrep"
+                  block <td> at 159,2080 size 248x32
+                    line at y 2080: "                      ugrep -w '[A-Z]\\w+ Sherlock"
+                    line at y 2096: "                      [A-Z]\\w+'"
+                  block <td> at 415,2080 size 80x32
+                    line at y 2080: "                                                      485"
+                  block <td> at 503,2080 size 112x32
+                    line at y 2080: "                                                                 28.973s"
+                    line at y 2096: "                                                                 (27.51x)"
+        block <p> at 15,2144 size 610x32
+          line at y 2144: "  And performance can drop precipitously across the board when searching big"
+          line at y 2160: "  files for patterns without any opportunities for literal optimizations:"
+        block <markdown-accessiblity-table> at 15,2192 size 610x256
+          block <table> at 15,2192 size 610x256
+            anonymous table at 15,2192 size 608x256
+              block <thead> at 15,2208 size 608x32
+                block <tr> at 15,2208 size 608x32
+                  block <th> at 23,2208 size 136x32
+                    line at y 2208: "         Tool"
+                  block <th> at 167,2208 size 232x32
+                    line at y 2208: "                                Command"
+                  block <th> at 407,2208 size 88x32
+                    line at y 2208: "                                                      Line"
+                    line at y 2224: "                                                      count"
+                  block <th> at 503,2208 size 112x32
+                    line at y 2208: "                                                                    Time"
+              block <tbody> at 15,2256 size 608x176
+                block <tr> at 15,2256 size 608x32
+                  block <td> at 23,2256 size 136x32
+                    line at y 2256: "     ripgrep"
+                  block <td> at 167,2256 size 232x32
+                    line at y 2256: "                       rg '[A-Za-z]{30}'"
+                  block <td> at 407,2256 size 88x32
+                    line at y 2256: "                                                     6749"
+                  block <td> at 503,2256 size 112x32
+                    line at y 2256: "                                                                 15.569s"
+                    line at y 2272: "                                                                 (1.00x)"
+                block <tr> at 15,2304 size 608x32
+                  block <td> at 23,2304 size 136x32
+                    line at y 2304: "     [32]ugrep"
+                  block <td> at 167,2304 size 232x32
+                    line at y 2304: "                       ugrep -E '[A-Za-z]{30}'"
+                  block <td> at 407,2304 size 88x32
+                    line at y 2304: "                                                     6749"
+                  block <td> at 503,2304 size 112x32
+                    line at y 2304: "                                                                 21.857s"
+                    line at y 2320: "                                                                 (1.40x)"
+                block <tr> at 15,2352 size 608x32
+                  block <td> at 23,2352 size 136x32
+                    line at y 2352: "     [33]GNU grep"
+                  block <td> at 167,2352 size 232x32
+                    line at y 2352: "                       LC_ALL=C grep -E"
+                    line at y 2368: "                       '[A-Za-z]{30}'"
+                  block <td> at 407,2352 size 88x32
+                    line at y 2352: "                                                     6749"
+                  block <td> at 503,2352 size 112x32
+                    line at y 2352: "                                                                 32.409s"
+                    line at y 2368: "                                                                 (2.08x)"
+                block <tr> at 15,2400 size 608x32
+                  block <td> at 23,2400 size 136x32
+                    line at y 2400: "     [34]GNU grep"
+                    line at y 2416: "     (Unicode)"
+                  block <td> at 167,2400 size 232x32
+                    line at y 2400: "                       LC_ALL=en_US.UTF-8 grep"
+                    line at y 2416: "                       -E '[A-Za-z]{30}'"
+                  block <td> at 407,2400 size 88x32
+                    line at y 2400: "                                                     6795"
+                  block <td> at 503,2400 size 112x32
+                    line at y 2400: "                                                                 8m30s"
+                    line at y 2416: "                                                                 (32.74x)"
+        block <p> at 15,2464 size 610x64
+          line at y 2464: "  Finally, high match counts also tend to both tank performance and smooth out"
+          line at y 2480: "  the differences between tools (because performance is dominated by how"
+          line at y 2496: "  quickly one can handle a match and not the algorithm used to detect the"
+          line at y 2512: "  match, generally speaking):"
+        block <markdown-accessiblity-table> at 15,2544 size 610x144
+          block <table> at 15,2544 size 610x144
+            anonymous table at 15,2544 size 600x144
+              block <thead> at 15,2560 size 600x16
+                block <tr> at 15,2560 size 600x16
+                  block <th> at 23,2560 size 128x16
+                    line at y 2560: "         Tool"
+                  block <th> at 159,2560 size 168x16
+                    line at y 2560: "                           Command"
+                  block <th> at 335,2560 size 112x16
+                    line at y 2560: "                                            Line count"
+                  block <th> at 455,2560 size 152x16
+                    line at y 2560: "                                                                Time"
+              block <tbody> at 15,2592 size 600x80
+                block <tr> at 15,2592 size 600x16
+                  block <td> at 23,2592 size 128x16
+                    line at y 2592: "     ripgrep"
+                  block <td> at 159,2592 size 168x16
+                    line at y 2592: "                      rg the"
+                  block <td> at 335,2592 size 112x16
+                    line at y 2592: "                                            83499915"
+                  block <td> at 455,2592 size 152x16
+                    line at y 2592: "                                                           6.948s (1.00x)"
+                block <tr> at 15,2624 size 600x16
+                  block <td> at 23,2624 size 128x16
+                    line at y 2624: "     [35]ugrep"
+                  block <td> at 159,2624 size 168x16
+                    line at y 2624: "                      ugrep the"
+                  block <td> at 335,2624 size 112x16
+                    line at y 2624: "                                            83499915"
+                  block <td> at 455,2624 size 152x16
+                    line at y 2624: "                                                           11.721s (1.69x)"
+                block <tr> at 15,2656 size 600x16
+                  block <td> at 23,2656 size 128x16
+                    line at y 2656: "     [36]GNU grep"
+                  block <td> at 159,2656 size 168x16
+                    line at y 2656: "                      LC_ALL=C grep the"
+                  block <td> at 335,2656 size 112x16
+                    line at y 2656: "                                            83499915"
+                  block <td> at 455,2656 size 152x16
+                    line at y 2656: "                                                           15.217s (2.19x)"
+        block <div> at 15,2712 size 610x16
+          block <h3> at 15,2712 size 610x16
+            line at y 2712: "  Why should I use ripgrep?"
+          anonymous block at 15,2744 size 610x0
+            float <a#user-content-why-should-i-use-ripgrep> at -5,2744 size 28x0
+        block <ul> at 15,2728 size 610x596
+          block <li> marker "* " at 47,2728 size 578x48
+            line at y 2728: "    * It can replace many use cases served by other search tools because it"
+            line at y 2744: "      contains most of their features and is generally faster. (See [37]the"
+            line at y 2760: "      FAQ for more details on whether ripgrep can truly replace grep.)"
+          block <li> marker "* " at 47,2780 size 578x80
+            line at y 2780: "    * Like other tools specialized to code search, ripgrep defaults to"
+            line at y 2796: "      [38]recursive search and does [39]automatic filtering. Namely, ripgrep"
+            line at y 2812: "      won't search files ignored by your .gitignore/.ignore/.rgignore files,"
+            line at y 2828: "      it won't search hidden files and it won't search binary files. Automatic"
+            line at y 2844: "      filtering can be disabled with rg -uuu."
+          block <li> marker "* " at 47,2864 size 578x64
+            line at y 2864: "    * ripgrep can [40]search specific types of files. For example, rg -tpy foo"
+            line at y 2880: "      limits your search to Python files and rg -Tjs foo excludes JavaScript"
+            line at y 2896: "      files from your search. ripgrep can be taught about new file types with"
+            line at y 2912: "      custom matching rules."
+          block <li> marker "* " at 47,2932 size 578x64
+            line at y 2932: "    * ripgrep supports many features found in grep, such as showing the"
+            line at y 2948: "      context of search results, searching multiple patterns, highlighting"
+            line at y 2964: "      matches with color and full Unicode support. Unlike GNU grep, ripgrep"
+            line at y 2980: "      stays fast while supporting Unicode (which is always on)."
+          block <li> marker "* " at 47,3000 size 578x112
+            line at y 3000: "    * ripgrep has optional support for switching its regex engine to use"
+            line at y 3016: "      PCRE2. Among other things, this makes it possible to use look-around and"
+            line at y 3032: "      backreferences in your patterns, which are not supported in ripgrep's"
+            line at y 3048: "      default regex engine. PCRE2 support can be enabled with -P/--pcre2 (use"
+            line at y 3064: "      PCRE2 always) or --auto-hybrid-regex (use PCRE2 only if needed). An"
+            line at y 3080: "      alternative syntax is provided via the --engine (default|pcre2|auto)"
+            line at y 3096: "      option."
+          block <li> marker "* " at 47,3116 size 578x32
+            line at y 3116: "    * ripgrep has [41]rudimentary support for replacements, which permit"
+            line at y 3132: "      rewriting output based on what was matched."
+          block <li> marker "* " at 47,3152 size 578x64
+            line at y 3152: "    * ripgrep supports [42]searching files in text encodings other than UTF-8,"
+            line at y 3168: "      such as UTF-16, latin-1, GBK, EUC-JP, Shift_JIS and more. (Some support"
+            line at y 3184: "      for automatically detecting UTF-16 is provided. Other text encodings"
+            line at y 3200: "      must be specifically specified with the -E/--encoding flag.)"
+          block <li> marker "* " at 47,3220 size 578x32
+            line at y 3220: "    * ripgrep supports searching files compressed in a common format (brotli,"
+            line at y 3236: "      bzip2, gzip, lz4, lzma, xz, or zstandard) with the -z/--search-zip flag."
+          block <li> marker "* " at 47,3256 size 578x48
+            line at y 3256: "    * ripgrep supports [43]arbitrary input preprocessing filters which could"
+            line at y 3272: "      be PDF text extraction, less supported decompression, decrypting,"
+            line at y 3288: "      automatic encoding detection and so on."
+          block <li> marker "* " at 47,3308 size 578x16
+            line at y 3308: "    * ripgrep can be configured via a [44]configuration file."
+        block <p> at 15,3340 size 610x32
+          line at y 3340: "  In other words, use ripgrep if you like speed, filtering by default, fewer"
+          line at y 3356: "  bugs and Unicode support."
+        block <div> at 15,3396 size 610x16
+          block <h3> at 15,3396 size 610x16
+            line at y 3396: "  Why shouldn't I use ripgrep?"
+          anonymous block at 15,3428 size 610x0
+            float <a#user-content-why-shouldnt-i-use-ripgrep> at -5,3428 size 28x0
+        block <p> at 15,3412 size 610x80
+          line at y 3412: "  Despite initially not wanting to add every feature under the sun to ripgrep,"
+          line at y 3428: "  over time, ripgrep has grown support for most features found in other file"
+          line at y 3444: "  searching tools. This includes searching for results spanning across"
+          line at y 3460: "  multiple lines, and opt-in support for PCRE2, which provides look-around and"
+          line at y 3476: "  backreference support."
+        block <p> at 15,3508 size 610x32
+          line at y 3508: "  At this point, the primary reasons not to use ripgrep probably consist of"
+          line at y 3524: "  one or more of the following:"
+        block <ul> at 15,3556 size 610x156
+          block <li> marker "* " at 47,3556 size 578x48
+            line at y 3556: "    * You need a portable and ubiquitous tool. While ripgrep works on Windows,"
+            line at y 3572: "      macOS and Linux, it is not ubiquitous and it does not conform to any"
+            line at y 3588: "      standard such as POSIX. The best tool for this job is good old grep."
+          block <li> marker "* " at 47,3608 size 578x32
+            line at y 3608: "    * There still exists some other feature (or bug) not listed in this README"
+            line at y 3624: "      that you rely on that's in another tool that isn't in ripgrep."
+          block <li> marker "* " at 47,3644 size 578x32
+            line at y 3644: "    * There is a performance edge case where ripgrep doesn't do well where"
+            line at y 3660: "      another tool does do well. (Please file a bug report!)"
+          block <li> marker "* " at 47,3680 size 578x32
+            line at y 3680: "    * ripgrep isn't possible to install on your machine or isn't available for"
+            line at y 3696: "      your platform. (Please file a bug report!)"
+        block <div> at 15,3736 size 610x16
+          block <h3> at 15,3736 size 610x16
+            line at y 3736: "  Is it really faster than everything else?"
+          anonymous block at 15,3768 size 610x0
+            float <a#user-content-is-it-really-faster-than-everything-else> at -5,3768 size 28x0
+        block <p> at 15,3752 size 610x32
+          line at y 3752: "  Generally, yes. A large number of benchmarks with detailed analysis for each"
+          line at y 3768: "  is [45]available on my blog."
+        block <p> at 15,3800 size 610x16
+          line at y 3800: "  Summarizing, ripgrep is fast because:"
+        block <ul> at 15,3832 size 610x272
+          block <li> marker "* " at 47,3832 size 578x64
+            line at y 3832: "    * It is built on top of [46]Rust's regex engine. Rust's regex engine uses"
+            line at y 3848: "      finite automata, SIMD and aggressive literal optimizations to make"
+            line at y 3864: "      searching very fast. (PCRE2 support can be opted into with the"
+            line at y 3880: "      -P/--pcre2 flag.)"
+          block <li> marker "* " at 47,3900 size 578x48
+            line at y 3900: "    * Rust's regex library maintains performance with full Unicode support by"
+            line at y 3916: "      building UTF-8 decoding directly into its deterministic finite automaton"
+            line at y 3932: "      engine."
+          block <li> marker "* " at 47,3952 size 578x64
+            line at y 3952: "    * It supports searching with either memory maps or by searching"
+            line at y 3968: "      incrementally with an intermediate buffer. The former is better for"
+            line at y 3984: "      single files and the latter is better for large directories. ripgrep"
+            line at y 4000: "      chooses the best searching strategy for you automatically."
+          block <li> marker "* " at 47,4020 size 578x48
+            line at y 4020: "    * Applies your ignore patterns in .gitignore files using a [47]RegexSet."
+            line at y 4036: "      That means a single file path can be matched against multiple glob"
+            line at y 4052: "      patterns simultaneously."
+          block <li> marker "* " at 47,4072 size 578x32
+            line at y 4072: "    * It uses a lock-free parallel recursive directory iterator, courtesy of"
+            line at y 4088: "      [48]crossbeam and [49]ignore."
+        block <div> at 15,4128 size 610x16
+          block <h3> at 15,4128 size 610x16
+            line at y 4128: "  Feature comparison"
+          anonymous block at 15,4160 size 610x0
+            float <a#user-content-feature-comparison> at -5,4160 size 28x0
+        block <p> at 15,4144 size 610x48
+          line at y 4144: "  Andy Lester, author of [50]ack, has published an excellent table comparing"
+          line at y 4160: "  the features of ack, ag, git-grep, GNU grep and ripgrep:"
+          line at y 4176: "  [51]https://beyondgrep.com/feature-comparison/"
+        block <p> at 15,4208 size 610x64
+          line at y 4208: "  Note that ripgrep has grown a few significant new features recently that are"
+          line at y 4224: "  not yet present in Andy's table. This includes, but is not limited to,"
+          line at y 4240: "  configuration files, passthru, support for searching compressed files,"
+          line at y 4256: "  multiline search and opt-in fancy regex support via PCRE2."
+        block <div> at 15,4296 size 610x16
+          block <h3> at 15,4296 size 610x16
+            line at y 4296: "  Playground"
+          anonymous block at 15,4328 size 610x0
+            float <a#user-content-playground> at -5,4328 size 28x0
+        block <p> at 15,4312 size 610x32
+          line at y 4312: "  If you'd like to try ripgrep before installing, there's an unofficial"
+          line at y 4328: "  [52]playground and an [53]interactive tutorial."
+        block <p> at 15,4360 size 610x32
+          line at y 4360: "  If you have any questions about these, please open an issue in the"
+          line at y 4376: "  [54]tutorial repo."
+        block <div> at 15,4416 size 610x16
+          block <h3> at 15,4416 size 610x16
+            line at y 4416: "  Installation"
+          anonymous block at 15,4448 size 610x0
+            float <a#user-content-installation> at -5,4448 size 28x0
+        block <p> at 15,4432 size 610x16
+          line at y 4432: "  The binary name for ripgrep is rg."
+        block <p> at 15,4464 size 610x64
+          line at y 4464: "  [55]Archives of precompiled binaries for ripgrep are available for Windows,"
+          line at y 4480: "  macOS and Linux. Linux and Windows binaries are static executables. Users of"
+          line at y 4496: "  platforms not explicitly mentioned below are advised to download one of"
+          line at y 4512: "  these archives."
+        block <p> at 15,4544 size 610x32
+          line at y 4544: "  If you're a macOS Homebrew or a Linuxbrew user, then you can install ripgrep"
+          line at y 4560: "  from homebrew-core:"
+        block <div> at 15,4592 size 610x48
+          block <pre> at 15,4592 size 610x48
+            line at y 4608: "    brew install ripgrep"
+        block <p> at 15,4656 size 610x32
+          line at y 4656: "  If you're a MacPorts user, then you can install ripgrep from the"
+          line at y 4672: "  [56]official ports:"
+        block <div> at 15,4704 size 610x48
+          block <pre> at 15,4704 size 610x48
+            line at y 4720: "    sudo port install ripgrep"
+        block <p> at 15,4768 size 610x32
+          line at y 4768: "  If you're a Windows Chocolatey user, then you can install ripgrep from the"
+          line at y 4784: "  [57]official repo:"
+        block <div> at 15,4816 size 610x48
+          block <pre> at 15,4816 size 610x48
+            line at y 4832: "    choco install ripgrep"
+        block <p> at 15,4880 size 610x32
+          line at y 4880: "  If you're a Windows Scoop user, then you can install ripgrep from the"
+          line at y 4896: "  [58]official bucket:"
+        block <div> at 15,4928 size 610x48
+          block <pre> at 15,4928 size 610x48
+            line at y 4944: "    scoop install ripgrep"
+        block <p> at 15,4992 size 610x32
+          line at y 4992: "  If you're a Windows Winget user, then you can install ripgrep from the"
+          line at y 5008: "  [59]winget-pkgs repository:"
+        block <div> at 15,5040 size 610x48
+          block <pre> at 15,5040 size 610x48
+            line at y 5056: "    winget install BurntSushi.ripgrep.MSVC"
+        block <p> at 15,5104 size 610x32
+          line at y 5104: "  If you're an Arch Linux user, then you can install ripgrep from the official"
+          line at y 5120: "  repos:"
+        block <div> at 15,5152 size 610x48
+          block <pre> at 15,5152 size 610x48
+            line at y 5168: "    sudo pacman -S ripgrep"
+        block <p> at 15,5216 size 610x16
+          line at y 5216: "  If you're a Gentoo user, you can install ripgrep from the [60]official repo:"
+        block <div> at 15,5248 size 610x48
+          block <pre> at 15,5248 size 610x48
+            line at y 5264: "    sudo emerge sys-apps/ripgrep"
+        block <p> at 15,5312 size 610x16
+          line at y 5312: "  If you're a Fedora user, you can install ripgrep from official repositories."
+        block <div> at 15,5344 size 610x48
+          block <pre> at 15,5344 size 610x48
+            line at y 5360: "    sudo dnf install ripgrep"
+        block <p> at 15,5408 size 610x32
+          line at y 5408: "  If you're an openSUSE user, ripgrep is included in openSUSE Tumbleweed and"
+          line at y 5424: "  openSUSE Leap since 15.1."
+        block <div> at 15,5456 size 610x48
+          block <pre> at 15,5456 size 610x48
+            line at y 5472: "    sudo zypper install ripgrep"
+        block <p> at 15,5520 size 610x32
+          line at y 5520: "  If you're a CentOS Stream 10 user, you can install ripgrep from the [61]EPEL"
+          line at y 5536: "  repository:"
+        block <div> at 15,5568 size 610x80
+          block <pre> at 15,5568 size 610x80
+            line at y 5584: "    sudo dnf config-manager --set-enabled crb"
+            line at y 5600: "    sudo dnf install https://dl.fedoraproject.org/pub/epel/epel-release-latest-10.noarch.rpm"
+            line at y 5616: "    sudo dnf install ripgrep"
+        block <p> at 15,5664 size 610x32
+          line at y 5664: "  If you're a Red Hat 10 user, you can install ripgrep from the [62]EPEL"
+          line at y 5680: "  repository:"
+        block <div> at 15,5712 size 610x80
+          block <pre> at 15,5712 size 610x80
+            line at y 5728: "    sudo subscription-manager repos --enable codeready-builder-for-rhel-10-$(arch)-rpms"
+            line at y 5744: "    sudo dnf install https://dl.fedoraproject.org/pub/epel/epel-release-latest-10.noarch.rpm"
+            line at y 5760: "    sudo dnf install ripgrep"
+        block <p> at 15,5808 size 610x32
+          line at y 5808: "  If you're a Rocky Linux 10 user, you can install ripgrep from the [63]EPEL"
+          line at y 5824: "  repository:"
+        block <div> at 15,5856 size 610x64
+          block <pre> at 15,5856 size 610x64
+            line at y 5872: "    sudo dnf install https://dl.fedoraproject.org/pub/epel/epel-release-latest-10.noarch.rpm"
+            line at y 5888: "    sudo dnf install ripgrep"
+        block <p> at 15,5936 size 610x16
+          line at y 5936: "  If you're a Nix user, you can install ripgrep from [64]nixpkgs:"
+        block <div> at 15,5968 size 610x48
+          block <pre> at 15,5968 size 610x48
+            line at y 5984: "    nix-env --install ripgrep"
+        block <p> at 15,6032 size 610x16
+          line at y 6032: "  If you're a Flox user, you can install ripgrep as follows:"
+        block <div> at 15,6064 size 610x48
+          block <pre> at 15,6064 size 610x48
+            line at y 6080: "    flox install ripgrep"
+        block <p> at 15,6128 size 610x32
+          line at y 6128: "  If you're a Guix user, you can install ripgrep from the official package"
+          line at y 6144: "  collection:"
+        block <div> at 15,6176 size 610x48
+          block <pre> at 15,6176 size 610x48
+            line at y 6192: "    guix install ripgrep"
+        block <p> at 15,6240 size 610x48
+          line at y 6240: "  If you're a Debian user (or a user of a Debian derivative like Ubuntu), then"
+          line at y 6256: "  ripgrep can be installed using a binary .deb file provided in each"
+          line at y 6272: "  [65]ripgrep release."
+        block <div> at 15,6304 size 610x64
+          block <pre> at 15,6304 size 610x64
+            line at y 6320: "    curl -LO https://github.com/BurntSushi/ripgrep/releases/download/14.1.1/ripgrep_14.1.1-1_amd64.deb"
+            line at y 6336: "    sudo dpkg -i ripgrep_14.1.1-1_amd64.deb"
+        block <p> at 15,6384 size 610x48
+          line at y 6384: "  If you run Debian stable, ripgrep is [66]officially maintained by Debian,"
+          line at y 6400: "  although its version may be older than the deb package available in the"
+          line at y 6416: "  previous step."
+        block <div> at 15,6448 size 610x48
+          block <pre> at 15,6448 size 610x48
+            line at y 6464: "    sudo apt-get install ripgrep"
+        block <p> at 15,6512 size 610x32
+          line at y 6512: "  If you're an Ubuntu Cosmic (18.10) (or newer) user, ripgrep is [67]available"
+          line at y 6528: "  using the same packaging as Debian:"
+        block <div> at 15,6560 size 610x48
+          block <pre> at 15,6560 size 610x48
+            line at y 6576: "    sudo apt-get install ripgrep"
+        block <p> at 15,6624 size 610x64
+          line at y 6624: "  (N.B. Various snaps for ripgrep on Ubuntu are also available, but none of"
+          line at y 6640: "  them seem to work right and generate a number of very strange bug reports"
+          line at y 6656: "  that I don't know how to fix and don't have the time to fix. Therefore, it"
+          line at y 6672: "  is no longer a recommended installation option.)"
+        block <p> at 15,6704 size 610x16
+          line at y 6704: "  If you're an ALT user, you can install ripgrep from the [68]official repo:"
+        block <div> at 15,6736 size 610x48
+          block <pre> at 15,6736 size 610x48
+            line at y 6752: "    sudo apt-get install ripgrep"
+        block <p> at 15,6800 size 610x32
+          line at y 6800: "  If you're a FreeBSD user, then you can install ripgrep from the [69]official"
+          line at y 6816: "  ports:"
+        block <div> at 15,6848 size 610x48
+          block <pre> at 15,6848 size 610x48
+            line at y 6864: "    sudo pkg install ripgrep"
+        block <p> at 15,6912 size 610x32
+          line at y 6912: "  If you're an OpenBSD user, then you can install ripgrep from the"
+          line at y 6928: "  [70]official ports:"
+        block <div> at 15,6960 size 610x48
+          block <pre> at 15,6960 size 610x48
+            line at y 6976: "    doas pkg_add ripgrep"
+        block <p> at 15,7024 size 610x16
+          line at y 7024: "  If you're a NetBSD user, then you can install ripgrep from [71]pkgsrc:"
+        block <div> at 15,7056 size 610x48
+          block <pre> at 15,7056 size 610x48
+            line at y 7072: "    sudo pkgin install ripgrep"
+        block <p> at 15,7120 size 610x32
+          line at y 7120: "  If you're a Haiku x86_64 user, then you can install ripgrep from the"
+          line at y 7136: "  [72]official ports:"
+        block <div> at 15,7168 size 610x48
+          block <pre> at 15,7168 size 610x48
+            line at y 7184: "    sudo pkgman install ripgrep"
+        block <p> at 15,7232 size 610x32
+          line at y 7232: "  If you're a Haiku x86_gcc2 user, then you can install ripgrep from the same"
+          line at y 7248: "  port as Haiku x86_64 using the x86 secondary architecture build:"
+        block <div> at 15,7280 size 610x48
+          block <pre> at 15,7280 size 610x48
+            line at y 7296: "    sudo pkgman install ripgrep_x86"
+        block <p> at 15,7344 size 610x32
+          line at y 7344: "  If you're a Void Linux user, then you can install ripgrep from the"
+          line at y 7360: "  [73]official repository:"
+        block <div> at 15,7392 size 610x48
+          block <pre> at 15,7392 size 610x48
+            line at y 7408: "    sudo xbps-install -Syv ripgrep"
+        block <p> at 15,7456 size 610x16
+          line at y 7456: "  If you're a Rust programmer, ripgrep can be installed with cargo."
+        block <ul> at 15,7488 size 610x84
+          block <li> marker "* " at 47,7488 size 578x32
+            line at y 7488: "    * Note that the minimum supported version of Rust for ripgrep is 1.96.0,"
+            line at y 7504: "      although ripgrep may work with older versions."
+          block <li> marker "* " at 47,7524 size 578x48
+            line at y 7524: "    * Note that the binary may be bigger than expected because it contains"
+            line at y 7540: "      debug symbols. This is intentional. To remove debug symbols and"
+            line at y 7556: "      therefore reduce the file size, run strip on the binary."
+        block <div> at 15,7588 size 610x48
+          block <pre> at 15,7588 size 610x48
+            line at y 7604: "    cargo install ripgrep"
+        block <p> at 15,7652 size 610x32
+          line at y 7652: "  Alternatively, one can use [74]cargo binstall to install a ripgrep binary"
+          line at y 7668: "  directly from GitHub:"
+        block <div> at 15,7700 size 610x48
+          block <pre> at 15,7700 size 610x48
+            line at y 7716: "    cargo binstall ripgrep"
+        block <div> at 15,7772 size 610x16
+          block <h3> at 15,7772 size 610x16
+            line at y 7772: "  Building"
+          anonymous block at 15,7804 size 610x0
+            float <a#user-content-building> at -5,7804 size 28x0
+        block <p> at 15,7788 size 610x48
+          line at y 7788: "  ripgrep is written in Rust, so you'll need to grab a [75]Rust installation"
+          line at y 7804: "  in order to compile it. ripgrep compiles with Rust 1.96.0 (stable) or newer."
+          line at y 7820: "  In general, ripgrep tracks the latest stable release of the Rust compiler."
+        block <p> at 15,7852 size 610x16
+          line at y 7852: "  To build ripgrep:"
+        block <div> at 15,7884 size 610x112
+          block <pre> at 15,7884 size 610x112
+            line at y 7900: "    git clone https://github.com/BurntSushi/ripgrep"
+            line at y 7916: "    cd ripgrep"
+            line at y 7932: "    cargo build --release"
+            line at y 7948: "    ./target/release/rg --version"
+            line at y 7964: "    0.1.3"
+        block <p> at 15,8012 size 610x96
+          line at y 8012: "  NOTE: In the past, ripgrep supported a simd-accel Cargo feature when using a"
+          line at y 8028: "  Rust nightly compiler. This only benefited UTF-16 transcoding. Since it"
+          line at y 8044: "  required unstable features, this build mode was prone to breakage. Because"
+          line at y 8060: "  of that, support for it has been removed. If you want SIMD optimizations for"
+          line at y 8076: "  UTF-16 transcoding, then you'll have to petition the [76]encoding_rs project"
+          line at y 8092: "  to use stable APIs."
+        block <p> at 15,8124 size 610x32
+          line at y 8124: "  Finally, optional PCRE2 support can be built with ripgrep by enabling the"
+          line at y 8140: "  pcre2 feature:"
+        block <div> at 15,8172 size 610x48
+          block <pre> at 15,8172 size 610x48
+            line at y 8188: "    cargo build --release --features 'pcre2'"
+        block <p> at 15,8236 size 610x112
+          line at y 8236: "  Enabling the PCRE2 feature works with a stable Rust compiler and will"
+          line at y 8252: "  attempt to automatically find and link with your system's PCRE2 library via"
+          line at y 8268: "  pkg-config. If one doesn't exist, then ripgrep will build PCRE2 from source"
+          line at y 8284: "  using your system's C compiler and then statically link it into the final"
+          line at y 8300: "  executable. Static linking can be forced even when there is an available"
+          line at y 8316: "  PCRE2 system library by either building ripgrep with the MUSL target or by"
+          line at y 8332: "  setting PCRE2_SYS_STATIC=1."
+        block <p> at 15,8364 size 610x64
+          line at y 8364: "  ripgrep can be built with the MUSL target on Linux by first installing the"
+          line at y 8380: "  MUSL library on your system (consult your friendly neighborhood package"
+          line at y 8396: "  manager). Then you just need to add MUSL support to your Rust toolchain and"
+          line at y 8412: "  rebuild ripgrep, which yields a fully static executable:"
+        block <div> at 15,8444 size 610x64
+          block <pre> at 15,8444 size 610x64
+            line at y 8460: "    rustup target add x86_64-unknown-linux-musl"
+            line at y 8476: "    cargo build --release --target x86_64-unknown-linux-musl"
+        block <p> at 15,8524 size 610x64
+          line at y 8524: "  Applying the --features flag from above works as expected. If you want to"
+          line at y 8540: "  build a static executable with MUSL and with PCRE2, then you will need to"
+          line at y 8556: "  have musl-gcc installed, which might be in a separate package from the"
+          line at y 8572: "  actual MUSL library, depending on your Linux distribution."
+        block <div> at 15,8612 size 610x16
+          block <h3> at 15,8612 size 610x16
+            line at y 8612: "  Running tests"
+          anonymous block at 15,8644 size 610x0
+            float <a#user-content-running-tests> at -5,8644 size 28x0
+        block <p> at 15,8628 size 610x32
+          line at y 8628: "  ripgrep is relatively well-tested, including both unit tests and integration"
+          line at y 8644: "  tests. To run the full test suite, use:"
+        block <div> at 15,8676 size 610x48
+          block <pre> at 15,8676 size 610x48
+            line at y 8692: "    cargo test --all"
+        block <p> at 15,8740 size 610x16
+          line at y 8740: "  from the repository root."
+        block <div> at 15,8780 size 610x16
+          block <h3> at 15,8780 size 610x16
+            line at y 8780: "  Related tools"
+          anonymous block at 15,8812 size 610x0
+            float <a#user-content-related-tools> at -5,8812 size 28x0
+        block <ul> at 15,8796 size 610x64
+          block <li> marker "* " at 47,8796 size 578x64
+            line at y 8796: "    * [77]delta is a syntax highlighting pager that supports the rg --json"
+            line at y 8812: "      output format. So all you need to do to make it work is rg --json"
+            line at y 8828: "      pattern | delta. See [78]delta's manual section on grep for more"
+            line at y 8844: "      details."
+        block <div> at 15,8884 size 610x16
+          block <h3> at 15,8884 size 610x16
+            line at y 8884: "  Vulnerability reporting"
+          anonymous block at 15,8916 size 610x0
+            float <a#user-content-vulnerability-reporting> at -5,8916 size 28x0
+        block <p> at 15,8900 size 610x48
+          line at y 8900: "  For reporting a security vulnerability, please [79]contact Andrew Gallant."
+          line at y 8916: "  The contact page has my email address and PGP public key if you wish to send"
+          line at y 8932: "  an encrypted message."
+        block <div> at 15,8972 size 610x16
+          block <h3> at 15,8972 size 610x16
+            line at y 8972: "  Translations"
+          anonymous block at 15,9004 size 610x0
+            float <a#user-content-translations> at -5,9004 size 28x0
+        block <p> at 15,8988 size 610x32
+          line at y 8988: "  The following is a list of known translations of ripgrep's documentation."
+          line at y 9004: "  These are unofficially maintained and may not be up to date."
+        block <ul> at 15,9036 size 610x36
+          block <li> marker "* " at 47,9036 size 578x16
+            line at y 9036: "    * [80]Chinese"
+          block <li> marker "* " at 47,9056 size 578x16
+            line at y 9056: "    * [81]Spanish"
