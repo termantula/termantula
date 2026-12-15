@@ -254,6 +254,16 @@ fn empty_blocks_let_margins_through() {
 }
 
 #[test]
+fn margins_pass_through_an_empty_last_child() {
+    // GitHub's headings: `<div><h2>…</h2><a class=anchor>`, the link
+    // floated, in an empty box after the heading. The heading's margin
+    // still comes before the paragraph after the div.
+    let html = "<div><h2 style='margin: 0 0 32px'>Title</h2>\
+                <a href=#t style='float: left'></a></div><p id=next style='margin: 0'>Text</p>";
+    assert_eq!(rect(html, "next").1, 16.0 + 32.0);
+}
+
+#[test]
 fn text_wraps_at_the_content_width() {
     assert_eq!(
         lines("<div style='width: 120px'>one two three four</div>"),

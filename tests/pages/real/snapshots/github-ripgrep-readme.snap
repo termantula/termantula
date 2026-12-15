@@ -4,6 +4,7 @@ expression: text
 input_file: tests/pages/real/github-ripgrep-readme.html
 ---
   ripgrep (rg)
+
   ripgrep is a line-oriented search tool that recursively searches the current
   directory for a regex pattern. By default, ripgrep will respect gitignore
   rules and automatically skip hidden files/directories and binary files. (To
@@ -18,10 +19,12 @@ input_file: tests/pages/real/github-ripgrep-readme.html
 
 
   CHANGELOG
+
   Please see the [6]CHANGELOG for a release history.
 
 
   Documentation quick links
+
     * [7]Installation
     * [8]User Guide
     * [9]Frequently Asked Questions
@@ -33,10 +36,12 @@ input_file: tests/pages/real/github-ripgrep-readme.html
 
 
   Screenshot of search results
+
   [15]A screenshot of a sample search with ripgrep
 
 
   Quick examples comparing tools
+
   This example searches the entire [16]Linux kernel source tree (after running
   make defconfig && make -j8) for [A-Z]+_SUSPEND, where all matches must be
   words. Timings were collected on a system with an Intel i9-12900K 5.2 GHz.
@@ -173,6 +178,7 @@ input_file: tests/pages/real/github-ripgrep-readme.html
 
 
   Why should I use ripgrep?
+
     * It can replace many use cases served by other search tools because it
       contains most of their features and is generally faster. (See [37]the
       FAQ for more details on whether ripgrep can truly replace grep.)
@@ -214,6 +220,7 @@ input_file: tests/pages/real/github-ripgrep-readme.html
 
 
   Why shouldn't I use ripgrep?
+
   Despite initially not wanting to add every feature under the sun to ripgrep,
   over time, ripgrep has grown support for most features found in other file
   searching tools. This includes searching for results spanning across
@@ -235,6 +242,7 @@ input_file: tests/pages/real/github-ripgrep-readme.html
 
 
   Is it really faster than everything else?
+
   Generally, yes. A large number of benchmarks with detailed analysis for each
   is [45]available on my blog.
 
@@ -259,6 +267,7 @@ input_file: tests/pages/real/github-ripgrep-readme.html
 
 
   Feature comparison
+
   Andy Lester, author of [50]ack, has published an excellent table comparing
   the features of ack, ag, git-grep, GNU grep and ripgrep:
   [51]https://beyondgrep.com/feature-comparison/
@@ -270,6 +279,7 @@ input_file: tests/pages/real/github-ripgrep-readme.html
 
 
   Playground
+
   If you'd like to try ripgrep before installing, there's an unofficial
   [52]playground and an [53]interactive tutorial.
 
@@ -278,6 +288,7 @@ input_file: tests/pages/real/github-ripgrep-readme.html
 
 
   Installation
+
   The binary name for ripgrep is rg.
 
   [55]Archives of precompiled binaries for ripgrep are available for Windows,
@@ -488,6 +499,7 @@ input_file: tests/pages/real/github-ripgrep-readme.html
 
 
   Building
+
   ripgrep is written in Rust, so you'll need to grab a [75]Rust installation
   in order to compile it. ripgrep compiles with Rust 1.96.0 (stable) or newer.
   In general, ripgrep tracks the latest stable release of the Rust compiler.
@@ -541,6 +553,7 @@ input_file: tests/pages/real/github-ripgrep-readme.html
 
 
   Running tests
+
   ripgrep is relatively well-tested, including both unit tests and integration
   tests. To run the full test suite, use:
 
@@ -552,6 +565,7 @@ input_file: tests/pages/real/github-ripgrep-readme.html
 
 
   Related tools
+
     * [77]delta is a syntax highlighting pager that supports the rg --json
       output format. So all you need to do to make it work is rg --json
       pattern | delta. See [78]delta's manual section on grep for more
@@ -559,12 +573,14 @@ input_file: tests/pages/real/github-ripgrep-readme.html
 
 
   Vulnerability reporting
+
   For reporting a security vulnerability, please [79]contact Andrew Gallant.
   The contact page has my email address and PGP public key if you wish to send
   an encrypted message.
 
 
   Translations
+
   The following is a list of known translations of ripgrep's documentation.
   These are unofficially maintained and may not be up to date.
 

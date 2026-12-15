@@ -3,8 +3,8 @@ source: tests/pages.rs
 expression: layout
 input_file: tests/pages/real/mdn-details.html
 ---
-block <html> at 0,0 size 640x6240
-  block <body> at 0,0 size 640x6240
+block <html> at 0,0 size 640x6256
+  block <body> at 0,0 size 640x6256
     block <header> at 0,0 size 640x32
       block <nav> at 0,0 size 640x16
         block <div> at 0,0 size 22.40x16
@@ -34,8 +34,8 @@ block <html> at 0,0 size 640x6240
                 line at y 16: "                                                                English (US)"
               anonymous block at 608,16 size 8x16
                 line at y 16: "                                                                            ]"
-    block <div> at 0,32 size 640x5600
-      block <div> at 0,32 size 640x5600
+    block <div> at 0,32 size 640x5616
+      block <div> at 0,32 size 640x5616
         block <div> at 0,32 size 640x272
           anonymous block at 0,32 size 640x0
           block <h1> at 0,48 size 640x16
@@ -99,453 +99,453 @@ block <html> at 0,0 size 640x6240
               block <li> at 0,480 size 200x16
                 line at y 480: "[15]See also"
           block <mdn-placement-sidebar> at 640,320 size 0x0
-        block <div> at 0,512 size 640x5120
+        block <div> at 0,512 size 640x5136
           block <section> at 0,512 size 640x16
             block <h2#try_it> at 0,512 size 640x16
               line at y 512: "[16]Try it"
             block <interactive-example> at 0,560 size 640x0
             block <div> at 0,560 size 640x0
             block <div> at 0,560 size 640x0
-          block <section> at 0,544 size 640x448
-            block <h2#attributes> at 0,544 size 640x16
-              line at y 544: "[17]Attributes"
-            block <p> at 0,576 size 640x16
-              line at y 576: "This element includes the [18]global attributes."
-            block <dl> at 0,608 size 640x384
-              block <dt#open> at 0,608 size 640x16
-                line at y 608: "[19]open"
-              block <dd> at 16,640 size 624x112
-                block <p> at 16,640 size 624x64
-                  line at y 640: "  This Boolean attribute indicates whether the details — that is, the contents"
-                  line at y 656: "  of the <details> element — are currently visible. The details are shown when"
-                  line at y 672: "  this attribute exists, or hidden when this attribute is absent. By default"
-                  line at y 688: "  this attribute is absent which means the details are not visible."
-                block <div> at 16,720 size 624x32
-                  block <p> at 16,720 size 624x32
-                    line at y 720: "  Note: You have to remove this attribute entirely to make the details hidden."
-                    line at y 736: "  open=\"false\" makes the details visible because this attribute is Boolean."
-              block <dt#name> at 0,768 size 640x16
-                line at y 768: "[20]name"
-              block <dd> at 16,800 size 624x192
-                block <p> at 16,800 size 624x48
-                  line at y 800: "  This attribute enables multiple <details> elements to be connected, with only"
-                  line at y 816: "  one open at a time. This allows developers to easily create UI features such"
-                  line at y 832: "  as accordions without scripting."
-                block <p> at 16,864 size 624x80
-                  line at y 864: "  The name attribute specifies a group name — give multiple <details> elements"
-                  line at y 880: "  the same name value to group them. Only one of the grouped <details> elements"
-                  line at y 896: "  can be open at a time — opening one will cause another to close. If multiple"
-                  line at y 912: "  grouped <details> elements are given the open attribute, only the first one in"
-                  line at y 928: "  the source order will be rendered open."
-                block <div> at 16,960 size 624x32
-                  block <p> at 16,960 size 624x32
-                    line at y 960: "  Note: <details> elements don't have to be adjacent to one another in the"
-                    line at y 976: "  source to be part of the same group."
-          block <section> at 0,1008 size 640x208
-            block <h2#usage_notes> at 0,1008 size 640x16
-              line at y 1008: "[21]Usage notes"
-            block <p> at 0,1040 size 640x48
-              line at y 1040: "A <details> widget can be in one of two states. The default closed state"
-              line at y 1056: "displays only the triangle and the label inside <summary> (or a [22]user"
-              line at y 1072: "agent-defined default string if no <summary>)."
-            block <p> at 0,1104 size 640x64
-              line at y 1104: "When the user clicks on the widget or focuses it then presses the space bar, it"
-              line at y 1120: "\"twists\" open, revealing its contents. The common use of a triangle which"
-              line at y 1136: "rotates or twists around to represent opening or closing the widget is why these"
-              line at y 1152: "are sometimes called \"twisty\"."
-            block <p> at 0,1184 size 640x32
-              line at y 1184: "You can programmatically open and close the widget by setting/removing its"
-              line at y 1200: "[23]open attribute."
-          block <section> at 0,1232 size 640x224
-            block <h3#styling_the_details_element> at 0,1232 size 640x16
-              line at y 1232: "[24]Styling the <details> element"
-            block <p> at 0,1264 size 640x48
-              line at y 1264: "The <details> element can be thought of as a container of two elements: the"
-              line at y 1280: "<summary> element, which is visible both when expanded and collapsed; and the"
-              line at y 1296: "[25]::details-content pseudo-element, whose contents are hidden when collapsed."
-            block <p> at 0,1328 size 640x64
-              line at y 1328: "The <summary> element is automatically given a [26]display value of list-item."
-              line at y 1344: "You can style the marker just like a list marker, using [27]list-style-type,"
-              line at y 1360: "[28]list-style-position, [29]::marker, etc. See also [30]Changing the summary's"
-              line at y 1376: "icon."
-            block <p> at 0,1408 size 640x48
-              line at y 1408: "The [31]::details-content pseudo-element enables you to animate the transition"
-              line at y 1424: "between open and closed. See the [32]::details-content reference page for an"
-              line at y 1440: "example."
-          block <section> at 0,1472 size 640x368
-            block <h3#events> at 0,1472 size 640x16
-              line at y 1472: "[33]Events"
-            block <p> at 0,1504 size 640x96
-              line at y 1504: "In addition to the usual events supported by HTML elements, the <details>"
-              line at y 1520: "element supports the [34]toggle event, which is dispatched to the <details>"
-              line at y 1536: "element whenever its state changes between open and closed. It is sent after the"
-              line at y 1552: "state is changed, although if the state changes multiple times before the"
-              line at y 1568: "browser can dispatch the event, the events are coalesced so that only one is"
-              line at y 1584: "sent."
-            block <p> at 0,1616 size 640x32
-              line at y 1616: "You can use an event listener for the toggle event to detect when the widget"
-              line at y 1632: "changes state:"
-            block <div> at 0,1664 size 640x176
-              block <div> at 0,1664 size 640x32
-                block <span> at 16,1664 size 16x16
-                  line at y 1664: "  js"
-              block <pre> at 0,1696 size 640x144
-                block <code> at 0,1696 size 640x144
-                  line at y 1712: "  details.addEventListener(\"toggle\", (event) => {"
-                  line at y 1728: "    if (details.open) {"
-                  line at y 1744: "      /* the element was toggled open */"
-                  line at y 1760: "    } else {"
-                  line at y 1776: "      /* the element was toggled closed */"
-                  line at y 1792: "    }"
-                  line at y 1808: "  });"
-          block <section> at 0,1856 size 640x16
-            block <h2#examples> at 0,1856 size 640x16
-              line at y 1856: "[35]Examples"
-          block <section> at 0,1888 size 640x352
-            block <h3#a_basic_disclosure_example> at 0,1888 size 640x16
-              line at y 1888: "[36]A basic disclosure example"
-            block <p> at 0,1920 size 640x16
-              line at y 1920: "This example shows a basic <details> element with a <summary>."
-            block <div> at 0,1952 size 640x224
-              block <div> at 0,1952 size 640x32
-                block <span> at 16,1952 size 32x16
-                  line at y 1952: "  html"
-              block <pre> at 0,1984 size 640x192
-                block <code> at 0,1984 size 640x192
-                  line at y 2000: "  <details>"
-                  line at y 2016: "    <summary>System Requirements</summary>"
-                  line at y 2032: "    <p>"
-                  line at y 2048: "      Requires a computer running an operating system. The computer must have"
-                  line at y 2064: "  some"
-                  line at y 2080: "      memory and ideally some kind of long-term storage. An input device as"
-                  line at y 2096: "  well"
-                  line at y 2112: "      as some form of output device is recommended."
-                  line at y 2128: "    </p>"
-                  line at y 2144: "  </details>"
-            block <h4#result> at 0,2192 size 640x16
-              line at y 2192: "Result"
-            block <div> at 0,2224 size 640x16
-              block <div> at 0,2224 size 640x16
-          block <section> at 0,2256 size 640x352
-            block <h3#creating_an_open_disclosure_box> at 0,2256 size 640x16
-              line at y 2256: "[37]Creating an open disclosure box"
-            block <p> at 0,2288 size 640x16
-              line at y 2288: "To start the <details> box in its open state, add the Boolean open attribute:"
-            block <div> at 0,2320 size 640x224
-              block <div> at 0,2320 size 640x32
-                block <span> at 16,2320 size 32x16
-                  line at y 2320: "  html"
-              block <pre> at 0,2352 size 640x192
-                block <code> at 0,2352 size 640x192
-                  line at y 2368: "  <details open>"
-                  line at y 2384: "    <summary>System Requirements</summary>"
-                  line at y 2400: "    <p>"
-                  line at y 2416: "      Requires a computer running an operating system. The computer must have"
-                  line at y 2432: "  some"
-                  line at y 2448: "      memory and ideally some kind of long-term storage. An input device as"
-                  line at y 2464: "  well"
-                  line at y 2480: "      as some form of output device is recommended."
-                  line at y 2496: "    </p>"
-                  line at y 2512: "  </details>"
-            block <h4#result_2> at 0,2560 size 640x16
-              line at y 2560: "Result"
-            block <div> at 0,2592 size 640x16
-              block <div> at 0,2592 size 640x16
-          block <section> at 0,2624 size 640x672
-            block <h3#multiple_named_disclosure_boxes> at 0,2624 size 640x16
-              line at y 2624: "[38]Multiple named disclosure boxes"
-            block <p> at 0,2656 size 640x32
-              line at y 2656: "We include several <details> boxes, all with the same name so only one can be"
-              line at y 2672: "open at a time:"
-            block <div> at 0,2704 size 640x480
-              block <div> at 0,2704 size 640x32
-                block <span> at 16,2704 size 32x16
-                  line at y 2704: "  html"
-              block <pre> at 0,2736 size 640x448
-                block <code> at 0,2736 size 640x448
-                  line at y 2752: "  <details name=\"requirements\">"
-                  line at y 2768: "    <summary>Graduation Requirements</summary>"
-                  line at y 2784: "    <p>"
-                  line at y 2800: "      Requires 40 credits, including a passing grade in health, geography,"
-                  line at y 2816: "      history, economics, and wood shop."
-                  line at y 2832: "    </p>"
-                  line at y 2848: "  </details>"
-                  line at y 2864: "  <details name=\"requirements\">"
-                  line at y 2880: "    <summary>System Requirements</summary>"
-                  line at y 2896: "    <p>"
-                  line at y 2912: "      Requires a computer running an operating system. The computer must have"
-                  line at y 2928: "  some"
-                  line at y 2944: "      memory and ideally some kind of long-term storage. An input device as"
-                  line at y 2960: "  well"
-                  line at y 2976: "      as some form of output device is recommended."
-                  line at y 2992: "    </p>"
-                  line at y 3008: "  </details>"
-                  line at y 3024: "  <details name=\"requirements\">"
-                  line at y 3040: "    <summary>Job Requirements</summary>"
-                  line at y 3056: "    <p>"
-                  line at y 3072: "      Requires knowledge of HTML, CSS, JavaScript, accessibility, web"
-                  line at y 3088: "  performance,"
-                  line at y 3104: "      privacy, security, and internationalization, as well as a dislike of"
-                  line at y 3120: "      broccoli."
-                  line at y 3136: "    </p>"
-                  line at y 3152: "  </details>"
-            block <h4#result_3> at 0,3200 size 640x16
-              line at y 3200: "Result"
-            block <div> at 0,3232 size 640x16
-              block <div> at 0,3232 size 640x16
-            block <p> at 0,3264 size 640x32
-              line at y 3264: "Try opening all the disclosure widgets. When you open one, all the others"
-              line at y 3280: "automatically close."
-          block <section> at 0,3312 size 640x1104
-            block <h3#customizing_the_appearance> at 0,3312 size 640x16
-              line at y 3312: "[39]Customizing the appearance"
-            block <p> at 0,3344 size 640x16
-              line at y 3344: "This example uses CSS to customize the appearance of the disclosure box."
-            block <h4#html> at 0,3376 size 640x16
-              line at y 3376: "HTML"
-            block <div> at 0,3408 size 640x224
-              block <div> at 0,3408 size 640x32
-                block <span> at 16,3408 size 32x16
-                  line at y 3408: "  html"
-              block <pre> at 0,3440 size 640x192
-                block <code> at 0,3440 size 640x192
-                  line at y 3456: "  <details>"
-                  line at y 3472: "    <summary>System Requirements</summary>"
-                  line at y 3488: "    <p>"
-                  line at y 3504: "      Requires a computer running an operating system. The computer must have"
-                  line at y 3520: "  some"
-                  line at y 3536: "      memory and ideally some kind of long-term storage. An input device as"
-                  line at y 3552: "  well"
-                  line at y 3568: "      as some form of output device is recommended."
-                  line at y 3584: "    </p>"
-                  line at y 3600: "  </details>"
-            block <h4#css> at 0,3648 size 640x16
-              line at y 3648: "CSS"
-            block <div> at 0,3680 size 640x512
-              block <div> at 0,3680 size 640x32
-                block <span> at 16,3680 size 24x16
-                  line at y 3680: "  css"
-              block <pre> at 0,3712 size 640x480
-                block <code> at 0,3712 size 640x480
-                  line at y 3728: "  details {"
-                  line at y 3744: "    font:"
-                  line at y 3760: "      16px \"Open Sans\","
-                  line at y 3776: "      \"Calibri\","
-                  line at y 3792: "      sans-serif;"
-                  line at y 3808: "    width: 620px;"
-                  line at y 3824: "  }"
-                  line at y 3840: ""
-                  line at y 3856: "  details > summary {"
-                  line at y 3872: "    padding: 2px 6px;"
-                  line at y 3888: "    width: 15em;"
-                  line at y 3904: "    background-color: #dddddd;"
-                  line at y 3920: "    border: none;"
-                  line at y 3936: "    box-shadow: 3px 3px 4px black;"
-                  line at y 3952: "    cursor: pointer;"
-                  line at y 3968: "  }"
-                  line at y 3984: ""
-                  line at y 4000: "  details > p {"
-                  line at y 4016: "    border-radius: 0 0 10px 10px;"
-                  line at y 4032: "    background-color: #dddddd;"
-                  line at y 4048: "    padding: 2px 6px;"
-                  line at y 4064: "    margin: 0;"
-                  line at y 4080: "    box-shadow: 3px 3px 4px black;"
-                  line at y 4096: "  }"
-                  line at y 4112: ""
-                  line at y 4128: "  details:open > summary {"
-                  line at y 4144: "    background-color: #ccccff;"
-                  line at y 4160: "  }"
-            block <p> at 0,4208 size 640x32
-              line at y 4208: "This CSS creates a look similar to a tabbed interface, where clicking the tab"
-              line at y 4224: "opens it to reveal its contents."
-            block <div> at 0,4256 size 640x48
-              block <p> at 0,4256 size 640x48
-                line at y 4256: "Note: In browsers that don't support the [40]:open pseudo-class, you can use the"
-                line at y 4272: "attribute selector details[open] to style the <details> element when it is in"
-                line at y 4288: "the open state."
-            block <h4#result_4> at 0,4320 size 640x16
-              line at y 4320: "Result"
-            block <div> at 0,4352 size 640x16
-              block <div> at 0,4352 size 640x16
-            block <p> at 0,4384 size 640x32
-              line at y 4384: "See the [41]<summary> page for an [42]example of customizing the disclosure"
-              line at y 4400: "widget."
-          block <section> at 0,4432 size 640x528
-            block <h2#technical_summary> at 0,4432 size 640x16
-              line at y 4432: "[43]Technical summary"
-            block <figure> at 0,4464 size 640x496
-              block <table> at 0,4464 size 640x496
-                block <tbody> at 0,4480 size 640x464
-                  block <tr> at 0,4480 size 640x64
-                    block <th> at 0,4480 size 168x64
-                      line at y 4496: "  [44]Content"
-                      line at y 4512: "  categories"
-                    block <td> at 176,4480 size 464x64
-                      line at y 4496: "                        [45]Flow content, sectioning root, interactive content,"
-                      line at y 4512: "                        palpable content."
-                  block <tr> at 0,4560 size 640x48
-                    block <th> at 0,4560 size 168x48
-                      line at y 4576: "  Permitted content"
-                    block <td> at 176,4560 size 464x48
-                      line at y 4576: "                        One [46]<summary> element followed by [47]flow content."
-                  block <tr> at 0,4624 size 640x48
-                    block <th> at 0,4624 size 168x48
-                      line at y 4640: "  Tag omission"
-                    block <td> at 176,4624 size 464x48
-                      line at y 4640: "                        None, both the starting and ending tag are mandatory."
-                  block <tr> at 0,4688 size 640x48
-                    block <th> at 0,4688 size 168x48
-                      line at y 4704: "  Permitted parents"
-                    block <td> at 176,4688 size 464x48
-                      line at y 4704: "                        Any element that accepts [48]flow content."
-                  block <tr> at 0,4752 size 640x48
-                    block <th> at 0,4752 size 168x48
-                      line at y 4768: "  Implicit ARIA role"
-                    block <td> at 176,4752 size 464x48
-                      line at y 4768: "                        [49]group"
-                  block <tr> at 0,4816 size 640x64
-                    block <th> at 0,4816 size 168x64
-                      line at y 4832: "  Permitted ARIA"
-                      line at y 4848: "  roles"
-                    block <td> at 176,4816 size 464x64
-                      line at y 4832: "                        No role permitted"
-                  block <tr> at 0,4896 size 640x48
-                    block <th> at 0,4896 size 168x48
-                      line at y 4912: "  DOM interface"
-                    block <td> at 176,4896 size 464x48
-                      line at y 4912: "                        [50]HTMLDetailsElement"
-          block <section> at 0,4976 size 640x176
-            block <h2#specifications> at 0,4976 size 640x16
-              line at y 4976: "[51]Specifications"
-            block <table> at 0,4992 size 640x160
-              block <thead> at 0,5008 size 640x48
-                block <tr> at 0,5008 size 640x48
-                  block <th> at 8,5008 size 624x48
-                    line at y 5024: "   Specification"
-              block <tbody> at 0,5072 size 640x64
-                block <tr> at 0,5072 size 640x64
-                  block <td> at 8,5072 size 624x64
-                    line at y 5088: "   [52]HTML"
-                    line at y 5104: "   # the-details-element"
-          block <section> at 0,5168 size 640x16
-            block <h2#browser_compatibility> at 0,5168 size 640x16
-              line at y 5168: "[53]Browser compatibility"
-            block <mdn-compat-table-lazy> at 0,5200 size 640x0
-              block <p> at 0,5200 size 640x0
-          block <section> at 0,5200 size 640x64
-            block <h2#see_also> at 0,5200 size 640x16
-              line at y 5200: "[54]See also"
-            block <ul> at 0,5232 size 640x32
-              block <li> marker "* " at 40,5232 size 600x16
-                line at y 5232: "   * [55]<summary>"
+          block <section> at 0,560 size 640x448
+            block <h2#attributes> at 0,560 size 640x16
+              line at y 560: "[17]Attributes"
+            block <p> at 0,592 size 640x16
+              line at y 592: "This element includes the [18]global attributes."
+            block <dl> at 0,624 size 640x384
+              block <dt#open> at 0,624 size 640x16
+                line at y 624: "[19]open"
+              block <dd> at 16,656 size 624x112
+                block <p> at 16,656 size 624x64
+                  line at y 656: "  This Boolean attribute indicates whether the details — that is, the contents"
+                  line at y 672: "  of the <details> element — are currently visible. The details are shown when"
+                  line at y 688: "  this attribute exists, or hidden when this attribute is absent. By default"
+                  line at y 704: "  this attribute is absent which means the details are not visible."
+                block <div> at 16,736 size 624x32
+                  block <p> at 16,736 size 624x32
+                    line at y 736: "  Note: You have to remove this attribute entirely to make the details hidden."
+                    line at y 752: "  open=\"false\" makes the details visible because this attribute is Boolean."
+              block <dt#name> at 0,784 size 640x16
+                line at y 784: "[20]name"
+              block <dd> at 16,816 size 624x192
+                block <p> at 16,816 size 624x48
+                  line at y 816: "  This attribute enables multiple <details> elements to be connected, with only"
+                  line at y 832: "  one open at a time. This allows developers to easily create UI features such"
+                  line at y 848: "  as accordions without scripting."
+                block <p> at 16,880 size 624x80
+                  line at y 880: "  The name attribute specifies a group name — give multiple <details> elements"
+                  line at y 896: "  the same name value to group them. Only one of the grouped <details> elements"
+                  line at y 912: "  can be open at a time — opening one will cause another to close. If multiple"
+                  line at y 928: "  grouped <details> elements are given the open attribute, only the first one in"
+                  line at y 944: "  the source order will be rendered open."
+                block <div> at 16,976 size 624x32
+                  block <p> at 16,976 size 624x32
+                    line at y 976: "  Note: <details> elements don't have to be adjacent to one another in the"
+                    line at y 992: "  source to be part of the same group."
+          block <section> at 0,1024 size 640x208
+            block <h2#usage_notes> at 0,1024 size 640x16
+              line at y 1024: "[21]Usage notes"
+            block <p> at 0,1056 size 640x48
+              line at y 1056: "A <details> widget can be in one of two states. The default closed state"
+              line at y 1072: "displays only the triangle and the label inside <summary> (or a [22]user"
+              line at y 1088: "agent-defined default string if no <summary>)."
+            block <p> at 0,1120 size 640x64
+              line at y 1120: "When the user clicks on the widget or focuses it then presses the space bar, it"
+              line at y 1136: "\"twists\" open, revealing its contents. The common use of a triangle which"
+              line at y 1152: "rotates or twists around to represent opening or closing the widget is why these"
+              line at y 1168: "are sometimes called \"twisty\"."
+            block <p> at 0,1200 size 640x32
+              line at y 1200: "You can programmatically open and close the widget by setting/removing its"
+              line at y 1216: "[23]open attribute."
+          block <section> at 0,1248 size 640x224
+            block <h3#styling_the_details_element> at 0,1248 size 640x16
+              line at y 1248: "[24]Styling the <details> element"
+            block <p> at 0,1280 size 640x48
+              line at y 1280: "The <details> element can be thought of as a container of two elements: the"
+              line at y 1296: "<summary> element, which is visible both when expanded and collapsed; and the"
+              line at y 1312: "[25]::details-content pseudo-element, whose contents are hidden when collapsed."
+            block <p> at 0,1344 size 640x64
+              line at y 1344: "The <summary> element is automatically given a [26]display value of list-item."
+              line at y 1360: "You can style the marker just like a list marker, using [27]list-style-type,"
+              line at y 1376: "[28]list-style-position, [29]::marker, etc. See also [30]Changing the summary's"
+              line at y 1392: "icon."
+            block <p> at 0,1424 size 640x48
+              line at y 1424: "The [31]::details-content pseudo-element enables you to animate the transition"
+              line at y 1440: "between open and closed. See the [32]::details-content reference page for an"
+              line at y 1456: "example."
+          block <section> at 0,1488 size 640x368
+            block <h3#events> at 0,1488 size 640x16
+              line at y 1488: "[33]Events"
+            block <p> at 0,1520 size 640x96
+              line at y 1520: "In addition to the usual events supported by HTML elements, the <details>"
+              line at y 1536: "element supports the [34]toggle event, which is dispatched to the <details>"
+              line at y 1552: "element whenever its state changes between open and closed. It is sent after the"
+              line at y 1568: "state is changed, although if the state changes multiple times before the"
+              line at y 1584: "browser can dispatch the event, the events are coalesced so that only one is"
+              line at y 1600: "sent."
+            block <p> at 0,1632 size 640x32
+              line at y 1632: "You can use an event listener for the toggle event to detect when the widget"
+              line at y 1648: "changes state:"
+            block <div> at 0,1680 size 640x176
+              block <div> at 0,1680 size 640x32
+                block <span> at 16,1680 size 16x16
+                  line at y 1680: "  js"
+              block <pre> at 0,1712 size 640x144
+                block <code> at 0,1712 size 640x144
+                  line at y 1728: "  details.addEventListener(\"toggle\", (event) => {"
+                  line at y 1744: "    if (details.open) {"
+                  line at y 1760: "      /* the element was toggled open */"
+                  line at y 1776: "    } else {"
+                  line at y 1792: "      /* the element was toggled closed */"
+                  line at y 1808: "    }"
+                  line at y 1824: "  });"
+          block <section> at 0,1872 size 640x16
+            block <h2#examples> at 0,1872 size 640x16
+              line at y 1872: "[35]Examples"
+          block <section> at 0,1904 size 640x352
+            block <h3#a_basic_disclosure_example> at 0,1904 size 640x16
+              line at y 1904: "[36]A basic disclosure example"
+            block <p> at 0,1936 size 640x16
+              line at y 1936: "This example shows a basic <details> element with a <summary>."
+            block <div> at 0,1968 size 640x224
+              block <div> at 0,1968 size 640x32
+                block <span> at 16,1968 size 32x16
+                  line at y 1968: "  html"
+              block <pre> at 0,2000 size 640x192
+                block <code> at 0,2000 size 640x192
+                  line at y 2016: "  <details>"
+                  line at y 2032: "    <summary>System Requirements</summary>"
+                  line at y 2048: "    <p>"
+                  line at y 2064: "      Requires a computer running an operating system. The computer must have"
+                  line at y 2080: "  some"
+                  line at y 2096: "      memory and ideally some kind of long-term storage. An input device as"
+                  line at y 2112: "  well"
+                  line at y 2128: "      as some form of output device is recommended."
+                  line at y 2144: "    </p>"
+                  line at y 2160: "  </details>"
+            block <h4#result> at 0,2208 size 640x16
+              line at y 2208: "Result"
+            block <div> at 0,2240 size 640x16
+              block <div> at 0,2240 size 640x16
+          block <section> at 0,2272 size 640x352
+            block <h3#creating_an_open_disclosure_box> at 0,2272 size 640x16
+              line at y 2272: "[37]Creating an open disclosure box"
+            block <p> at 0,2304 size 640x16
+              line at y 2304: "To start the <details> box in its open state, add the Boolean open attribute:"
+            block <div> at 0,2336 size 640x224
+              block <div> at 0,2336 size 640x32
+                block <span> at 16,2336 size 32x16
+                  line at y 2336: "  html"
+              block <pre> at 0,2368 size 640x192
+                block <code> at 0,2368 size 640x192
+                  line at y 2384: "  <details open>"
+                  line at y 2400: "    <summary>System Requirements</summary>"
+                  line at y 2416: "    <p>"
+                  line at y 2432: "      Requires a computer running an operating system. The computer must have"
+                  line at y 2448: "  some"
+                  line at y 2464: "      memory and ideally some kind of long-term storage. An input device as"
+                  line at y 2480: "  well"
+                  line at y 2496: "      as some form of output device is recommended."
+                  line at y 2512: "    </p>"
+                  line at y 2528: "  </details>"
+            block <h4#result_2> at 0,2576 size 640x16
+              line at y 2576: "Result"
+            block <div> at 0,2608 size 640x16
+              block <div> at 0,2608 size 640x16
+          block <section> at 0,2640 size 640x672
+            block <h3#multiple_named_disclosure_boxes> at 0,2640 size 640x16
+              line at y 2640: "[38]Multiple named disclosure boxes"
+            block <p> at 0,2672 size 640x32
+              line at y 2672: "We include several <details> boxes, all with the same name so only one can be"
+              line at y 2688: "open at a time:"
+            block <div> at 0,2720 size 640x480
+              block <div> at 0,2720 size 640x32
+                block <span> at 16,2720 size 32x16
+                  line at y 2720: "  html"
+              block <pre> at 0,2752 size 640x448
+                block <code> at 0,2752 size 640x448
+                  line at y 2768: "  <details name=\"requirements\">"
+                  line at y 2784: "    <summary>Graduation Requirements</summary>"
+                  line at y 2800: "    <p>"
+                  line at y 2816: "      Requires 40 credits, including a passing grade in health, geography,"
+                  line at y 2832: "      history, economics, and wood shop."
+                  line at y 2848: "    </p>"
+                  line at y 2864: "  </details>"
+                  line at y 2880: "  <details name=\"requirements\">"
+                  line at y 2896: "    <summary>System Requirements</summary>"
+                  line at y 2912: "    <p>"
+                  line at y 2928: "      Requires a computer running an operating system. The computer must have"
+                  line at y 2944: "  some"
+                  line at y 2960: "      memory and ideally some kind of long-term storage. An input device as"
+                  line at y 2976: "  well"
+                  line at y 2992: "      as some form of output device is recommended."
+                  line at y 3008: "    </p>"
+                  line at y 3024: "  </details>"
+                  line at y 3040: "  <details name=\"requirements\">"
+                  line at y 3056: "    <summary>Job Requirements</summary>"
+                  line at y 3072: "    <p>"
+                  line at y 3088: "      Requires knowledge of HTML, CSS, JavaScript, accessibility, web"
+                  line at y 3104: "  performance,"
+                  line at y 3120: "      privacy, security, and internationalization, as well as a dislike of"
+                  line at y 3136: "      broccoli."
+                  line at y 3152: "    </p>"
+                  line at y 3168: "  </details>"
+            block <h4#result_3> at 0,3216 size 640x16
+              line at y 3216: "Result"
+            block <div> at 0,3248 size 640x16
+              block <div> at 0,3248 size 640x16
+            block <p> at 0,3280 size 640x32
+              line at y 3280: "Try opening all the disclosure widgets. When you open one, all the others"
+              line at y 3296: "automatically close."
+          block <section> at 0,3328 size 640x1104
+            block <h3#customizing_the_appearance> at 0,3328 size 640x16
+              line at y 3328: "[39]Customizing the appearance"
+            block <p> at 0,3360 size 640x16
+              line at y 3360: "This example uses CSS to customize the appearance of the disclosure box."
+            block <h4#html> at 0,3392 size 640x16
+              line at y 3392: "HTML"
+            block <div> at 0,3424 size 640x224
+              block <div> at 0,3424 size 640x32
+                block <span> at 16,3424 size 32x16
+                  line at y 3424: "  html"
+              block <pre> at 0,3456 size 640x192
+                block <code> at 0,3456 size 640x192
+                  line at y 3472: "  <details>"
+                  line at y 3488: "    <summary>System Requirements</summary>"
+                  line at y 3504: "    <p>"
+                  line at y 3520: "      Requires a computer running an operating system. The computer must have"
+                  line at y 3536: "  some"
+                  line at y 3552: "      memory and ideally some kind of long-term storage. An input device as"
+                  line at y 3568: "  well"
+                  line at y 3584: "      as some form of output device is recommended."
+                  line at y 3600: "    </p>"
+                  line at y 3616: "  </details>"
+            block <h4#css> at 0,3664 size 640x16
+              line at y 3664: "CSS"
+            block <div> at 0,3696 size 640x512
+              block <div> at 0,3696 size 640x32
+                block <span> at 16,3696 size 24x16
+                  line at y 3696: "  css"
+              block <pre> at 0,3728 size 640x480
+                block <code> at 0,3728 size 640x480
+                  line at y 3744: "  details {"
+                  line at y 3760: "    font:"
+                  line at y 3776: "      16px \"Open Sans\","
+                  line at y 3792: "      \"Calibri\","
+                  line at y 3808: "      sans-serif;"
+                  line at y 3824: "    width: 620px;"
+                  line at y 3840: "  }"
+                  line at y 3856: ""
+                  line at y 3872: "  details > summary {"
+                  line at y 3888: "    padding: 2px 6px;"
+                  line at y 3904: "    width: 15em;"
+                  line at y 3920: "    background-color: #dddddd;"
+                  line at y 3936: "    border: none;"
+                  line at y 3952: "    box-shadow: 3px 3px 4px black;"
+                  line at y 3968: "    cursor: pointer;"
+                  line at y 3984: "  }"
+                  line at y 4000: ""
+                  line at y 4016: "  details > p {"
+                  line at y 4032: "    border-radius: 0 0 10px 10px;"
+                  line at y 4048: "    background-color: #dddddd;"
+                  line at y 4064: "    padding: 2px 6px;"
+                  line at y 4080: "    margin: 0;"
+                  line at y 4096: "    box-shadow: 3px 3px 4px black;"
+                  line at y 4112: "  }"
+                  line at y 4128: ""
+                  line at y 4144: "  details:open > summary {"
+                  line at y 4160: "    background-color: #ccccff;"
+                  line at y 4176: "  }"
+            block <p> at 0,4224 size 640x32
+              line at y 4224: "This CSS creates a look similar to a tabbed interface, where clicking the tab"
+              line at y 4240: "opens it to reveal its contents."
+            block <div> at 0,4272 size 640x48
+              block <p> at 0,4272 size 640x48
+                line at y 4272: "Note: In browsers that don't support the [40]:open pseudo-class, you can use the"
+                line at y 4288: "attribute selector details[open] to style the <details> element when it is in"
+                line at y 4304: "the open state."
+            block <h4#result_4> at 0,4336 size 640x16
+              line at y 4336: "Result"
+            block <div> at 0,4368 size 640x16
+              block <div> at 0,4368 size 640x16
+            block <p> at 0,4400 size 640x32
+              line at y 4400: "See the [41]<summary> page for an [42]example of customizing the disclosure"
+              line at y 4416: "widget."
+          block <section> at 0,4448 size 640x528
+            block <h2#technical_summary> at 0,4448 size 640x16
+              line at y 4448: "[43]Technical summary"
+            block <figure> at 0,4480 size 640x496
+              block <table> at 0,4480 size 640x496
+                block <tbody> at 0,4496 size 640x464
+                  block <tr> at 0,4496 size 640x64
+                    block <th> at 0,4496 size 168x64
+                      line at y 4512: "  [44]Content"
+                      line at y 4528: "  categories"
+                    block <td> at 176,4496 size 464x64
+                      line at y 4512: "                        [45]Flow content, sectioning root, interactive content,"
+                      line at y 4528: "                        palpable content."
+                  block <tr> at 0,4576 size 640x48
+                    block <th> at 0,4576 size 168x48
+                      line at y 4592: "  Permitted content"
+                    block <td> at 176,4576 size 464x48
+                      line at y 4592: "                        One [46]<summary> element followed by [47]flow content."
+                  block <tr> at 0,4640 size 640x48
+                    block <th> at 0,4640 size 168x48
+                      line at y 4656: "  Tag omission"
+                    block <td> at 176,4640 size 464x48
+                      line at y 4656: "                        None, both the starting and ending tag are mandatory."
+                  block <tr> at 0,4704 size 640x48
+                    block <th> at 0,4704 size 168x48
+                      line at y 4720: "  Permitted parents"
+                    block <td> at 176,4704 size 464x48
+                      line at y 4720: "                        Any element that accepts [48]flow content."
+                  block <tr> at 0,4768 size 640x48
+                    block <th> at 0,4768 size 168x48
+                      line at y 4784: "  Implicit ARIA role"
+                    block <td> at 176,4768 size 464x48
+                      line at y 4784: "                        [49]group"
+                  block <tr> at 0,4832 size 640x64
+                    block <th> at 0,4832 size 168x64
+                      line at y 4848: "  Permitted ARIA"
+                      line at y 4864: "  roles"
+                    block <td> at 176,4832 size 464x64
+                      line at y 4848: "                        No role permitted"
+                  block <tr> at 0,4912 size 640x48
+                    block <th> at 0,4912 size 168x48
+                      line at y 4928: "  DOM interface"
+                    block <td> at 176,4912 size 464x48
+                      line at y 4928: "                        [50]HTMLDetailsElement"
+          block <section> at 0,4992 size 640x176
+            block <h2#specifications> at 0,4992 size 640x16
+              line at y 4992: "[51]Specifications"
+            block <table> at 0,5008 size 640x160
+              block <thead> at 0,5024 size 640x48
+                block <tr> at 0,5024 size 640x48
+                  block <th> at 8,5024 size 624x48
+                    line at y 5040: "   Specification"
+              block <tbody> at 0,5088 size 640x64
+                block <tr> at 0,5088 size 640x64
+                  block <td> at 8,5088 size 624x64
+                    line at y 5104: "   [52]HTML"
+                    line at y 5120: "   # the-details-element"
+          block <section> at 0,5184 size 640x16
+            block <h2#browser_compatibility> at 0,5184 size 640x16
+              line at y 5184: "[53]Browser compatibility"
+            block <mdn-compat-table-lazy> at 0,5216 size 640x0
+              block <p> at 0,5216 size 640x0
+          block <section> at 0,5216 size 640x64
+            block <h2#see_also> at 0,5216 size 640x16
+              line at y 5216: "[54]See also"
+            block <ul> at 0,5248 size 640x32
               block <li> marker "* " at 40,5248 size 600x16
-                line at y 5248: "   * [56]::details-content"
-          block <section> at 0,5296 size 640x256
-            block <div> at 16,5312 size 608x224
-              block <div> at 16,5312 size 608x0
-              block <h2#feedback> at 16,5312 size 608x16
-                line at y 5312: "  Help improve MDN"
-              block <mdn-content-feedback> at 16,5344 size 608x112
-                block <fieldset> at 16,5344 size 608x112
-                  block <label> at 16,5344 size 608x16
-                    line at y 5344: "  Was this page helpful to you?"
-                  block <div> at 16,5360 size 608x96
-                    block <mdn-button> at 16,5360 size 608x48
-                      block <button> control at 16,5360 size 608x48
-                        anonymous block at 24,5360 size 592x16
-                          line at y 5360: "   ["
-                        block <span> at 24,5376 size 592x0
+                line at y 5248: "   * [55]<summary>"
+              block <li> marker "* " at 40,5264 size 600x16
+                line at y 5264: "   * [56]::details-content"
+          block <section> at 0,5312 size 640x256
+            block <div> at 16,5328 size 608x224
+              block <div> at 16,5328 size 608x0
+              block <h2#feedback> at 16,5328 size 608x16
+                line at y 5328: "  Help improve MDN"
+              block <mdn-content-feedback> at 16,5360 size 608x112
+                block <fieldset> at 16,5360 size 608x112
+                  block <label> at 16,5360 size 608x16
+                    line at y 5360: "  Was this page helpful to you?"
+                  block <div> at 16,5376 size 608x96
+                    block <mdn-button> at 16,5376 size 608x48
+                      block <button> control at 16,5376 size 608x48
                         anonymous block at 24,5376 size 592x16
-                          line at y 5376: "   Yes ]"
-                    block <mdn-button> at 16,5408 size 608x48
-                      block <button> control at 16,5408 size 608x48
-                        anonymous block at 24,5408 size 592x16
-                          line at y 5408: "   ["
-                        block <span> at 24,5424 size 592x0
+                          line at y 5376: "   ["
+                        block <span> at 24,5392 size 592x0
+                        anonymous block at 24,5392 size 592x16
+                          line at y 5392: "   Yes ]"
+                    block <mdn-button> at 16,5424 size 608x48
+                      block <button> control at 16,5424 size 608x48
                         anonymous block at 24,5424 size 592x16
-                          line at y 5424: "   No ]"
-              anonymous block at 16,5456 size 608x16
-                line at y 5456: "  [57]Learn how to contribute"
-              block <p> at 16,5504 size 608x16
-                line at y 5504: "  This page was last modified on Nov 12, 2026 by [58]MDN contributors."
-              block <div> at 16,5520 size 608x16
-                line at y 5520: "  [59]View this page on GitHub • [60]Report a problem with this content"
-    block <div> at 0,5632 size 640x608
-      anonymous block at 0,5632 size 640x0
-      block <footer> at 0,5632 size 640x608
-        block <div> at 0,5632 size 640x528
-          block <div> at 0,5632 size 640x32
-            block <a> at 0,5632 size 0x0
-            block <p> at 0,5648 size 296x16
-              line at y 5648: "Your blueprint for a better internet."
-          block <ul> at 0,5696 size 640x16
-            block <li> at 0,5696 size 32x16
-              line at y 5696: "[61]"
-            block <li> at 44,5696 size 32x16
-              line at y 5696: "      [62]"
-            block <li> at 88,5696 size 32x16
-              line at y 5696: "           [63]"
-            block <li> at 132,5696 size 32x16
-              line at y 5696: "                 [64]"
-            block <li> at 176,5696 size 32x16
-              line at y 5696: "                      [65]"
-          block <dl> at 0,5744 size 312x192
-            block <dt> at 0,5744 size 312x16
-              line at y 5744: "MDN"
-            block <li> at 0,5776 size 312x16
-              line at y 5776: "[66] About"
+                          line at y 5424: "   ["
+                        block <span> at 24,5440 size 592x0
+                        anonymous block at 24,5440 size 592x16
+                          line at y 5440: "   No ]"
+              anonymous block at 16,5472 size 608x16
+                line at y 5472: "  [57]Learn how to contribute"
+              block <p> at 16,5520 size 608x16
+                line at y 5520: "  This page was last modified on Nov 12, 2026 by [58]MDN contributors."
+              block <div> at 16,5536 size 608x16
+                line at y 5536: "  [59]View this page on GitHub • [60]Report a problem with this content"
+    block <div> at 0,5648 size 640x608
+      anonymous block at 0,5648 size 640x0
+      block <footer> at 0,5648 size 640x608
+        block <div> at 0,5648 size 640x528
+          block <div> at 0,5648 size 640x32
+            block <a> at 0,5648 size 0x0
+            block <p> at 0,5664 size 296x16
+              line at y 5664: "Your blueprint for a better internet."
+          block <ul> at 0,5712 size 640x16
+            block <li> at 0,5712 size 32x16
+              line at y 5712: "[61]"
+            block <li> at 44,5712 size 32x16
+              line at y 5712: "      [62]"
+            block <li> at 88,5712 size 32x16
+              line at y 5712: "           [63]"
+            block <li> at 132,5712 size 32x16
+              line at y 5712: "                 [64]"
+            block <li> at 176,5712 size 32x16
+              line at y 5712: "                      [65]"
+          block <dl> at 0,5760 size 312x192
+            block <dt> at 0,5760 size 312x16
+              line at y 5760: "MDN"
             block <li> at 0,5792 size 312x16
-              line at y 5792: "[67] Blog"
-            block <li> at 0,5824 size 312x16
-              line at y 5824: "[68] Mozilla careers"
-            block <li> at 0,5856 size 312x16
-              line at y 5856: "[69] Advertise with us"
-            block <li> at 0,5888 size 312x16
-              line at y 5888: "[70] MDN Plus"
+              line at y 5792: "[66] About"
+            block <li> at 0,5808 size 312x16
+              line at y 5808: "[67] Blog"
+            block <li> at 0,5840 size 312x16
+              line at y 5840: "[68] Mozilla careers"
+            block <li> at 0,5872 size 312x16
+              line at y 5872: "[69] Advertise with us"
             block <li> at 0,5904 size 312x16
-              line at y 5904: "[71] Product help"
-          block <dl> at 328,5744 size 312x160
-            block <dt> at 328,5744 size 312x16
-              line at y 5744: "                                         Contribute"
-            block <li> at 328,5776 size 312x16
-              line at y 5776: "                                         [72] MDN Community"
+              line at y 5904: "[70] MDN Plus"
+            block <li> at 0,5920 size 312x16
+              line at y 5920: "[71] Product help"
+          block <dl> at 328,5760 size 312x160
+            block <dt> at 328,5760 size 312x16
+              line at y 5760: "                                         Contribute"
             block <li> at 328,5792 size 312x16
-              line at y 5792: "                                         [73] Community resources"
-            block <li> at 328,5824 size 312x16
-              line at y 5824: "                                         [74] Writing guidelines"
-            block <li> at 328,5856 size 312x16
-              line at y 5856: "                                         [75] MDN Discord"
-            block <li> at 328,5888 size 312x16
-              line at y 5888: "                                         [76] MDN on GitHub"
-          block <dl> at 0,5968 size 312x192
-            block <dt> at 0,5968 size 312x16
-              line at y 5968: "Developers"
-            block <li> at 0,6000 size 312x16
-              line at y 6000: "[77] Web technologies"
+              line at y 5792: "                                         [72] MDN Community"
+            block <li> at 328,5808 size 312x16
+              line at y 5808: "                                         [73] Community resources"
+            block <li> at 328,5840 size 312x16
+              line at y 5840: "                                         [74] Writing guidelines"
+            block <li> at 328,5872 size 312x16
+              line at y 5872: "                                         [75] MDN Discord"
+            block <li> at 328,5904 size 312x16
+              line at y 5904: "                                         [76] MDN on GitHub"
+          block <dl> at 0,5984 size 312x192
+            block <dt> at 0,5984 size 312x16
+              line at y 5984: "Developers"
             block <li> at 0,6016 size 312x16
-              line at y 6016: "[78] Learn web development"
-            block <li> at 0,6048 size 312x16
-              line at y 6048: "[79] Guides"
-            block <li> at 0,6080 size 312x16
-              line at y 6080: "[80] Tutorials"
-            block <li> at 0,6112 size 312x16
-              line at y 6112: "[81] Glossary"
+              line at y 6016: "[77] Web technologies"
+            block <li> at 0,6032 size 312x16
+              line at y 6032: "[78] Learn web development"
+            block <li> at 0,6064 size 312x16
+              line at y 6064: "[79] Guides"
+            block <li> at 0,6096 size 312x16
+              line at y 6096: "[80] Tutorials"
             block <li> at 0,6128 size 312x16
-              line at y 6128: "[82] Hacks blog"
-        block <div> at 0,6160 size 640x80
-          block <a> at 0,6160 size 0x0
-          block <ul> at 24,6160 size 616x32
-            block <li> at 24,6160 size 208x16
-              line at y 6160: "   [83]Website Privacy Notice"
-            block <li> at 248,6160 size 176x16
-              line at y 6160: "                               [84]Telemetry Settings"
-            block <li> at 440,6160 size 72x16
-              line at y 6160: "                                                       [85]Legal"
-            block <li> at 24,6176 size 304x16
-              line at y 6176: "   [86]Community Participation Guidelines"
-          block <p> at 0,6208 size 640x32
-            line at y 6208: "Portions of this content are ©1998–2026 by individual mozilla.org contributors."
-            line at y 6224: "Content available under [87]a Creative Commons license."
+              line at y 6128: "[81] Glossary"
+            block <li> at 0,6144 size 312x16
+              line at y 6144: "[82] Hacks blog"
+        block <div> at 0,6176 size 640x80
+          block <a> at 0,6176 size 0x0
+          block <ul> at 24,6176 size 616x32
+            block <li> at 24,6176 size 208x16
+              line at y 6176: "   [83]Website Privacy Notice"
+            block <li> at 248,6176 size 176x16
+              line at y 6176: "                               [84]Telemetry Settings"
+            block <li> at 440,6176 size 72x16
+              line at y 6176: "                                                       [85]Legal"
+            block <li> at 24,6192 size 304x16
+              line at y 6192: "   [86]Community Participation Guidelines"
+          block <p> at 0,6224 size 640x32
+            line at y 6224: "Portions of this content are ©1998–2026 by individual mozilla.org contributors."
+            line at y 6240: "Content available under [87]a Creative Commons license."
     block <ul> at 2,-320 size 636x0
       block <li> at 42,-320 size 596x0
         block <a> link 1 "#content" at 2,-320 size 636x48

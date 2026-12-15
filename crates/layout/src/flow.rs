@@ -763,10 +763,19 @@ impl Flow<'_> {
         let layout_box = self.tree.get(id);
         let own = resolve_auto(layout_box.style.margin[2], containing).unwrap_or(0.0);
         let mut strut = Strut::of(own);
-        if self.bottom_collapses_through(id)
-            && let Some(&last) = layout_box.children.last()
-        {
-            strut = strut.join(self.collapsed_bottom(last, containing));
+        if self.bottom_collapses_through(id) {
+            // The last child's, and through it, if it is empty (laid out
+            // with no height, as a box holding only a float is), those of
+            // the children before it.
+            for &child in layout_box.children.iter().rev() {
+                strut = strut.join(self.collapsed_bottom(child, containing));
+                let empty = self.is_collapse_through(child)
+                    && self.rects[child.index()].is_some_and(|rect| rect.height == 0.0);
+                if !empty {
+                    break;
+                }
+                strut = strut.join(self.collapsed_top(child, containing));
+            }
         }
         strut
     }

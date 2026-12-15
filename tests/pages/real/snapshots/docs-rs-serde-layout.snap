@@ -172,7 +172,7 @@ block <html> at 0,0 size 640x1984
                 line at y 1920: "      Derive macro available if serde is built with features = [\"derive\"]."
       block <a> link 5 "#main-content" at 0,-1984 size 216x32
         line at y -1984: "  [5]Skip to main content"
-      block <nav> at -1000,32 size 640x448
+      block <nav> at -1000,32 size 640x480
         block <div> at -968,48 size 576x32
           block <h2> at -976,48 size 592x32
             block <a> link 7 "../serde/index.html" at -1003.20,48 size 639.20x16
