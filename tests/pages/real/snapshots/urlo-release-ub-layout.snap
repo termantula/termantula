@@ -66,7 +66,7 @@ block <html> at 0,0 size 640x12992
               block <p> at 10,832 size 573x48
                 line at y 832: " Also i am only a beginner so if you spot something about my coding"
                 line at y 848: " style that can be improved please point it out as i really do want to"
-                line at y 864: " improve and get better :slight_smile:"
+                line at y 864: " improve and get better 🙂"
               block <p> at 10,896 size 573x32
                 line at y 896: " I previously asked this question and the best reply i got was it was"
                 line at y 912: " either the 'unsafe' or a bug in the rust compiler."

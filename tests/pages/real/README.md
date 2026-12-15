@@ -44,7 +44,7 @@ milestone 6; fix one, add or update its snapshot, and strike it here.
 | `mdn-details` | good: headings, definition lists, code | "Try it", "Result" and the compatibility table are empty (MDN draws them with scripts). Code lines wrap, as MDN's `pre-wrap` asks. |
 | `python-json` | good: signatures, parameter lists, doctests | Nothing noted yet. (`basic.css`, which its stylesheet imports, was missing from the saved page until December 2026.) |
 | `rfc9309-robots` | good: ABNF and examples exact | Nothing noted yet. |
-| `urlo-release-ub` | good: every post, with author, date and code | Each post's number comes before its author (`inline-block` is treated as `inline`), not before its date; emoji shown as their codes (`:slight_smile:`, the image's alt text). |
+| `urlo-release-ub` | good: every post, with author, date and code | Each post's number comes before its author (`inline-block` is treated as `inline`), not before its date; the forum's own emoji (`:ferris_happy:`) show their codes. |
 
 Older pages:
 

@@ -71,13 +71,20 @@ decoded; AVIF is not. SVG is drawn with `resvg`, at up to four times its size so
 that it stays sharp, without its text (no fonts are loaded) and without the
 images in it, except other SVGs in `data:` URLs (one can't read files on your
 computer). A web page can't show local (`file:`) images; `data:` URLs (plain or
-base64) are shown. An image smaller than half a cell (a tracking pixel) is left
-out. `srcset`, `sizes`, `<picture>` and `loading=lazy` are ignored. Where images
-overlap, one whose top-left cell another is drawn over isn't drawn until it is
-uncovered (in kitty, an image is sent to the terminal with that cell, once). An
-image whose `width` or `max-width` is a percentage (such as `width: 100%`)
-doesn't make the grid column, flex item or table cell that holds it any wider:
-it is scaled down to fit, as in browsers.
+base64) are shown. An emoji image (marked `class="emoji"`, as Discourse and
+GitHub mark theirs) whose `alt` is a shortcode, such as `:slight_smile:`, is
+shown as the emoji, in dumps and in the viewer: GitHub's codes (`+1`), and
+Unicode's names in lower case with `_` between words (`grinning_face`, `germany`
+for its flag), as Discourse's newer codes are, with Discourse's `slight_smile`
+and `slight_frown`. That covers about 93% of Discourse's codes; others, and
+sites' own emoji (a forum's mascot), show their `alt` text. An image smaller
+than half a cell (a tracking pixel) is left out. `srcset`, `sizes`, `<picture>`
+and `loading=lazy` are ignored. Where images overlap, one whose top-left cell
+another is drawn over isn't drawn until it is uncovered (in kitty, an image is
+sent to the terminal with that cell, once). An image whose `width` or
+`max-width` is a percentage (such as `width: 100%`) doesn't make the grid
+column, flex item or table cell that holds it any wider: it is scaled down to
+fit, as in browsers.
 
 ### `table`, `thead`, `tbody`, `tfoot`, `tr`, `td`, `th`, `caption`
 

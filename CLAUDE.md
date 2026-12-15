@@ -51,6 +51,7 @@ Rust (stable, 2024 edition) throughout. Use existing crates for solved problems 
 | TUI | `ratatui` + `crossterm` | Rendering, input, mouse |
 | Images | `image` + `ratatui-image` | Kitty / Sixel / iTerm2 / half-block auto-detection |
 | SVG | `resvg` | Without its `text` and `raster-images` features; images inside SVGs may only come from `data:` URLs, never local files |
+| Emoji | `emojis` | Emoji images (`alt=":smile:"`) shown as characters |
 | JavaScript | `rquickjs` | QuickJS; DOM shims in `crates/script/src/*.js` |
 | CLI args | `clap` |  |
 | Errors | `anyhow` (binaries), `thiserror` (libraries) |  |

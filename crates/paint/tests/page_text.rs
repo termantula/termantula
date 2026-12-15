@@ -635,6 +635,33 @@ fn equal_gaps_make_equal_blank_lines() {
 }
 
 #[test]
+fn emoji_images_are_shown_as_emoji() {
+    // Discourse's emoji: an image marked `emoji`, with its shortcode as
+    // `alt`. A custom one, or an image not marked as emoji, keeps its
+    // `alt` text.
+    let html = r#"<p>Thanks <img class="emoji" alt=":slight_smile:" src="/e.png" width="20" height="20">
+        and <img class="emoji emoji-custom" alt=":ferris_happy:" src="/f.png">
+        and <img alt=":smile:" src="/s.png"></p>"#;
+    assert_eq!(text(html), "Thanks 🙂 and :ferris_happy: and :smile:");
+    // In the viewer too, where images are shown: a character reads better
+    // than a picture a cell or two wide.
+    let images = layout::Images {
+        shown: true,
+        ..Default::default()
+    };
+    let page = render_with(html, 40, &images);
+    assert!(
+        page.lines[0].starts_with("Thanks 🙂 and"),
+        "{:?}",
+        page.lines
+    );
+    // GitHub's codes, and Unicode's names, as Discourse's newer codes are.
+    let html = r#"<img class="emoji" alt=":+1:"><img class="emoji" alt=":grinning_face:">
+        <img class="emoji" alt=":germany:"><img class="emoji" alt=":côte_d_ivoire:">"#;
+    assert_eq!(text(html), "👍😀 🇩🇪🇨🇮");
+}
+
+#[test]
 fn white_space_pre_in_css() {
     assert_eq!(
         text("<style>.code { white-space: pre }</style><div class=code>  a   b\n    c</div>"),

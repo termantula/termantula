@@ -44,7 +44,7 @@ input_file: tests/pages/real/urlo-release-ub.html
 50:2 "tmc2209-uart crate for this project."  #222222
 52:2 "Also i am only a beginner so if you spot something about my coding"  #222222
 53:2 "style that can be improved please point it out as i really do want to"  #222222
-54:2 "improve and get better :slight_smile:"  #222222
+54:2 "improve and get better 🙂"  #222222
 56:2 "I previously asked this question and the best reply i got was it was"  #222222
 57:2 "either the 'unsafe' or a bug in the rust compiler."  #222222
 59:2 "The below Cargo.toml file is the one that works."  #222222
