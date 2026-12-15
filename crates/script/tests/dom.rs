@@ -13,7 +13,7 @@ fn run(html: &str, script: &str) -> (Document, Vec<String>, bool) {
         .take_messages()
         .into_iter()
         .map(|message| match message.level {
-            Level::Error => format!("!{}", message.text),
+            Level::Error => format!("!{}", message.first_line()),
             _ => message.text,
         })
         .collect();
@@ -229,6 +229,36 @@ fn dom_parser_makes_a_document_of_its_own() {
             "true 0",
             "parsererror",
             "TypeError"
+        ]
+    );
+}
+
+#[test]
+fn nodes_compare_their_places_in_the_document() {
+    assert_eq!(
+        console(
+            "<div id=a><p id=b>x</p><p id=c>y</p></div>",
+            "const [a, b, c] = ['a', 'b', 'c'].map((id) => document.getElementById(id));
+             console.log(b.compareDocumentPosition(c), c.compareDocumentPosition(b));
+             console.log(a.compareDocumentPosition(b), b.compareDocumentPosition(a));
+             console.log(b.compareDocumentPosition(b), b.firstChild.compareDocumentPosition(c));
+             const loose = document.createElement('i');
+             const apart = b.compareDocumentPosition(loose);
+             // Disconnected, in an order that stays the same.
+             console.log(apart & 1, apart & 32, (apart & 6) === (6 - (loose.compareDocumentPosition(b) & 6)));
+             console.log(Node.DOCUMENT_POSITION_FOLLOWING, b.DOCUMENT_POSITION_CONTAINS);
+             console.log(Node.ELEMENT_NODE, Node.TEXT_NODE, document.DOCUMENT_NODE, b.nodeType === Node.ELEMENT_NODE);
+             // jQuery sorts elements into document order with it.
+             console.log([c, a, b].sort((x, y) => x.compareDocumentPosition(y) & 2 ? 1 : -1).map((e) => e.id).join());",
+        ),
+        [
+            "4 2",
+            "20 10",
+            "0 4",
+            "1 32 true",
+            "4 8",
+            "1 3 9 true",
+            "a,b,c",
         ]
     );
 }

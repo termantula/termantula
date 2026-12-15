@@ -110,6 +110,29 @@
             ? value
             : wrap(native.createText(String(value)));
 
+    // Where `insertAdjacent...` on `element` puts nodes for `position`
+    // (`beforeBegin`, `afterBegin`, `beforeEnd` or `afterEnd`, in any
+    // case): the node `into` and the child to go `before`, and whether that
+    // is `outside` the element. `null` if it is outside and the element has
+    // no parent. See https://dom.spec.whatwg.org/#insert-adjacent
+    const adjacent = (element, position) => {
+        const where = String(position).toLowerCase();
+        const outside = where === "beforebegin" || where === "afterend";
+        if (!outside && where !== "afterbegin" && where !== "beforeend") {
+            throw new DOMException(
+                `'${position}' is not one of 'beforeBegin', 'afterBegin', 'beforeEnd', or 'afterEnd'.`,
+                "SyntaxError",
+            );
+        }
+        const parent = element.parentNode;
+        if (outside && parent === null) return null;
+        const [into, before] = where === "beforebegin" ? [parent, element]
+            : where === "afterbegin" ? [element, element.firstChild]
+            : where === "beforeend" ? [element, null]
+            : [parent, element.nextSibling];
+        return { into, before, outside };
+    };
+
     const insert = (parent, child, before) => {
         // A fragment's nodes go in instead of it, so they are what was
         // inserted.
@@ -641,6 +664,35 @@
             }
             return false;
         }
+        // Where `other` is from this node: before or after it, around it or
+        // in it, as bits. See https://dom.spec.whatwg.org/#dom-node-comparedocumentposition
+        compareDocumentPosition(other) {
+            const otherId = idOf(other);
+            if (otherId === this[ID]) return 0;
+            // Each one's ancestors, from the root down to it.
+            const path = (id) => {
+                const ids = [];
+                for (; id !== null && id !== undefined; id = native.parent(id)) ids.push(id);
+                return ids.reverse();
+            };
+            const mine = path(this[ID]);
+            const theirs = path(otherId);
+            if (mine[0] !== theirs[0]) {
+                // In different trees: disconnected, in an order that is the
+                // same each time it is asked.
+                return 1 | 32 | (otherId < this[ID] ? 2 : 4);
+            }
+            let shared = 0;
+            while (shared < mine.length && shared < theirs.length
+                && mine[shared] === theirs[shared]) shared += 1;
+            // `other` is an ancestor: it contains this node and comes before.
+            if (shared === theirs.length) return 8 | 2;
+            // `other` is a descendant: in this node, and after it.
+            if (shared === mine.length) return 16 | 4;
+            // Otherwise, which of the common ancestor's children each is in.
+            const children = native.children(mine[shared - 1]);
+            return children.indexOf(theirs[shared]) < children.indexOf(mine[shared]) ? 2 : 4;
+        }
         appendChild(child) { return insert(this, child, null); }
         insertBefore(child, before) { return insert(this, child, before); }
         removeChild(child) {
@@ -694,6 +746,23 @@
                 return wanted.length > 0 && wanted.every((name) => classes.includes(name));
             });
         }
+    }
+
+    // The kinds of node, and the bits of `compareDocumentPosition`, on
+    // `Node` and on every node.
+    // See https://dom.spec.whatwg.org/#interface-node
+    for (const [name, value] of [
+        ["ELEMENT_NODE", 1], ["ATTRIBUTE_NODE", 2], ["TEXT_NODE", 3],
+        ["CDATA_SECTION_NODE", 4], ["ENTITY_REFERENCE_NODE", 5], ["ENTITY_NODE", 6],
+        ["PROCESSING_INSTRUCTION_NODE", 7], ["COMMENT_NODE", 8], ["DOCUMENT_NODE", 9],
+        ["DOCUMENT_TYPE_NODE", 10], ["DOCUMENT_FRAGMENT_NODE", 11], ["NOTATION_NODE", 12],
+        ["DOCUMENT_POSITION_DISCONNECTED", 1], ["DOCUMENT_POSITION_PRECEDING", 2],
+        ["DOCUMENT_POSITION_FOLLOWING", 4], ["DOCUMENT_POSITION_CONTAINS", 8],
+        ["DOCUMENT_POSITION_CONTAINED_BY", 16],
+        ["DOCUMENT_POSITION_IMPLEMENTATION_SPECIFIC", 32],
+    ]) {
+        Object.defineProperty(Node, name, { value, enumerable: true });
+        Object.defineProperty(Node.prototype, name, { value, enumerable: true });
     }
 
     // The words of an element's `class` attribute, as `classList`.
@@ -822,25 +891,29 @@
         }
         // See https://html.spec.whatwg.org/multipage/dynamic-markup-insertion.html#dom-element-insertadjacenthtml
         insertAdjacentHTML(position, text) {
-            const where = String(position).toLowerCase();
-            const outside = where === "beforebegin" || where === "afterend";
-            if (!outside && where !== "afterbegin" && where !== "beforeend") {
-                throw new DOMException(
-                    `'${position}' is not one of 'beforeBegin', 'afterBegin', 'beforeEnd', or 'afterEnd'.`,
-                    "SyntaxError",
-                );
-            }
+            const where = adjacent(this, position);
             const parent = this.parentNode;
-            if (outside && (parent === null || parent.nodeType === 9)) {
+            if (where === null || (where.outside && parent.nodeType === 9)) {
                 throw new DOMException(
                     "The element has no parent element.", "NoModificationAllowedError");
             }
-            const nodes = parseFragment(outside ? parent : this, String(text));
-            const [into, before] = where === "beforebegin" ? [parent, this]
-                : where === "afterbegin" ? [this, this.firstChild]
-                : where === "beforeend" ? [this, null]
-                : [parent, this.nextSibling];
-            for (const node of nodes) insert(into, node, before);
+            const nodes = parseFragment(where.outside ? parent : this, String(text));
+            for (const node of nodes) insert(where.into, node, where.before);
+        }
+        // See https://dom.spec.whatwg.org/#dom-element-insertadjacentelement
+        insertAdjacentElement(position, element) {
+            if (element === null || typeof element !== "object" || element.nodeType !== 1) {
+                throw new TypeError("insertAdjacentElement: the node is not an element.");
+            }
+            const where = adjacent(this, position);
+            if (where === null) return null;
+            insert(where.into, element, where.before);
+            return element;
+        }
+        // See https://dom.spec.whatwg.org/#dom-element-insertadjacenttext
+        insertAdjacentText(position, text) {
+            const where = adjacent(this, position);
+            if (where !== null) insert(where.into, toNode(String(text)), where.before);
         }
         getAttribute(name) { return native.getAttribute(this[ID], String(name)) ?? null; }
         setAttribute(name, value) {

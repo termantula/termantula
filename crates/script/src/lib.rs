@@ -95,7 +95,11 @@ const PRELUDE: &str = r#"
     delete globalThis.__termantula_console;
     const text = (values) => values.map((value) => {
         if (typeof value === "string") return value;
-        if (value instanceof Error) return String(value);
+        if (value instanceof Error) {
+            // With where it was thrown, as browsers show it.
+            const stack = typeof value.stack === "string" ? value.stack.trimEnd() : "";
+            return stack ? String(value) + "\n" + stack : String(value);
+        }
         try {
             const json = JSON.stringify(value);
             return json === undefined ? String(value) : json;
@@ -133,6 +137,14 @@ pub struct Message {
     pub level: Level,
     /// What it says.
     pub text: String,
+}
+
+impl Message {
+    /// What it says on its first line: for an error, its name and message
+    /// without the stack of where it was thrown, which is on the lines below.
+    pub fn first_line(&self) -> &str {
+        self.text.lines().next().unwrap_or_default()
+    }
 }
 
 /// Why a script did not run to the end.
@@ -304,7 +316,7 @@ impl Scripts {
                     *next
                 };
                 if promise.set(REJECTION_MARK, id).is_ok() {
-                    let text = describe_value(reason).to_string();
+                    let text = console_text(reason);
                     let value = text.strip_prefix("uncaught ").unwrap_or(&text);
                     lock(&tracked).push((id, format!("uncaught (in promise) {value}")));
                 }
@@ -337,7 +349,7 @@ impl Scripts {
                 // For errors callbacks throw, which don't stop the script
                 // or event they ran for: written to the console at once.
                 let report = Function::new(ctx.clone(), move |error: Value| {
-                    let text = describe_value(error).to_string();
+                    let text = console_text(error);
                     let level = Level::Error;
                     push(&error_messages, Message { level, text });
                 })?;
@@ -841,11 +853,20 @@ impl Scripts {
                     })
                 }
             };
+            // Where an error was thrown, for the console.
+            let mut stack = None;
             let result = match outcome.catch(&ctx) {
                 Ok(go_on) => Ok(go_on),
                 // The interrupt handler stopped it.
                 Err(_) if Instant::now() > *lock(&deadline) => Err(ScriptError::TooSlow(limit)),
-                Err(error) => Err(describe(error)),
+                Err(error) => {
+                    stack = match &error {
+                        CaughtError::Exception(exception) => stack_of(exception.as_value()),
+                        CaughtError::Value(value) => stack_of(value),
+                        CaughtError::Error(_) => None,
+                    };
+                    Err(describe(error))
+                }
             };
             if let (Err(ScriptError::TooSlow(_)), Work::Timers) = (&result, &work) {
                 // Clear the timer that was too slow, with time to do so.
@@ -858,7 +879,7 @@ impl Scripts {
                     &messages,
                     Message {
                         level: Level::Error,
-                        text: error.to_string(),
+                        text: with_stack(error.to_string(), stack),
                     },
                 );
             }
@@ -869,7 +890,7 @@ impl Scripts {
                     break;
                 }
                 let text = match failed.into_value(&ctx) {
-                    Ok(value) => describe_value(value).to_string(),
+                    Ok(value) => console_text(value),
                     Err(error) => error.to_string(),
                 };
                 push(
@@ -929,6 +950,29 @@ fn describe(error: CaughtError<'_>) -> ScriptError {
         CaughtError::Value(value) => describe_value(value),
         CaughtError::Error(error) => ScriptError::Uncaught(error.to_string()),
     }
+}
+
+/// A thrown value as the console shows it: [`describe_value`]'s line, then
+/// the stack of where it was thrown, if it is an error that has one.
+fn console_text(value: rquickjs::Value<'_>) -> String {
+    let stack = stack_of(&value);
+    with_stack(describe_value(value).to_string(), stack)
+}
+
+/// `line`, then `stack` on the lines below it, if there is one.
+fn with_stack(line: String, stack: Option<String>) -> String {
+    match stack {
+        Some(stack) => format!("{line}\n{stack}"),
+        None => line,
+    }
+}
+
+/// The stack of an error `value`, as the engine writes it: one line for
+/// each call, such as `    at f (https://example.com/a.js:1:20)`.
+fn stack_of(value: &rquickjs::Value<'_>) -> Option<String> {
+    let stack: String = value.as_object()?.get("stack").ok()?;
+    let stack = stack.trim_end();
+    (!stack.is_empty()).then(|| stack.to_string())
 }
 
 /// A thrown value as one line: an error's name and message, or the value.
@@ -1000,9 +1044,10 @@ mod tests {
                     level: Level::Warn,
                     text: "careful".to_string()
                 },
+                // An error with where it was made, as browsers show it.
                 Message {
                     level: Level::Error,
-                    text: "TypeError: bad".to_string()
+                    text: "TypeError: bad\n    at <eval> (test.js:1:83)".to_string()
                 },
             ]
         );
@@ -1035,7 +1080,12 @@ mod tests {
         let expected = "ReferenceError: missing is not defined";
         assert_eq!(result, Err(ScriptError::Uncaught(expected.to_string())));
         assert_eq!(messages[0], log("before"));
-        assert_eq!(messages[1].text, expected);
+        // On the console, with where it was thrown below.
+        assert_eq!(
+            messages[1].text,
+            format!("{expected}\n    at <eval> (test.js:1:24)")
+        );
+        assert_eq!(messages[1].first_line(), expected);
         assert_eq!(messages.len(), 2);
 
         let (result, _) = run("throw 'just a string'");
@@ -1067,7 +1117,7 @@ mod tests {
         assert_eq!(messages[0], log("then 3"));
         assert_eq!(messages[1], log("still runs"));
         assert_eq!(
-            messages[2].text,
+            messages[2].first_line(),
             "uncaught (in promise) Error: in a callback"
         );
         assert_eq!(messages[2].level, Level::Error);
@@ -1078,7 +1128,7 @@ mod tests {
         let (_, messages) = run("Promise.resolve().then(() => console.log('later')); missing()");
         let texts: Vec<&str> = messages
             .iter()
-            .map(|message| message.text.as_str())
+            .map(|message| message.first_line())
             .collect();
         assert_eq!(texts, ["ReferenceError: missing is not defined", "later"]);
     }

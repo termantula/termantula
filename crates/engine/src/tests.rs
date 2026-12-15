@@ -504,7 +504,7 @@ fn the_pages_scripts_run_in_order() {
     let console: Vec<(Level, &str)> = page
         .console
         .iter()
-        .map(|message| (message.level, message.text.as_str()))
+        .map(|message| (message.level, message.first_line()))
         .collect();
     assert_eq!(
         console,
@@ -517,11 +517,11 @@ fn the_pages_scripts_run_in_order() {
     );
 }
 
-/// The console's messages, without their levels.
+/// The first lines of the console's messages, without their levels.
 fn console_texts(page: &Page) -> Vec<&str> {
     page.console
         .iter()
-        .map(|message| message.text.as_str())
+        .map(|message| message.first_line())
         .collect()
 }
 

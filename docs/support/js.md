@@ -54,20 +54,23 @@ invalid one throws a `SyntaxError`), `getElementsByTagName`,
 
 `parentNode`, `parentElement`, `childNodes`, `children`, first/last child and
 element child, siblings, `childElementCount`, `isConnected`, `contains`,
-`hasChildNodes`, `nodeType`, `nodeName`, `nodeValue`, `ownerDocument`. Each node
-has one object, so `===` works and properties set on it stay.
+`hasChildNodes`, `compareDocumentPosition`, `nodeType`, `nodeName`, `nodeValue`,
+`ownerDocument`, and the constants on `Node` and every node (`ELEMENT_NODE`,
+`DOCUMENT_POSITION_FOLLOWING`…). Each node has one object, so `===` works and
+properties set on it stay.
 
 ### Changing the tree
 
 *supported.*
 
 `appendChild`, `insertBefore`, `removeChild`, `replaceChild`, `remove`,
-`append`, `prepend`, `before`, `after`, `replaceWith`, `cloneNode` (a copy keeps
-what was typed or checked in a form control). Moves that would put a node inside
-itself throw a `HierarchyRequestError`. `DocumentFragment`
-(`document.createDocumentFragment()` or `new DocumentFragment()`): inserting one
-inserts what is in it. `isEqualNode` and `isSameNode`; unlike browsers,
-`isEqualNode` doesn't compare namespaces or a doctype's ids.
+`append`, `prepend`, `before`, `after`, `replaceWith`, `insertAdjacentElement`,
+`insertAdjacentText`, `cloneNode` (a copy keeps what was typed or checked in a
+form control). Moves that would put a node inside itself throw a
+`HierarchyRequestError`. `DocumentFragment` (`document.createDocumentFragment()`
+or `new DocumentFragment()`): inserting one inserts what is in it. `isEqualNode`
+and `isSameNode`; unlike browsers, `isEqualNode` doesn't compare namespaces or a
+doctype's ids.
 
 ### Other documents
 

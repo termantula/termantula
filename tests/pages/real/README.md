@@ -57,9 +57,9 @@ Older pages:
 The saved pages have no scripts, so this was checked live, with
 `--dump --js off`, `--dump --js on` and `--dump-console` (December 2026):
 
-- Script errors: Wikipedia 11 (mostly `PerformanceObserver` missing),
-  the Rust Book 3, docs.rs 2, MDN 1 (its modules import others, which isn't
-  supported); Python docs and Discourse none.
+- Script errors: Wikipedia 3 (two tasks stopped at a dump's 100 ms limit,
+  and a fetch from another site that its server refuses, as in browsers),
+  the Rust Book 3, docs.rs 2, MDN 1; Python docs and Discourse none.
 - APIs the target sites' scripts use (first-load scripts only): custom
   elements (docs.rs, the Rust Book, MDN), shadow DOM (docs.rs, MDN), `Intl`
   (since removed) and `IntersectionObserver` (MDN). None uses

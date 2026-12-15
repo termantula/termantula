@@ -23,7 +23,7 @@ fn run_at(
         .take_messages()
         .into_iter()
         .map(|message| match message.level {
-            Level::Error => format!("!{}", message.text),
+            Level::Error => format!("!{}", message.first_line()),
             _ => message.text,
         })
         .collect()

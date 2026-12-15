@@ -15,7 +15,7 @@ fn run(html: &str, script: &str) -> (Document, Vec<String>, bool) {
         .take_messages()
         .into_iter()
         .map(|message| match message.level {
-            Level::Error => format!("!{}", message.text),
+            Level::Error => format!("!{}", message.first_line()),
             _ => message.text,
         })
         .collect();
@@ -242,4 +242,37 @@ fn compat_mode_says_whether_the_page_is_in_quirks_mode() {
     let script = "console.log(document.compatMode)";
     assert_eq!(console("<p>old", script), ["BackCompat"]);
     assert_eq!(console("<!DOCTYPE html><p>new", script), ["CSS1Compat"]);
+}
+
+#[test]
+fn insert_adjacent_element_and_text_put_nodes_around_and_inside() {
+    assert_eq!(
+        console(
+            "<div id=box><p id=p>middle</p></div><nav id=menu>menu</nav>",
+            "const p = document.getElementById('p');
+             const box = document.getElementById('box');
+             // An element already in the page moves, as Wikipedia's menus do.
+             const menu = document.getElementById('menu');
+             console.log(box.insertAdjacentElement('beforeend', menu) === menu);
+             p.insertAdjacentText('beforeBegin', '<1>');
+             p.insertAdjacentText('afterbegin', '2 ');
+             p.insertAdjacentElement('afterend', document.createElement('hr'));
+             console.log(box.innerHTML);
+             console.log(document.body.innerHTML === box.outerHTML);
+             // Outside an element with no parent: nothing happens.
+             const loose = document.createElement('i');
+             console.log(loose.insertAdjacentElement('afterend', p));
+             loose.insertAdjacentText('beforebegin', 'x');
+             try { p.insertAdjacentElement('inside', loose); } catch (e) { console.log(e.name); }
+             try { p.insertAdjacentElement('afterbegin', 'text'); } catch (e) { console.log(e.name); }",
+        ),
+        [
+            "true",
+            "&lt;1&gt;<p id=\"p\">2 middle</p><hr><nav id=\"menu\">menu</nav>",
+            "true",
+            "null",
+            "SyntaxError",
+            "TypeError",
+        ]
+    );
 }

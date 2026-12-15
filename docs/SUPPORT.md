@@ -227,11 +227,11 @@ What scripts can use of the DOM:
 
 | Feature | Status | Notes |
 | --- | --- | --- |
-| `window`, `console` | partial | `window` is the global object. `console.log`, `info`, `debug`, `warn` and `error` are kept. |
+| `window`, `console` | partial | `window` is the global object. `console.log`, `info`, `debug`, `warn` and `error` are kept; an error shows the stack of where it was thrown. |
 | `document` | partial | Its tree, `title`, `URL`, `readyState`, `create*` methods and more. |
 | Finding nodes | supported | `querySelector(All)`, `getElementsBy*`, `matches`, `closest`; the same selectors as stylesheets. |
-| The tree | supported | Parents, children, siblings, `contains`, `nodeType`, `nodeName`, `nodeValue` and so on. |
-| Changing the tree | supported | `appendChild`, `insertBefore`, `remove`, `append`, `replaceWith`, `cloneNode`… The page is restyled and laid out again after changes. |
+| The tree | supported | Parents, children, siblings, `contains`, `compareDocumentPosition`, `nodeType` (and `Node.ELEMENT_NODE`…), `nodeName`, `nodeValue` and so on. |
+| Changing the tree | supported | `appendChild`, `insertBefore`, `remove`, `append`, `insertAdjacentElement`, `cloneNode`… The page is restyled and laid out again after changes. |
 | Other documents | partial | `document.implementation.createHTMLDocument`, as jQuery uses to parse HTML away from the page. |
 | `DOMParser` | partial | `parseFromString(markup, 'text/html')` without running scripts; `adoptNode` and `importNode`. |
 | Text | supported | `textContent` (read and set), `innerText` (as `textContent`), `data` on text and comments. |
