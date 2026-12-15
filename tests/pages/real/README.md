@@ -57,9 +57,13 @@ Older pages:
 The saved pages have no scripts, so this was checked live, with
 `--dump --js off`, `--dump --js on` and `--dump-console` (December 2026):
 
-- Script errors: Wikipedia none, or one when its fundraising banner is
-  fetched from another site that refuses it (as in browsers); the Rust
-  Book 3, docs.rs 2, MDN 1; Python docs and Discourse none.
+- Script errors: MDN 1 (its "Try it" and compatibility sections stay
+  empty); Wikipedia none, or one when its fundraising banner is fetched
+  from another site that refuses it (as in browsers); the Rust Book,
+  docs.rs, Python docs and Discourse none.
+- **docs.rs, scripts on:** rustdoc's toolbar items are columns (an icon,
+  then a label), and a button's brackets and a link's number wrap the
+  whole column, on lines of their own, rather than its label.
 - APIs the target sites' scripts use (first-load scripts only): custom
   elements (docs.rs, the Rust Book, MDN), shadow DOM (docs.rs, MDN), `Intl`
   (since removed) and `IntersectionObserver` (MDN). None uses

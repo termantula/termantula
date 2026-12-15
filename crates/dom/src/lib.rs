@@ -340,6 +340,13 @@ impl Element {
         self.custom_defined || !self.is_html() || !is_custom_element_name(self.name())
     }
 
+    /// For a `<template>`, the fragment that holds its contents, which are
+    /// not part of the page.
+    /// See https://html.spec.whatwg.org/multipage/scripting.html#template-contents
+    pub fn template_contents(&self) -> Option<NodeId> {
+        self.template_contents
+    }
+
     /// All of the element's attributes, in source order.
     pub fn attributes(&self) -> &[Attribute] {
         &self.attributes

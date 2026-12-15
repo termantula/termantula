@@ -53,12 +53,15 @@ impl Document {
     }
 
     /// Makes a new HTML element called `name` (in lower case, as HTML names
-    /// are), not yet in the tree.
+    /// are), not yet in the tree. A `<template>` gets an empty fragment for
+    /// its contents, as the parser gives it.
     pub fn create_element(&mut self, name: &str) -> NodeId {
+        let name = name.to_ascii_lowercase();
+        let template_contents = (name == "template").then(|| self.add(NodeData::Fragment));
         self.add(NodeData::Element(Element {
-            qual_name: QualName::new(None, ns!(html), LocalName::from(name.to_ascii_lowercase())),
+            qual_name: QualName::new(None, ns!(html), LocalName::from(name)),
             attributes: Vec::new(),
-            template_contents: None,
+            template_contents,
             shadow_root: None,
             mathml_annotation_xml_integration_point: false,
             state: ControlState::default(),

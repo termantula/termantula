@@ -252,6 +252,18 @@ pub(crate) fn install<'js>(ctx: &Ctx<'js>, shared: &Arc<Shared>) -> rquickjs::Re
 
     let s = reader(shared);
     functions.set(
+        "templateContents",
+        Function::new(ctx.clone(), move |id: u32| -> Option<u32> {
+            let document = lock(&s.document);
+            node(&document, id)
+                .and_then(|id| document.node(id).as_element())
+                .and_then(|element| element.template_contents())
+                .map(index)
+        })?,
+    )?;
+
+    let s = reader(shared);
+    functions.set(
         "attributeNames",
         Function::new(ctx.clone(), move |id: u32| -> Vec<String> {
             let document = lock(&s.document);

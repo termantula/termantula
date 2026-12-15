@@ -9,7 +9,7 @@
 // it (see dom.js).
 ((internals) => {
     "use strict";
-    const { native, elementClasses, idOf, hooks } = internals;
+    const { native, elementClasses, idOf, hooks, wrap } = internals;
     const { HTMLElement } = globalThis;
     // Kept, in case the page replaces it.
     const later = globalThis.setTimeout;
@@ -312,7 +312,17 @@
         set text(value) { this.textContent = value; }
     }
 
+    // Its contents are kept apart from the page, in a fragment.
+    // See https://html.spec.whatwg.org/multipage/scripting.html#the-template-element
+    class HTMLTemplateElement extends HTMLElement {
+        get content() {
+            const contents = native.templateContents(idOf(this));
+            return contents === null || contents === undefined ? null : wrap(contents);
+        }
+    }
+
     const classes = {
+        template: HTMLTemplateElement,
         a: HTMLAnchorElement, area: HTMLAreaElement, link: HTMLLinkElement,
         script: HTMLScriptElement, img: HTMLImageElement, iframe: HTMLIFrameElement,
         meta: HTMLMetaElement, base: HTMLBaseElement, style: HTMLStyleElement,

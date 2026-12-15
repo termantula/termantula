@@ -1380,6 +1380,30 @@
         dispatch(document, trusted(new Event("readystatechange")));
     };
 
+    // The element after or before a node among its siblings, on elements
+    // and on text and comments.
+    // See https://dom.spec.whatwg.org/#interface-nondocumenttypechildnode
+    const elementSiblings = {
+        nextElementSibling: {
+            configurable: true,
+            get() {
+                let node = this.nextSibling;
+                while (node !== null && node.nodeType !== 1) node = node.nextSibling;
+                return node;
+            },
+        },
+        previousElementSibling: {
+            configurable: true,
+            get() {
+                let node = this.previousSibling;
+                while (node !== null && node.nodeType !== 1) node = node.previousSibling;
+                return node;
+            },
+        },
+    };
+    Object.defineProperties(Element.prototype, elementSiblings);
+    Object.defineProperties(CharacterData.prototype, elementSiblings);
+
     const classes = {
         EventTarget, Node, Element, HTMLElement, SVGElement, CharacterData, DocumentType, Text, Comment, Document,
         DocumentFragment, ShadowRoot, HTMLSlotElement, DOMImplementation, DOMParser, DOMTokenList, DOMStringMap, Attr, NamedNodeMap, DOMException, Event, CustomEvent, UIEvent, MouseEvent,

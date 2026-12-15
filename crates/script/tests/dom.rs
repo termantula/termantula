@@ -313,3 +313,20 @@ fn the_scrolling_element_is_the_root_or_in_quirks_mode_the_body() {
         ["BackCompat true"]
     );
 }
+
+#[test]
+fn nodes_find_their_element_siblings() {
+    assert_eq!(
+        console(
+            "<div id=d><a>1</a> text <!--c--><b>2</b></div>",
+            "const d = document.getElementById('d');
+             const [a, b] = d.children;
+             console.log(a.nextElementSibling === b, b.previousElementSibling === a);
+             console.log(a.previousElementSibling, b.nextElementSibling);
+             // A text node has them too.
+             console.log(a.nextSibling.nextElementSibling === b, a.nextSibling.previousElementSibling === a);
+             console.log('nextElementSibling' in document);",
+        ),
+        ["true true", "null null", "true true", "false"]
+    );
+}

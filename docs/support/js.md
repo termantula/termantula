@@ -54,9 +54,10 @@ invalid one throws a `SyntaxError`), `getElementsByTagName`,
 *supported.*
 
 `parentNode`, `parentElement`, `childNodes`, `children`, first/last child and
-element child, siblings, `childElementCount`, `isConnected`, `contains`,
-`hasChildNodes`, `compareDocumentPosition`, `nodeType`, `nodeName`, `nodeValue`,
-`ownerDocument`, and the constants on `Node` and every node (`ELEMENT_NODE`,
+element child, siblings and element siblings (`nextElementSibling`),
+`childElementCount`, `isConnected`, `contains`, `hasChildNodes`,
+`compareDocumentPosition`, `nodeType`, `nodeName`, `nodeValue`, `ownerDocument`,
+and the constants on `Node` and every node (`ELEMENT_NODE`,
 `DOCUMENT_POSITION_FOLLOWING`…). Each node has one object, so `===` works and
 properties set on it stay.
 
@@ -123,23 +124,24 @@ is a new list each time it is read, and doesn't follow later changes.
 
 `HTMLAnchorElement`, `HTMLAreaElement`, `HTMLLinkElement`, `HTMLScriptElement`,
 `HTMLImageElement`, `HTMLIFrameElement`, `HTMLMetaElement`, `HTMLBaseElement`,
-`HTMLStyleElement`, `HTMLTitleElement` (and the form controls' below), with
-their attributes as properties: `a.href`, `link.rel`, `script.async`, `img.alt`,
-`meta.httpEquiv`... Addresses (`href`, `src`) read as the full URL, resolved
-against the page's base URL. An image has `complete`, `naturalWidth` and
-`naturalHeight`, and `width` and `height` (its attributes, or else its natural
-size; browsers give the size it is drawn at), and hears `load` or `error` once
-the viewer has fetched it (pages wait for this to take a placeholder away).
-Images aren't fetched in a dump or with `--images off`, so there they never
-load; nor are images that aren't in the page, so one made only to preload (`new
-Image()` with a `src`) never loads either. `new Image(width, height)` and `new
-Option(text, value, defaultSelected, selected)` make elements, as in browsers.
-Elements in SVG are `SVGElement`, and the doctype is `DocumentType`
-(`document.doctype`, with its `name`; `publicId` and `systemId` are always
-empty). A link (`<a>`, `<area>`) has the parts of its address, read and set
-(`a.protocol`, `a.hostname`, `a.pathname`, `a.search`...). `crossOrigin`,
-`relList`, and most numbers (`iframe.width`...) are not there yet; other
-elements are `HTMLElement`.
+`HTMLStyleElement`, `HTMLTitleElement`, `HTMLTemplateElement` (whose `content`
+is the fragment that holds what is in it, kept apart from the page) (and the
+form controls' below), with their attributes as properties: `a.href`,
+`link.rel`, `script.async`, `img.alt`, `meta.httpEquiv`... Addresses (`href`,
+`src`) read as the full URL, resolved against the page's base URL. An image has
+`complete`, `naturalWidth` and `naturalHeight`, and `width` and `height` (its
+attributes, or else its natural size; browsers give the size it is drawn at),
+and hears `load` or `error` once the viewer has fetched it (pages wait for this
+to take a placeholder away). Images aren't fetched in a dump or with `--images
+off`, so there they never load; nor are images that aren't in the page, so one
+made only to preload (`new Image()` with a `src`) never loads either. `new
+Image(width, height)` and `new Option(text, value, defaultSelected, selected)`
+make elements, as in browsers. Elements in SVG are `SVGElement`, and the doctype
+is `DocumentType` (`document.doctype`, with its `name`; `publicId` and
+`systemId` are always empty). A link (`<a>`, `<area>`) has the parts of its
+address, read and set (`a.protocol`, `a.hostname`, `a.pathname`, `a.search`...).
+`crossOrigin`, `relList`, and most numbers (`iframe.width`...) are not there
+yet; other elements are `HTMLElement`.
 
 ### Events
 

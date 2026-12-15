@@ -276,3 +276,26 @@ fn insert_adjacent_element_and_text_put_nodes_around_and_inside() {
         ]
     );
 }
+
+#[test]
+fn templates_keep_their_contents_apart() {
+    assert_eq!(
+        console(
+            "<p>a</p><template id=t><span>z</span></template>",
+            "const parsed = document.getElementById('t');
+             console.log(parsed.content.firstChild.textContent, parsed.content === parsed.content,
+                 parsed instanceof HTMLTemplateElement, parsed.childNodes.length);
+             // One made by a script, as docs.rs's toolbar makes one.
+             const made = document.createElement('template');
+             made.innerHTML = '<b>x</b><i>y</i>';
+             console.log(made.content.nodeType, made.content.childNodes.length, made.childNodes.length, made.innerHTML);
+             document.body.appendChild(made.content.cloneNode(true));
+             console.log(document.body.innerHTML);",
+        ),
+        [
+            "z true true 0",
+            "11 2 0 <b>x</b><i>y</i>",
+            "<p>a</p><template id=\"t\"><span>z</span></template><b>x</b><i>y</i>",
+        ]
+    );
+}
