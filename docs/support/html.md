@@ -25,11 +25,13 @@ Enter. `--dump` lists them under "References". `#id` links scroll within the
 page. A link holding blocks (a card with a heading and a summary, say) covers
 all the text in them, and its number starts the first line of the first block
 (Wikipedia's contents, `<a><div>Overview</div></a>`), unless that block is a
-flex, grid or table box or holds no text. A link number is never split across lines: where a word
-too wide for its line starts with one, the line breaks after the number, and a
-number wider than its line runs past the end. In a flex link (`display: flex`),
-the number goes into the first item if that holds text, otherwise it is an item
-of its own, so it doesn't wrap inside an icon.
+flex, grid or table box or holds no text. A link number is never split across
+lines: where a word too wide for its line starts with one, the line breaks after
+the number, and a number wider than its line runs past the end. In a flex or
+grid link or button (`display: flex`), whose children are items side by side or
+in a column, the number and a button's `[` go before the text of the first item
+that holds text, past any icon before it, and the `]` after the text of the
+last: rustdoc's toolbar, an icon above each label, reads `[19]Search [Summary]`.
 
 A link with content of which nothing is shown gets no number, and can't be
 selected: browsers show nothing there. Examples are a heading's permalink

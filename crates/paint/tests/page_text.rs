@@ -710,3 +710,47 @@ fn white_space_is_inherited() {
         "  a\n  b"
     );
 }
+
+#[test]
+fn marks_go_beside_the_label_of_a_column_of_an_icon_and_a_label() {
+    // As rustdoc's toolbar: each item an icon (an empty `::before`) above
+    // its label. The link's number and the button's brackets go around the
+    // label, not on lines of their own.
+    let page = render(
+        r#"<style>
+             .item { display: flex; flex-direction: column; align-items: center; width: 80px }
+             .item::before { content: ""; display: block; width: 18px; height: 16px }
+           </style>
+           <div style="display: flex">
+             <a class="item" href="/search"><span>Search</span></a>
+             <button class="item"><span>Summary</span></button>
+           </div>"#,
+        40,
+    );
+    let shown: Vec<&str> = page
+        .lines
+        .iter()
+        .map(|line| line.trim())
+        .filter(|line| !line.is_empty())
+        .collect();
+    assert_eq!(shown, ["[1]Search [Summary]"]);
+}
+
+#[test]
+fn marks_go_beside_text_in_flex_links_and_buttons() {
+    // Text straight in the container, and a `::before` with text first.
+    let page = render(
+        r#"<style>.f { display: flex } .f.t::before { content: "»" }</style>
+           <p><a class=f href=/a>Plain</a></p>
+           <p><a class="f t" href=/b><span>After</span></a></p>
+           <p><button class=f>Go</button></p>"#,
+        40,
+    );
+    let shown: Vec<&str> = page
+        .lines
+        .iter()
+        .map(|l| l.trim())
+        .filter(|l| !l.is_empty())
+        .collect();
+    assert_eq!(shown, ["[1]Plain", "[2]»After", "[Go]"]);
+}

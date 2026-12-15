@@ -6,8 +6,8 @@ input_file: tests/pages/real/wikipedia-tarantula.html
 1:1 " "  on #ffffff
 1:2 "Main menu"  #404244 on #ffffff bold
 1:11 "     "  on #ffffff
-1:16 "[1] Wikipedia The Free Encyclopedia"  #3366cc on #ffffff
-1:51 "                              "  on #ffffff
+1:16 "[1]Wikipedia The Free Encyclopedia"  #3366cc on #ffffff
+1:50 "                               "  on #ffffff
 2:1 "                                                                                "  on #ffffff
 3:1 "                          "  on #ffffff
 3:27 "[2]"  #404244 on #ffffff bold

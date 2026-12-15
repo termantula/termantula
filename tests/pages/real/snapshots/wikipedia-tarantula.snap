@@ -3,7 +3,7 @@ source: tests/pages.rs
 expression: text
 input_file: tests/pages/real/wikipedia-tarantula.html
 ---
- Main menu     [1] Wikipedia The Free Encyclopedia
+ Main menu     [1]Wikipedia The Free Encyclopedia
 
                           [2]    Search [3]Donate [4]Create account [5]Log in
 

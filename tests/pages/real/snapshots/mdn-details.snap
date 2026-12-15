@@ -3,7 +3,7 @@ source: tests/pages.rs
 expression: text
 input_file: tests/pages/real/mdn-details.html
 ---
-  [3]Elements   [4]<details>                               [    English (US)]
+  [3]Elements   [4]<details>                                    [English (US)]
 
 <details> HTML details disclosure element
 
@@ -338,11 +338,9 @@ widget.
   Help improve MDN
 
   Was this page helpful to you?
-   [
-   Yes ]
+   [Yes]
 
-   [
-   No ]
+   [No]
 
   [57]Learn how to contribute
 

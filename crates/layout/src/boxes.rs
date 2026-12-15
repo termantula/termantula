@@ -729,22 +729,37 @@ impl Builder<'_> {
     /// when images aren't shown (see [`Builder::keep_button`]).
     fn fill(&mut self, new: BoxId, id: NodeId, element: &Element) -> bool {
         let mut children = self.link_number(new, id, element);
-        let numbered = !children.is_empty();
+        let number = children.first().copied();
+        // The marks made here: those before the content (the number, `[`),
+        // and after it (`]`).
+        let mut before = children.clone();
+        let mut after = Vec::new();
         let button = element.name() == "button" && element.is_html();
         if button {
             self.add_control(new, id);
-            children.push(self.text_in(new, "["));
+            let open = self.text_in(new, "[");
+            children.push(open);
+            before.push(open);
         }
         children.extend(self.pseudo_box(new, element, true));
         children.extend(self.children_boxes(id, element));
         children.extend(self.pseudo_box(new, element, false));
         if button {
-            children.push(self.text_in(new, "]"));
+            let close = self.text_in(new, "]");
+            children.push(close);
+            after.push(close);
             if !self.keep_button(new, id, element, &mut children) {
                 return false;
             }
         }
-        if numbered {
+        if !before.is_empty() || !after.is_empty() {
+            before.retain(|mark| children.contains(mark));
+            self.marks_into_items(new, &mut children, &before, &after);
+        }
+        // Unless it went into an item above.
+        if let Some(number) = number
+            && children.first() == Some(&number)
+        {
             self.drop_hidden_link(new, id, &mut children);
             self.number_into_block(&mut children);
         }
@@ -910,6 +925,113 @@ impl Builder<'_> {
             return vec![self.new_box(BoxKind::Generated(number), None, style)];
         }
         Vec::new()
+    }
+
+    /// Moves the marks a link or button `new` puts around its content,
+    /// `before` it (its number, `[`) and `after` it (`]`), into the first and
+    /// last of its `children` that show text, if it is a flex or grid
+    /// container. Its children are then its items, side by side or in a
+    /// column, such as an icon above a label: a mark of its own would be an
+    /// item of its own, on a line of its own, rather than beside the label.
+    fn marks_into_items(
+        &mut self,
+        new: BoxId,
+        children: &mut Vec<BoxId>,
+        before: &[BoxId],
+        after: &[BoxId],
+    ) {
+        let display = self.boxes[new.0].style.display;
+        if !matches!(
+            display,
+            Display::Flex | Display::InlineFlex | Display::Grid | Display::InlineGrid
+        ) {
+            return;
+        }
+        let marks = |child: &BoxId| before.contains(child) || after.contains(child);
+        let with_text: Vec<BoxId> = children
+            .iter()
+            .copied()
+            .filter(|child| {
+                !marks(child) && (self.text_among(&[*child]).0 || self.has_generated_text(*child))
+            })
+            .collect();
+        let (Some(&first), Some(&last)) = (with_text.first(), with_text.last()) else {
+            return;
+        };
+        children.retain(|child| !marks(child));
+        // Into a box that holds others; beside text that is an item itself,
+        // as that goes in one anonymous item with what is beside it.
+        if self.holds_inline_content(first) {
+            let first = self.innermost(first, true);
+            let mut held = std::mem::take(&mut self.boxes[first.0].children);
+            while held
+                .first()
+                .is_some_and(|&child| self.is_collapsible_space(child))
+            {
+                held.remove(0);
+            }
+            held.splice(0..0, before.iter().copied());
+            self.boxes[first.0].children = held;
+        } else if let Some(at) = children.iter().position(|&child| child == first) {
+            children.splice(at..at, before.iter().copied());
+        }
+        if self.holds_inline_content(last) {
+            let last = self.innermost(last, false);
+            let mut held = std::mem::take(&mut self.boxes[last.0].children);
+            while held
+                .last()
+                .is_some_and(|&child| self.is_collapsible_space(child))
+            {
+                held.pop();
+            }
+            held.extend(after.iter().copied());
+            self.boxes[last.0].children = held;
+        } else if let Some(at) = children.iter().position(|&child| child == last) {
+            children.splice(at + 1..at + 1, after.iter().copied());
+        }
+    }
+
+    /// Whether box `id`, or a box in it, is text that the stylesheet put
+    /// there (`::before`, `::after`).
+    fn has_generated_text(&self, id: BoxId) -> bool {
+        // A list to visit rather than recursion, for deeply nested pages.
+        let mut stack = vec![id];
+        while let Some(id) = stack.pop() {
+            let layout_box = &self.boxes[id.0];
+            if matches!(&layout_box.kind, BoxKind::Generated(text) if !text.trim().is_empty()) {
+                return true;
+            }
+            stack.extend(layout_box.children.iter().copied());
+        }
+        false
+    }
+
+    /// Whether `id` is a box that holds others, so marks can go in it: a
+    /// block or an inline box, not text.
+    fn holds_inline_content(&self, id: BoxId) -> bool {
+        matches!(
+            self.boxes[id.0].kind,
+            BoxKind::Block | BoxKind::AnonymousBlock | BoxKind::Inline
+        )
+    }
+
+    /// The box whose line is `item`'s first (`first`) or last line: it, or
+    /// the block that starts or ends it, and so on, down to one holding
+    /// inline content.
+    fn innermost(&self, item: BoxId, first: bool) -> BoxId {
+        let mut target = item;
+        loop {
+            let children = &self.boxes[target.0].children;
+            let edge = if first {
+                children.first()
+            } else {
+                children.last()
+            };
+            match edge {
+                Some(&child) if self.boxes[child.0].kind.is_block_level() => target = child,
+                _ => return target,
+            }
+        }
     }
 
     /// Moves a link's number, the first of its `children`, to the start of

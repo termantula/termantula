@@ -8,16 +8,18 @@ block <html> at 0,0 size 640x23712
     block <div#mw-aria-live-region> at 0,0 size 640x0
     block <div> at 0,0 size 640x64
       block <header> at 0,0 size 640x64
-        block <div> at 24,0 size 376x16
+        block <div> at 24,0 size 368x16
           block <nav> at 24,0 size 72x16
             block <div#vector-main-menu-dropdown> at 12,0 size 96x16
               block <label#vector-main-menu-dropdown-label> control at 12,0 size 96x16
                 anonymous block at 12,0 size 96x0
                 block <span> at 11,0 size 98x16
                   line at y 0: " Main menu"
-          block <a> link 1 "/wiki/Main_Page" at 116,0 size 280x16
-            block <span> at 116,0 size 280x16
-              line at y 0: "               [1] Wikipedia The Free Encyclopedia"
+          block <a> link 1 "/wiki/Main_Page" at 116,0 size 272x16
+            anonymous block at 116,0 size 24x16
+              line at y 0: "               [1]"
+            block <span> at 140,0 size 248x16
+              line at y 0: "                  Wikipedia The Free Encyclopedia"
         block <div> at 24,32 size 592x16
           block <div#p-search> at 24,32 size 288x16
             float <a> link 2 "/wiki/Special:Search" at 200,32 size 112x16

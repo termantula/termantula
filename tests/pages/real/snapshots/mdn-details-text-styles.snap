@@ -7,11 +7,9 @@ input_file: tests/pages/real/mdn-details.html
 1:3 "[3]Elements"  #000000 on #f7f7f8
 1:14 "   "  on #f7f7f8
 1:17 "[4]<details>"  #000000 on #f7f7f8
-1:29 "                               "  on #f7f7f8
-1:60 "["  #000000 on #f7f7f8
-1:61 "    "  on #f7f7f8
-1:65 "English (US)]"  #000000 on #f7f7f8
-1:78 "   "  on #f7f7f8
+1:29 "                                    "  on #f7f7f8
+1:65 "[English (US)]"  #000000 on #f7f7f8
+1:79 "  "  on #f7f7f8
 3:1 "<details>"  #000000 on #edeef0 underline
 3:10 " HTML details disclosure element"  #000000 underline
 5:1 "                                                                                "  on #e5fcec
@@ -652,118 +650,112 @@ input_file: tests/pages/real/mdn-details.html
 335:3 "Was this page helpful to you?"  #000000 on #f7f7f8
 335:32 "                                                 "  on #f7f7f8
 336:1 "   "  on #f7f7f8
-336:4 "["  #065b29 on #f7f7f8
-336:5 "                                                                            "  on #f7f7f8
-337:1 "   "  on #f7f7f8
-337:4 "Yes ]"  #065b29 on #f7f7f8
-337:9 "                                                                        "  on #f7f7f8
-338:1 "                                                                                "  on #f7f7f8
-339:1 "   "  on #f7f7f8
-339:4 "["  #d31232 on #f7f7f8
-339:5 "                                                                            "  on #f7f7f8
-340:1 "   "  on #f7f7f8
-340:4 "No ]"  #d31232 on #f7f7f8
-340:8 "                                                                         "  on #f7f7f8
+336:4 "[Yes]"  #065b29 on #f7f7f8
+336:9 "                                                                        "  on #f7f7f8
+337:1 "                                                                                "  on #f7f7f8
+338:1 "   "  on #f7f7f8
+338:4 "[No]"  #d31232 on #f7f7f8
+338:8 "                                                                         "  on #f7f7f8
+339:1 "                                                                                "  on #f7f7f8
+340:1 "  "  on #f7f7f8
+340:3 "[57]Learn how to contribute"  #044c9f on #f7f7f8 underline
+340:30 "                                                   "  on #f7f7f8
 341:1 "                                                                                "  on #f7f7f8
-342:1 "  "  on #f7f7f8
-342:3 "[57]Learn how to contribute"  #044c9f on #f7f7f8 underline
-342:30 "                                                   "  on #f7f7f8
-343:1 "                                                                                "  on #f7f7f8
-344:1 "                                                                                "  on #f7f7f8
-345:1 "  "  on #f7f7f8
-345:3 "This page was last modified on Nov 12, 2026 by "  #000000 on #f7f7f8
-345:50 "[58]MDN contributors"  #044c9f on #f7f7f8 underline
-345:70 "."  #000000 on #f7f7f8
-345:71 "          "  on #f7f7f8
-346:1 "  "  on #f7f7f8
-346:3 "[59]View this page on GitHub"  #044c9f on #f7f7f8 underline
-346:31 " • "  #000000 on #f7f7f8
-346:34 "[60]Report a problem with this content"  #044c9f on #f7f7f8 underline
-346:72 "         "  on #f7f7f8
-347:1 "                                                                                "  on #f7f7f8
+342:1 "                                                                                "  on #f7f7f8
+343:1 "  "  on #f7f7f8
+343:3 "This page was last modified on Nov 12, 2026 by "  #000000 on #f7f7f8
+343:50 "[58]MDN contributors"  #044c9f on #f7f7f8 underline
+343:70 "."  #000000 on #f7f7f8
+343:71 "          "  on #f7f7f8
+344:1 "  "  on #f7f7f8
+344:3 "[59]View this page on GitHub"  #044c9f on #f7f7f8 underline
+344:31 " • "  #000000 on #f7f7f8
+344:34 "[60]Report a problem with this content"  #044c9f on #f7f7f8 underline
+344:72 "         "  on #f7f7f8
+345:1 "                                                                                "  on #f7f7f8
+351:1 "                                                                                "  on #f7f7f8
+352:1 "Your blueprint for a better internet."  #51565d on #f7f7f8
+352:38 "                                           "  on #f7f7f8
 353:1 "                                                                                "  on #f7f7f8
-354:1 "Your blueprint for a better internet."  #51565d on #f7f7f8
-354:38 "                                           "  on #f7f7f8
-355:1 "                                                                                "  on #f7f7f8
+354:1 "                                                                                "  on #f7f7f8
+355:1 "[61]"  #51565d on #f7f7f8 underline
+355:5 "  "  on #f7f7f8
+355:7 "[62]"  #51565d on #f7f7f8 underline
+355:11 " "  on #f7f7f8
+355:12 "[63]"  #51565d on #f7f7f8 underline
+355:16 "  "  on #f7f7f8
+355:18 "[64]"  #51565d on #f7f7f8 underline
+355:22 " "  on #f7f7f8
+355:23 "[65]"  #51565d on #f7f7f8 underline
+355:27 "                                                      "  on #f7f7f8
 356:1 "                                                                                "  on #f7f7f8
-357:1 "[61]"  #51565d on #f7f7f8 underline
-357:5 "  "  on #f7f7f8
-357:7 "[62]"  #51565d on #f7f7f8 underline
-357:11 " "  on #f7f7f8
-357:12 "[63]"  #51565d on #f7f7f8 underline
-357:16 "  "  on #f7f7f8
-357:18 "[64]"  #51565d on #f7f7f8 underline
-357:22 " "  on #f7f7f8
-357:23 "[65]"  #51565d on #f7f7f8 underline
-357:27 "                                                      "  on #f7f7f8
-358:1 "                                                                                "  on #f7f7f8
+357:1 "                                                                                "  on #f7f7f8
+358:1 "MDN"  #51565d on #f7f7f8
+358:4 "                                      "  on #f7f7f8
+358:42 "Contribute"  #51565d on #f7f7f8
+358:52 "                             "  on #f7f7f8
 359:1 "                                                                                "  on #f7f7f8
-360:1 "MDN"  #51565d on #f7f7f8
-360:4 "                                      "  on #f7f7f8
-360:42 "Contribute"  #51565d on #f7f7f8
-360:52 "                             "  on #f7f7f8
-361:1 "                                                                                "  on #f7f7f8
-362:1 "[66] About"  #51565d on #f7f7f8 underline
-362:11 "                               "  on #f7f7f8
-362:42 "[72] MDN Community"  #51565d on #f7f7f8 underline
-362:60 "                     "  on #f7f7f8
-363:1 "[67] Blog"  #51565d on #f7f7f8 underline
-363:10 "                                "  on #f7f7f8
-363:42 "[73] Community resources"  #51565d on #f7f7f8 underline
-363:66 "               "  on #f7f7f8
+360:1 "[66] About"  #51565d on #f7f7f8 underline
+360:11 "                               "  on #f7f7f8
+360:42 "[72] MDN Community"  #51565d on #f7f7f8 underline
+360:60 "                     "  on #f7f7f8
+361:1 "[67] Blog"  #51565d on #f7f7f8 underline
+361:10 "                                "  on #f7f7f8
+361:42 "[73] Community resources"  #51565d on #f7f7f8 underline
+361:66 "               "  on #f7f7f8
+362:1 "                                                                                "  on #f7f7f8
+363:1 "[68] Mozilla careers"  #51565d on #f7f7f8 underline
+363:21 "                     "  on #f7f7f8
+363:42 "[74] Writing guidelines"  #51565d on #f7f7f8 underline
+363:65 "                "  on #f7f7f8
 364:1 "                                                                                "  on #f7f7f8
-365:1 "[68] Mozilla careers"  #51565d on #f7f7f8 underline
-365:21 "                     "  on #f7f7f8
-365:42 "[74] Writing guidelines"  #51565d on #f7f7f8 underline
-365:65 "                "  on #f7f7f8
+365:1 "[69] Advertise with us"  #51565d on #f7f7f8 underline
+365:23 "                   "  on #f7f7f8
+365:42 "[75] MDN Discord"  #51565d on #f7f7f8 underline
+365:58 "                       "  on #f7f7f8
 366:1 "                                                                                "  on #f7f7f8
-367:1 "[69] Advertise with us"  #51565d on #f7f7f8 underline
-367:23 "                   "  on #f7f7f8
-367:42 "[75] MDN Discord"  #51565d on #f7f7f8 underline
-367:58 "                       "  on #f7f7f8
-368:1 "                                                                                "  on #f7f7f8
-369:1 "[70] MDN Plus"  #51565d on #f7f7f8 underline
-369:14 "                            "  on #f7f7f8
-369:42 "[76] MDN on GitHub"  #51565d on #f7f7f8 underline
-369:60 "                     "  on #f7f7f8
-370:1 "[71] Product help"  #51565d on #f7f7f8 underline
-370:18 "                                                               "  on #f7f7f8
+367:1 "[70] MDN Plus"  #51565d on #f7f7f8 underline
+367:14 "                            "  on #f7f7f8
+367:42 "[76] MDN on GitHub"  #51565d on #f7f7f8 underline
+367:60 "                     "  on #f7f7f8
+368:1 "[71] Product help"  #51565d on #f7f7f8 underline
+368:18 "                                                               "  on #f7f7f8
+369:1 "                                                                                "  on #f7f7f8
+370:1 "                                                                                "  on #f7f7f8
 371:1 "                                                                                "  on #f7f7f8
-372:1 "                                                                                "  on #f7f7f8
+372:1 "Developers"  #51565d on #f7f7f8
+372:11 "                                                                      "  on #f7f7f8
 373:1 "                                                                                "  on #f7f7f8
-374:1 "Developers"  #51565d on #f7f7f8
-374:11 "                                                                      "  on #f7f7f8
-375:1 "                                                                                "  on #f7f7f8
-376:1 "[77] Web technologies"  #51565d on #f7f7f8 underline
-376:22 "                                                           "  on #f7f7f8
-377:1 "[78] Learn web development"  #51565d on #f7f7f8 underline
-377:27 "                                                      "  on #f7f7f8
+374:1 "[77] Web technologies"  #51565d on #f7f7f8 underline
+374:22 "                                                           "  on #f7f7f8
+375:1 "[78] Learn web development"  #51565d on #f7f7f8 underline
+375:27 "                                                      "  on #f7f7f8
+376:1 "                                                                                "  on #f7f7f8
+377:1 "[79] Guides"  #51565d on #f7f7f8 underline
+377:12 "                                                                     "  on #f7f7f8
 378:1 "                                                                                "  on #f7f7f8
-379:1 "[79] Guides"  #51565d on #f7f7f8 underline
-379:12 "                                                                     "  on #f7f7f8
+379:1 "[80] Tutorials"  #51565d on #f7f7f8 underline
+379:15 "                                                                  "  on #f7f7f8
 380:1 "                                                                                "  on #f7f7f8
-381:1 "[80] Tutorials"  #51565d on #f7f7f8 underline
-381:15 "                                                                  "  on #f7f7f8
-382:1 "                                                                                "  on #f7f7f8
-383:1 "[81] Glossary"  #51565d on #f7f7f8 underline
-383:14 "                                                                   "  on #f7f7f8
-384:1 "[82] Hacks blog"  #51565d on #f7f7f8 underline
-384:16 "                                                                 "  on #f7f7f8
-385:1 "                                                                                "  on #f7f7f8
-386:1 "   "  on #f7f7f8
-386:4 "[83]Website Privacy Notice"  #51565d on #f7f7f8 underline
-386:30 "  "  on #f7f7f8
-386:32 "[84]Telemetry Settings"  #51565d on #f7f7f8 underline
-386:54 "  "  on #f7f7f8
-386:56 "[85]Legal"  #51565d on #f7f7f8 underline
-386:65 "                "  on #f7f7f8
-387:1 "   "  on #f7f7f8
-387:4 "[86]Community Participation Guidelines"  #51565d on #f7f7f8 underline
-387:42 "                                       "  on #f7f7f8
-388:1 "                                                                                "  on #f7f7f8
-389:1 "Portions of this content are ©1998–2026 by individual mozilla.org contributors."  #51565d on #f7f7f8
-389:80 " "  on #f7f7f8
-390:1 "Content available under "  #51565d on #f7f7f8
-390:25 "[87]a Creative Commons license"  #51565d on #f7f7f8 underline
-390:55 "."  #51565d on #f7f7f8
-390:56 "                         "  on #f7f7f8
+381:1 "[81] Glossary"  #51565d on #f7f7f8 underline
+381:14 "                                                                   "  on #f7f7f8
+382:1 "[82] Hacks blog"  #51565d on #f7f7f8 underline
+382:16 "                                                                 "  on #f7f7f8
+383:1 "                                                                                "  on #f7f7f8
+384:1 "   "  on #f7f7f8
+384:4 "[83]Website Privacy Notice"  #51565d on #f7f7f8 underline
+384:30 "  "  on #f7f7f8
+384:32 "[84]Telemetry Settings"  #51565d on #f7f7f8 underline
+384:54 "  "  on #f7f7f8
+384:56 "[85]Legal"  #51565d on #f7f7f8 underline
+384:65 "                "  on #f7f7f8
+385:1 "   "  on #f7f7f8
+385:4 "[86]Community Participation Guidelines"  #51565d on #f7f7f8 underline
+385:42 "                                       "  on #f7f7f8
+386:1 "                                                                                "  on #f7f7f8
+387:1 "Portions of this content are ©1998–2026 by individual mozilla.org contributors."  #51565d on #f7f7f8
+387:80 " "  on #f7f7f8
+388:1 "Content available under "  #51565d on #f7f7f8
+388:25 "[87]a Creative Commons license"  #51565d on #f7f7f8 underline
+388:55 "."  #51565d on #f7f7f8
+388:56 "                         "  on #f7f7f8

@@ -953,12 +953,9 @@ fn a_link_number_stays_out_of_an_icon_in_a_flex_link() {
     let html = "<a href=#more style='display: flex'>\
                 <span style='width: 16px'><svg viewBox='0 0 32 32' width=1em height=1em></svg></span>\
                 More</a>";
-    // The number, then the icon's two columns (not drawn here), then the
-    // text, on one row.
-    assert_eq!(
-        lines(html),
-        [(0.0, "[1]".to_string()), (0.0, "     More".to_string())]
-    );
+    // The icon's two columns (not drawn here), then the number beside the
+    // text, as the item with text holds it.
+    assert_eq!(lines(html), [(0.0, "  [1]More".to_string())]);
 }
 
 #[test]

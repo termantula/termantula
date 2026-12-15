@@ -3,8 +3,8 @@ source: tests/pages.rs
 expression: layout
 input_file: tests/pages/real/mdn-details.html
 ---
-block <html> at 0,0 size 640x6256
-  block <body> at 0,0 size 640x6256
+block <html> at 0,0 size 640x6224
+  block <body> at 0,0 size 640x6224
     block <header> at 0,0 size 640x32
       block <nav> at 0,0 size 640x16
         block <div> at 0,0 size 22.40x16
@@ -21,21 +21,17 @@ block <html> at 0,0 size 640x6256
           block <li> at 130,16 size 96x16
             block <a> link 4 "/en-US/docs/Web/HTML/Reference/Elements/details" at 130,16 size 96x16
               line at y 16: "                [4]<details>"
-        block <mdn-collection-save-button> at 448,16 size 0x0
-        block <mdn-color-theme> at 456,16 size 0x0
-          block <div> at 456,16 size 0x0
-        block <mdn-language-switcher> at 464,16 size 176x16
-          block <div> at 464,16 size 176x16
-            block <button> control at 464,16 size 176x16
-              anonymous block at 472,16 size 8x16
-                line at y 16: "                                                           ["
-              block  at 484,16 size 20x0
-              block <span#current-locale> at 508,16 size 96x16
-                line at y 16: "                                                                English (US)"
-              anonymous block at 608,16 size 8x16
-                line at y 16: "                                                                            ]"
-    block <div> at 0,32 size 640x5616
-      block <div> at 0,32 size 640x5616
+        block <mdn-collection-save-button> at 464,16 size 0x0
+        block <mdn-color-theme> at 472,16 size 0x0
+          block <div> at 472,16 size 0x0
+        block <mdn-language-switcher> at 480,16 size 160x16
+          block <div> at 480,16 size 160x16
+            block <button> control at 480,16 size 160x16
+              block  at 488,16 size 20x0
+              block <span#current-locale> at 512,16 size 112x16
+                line at y 16: "                                                                [English (US)]"
+    block <div> at 0,32 size 640x5584
+      block <div> at 0,32 size 640x5584
         block <div> at 0,32 size 640x272
           anonymous block at 0,32 size 640x0
           block <h1> at 0,48 size 640x16
@@ -99,7 +95,7 @@ block <html> at 0,0 size 640x6256
               block <li> at 0,480 size 200x16
                 line at y 480: "[15]See also"
           block <mdn-placement-sidebar> at 640,320 size 0x0
-        block <div> at 0,512 size 640x5136
+        block <div> at 0,512 size 640x5104
           block <section> at 0,512 size 640x16
             block <h2#try_it> at 0,512 size 640x16
               line at y 512: "[16]Try it"
@@ -440,112 +436,108 @@ block <html> at 0,0 size 640x6256
                 line at y 5248: "   * [55]<summary>"
               block <li> marker "* " at 40,5264 size 600x16
                 line at y 5264: "   * [56]::details-content"
-          block <section> at 0,5312 size 640x256
-            block <div> at 16,5328 size 608x224
+          block <section> at 0,5312 size 640x224
+            block <div> at 16,5328 size 608x192
               block <div> at 16,5328 size 608x0
               block <h2#feedback> at 16,5328 size 608x16
                 line at y 5328: "  Help improve MDN"
-              block <mdn-content-feedback> at 16,5360 size 608x112
-                block <fieldset> at 16,5360 size 608x112
+              block <mdn-content-feedback> at 16,5360 size 608x80
+                block <fieldset> at 16,5360 size 608x80
                   block <label> at 16,5360 size 608x16
                     line at y 5360: "  Was this page helpful to you?"
-                  block <div> at 16,5376 size 608x96
-                    block <mdn-button> at 16,5376 size 608x48
-                      block <button> control at 16,5376 size 608x48
+                  block <div> at 16,5376 size 608x64
+                    block <mdn-button> at 16,5376 size 608x32
+                      block <button> control at 16,5376 size 608x32
+                        block <span> at 24,5376 size 592x0
                         anonymous block at 24,5376 size 592x16
-                          line at y 5376: "   ["
-                        block <span> at 24,5392 size 592x0
-                        anonymous block at 24,5392 size 592x16
-                          line at y 5392: "   Yes ]"
-                    block <mdn-button> at 16,5424 size 608x48
-                      block <button> control at 16,5424 size 608x48
-                        anonymous block at 24,5424 size 592x16
-                          line at y 5424: "   ["
-                        block <span> at 24,5440 size 592x0
-                        anonymous block at 24,5440 size 592x16
-                          line at y 5440: "   No ]"
-              anonymous block at 16,5472 size 608x16
-                line at y 5472: "  [57]Learn how to contribute"
-              block <p> at 16,5520 size 608x16
-                line at y 5520: "  This page was last modified on Nov 12, 2026 by [58]MDN contributors."
-              block <div> at 16,5536 size 608x16
-                line at y 5536: "  [59]View this page on GitHub • [60]Report a problem with this content"
-    block <div> at 0,5648 size 640x608
-      anonymous block at 0,5648 size 640x0
-      block <footer> at 0,5648 size 640x608
-        block <div> at 0,5648 size 640x528
-          block <div> at 0,5648 size 640x32
-            block <a> at 0,5648 size 0x0
-            block <p> at 0,5664 size 296x16
-              line at y 5664: "Your blueprint for a better internet."
-          block <ul> at 0,5712 size 640x16
-            block <li> at 0,5712 size 32x16
-              line at y 5712: "[61]"
-            block <li> at 44,5712 size 32x16
-              line at y 5712: "      [62]"
-            block <li> at 88,5712 size 32x16
-              line at y 5712: "           [63]"
-            block <li> at 132,5712 size 32x16
-              line at y 5712: "                 [64]"
-            block <li> at 176,5712 size 32x16
-              line at y 5712: "                      [65]"
-          block <dl> at 0,5760 size 312x192
-            block <dt> at 0,5760 size 312x16
-              line at y 5760: "MDN"
-            block <li> at 0,5792 size 312x16
-              line at y 5792: "[66] About"
+                          line at y 5376: "   [Yes]"
+                    block <mdn-button> at 16,5408 size 608x32
+                      block <button> control at 16,5408 size 608x32
+                        block <span> at 24,5408 size 592x0
+                        anonymous block at 24,5408 size 592x16
+                          line at y 5408: "   [No]"
+              anonymous block at 16,5440 size 608x16
+                line at y 5440: "  [57]Learn how to contribute"
+              block <p> at 16,5488 size 608x16
+                line at y 5488: "  This page was last modified on Nov 12, 2026 by [58]MDN contributors."
+              block <div> at 16,5504 size 608x16
+                line at y 5504: "  [59]View this page on GitHub • [60]Report a problem with this content"
+    block <div> at 0,5616 size 640x608
+      anonymous block at 0,5616 size 640x0
+      block <footer> at 0,5616 size 640x608
+        block <div> at 0,5616 size 640x528
+          block <div> at 0,5616 size 640x32
+            block <a> at 0,5616 size 0x0
+            block <p> at 0,5632 size 296x16
+              line at y 5632: "Your blueprint for a better internet."
+          block <ul> at 0,5680 size 640x16
+            block <li> at 0,5680 size 32x16
+              line at y 5680: "[61]"
+            block <li> at 44,5680 size 32x16
+              line at y 5680: "      [62]"
+            block <li> at 88,5680 size 32x16
+              line at y 5680: "           [63]"
+            block <li> at 132,5680 size 32x16
+              line at y 5680: "                 [64]"
+            block <li> at 176,5680 size 32x16
+              line at y 5680: "                      [65]"
+          block <dl> at 0,5728 size 312x192
+            block <dt> at 0,5728 size 312x16
+              line at y 5728: "MDN"
+            block <li> at 0,5760 size 312x16
+              line at y 5760: "[66] About"
+            block <li> at 0,5776 size 312x16
+              line at y 5776: "[67] Blog"
             block <li> at 0,5808 size 312x16
-              line at y 5808: "[67] Blog"
+              line at y 5808: "[68] Mozilla careers"
             block <li> at 0,5840 size 312x16
-              line at y 5840: "[68] Mozilla careers"
+              line at y 5840: "[69] Advertise with us"
             block <li> at 0,5872 size 312x16
-              line at y 5872: "[69] Advertise with us"
-            block <li> at 0,5904 size 312x16
-              line at y 5904: "[70] MDN Plus"
-            block <li> at 0,5920 size 312x16
-              line at y 5920: "[71] Product help"
-          block <dl> at 328,5760 size 312x160
-            block <dt> at 328,5760 size 312x16
-              line at y 5760: "                                         Contribute"
-            block <li> at 328,5792 size 312x16
-              line at y 5792: "                                         [72] MDN Community"
+              line at y 5872: "[70] MDN Plus"
+            block <li> at 0,5888 size 312x16
+              line at y 5888: "[71] Product help"
+          block <dl> at 328,5728 size 312x160
+            block <dt> at 328,5728 size 312x16
+              line at y 5728: "                                         Contribute"
+            block <li> at 328,5760 size 312x16
+              line at y 5760: "                                         [72] MDN Community"
+            block <li> at 328,5776 size 312x16
+              line at y 5776: "                                         [73] Community resources"
             block <li> at 328,5808 size 312x16
-              line at y 5808: "                                         [73] Community resources"
+              line at y 5808: "                                         [74] Writing guidelines"
             block <li> at 328,5840 size 312x16
-              line at y 5840: "                                         [74] Writing guidelines"
+              line at y 5840: "                                         [75] MDN Discord"
             block <li> at 328,5872 size 312x16
-              line at y 5872: "                                         [75] MDN Discord"
-            block <li> at 328,5904 size 312x16
-              line at y 5904: "                                         [76] MDN on GitHub"
-          block <dl> at 0,5984 size 312x192
-            block <dt> at 0,5984 size 312x16
-              line at y 5984: "Developers"
-            block <li> at 0,6016 size 312x16
-              line at y 6016: "[77] Web technologies"
+              line at y 5872: "                                         [76] MDN on GitHub"
+          block <dl> at 0,5952 size 312x192
+            block <dt> at 0,5952 size 312x16
+              line at y 5952: "Developers"
+            block <li> at 0,5984 size 312x16
+              line at y 5984: "[77] Web technologies"
+            block <li> at 0,6000 size 312x16
+              line at y 6000: "[78] Learn web development"
             block <li> at 0,6032 size 312x16
-              line at y 6032: "[78] Learn web development"
+              line at y 6032: "[79] Guides"
             block <li> at 0,6064 size 312x16
-              line at y 6064: "[79] Guides"
+              line at y 6064: "[80] Tutorials"
             block <li> at 0,6096 size 312x16
-              line at y 6096: "[80] Tutorials"
-            block <li> at 0,6128 size 312x16
-              line at y 6128: "[81] Glossary"
-            block <li> at 0,6144 size 312x16
-              line at y 6144: "[82] Hacks blog"
-        block <div> at 0,6176 size 640x80
-          block <a> at 0,6176 size 0x0
-          block <ul> at 24,6176 size 616x32
-            block <li> at 24,6176 size 208x16
-              line at y 6176: "   [83]Website Privacy Notice"
-            block <li> at 248,6176 size 176x16
-              line at y 6176: "                               [84]Telemetry Settings"
-            block <li> at 440,6176 size 72x16
-              line at y 6176: "                                                       [85]Legal"
-            block <li> at 24,6192 size 304x16
-              line at y 6192: "   [86]Community Participation Guidelines"
-          block <p> at 0,6224 size 640x32
-            line at y 6224: "Portions of this content are ©1998–2026 by individual mozilla.org contributors."
-            line at y 6240: "Content available under [87]a Creative Commons license."
+              line at y 6096: "[81] Glossary"
+            block <li> at 0,6112 size 312x16
+              line at y 6112: "[82] Hacks blog"
+        block <div> at 0,6144 size 640x80
+          block <a> at 0,6144 size 0x0
+          block <ul> at 24,6144 size 616x32
+            block <li> at 24,6144 size 208x16
+              line at y 6144: "   [83]Website Privacy Notice"
+            block <li> at 248,6144 size 176x16
+              line at y 6144: "                               [84]Telemetry Settings"
+            block <li> at 440,6144 size 72x16
+              line at y 6144: "                                                       [85]Legal"
+            block <li> at 24,6160 size 304x16
+              line at y 6160: "   [86]Community Participation Guidelines"
+          block <p> at 0,6192 size 640x32
+            line at y 6192: "Portions of this content are ©1998–2026 by individual mozilla.org contributors."
+            line at y 6208: "Content available under [87]a Creative Commons license."
     block <ul> at 2,-320 size 636x0
       block <li> at 42,-320 size 596x0
         block <a> link 1 "#content" at 2,-320 size 636x48
