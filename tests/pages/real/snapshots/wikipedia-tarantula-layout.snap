@@ -183,10 +183,13 @@ block <html> at 0,0 size 640x23881
         block <div> at 24,912.05 size 592x22524.95
           block <main#content> at 24,912.05 size 592x22524.95
             block <header> at 24,912.05 size 592x16
-              block <h1#firstHeading> at 24,912.05 size 508x16
+              block <h1#firstHeading> at 24,912.05 size 484x16
                 line at y 912.05: "   Tarantula"
-              block <div#p-lang-btn> at 532,912.05 size 96x16
-                line at y 912.05: "                                                                   80 languages"
+              block <div#p-lang-btn> at 508,912.05 size 120x16
+                block <label#p-lang-btn-label> control at 508,912.05 size 120x16
+                  anonymous block at 519,912.05 size 98x16
+                    line at y 912.05: "                                                                 80 languages"
+                  block  at 519,928.05 size 12x0
             block <div> at 24,928.05 size 592x16
               block <div> at 24,928.05 size 592x16
                 block <div#left-navigation> at 16,928.05 size 184x16

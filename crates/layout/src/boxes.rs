@@ -801,7 +801,8 @@ impl Builder<'_> {
     /// Characters from fonts' private areas (icon fonts draw pictures
     /// there) are left out; one that is absolutely positioned is too, as
     /// it is nearly always a decoration. Replaced elements such as images
-    /// and form fields have none, as in browsers.
+    /// and form fields have none, as in browsers. One with no text has no
+    /// box, unless it is a flex or grid item, which takes its room.
     /// See https://www.w3.org/TR/css-pseudo-4/#generated-content
     fn pseudo_box(&mut self, parent: BoxId, element: &Element, before: bool) -> Option<BoxId> {
         let parent_style = &self.boxes[parent.0].style;
@@ -846,12 +847,22 @@ impl Builder<'_> {
             }
         }
         text.retain(|ch| !is_private_use(ch));
-        if text.is_empty() {
-            return None;
-        }
         let mut style = pseudo.clone();
         style.before = None;
         style.after = None;
+        if text.is_empty() {
+            // Nothing to show, but an item of a flex or grid container
+            // still takes its room: MDN's breadcrumb separators, drawn
+            // with a mask image between the items.
+            let in_flex_or_grid = matches!(
+                self.boxes[parent.0].style.display,
+                Display::Flex | Display::InlineFlex | Display::Grid | Display::InlineGrid
+            );
+            if !in_flex_or_grid || style.display == Display::None {
+                return None;
+            }
+            return Some(self.new_box(BoxKind::Block, None, style));
+        }
         let kind = if is_block_level(style.display) {
             BoxKind::Block
         } else {

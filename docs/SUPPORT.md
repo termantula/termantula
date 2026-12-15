@@ -130,7 +130,7 @@ Longer notes: [support/css.md](support/css.md#selectors).
 | `:link`, `:visited`, `:any-link`, `:hover`, `:active`, `:focus`, `:focus-visible`, `:focus-within`, `:target`, `:checked`, `:disabled`, `:enabled`, `:defined` | matched | `:checked` and `:defined` work; `:visited`, `:hover`, `:active`, `:focus*` and `:target` never match yet. |
 | `:not()`, `:is()`, `:where()` | matched | Specificity follows Selectors 4: the most specific argument, or zero for `:where()`. `:is()` and `:where()` are forgiving: invalid selectors inside them are dropped. |
 | Nesting (`.card { .title { } &:hover { } > p { } }`) | matched | Nested style rules, with or without `&`, and nested `@media`, `@supports` and `@layer`, as in current browsers. |
-| `::before`, `::after` (and `:before`, `:after`) | partial | Their `content` shown as text, inline or as a block; absolutely positioned ones and icon-font characters are left out; clearfixes work. |
+| `::before`, `::after` (and `:before`, `:after`) | partial | Their `content` shown as text, inline or as a block; absolutely positioned ones and icon-font characters are left out; empty ones take room only as flex or grid items; clearfixes work. |
 | Other pseudo-elements (`::marker`, `::first-line`, `::selection`...) | parsed | They count towards specificity; their rules are not used. |
 | `content` | partial | Strings, `attr()`, `open-quote` and `close-quote` (`“` and `”`; `quotes` is ignored), `none` and `normal`. Counters (`counter()`) and images give nothing; alternative text after `/` is skipped. |
 | `:has()`, namespaces (`ns\|p`), other pseudo-classes | ignored | The rule is skipped. |

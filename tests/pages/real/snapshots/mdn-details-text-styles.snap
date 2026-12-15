@@ -4,22 +4,28 @@ expression: text_styles
 input_file: tests/pages/real/mdn-details.html
 ---
 1:1 "                                                                        "  on #ffffff
-1:73 "[]"  #000000 on #ffffff
-1:75 "   "  on #ffffff
+1:73 "["  #000000 on #ffffff
+1:74 "    "  on #ffffff
 1:78 "[]"  #000000 on #ffffff
 1:80 "    "  on #ffffff
 2:1 "                                                                                "  on #f7f7f8
 3:1 "  "  on #f7f7f8
 3:3 "["  #000000 on #f7f7f8
 3:4 "  "  on #f7f7f8
-3:6 "[3]Elements[4]<details>"  #000000 on #f7f7f8
-3:29 "                               "  on #f7f7f8
-3:60 "[]"  #000000 on #f7f7f8
-3:62 "   "  on #f7f7f8
-3:65 "[English (US)"  #000000 on #f7f7f8
-3:78 " "  on #f7f7f8
-3:79 "]"  #000000 on #f7f7f8
-3:80 " "  on #f7f7f8
+3:6 "[3]Elements"  #000000 on #f7f7f8
+3:17 "   "  on #51565d
+3:20 "[4]<details>"  #000000 on #f7f7f8
+3:32 "                  "  on #f7f7f8
+3:50 "["  #000000 on #f7f7f8
+3:51 "   "  on #000000
+3:54 " "  on #f7f7f8
+3:55 "]"  #000000 on #f7f7f8
+3:56 "    "  on #f7f7f8
+3:60 "["  #000000 on #f7f7f8
+3:61 "   "  on #000000
+3:64 " "  on #f7f7f8
+3:65 "English (US)]"  #000000 on #f7f7f8
+3:78 "   "  on #f7f7f8
 4:1 "  "  on #f7f7f8
 4:3 "]"  #000000 on #f7f7f8
 4:4 "                                                                             "  on #f7f7f8
@@ -30,8 +36,8 @@ input_file: tests/pages/real/mdn-details.html
 9:1 "                 "  on #e5fcec
 9:18 "                  "  on #0f7a34
 9:36 "  "  on #e5fcec
-9:38 "            "  on #0000000f
-9:50 "                          "  on #e5fcec
+9:38 "                                "  on #0000000f
+9:70 "      "  on #e5fcec
 9:76 "   "  on #000000
 9:79 "  "  on #e5fcec
 10:1 "        "  on #e5fcec
@@ -42,8 +48,16 @@ input_file: tests/pages/real/mdn-details.html
 10:35 " "  on #0f7a34
 10:36 " "  on #e5fcec
 10:37 "*"  #000000 on #e5fcec
-10:38 "            "  on #0000000f
-10:50 "                               "  on #e5fcec
+10:38 "    "  on #0000000f
+10:42 "   "  on #006e32
+10:45 "   "  on #0000000f
+10:48 "   "  on #006e32
+10:51 "     "  on #0000000f
+10:56 "   "  on #006e32
+10:59 "      "  on #0000000f
+10:65 "   "  on #006e32
+10:68 "  "  on #0000000f
+10:70 "           "  on #e5fcec
 11:1 "                                                                                "  on #e5fcec
 12:1 "                                                                                "  on #e5fcec
 13:1 "The "  #000000

@@ -12,8 +12,11 @@ block <html> at 0,0 size 640x6246.40
         block <div> at 565.60,7.20 size 32x24
           block <mdn-search-button> at 565.60,7.20 size 32x24
             block <button> control at 565.60,7.20 size 96x24
-              anonymous block at 577.60,11.20 size 16x16
-                line at y 11.20: "                                                                        []"
+              anonymous block at 577.60,11.20 size 8x16
+                line at y 11.20: "                                                                        ["
+              block  at 610.10,19.20 size 15x0
+              anonymous block at 649.60,11.20 size 8x16
+                line at y 11.20: "                                                                                 ]"
         block <button> control at 601.60,0 size 38.40x38.40
           line at y 11.20: "                                                                             []"
       anonymous block at 0,38.40 size 640x0
@@ -26,26 +29,33 @@ block <html> at 0,0 size 640x6246.40
               block <span> at 16,62.40 size 8x0
               anonymous block at 16,62.40 size 8x16
                 line at y 62.40: "  ]"
-        block <ol> at 40,52.40 size 188x20
-          block <li> at 42,54.40 size 88x16
+        block <ol> at 40,52.40 size 212x20
+          block <li> at 42,54.40 size 112x16
             block <a> link 3 "/en-US/docs/Web/HTML/Reference/Elements" at 42,54.40 size 88x16
               line at y 54.40: "     [3]Elements"
-          block <li> at 130,54.40 size 96x16
-            block <a> link 4 "/en-US/docs/Web/HTML/Reference/Elements/details" at 130,54.40 size 96x16
-              line at y 54.40: "                [4]<details>"
-        block <mdn-collection-save-button> at 456,62.40 size 0x0
-        block <mdn-color-theme> at 464,54.40 size 32x16
-          block <div> at 464,54.40 size 32x16
-            block <button> control at 464,54.40 size 32x16
-              anonymous block at 472,54.40 size 16x16
-                line at y 54.40: "                                                           []"
-        block <mdn-language-switcher> at 504,54.40 size 136x16
-          block <div> at 504,54.40 size 136x16
-            block <button> control at 504,54.40 size 136x16
-              block <span#current-locale> at 512,54.40 size 104x16
-                line at y 54.40: "                                                                [English (US)"
-              anonymous block at 620,54.40 size 8x16
-                line at y 54.40: "                                                                              ]"
+            block  at 130,62.40 size 20x0
+          block <li> at 154,54.40 size 96x16
+            block <a> link 4 "/en-US/docs/Web/HTML/Reference/Elements/details" at 154,54.40 size 96x16
+              line at y 54.40: "                   [4]<details>"
+        block <mdn-collection-save-button> at 376,62.40 size 0x0
+        block <mdn-color-theme> at 384,54.40 size 72x16
+          block <div> at 384,54.40 size 72x16
+            block <button> control at 384,54.40 size 72x16
+              anonymous block at 392,54.40 size 8x16
+                line at y 54.40: "                                                 ["
+              block  at 404,62.40 size 20x0
+              anonymous block at 428,54.40 size 8x16
+                line at y 54.40: "                                                      ]"
+        block <mdn-language-switcher> at 464,54.40 size 176x16
+          block <div> at 464,54.40 size 176x16
+            block <button> control at 464,54.40 size 176x16
+              anonymous block at 472,54.40 size 8x16
+                line at y 54.40: "                                                           ["
+              block  at 484,62.40 size 20x0
+              block <span#current-locale> at 508,54.40 size 96x16
+                line at y 54.40: "                                                                English (US)"
+              anonymous block at 608,54.40 size 8x16
+                line at y 54.40: "                                                                            ]"
     block <div> at 0,86.40 size 640x5577.60
       block <div> at 0,86.40 size 640x5577.60
         block <div> at 0,86.40 size 640x268
@@ -61,14 +71,22 @@ block <html> at 0,0 size 640x6246.40
                 line at y 156.40: "                  Widely available"
               block <div> at 284.80,156.40 size 8x16
                 line at y 156.40: "                                    *"
-              block <div> at 300.80,156.40 size 96x16
-                block <span> at 300.80,156.40 size 28x16
-                  block <span> at 310.80,164.40 size 0x0
-                  block <span> at 318.80,164.40 size 0x0
-                block <span> at 336.80,156.40 size 20x16
-                  block <span> at 346.80,164.40 size 0x0
-                block <span> at 364.80,156.40 size 20x16
-                  block <span> at 374.80,164.40 size 0x0
+              block <div> at 300.80,156.40 size 256x16
+                block <span> at 300.80,156.40 size 108x16
+                  block <span> at 310.80,164.40 size 40x0
+                    block  at 310.80,164.40 size 20x0
+                    block  at 330.80,164.40 size 16x0
+                  block <span> at 358.80,164.40 size 40x0
+                    block  at 358.80,164.40 size 20x0
+                    block  at 378.80,164.40 size 16x0
+                block <span> at 416.80,156.40 size 60x16
+                  block <span> at 426.80,164.40 size 40x0
+                    block  at 426.80,164.40 size 20x0
+                    block  at 446.80,164.40 size 16x0
+                block <span> at 484.80,156.40 size 60x16
+                  block <span> at 494.80,164.40 size 40x0
+                    block  at 494.80,164.40 size 20x0
+                    block  at 514.80,164.40 size 16x0
               block <span> at 604,150.40 size 20x0
           block <section> at 0,210.40 size 640x144
             block <p> at 0,210.40 size 640x48

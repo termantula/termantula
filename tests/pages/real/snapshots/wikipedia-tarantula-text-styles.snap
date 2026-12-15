@@ -132,9 +132,9 @@ input_file: tests/pages/real/wikipedia-tarantula.html
 56:1 "                                                                                "  on #ffffff
 57:1 "   "  on #ffffff
 57:4 "Tarantula"  #101418 on #ffffff underline
-57:13 "                                                       "  on #ffffff
-57:68 "80 languages"  #3366cc on #ffffff bold
-57:80 " "  on #ffffff
+57:13 "                                                     "  on #ffffff
+57:66 "80 languages"  #3366cc on #ffffff bold
+57:78 "   "  on #ffffff
 58:1 "   "  on #ffffff
 58:4 "[32]Article"  #202122 on #ffffff
 58:15 "  "  on #ffffff
@@ -144,7 +144,9 @@ input_file: tests/pages/real/wikipedia-tarantula.html
 58:38 "  "  on #ffffff
 58:40 "[35]View source"  #3366cc on #ffffff
 58:55 "  "  on #ffffff
-58:57 "[36]View history"  #3366cc on #ffffff
+58:57 "[36]View"  #3366cc on #ffffff
+58:65 " hi"  #3366cc on #3366cc
+58:68 "story"  #3366cc on #ffffff
 58:73 " "  on #ffffff
 58:74 "Tools"  #404244 on #ffffff
 58:79 "  "  on #ffffff

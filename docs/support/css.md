@@ -120,7 +120,11 @@ such as an underline or an arrow drawn with borders), as are characters from
 fonts' private areas (icon fonts draw their pictures there). Images, form fields
 and other replaced elements have none, as in browsers. An `::after` box's
 `clear` is used: an empty box that clears floats at the end of an element (a
-"clearfix") makes it as tall as the floats in it, as it would.
+"clearfix") makes it as tall as the floats in it, as it would. Other empty ones
+(`content: ""`, often an icon drawn with a background or mask image) have no
+box, except as flex or grid items, where they take the room their size asks for:
+MDN's breadcrumb chevrons, between the items. Inline, they would push text
+aside for an icon that isn't drawn.
 
 ## Properties
 

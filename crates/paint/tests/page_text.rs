@@ -563,6 +563,20 @@ fn a_link_holding_a_block_shows_its_number_on_the_first_line() {
 }
 
 #[test]
+fn empty_pseudo_elements_take_their_room_in_flex_containers() {
+    // MDN's breadcrumb: a chevron drawn with a mask image, between items.
+    let page = render(
+        "<style>ol { display: flex; list-style: none; margin: 0; padding: 0 }\
+         li { display: flex } li:not(:last-child)::after { content: \"\"; width: 1.25rem }\
+         span::after { content: \"\"; width: 5rem }</style>\
+         <ol><li><a href=/a>Web</a></li><li><a href=/b>HTML</a></li></ol>\
+         <p><span>Inline</span>.</p>",
+        40,
+    );
+    assert_eq!(page.lines, ["[1]Web   [2]HTML", "", "Inline."]);
+}
+
+#[test]
 fn white_space_pre_in_css() {
     assert_eq!(
         text("<style>.code { white-space: pre }</style><div class=code>  a   b\n    c</div>"),
