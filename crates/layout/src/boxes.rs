@@ -735,6 +735,7 @@ impl Builder<'_> {
         }
         if numbered {
             self.drop_hidden_link(new, id, &mut children);
+            self.number_into_block(&mut children);
         }
         self.finish(new, children);
     }
@@ -886,6 +887,59 @@ impl Builder<'_> {
             return vec![self.new_box(BoxKind::Generated(number), None, style)];
         }
         Vec::new()
+    }
+
+    /// Moves a link's number, the first of its `children`, to the start of
+    /// the first line of the block the link starts with, if it starts with
+    /// one that holds text: Wikipedia's contents, `<a><div>Overview</div></a>`.
+    /// The number would otherwise be on a line of its own, above the text.
+    fn number_into_block(&mut self, children: &mut Vec<BoxId>) {
+        let Some(&number) = children.first() else {
+            return;
+        };
+        if !matches!(self.boxes[number.0].kind, BoxKind::Generated(_)) {
+            return;
+        }
+        let Some(&first) = children[1..]
+            .iter()
+            .find(|&&child| !self.is_collapsible_space(child))
+        else {
+            return;
+        };
+        let mut target = first;
+        loop {
+            let layout_box = &self.boxes[target.0];
+            let flow_block = layout_box.kind == BoxKind::AnonymousBlock
+                || (layout_box.kind == BoxKind::Block
+                    && layout_box.node.is_some()
+                    && layout_box.style.display == Display::Block
+                    && !layout_box.style.position.is_out_of_flow());
+            if !flow_block {
+                return;
+            }
+            match layout_box.children.first() {
+                // Its first child is a block too: the first line is in that.
+                Some(&child) if self.boxes[child.0].kind.is_block_level() => target = child,
+                Some(_) => break,
+                None => return,
+            }
+        }
+        // Not into an icon, where the number would wrap in its few pixels.
+        if !self.text_among(&[target]).0 {
+            return;
+        }
+        children.remove(0);
+        // Spaces at the start of a line go, so they would not stay after
+        // the number.
+        let mut held = std::mem::take(&mut self.boxes[target.0].children);
+        while held
+            .first()
+            .is_some_and(|&child| self.is_collapsible_space(child))
+        {
+            held.remove(0);
+        }
+        held.insert(0, number);
+        self.boxes[target.0].children = held;
     }
 
     /// Whether `boxes` and what they hold have text that is shown, and

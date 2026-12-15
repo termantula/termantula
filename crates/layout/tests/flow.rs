@@ -461,8 +461,7 @@ fn links_holding_blocks_cover_their_text() {
     assert_eq!(
         links,
         [
-            vec![("[1]", Some(0))],
-            vec![("Headline", Some(0))],
+            vec![("[1]Headline", Some(0))],
             vec![("Summary ", Some(0)), ("text", Some(0))],
         ]
     );

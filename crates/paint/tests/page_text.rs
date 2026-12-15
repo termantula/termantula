@@ -403,7 +403,7 @@ fn links_containing_blocks_cover_every_block() {
         r#"<a href="/story"><h3>Headline</h3><p>Summary text</p></a>"#,
         80,
     );
-    assert_eq!(link_text(&page, 0), ["[1]", "Headline", "Summary text"]);
+    assert_eq!(link_text(&page, 0), ["[1]Headline", "Summary text"]);
 }
 
 #[test]
@@ -548,6 +548,18 @@ fn a_block_link_shows_its_number_on_its_own_line() {
     );
     assert_eq!(page.lines, ["Before", "", "[1]Card"]);
     assert_eq!(page.list.links[0].spans[0].row, 2);
+}
+
+#[test]
+fn a_link_holding_a_block_shows_its_number_on_the_first_line() {
+    // Wikipedia's contents: `<a><div>Overview</div></a>`.
+    let page = render(
+        "<a href=/x><div><span style=display:none>1</span> <span>Overview</span></div></a>\
+         <a href=/y><div><div>Deep</div><div>Two</div></div></a>",
+        40,
+    );
+    assert_eq!(page.lines, ["[1]Overview", "[2]Deep", "Two"]);
+    assert_eq!(page.list.links[1].spans[0].row, 1);
 }
 
 #[test]

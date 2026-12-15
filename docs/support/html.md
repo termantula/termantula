@@ -23,7 +23,9 @@ Links with `href` are numbered `[1]`, `[2]`..., shown in the page's link colour
 (`#0000ee` and underlined by default) in the viewer, and followed with Tab and
 Enter. `--dump` lists them under "References". `#id` links scroll within the
 page. A link holding blocks (a card with a heading and a summary, say) covers
-all the text in them. A link number is never split across lines: where a word
+all the text in them, and its number starts the first line of the first block
+(Wikipedia's contents, `<a><div>Overview</div></a>`), unless that block is a
+flex, grid or table box or holds no text. A link number is never split across lines: where a word
 too wide for its line starts with one, the line breaks after the number, and a
 number wider than its line runs past the end. In a flex link (`display: flex`),
 the number goes into the first item if that holds text, otherwise it is an item

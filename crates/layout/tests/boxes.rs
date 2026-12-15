@@ -88,9 +88,8 @@ fn inline_boxes_holding_blocks_become_blocks() {
     assert_eq!(
         boxes("<a href=/x><div>card</div></a>"),
         "block <a> link 1 \"/x\"\n\
-         \x20 anonymous block\n\
-         \x20   generated \"[1]\"\n\
          \x20 block <div>\n\
+         \x20   generated \"[1]\"\n\
          \x20   text \"card\"\n"
     );
 }

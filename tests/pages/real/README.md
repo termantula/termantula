@@ -57,8 +57,6 @@ Older pages:
 The saved pages have no scripts, so this was checked live, with
 `--dump --js off`, `--dump --js on` and `--dump-console` (December 2026):
 
-- **Wikipedia, scripts off:** the sidebar's table of contents puts each
-  link number on a line of its own (`[6]`, then `(Top)`).
 - **Rust Book, scripts on:** mdBook's script builds a sidebar that is laid
   out as a narrow, broken column.
 - Script errors: Wikipedia 11 (mostly `PerformanceObserver` missing),
