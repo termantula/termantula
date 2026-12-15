@@ -157,3 +157,17 @@ fn a_word_too_wide_beside_a_float_goes_below_it() {
         ["Side", "Pneumonoultramicroscopicsilicovolcanoconiosis"]
     );
 }
+
+#[test]
+fn a_float_in_an_inline_block_stays_beside_its_text() {
+    // Discourse's post meta: the author, then the date with the post
+    // number floated inside it. The number floats to the left edge of the
+    // date's inline-block, not of the whole line.
+    let html = "<div>Ann <span style='display: inline-block'>December 2\
+                <span style='float: left; margin-right: 8px'>1</span></span></div>";
+    assert_eq!(screen(html, 320.0), ["Ann 1 December 2"]);
+    // A right float goes at the end of its text.
+    let html = "<div>Ann <span style='display: inline-block'><span style='float: right'>\
+                1</span>December 2</span> later</div>";
+    assert_eq!(screen(html, 320.0), ["Ann December 2 1 later"]);
+}

@@ -17,9 +17,7 @@ block <html> at 0,0 size 640x12992
         block <div> at 10,96 size 620x12320
           block <div#post_1> at 10,96 size 573x8896
             block <div> at 10,128 size 573x16
-              line at y 128: "    [4]Joraspberry December 2, 2026, 8:35pm"
-              float <span> at 10,128 size 8x16
-                line at y 128: " 1"
+              line at y 128: " [4]Joraspberry 1 December 2, 2026, 8:35pm"
             block <div> at 10,160 size 573x8832
               block <p> at 10,160 size 573x16
                 line at y 160: " TLDR:-"
@@ -573,18 +571,14 @@ block <html> at 0,0 size 640x12992
                   line at y 8960: ""
           block <div#post_2> at 10,9024 size 573x96
             block <div> at 10,9056 size 573x16
-              line at y 9056: "    [7]curoli December 3, 2026, 5:17pm"
-              float <span> at 10,9056 size 8x16
-                line at y 9056: " 2"
+              line at y 9056: " [7]curoli 2 December 3, 2026, 5:17pm"
             block <div> at 10,9088 size 573x32
               block <p> at 10,9088 size 573x32
                 line at y 9088: " Hello, I don't know what the problem is, but just a comment on"
                 line at y 9104: " terminology: panicking and undefined are two different things."
           block <div#post_3> at 10,9152 size 573x128
             block <div> at 10,9184 size 573x16
-              line at y 9184: "    [8]Joraspberry December 4, 2026, 8:52pm"
-              float <span> at 10,9184 size 8x16
-                line at y 9184: " 3"
+              line at y 9184: " [8]Joraspberry 3 December 4, 2026, 8:52pm"
             block <div> at 10,9216 size 573x64
               block <p> at 10,9216 size 573x64
                 line at y 9216: " Thanks for the quick reply, to clarify for any future readers the code"
@@ -593,9 +587,7 @@ block <html> at 0,0 size 640x12992
                 line at y 9264: " happens for a while it decides to panic"
           block <div#post_4> at 10,9312 size 573x112
             block <div> at 10,9344 size 573x16
-              line at y 9344: "    [9]miro December 5, 2026, 12:47am"
-              float <span> at 10,9344 size 8x16
-                line at y 9344: " 4"
+              line at y 9344: " [9]miro 4 December 5, 2026, 12:47am"
             block <div> at 10,9376 size 573x48
               block <p> at 10,9376 size 573x48
                 line at y 9376: " I'd advise trying to run a much simpler program with the same unsafe"
@@ -603,9 +595,7 @@ block <html> at 0,0 size 640x12992
                 line at y 9408: " things down."
           block <div#post_5> at 10,9456 size 573x288
             block <div> at 10,9488 size 573x16
-              line at y 9488: "    [10]miro December 5, 2026, 12:53am"
-              float <span> at 10,9488 size 8x16
-                line at y 9488: " 5"
+              line at y 9488: " [10]miro 5 December 5, 2026, 12:53am"
             block <div> at 10,9520 size 573x224
               block <aside> at 10,9520 size 573x80
                 block <div> at 10,9520 size 573x32
@@ -625,9 +615,7 @@ block <html> at 0,0 size 640x12992
                 line at y 9728: " considered to be panics."
           block <div#post_6> at 10,9776 size 573x1040
             block <div> at 10,9808 size 573x16
-              line at y 9808: "    [11]RensTillmann December 5, 2026, 3:00am"
-              float <span> at 10,9808 size 8x16
-                line at y 9808: " 6"
+              line at y 9808: " [11]RensTillmann 6 December 5, 2026, 3:00am"
             block <div> at 10,9840 size 573x976
               block <aside> at 10,9840 size 573x176
                 block <div> at 10,9840 size 573x32
@@ -701,9 +689,7 @@ block <html> at 0,0 size 640x12992
                   line at y 10800: "    PID loop oscillate around the setpoint."
           block <div#post_7> at 10,10848 size 573x208
             block <div> at 10,10880 size 573x16
-              line at y 10880: "    [12]miro December 5, 2026, 5:03pm"
-              float <span> at 10,10880 size 8x16
-                line at y 10880: " 7"
+              line at y 10880: " [12]miro 7 December 5, 2026, 5:03pm"
             block <div> at 10,10912 size 573x144
               block <aside> at 10,10912 size 573x112
                 block <div> at 10,10912 size 573x32
@@ -718,25 +704,19 @@ block <html> at 0,0 size 640x12992
                 line at y 11040: " Oh, timing bugs are certainly great at mimicking UB :ferris_melt:"
           block <div#post_8> at 10,11088 size 573x80
             block <div> at 10,11120 size 573x16
-              line at y 11120: "    [13]Joraspberry December 5, 2026, 10:16pm"
-              float <span> at 10,11120 size 8x16
-                line at y 11120: " 8"
+              line at y 11120: " [13]Joraspberry 8 December 5, 2026, 10:16pm"
             block <div> at 10,11152 size 573x16
               block <p> at 10,11152 size 573x16
                 line at y 11152: " Thanks so much for the detailed feedback :):ferris_happy:"
           block <div#post_9> at 10,11200 size 573x80
             block <div> at 10,11232 size 573x16
-              line at y 11232: "    [14]Joraspberry December 5, 2026, 10:17pm"
-              float <span> at 10,11232 size 8x16
-                line at y 11232: " 9"
+              line at y 11232: " [14]Joraspberry 9 December 5, 2026, 10:17pm"
             block <div> at 10,11264 size 573x16
               block <p> at 10,11264 size 573x16
                 line at y 11264: " I shall make the advised changes, test and then post the results"
           block <div#post_10> at 10,11312 size 573x112
             block <div> at 10,11344 size 573x16
-              line at y 11344: "     [15]Joraspberry December 6, 2026, 3:45pm"
-              float <span> at 10,11344 size 16x16
-                line at y 11344: " 10"
+              line at y 11344: " [15]Joraspberry 10 December 6, 2026, 3:45pm"
             block <div> at 10,11376 size 573x48
               block <p> at 10,11376 size 573x16
                 line at y 11376: " [16]@RensTillmann what about the tx state, is it fine as is."
@@ -744,9 +724,7 @@ block <html> at 0,0 size 640x12992
                 line at y 11408: " thanks"
           block <div#post_11> at 10,11456 size 573x144
             block <div> at 10,11488 size 573x16
-              line at y 11488: "     [17]Joraspberry December 6, 2026, 3:46pm"
-              float <span> at 10,11488 size 16x16
-                line at y 11488: " 11"
+              line at y 11488: " [17]Joraspberry 11 December 6, 2026, 3:46pm"
             block <div> at 10,11520 size 573x80
               block <p> at 10,11520 size 573x48
                 line at y 11520: " is there a way to debug this or know that its a timing bug, with rust"
@@ -756,9 +734,7 @@ block <html> at 0,0 size 640x12992
                 line at y 11584: " thanks"
           block <div#post_12> at 10,11632 size 573x304
             block <div> at 10,11664 size 573x16
-              line at y 11664: "     [18]Joraspberry December 6, 2026, 3:56pm"
-              float <span> at 10,11664 size 16x16
-                line at y 11664: " 12"
+              line at y 11664: " [18]Joraspberry 12 December 6, 2026, 3:56pm"
             block <div> at 10,11696 size 573x240
               block <p> at 10,11696 size 573x208
                 line at y 11696: " [19]@RensTillmann I am new to motion control and have reached here over"
@@ -778,9 +754,7 @@ block <html> at 0,0 size 640x12992
                 line at y 11920: " Kindly Advise"
           block <div#post_13> at 10,11968 size 573x448
             block <div> at 10,12000 size 573x16
-              line at y 12000: "     [20]farnz December 7, 2026, 10:03am"
-              float <span> at 10,12000 size 16x16
-                line at y 12000: " 13"
+              line at y 12000: " [20]farnz 13 December 7, 2026, 10:03am"
             block <div> at 10,12032 size 573x384
               block <p> at 10,12032 size 573x112
                 line at y 12032: " The normal way to debug this, and confirm a timing bug, is to probe the"

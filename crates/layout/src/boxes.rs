@@ -1180,6 +1180,12 @@ impl Builder<'_> {
         }
         let style = self.boxes[new.0].style.clone();
         let children = self.take_positioned(new, children);
+        let children =
+            if self.boxes[new.0].kind == BoxKind::Inline && style.display == Display::InlineBlock {
+                self.floats_into_line(children, &style)
+            } else {
+                children
+            };
         let children = self.wrap_table_parts(children, &style);
 
         // An inline box that holds blocks is treated as a block. (CSS
@@ -1324,6 +1330,44 @@ impl Builder<'_> {
             result.push(table);
         }
         result.extend(after.into_iter().rev());
+    }
+
+    /// Puts the floats among `children`, the children of an inline-block
+    /// in `style`, into its line: a left float at the start of its text
+    /// and a right one at the end, each set apart by a space. We flow an
+    /// inline-block as inline, so a float in it would otherwise go to the
+    /// edge of the whole line, not of the inline-block, as in browsers.
+    /// Only floats that hold no blocks are moved.
+    fn floats_into_line(&mut self, children: Vec<BoxId>, style: &ComputedStyle) -> Vec<BoxId> {
+        let mut left = Vec::new();
+        let mut middle = Vec::new();
+        let mut right = Vec::new();
+        for child in children {
+            let layout_box = &self.boxes[child.0];
+            let movable = layout_box.kind == BoxKind::Float
+                && !layout_box
+                    .children
+                    .iter()
+                    .any(|&inner| self.boxes[inner.0].kind.is_block_level());
+            if !movable {
+                middle.push(child);
+                continue;
+            }
+            let side = layout_box.style.float;
+            self.boxes[child.0].kind = BoxKind::Inline;
+            let space = self.new_box(BoxKind::Text(" ".to_string()), None, style.clone());
+            if side == Float::Right {
+                right.extend([space, child]);
+            } else {
+                left.extend([child, space]);
+            }
+        }
+        if left.is_empty() && right.is_empty() {
+            return middle;
+        }
+        left.extend(middle);
+        left.extend(right);
+        left
     }
 
     /// If `children` mixes block-level and inline-level boxes, wraps each
