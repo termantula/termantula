@@ -26,7 +26,7 @@ block <html> at 0,0 size 640x9040
         block <header> at 16,128 size 608x128
           anonymous block at 16,160 size 608x16
             line at y 160: "  Announcing Rust 1.100.0"
-          block <div> at 6,192 size 729.60x0
+          block <div> at 6,192 size 576x0
         block <div> at 16,192 size 608x16
           line at y 192: "  Nov. 12, 2026 · The Rust Release Team"
         block <div> at 16,272 size 608x8304

@@ -101,7 +101,7 @@ html  display: block
         a  display: block; color: #ffffff; background-color: #444444; margin: 0px 8px 0px 0px; float: right
         h2#name-table-of-contents  display: block; color: #ffffff; background-color: #444444; font-weight: 700; text-decoration-line: underline; margin: -1px 0px 0px 0px; padding: 4px 16px 4px 6px; min-width: 190px; text-align: end; ::before content: ""
           a  display: inline; color: #ffffff; background-color: #444444; font-weight: 700; text-align: end
-        nav  display: none; color: #222222; padding: 8px 16px 16px 16px; overflow: auto auto; border-left: 1px solid #dddddd
+        nav  display: none; color: #222222; padding: 8px 16px 16px 16px; height: 336px; overflow: auto auto; border-left: 1px solid #dddddd
           ul  display: block; color: #222222; margin: 0px 8px 16px 0px; list-style-type: none
             li#section-toc.1-1.1  display: list-item; color: #222222; margin: 12px 0px 12px 0px; padding: 0px 0px 0px 19.2px; list-style-type: none
               p#section-toc.1-1.1.1  display: block; color: #222222; list-style-type: none

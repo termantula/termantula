@@ -814,6 +814,27 @@ fn a_menu_moved_off_by_its_width_in_pixels_is_left_out() {
 }
 
 #[test]
+fn viewport_units_are_shares_of_the_screen() {
+    // 640 by 384 pixels: an 80 by 24 terminal.
+    let html = "<style>:root { --side: min(300px, 80vw) }</style>\
+                <div id=half style='width: 50vw'>a</div>\
+                <div id=side style='width: var(--side)'>b</div>\
+                <div id=calc style='width: calc(100vw - 2em)'>c</div>\
+                <div id=small style='width: max(10vmin, 1px)'>d</div>";
+    assert_eq!(rect(html, "half").2, 320.0);
+    assert_eq!(rect(html, "side").2, 300.0);
+    assert_eq!(rect(html, "calc").2, 608.0);
+    assert_eq!(rect(html, "small").2, 38.4);
+    // mdBook's sidebar, moved off by its width in a `calc()`.
+    let html = "<style>:root { --sidebar-width: min(300px, 80vw) }\
+                .sidebar { position: fixed; left: 0; width: var(--sidebar-width);\
+                  transform: translateX(calc(0px - var(--sidebar-width) - 8px)) }</style>\
+                <nav class=sidebar>Contents</nav><p>Text</p>";
+    let shown: Vec<String> = lines(html).into_iter().map(|(_, line)| line).collect();
+    assert_eq!(shown, ["Text"]);
+}
+
+#[test]
 fn a_menu_moved_off_the_screen_is_left_out() {
     // go.dev's navigation drawer, until its button slides it in. A box in
     // the flow, or one moved by less than its size, stays.

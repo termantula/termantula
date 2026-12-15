@@ -383,3 +383,35 @@ fn vertical_align() {
     }
     assert_eq!(value("vertical-align: center"), None);
 }
+
+#[test]
+fn viewport_units_are_shares_of_the_viewport() {
+    let document = Document::parse(
+        "<style>
+           :root { --wide: 10vmax }
+           div { width: calc(50vw - 10px); height: 20vh; margin-left: var(--wide) }
+           p { width: 10svh; height: 1DVH }
+           p::before { content: 'x'; margin-left: 2vmin }
+         </style>
+         <div><p id=p>x</p></div>",
+    );
+    let viewport = Viewport {
+        width: 1000.0,
+        height: 500.0,
+        ..Viewport::default()
+    };
+    let styles = compute_styles(&document, &sheets(&document), &viewport);
+    let dump = styles.dump(&document);
+    assert!(
+        dump.contains("margin: 0px 0px 0px 100px; width: 490px; height: 100px"),
+        "{dump}"
+    );
+    assert!(dump.contains("width: 50px; height: 5px"), "{dump}");
+    // The `::before` box too.
+    let before = document
+        .element_by_id("p")
+        .and_then(|p| styles.get(p))
+        .and_then(|style| style.before.as_ref())
+        .map(|before| before.margin[3]);
+    assert_eq!(before, Some(Lpa::Px(10.0)));
+}

@@ -85,6 +85,14 @@ as one length kept between two bounds, such as `min(10%, 20px, 30% - 1px)` or
 the sum of two `min()`s, makes the declaration invalid, so the page's fallback
 applies.
 
+Viewport units are shares of the terminal's size in CSS pixels: `vw` and `vi` a
+hundredth of its width, `vh` and `vb` of its height, `vmin` and `vmax` of the
+smaller and larger. The small, large and dynamic ones (`svh`, `lvh`, `dvh`) are
+the same, as a terminal's size doesn't change with a toolbar. A value that uses
+them, like one that uses `var()`, is kept as text and worked out in the cascade,
+which knows the viewport, so parsing a stylesheet doesn't depend on the screen.
+Not yet in media queries (`(width > 50vh)`).
+
 ## Selectors
 
 ### `:link`, `:visited`, `:any-link`, `:hover`, `:active`, `:focus`, `:focus-visible`, `:focus-within`, `:target`, `:checked`, `:disabled`, `:enabled`, `:defined`
@@ -196,8 +204,8 @@ and bottom padding are rounded together, so half a line above and below its text
 makes one line (below it). Flex and grid items are placed in whole lines below
 their container's top, half a line rounded down, so an item centred beside a
 taller one shares its first row. `calc()` works here and wherever lengths and
-percentages do, mixing them too (`calc(100% - 2em)`). Not yet `vw`/`vh`, or
-logical properties (`margin-inline`, `margin-block`).
+percentages do, mixing them too (`calc(100% - 2em)`), and so do viewport units
+(`vw`). Not yet logical properties (`margin-inline`, `margin-block`).
 
 ### `width`, `min-width`, `max-width`
 

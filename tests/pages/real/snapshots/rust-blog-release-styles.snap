@@ -65,7 +65,7 @@ html  display: block; box-sizing: border-box
       div  display: block; color: #000000; margin: 0px auto 0px auto; padding: 0px 16px 0px 16px; width: 100%; max-width: 1024px; box-sizing: border-box
         header  display: inline-block; color: #000000; padding: 30px 0px 60px 0px; box-sizing: border-box
           h2  display: inline-block; color: #000000; font-weight: 800; text-decoration-line: underline; box-sizing: border-box; position: relative
-          div  display: block; color: #000000; background-color: #ffc832; margin: 8px 0px 16px 0px; width: 120.00001%; height: 12px; box-sizing: border-box; position: relative; inset: 0px auto auto -10px
+          div  display: block; color: #000000; background-color: #ffc832; margin: 8px 0px 16px 0px; width: 120.00001%; height: 12px; max-width: 576px; box-sizing: border-box; position: relative; inset: 0px auto auto -10px
         div  display: block; color: #2a3439; margin: -60px 0px 60px 0px; box-sizing: border-box
         div  display: block; color: #000000; box-sizing: border-box
           p  display: block; color: #000000; margin: 0px 0px 40px 0px; box-sizing: border-box

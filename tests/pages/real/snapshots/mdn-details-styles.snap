@@ -408,7 +408,7 @@ html  display: block; color: #000000; background-color: #ffffff; box-sizing: bor
                   circle  display: inline; color: #000000
           mdn-user-menu  display: block; color: #000000; box-sizing: border-box; border-top: 1px solid #c3c7cb
       mdn-search-modal#mdn-search  display: inline; color: #000000; box-sizing: border-box
-      div  display: flex; color: #000000; background-color: #f7f7f8; padding: 0px 0px 0px 8px; height: 32px; box-sizing: border-box; border-top: 1px solid #c3c7cb; border-bottom: 1px solid #c3c7cb; justify-content: end; align-items: center; column-gap: 8px
+      div  display: flex; color: #000000; background-color: #f7f7f8; padding: 0px 0px 0px 8px; height: 32px; max-width: 640px; box-sizing: border-box; border-top: 1px solid #c3c7cb; border-bottom: 1px solid #c3c7cb; justify-content: end; align-items: center; column-gap: 8px
         mdn-toggle-sidebar  display: block; color: #000000; height: 100%; box-sizing: border-box; border-right: 1px solid #c3c7cb
           style  display: none; color: #000000
           mdn-button  display: inline-flex; color: #000000; height: 100%; vertical-align: middle

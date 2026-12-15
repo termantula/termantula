@@ -13,6 +13,7 @@ use std::collections::{HashMap, HashSet};
 
 use cssparser::{Parser, Token};
 
+use crate::media::Viewport;
 use crate::selector::Error;
 use crate::values::{self, Value};
 
@@ -27,7 +28,9 @@ pub(crate) type CustomProperties = HashMap<String, String>;
 /// Parses the value of the declaration called `name`, as written.
 ///
 /// A custom property keeps its value as text. A supported property whose
-/// value uses `var()` becomes [`Value::Unparsed`]. Others are parsed now.
+/// value uses `var()`, or a viewport unit such as `vw`, becomes
+/// [`Value::Unparsed`], parsed in the cascade, which knows the variables
+/// and the viewport. Others are parsed now.
 pub(crate) fn parse_declaration_value(name: &str, input: &mut Parser) -> Result<Value, Error> {
     // Custom property names are case-sensitive: `--a` and `--A` differ.
     if name.starts_with("--") {
@@ -45,7 +48,7 @@ pub(crate) fn parse_declaration_value(name: &str, input: &mut Parser) -> Result<
         return Err(input.new_error_for_next_token());
     };
     let start = input.state();
-    if contains_var(input) {
+    if needs_cascade(input) {
         let css = input.slice_from(start.position()).trim().to_string();
         return Ok(Value::Unparsed {
             name,
@@ -58,9 +61,10 @@ pub(crate) fn parse_declaration_value(name: &str, input: &mut Parser) -> Result<
     values::parse_value(&name, input)
 }
 
-/// Whether the rest of `input` calls `var()` anywhere, even inside another
-/// function such as `rgb(...)`. Consumes all of it.
-fn contains_var(input: &mut Parser) -> bool {
+/// Whether the rest of `input` calls `var()` or has a length in a viewport
+/// unit anywhere, even inside another function such as `calc(...)`.
+/// Consumes all of it.
+fn needs_cascade(input: &mut Parser) -> bool {
     let mut found = false;
     while let Ok(token) = input.next() {
         // A copy, so that `input` is free to be used again.
@@ -70,16 +74,82 @@ fn contains_var(input: &mut Parser) -> bool {
                 found |= name.eq_ignore_ascii_case("var");
                 true
             }
+            Token::Dimension { unit, .. } => {
+                found |= viewport_unit(unit, &Viewport::default()).is_some();
+                false
+            }
             Token::ParenthesisBlock | Token::SquareBracketBlock | Token::CurlyBracketBlock => true,
             _ => false,
         };
         if is_block {
             found |= input
-                .parse_nested_block(|input| Ok::<_, Error>(contains_var(input)))
+                .parse_nested_block(|input| Ok::<_, Error>(needs_cascade(input)))
                 .unwrap_or(false);
         }
     }
     found
+}
+
+/// The size in pixels that 100 of `unit` make, if it is a viewport unit,
+/// at `viewport`: `100vw` is its width, `100vh` its height. The small, large and
+/// dynamic ones (`svh`, `lvh`, `dvh`) are the same in a terminal, and `vi`
+/// and `vb` are `vw` and `vh` for text written across.
+/// See https://www.w3.org/TR/css-values-4/#viewport-relative-lengths
+fn viewport_unit(unit: &str, viewport: &Viewport) -> Option<f32> {
+    let unit = unit.to_ascii_lowercase();
+    let unit = unit
+        .strip_prefix(['s', 'l', 'd'])
+        .filter(|rest| rest.starts_with('v'))
+        .unwrap_or(&unit);
+    let (width, height) = (viewport.width, viewport.height);
+    match unit {
+        "vw" | "vi" => Some(width),
+        "vh" | "vb" => Some(height),
+        "vmin" => Some(width.min(height)),
+        "vmax" => Some(width.max(height)),
+        _ => None,
+    }
+}
+
+/// `css` with each length in a viewport unit (`80vw`) made pixels at
+/// `viewport` (`512px`). `None` if `css` is malformed.
+fn viewport_units_to_pixels(css: &str, viewport: &Viewport) -> Option<String> {
+    let mut parser = Parser::new(css);
+    pixels_in(&mut parser, viewport).ok()
+}
+
+/// Copies the rest of `input`, with its viewport units made pixels.
+fn pixels_in(input: &mut Parser, viewport: &Viewport) -> Result<String, Error> {
+    let mut out = String::new();
+    loop {
+        let start = input.position();
+        let token = match input.next_including_whitespace_and_comments() {
+            Ok(token) => token.clone(),
+            Err(_) => break,
+        };
+        let closer = match &token {
+            Token::Function(_) | Token::ParenthesisBlock => Some(')'),
+            Token::SquareBracketBlock => Some(']'),
+            Token::CurlyBracketBlock => Some('}'),
+            _ => None,
+        };
+        match &token {
+            Token::Dimension { value, unit, .. }
+                if let Some(size) = viewport_unit(unit, viewport) =>
+            {
+                // Multiplied before dividing: `10vh` of 384 is 38.4 exactly.
+                out.push_str(&format!("{}px", value * size / 100.0));
+            }
+            _ => {
+                out.push_str(input.slice_from(start));
+                if let Some(closer) = closer {
+                    out.push_str(&input.parse_nested_block(|input| pixels_in(input, viewport))?);
+                    out.push(closer);
+                }
+            }
+        }
+    }
+    Ok(out)
 }
 
 /// Replaces each `var(--name)` or `var(--name, fallback)` in `css` with the
@@ -244,10 +314,17 @@ impl Resolver<'_> {
     }
 }
 
-/// Substitutes the variables in a [`Value::Unparsed`] declaration's `css`
-/// and parses the result as the property `name`. `None` means it is invalid.
-pub(crate) fn parse_unparsed(name: &str, css: &str, custom: &CustomProperties) -> Option<Value> {
+/// Substitutes the variables in a [`Value::Unparsed`] declaration's `css`,
+/// makes its viewport units pixels at `viewport`, and parses the result as
+/// the property `name`. `None` means it is invalid.
+pub(crate) fn parse_unparsed(
+    name: &str,
+    css: &str,
+    custom: &CustomProperties,
+    viewport: &Viewport,
+) -> Option<Value> {
     let text = substitute(css, &mut |variable| custom.get(variable).cloned())?;
+    let text = viewport_units_to_pixels(&text, viewport)?;
     let mut parser = Parser::new(&text);
     parser
         .parse_entirely(|input| values::parse_value(name, input))

@@ -811,6 +811,8 @@ struct Cascade<'a> {
     /// Whether any selector has `:host` in it, which styles an element in
     /// another tree.
     has_host_rules: bool,
+    /// The screen, for lengths in viewport units such as `vw`.
+    viewport: Viewport,
 }
 
 /// How the rules of a tree reach an element.
@@ -876,6 +878,7 @@ impl<'a> Cascade<'a> {
             rules,
             slotted,
             has_host_rules,
+            viewport: *viewport,
         }
     }
 
@@ -932,7 +935,7 @@ impl<'a> Cascade<'a> {
         let own = (!declared.is_empty()).then(|| custom::resolve(&declared, inherited));
         let custom = own.as_ref().unwrap_or(inherited);
 
-        let mut style = compute(&declarations, parent, custom);
+        let mut style = compute(&declarations, parent, custom, &self.viewport);
         if is_root {
             // The root element is always a block box.
             // See https://www.w3.org/TR/css-display-3/#transformations
@@ -974,7 +977,7 @@ fn pseudo_style(
     if declarations.is_empty() {
         return None;
     }
-    let mut pseudo = compute(&declarations, style, custom);
+    let mut pseudo = compute(&declarations, style, custom, &scopes[0].cascade.viewport);
     // An absolutely positioned or floated one is block-level, as an
     // element is.
     if pseudo.position.is_out_of_flow() || pseudo.float != Float::None {
@@ -1223,6 +1226,7 @@ fn compute(
     declarations: &[&Declaration],
     parent: &ComputedStyle,
     custom: &CustomProperties,
+    viewport: &Viewport,
 ) -> ComputedStyle {
     // Start from the defaults: inherited properties take the parent's
     // value, the others their initial value.
@@ -1255,7 +1259,7 @@ fn compute(
                 name,
                 property,
                 css,
-            } => match custom::parse_unparsed(name, css, custom) {
+            } => match custom::parse_unparsed(name, css, custom, viewport) {
                 Some(value) => apply(&mut style, &value, parent),
                 // Invalid once the variables are in: as if `unset`.
                 // See https://www.w3.org/TR/css-variables-1/#invalid-at-computed-value-time

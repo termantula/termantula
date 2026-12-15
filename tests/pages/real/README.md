@@ -57,8 +57,6 @@ Older pages:
 The saved pages have no scripts, so this was checked live, with
 `--dump --js off`, `--dump --js on` and `--dump-console` (December 2026):
 
-- **Rust Book, scripts on:** mdBook's script builds a sidebar that is laid
-  out as a narrow, broken column.
 - Script errors: Wikipedia 11 (mostly `PerformanceObserver` missing),
   the Rust Book 3, docs.rs 2, MDN 1 (its modules import others, which isn't
   supported); Python docs and Discourse none.

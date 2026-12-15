@@ -106,7 +106,7 @@ The viewport is the terminal size in CSS pixels: 8 per column and 16 per row, so
 | Media types | computed | `all` and `screen` match; `print` and the rest do not. `not` and `only` work. |
 | `and`, `or`, `not`, brackets | computed | A query that cannot be parsed matches nothing, but the rest of its list still counts. |
 | `width`, `height` (and `min-`/`max-`) | computed | Range syntax works too: `(width >= 600px)`, `(400px < width < 900px)`. |
-| Lengths | computed | `px`, `em`/`rem` (16px), `ex`/`ch` (8px), absolute units, `calc()`, `min()`, `max()` and `clamp()`, mixing lengths and percentages. |
+| Lengths | computed | `px`, `em`/`rem` (16px), `ex`/`ch` (8px), absolute units, `vw`/`vh`/`vmin`/`vmax` (not in queries), `calc()`, `min()`, `max()`, `clamp()`, mixing lengths and percentages. |
 | `aspect-ratio`, `orientation` | computed | |
 | `color` | computed | Reported as 8 bits per channel. `monochrome`, `color-index` and `grid` are 0. |
 | `resolution` | computed | 1dppx. |

@@ -668,5 +668,3 @@ block <html> at 0,0 size 640x10320
                 float <a> at 20,10272 size 90x0
                 float <a> at 530,10272 size 90x0
               block <div> at 20,10272 size 600x0
-      block <nav#mdbook-sidebar> at 0,0 size 0x0
-        block <mdbook-sidebar-scrollbox> at 0,0 size 20x16

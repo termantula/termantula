@@ -2544,7 +2544,7 @@ html  display: block; background-color: #ffffff
                       p  display: block; color: #000000; margin: 16px 0px 0px 32px; ::after clear: both; ::after content: ""
                         a  display: inline; color: #0072aa; text-decoration-line: underline
             div  display: block; color: #000000; clear: both
-      div  display: none; color: #444444; background-color: #eeeeee; width: 230px; position: sticky; inset: 0px auto auto auto; flex-shrink: 0
+      div  display: none; color: #444444; background-color: #eeeeee; width: 160px; position: sticky; inset: 0px auto auto auto; flex-shrink: 0
         div  display: block; color: #444444; padding: 10px 5px 0px 10px; height: 100%; box-sizing: border-box; overflow: hidden auto; flex-grow: 1
           div  display: block; color: #444444
             h3  display: block; color: #444444; margin: 24px 0px 0px 0px
