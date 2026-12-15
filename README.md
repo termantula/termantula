@@ -1,12 +1,14 @@
 # Termantula
 
-A terminal web browser with its own engine, written in Rust.
+A lightweight browser engine for the document web, written in Rust, and a
+terminal browser built on it.
 
 Termantula parses HTML and CSS, lays out the page and draws it in the terminal
-itself. It does not embed Chromium, Firefox or WebKit. The aim is to render the
-document web well: articles, docs, Wikipedia, forums, blogs and search results,
-as a terminal reader, as a clean-text extractor for people and agents, and as
-a library for other programs. See [docs/GOALS.md](docs/GOALS.md).
+itself. It does not embed Chromium, Firefox or WebKit. The aim is to render and
+understand the document web well (articles, docs, Wikipedia, forums, blogs and
+search results) for a terminal reader, for extracting clean Markdown for people
+and agents (coming next), and for other programs that embed the engine.
+See [docs/GOALS.md](docs/GOALS.md).
 
 **Status:** early days, before the first release. Pages are styled with
 their CSS (block, inline, flex, grid and table layout), shown with images

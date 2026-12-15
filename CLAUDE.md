@@ -18,27 +18,20 @@ This brief is the standing instructions for an AI coding agent building Termantu
 
 ## Vision and scope
 
-Termantula is a terminal web browser with its own engine, written in Rust. It parses HTML and CSS, runs layout and renders to the terminal itself. It does not wrap Chromium, Firefox or WebKit (unlike Browsh or Carbonyl).
+Termantula is a browser engine of its own, written in Rust: it parses HTML and CSS, runs layout and renders, without wrapping Chromium, Firefox or WebKit (unlike Browsh or Carbonyl). **Vision: the best lightweight engine for understanding the document web** (articles, technical docs, Wikipedia, blogs, forums, READMEs, RFCs, search results). It is a foundation for a terminal reader (the first consumer), an extractor of clean Markdown and JSON for people and agents, and other programs that embed it.
 
-**Identity:** an engine of our own for document-style pages (articles, technical docs, Wikipedia, blogs, forums, READMEs, RFCs, search results), with three uses:
-
-1. **A terminal reader:** cleaner than classic text browsers, far lighter than Chromium-based ones.
-2. **A text extractor:** clean text and Markdown for people, scripts and LLM agents, without headless Chromium.
-3. **A library:** the engine crates render HTML for other programs (mail clients, doc viewers, feed readers).
-
-It is not a lighter, incomplete Chromium. **Judge work by one question: does it make a target page read better?** Add a web-platform API or CSS feature when a page in the target set needs it, not for completeness. The target sites, success tests and open decisions are in [`docs/GOALS.md`](docs/GOALS.md); keep it up to date.
+**Prove the engine first; expand its applications second.** Priorities, in order of the milestones: rendering reliability, document extraction, library usability, AI use-case validation. Principles: correctness over breadth; add a web-platform feature only when a target page needs it (and remove ones none needs); test against the corpus of real pages; treat pages, scripts and their text as untrusted all the way to the terminal; measure before claiming; build for actual consumers. The detail, target sites, success tests and decisions are in [`docs/GOALS.md`](docs/GOALS.md); keep it up to date. **Judge work by one question: does it make a target page render or extract better?**
 
 **Goals:**
 
-- Render the document web well: articles, docs, Wikipedia, forums, blogs, search results.
-- Extract a page's main content as clean text, Markdown or JSON (a mode separate from `--dump`, which stays a faithful rendering).
-- A keyboard-first TUI: Vim-style navigation, link hints, tabs, history, a URL bar.
-- A hybrid renderer: text as terminal cells, plus real images via the Kitty graphics protocol or Sixel, with a half-block fallback.
+- Render the document web well, and extract its main content as Markdown, text or JSON (`--extract`, separate from `--dump`, which stays a faithful rendering). Extraction works from the DOM and computed styles, not the painted grid.
+- A keyboard-first terminal reader: Vim-style navigation, link hints, tabs, history, a URL bar; images via Kitty, Sixel or iTerm2, with a half-block fallback.
 - An engine that knows nothing about terminals: it outputs a display list, and the terminal is just one frontend.
 
 **Non-goals (for now):**
 
-- Full web compatibility. Heavy web apps (Google Docs, Figma) are out of scope.
+- Chromium-level compatibility and web applications (Google Docs, Figma).
+- General browser automation, an MCP server, Python or Node.js bindings, a plugin architecture. (Deferred, not ruled out; see `docs/GOALS.md`.)
 - Video, audio, WebGL, WebAssembly, extensions, sync.
 - Writing our own HTTP, TLS, HTML tokenizer or JS interpreter. Use well-tested crates for these.
 
@@ -101,13 +94,13 @@ termantula/
 
 ## Milestones
 
-Each milestone ends with something usable.
+Each milestone ends with something usable, and releases follow milestones, not dates. Milestones 1–5 are done: 1 pager (fetch, parse, text, `--dump`), 2 style (cascade, block and inline layout), 3 browser (URL bar, history, tabs, link hints, forms, tables), 4 pretty (flex, grid, floats, position, images, truecolor), 5 alive (JavaScript via QuickJS, per-site toggle).
 
-Milestones 1–5 are done: 1 pager (fetch, parse, text, `--dump`), 2 style (cascade, block and inline layout), 3 browser (URL bar, history, tabs, link hints, forms, tables), 4 pretty (flex, grid, floats, position, images, truecolor), 5 alive (JavaScript via QuickJS, per-site toggle).
+6. **Extraction** (next): `termantula --extract` gives the main content as Markdown, text or JSON. Rendering reliability is the work it pulls in: grow the corpus to every kind of target site and fix what renders badly.
+7. **Library:** the engine used by one external program.
+8. **AI validation:** measured extraction quality and token use against other tools.
 
-6. **"It's polished"**: rough edges, once the core works.
-   - Form fields edited in place, with a cursor, instead of in a prompt on the bottom row; a `textarea` shows and edits its lines.
-   - Debug tools in the viewer: a key to toggle box outlines, and a panel showing the computed style of the element under the cursor. (Until then, `--dump-styles` and `--dump-layout` cover this.)
+Later: terminal-reader polish (form fields edited in place, box outlines, a computed-style panel). Until then, `--dump-styles` and `--dump-layout` are the debug tools. Exit criteria for each milestone are in `docs/GOALS.md`.
 
 ## Testing and development process
 
@@ -118,7 +111,6 @@ Because the output is a grid of characters, our "screenshots" are plain text we 
 - **Unit tests** inside each crate for parsing, selector matching, cascade order and line breaking.
 - **Real-site corpus:** save a few real pages locally (a Wikipedia article, Hacker News, a blog, docs.rs, a news site) and snapshot them. Never hit the network in tests.
 - **Fuzzing (later):** `cargo-fuzz` targets for the HTML-to-layout pipeline. Nothing the web sends may cause a panic.
-- **Debug tooling early:** `--dump-styles` and `--dump-layout` now; in-viewer box outlines and a computed-style panel in milestone 6.
 - **Feature matrix:** keep `docs/SUPPORT.md` listing CSS properties, HTML elements and JS APIs as supported, partial or ignored, each with a note of at most 200 characters. Fuller notes (edge cases, approximations) go in `docs/support/<area>.md`, wrapped at 80 columns, under a heading named like the row. Update both in the same change as the code.
 - **CI from day one:** a GitHub Actions workflow running `cargo fmt --check`, `cargo clippy -- -D warnings` and `cargo test` on every push.
 - **Drive work from real pages:** pick a target site from `docs/GOALS.md`, see what breaks, fix it, add a fixture.

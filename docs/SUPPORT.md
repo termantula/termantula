@@ -289,6 +289,6 @@ Longer notes: [support/net.md](support/net.md#networking).
 
 Planned changes to how something already listed above works.
 
-- **Editing form fields in place** (milestone 6). Text fields are edited in
+- **Editing form fields in place** (later: terminal-reader polish). Text fields are edited in
   a prompt at the bottom of the screen for now. Later, typing will happen in
   the field itself, with a cursor, and a `textarea` will show its lines.

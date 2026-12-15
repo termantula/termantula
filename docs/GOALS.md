@@ -1,33 +1,85 @@
 # Goals and success tests
 
-What Termantula is for, and how we will know it works. `CLAUDE.md` gives
-the short version. This file has the detail and the tests. When a goal or
-test changes, change it here.
+What Termantula is for, how we get there, and how we will know it works.
+`CLAUDE.md` gives the short version. When a goal, milestone or test
+changes, change it here.
 
-## Identity
+## Vision
 
-Termantula is **an engine of its own for document-style web pages**:
-articles, technical documentation, Wikipedia, blogs, forums, READMEs, RFCs,
-changelogs and search results. The engine has three uses:
+**The best lightweight engine for understanding the document web.**
 
-1. **A terminal reader.** A keyboard-first browser for reading documents in
-   the terminal: cleaner than classic text browsers, and far lighter than
-   browsers that embed Chromium.
-2. **A text extractor.** Clean, well-structured text and Markdown from
-   document pages, for people, scripts and LLM agents. One binary, with a
-   real CSS cascade, layout and light JavaScript, so pages that defeat plain
-   HTML-to-text converters still come out right, without headless Chromium.
-3. **A library.** The engine crates turn HTML into a styled grid or
-   Markdown for other programs, such as mail clients, documentation viewers
-   and feed readers, which today shell out to w3m or lynx.
+Termantula is a browser engine of its own, in Rust, for document-style
+pages: articles, technical documentation, Wikipedia, blogs, forums,
+READMEs, RFCs, changelogs and search results. It renders them, understands
+their structure and extracts their content, without the weight of a
+graphical browser. It is a foundation for three kinds of program:
 
-All three share one core: rendering a document's structure well. Work that
-improves that core helps all three.
+1. **A terminal reader**, the first consumer: a keyboard-first browser,
+   cleaner than classic text browsers and far lighter than ones built on
+   Chromium.
+2. **An extractor**: clean Markdown, text or JSON from document pages, for
+   people, scripts and LLM agents, without headless Chromium.
+3. **Embedded rendering**: the engine crates used by other programs (mail
+   clients, documentation viewers, feed readers) that today shell out to
+   w3m or lynx.
 
-**What Termantula is not:** a lighter, incomplete Chromium. Web-app
-compatibility is out of scope. A web-platform API (a DOM interface, a CSS
-feature) is worth adding when a page in the target set needs it, not for
-completeness.
+**Prove the engine first; expand its applications second.** Termantula is
+not a lighter, incomplete Chromium, and not a browser automation platform.
+
+## Priorities
+
+1. **Rendering reliability.** Make what exists dependable before adding
+   more: correctness over breadth, a growing corpus of real pages,
+   benchmarks, diagnostics and regression tests.
+2. **Document extraction.** Useful without the terminal: main content as
+   Markdown and JSON, keeping headings, links, tables and code. Extraction
+   works from the document's structure (the DOM and computed styles, with
+   layout to tell main content from sidebars), not from the painted grid.
+3. **Library usability.** A clear API, configuration and lifecycle, good
+   errors and docs, designed around one real external program. No promise
+   of stability until a second consumer uses it.
+4. **AI use-case validation.** Find out, with numbers, whether Termantula
+   is better for agents than the alternatives: extraction quality, tokens,
+   speed. Build integrations only when the numbers justify them.
+
+## Principles
+
+1. **Correctness over breadth.** Improve what exists before widening
+   browser compatibility.
+2. **Selective implementation.** Add a web-platform feature (a DOM API, a
+   CSS property) when a page in the target set needs it, and remove ones
+   none needs.
+3. **Reuse sensibly.** Use established crates where they make engineering
+   sense (see the technology table in `CLAUDE.md`).
+4. **Test against reality.** Judge every change by the corpus of real pages.
+5. **Security throughout.** Web pages, their scripts and their text are
+   untrusted, all the way to the terminal (see tests G).
+6. **Measure before claiming.** Compare with other browsers and extraction
+   tools before saying Termantula is lighter, faster or better.
+7. **Build for actual consumers.** No speculative APIs or integrations.
+
+**Deferred** (not ruled out for ever, but not now): Chromium-level
+compatibility; general browser automation; an MCP server; Python and
+Node.js bindings; a plugin architecture; web-application support.
+
+## Milestones
+
+Milestones 1–5 (pager, style, browser, pretty, alive) are done. From here,
+releases follow milestones, not dates.
+
+6. **Extraction.** `termantula --extract <url|file>` gives the main content
+   as Markdown, text or JSON (title, content, key links). Rendering
+   reliability is the work this pulls in: the corpus grows to every kind of
+   target site, and what renders badly is fixed. Done when every corpus
+   page passes tests A, C and G, with extraction snapshots in CI.
+7. **Library.** The engine used by one external program, with the API,
+   configuration and docs that program needs.
+8. **AI validation.** Measured extraction quality and token use against
+   other tools on real research and documentation tasks (tests C and E);
+   integrations only if those numbers justify them.
+
+**Later:** polishing the terminal reader (form fields edited in place, a
+`textarea` that shows its lines, box outlines and a computed-style panel).
 
 ## Target sites
 
@@ -48,6 +100,10 @@ The pages we judge ourselves by, each with a saved copy in
 
 ## Success tests
 
+Three questions sum them up: **is it lighter and faster** (E), **does it
+render and extract accurately** (A, C, D), and **is it useful to other
+programs** (milestone 7)?
+
 Each test says how it is checked: **CI** (in `cargo test`), **script** (a
 script in `scripts/`, run by hand or now and then, never on the network in
 CI) or **manual**.
@@ -55,7 +111,7 @@ CI) or **manual**.
 ### A. Rendering and readability
 
 - Every corpus page has a snapshot of its dump, and of its styled grid
-  (with colours) from milestone 2 on. **CI**
+  (with colours). **CI**
 - On each corpus page, the main content is readable at 80 columns. Headings,
   lists and paragraphs keep their structure, code blocks keep their line
   breaks and indentation, and tables stay tables (or degrade to something
@@ -65,7 +121,7 @@ CI) or **manual**.
   colour too close to the background. **CI** (a contrast check on the
   styled snapshots)
 
-### B. Interaction
+### B. Interaction (the terminal reader)
 
 - Link hints label every visible link on the densest corpus page, and open
   links in the same tab, a new tab or a background tab. **CI** (tui tests)
@@ -74,18 +130,21 @@ CI) or **manual**.
   submitted. **Manual**
 - Tabs, history and scroll positions come back after a restart. **CI**
 
-### C. Text extraction
+### C. Extraction
 
 - `--dump` stays a faithful rendering of the whole page. It is the basis
   of the snapshot tests and is not changed to drop content.
-- A separate mode extracts the main content: no nav, sidebars, footers or
-  cookie banners. It outputs plain text, Markdown, or JSON (title, main
-  content, key links). Snapshotted on every corpus page. **CI**
+- `--extract` gives the main content: no nav, sidebars, footers or cookie
+  banners; headings, links, lists, tables and code kept. Markdown, text or
+  JSON (title, content, key links). Snapshotted on every corpus page. **CI**
 - Each corpus page has a small checked-in set of questions and answers.
   An LLM given only the extracted text answers them correctly. **Script**,
   run when extraction changes, never in CI.
+- Tokens: the extracted Markdown of each corpus page is counted and
+  compared with the output of other extraction tools, for the same
+  answers. **Script**
 
-### D. JavaScript policy
+### D. JavaScript
 
 - The documentation patterns the target sites use work with JS on:
   expanding and collapsing sections, tables of contents, light search UIs.
@@ -93,11 +152,14 @@ CI) or **manual**.
 - Per-site JS choices persist and are easy to change (already true: the `J`
   key and `javascript.txt`).
 - Every corpus page is readable with JS off. **CI** (snapshots with `--js off`)
+- A web-platform API that no corpus page needs, with JS on, is a candidate
+  for removal.
 
 ### E. Performance
 
 - A benchmark script records, for each corpus page, the time to the first
-  text and the peak memory (RSS), for `--dump` and the viewer.
+  text and the peak memory (RSS), for `--dump`, `--extract` and the viewer,
+  and the same for other browsers and extraction tools.
   **Script**, with the numbers kept in `docs/BENCHMARKS.md`; a change
   that makes any number more than 20% worse needs a reason.
 - Images and late resources never delay the first text (already true for
@@ -112,14 +174,17 @@ CI) or **manual**.
 - When something is unsupported or fails, the status bar or dump says so
   in plain words.
 
-## Definition of success
+### G. Security
 
-- A technical user can read Wikipedia, project documentation and technical
-  articles in Termantula as their default way, without often switching to a
-  graphical browser for readability or basic interaction.
-- People and agents prefer its extracted text to a headless browser for
-  document tasks.
-- At least one other program uses the engine as a library to show HTML.
+- No text from a page (content, title, `alt`, URLs, form values, console
+  messages) reaches the terminal or a dump as control characters or escape
+  sequences. **CI** (a fixture full of them)
+- A web page can't read local files, and its scripts can't reach other
+  sites except as the Fetch standard's CORS rules allow. **CI**
+- Every limit on untrusted input is tested: script time and memory, sizes
+  of fetched resources, nesting depth, numbers of requests. **CI**
+- An audit of these, recorded in `docs/SECURITY.md`, before the first
+  stable release. **Manual**
 
 ## Decisions
 
@@ -127,3 +192,10 @@ CI) or **manual**.
   browsers, with per-site choices; off in dumps and extraction, unless
   `--js on`, so their output is fast and repeatable. (`--dump-console`
   runs scripts, as it is about them.)
+- **Strategy** (Dec 2026): an engine first, with extraction as the next
+  deliverable and the terminal reader as its first consumer; the
+  priorities, principles and milestones above.
+- **Removing JS features** (Dec 2026): decided by the corpus, not by
+  category. Once MDN, GitHub, Discourse and an RFC are in it, every page
+  is checked with JS on and off, and APIs no page needs are removed
+  (`Intl` is the likeliest).
