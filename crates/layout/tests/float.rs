@@ -120,16 +120,30 @@ fn a_table_beside_a_float_is_narrowed() {
 }
 
 #[test]
-fn a_float_in_the_middle_of_a_line_goes_below_it() {
-    // (A browser would put it on the line, if there was room.)
+fn a_float_in_the_middle_of_a_line_goes_on_it_if_there_is_room() {
     let html = "<p style='margin: 0'>one two <span style='float: right'>R</span>three \
                 four five six seven eight nine ten</p><p style='margin: 0'>Next</p>";
     assert_eq!(
         screen(html, 320.0),
         [
-            "one two three four five six seven eight",
-            "nine ten                               R",
+            "one two three four five six seven eightR",
+            "nine ten",
             "Next"
+        ]
+    );
+    // A left float moves the line's text along. Discourse's post number,
+    // floated inside the date: "1 December 2".
+    let html = "<div><span style='display: inline-block'>December 2\
+                <span style='float: left; margin-right: 8px'>1</span></span></div>";
+    assert_eq!(screen(html, 320.0), ["1 December 2"]);
+    // No room beside the line's text: below it.
+    let html = "<p style='margin: 0'>one two three four five six seven eight\
+                <span style='float: right'>Right</span> nine</p>";
+    assert_eq!(
+        screen(html, 320.0),
+        [
+            "one two three four five six seven eight",
+            "nine                               Right"
         ]
     );
 }

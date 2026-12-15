@@ -8,10 +8,10 @@ input_file: tests/pages/real/urlo-release-ub.html
 1:40 "                                         "  on #ffffff
 3:2 "[2]Help! Undefined behaviour in release but not in debug builds"  #0088cc bold underline
 4:2 "[3] help"  #0088cc underline
-8:2 "[4]Joraspberry"  #0088cc bold underline
-8:16 " "  #222222
-8:17 "December 2, 2026, 8:35pm"  #666666
-9:2 "1"  #666666
+8:2 "1"  #666666
+8:5 "[4]Joraspberry"  #0088cc bold underline
+8:19 " "  #222222
+8:20 "December 2, 2026, 8:35pm"  #666666
 10:2 "TLDR:-"  #222222
 12:2 "Cargo build : my program runs"  #222222
 14:2 "Cargo build --release : my program panics on running"  #222222
@@ -1335,31 +1335,31 @@ input_file: tests/pages/real/urlo-release-ub.html
 559:5 "                                                                     "  on #e9e9e9
 560:2 "                                                                        "  on #e9e9e9
 561:2 "                                                                        "  on #e9e9e9
-566:2 "[7]curoli"  #0088cc bold underline
-566:11 " "  #222222
-566:12 "December 3, 2026, 5:17pm"  #666666
-567:2 "2"  #666666
+566:2 "2"  #666666
+566:5 "[7]curoli"  #0088cc bold underline
+566:14 " "  #222222
+566:15 "December 3, 2026, 5:17pm"  #666666
 568:2 "Hello, I don't know what the problem is, but just a comment on"  #222222
 569:2 "terminology: panicking and undefined are two different things."  #222222
-574:2 "[8]Joraspberry"  #0088cc bold underline
-574:16 " "  #222222
-574:17 "December 4, 2026, 8:52pm"  #666666
-575:2 "3"  #666666
+574:2 "3"  #666666
+574:5 "[8]Joraspberry"  #0088cc bold underline
+574:19 " "  #222222
+574:20 "December 4, 2026, 8:52pm"  #666666
 576:2 "Thanks for the quick reply, to clarify for any future readers the code"  #222222
 577:2 "shows undefined behaviour and then panicks. i.e the uart goes crazy and"  #222222
 578:2 "i get no replies nor do i know what exactly is hapenning and after that"  #222222
 579:2 "happens for a while it decides to panic"  #222222
-584:2 "[9]miro"  #0088cc bold underline
-584:9 " "  #222222
-584:10 "December 5, 2026, 12:47am"  #666666
-585:2 "4"  #666666
+584:2 "4"  #666666
+584:5 "[9]miro"  #0088cc bold underline
+584:12 " "  #222222
+584:13 "December 5, 2026, 12:47am"  #666666
 586:2 "I'd advise trying to run a much simpler program with the same unsafe"  #222222
 587:2 "block that just sends \"hello world\" repeatedly over UART to narrow"  #222222
 588:2 "things down."  #222222
-593:2 "[10]miro"  #0088cc bold underline
-593:10 " "  #222222
-593:11 "December 5, 2026, 12:53am"  #666666
-594:2 "5"  #666666
+593:2 "5"  #666666
+593:5 "[10]miro"  #0088cc bold underline
+593:13 " "  #222222
+593:14 "December 5, 2026, 12:53am"  #666666
 595:2 "                                                                        "  on #e9e9e9
 596:2 "  "  on #e9e9e9
 596:4 "Joraspberry:"  #646464 on #e9e9e9
@@ -1378,10 +1378,10 @@ input_file: tests/pages/real/urlo-release-ub.html
 606:50 " macro and its compiler"  #222222
 607:2 "mechanism, other methods of stopping execution are usually not"  #222222
 608:2 "considered to be panics."  #222222
-613:2 "[11]RensTillmann"  #0088cc bold underline
-613:18 " "  #222222
-613:19 "December 5, 2026, 3:00am"  #666666
-614:2 "6"  #666666
+613:2 "6"  #666666
+613:5 "[11]RensTillmann"  #0088cc bold underline
+613:21 " "  #222222
+613:22 "December 5, 2026, 3:00am"  #666666
 615:2 "                                                                        "  on #e9e9e9
 616:2 "  "  on #e9e9e9
 616:4 "Joraspberry:"  #646464 on #e9e9e9
@@ -1542,10 +1542,10 @@ input_file: tests/pages/real/urlo-release-ub.html
 674:61 "0"  #222222 on #e9e9e9
 674:62 ", making the"  #222222
 675:5 "PID loop oscillate around the setpoint."  #222222
-680:2 "[12]miro"  #0088cc bold underline
-680:10 " "  #222222
-680:11 "December 5, 2026, 5:03pm"  #666666
-681:2 "7"  #666666
+680:2 "7"  #666666
+680:5 "[12]miro"  #0088cc bold underline
+680:13 " "  #222222
+680:14 "December 5, 2026, 5:03pm"  #666666
 682:2 "                                                                        "  on #e9e9e9
 683:2 "  "  on #e9e9e9
 683:4 "RensTillmann:"  #646464 on #e9e9e9
@@ -1562,35 +1562,35 @@ input_file: tests/pages/real/urlo-release-ub.html
 687:8 "                                                                  "  on #e9e9e9
 688:2 "                                                                        "  on #e9e9e9
 690:2 "Oh, timing bugs are certainly great at mimicking UB :ferris_melt:"  #222222
-695:2 "[13]Joraspberry"  #0088cc bold underline
-695:17 " "  #222222
-695:18 "December 5, 2026, 10:16pm"  #666666
-696:2 "8"  #666666
+695:2 "8"  #666666
+695:5 "[13]Joraspberry"  #0088cc bold underline
+695:20 " "  #222222
+695:21 "December 5, 2026, 10:16pm"  #666666
 697:2 "Thanks so much for the detailed feedback :):ferris_happy:"  #222222
-702:2 "[14]Joraspberry"  #0088cc bold underline
-702:17 " "  #222222
-702:18 "December 5, 2026, 10:17pm"  #666666
-703:2 "9"  #666666
+702:2 "9"  #666666
+702:5 "[14]Joraspberry"  #0088cc bold underline
+702:20 " "  #222222
+702:21 "December 5, 2026, 10:17pm"  #666666
 704:2 "I shall make the advised changes, test and then post the results"  #222222
-709:2 "[15]Joraspberry"  #0088cc bold underline
-709:17 " "  #222222
-709:18 "December 6, 2026, 3:45pm"  #666666
-710:2 "10"  #666666
+709:2 "10"  #666666
+709:6 "[15]Joraspberry"  #0088cc bold underline
+709:21 " "  #222222
+709:22 "December 6, 2026, 3:45pm"  #666666
 711:2 "[16]@RensTillmann"  #0088cc on #e9e9e9 underline
 711:19 " what about the tx state, is it fine as is."  #222222
 713:2 "thanks"  #222222
-718:2 "[17]Joraspberry"  #0088cc bold underline
-718:17 " "  #222222
-718:18 "December 6, 2026, 3:46pm"  #666666
-719:2 "11"  #666666
+718:2 "11"  #666666
+718:6 "[17]Joraspberry"  #0088cc bold underline
+718:21 " "  #222222
+718:22 "December 6, 2026, 3:46pm"  #666666
 720:2 "is there a way to debug this or know that its a timing bug, with rust"  #222222
 721:2 "or embedded (i assume there isn/t really a way to know this but im not"  #222222
 722:2 "sure)."  #222222
 724:2 "thanks"  #222222
-729:2 "[18]Joraspberry"  #0088cc bold underline
-729:17 " "  #222222
-729:18 "December 6, 2026, 3:56pm"  #666666
-730:2 "12"  #666666
+729:2 "12"  #666666
+729:6 "[18]Joraspberry"  #0088cc bold underline
+729:21 " "  #222222
+729:22 "December 6, 2026, 3:56pm"  #666666
 731:2 "[19]@RensTillmann"  #0088cc on #e9e9e9 underline
 731:19 " I am new to motion control and have reached here over"  #222222
 732:2 "the past 1.5 years experimenting with both the raspberry pi c/c++ sdk"  #222222
@@ -1606,10 +1606,10 @@ input_file: tests/pages/real/urlo-release-ub.html
 742:2 "project for fun tho to see if it is even possible to get a decent"  #222222
 743:2 "motion control using the pico2 and tmc2209 along with a5600)."  #222222
 745:2 "Kindly Advise"  #222222
-750:2 "[20]farnz"  #0088cc bold underline
-750:11 " "  #222222
-750:12 "December 7, 2026, 10:03am"  #666666
-751:2 "13"  #666666
+750:2 "13"  #666666
+750:6 "[20]farnz"  #0088cc bold underline
+750:15 " "  #222222
+750:16 "December 7, 2026, 10:03am"  #666666
 752:2 "The normal way to debug this, and confirm a timing bug, is to probe the"  #222222
 753:2 "connecting lines between the TMC2209 and the Pico with a logic analyzer"  #222222
 754:2 "or a mixed-signal oscilloscope. You can then see that the Pico is"  #222222

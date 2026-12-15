@@ -10,8 +10,8 @@ input_file: tests/pages/real/urlo-release-ub.html
 
 
 
- [4]Joraspberry December 2, 2026, 8:35pm
- 1
+ 1  [4]Joraspberry December 2, 2026, 8:35pm
+
  TLDR:-
 
  Cargo build : my program runs
@@ -568,16 +568,16 @@ input_file: tests/pages/real/urlo-release-ub.html
 
 
 
- [7]curoli December 3, 2026, 5:17pm
- 2
+ 2  [7]curoli December 3, 2026, 5:17pm
+
  Hello, I don't know what the problem is, but just a comment on
  terminology: panicking and undefined are two different things.
 
 
 
 
- [8]Joraspberry December 4, 2026, 8:52pm
- 3
+ 3  [8]Joraspberry December 4, 2026, 8:52pm
+
  Thanks for the quick reply, to clarify for any future readers the code
  shows undefined behaviour and then panicks. i.e the uart goes crazy and
  i get no replies nor do i know what exactly is hapenning and after that
@@ -586,8 +586,8 @@ input_file: tests/pages/real/urlo-release-ub.html
 
 
 
- [9]miro December 5, 2026, 12:47am
- 4
+ 4  [9]miro December 5, 2026, 12:47am
+
  I'd advise trying to run a much simpler program with the same unsafe
  block that just sends "hello world" repeatedly over UART to narrow
  things down.
@@ -595,8 +595,8 @@ input_file: tests/pages/real/urlo-release-ub.html
 
 
 
- [10]miro December 5, 2026, 12:53am
- 5
+ 5  [10]miro December 5, 2026, 12:53am
+
 
    Joraspberry:
 
@@ -615,8 +615,8 @@ input_file: tests/pages/real/urlo-release-ub.html
 
 
 
- [11]RensTillmann December 5, 2026, 3:00am
- 6
+ 6  [11]RensTillmann December 5, 2026, 3:00am
+
 
    Joraspberry:
 
@@ -682,8 +682,8 @@ input_file: tests/pages/real/urlo-release-ub.html
 
 
 
- [12]miro December 5, 2026, 5:03pm
- 7
+ 7  [12]miro December 5, 2026, 5:03pm
+
 
    RensTillmann:
 
@@ -697,22 +697,22 @@ input_file: tests/pages/real/urlo-release-ub.html
 
 
 
- [13]Joraspberry December 5, 2026, 10:16pm
- 8
+ 8  [13]Joraspberry December 5, 2026, 10:16pm
+
  Thanks so much for the detailed feedback :):ferris_happy:
 
 
 
 
- [14]Joraspberry December 5, 2026, 10:17pm
- 9
+ 9  [14]Joraspberry December 5, 2026, 10:17pm
+
  I shall make the advised changes, test and then post the results
 
 
 
 
- [15]Joraspberry December 6, 2026, 3:45pm
- 10
+ 10  [15]Joraspberry December 6, 2026, 3:45pm
+
  [16]@RensTillmann what about the tx state, is it fine as is.
 
  thanks
@@ -720,8 +720,8 @@ input_file: tests/pages/real/urlo-release-ub.html
 
 
 
- [17]Joraspberry December 6, 2026, 3:46pm
- 11
+ 11  [17]Joraspberry December 6, 2026, 3:46pm
+
  is there a way to debug this or know that its a timing bug, with rust
  or embedded (i assume there isn/t really a way to know this but im not
  sure).
@@ -731,8 +731,8 @@ input_file: tests/pages/real/urlo-release-ub.html
 
 
 
- [18]Joraspberry December 6, 2026, 3:56pm
- 12
+ 12  [18]Joraspberry December 6, 2026, 3:56pm
+
  [19]@RensTillmann I am new to motion control and have reached here over
  the past 1.5 years experimenting with both the raspberry pi c/c++ sdk
  and recently since the past 8 months in rust using the rp235x_hal, so i
@@ -752,8 +752,8 @@ input_file: tests/pages/real/urlo-release-ub.html
 
 
 
- [20]farnz December 7, 2026, 10:03am
- 13
+ 13  [20]farnz December 7, 2026, 10:03am
+
  The normal way to debug this, and confirm a timing bug, is to probe the
  connecting lines between the TMC2209 and the Pico with a logic analyzer
  or a mixed-signal oscilloscope. You can then see that the Pico is

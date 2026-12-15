@@ -231,6 +231,61 @@ impl Flow<'_> {
         (x, width, y)
     }
 
+    /// The width float `id` takes, margins included, in a container
+    /// `width` pixels wide: as set, or as wide as its content, in the room
+    /// there is.
+    /// See https://www.w3.org/TR/CSS2/visudet.html#float-width
+    pub(super) fn float_width(&mut self, id: BoxId, width: f32) -> f32 {
+        // (The tree, not `self`, holds the style: `outer_sizes` borrows
+        // `self` mutably.)
+        let tree = self.tree;
+        let style = &tree.get(id).style;
+        let margin = |side: usize| resolve_auto(style.margin[side], width).unwrap_or(0.0);
+        let padding = |side: usize| resolve(style.padding[side], width).max(0.0);
+        let horizontal = margin(1) + margin(3);
+        let border_width = match resolve_auto(style.width, width) {
+            Some(set) => match style.box_sizing {
+                BoxSizing::ContentBox => set + padding(1) + padding(3),
+                BoxSizing::BorderBox => set,
+            },
+            None => {
+                let sizes = self.outer_sizes(id);
+                let narrowest = sizes.min as f32 * CELL_WIDTH;
+                let widest = sizes.max as f32 * CELL_WIDTH;
+                widest.min(width).max(narrowest) - horizontal
+            }
+        }
+        .max(0.0);
+        border_width + horizontal
+    }
+
+    /// Lays out `float`, which came in the line at `y` of a container from
+    /// `x`, `width` pixels wide, on that line, if it fits in the line's
+    /// `room` beside the `used` columns of its text, and makes `room` the
+    /// room left beside it. Returns false, placing nothing, if it doesn't
+    /// fit, or would not float (too wide, or clearing floats).
+    pub(super) fn float_on_line(
+        &mut self,
+        float: InlineFloat,
+        x: f32,
+        width: f32,
+        y: f32,
+        room: &mut Room,
+        used: usize,
+    ) -> bool {
+        let outer_width = self.float_width(float.id, width);
+        let needed = super::columns_for(outer_width);
+        if outer_width > width / 2.0
+            || self.tree.get(float.id).style.clear != Clear::None
+            || used + needed > room.columns
+        {
+            return false;
+        }
+        self.float(float, x, width, y);
+        *room = self.room(x, width, y);
+        true
+    }
+
     /// Lays out `float`, which comes in a line at `y` of a container
     /// from `x`, `width` pixels wide, and notes where it went. If it is
     /// too wide to float, it is laid out as a block, and the bottom of its
@@ -257,23 +312,8 @@ impl Flow<'_> {
             .padding
             .map(|padding| resolve(padding, width).max(0.0));
         let horizontal = margin_left + margin_right;
-        // The border box's width: as set, or as wide as its content, in
-        // the room there is.
-        // See https://www.w3.org/TR/CSS2/visudet.html#float-width
-        let border_width = match resolve_auto(style.width, width) {
-            Some(set) => match style.box_sizing {
-                BoxSizing::ContentBox => set + padding[1] + padding[3],
-                BoxSizing::BorderBox => set,
-            },
-            None => {
-                let sizes = self.outer_sizes(id);
-                let narrowest = sizes.min as f32 * CELL_WIDTH;
-                let widest = sizes.max as f32 * CELL_WIDTH;
-                widest.min(width).max(narrowest) - horizontal
-            }
-        }
-        .max(0.0);
-        let outer_width = border_width + horizontal;
+        let outer_width = self.float_width(id, width);
+        let border_width = outer_width - horizontal;
 
         // The lines a float makes are its own, not the next line's: list
         // markers wait.

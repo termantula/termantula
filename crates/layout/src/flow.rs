@@ -13,7 +13,9 @@
 
 use std::collections::HashMap;
 use std::fmt::Write;
+use std::iter::Peekable;
 use std::ops::Range;
+use std::vec::IntoIter;
 
 use dom::Document;
 use style::{
@@ -808,14 +810,49 @@ impl Flow<'_> {
         } = collector;
 
         // Each line asks for its room, beside the floats there. The floats
-        // in the text are placed first, as the line they are in starts
-        // (or the line after, if they are in the middle of one).
+        // in the text are placed first, as the line they are in starts.
+        // One in the middle of a line goes on it once the line is broken,
+        // if there is room beside its text, which moves along; otherwise
+        // (and so do those after it in the line) on the line after.
         let mut floats = floats.into_iter().peekable();
         // The bottom of floats too wide to float, laid out as blocks.
         let mut bottom = y;
         let mut rooms: Vec<Room> = Vec::new();
         let mut line_y = y;
+        // Where the line before started in the text, and its top.
+        let mut previous: Option<(usize, f32)> = None;
+        // The floats that came in the line before, from `previous` (where
+        // it started in the text, and its top) to `end`: on it, if there is
+        // room. Returns those that go below it.
+        let in_line_before = |flow: &mut Flow,
+                              floats: &mut Peekable<IntoIter<InlineFloat>>,
+                              rooms: &mut Vec<Room>,
+                              previous: Option<(usize, f32)>,
+                              end: usize| {
+            let mut below = Vec::new();
+            let Some((start, previous_y)) = previous else {
+                return below;
+            };
+            let line = content.get(start..end.min(content.len())).unwrap_or("");
+            let used = display_width(&expand_tabs(line.trim_end()));
+            while let Some(float) = floats.next_if(|float| float.at < end) {
+                let on_line = below.is_empty()
+                    && rooms.last_mut().is_some_and(|room| {
+                        flow.float_on_line(float, x, width, previous_y, room, used)
+                    });
+                if !on_line {
+                    below.push(float);
+                }
+            }
+            below
+        };
         let ranges = line_ranges(&content, layout_box.style.white_space, &mut |at| {
+            let below = in_line_before(self, &mut floats, &mut rooms, previous, at);
+            for float in below {
+                if let Some(float_bottom) = self.float(float, x, width, line_y) {
+                    bottom = bottom.max(float_bottom);
+                }
+            }
             while let Some(float) = floats.next_if(|float| float.at <= at) {
                 if let Some(float_bottom) = self.float(float, x, width, line_y) {
                     bottom = bottom.max(float_bottom);
@@ -823,11 +860,13 @@ impl Flow<'_> {
             }
             let room = self.room(x, width, line_y);
             rooms.push(room);
+            previous = Some((at, line_y));
             line_y += LINE_HEIGHT;
             room.line_room()
         });
-        // Those after the last line.
-        for float in floats {
+        // Those in the last line, and after it.
+        let below = in_line_before(self, &mut floats, &mut rooms, previous, content.len() + 1);
+        for float in below.into_iter().chain(floats) {
             if let Some(float_bottom) = self.float(float, x, width, line_y) {
                 bottom = bottom.max(float_bottom);
             }

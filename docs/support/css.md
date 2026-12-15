@@ -317,14 +317,18 @@ container is laid out as a block instead, in the normal flow, with the text
 below it: beside it, the text would be squeezed into a few columns (as browsers'
 text is on a phone's screen). It still floats where it fits beside floats
 already on its line, as a value beside its label does in an RFC's header. A
-float in the middle of a line of text goes below
-that line, rather than on it. Tables, flex and grid containers and rules beside
-a float are narrowed to the room beside it, or moved below it if they don't fit.
-Table cells, flex and grid items, floats, absolutely positioned boxes, `display:
-flow-root` and boxes with `overflow` other than `visible` or `clip` hold the
-floats in them, and grow to hold them; other boxes don't. Floats are drawn after
-the normal flow, so their backgrounds cover those of the blocks they are in.
-Ignored on flex and grid items and absolutely positioned boxes.
+float in the middle of a line of text goes on that line if there is room beside
+its text, which moves along (a left float is placed at the left edge, before the
+text), and otherwise below it. As `inline-block` flows like `inline`, a float
+inside one goes to the edge of the whole line: Discourse's post number comes
+before the author, not just before the date. Tables, flex and grid containers
+and rules beside a float are narrowed to the room beside it, or moved below it
+if they don't fit. Table cells, flex and grid items, floats, absolutely
+positioned boxes, `display: flow-root` and boxes with `overflow` other than
+`visible` or `clip` hold the floats in them, and grow to hold them; other boxes
+don't. Floats are drawn after the normal flow, so their backgrounds cover those
+of the blocks they are in. Ignored on flex and grid items and absolutely
+positioned boxes.
 
 ### `clear`
 
