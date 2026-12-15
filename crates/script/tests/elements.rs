@@ -222,3 +222,29 @@ fn dialogs_open_and_close() {
         ]
     );
 }
+
+#[test]
+fn common_elements_have_their_own_classes() {
+    let (console, _) = run(
+        "<pre id=pre>x</pre><h2 id=h>t</h2><ul id=ul><li id=li>i</li></ul>\
+         <table id=t><tbody id=tb><tr id=tr><td id=td>c</td></tr></tbody></table><section id=s>",
+        "const $ = (id) => document.getElementById(id);
+         console.log($('pre') instanceof HTMLPreElement, $('h') instanceof HTMLHeadingElement,
+             $('ul') instanceof HTMLUListElement, $('li') instanceof HTMLLIElement);
+         console.log($('t') instanceof HTMLTableElement, $('tb') instanceof HTMLTableSectionElement,
+             $('tr') instanceof HTMLTableRowElement, $('td') instanceof HTMLTableCellElement);
+         console.log(document.body instanceof HTMLBodyElement, document.documentElement instanceof HTMLHtmlElement,
+             document.createElement('div') instanceof HTMLDivElement, $('pre') instanceof HTMLElement);
+         // Elements with no class of their own are HTMLElement.
+         console.log($('s').constructor === HTMLElement, Object.prototype.toString.call($('pre')));",
+    );
+    assert_eq!(
+        console,
+        [
+            "true true true true",
+            "true true true true",
+            "true true true true",
+            "true [object HTMLPreElement]",
+        ]
+    );
+}

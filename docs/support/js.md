@@ -146,8 +146,11 @@ Elements in SVG are `SVGElement`, and the doctype is `DocumentType`
 (`document.doctype`, with its `name`; `publicId` and `systemId` are always
 empty). A link (`<a>`, `<area>`) has the parts of its address, read and set
 (`a.protocol`, `a.hostname`, `a.pathname`, `a.search`...). `crossOrigin`,
-`relList`, and most numbers (`iframe.width`...) are not there yet; other
-elements are `HTMLElement`.
+`relList`, and most numbers (`iframe.width`...) are not there yet. Common
+elements have their classes, with nothing of their own beyond `HTMLElement`'s,
+for `instanceof`: `HTMLPreElement`, `HTMLDivElement`, `HTMLHeadingElement`, the
+lists' and tables' (`HTMLTableCellElement`...), `HTMLBodyElement` and others;
+`HTMLDetailsElement` has `open`. Other elements are `HTMLElement`.
 
 ### Events
 
@@ -408,15 +411,14 @@ event is not fired.
 
 *ignored.*
 
-Not provided: QuickJS has none, and none of the target sites needs one to
-be read (MDN's scripts use it, but they import other modules, which isn't
-supported). Our own small `Intl` was removed in December 2026: a partial
-`Intl` misleads scripts that check `typeof Intl` into using it, and loading
-it cost every page with scripts about 6 ms and 0.7 MB. Without it, the
-locale methods are QuickJS's own, which ignore the locale:
-`toLocaleString` on a number gives `1234.5` (no group separators), dates
-are `12/15/2026` and `09:05:00 AM`, and `localeCompare` compares by code
-unit, so capitals sort first.
+Not provided: QuickJS has none, and none of the target sites needs one to be
+read (MDN's scripts use it for dates and numbers only). Our own small `Intl` was
+removed in December 2026: a partial `Intl` misleads scripts that check `typeof
+Intl` into using it, and loading it cost every page with scripts about 6 ms and
+0.7 MB. Without it, the locale methods are QuickJS's own, which ignore the
+locale: `toLocaleString` on a number gives `1234.5` (no group separators), dates
+are `12/15/2026` and `09:05:00 AM`, and `localeCompare` compares by code unit,
+so capitals sort first.
 
 ### `crypto`
 

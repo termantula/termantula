@@ -250,6 +250,7 @@ fn finish_loading(
         cookies: client.cookies(),
         local: client.local_storage(),
         session: session.clone(),
+        client: client.clone(),
     });
     let mut page = Page::new(&document.body, document.url, viewport, kept, |url| {
         client

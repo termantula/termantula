@@ -38,9 +38,9 @@ const NO_PARSER: u8 = 2;
 ///
 /// A classic script isn't strict unless it asks to be, and its top-level
 /// declarations are global. A module is strict, and its declarations are
-/// its own. Modules here can't import others: one that does fails, with
-/// an error. An error either kind doesn't catch is thrown, for the caller
-/// to report.
+/// its own; the modules it imports are fetched as it is declared (see
+/// modules.rs). An error either kind doesn't catch is thrown, for the
+/// caller to report.
 /// See https://html.spec.whatwg.org/multipage/webappapis.html#run-a-module-script
 pub(crate) fn evaluate(
     ctx: &Ctx<'_>,
@@ -56,7 +56,9 @@ pub(crate) fn evaluate(
             ctx.eval_with_options::<(), _>(source, options)
         }
         ScriptKind::Module => {
-            let promise = Module::evaluate(ctx.clone(), name, source)?;
+            let module = Module::declare(ctx.clone(), name, source)?;
+            crate::modules::set_meta_url(&module, name)?;
+            let (_, promise) = module.eval()?;
             // What it throws rejects the promise: thrown here instead, as
             // a classic script's error would be. (`result` marks the
             // rejection handled, so it isn't reported a second time.) It

@@ -136,10 +136,14 @@ one of these runs. Modules (`type=module`) run as browsers run them: strict,
 with top-level declarations of their own, and `document.currentScript` `null`.
 They are deferred, in the page or from a file, unless they are `async`, and a
 module a script adds runs soon after, not at once. Classic scripts marked
-`nomodule` are skipped, as browsers that run modules skip them. A module can't
-import others yet (`import`, `import()`, import maps and `import.meta` aren't
-supported): one that does fails with an error. Unlike browsers, a module from
-another site is fetched without CORS, as a classic script is. Data blocks
+`nomodule` are skipped, as browsers that run modules skip them. A module imports
+others (`import` and `import()`, from any script): each is fetched when it is
+first imported, from another site only if its server allows it (CORS), and the
+script waits while it arrives, a wait that doesn't count against its time limit.
+`import.meta.url` is where a module is from. A bare name (`import 'lit'`) fails,
+as there are no import maps, and a page may load 500 modules. Unlike browsers, a
+`<script type=module src>` from another site is fetched without CORS, as a
+classic script is, and a module's MIME type isn't checked. Data blocks
 (`type="application/ld+json"`) are not run. A `<script>` a script puts into the
 document runs too, as in browsers: one with its text runs at once, within the
 call that put it there (or, if it was empty, when it gets its text); one with a

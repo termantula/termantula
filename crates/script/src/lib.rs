@@ -13,6 +13,7 @@ mod crypto;
 mod dom;
 mod fetch;
 mod location;
+mod modules;
 mod navigator;
 mod rendering;
 mod running;
@@ -22,6 +23,7 @@ mod view;
 
 pub use dom::PageRequest;
 pub use fetch::FetchRequest;
+pub use modules::ModuleSender;
 
 use std::collections::HashMap;
 use std::sync::atomic::{AtomicBool, Ordering};
@@ -183,8 +185,8 @@ pub enum ScriptKind {
     /// A classic script: not strict unless it asks to be, and its
     /// top-level declarations are global.
     Classic,
-    /// A module: strict, with declarations of its own. Here it can't
-    /// import other modules.
+    /// A module: strict, with declarations of its own, and able to import
+    /// others (see [`Scripts::set_module_sender`]).
     Module,
 }
 
@@ -326,6 +328,17 @@ impl Scripts {
         let console_messages = Arc::clone(&messages);
         let error_messages = Arc::clone(&messages);
         let shared = Arc::new(dom::Shared::default());
+        // What a module imports is fetched when it is imported.
+        runtime.set_loader(
+            modules::ModuleResolver {
+                shared: Arc::clone(&shared),
+            },
+            modules::ModuleLoader {
+                shared: Arc::clone(&shared),
+                deadline: Arc::clone(&deadline),
+                loaded: 0,
+            },
+        );
         let clock = Arc::new(Mutex::new(Clock {
             start: Instant::now(),
             skipped: Duration::ZERO,
@@ -649,6 +662,13 @@ impl Scripts {
             page: page.clone(),
             base: base.clone(),
         });
+    }
+
+    /// Gives the scripts what fetches the code of the modules their
+    /// modules import (`import`, `import()`), at once. Until then, a
+    /// module that imports another fails.
+    pub fn set_module_sender(&mut self, sender: ModuleSender) {
+        *lock(&self.shared.module_sender) = Some(sender);
     }
 
     /// Gives the scripts the browser's cookies, for `document.cookie` on

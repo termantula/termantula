@@ -351,9 +351,35 @@
         meta: HTMLMetaElement, base: HTMLBaseElement, style: HTMLStyleElement,
         title: HTMLTitleElement,
     };
+    // Classes with nothing of their own beyond HTMLElement's, for pages
+    // that ask whether an element is one (`instanceof HTMLPreElement`), by
+    // the tags they are for.
+    // See https://html.spec.whatwg.org/multipage/indices.html#element-interfaces
+    const plain = [
+        ["HTMLPreElement", "pre", "listing", "xmp"], ["HTMLDivElement", "div"],
+        ["HTMLSpanElement", "span"], ["HTMLParagraphElement", "p"],
+        ["HTMLHeadingElement", "h1", "h2", "h3", "h4", "h5", "h6"],
+        ["HTMLUListElement", "ul"], ["HTMLOListElement", "ol"], ["HTMLLIElement", "li"],
+        ["HTMLDListElement", "dl"], ["HTMLQuoteElement", "blockquote", "q"],
+        ["HTMLTableElement", "table"], ["HTMLTableCaptionElement", "caption"],
+        ["HTMLTableSectionElement", "thead", "tbody", "tfoot"],
+        ["HTMLTableRowElement", "tr"], ["HTMLTableCellElement", "td", "th"],
+        ["HTMLHtmlElement", "html"], ["HTMLHeadElement", "head"], ["HTMLBodyElement", "body"],
+        ["HTMLBRElement", "br"], ["HTMLHRElement", "hr"], ["HTMLDetailsElement", "details"],
+    ];
+    for (const [className, ...tags] of plain) {
+        // A class whose `name` is `className`.
+        const element = { [className]: class extends HTMLElement {} }[className];
+        for (const tag of tags) classes[tag] = element;
+    }
+    reflectBoolean(classes.details.prototype, ["open"]);
     for (const [name, element] of Object.entries(classes)) {
         elementClasses.set(name, element);
         globalThis[element.name] = element;
+        // `Object.prototype.toString` names it: "[object HTMLPreElement]".
+        Object.defineProperty(element.prototype, Symbol.toStringTag, {
+            value: element.name, configurable: true,
+        });
     }
 
     // `new Image(width, height)`: an `<img>`, as `createElement` makes.

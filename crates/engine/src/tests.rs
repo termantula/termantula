@@ -646,7 +646,7 @@ fn a_module_that_fails_is_reported_once() {
     let texts = console_texts(&page);
     assert_eq!(texts.len(), 3, "{texts:?}");
     assert_eq!(texts[0], "Error: broken");
-    // Modules can't import others yet.
+    // A page made from text has no client to fetch what modules import.
     assert!(texts[1].contains("x.js"), "{texts:?}");
     // Modules are strict.
     assert!(texts[2].starts_with("ReferenceError"), "{texts:?}");
@@ -1508,4 +1508,80 @@ fn a_dump_stops_a_page_that_keeps_working() {
         "{:?}",
         started.elapsed()
     );
+}
+
+/// Serves `files` (a path, its type and its body each) on this machine,
+/// for `requests` requests, and gives its address.
+fn serve(files: Vec<(&'static str, &'static str, String)>, requests: usize) -> String {
+    use std::io::{BufRead, BufReader, Write};
+    let listener = std::net::TcpListener::bind("127.0.0.1:0").expect("bind");
+    let base = format!("http://{}", listener.local_addr().expect("address"));
+    thread::spawn(move || {
+        for stream in listener.incoming().take(requests) {
+            let Ok(mut stream) = stream else { return };
+            let mut reader = BufReader::new(&stream);
+            let mut line = String::new();
+            let _ = reader.read_line(&mut line);
+            let path = line.split(' ').nth(1).unwrap_or_default().to_string();
+            let mut header = String::new();
+            while reader.read_line(&mut header).unwrap_or(0) > 2 {
+                header.clear();
+            }
+            let (status, kind, body) = match files.iter().find(|(file, _, _)| *file == path) {
+                Some((_, kind, body)) => ("200 OK", *kind, body.clone()),
+                None => ("404 Not Found", "text/plain", String::new()),
+            };
+            let _ = write!(
+                stream,
+                "HTTP/1.1 {status}\r\nContent-Type: {kind}\r\nContent-Length: {}\r\n\
+                 Connection: close\r\n\r\n{body}",
+                body.len()
+            );
+        }
+    });
+    base
+}
+
+#[test]
+fn modules_fetch_what_they_import() {
+    // Another origin, which doesn't let other sites read its files.
+    let other = serve(
+        vec![(
+            "/other.js",
+            "text/javascript",
+            "export const x = 1;".to_string(),
+        )],
+        1,
+    );
+    let page = format!(
+        "<p id=out>-</p>\
+         <script type=module>\
+           import {{ word }} from './lib/word.js';\
+           document.getElementById('out').textContent = word;\
+           import('{other}/other.js').catch((error) => console.log(error.name));\
+         </script>"
+    );
+    let base = serve(
+        vec![
+            ("/page", "text/html", page),
+            (
+                "/lib/word.js",
+                "text/javascript",
+                "export const word = 'imported';".to_string(),
+            ),
+        ],
+        2,
+    );
+    let client = Client::new().expect("client");
+    let page = load(
+        &client,
+        &format!("{base}/page"),
+        &Initiator::User,
+        scripted(),
+        &JsSettings::new(true),
+        &Storage::in_memory(),
+    )
+    .expect("page");
+    assert_eq!(lines(&page, 80), ["imported"]);
+    assert_eq!(console_texts(&page), ["TypeError"]);
 }

@@ -146,7 +146,10 @@ pub const USER_AGENT: &str = concat!("termantula/", env!("CARGO_PKG_VERSION"));
 /// What fetches documents: an HTTP client, with its cookies. Fetches made
 /// with one client share cookies, and reuse its connections to a server.
 /// It also holds what sites keep with `localStorage`, which, like
-/// cookies, belongs to the browser rather than to one page or tab.
+/// cookies, belongs to the browser rather than to one page or tab. A
+/// clone is the same client: it shares the cookies, storage and
+/// connections.
+#[derive(Clone)]
 pub struct Client {
     http: reqwest::blocking::Client,
     cookies: Arc<cookies::Jar>,

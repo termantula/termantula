@@ -38,6 +38,21 @@ pub(crate) struct Kept {
     pub(crate) local: net::Storage,
     /// The `sessionStorage` of the tab the page is in.
     pub(crate) session: net::Storage,
+    /// What fetches the modules its modules import.
+    pub(crate) client: net::Client,
+}
+
+/// What fetches the code of the modules a page's modules import, with
+/// `client`, at once: from the web, or from files if the page is a file.
+fn module_sender(client: net::Client) -> script::ModuleSender {
+    std::sync::Arc::new(move |request: &net::Request| {
+        if !crate::fetching::may_load(&request.page, &request.url) {
+            return Err(format!("a page at {} can't load it", request.page));
+        }
+        client
+            .send(request)
+            .map_err(|error| crate::fetching::describe(&error))
+    })
 }
 
 /// Parses `html`, the page at `page`, running each of its scripts as the
@@ -75,6 +90,7 @@ where
     if let Some(kept) = kept {
         engine.set_cookies(kept.cookies);
         engine.set_storage(kept.local, kept.session);
+        engine.set_module_sender(module_sender(kept.client));
     }
     let mut runner = Runner {
         engine: &mut engine,

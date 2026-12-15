@@ -13,7 +13,7 @@ getrandom = "0.4.4"
 layout = { package = "termantula-layout", path = "../layout", version = "0.3.0" }
 net = { package = "termantula-net", path = "../net", version = "0.3.0" }
 style = { package = "termantula-style", path = "../style", version = "0.3.0" }
-rquickjs = { version = "0.15.0", features = ["parallel"] }
+rquickjs = { version = "0.15.0", features = ["parallel", "loader"] }
 thiserror = "2.0.21"
 url = "2.5.9"
 

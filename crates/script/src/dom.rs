@@ -53,6 +53,9 @@ pub(crate) struct Shared {
     /// How many scripts from files of their own (`src`) are running,
     /// which `document.write` ignores unless the parser waits for them.
     pub(crate) external_scripts: std::sync::atomic::AtomicUsize,
+    /// What fetches the code of modules the page's modules import, once
+    /// the browser gives it (see `Scripts::set_module_sender`).
+    pub(crate) module_sender: Mutex<Option<crate::ModuleSender>>,
 }
 
 impl Shared {
