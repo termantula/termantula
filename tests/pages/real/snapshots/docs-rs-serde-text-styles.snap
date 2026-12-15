@@ -23,13 +23,10 @@ input_file: tests/pages/real/docs-rs-serde.html
 3:12 "                      "  on #f5f5f5
 3:34 "[6]Crate serde"  #000000 on #f5f5f5 underline
 3:48 "                                 "  on #f5f5f5
-4:1 "  "  on #f5f5f5
 4:3 "         "  on #ffffff
-4:12 "                                                                     "  on #f5f5f5
 6:3 "Crate serde"  #000000 underline
 7:3 "[18]Source"  #3873ad
-9:3 "Collapse"  #000000
-10:6 "Serde"  #000000 underline
+9:6 "Serde"  #000000 underline
 12:6 "Serde is a framework for "  #000000
 12:31 "ser"  #000000 bold italic
 12:34 "ializing and "  #000000
@@ -46,7 +43,7 @@ input_file: tests/pages/real/docs-rs-serde.html
 22:28 "[19]https://serde.rs"  #3873ad
 22:48 " for additional documentation"  #000000
 23:6 "and usage examples."  #000000
-24:6 "Design"  #000000
+25:6 "Design"  #000000
 26:6 "Where many other languages rely on runtime reflection for serializing"  #000000
 27:6 "data, Serde is instead built on Rust’s powerful trait system. A data"  #000000
 28:6 "structure that knows how to serialize and deserialize itself is one that"  #000000
@@ -63,141 +60,141 @@ input_file: tests/pages/real/docs-rs-serde.html
 35:6 "handwritten serializer for the specific selection of data structure and"  #000000
 36:6 "data format."  #000000
 38:6 "Data formats"  #000000
-40:6 "The following is a partial list of data formats that have been"  #000000
-41:6 "implemented for Serde by the community."  #000000
-43:7 "* "  #000000
-43:9 "[20]JSON"  #3873ad
-43:17 ", the ubiquitous JavaScript Object Notation used by many HTTP"  #000000
-44:9 "APIs."  #000000
-45:7 "* "  #000000
-45:9 "[21]Postcard"  #3873ad
-45:21 ", a no_std and embedded-systems friendly compact binary"  #000000
-46:9 "format."  #000000
+39:6 "The following is a partial list of data formats that have been"  #000000
+40:6 "implemented for Serde by the community."  #000000
+42:7 "* "  #000000
+42:9 "[20]JSON"  #3873ad
+42:17 ", the ubiquitous JavaScript Object Notation used by many HTTP"  #000000
+43:9 "APIs."  #000000
+44:7 "* "  #000000
+44:9 "[21]Postcard"  #3873ad
+44:21 ", a no_std and embedded-systems friendly compact binary"  #000000
+45:9 "format."  #000000
+46:7 "* "  #000000
+46:9 "[22]CBOR"  #3873ad
+46:17 ", a Concise Binary Object Representation designed for small"  #000000
+47:9 "message size without the need for version negotiation."  #000000
 48:7 "* "  #000000
-48:9 "[22]CBOR"  #3873ad
-48:17 ", a Concise Binary Object Representation designed for small"  #000000
-49:9 "message size without the need for version negotiation."  #000000
+48:9 "[23]YAML"  #3873ad
+48:17 ", a self-proclaimed human-friendly configuration language that"  #000000
+49:9 "ain’t markup language."  #000000
 50:7 "* "  #000000
-50:9 "[23]YAML"  #3873ad
-50:17 ", a self-proclaimed human-friendly configuration language that"  #000000
-51:9 "ain’t markup language."  #000000
+50:9 "[24]MessagePack"  #3873ad
+50:24 ", an efficient binary format that resembles a compact"  #000000
+51:9 "JSON."  #000000
 52:7 "* "  #000000
-52:9 "[24]MessagePack"  #3873ad
-52:24 ", an efficient binary format that resembles a compact"  #000000
-53:9 "JSON."  #000000
+52:9 "[25]TOML"  #3873ad
+52:17 ", a minimal configuration format used by "  #000000
+52:58 "[26]Cargo"  #3873ad
+52:67 "."  #000000
+53:7 "* "  #000000
+53:9 "[27]Pickle"  #3873ad
+53:19 ", a format common in the Python world."  #000000
+54:7 "* "  #000000
+54:9 "[28]RON"  #3873ad
+54:16 ", a Rusty Object Notation."  #000000
 55:7 "* "  #000000
-55:9 "[25]TOML"  #3873ad
-55:17 ", a minimal configuration format used by "  #000000
-55:58 "[26]Cargo"  #3873ad
-55:67 "."  #000000
-56:7 "* "  #000000
-56:9 "[27]Pickle"  #3873ad
-56:19 ", a format common in the Python world."  #000000
-58:7 "* "  #000000
-58:9 "[28]RON"  #3873ad
-58:16 ", a Rusty Object Notation."  #000000
+55:9 "[29]BSON"  #3873ad
+55:17 ", the data storage and network transfer format used by"  #000000
+56:9 "MongoDB."  #000000
+57:7 "* "  #000000
+57:9 "[30]Avro"  #3873ad
+57:17 ", a binary format used within Apache Hadoop, with support for"  #000000
+58:9 "schema definition."  #000000
 59:7 "* "  #000000
-59:9 "[29]BSON"  #3873ad
-59:17 ", the data storage and network transfer format used by"  #000000
-60:9 "MongoDB."  #000000
+59:9 "[31]JSON5"  #3873ad
+59:18 ", a superset of JSON including some productions from ES5."  #000000
+60:7 "* "  #000000
+60:9 "[32]URL"  #3873ad
+60:16 " query strings, in the x-www-form-urlencoded format."  #000000
 61:7 "* "  #000000
-61:9 "[30]Avro"  #3873ad
-61:17 ", a binary format used within Apache Hadoop, with support for"  #000000
-62:9 "schema definition."  #000000
-64:7 "* "  #000000
-64:9 "[31]JSON5"  #3873ad
-64:18 ", a superset of JSON including some productions from ES5."  #000000
+61:9 "[33]Starlark"  #3873ad
+61:21 ", the format used for describing build targets by the"  #000000
+62:9 "Bazel and Buck build systems. "  #000000
+62:39 "(serialization only)"  #000000 italic
+63:7 "* "  #000000
+63:9 "[34]Envy"  #3873ad
+63:17 ", a way to deserialize environment variables into Rust"  #000000
+64:9 "structs. "  #000000
+64:18 "(deserialization only)"  #000000 italic
 65:7 "* "  #000000
-65:9 "[32]URL"  #3873ad
-65:16 " query strings, in the x-www-form-urlencoded format."  #000000
+65:9 "[35]Envy Store"  #3873ad
+65:23 ", a way to deserialize "  #000000
+65:46 "[36]AWS Parameter Store"  #3873ad
+66:9 "parameters into Rust structs. "  #000000
+66:39 "(deserialization only)"  #000000 italic
 67:7 "* "  #000000
-67:9 "[33]Starlark"  #3873ad
-67:21 ", the format used for describing build targets by the"  #000000
-68:9 "Bazel and Buck build systems. "  #000000
-68:39 "(serialization only)"  #000000 italic
+67:9 "[37]S-expressions"  #3873ad
+67:26 ", the textual representation of code and data used by"  #000000
+68:9 "the Lisp language family."  #000000
 69:7 "* "  #000000
-69:9 "[34]Envy"  #3873ad
-69:17 ", a way to deserialize environment variables into Rust"  #000000
-70:9 "structs. "  #000000
-70:18 "(deserialization only)"  #000000 italic
-71:7 "* "  #000000
-71:9 "[35]Envy Store"  #3873ad
-71:23 ", a way to deserialize "  #000000
-71:46 "[36]AWS Parameter Store"  #3873ad
-72:9 "parameters into Rust structs. "  #000000
-72:39 "(deserialization only)"  #000000 italic
-74:7 "* "  #000000
-74:9 "[37]S-expressions"  #3873ad
-74:26 ", the textual representation of code and data used by"  #000000
-75:9 "the Lisp language family."  #000000
-76:7 "* "  #000000
-76:9 "[38]D-Bus"  #3873ad
-76:18 "’s binary wire format."  #000000
-78:7 "* "  #000000
-78:9 "[39]FlexBuffers"  #3873ad
-78:24 ", the schemaless cousin of Google’s FlatBuffers"  #000000
-79:9 "zero-copy serialization format."  #000000
-80:7 "* "  #000000
-80:9 "[40]Bencode"  #3873ad
-80:20 ", a simple binary format used in the BitTorrent protocol."  #000000
-81:7 "* "  #000000
-81:9 "[41]Token streams"  #3873ad
-81:26 ", for processing Rust procedural macro input."  #000000
-82:9 "(deserialization only)"  #000000 italic
-84:7 "* "  #000000
-84:9 "[42]DynamoDB Items"  #3873ad
-84:27 ", the format used by "  #000000
-84:48 "[43]rusoto_dynamodb"  #3873ad
-84:67 " to transfer"  #000000
-85:9 "data to and from DynamoDB."  #000000
-86:7 "* "  #000000
-86:9 "[44]Hjson"  #3873ad
-86:18 ", a syntax extension to JSON designed around human reading"  #000000
-87:9 "and editing. "  #000000
-87:22 "(deserialization only)"  #000000 italic
-89:7 "* "  #000000
-89:9 "[45]CSV"  #3873ad
-89:16 ", Comma-separated values is a tabular text file format."  #000000
-91:3 "Modules"  #000000 underline
-94:3 "[46]de"  #3873ad
-95:7 "Generic data structure deserialization framework."  #000000
-96:3 "[47]ser"  #3873ad
-97:7 "Generic data structure serialization framework."  #000000
-100:3 "Macros"  #000000 underline
-102:3 "[48]forward_to_deserialize_any"  #068000
-102:33 "docsrs"  #000000 on #fff5d6
-103:7 "Helper macro when implementing the "  #000000
-103:42 "Deserializer"  #000000 on #eaeaea
-103:54 " part of a new data"  #000000
-104:7 "format for Serde."  #000000
-107:3 "Traits"  #000000 underline
-109:3 "[49]Deserialize"  #6e4fc9
-110:7 "A "  #000000
-110:9 "data structure"  #000000 bold
-110:23 " that can be deserialized from any data format supported"  #000000
-111:7 "by Serde."  #000000
-112:3 "[50]Deserializer"  #6e4fc9
-113:7 "A "  #000000
-113:9 "data format"  #000000 bold
-113:20 " that can deserialize any data structure supported by"  #000000
-114:7 "Serde."  #000000
-115:3 "[51]Serialize"  #6e4fc9
-116:7 "A "  #000000
-116:9 "data structure"  #000000 bold
-116:23 " that can be serialized into any data format supported"  #000000
-117:7 "by Serde."  #000000
-118:3 "[52]Serializer"  #6e4fc9
-119:7 "A "  #000000
-119:9 "data format"  #000000 bold
-119:20 " that can serialize any data structure supported by Serde."  #000000
-122:3 "Derive Macros"  #000000 underline
-125:3 "[53]Deserialize"  #068000
-125:18 "derive"  #000000 on #fff5d6
-126:7 "Derive macro available if serde is built with "  #000000
-126:53 "features = [\"derive\"]"  #000000 on #eaeaea
-126:74 "."  #000000
-127:3 "[54]Serialize"  #068000
-127:16 "derive"  #000000 on #fff5d6
-128:7 "Derive macro available if serde is built with "  #000000
-128:53 "features = [\"derive\"]"  #000000 on #eaeaea
-128:74 "."  #000000
+69:9 "[38]D-Bus"  #3873ad
+69:18 "’s binary wire format."  #000000
+70:7 "* "  #000000
+70:9 "[39]FlexBuffers"  #3873ad
+70:24 ", the schemaless cousin of Google’s FlatBuffers"  #000000
+71:9 "zero-copy serialization format."  #000000
+72:7 "* "  #000000
+72:9 "[40]Bencode"  #3873ad
+72:20 ", a simple binary format used in the BitTorrent protocol."  #000000
+73:7 "* "  #000000
+73:9 "[41]Token streams"  #3873ad
+73:26 ", for processing Rust procedural macro input."  #000000
+74:9 "(deserialization only)"  #000000 italic
+75:7 "* "  #000000
+75:9 "[42]DynamoDB Items"  #3873ad
+75:27 ", the format used by "  #000000
+75:48 "[43]rusoto_dynamodb"  #3873ad
+75:67 " to transfer"  #000000
+76:9 "data to and from DynamoDB."  #000000
+77:7 "* "  #000000
+77:9 "[44]Hjson"  #3873ad
+77:18 ", a syntax extension to JSON designed around human reading"  #000000
+78:9 "and editing. "  #000000
+78:22 "(deserialization only)"  #000000 italic
+79:7 "* "  #000000
+79:9 "[45]CSV"  #3873ad
+79:16 ", Comma-separated values is a tabular text file format."  #000000
+82:3 "Modules"  #000000 underline
+85:3 "[46]de"  #3873ad
+86:7 "Generic data structure deserialization framework."  #000000
+87:3 "[47]ser"  #3873ad
+88:7 "Generic data structure serialization framework."  #000000
+91:3 "Macros"  #000000 underline
+94:3 "[48]forward_to_deserialize_any"  #068000
+94:33 "docsrs"  #000000 on #fff5d6
+95:7 "Helper macro when implementing the "  #000000
+95:42 "Deserializer"  #000000 on #eaeaea
+95:54 " part of a new data"  #000000
+96:7 "format for Serde."  #000000
+99:3 "Traits"  #000000 underline
+102:3 "[49]Deserialize"  #6e4fc9
+103:7 "A "  #000000
+103:9 "data structure"  #000000 bold
+103:23 " that can be deserialized from any data format supported"  #000000
+104:7 "by Serde."  #000000
+105:3 "[50]Deserializer"  #6e4fc9
+106:7 "A "  #000000
+106:9 "data format"  #000000 bold
+106:20 " that can deserialize any data structure supported by"  #000000
+107:7 "Serde."  #000000
+108:3 "[51]Serialize"  #6e4fc9
+109:7 "A "  #000000
+109:9 "data structure"  #000000 bold
+109:23 " that can be serialized into any data format supported"  #000000
+110:7 "by Serde."  #000000
+111:3 "[52]Serializer"  #6e4fc9
+112:7 "A "  #000000
+112:9 "data format"  #000000 bold
+112:20 " that can serialize any data structure supported by Serde."  #000000
+115:3 "Derive Macros"  #000000 underline
+118:3 "[53]Deserialize"  #068000
+118:18 "derive"  #000000 on #fff5d6
+119:7 "Derive macro available if serde is built with "  #000000
+119:53 "features = [\"derive\"]"  #000000 on #eaeaea
+119:74 "."  #000000
+120:3 "[54]Serialize"  #068000
+120:16 "derive"  #000000 on #fff5d6
+121:7 "Derive macro available if serde is built with "  #000000
+121:53 "features = [\"derive\"]"  #000000 on #eaeaea
+121:74 "."  #000000

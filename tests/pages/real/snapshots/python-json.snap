@@ -12,6 +12,7 @@ input_file: tests/pages/real/python-json.html
 
   json — JSON encoder and decoder
 
+
   Source code: [6]Lib/json/__init__.py
 
   ────────────────────────────────────────────────────────────────────────────
@@ -21,10 +22,10 @@ input_file: tests/pages/real/python-json.html
   interchange format inspired by [11]JavaScript object literal syntax
   (although it is not a strict subset of JavaScript [12][1] ).
 
-
    Note: The term “object” in the context of JSON processing in Python can be
    ambiguous. All values in Python are objects. In JSON, an object refers to
    any data wrapped in curly braces, similar to a Python dictionary.
+
 
    Warning: Be cautious when parsing JSON data from untrusted sources. A
    malicious JSON string may cause the decoder to consume considerable CPU
@@ -54,12 +55,13 @@ input_file: tests/pages/real/python-json.html
    >>> io.getvalue()
    '["streaming API"]'
 
-  Compact encoding:
 
+  Compact encoding:
 
    >>> import json
    >>> json.dumps([1, 2, 3, {'4': 5, '6': 7}], separators=(',', ':'))
    '[1,2,3,{"4":5,"6":7}]'
+
 
   Pretty printing:
 
@@ -81,6 +83,7 @@ input_file: tests/pages/real/python-json.html
    ...
    >>> json.dumps(1 + 2j, default=custom_json)
    '{"__complex__": true, "real": 1.0, "imag": 2.0}'
+
 
   Decoding JSON:
 
@@ -116,8 +119,8 @@ input_file: tests/pages/real/python-json.html
    ...     object_pairs_hook=frozendict, array_hook=tuple)
    frozendict({'name': 'point', 'coords': (1, 2)})
 
-  Extending [15]JSONEncoder:
 
+  Extending [15]JSONEncoder:
 
    >>> import json
    >>> class ComplexEncoder(json.JSONEncoder):
@@ -133,6 +136,7 @@ input_file: tests/pages/real/python-json.html
    '[2.0, 1.0]'
    >>> list(ComplexEncoder().iterencode(2 + 1j))
    ['[2.0', ', 1.0', ']']
+
 
   Using json from the shell to validate and pretty-print:
 
@@ -155,7 +159,9 @@ input_file: tests/pages/real/python-json.html
    Note: This module’s encoders and decoders preserve input and output order
    by default. Order is only lost if the underlying containers are unordered.
 
+
   Basic Usage
+
 
   json.dump(obj, fp, *, skipkeys=False, ensure_ascii=True,
   check_circular=True, allow_nan=True, cls=None, indent=None, separators=None,
@@ -163,10 +169,10 @@ input_file: tests/pages/real/python-json.html
       Serialize obj as a JSON formatted stream to fp (a .write()-supporting
       [18]file-like object) using this [19]Python-to-JSON conversion table.
 
-
        Note: Unlike [20]pickle and [21]marshal, JSON is not a framed
        protocol, so trying to serialize multiple objects with repeated calls
        to dump() using the same fp will result in an invalid JSON file.
+
 
       Parameters: * obj ([22]object) – The Python object to be serialized.
                   * fp ([23]file-like object) – The file-like object obj will
@@ -324,8 +330,8 @@ input_file: tests/pages/real/python-json.html
         Changed in version 3.9: The keyword argument encoding has been
         removed.
 
-
   Encoders and Decoders
+
 
   class json.JSONDecoder(*, object_hook=None, parse_float=None,
   parse_int=None, parse_constant=None, strict=True, object_pairs_hook=None,
@@ -419,7 +425,6 @@ input_file: tests/pages/real/python-json.html
   class json.JSONEncoder(*, skipkeys=False, ensure_ascii=True,
   check_circular=True, allow_nan=True, sort_keys=False, indent=None,
   separators=None, default=None)
-
       Extensible JSON encoder for Python data structures.
 
       Supports the following objects and types by default:
@@ -509,7 +514,6 @@ input_file: tests/pages/real/python-json.html
           For example, to support arbitrary iterators, you could implement
           default() like this:
 
-
           def default(self, o):
              try:
                  iterable = iter(o)
@@ -519,6 +523,7 @@ input_file: tests/pages/real/python-json.html
                  return list(iterable)
              # Let the base class default method raise the TypeError
              return super().default(o)
+
 
       encode(o)
           Return a JSON string representation of a Python data structure, o.
@@ -538,6 +543,7 @@ input_file: tests/pages/real/python-json.html
 
   Exceptions
 
+
   exception json.JSONDecodeError(msg, doc, pos)
       Subclass of [106]ValueError with the following additional attributes:
 
@@ -551,7 +557,6 @@ input_file: tests/pages/real/python-json.html
           The start index of doc where parsing failed.
 
       lineno
-
           The line corresponding to pos.
 
       colno
@@ -560,6 +565,7 @@ input_file: tests/pages/real/python-json.html
         Added in version 3.5.
 
   Standard Compliance and Interoperability
+
 
   The JSON format is specified by [107]RFC 7159 and by [108]ECMA-404. This
   section details this module’s level of compliance with the RFC. For
@@ -577,8 +583,8 @@ input_file: tests/pages/real/python-json.html
   not RFC-compliant, this module’s deserializer is technically RFC-compliant
   under default settings.
 
-
   Character Encodings
+
 
   The RFC requires that JSON be represented using either UTF-8, UTF-16, or
   UTF-32, with UTF-8 being the recommended default for maximum
@@ -622,6 +628,7 @@ input_file: tests/pages/real/python-json.html
    >>> json.loads('NaN')
    nan
 
+
   In the serializer, the allow_nan parameter can be used to alter this
   behavior. In the deserializer, the parse_constant parameter can be used to
   alter this behavior.
@@ -638,10 +645,11 @@ input_file: tests/pages/real/python-json.html
    >>> json.loads(weird_json)
    {'x': 3}
 
+
   The object_pairs_hook parameter can be used to alter this behavior.
 
-
   Top-level Non-Object, Non-Array Values
+
 
   The old version of JSON specified by the obsolete [114]RFC 4627 required
   that the top-level value of a JSON text must be either a JSON object or
@@ -676,6 +684,7 @@ input_file: tests/pages/real/python-json.html
 
   Command-line interface
 
+
   Source code: [120]Lib/json/tool.py
 
   ────────────────────────────────────────────────────────────────────────────
@@ -705,8 +714,8 @@ input_file: tests/pages/real/python-json.html
 
   Command-line options
 
-  infile
 
+  infile
       The JSON file to be validated or pretty-printed:
 
       $ python -m json mp_films.json
@@ -721,6 +730,7 @@ input_file: tests/pages/real/python-json.html
           }
       ]
 
+
       If infile is not specified, read from [124]sys.stdin.
 
   outfile
@@ -728,7 +738,6 @@ input_file: tests/pages/real/python-json.html
       to [125]sys.stdout.
 
   --sort-keys
-
       Sort the output of dictionaries alphabetically by key.
 
         Added in version 3.5.
@@ -762,6 +771,7 @@ input_file: tests/pages/real/python-json.html
 
   [129]3.15.3 documentation » [130]The Python standard library » [131]Internet
   Data Handling » [132]json — JSON encoder and decoder
+
 
 
                              © [133]Copyright 2001 Python Software Foundation.

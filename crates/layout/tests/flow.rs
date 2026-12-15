@@ -222,34 +222,34 @@ fn border_box_widths_include_the_padding() {
 
 #[test]
 fn sibling_margins_collapse() {
-    let html = "<p id=a>a</p><p id=b style='margin-top: 32px'>b</p><div id=c style='margin-top: -8px'>c</div>";
+    let html = "<p id=a>a</p><p id=b style='margin-top: 32px'>b</p><div id=c style='margin-top: -32px'>c</div>";
     assert_eq!(rect(html, "a").1, 16.0, "the first p's top margin");
     assert_eq!(rect(html, "b").1, 64.0, "max(16, 32) between them, not 48");
-    assert_eq!(rect(html, "c").1, 80.0 + 8.0, "16 and -8 make 8");
+    assert_eq!(rect(html, "c").1, 80.0 - 16.0, "16 and -32 make -16");
 }
 
 #[test]
 fn parent_and_child_margins_collapse_unless_padding_separates_them() {
-    let html = "<div id=outer style='margin-top: 8px'><p id=inner>x</p></div>";
+    let html = "<div id=outer style='margin-top: 32px'><p id=inner>x</p></div>";
     assert_eq!(
         rect(html, "outer").1,
-        16.0,
-        "the child's 16px margin joins the parent's 8px"
+        32.0,
+        "the child's 16px margin joins the parent's 32px"
     );
-    assert_eq!(rect(html, "inner").1, 16.0);
+    assert_eq!(rect(html, "inner").1, 32.0);
 
-    let html = "<div id=outer style='margin-top: 8px; padding-top: 1px'><p id=inner>x</p></div>";
-    assert_eq!(rect(html, "outer").1, 8.0);
-    assert_eq!(rect(html, "inner").1, 8.0 + 1.0 + 16.0);
+    let html = "<div id=outer style='margin-top: 32px; padding-top: 16px'><p id=inner>x</p></div>";
+    assert_eq!(rect(html, "outer").1, 32.0);
+    assert_eq!(rect(html, "inner").1, 32.0 + 16.0 + 16.0);
 }
 
 #[test]
 fn empty_blocks_let_margins_through() {
-    let html = "<p id=a>a</p><div style='margin: 24px 0'></div><p id=b>b</p>";
+    let html = "<p id=a>a</p><div style='margin: 32px 0'></div><p id=b>b</p>";
     assert_eq!(
         rect(html, "b").1,
-        16.0 + 16.0 + 24.0,
-        "16, 24, 24 and 16 make 24"
+        16.0 + 16.0 + 32.0,
+        "16, 32, 32 and 16 make 32"
     );
 }
 

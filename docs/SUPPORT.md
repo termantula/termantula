@@ -149,7 +149,7 @@ Longer notes: [support/css.md](support/css.md#properties).
 | `font-weight` | supported | `normal`, `bold`, `bolder`, `lighter` (relative to the parent, per CSS Fonts 4), 1–1000. 600 and over is drawn bold; there are no lighter weights in a terminal. |
 | `font-style` | supported | `oblique` is treated as `italic`. Drawn in italics, where the terminal can. |
 | `text-decoration-line`, `text-decoration` | partial | `underline` and `line-through` are drawn, through the text of descendants too. `overline` is computed but cannot be drawn in a terminal. Line style, colour and thickness are ignored. |
-| `margin`, `margin-top`/`-right`/`-bottom`/`-left` | supported | Lengths, percentages and `auto` (centring); vertical margins collapse; rounded to whole cells. |
+| `margin`, `margin-top`/`-right`/`-bottom`/`-left` | supported | Lengths, percentages and `auto` (centring); vertical margins collapse; vertical ones rounded to whole lines, horizontal to cells. |
 | `padding`, `padding-top`/`-right`/`-bottom`/`-left` | supported | As for `margin`, but not negative or `auto`. |
 | `width`, `min-width`, `max-width` | supported | `auto`, lengths and percentages for block boxes; `min-width` wins over `max-width`. |
 | `height` | partial | `auto`, lengths and percentages are computed, but only images use it (a percentage is ignored there); other boxes are as tall as their content. `min-height` and `max-height` are ignored. |

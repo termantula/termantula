@@ -3,1073 +3,1073 @@ source: tests/pages.rs
 expression: layout
 input_file: tests/pages/real/python-json.html
 ---
-block <html> at 0,40 size 640x12339.80
-  block <body> at 16,40 size 608x12339.80
-    block <div> at 16,40 size 608x48
+block <html> at 0,48 size 640x12480
+  block <body> at 16,48 size 608x12480
+    block <div> at 16,48 size 608x48
       block <ul> at 16,48 size 608x32
         line at y 48: "  [2]3.15.3 documentation » [3]The Python standard library » [4]Internet Data"
         line at y 64: "  Handling » [5]json — JSON encoder and decoder"
-    block <div> at 16,107.20 size 608x11987.40
-      block <div> at 16,107.20 size 608x11992.20
-        block <div> at 16,107.20 size 608x11992.20
-          block <div> at 16,107.20 size 608x11992.20
-            block <section#module-json> at 16,107.20 size 608x11992.20
-              anonymous block at 16,107.20 size 608x0
-              block <h1> at 16,107.20 size 608x25.60
+    block <div> at 16,112 size 608x12128
+      block <div> at 16,112 size 608x12128
+        block <div> at 16,112 size 608x12128
+          block <div> at 16,112 size 608x12128
+            block <section#module-json> at 16,112 size 608x12128
+              anonymous block at 16,112 size 608x0
+              block <h1> at 16,112 size 608x32
                 line at y 112: "  json — JSON encoder and decoder"
-              block <p> at 16,148.80 size 608x16
-                line at y 148.80: "  Source code: [6]Lib/json/__init__.py"
-              rule at 16,180.80 size 608x16
-              block <p> at 16,212.80 size 608x64
-                line at y 212.80: "  [7]JSON (JavaScript Object Notation), specified by [8]RFC 7159 (which"
-                line at y 228.80: "  obsoletes [9]RFC 4627) and by [10]ECMA-404, is a lightweight data"
-                line at y 244.80: "  interchange format inspired by [11]JavaScript object literal syntax"
-                line at y 260.80: "  (although it is not a strict subset of JavaScript [12][1] )."
-              block <div> at 16,292.80 size 608x62
-                line at y 299.80: "   Note: The term “object” in the context of JSON processing in Python can be"
-                line at y 315.80: "   ambiguous. All values in Python are objects. In JSON, an object refers to"
-                line at y 331.80: "   any data wrapped in curly braces, similar to a Python dictionary."
-              block <div> at 16,364.80 size 608x78
-                line at y 371.80: "   Warning: Be cautious when parsing JSON data from untrusted sources. A"
-                line at y 387.80: "   malicious JSON string may cause the decoder to consume considerable CPU"
-                line at y 403.80: "   and memory resources. Limiting the size of data to be parsed is"
-                line at y 419.80: "   recommended."
-              block <p> at 16,458.80 size 608x32
-                line at y 458.80: "  This module exposes an API familiar to users of the standard library"
-                line at y 474.80: "  [13]marshal and [14]pickle modules."
-              block <p> at 16,506.80 size 608x16
-                line at y 506.80: "  Encoding basic Python object hierarchies:"
-              block <div> at 16,538.80 size 608x266
-                block <div> at 16,538.80 size 608x266
-                  block <pre> at 16,538.80 size 608x266
-                    line at y 543.80: "   >>> import json"
-                    line at y 559.80: "   >>> json.dumps(['foo', {'bar': ('baz', None, 1.0, 2)}])"
-                    line at y 575.80: "   '[\"foo\", {\"bar\": [\"baz\", null, 1.0, 2]}]'"
-                    line at y 591.80: "   >>> print(json.dumps(\"\\\"foo\\bar\"))"
-                    line at y 607.80: "   \"\\\"foo\\bar\""
-                    line at y 623.80: "   >>> print(json.dumps('\\u1234'))"
-                    line at y 639.80: "   \"\\u1234\""
-                    line at y 655.80: "   >>> print(json.dumps('\\\\'))"
-                    line at y 671.80: "   \"\\\\\""
-                    line at y 687.80: "   >>> print(json.dumps({\"c\": 0, \"b\": 0, \"a\": 0}, sort_keys=True))"
-                    line at y 703.80: "   {\"a\": 0, \"b\": 0, \"c\": 0}"
-                    line at y 719.80: "   >>> from io import StringIO"
-                    line at y 735.80: "   >>> io = StringIO()"
-                    line at y 751.80: "   >>> json.dump(['streaming API'], io)"
-                    line at y 767.80: "   >>> io.getvalue()"
-                    line at y 783.80: "   '[\"streaming API\"]'"
-              block <p> at 16,820.80 size 608x16
-                line at y 820.80: "  Compact encoding:"
-              block <div> at 16,852.80 size 608x58
-                block <div> at 16,852.80 size 608x58
-                  block <pre> at 16,852.80 size 608x58
-                    line at y 857.80: "   >>> import json"
-                    line at y 873.80: "   >>> json.dumps([1, 2, 3, {'4': 5, '6': 7}], separators=(',', ':'))"
-                    line at y 889.80: "   '[1,2,3,{\"4\":5,\"6\":7}]'"
-              block <p> at 16,926.80 size 608x16
-                line at y 926.80: "  Pretty printing:"
-              block <div> at 16,958.80 size 608x106.00
-                block <div> at 16,958.80 size 608x106.00
-                  block <pre> at 16,958.80 size 608x106.00
-                    line at y 963.80: "   >>> import json"
-                    line at y 979.80: "   >>> print(json.dumps({'6': 7, '4': 5}, sort_keys=True, indent=4))"
-                    line at y 995.80: "   {"
-                    line at y 1011.80: "       \"4\": 5,"
-                    line at y 1027.80: "       \"6\": 7"
-                    line at y 1043.80: "   }"
-              block <p> at 16,1080.80 size 608x16
-                line at y 1080.80: "  Customizing JSON object encoding:"
-              block <div> at 16,1112.80 size 608x138
-                block <div> at 16,1112.80 size 608x138
-                  block <pre> at 16,1112.80 size 608x138
-                    line at y 1117.80: "   >>> import json"
-                    line at y 1133.80: "   >>> def custom_json(obj):"
-                    line at y 1149.80: "   ...     if isinstance(obj, complex):"
-                    line at y 1165.80: "   ...         return {'__complex__': True, 'real': obj.real, 'imag': obj.imag}"
-                    line at y 1181.80: "   ...     raise TypeError(f'Cannot serialize object of {type(obj)}')"
-                    line at y 1197.80: "   ..."
-                    line at y 1213.80: "   >>> json.dumps(1 + 2j, default=custom_json)"
-                    line at y 1229.80: "   '{\"__complex__\": true, \"real\": 1.0, \"imag\": 2.0}'"
-              block <p> at 16,1266.80 size 608x16
-                line at y 1266.80: "  Decoding JSON:"
-              block <div> at 16,1298.80 size 608x154
-                block <div> at 16,1298.80 size 608x154
-                  block <pre> at 16,1298.80 size 608x154
-                    line at y 1303.80: "   >>> import json"
-                    line at y 1319.80: "   >>> json.loads('[\"foo\", {\"bar\":[\"baz\", null, 1.0, 2]}]')"
-                    line at y 1335.80: "   ['foo', {'bar': ['baz', None, 1.0, 2]}]"
-                    line at y 1351.80: "   >>> json.loads('\"\\\\\"foo\\\\bar\"')"
-                    line at y 1367.80: "   '\"foo\\x08ar'"
-                    line at y 1383.80: "   >>> from io import StringIO"
-                    line at y 1399.80: "   >>> io = StringIO('[\"streaming API\"]')"
-                    line at y 1415.80: "   >>> json.load(io)"
-                    line at y 1431.80: "   ['streaming API']"
-              block <p> at 16,1468.80 size 608x16
-                line at y 1468.80: "  Customizing JSON object decoding:"
-              block <div> at 16,1500.80 size 608x298
-                block <div> at 16,1500.80 size 608x298
-                  block <pre> at 16,1500.80 size 608x298
-                    line at y 1505.80: "   >>> import json"
-                    line at y 1521.80: "   >>> def as_complex(dct):"
-                    line at y 1537.80: "   ...     if '__complex__' in dct:"
-                    line at y 1553.80: "   ...         return complex(dct['real'], dct['imag'])"
-                    line at y 1569.80: "   ...     return dct"
-                    line at y 1585.80: "   ..."
-                    line at y 1601.80: "   >>> json.loads('{\"__complex__\": true, \"real\": 1, \"imag\": 2}',"
-                    line at y 1617.80: "   ...     object_hook=as_complex)"
-                    line at y 1633.80: "   (1+2j)"
-                    line at y 1649.80: "   >>> import decimal"
-                    line at y 1665.80: "   >>> json.loads('1.1', parse_float=decimal.Decimal)"
-                    line at y 1681.80: "   Decimal('1.1')"
-                    line at y 1697.80: "   >>> json.loads('{\"name\": \"point\", \"coords\": [[1, 2], [3, 4]]}',"
-                    line at y 1713.80: "   ...     array_hook=tuple)"
-                    line at y 1729.80: "   {'name': 'point', 'coords': ((1, 2), (3, 4))}"
-                    line at y 1745.80: "   >>> json.loads('{\"name\": \"point\", \"coords\": [1, 2]}',"
-                    line at y 1761.80: "   ...     object_pairs_hook=frozendict, array_hook=tuple)"
-                    line at y 1777.80: "   frozendict({'name': 'point', 'coords': (1, 2)})"
-              block <p> at 16,1814.80 size 608x16
-                line at y 1814.80: "  Extending [15]JSONEncoder:"
-              block <div> at 16,1846.80 size 608x234
-                block <div> at 16,1846.80 size 608x234
-                  block <pre> at 16,1846.80 size 608x234
-                    line at y 1851.80: "   >>> import json"
-                    line at y 1867.80: "   >>> class ComplexEncoder(json.JSONEncoder):"
-                    line at y 1883.80: "   ...     def default(self, obj):"
-                    line at y 1899.80: "   ...         if isinstance(obj, complex):"
-                    line at y 1915.80: "   ...             return [obj.real, obj.imag]"
-                    line at y 1931.80: "   ...         # Let the base class default method raise the TypeError"
-                    line at y 1947.80: "   ...         return super().default(obj)"
-                    line at y 1963.80: "   ..."
-                    line at y 1979.80: "   >>> json.dumps(2 + 1j, cls=ComplexEncoder)"
-                    line at y 1995.80: "   '[2.0, 1.0]'"
-                    line at y 2011.80: "   >>> ComplexEncoder().encode(2 + 1j)"
-                    line at y 2027.80: "   '[2.0, 1.0]'"
-                    line at y 2043.80: "   >>> list(ComplexEncoder().iterencode(2 + 1j))"
-                    line at y 2059.80: "   ['[2.0', ', 1.0', ']']"
-              block <p> at 16,2096.80 size 608x16
-                line at y 2096.80: "  Using json from the shell to validate and pretty-print:"
-              block <div> at 16,2128.80 size 608x106
-                block <div> at 16,2128.80 size 608x106
-                  block <pre> at 16,2128.80 size 608x106
-                    line at y 2133.80: "   $ echo '{\"json\":\"obj\"}' | python -m json"
-                    line at y 2149.80: "   {"
-                    line at y 2165.80: "       \"json\": \"obj\""
-                    line at y 2181.80: "   }"
-                    line at y 2197.80: "   $ echo '{1.2:3.4}' | python -m json"
-                    line at y 2213.80: "   Expecting property name enclosed in double quotes: line 1 column 2 (char 1)"
-              block <p> at 16,2250.80 size 608x16
-                line at y 2250.80: "  See [16]Command-line interface for detailed documentation."
-              block <div> at 16,2282.80 size 608x78
-                line at y 2289.80: "   Note: JSON is a subset of [17]YAML 1.2. The JSON produced by this module’s"
-                line at y 2305.80: "   default settings (in particular, the default separators value) is also a"
-                line at y 2321.80: "   subset of YAML 1.0 and 1.1. This module can thus also be used as a YAML"
-                line at y 2337.80: "   serializer."
-              block <div> at 16,2370.80 size 608x46
-                line at y 2377.80: "   Note: This module’s encoders and decoders preserve input and output order"
-                line at y 2393.80: "   by default. Order is only lost if the underlying containers are unordered."
-              block <section#basic-usage> at 16,2426.80 size 608x2698.60
-                block <h2> at 16,2426.80 size 608x25.60
-                  line at y 2431.60: "  Basic Usage"
-                block <dl> at 16,2468.40 size 608x1208
-                  block <dt#json.dump> at 16,2468.40 size 608x48
-                    line at y 2468.40: "  json.dump(obj, fp, *, skipkeys=False, ensure_ascii=True,"
-                    line at y 2484.40: "  check_circular=True, allow_nan=True, cls=None, indent=None, separators=None,"
-                    line at y 2500.40: "  default=None, sort_keys=False, **kw)"
-                  block <dd> at 46,2519.40 size 578x1157
-                    block <p> at 46,2519.40 size 578x32
-                      line at y 2519.40: "      Serialize obj as a JSON formatted stream to fp (a .write()-supporting"
-                      line at y 2535.40: "      [18]file-like object) using this [19]Python-to-JSON conversion table."
-                    block <div> at 46,2567.40 size 578x62
-                      line at y 2574.40: "       Note: Unlike [20]pickle and [21]marshal, JSON is not a framed"
-                      line at y 2590.40: "       protocol, so trying to serialize multiple objects with repeated calls"
-                      line at y 2606.40: "       to dump() using the same fp will result in an invalid JSON file."
-                    block <dl> at 46,2639.40 size 578x736
-                      block <dt> at 46,2639.40 size 88x736
-                        line at y 2639.40: "      Parameters:"
-                      block <dd> at 134,2639.40 size 490x736
-                        block <ul> at 142,2639.40 size 482x736
-                          block <li> marker "* " at 158,2639.40 size 466x16
-                            block <p> at 158,2639.40 size 466x16
-                              line at y 2639.40: "                  * obj ([22]object) – The Python object to be serialized."
-                          block <li> marker "* " at 158,2655.40 size 466x64
-                            block <p> at 158,2655.40 size 466x64
-                              line at y 2655.40: "                  * fp ([23]file-like object) – The file-like object obj will"
-                              line at y 2671.40: "                    be serialized to. The json module always produces [24]str"
-                              line at y 2687.40: "                    objects, not [25]bytes objects, therefore fp.write() must"
-                              line at y 2703.40: "                    support str input."
-                          block <li> marker "* " at 158,2719.40 size 466x64
-                            block <p> at 158,2719.40 size 466x64
-                              line at y 2719.40: "                  * skipkeys ([26]bool) – If True, keys that are not of a"
-                              line at y 2735.40: "                    basic type ([27]str, [28]int, [29]float, bool, None) will"
-                              line at y 2751.40: "                    be skipped instead of raising a [30]TypeError. Default"
-                              line at y 2767.40: "                    False."
-                          block <li> marker "* " at 158,2783.40 size 466x96
-                            block <p> at 158,2783.40 size 466x96
-                              line at y 2783.40: "                  * ensure_ascii ([31]bool) – If True (the default), the"
-                              line at y 2799.40: "                    output is guaranteed to have all incoming non-ASCII and"
-                              line at y 2815.40: "                    non-printable characters escaped. If False, all characters"
-                              line at y 2831.40: "                    will be outputted as-is, except for the characters that"
-                              line at y 2847.40: "                    must be escaped: quotation mark, reverse solidus, and the"
-                              line at y 2863.40: "                    control characters U+0000 through U+001F."
-                          block <li> marker "* " at 158,2879.40 size 466x64
-                            block <p> at 158,2879.40 size 466x64
-                              line at y 2879.40: "                  * check_circular ([32]bool) – If False, the circular"
-                              line at y 2895.40: "                    reference check for container types is skipped and a"
-                              line at y 2911.40: "                    circular reference will result in a [33]RecursionError (or"
-                              line at y 2927.40: "                    worse). Default True."
-                          block <li> marker "* " at 158,2943.40 size 466x80
-                            block <p> at 158,2943.40 size 466x80
-                              line at y 2943.40: "                  * allow_nan ([34]bool) – If False, serialization of"
-                              line at y 2959.40: "                    out-of-range [35]float values (nan, inf, -inf) will result"
-                              line at y 2975.40: "                    in a [36]ValueError, in strict compliance with the JSON"
-                              line at y 2991.40: "                    specification. If True (the default), their JavaScript"
-                              line at y 3007.40: "                    equivalents (NaN, Infinity, -Infinity) are used."
-                          block <li> marker "* " at 158,3023.40 size 466x64
-                            block <p> at 158,3023.40 size 466x64
-                              line at y 3023.40: "                  * cls (a [37]JSONEncoder subclass) – If set, a custom JSON"
-                              line at y 3039.40: "                    encoder with the [38]default() method overridden, for"
-                              line at y 3055.40: "                    serializing into custom datatypes. If None (the default),"
-                              line at y 3071.40: "                    JSONEncoder is used."
-                          block <li> marker "* " at 158,3087.40 size 466x112
-                            block <p> at 158,3087.40 size 466x112
-                              line at y 3087.40: "                  * indent ([39]int | [40]str | [41]None) – If a positive"
-                              line at y 3103.40: "                    integer or string, JSON array elements and object members"
-                              line at y 3119.40: "                    will be pretty-printed with that indent level. A positive"
-                              line at y 3135.40: "                    integer indents that many spaces per level; a string (such"
-                              line at y 3151.40: "                    as \"\\t\") is used to indent each level. If zero, negative,"
-                              line at y 3167.40: "                    or \"\" (the empty string), only newlines are inserted. If"
-                              line at y 3183.40: "                    None (the default), no newlines are inserted."
-                          block <li> marker "* " at 158,3199.40 size 466x80
-                            block <p> at 158,3199.40 size 466x80
-                              line at y 3199.40: "                  * separators ([42]tuple | [43]None) – A two-tuple:"
-                              line at y 3215.40: "                    (item_separator, key_separator). If None (the default),"
-                              line at y 3231.40: "                    separators defaults to (', ', ': ') if indent is None, and"
-                              line at y 3247.40: "                    (',', ': ') otherwise. For the most compact JSON, specify"
-                              line at y 3263.40: "                    (',', ':') to eliminate whitespace."
-                          block <li> marker "* " at 158,3279.40 size 466x64
-                            block <p> at 158,3279.40 size 466x64
-                              line at y 3279.40: "                  * default ([44]callable | None) – A function that is called"
-                              line at y 3295.40: "                    for objects that can’t otherwise be serialized. It should"
-                              line at y 3311.40: "                    return a JSON encodable version of the object or raise a"
-                              line at y 3327.40: "                    [45]TypeError. If None (the default), TypeError is raised."
-                          block <li> marker "* " at 158,3343.40 size 466x32
-                            block <p> at 158,3343.40 size 466x32
-                              line at y 3343.40: "                  * sort_keys ([46]bool) – If True, dictionaries will be"
-                              line at y 3359.40: "                    outputted sorted by key. Default False."
-                    block <div> at 46,3390.40 size 578x142
-                      line at y 3397.40: "       Note: Keys in key/value pairs of JSON are always of the type [47]str."
-                      line at y 3413.40: "       When a dictionary is converted into JSON, all the keys of the"
-                      line at y 3429.40: "       dictionary are converted to strings. As a result of this, if a"
-                      line at y 3445.40: "       dictionary is converted into JSON and then back into a dictionary, the"
-                      line at y 3461.40: "       dictionary may not equal the original one. That is, loads(dumps(x)) !="
-                      line at y 3477.40: "       x if x has non-string keys. sort_keys sorts the keys before they are"
-                      line at y 3493.40: "       converted to strings, so numeric keys are sorted by value, not by"
-                      line at y 3509.40: "       their string representation."
-                    block <div> at 46,3548.40 size 578x32
-                      block <p> at 62,3548.40 size 546x32
-                        line at y 3548.40: "        Changed in version 3.2: Allow strings for indent in addition to"
-                        line at y 3564.40: "        integers."
-                    block <div> at 46,3596.40 size 578x32
-                      block <p> at 62,3596.40 size 546x32
-                        line at y 3596.40: "        Changed in version 3.4: Use (',', ': ') as default if indent is not"
-                        line at y 3612.40: "        None."
-                    block <div> at 46,3644.40 size 578x32
-                      block <p> at 62,3644.40 size 546x32
-                        line at y 3644.40: "        Changed in version 3.6: All optional parameters are now"
-                        line at y 3660.40: "        [48]keyword-only."
-                block <dl> at 16,3692.40 size 608x83
-                  block <dt#json.dumps> at 16,3692.40 size 608x48
-                    line at y 3692.40: "  json.dumps(obj, *, skipkeys=False, ensure_ascii=True, check_circular=True,"
-                    line at y 3708.40: "  allow_nan=True, cls=None, indent=None, separators=None, default=None,"
-                    line at y 3724.40: "  sort_keys=False, **kw)"
-                  block <dd> at 46,3743.40 size 578x32
-                    block <p> at 46,3743.40 size 578x32
-                      line at y 3743.40: "      Serialize obj to a JSON formatted [49]str using this [50]conversion"
-                      line at y 3759.40: "      table. The arguments have the same meaning as in [51]dump()."
-                block <dl> at 16,3791.40 size 608x1123.00
-                  block <dt#json.load> at 16,3791.40 size 608x48
-                    line at y 3791.40: "  json.load(fp, *, cls=None, object_hook=None, parse_float=None,"
-                    line at y 3807.40: "  parse_int=None, parse_constant=None, object_pairs_hook=None,"
-                    line at y 3823.40: "  array_hook=None, **kw)"
-                  block <dd> at 46,3842.40 size 578x1072.00
-                    block <p> at 46,3842.40 size 578x32
-                      line at y 3842.40: "      Deserialize fp to a Python object using the [52]JSON-to-Python"
-                      line at y 3858.40: "      conversion table."
-                    block <dl> at 46,3890.40 size 578x720
-                      block <dt> at 46,3890.40 size 88x656
-                        line at y 3890.40: "      Parameters:"
-                      block <dd> at 134,3890.40 size 490x656.00
-                        block <ul> at 142,3890.40 size 482x656.00
-                          block <li> marker "* " at 158,3890.40 size 466x48
-                            block <p> at 158,3890.40 size 466x48
-                              line at y 3890.40: "                  * fp ([53]file-like object) – A .read()-supporting [54]text"
-                              line at y 3906.40: "                    file or [55]binary file containing the JSON document to be"
-                              line at y 3922.40: "                    deserialized."
-                          block <li> marker "* " at 158,3938.40 size 466x64
-                            block <p> at 158,3938.40 size 466x64
-                              line at y 3938.40: "                  * cls (a [56]JSONDecoder subclass) – If set, a custom JSON"
-                              line at y 3954.40: "                    decoder. Additional keyword arguments to load() will be"
-                              line at y 3970.40: "                    passed to the constructor of cls. If None (the default),"
-                              line at y 3986.40: "                    JSONDecoder is used."
-                          block <li> marker "* " at 158,4002.40 size 466x96.00
-                            block <p> at 158,4002.40 size 466x96.00
-                              line at y 4002.40: "                  * object_hook ([57]callable | None) – If set, a function"
-                              line at y 4018.40: "                    that is called with the result of any JSON object literal"
-                              line at y 4034.40: "                    decoded (a [58]dict). The return value of this function"
-                              line at y 4050.40: "                    will be used instead of the dict. This feature can be used"
-                              line at y 4066.40: "                    to implement custom decoders, for example [59]JSON-RPC"
-                              line at y 4082.40: "                    class hinting. Default None."
-                          block <li> marker "* " at 158,4098.40 size 466x112
-                            block <p> at 158,4098.40 size 466x112
-                              line at y 4098.40: "                  * object_pairs_hook ([60]callable | None) – If set, a"
-                              line at y 4114.40: "                    function that is called with the result of any JSON object"
-                              line at y 4130.40: "                    literal decoded with an ordered list of pairs. The return"
-                              line at y 4146.40: "                    value of this function will be used instead of the"
-                              line at y 4162.40: "                    [61]dict. This feature can be used to implement custom"
-                              line at y 4178.40: "                    decoders. If object_hook is also set, object_pairs_hook"
-                              line at y 4194.40: "                    takes priority. Default None."
-                          block <li> marker "* " at 158,4210.40 size 466x96
-                            block <p> at 158,4210.40 size 466x96
-                              line at y 4210.40: "                  * array_hook ([62]callable | None) – If set, a function that"
-                              line at y 4226.40: "                    is called with the result of any JSON array literal"
-                              line at y 4242.40: "                    decoded as a Python list. The return value of this"
-                              line at y 4258.40: "                    function will be used instead of the [63]list. This"
-                              line at y 4274.40: "                    feature can be used to implement custom decoders. Default"
-                              line at y 4290.40: "                    None."
-                          block <li> marker "* " at 158,4306.40 size 466x80
-                            block <p> at 158,4306.40 size 466x80
-                              line at y 4306.40: "                  * parse_float ([64]callable | None) – If set, a function"
-                              line at y 4322.40: "                    that is called with the string of every JSON float to be"
-                              line at y 4338.40: "                    decoded. If None (the default), it is equivalent to"
-                              line at y 4354.40: "                    float(num_str). This can be used to parse JSON floats into"
-                              line at y 4370.40: "                    custom datatypes, for example [65]decimal.Decimal."
-                          block <li> marker "* " at 158,4386.40 size 466x80
-                            block <p> at 158,4386.40 size 466x80
-                              line at y 4386.40: "                  * parse_int ([66]callable | None) – If set, a function that"
-                              line at y 4402.40: "                    is called with the string of every JSON int to be decoded."
-                              line at y 4418.40: "                    If None (the default), it is equivalent to int(num_str)."
-                              line at y 4434.40: "                    This can be used to parse JSON integers into custom"
-                              line at y 4450.40: "                    datatypes, for example [67]float."
-                          block <li> marker "* " at 158,4466.40 size 466x80
-                            block <p> at 158,4466.40 size 466x80
-                              line at y 4466.40: "                  * parse_constant ([68]callable | None) – If set, a function"
-                              line at y 4482.40: "                    that is called with one of the following strings:"
-                              line at y 4498.40: "                    '-Infinity', 'Infinity', or 'NaN'. This can be used to"
-                              line at y 4514.40: "                    raise an exception if invalid JSON numbers are"
-                              line at y 4530.40: "                    encountered. Default None."
-                      block <dt> at 46,4546.40 size 88x64
-                        line at y 4546.40: "      Raises:"
-                      block <dd> at 134,4546.40 size 490x64
-                        block <ul> at 142,4546.40 size 482x64
-                          block <li> marker "* " at 158,4546.40 size 466x32
-                            block <p> at 158,4546.40 size 466x32
-                              line at y 4546.40: "                  * [69]JSONDecodeError – When the data being deserialized is"
-                              line at y 4562.40: "                    not a valid JSON document."
-                          block <li> marker "* " at 158,4578.40 size 466x32
-                            block <p> at 158,4578.40 size 466x32
-                              line at y 4578.40: "                  * [70]UnicodeDecodeError – When the data being deserialized"
-                              line at y 4594.40: "                    does not contain UTF-8, UTF-16 or UTF-32 encoded data."
-                    block <div> at 46,4626.40 size 578x80
-                      block <p> at 62,4626.40 size 546x16
-                        line at y 4626.40: "        Changed in version 3.1:"
-                      block <ul> at 62,4658.40 size 546x48
-                        block <li> marker "* " at 102,4658.40 size 506x16
-                          block <p> at 102,4658.40 size 506x16
-                            line at y 4658.40: "           * Added the optional object_pairs_hook parameter."
-                        block <li> marker "* " at 102,4674.40 size 506x32
-                          block <p> at 102,4674.40 size 506x32
-                            line at y 4674.40: "           * parse_constant doesn’t get called on ‘null’, ‘true’, ‘false’"
-                            line at y 4690.40: "             anymore."
-                    block <div> at 46,4722.40 size 578x80
-                      block <p> at 62,4722.40 size 546x16
-                        line at y 4722.40: "        Changed in version 3.6:"
-                      block <ul> at 62,4754.40 size 546x48
-                        block <li> marker "* " at 102,4754.40 size 506x16
-                          block <p> at 102,4754.40 size 506x16
-                            line at y 4754.40: "           * All optional parameters are now [71]keyword-only."
-                        block <li> marker "* " at 102,4770.40 size 506x32
-                          block <p> at 102,4770.40 size 506x32
-                            line at y 4770.40: "           * fp can now be a [72]binary file. The input encoding should be"
-                            line at y 4786.40: "             UTF-8, UTF-16 or UTF-32."
-                    block <div> at 46,4818.40 size 578x64
-                      block <p> at 62,4818.40 size 546x64
-                        line at y 4818.40: "        Changed in version 3.11: The default parse_int of [73]int() now"
-                        line at y 4834.40: "        limits the maximum length of the integer string via the"
-                        line at y 4850.40: "        interpreter’s [74]integer string conversion length limitation to"
-                        line at y 4866.40: "        help avoid denial of service attacks."
-                    block <div> at 46,4898.40 size 578x16
-                      block <p> at 62,4898.40 size 546x16
-                        line at y 4898.40: "        Changed in version 3.15: Added the optional array_hook parameter."
-                block <dl> at 16,4930.40 size 608x195
-                  block <dt#json.loads> at 16,4930.40 size 608x48
-                    line at y 4930.40: "  json.loads(s, *, cls=None, object_hook=None, parse_float=None,"
-                    line at y 4946.40: "  parse_int=None, parse_constant=None, object_pairs_hook=None,"
-                    line at y 4962.40: "  array_hook=None, **kw)"
-                  block <dd> at 46,4981.40 size 578x144
-                    block <p> at 46,4981.40 size 578x48
-                      line at y 4981.40: "      Identical to [75]load(), but instead of a file-like object, deserialize"
-                      line at y 4997.40: "      s (a [76]str, [77]bytes or [78]bytearray instance containing a JSON"
-                      line at y 5013.40: "      document) to a Python object using this [79]conversion table."
-                    block <div> at 46,5045.40 size 578x32
-                      block <p> at 62,5045.40 size 546x32
-                        line at y 5045.40: "        Changed in version 3.6: s can now be of type [80]bytes or"
-                        line at y 5061.40: "        [81]bytearray. The input encoding should be UTF-8, UTF-16 or UTF-32."
-                    block <div> at 46,5093.40 size 578x32
-                      block <p> at 62,5093.40 size 546x32
-                        line at y 5093.40: "        Changed in version 3.9: The keyword argument encoding has been"
-                        line at y 5109.40: "        removed."
-              block <section#encoders-and-decoders> at 16,5141.40 size 608x3359.60
-                block <h2> at 16,5141.40 size 608x25.60
-                  line at y 5146.20: "  Encoders and Decoders"
-                block <dl> at 16,5183.00 size 608x1414.00
-                  block <dt#json.JSONDecoder> at 16,5183.00 size 608x48
-                    line at y 5183.00: "  class json.JSONDecoder(*, object_hook=None, parse_float=None,"
-                    line at y 5199.00: "  parse_int=None, parse_constant=None, strict=True, object_pairs_hook=None,"
-                    line at y 5215.00: "  array_hook=None)"
-                  block <dd> at 46,5234.00 size 578x1363.00
-                    block <p> at 46,5234.00 size 578x16
-                      line at y 5234.00: "      Simple JSON decoder."
-                    block <p> at 46,5266.00 size 578x16
-                      line at y 5266.00: "      Performs the following translations in decoding by default:"
-                    block <table#json-to-py-table> at 231,5298.00 size 208x302.00
-                      block <thead> at 231,5312 size 208x16
-                        block <tr> at 231,5312 size 208x16
-                          block <th> at 239,5312 size 120x16
-                            block <p> at 247,5312 size 104x16
-                              line at y 5312: "                               JSON"
-                          block <th> at 367,5312 size 64x16
-                            block <p> at 375,5312 size 48x16
-                              line at y 5312: "                                               Python"
-                      block <tbody> at 231,5344 size 208x240
-                        block <tr> at 231,5344 size 208x16
-                          block <td> at 239,5344 size 120x16
-                            block <p> at 247,5344 size 104x16
-                              line at y 5344: "                               object"
-                          block <td> at 367,5344 size 64x16
-                            block <p> at 375,5344 size 48x16
-                              line at y 5344: "                                               dict"
-                        block <tr> at 231,5376 size 208x16
-                          block <td> at 239,5376 size 120x16
-                            block <p> at 247,5376 size 104x16
-                              line at y 5376: "                               array"
-                          block <td> at 367,5376 size 64x16
-                            block <p> at 375,5376 size 48x16
-                              line at y 5376: "                                               list"
+              block <p> at 16,160 size 608x16
+                line at y 160: "  Source code: [6]Lib/json/__init__.py"
+              rule at 16,192 size 608x16
+              block <p> at 16,224 size 608x64
+                line at y 224: "  [7]JSON (JavaScript Object Notation), specified by [8]RFC 7159 (which"
+                line at y 240: "  obsoletes [9]RFC 4627) and by [10]ECMA-404, is a lightweight data"
+                line at y 256: "  interchange format inspired by [11]JavaScript object literal syntax"
+                line at y 272: "  (although it is not a strict subset of JavaScript [12][1] )."
+              block <div> at 16,304 size 608x64
+                line at y 304: "   Note: The term “object” in the context of JSON processing in Python can be"
+                line at y 320: "   ambiguous. All values in Python are objects. In JSON, an object refers to"
+                line at y 336: "   any data wrapped in curly braces, similar to a Python dictionary."
+              block <div> at 16,384 size 608x80
+                line at y 384: "   Warning: Be cautious when parsing JSON data from untrusted sources. A"
+                line at y 400: "   malicious JSON string may cause the decoder to consume considerable CPU"
+                line at y 416: "   and memory resources. Limiting the size of data to be parsed is"
+                line at y 432: "   recommended."
+              block <p> at 16,480 size 608x32
+                line at y 480: "  This module exposes an API familiar to users of the standard library"
+                line at y 496: "  [13]marshal and [14]pickle modules."
+              block <p> at 16,528 size 608x16
+                line at y 528: "  Encoding basic Python object hierarchies:"
+              block <div> at 16,560 size 608x272
+                block <div> at 16,560 size 608x272
+                  block <pre> at 16,560 size 608x272
+                    line at y 560: "   >>> import json"
+                    line at y 576: "   >>> json.dumps(['foo', {'bar': ('baz', None, 1.0, 2)}])"
+                    line at y 592: "   '[\"foo\", {\"bar\": [\"baz\", null, 1.0, 2]}]'"
+                    line at y 608: "   >>> print(json.dumps(\"\\\"foo\\bar\"))"
+                    line at y 624: "   \"\\\"foo\\bar\""
+                    line at y 640: "   >>> print(json.dumps('\\u1234'))"
+                    line at y 656: "   \"\\u1234\""
+                    line at y 672: "   >>> print(json.dumps('\\\\'))"
+                    line at y 688: "   \"\\\\\""
+                    line at y 704: "   >>> print(json.dumps({\"c\": 0, \"b\": 0, \"a\": 0}, sort_keys=True))"
+                    line at y 720: "   {\"a\": 0, \"b\": 0, \"c\": 0}"
+                    line at y 736: "   >>> from io import StringIO"
+                    line at y 752: "   >>> io = StringIO()"
+                    line at y 768: "   >>> json.dump(['streaming API'], io)"
+                    line at y 784: "   >>> io.getvalue()"
+                    line at y 800: "   '[\"streaming API\"]'"
+              block <p> at 16,848 size 608x16
+                line at y 848: "  Compact encoding:"
+              block <div> at 16,880 size 608x64
+                block <div> at 16,880 size 608x64
+                  block <pre> at 16,880 size 608x64
+                    line at y 880: "   >>> import json"
+                    line at y 896: "   >>> json.dumps([1, 2, 3, {'4': 5, '6': 7}], separators=(',', ':'))"
+                    line at y 912: "   '[1,2,3,{\"4\":5,\"6\":7}]'"
+              block <p> at 16,960 size 608x16
+                line at y 960: "  Pretty printing:"
+              block <div> at 16,992 size 608x112
+                block <div> at 16,992 size 608x112
+                  block <pre> at 16,992 size 608x112
+                    line at y 992: "   >>> import json"
+                    line at y 1008: "   >>> print(json.dumps({'6': 7, '4': 5}, sort_keys=True, indent=4))"
+                    line at y 1024: "   {"
+                    line at y 1040: "       \"4\": 5,"
+                    line at y 1056: "       \"6\": 7"
+                    line at y 1072: "   }"
+              block <p> at 16,1120 size 608x16
+                line at y 1120: "  Customizing JSON object encoding:"
+              block <div> at 16,1152 size 608x144
+                block <div> at 16,1152 size 608x144
+                  block <pre> at 16,1152 size 608x144
+                    line at y 1152: "   >>> import json"
+                    line at y 1168: "   >>> def custom_json(obj):"
+                    line at y 1184: "   ...     if isinstance(obj, complex):"
+                    line at y 1200: "   ...         return {'__complex__': True, 'real': obj.real, 'imag': obj.imag}"
+                    line at y 1216: "   ...     raise TypeError(f'Cannot serialize object of {type(obj)}')"
+                    line at y 1232: "   ..."
+                    line at y 1248: "   >>> json.dumps(1 + 2j, default=custom_json)"
+                    line at y 1264: "   '{\"__complex__\": true, \"real\": 1.0, \"imag\": 2.0}'"
+              block <p> at 16,1312 size 608x16
+                line at y 1312: "  Decoding JSON:"
+              block <div> at 16,1344 size 608x160
+                block <div> at 16,1344 size 608x160
+                  block <pre> at 16,1344 size 608x160
+                    line at y 1344: "   >>> import json"
+                    line at y 1360: "   >>> json.loads('[\"foo\", {\"bar\":[\"baz\", null, 1.0, 2]}]')"
+                    line at y 1376: "   ['foo', {'bar': ['baz', None, 1.0, 2]}]"
+                    line at y 1392: "   >>> json.loads('\"\\\\\"foo\\\\bar\"')"
+                    line at y 1408: "   '\"foo\\x08ar'"
+                    line at y 1424: "   >>> from io import StringIO"
+                    line at y 1440: "   >>> io = StringIO('[\"streaming API\"]')"
+                    line at y 1456: "   >>> json.load(io)"
+                    line at y 1472: "   ['streaming API']"
+              block <p> at 16,1520 size 608x16
+                line at y 1520: "  Customizing JSON object decoding:"
+              block <div> at 16,1552 size 608x304
+                block <div> at 16,1552 size 608x304
+                  block <pre> at 16,1552 size 608x304
+                    line at y 1552: "   >>> import json"
+                    line at y 1568: "   >>> def as_complex(dct):"
+                    line at y 1584: "   ...     if '__complex__' in dct:"
+                    line at y 1600: "   ...         return complex(dct['real'], dct['imag'])"
+                    line at y 1616: "   ...     return dct"
+                    line at y 1632: "   ..."
+                    line at y 1648: "   >>> json.loads('{\"__complex__\": true, \"real\": 1, \"imag\": 2}',"
+                    line at y 1664: "   ...     object_hook=as_complex)"
+                    line at y 1680: "   (1+2j)"
+                    line at y 1696: "   >>> import decimal"
+                    line at y 1712: "   >>> json.loads('1.1', parse_float=decimal.Decimal)"
+                    line at y 1728: "   Decimal('1.1')"
+                    line at y 1744: "   >>> json.loads('{\"name\": \"point\", \"coords\": [[1, 2], [3, 4]]}',"
+                    line at y 1760: "   ...     array_hook=tuple)"
+                    line at y 1776: "   {'name': 'point', 'coords': ((1, 2), (3, 4))}"
+                    line at y 1792: "   >>> json.loads('{\"name\": \"point\", \"coords\": [1, 2]}',"
+                    line at y 1808: "   ...     object_pairs_hook=frozendict, array_hook=tuple)"
+                    line at y 1824: "   frozendict({'name': 'point', 'coords': (1, 2)})"
+              block <p> at 16,1872 size 608x16
+                line at y 1872: "  Extending [15]JSONEncoder:"
+              block <div> at 16,1904 size 608x240
+                block <div> at 16,1904 size 608x240
+                  block <pre> at 16,1904 size 608x240
+                    line at y 1904: "   >>> import json"
+                    line at y 1920: "   >>> class ComplexEncoder(json.JSONEncoder):"
+                    line at y 1936: "   ...     def default(self, obj):"
+                    line at y 1952: "   ...         if isinstance(obj, complex):"
+                    line at y 1968: "   ...             return [obj.real, obj.imag]"
+                    line at y 1984: "   ...         # Let the base class default method raise the TypeError"
+                    line at y 2000: "   ...         return super().default(obj)"
+                    line at y 2016: "   ..."
+                    line at y 2032: "   >>> json.dumps(2 + 1j, cls=ComplexEncoder)"
+                    line at y 2048: "   '[2.0, 1.0]'"
+                    line at y 2064: "   >>> ComplexEncoder().encode(2 + 1j)"
+                    line at y 2080: "   '[2.0, 1.0]'"
+                    line at y 2096: "   >>> list(ComplexEncoder().iterencode(2 + 1j))"
+                    line at y 2112: "   ['[2.0', ', 1.0', ']']"
+              block <p> at 16,2160 size 608x16
+                line at y 2160: "  Using json from the shell to validate and pretty-print:"
+              block <div> at 16,2192 size 608x112
+                block <div> at 16,2192 size 608x112
+                  block <pre> at 16,2192 size 608x112
+                    line at y 2192: "   $ echo '{\"json\":\"obj\"}' | python -m json"
+                    line at y 2208: "   {"
+                    line at y 2224: "       \"json\": \"obj\""
+                    line at y 2240: "   }"
+                    line at y 2256: "   $ echo '{1.2:3.4}' | python -m json"
+                    line at y 2272: "   Expecting property name enclosed in double quotes: line 1 column 2 (char 1)"
+              block <p> at 16,2320 size 608x16
+                line at y 2320: "  See [16]Command-line interface for detailed documentation."
+              block <div> at 16,2352 size 608x80
+                line at y 2352: "   Note: JSON is a subset of [17]YAML 1.2. The JSON produced by this module’s"
+                line at y 2368: "   default settings (in particular, the default separators value) is also a"
+                line at y 2384: "   subset of YAML 1.0 and 1.1. This module can thus also be used as a YAML"
+                line at y 2400: "   serializer."
+              block <div> at 16,2448 size 608x48
+                line at y 2448: "   Note: This module’s encoders and decoders preserve input and output order"
+                line at y 2464: "   by default. Order is only lost if the underlying containers are unordered."
+              block <section#basic-usage> at 16,2512 size 608x2704
+                block <h2> at 16,2512 size 608x32
+                  line at y 2512: "  Basic Usage"
+                block <dl> at 16,2560 size 608x1216
+                  block <dt#json.dump> at 16,2560 size 608x48
+                    line at y 2560: "  json.dump(obj, fp, *, skipkeys=False, ensure_ascii=True,"
+                    line at y 2576: "  check_circular=True, allow_nan=True, cls=None, indent=None, separators=None,"
+                    line at y 2592: "  default=None, sort_keys=False, **kw)"
+                  block <dd> at 46,2608 size 578x1168
+                    block <p> at 46,2608 size 578x32
+                      line at y 2608: "      Serialize obj as a JSON formatted stream to fp (a .write()-supporting"
+                      line at y 2624: "      [18]file-like object) using this [19]Python-to-JSON conversion table."
+                    block <div> at 46,2656 size 578x64
+                      line at y 2656: "       Note: Unlike [20]pickle and [21]marshal, JSON is not a framed"
+                      line at y 2672: "       protocol, so trying to serialize multiple objects with repeated calls"
+                      line at y 2688: "       to dump() using the same fp will result in an invalid JSON file."
+                    block <dl> at 46,2736 size 578x736
+                      block <dt> at 46,2736 size 88x736
+                        line at y 2736: "      Parameters:"
+                      block <dd> at 134,2736 size 490x736
+                        block <ul> at 142,2736 size 482x736
+                          block <li> marker "* " at 158,2736 size 466x16
+                            block <p> at 158,2736 size 466x16
+                              line at y 2736: "                  * obj ([22]object) – The Python object to be serialized."
+                          block <li> marker "* " at 158,2752 size 466x64
+                            block <p> at 158,2752 size 466x64
+                              line at y 2752: "                  * fp ([23]file-like object) – The file-like object obj will"
+                              line at y 2768: "                    be serialized to. The json module always produces [24]str"
+                              line at y 2784: "                    objects, not [25]bytes objects, therefore fp.write() must"
+                              line at y 2800: "                    support str input."
+                          block <li> marker "* " at 158,2816 size 466x64
+                            block <p> at 158,2816 size 466x64
+                              line at y 2816: "                  * skipkeys ([26]bool) – If True, keys that are not of a"
+                              line at y 2832: "                    basic type ([27]str, [28]int, [29]float, bool, None) will"
+                              line at y 2848: "                    be skipped instead of raising a [30]TypeError. Default"
+                              line at y 2864: "                    False."
+                          block <li> marker "* " at 158,2880 size 466x96
+                            block <p> at 158,2880 size 466x96
+                              line at y 2880: "                  * ensure_ascii ([31]bool) – If True (the default), the"
+                              line at y 2896: "                    output is guaranteed to have all incoming non-ASCII and"
+                              line at y 2912: "                    non-printable characters escaped. If False, all characters"
+                              line at y 2928: "                    will be outputted as-is, except for the characters that"
+                              line at y 2944: "                    must be escaped: quotation mark, reverse solidus, and the"
+                              line at y 2960: "                    control characters U+0000 through U+001F."
+                          block <li> marker "* " at 158,2976 size 466x64
+                            block <p> at 158,2976 size 466x64
+                              line at y 2976: "                  * check_circular ([32]bool) – If False, the circular"
+                              line at y 2992: "                    reference check for container types is skipped and a"
+                              line at y 3008: "                    circular reference will result in a [33]RecursionError (or"
+                              line at y 3024: "                    worse). Default True."
+                          block <li> marker "* " at 158,3040 size 466x80
+                            block <p> at 158,3040 size 466x80
+                              line at y 3040: "                  * allow_nan ([34]bool) – If False, serialization of"
+                              line at y 3056: "                    out-of-range [35]float values (nan, inf, -inf) will result"
+                              line at y 3072: "                    in a [36]ValueError, in strict compliance with the JSON"
+                              line at y 3088: "                    specification. If True (the default), their JavaScript"
+                              line at y 3104: "                    equivalents (NaN, Infinity, -Infinity) are used."
+                          block <li> marker "* " at 158,3120 size 466x64
+                            block <p> at 158,3120 size 466x64
+                              line at y 3120: "                  * cls (a [37]JSONEncoder subclass) – If set, a custom JSON"
+                              line at y 3136: "                    encoder with the [38]default() method overridden, for"
+                              line at y 3152: "                    serializing into custom datatypes. If None (the default),"
+                              line at y 3168: "                    JSONEncoder is used."
+                          block <li> marker "* " at 158,3184 size 466x112
+                            block <p> at 158,3184 size 466x112
+                              line at y 3184: "                  * indent ([39]int | [40]str | [41]None) – If a positive"
+                              line at y 3200: "                    integer or string, JSON array elements and object members"
+                              line at y 3216: "                    will be pretty-printed with that indent level. A positive"
+                              line at y 3232: "                    integer indents that many spaces per level; a string (such"
+                              line at y 3248: "                    as \"\\t\") is used to indent each level. If zero, negative,"
+                              line at y 3264: "                    or \"\" (the empty string), only newlines are inserted. If"
+                              line at y 3280: "                    None (the default), no newlines are inserted."
+                          block <li> marker "* " at 158,3296 size 466x80
+                            block <p> at 158,3296 size 466x80
+                              line at y 3296: "                  * separators ([42]tuple | [43]None) – A two-tuple:"
+                              line at y 3312: "                    (item_separator, key_separator). If None (the default),"
+                              line at y 3328: "                    separators defaults to (', ', ': ') if indent is None, and"
+                              line at y 3344: "                    (',', ': ') otherwise. For the most compact JSON, specify"
+                              line at y 3360: "                    (',', ':') to eliminate whitespace."
+                          block <li> marker "* " at 158,3376 size 466x64
+                            block <p> at 158,3376 size 466x64
+                              line at y 3376: "                  * default ([44]callable | None) – A function that is called"
+                              line at y 3392: "                    for objects that can’t otherwise be serialized. It should"
+                              line at y 3408: "                    return a JSON encodable version of the object or raise a"
+                              line at y 3424: "                    [45]TypeError. If None (the default), TypeError is raised."
+                          block <li> marker "* " at 158,3440 size 466x32
+                            block <p> at 158,3440 size 466x32
+                              line at y 3440: "                  * sort_keys ([46]bool) – If True, dictionaries will be"
+                              line at y 3456: "                    outputted sorted by key. Default False."
+                    block <div> at 46,3488 size 578x144
+                      line at y 3488: "       Note: Keys in key/value pairs of JSON are always of the type [47]str."
+                      line at y 3504: "       When a dictionary is converted into JSON, all the keys of the"
+                      line at y 3520: "       dictionary are converted to strings. As a result of this, if a"
+                      line at y 3536: "       dictionary is converted into JSON and then back into a dictionary, the"
+                      line at y 3552: "       dictionary may not equal the original one. That is, loads(dumps(x)) !="
+                      line at y 3568: "       x if x has non-string keys. sort_keys sorts the keys before they are"
+                      line at y 3584: "       converted to strings, so numeric keys are sorted by value, not by"
+                      line at y 3600: "       their string representation."
+                    block <div> at 46,3648 size 578x32
+                      block <p> at 62,3648 size 546x32
+                        line at y 3648: "        Changed in version 3.2: Allow strings for indent in addition to"
+                        line at y 3664: "        integers."
+                    block <div> at 46,3696 size 578x32
+                      block <p> at 62,3696 size 546x32
+                        line at y 3696: "        Changed in version 3.4: Use (',', ': ') as default if indent is not"
+                        line at y 3712: "        None."
+                    block <div> at 46,3744 size 578x32
+                      block <p> at 62,3744 size 546x32
+                        line at y 3744: "        Changed in version 3.6: All optional parameters are now"
+                        line at y 3760: "        [48]keyword-only."
+                block <dl> at 16,3792 size 608x80
+                  block <dt#json.dumps> at 16,3792 size 608x48
+                    line at y 3792: "  json.dumps(obj, *, skipkeys=False, ensure_ascii=True, check_circular=True,"
+                    line at y 3808: "  allow_nan=True, cls=None, indent=None, separators=None, default=None,"
+                    line at y 3824: "  sort_keys=False, **kw)"
+                  block <dd> at 46,3840 size 578x32
+                    block <p> at 46,3840 size 578x32
+                      line at y 3840: "      Serialize obj to a JSON formatted [49]str using this [50]conversion"
+                      line at y 3856: "      table. The arguments have the same meaning as in [51]dump()."
+                block <dl> at 16,3888 size 608x1120
+                  block <dt#json.load> at 16,3888 size 608x48
+                    line at y 3888: "  json.load(fp, *, cls=None, object_hook=None, parse_float=None,"
+                    line at y 3904: "  parse_int=None, parse_constant=None, object_pairs_hook=None,"
+                    line at y 3920: "  array_hook=None, **kw)"
+                  block <dd> at 46,3936 size 578x1072
+                    block <p> at 46,3936 size 578x32
+                      line at y 3936: "      Deserialize fp to a Python object using the [52]JSON-to-Python"
+                      line at y 3952: "      conversion table."
+                    block <dl> at 46,3984 size 578x720
+                      block <dt> at 46,3984 size 88x656
+                        line at y 3984: "      Parameters:"
+                      block <dd> at 134,3984 size 490x656
+                        block <ul> at 142,3984 size 482x656
+                          block <li> marker "* " at 158,3984 size 466x48
+                            block <p> at 158,3984 size 466x48
+                              line at y 3984: "                  * fp ([53]file-like object) – A .read()-supporting [54]text"
+                              line at y 4000: "                    file or [55]binary file containing the JSON document to be"
+                              line at y 4016: "                    deserialized."
+                          block <li> marker "* " at 158,4032 size 466x64
+                            block <p> at 158,4032 size 466x64
+                              line at y 4032: "                  * cls (a [56]JSONDecoder subclass) – If set, a custom JSON"
+                              line at y 4048: "                    decoder. Additional keyword arguments to load() will be"
+                              line at y 4064: "                    passed to the constructor of cls. If None (the default),"
+                              line at y 4080: "                    JSONDecoder is used."
+                          block <li> marker "* " at 158,4096 size 466x96
+                            block <p> at 158,4096 size 466x96
+                              line at y 4096: "                  * object_hook ([57]callable | None) – If set, a function"
+                              line at y 4112: "                    that is called with the result of any JSON object literal"
+                              line at y 4128: "                    decoded (a [58]dict). The return value of this function"
+                              line at y 4144: "                    will be used instead of the dict. This feature can be used"
+                              line at y 4160: "                    to implement custom decoders, for example [59]JSON-RPC"
+                              line at y 4176: "                    class hinting. Default None."
+                          block <li> marker "* " at 158,4192 size 466x112
+                            block <p> at 158,4192 size 466x112
+                              line at y 4192: "                  * object_pairs_hook ([60]callable | None) – If set, a"
+                              line at y 4208: "                    function that is called with the result of any JSON object"
+                              line at y 4224: "                    literal decoded with an ordered list of pairs. The return"
+                              line at y 4240: "                    value of this function will be used instead of the"
+                              line at y 4256: "                    [61]dict. This feature can be used to implement custom"
+                              line at y 4272: "                    decoders. If object_hook is also set, object_pairs_hook"
+                              line at y 4288: "                    takes priority. Default None."
+                          block <li> marker "* " at 158,4304 size 466x96
+                            block <p> at 158,4304 size 466x96
+                              line at y 4304: "                  * array_hook ([62]callable | None) – If set, a function that"
+                              line at y 4320: "                    is called with the result of any JSON array literal"
+                              line at y 4336: "                    decoded as a Python list. The return value of this"
+                              line at y 4352: "                    function will be used instead of the [63]list. This"
+                              line at y 4368: "                    feature can be used to implement custom decoders. Default"
+                              line at y 4384: "                    None."
+                          block <li> marker "* " at 158,4400 size 466x80
+                            block <p> at 158,4400 size 466x80
+                              line at y 4400: "                  * parse_float ([64]callable | None) – If set, a function"
+                              line at y 4416: "                    that is called with the string of every JSON float to be"
+                              line at y 4432: "                    decoded. If None (the default), it is equivalent to"
+                              line at y 4448: "                    float(num_str). This can be used to parse JSON floats into"
+                              line at y 4464: "                    custom datatypes, for example [65]decimal.Decimal."
+                          block <li> marker "* " at 158,4480 size 466x80
+                            block <p> at 158,4480 size 466x80
+                              line at y 4480: "                  * parse_int ([66]callable | None) – If set, a function that"
+                              line at y 4496: "                    is called with the string of every JSON int to be decoded."
+                              line at y 4512: "                    If None (the default), it is equivalent to int(num_str)."
+                              line at y 4528: "                    This can be used to parse JSON integers into custom"
+                              line at y 4544: "                    datatypes, for example [67]float."
+                          block <li> marker "* " at 158,4560 size 466x80
+                            block <p> at 158,4560 size 466x80
+                              line at y 4560: "                  * parse_constant ([68]callable | None) – If set, a function"
+                              line at y 4576: "                    that is called with one of the following strings:"
+                              line at y 4592: "                    '-Infinity', 'Infinity', or 'NaN'. This can be used to"
+                              line at y 4608: "                    raise an exception if invalid JSON numbers are"
+                              line at y 4624: "                    encountered. Default None."
+                      block <dt> at 46,4640 size 88x64
+                        line at y 4640: "      Raises:"
+                      block <dd> at 134,4640 size 490x64
+                        block <ul> at 142,4640 size 482x64
+                          block <li> marker "* " at 158,4640 size 466x32
+                            block <p> at 158,4640 size 466x32
+                              line at y 4640: "                  * [69]JSONDecodeError – When the data being deserialized is"
+                              line at y 4656: "                    not a valid JSON document."
+                          block <li> marker "* " at 158,4672 size 466x32
+                            block <p> at 158,4672 size 466x32
+                              line at y 4672: "                  * [70]UnicodeDecodeError – When the data being deserialized"
+                              line at y 4688: "                    does not contain UTF-8, UTF-16 or UTF-32 encoded data."
+                    block <div> at 46,4720 size 578x80
+                      block <p> at 62,4720 size 546x16
+                        line at y 4720: "        Changed in version 3.1:"
+                      block <ul> at 62,4752 size 546x48
+                        block <li> marker "* " at 102,4752 size 506x16
+                          block <p> at 102,4752 size 506x16
+                            line at y 4752: "           * Added the optional object_pairs_hook parameter."
+                        block <li> marker "* " at 102,4768 size 506x32
+                          block <p> at 102,4768 size 506x32
+                            line at y 4768: "           * parse_constant doesn’t get called on ‘null’, ‘true’, ‘false’"
+                            line at y 4784: "             anymore."
+                    block <div> at 46,4816 size 578x80
+                      block <p> at 62,4816 size 546x16
+                        line at y 4816: "        Changed in version 3.6:"
+                      block <ul> at 62,4848 size 546x48
+                        block <li> marker "* " at 102,4848 size 506x16
+                          block <p> at 102,4848 size 506x16
+                            line at y 4848: "           * All optional parameters are now [71]keyword-only."
+                        block <li> marker "* " at 102,4864 size 506x32
+                          block <p> at 102,4864 size 506x32
+                            line at y 4864: "           * fp can now be a [72]binary file. The input encoding should be"
+                            line at y 4880: "             UTF-8, UTF-16 or UTF-32."
+                    block <div> at 46,4912 size 578x64
+                      block <p> at 62,4912 size 546x64
+                        line at y 4912: "        Changed in version 3.11: The default parse_int of [73]int() now"
+                        line at y 4928: "        limits the maximum length of the integer string via the"
+                        line at y 4944: "        interpreter’s [74]integer string conversion length limitation to"
+                        line at y 4960: "        help avoid denial of service attacks."
+                    block <div> at 46,4992 size 578x16
+                      block <p> at 62,4992 size 546x16
+                        line at y 4992: "        Changed in version 3.15: Added the optional array_hook parameter."
+                block <dl> at 16,5024 size 608x192
+                  block <dt#json.loads> at 16,5024 size 608x48
+                    line at y 5024: "  json.loads(s, *, cls=None, object_hook=None, parse_float=None,"
+                    line at y 5040: "  parse_int=None, parse_constant=None, object_pairs_hook=None,"
+                    line at y 5056: "  array_hook=None, **kw)"
+                  block <dd> at 46,5072 size 578x144
+                    block <p> at 46,5072 size 578x48
+                      line at y 5072: "      Identical to [75]load(), but instead of a file-like object, deserialize"
+                      line at y 5088: "      s (a [76]str, [77]bytes or [78]bytearray instance containing a JSON"
+                      line at y 5104: "      document) to a Python object using this [79]conversion table."
+                    block <div> at 46,5136 size 578x32
+                      block <p> at 62,5136 size 546x32
+                        line at y 5136: "        Changed in version 3.6: s can now be of type [80]bytes or"
+                        line at y 5152: "        [81]bytearray. The input encoding should be UTF-8, UTF-16 or UTF-32."
+                    block <div> at 46,5184 size 578x32
+                      block <p> at 62,5184 size 546x32
+                        line at y 5184: "        Changed in version 3.9: The keyword argument encoding has been"
+                        line at y 5200: "        removed."
+              block <section#encoders-and-decoders> at 16,5232 size 608x3360
+                block <h2> at 16,5232 size 608x32
+                  line at y 5232: "  Encoders and Decoders"
+                block <dl> at 16,5280 size 608x1408
+                  block <dt#json.JSONDecoder> at 16,5280 size 608x48
+                    line at y 5280: "  class json.JSONDecoder(*, object_hook=None, parse_float=None,"
+                    line at y 5296: "  parse_int=None, parse_constant=None, strict=True, object_pairs_hook=None,"
+                    line at y 5312: "  array_hook=None)"
+                  block <dd> at 46,5328 size 578x1360
+                    block <p> at 46,5328 size 578x16
+                      line at y 5328: "      Simple JSON decoder."
+                    block <p> at 46,5360 size 578x16
+                      line at y 5360: "      Performs the following translations in decoding by default:"
+                    block <table#json-to-py-table> at 231,5392 size 208x304
+                      block <thead> at 231,5408 size 208x16
                         block <tr> at 231,5408 size 208x16
-                          block <td> at 239,5408 size 120x16
+                          block <th> at 239,5408 size 120x16
                             block <p> at 247,5408 size 104x16
-                              line at y 5408: "                               string"
-                          block <td> at 367,5408 size 64x16
+                              line at y 5408: "                               JSON"
+                          block <th> at 367,5408 size 64x16
                             block <p> at 375,5408 size 48x16
-                              line at y 5408: "                                               str"
+                              line at y 5408: "                                               Python"
+                      block <tbody> at 231,5440 size 208x240
                         block <tr> at 231,5440 size 208x16
                           block <td> at 239,5440 size 120x16
                             block <p> at 247,5440 size 104x16
-                              line at y 5440: "                               number (int)"
+                              line at y 5440: "                               object"
                           block <td> at 367,5440 size 64x16
                             block <p> at 375,5440 size 48x16
-                              line at y 5440: "                                               int"
+                              line at y 5440: "                                               dict"
                         block <tr> at 231,5472 size 208x16
                           block <td> at 239,5472 size 120x16
                             block <p> at 247,5472 size 104x16
-                              line at y 5472: "                               number (real)"
+                              line at y 5472: "                               array"
                           block <td> at 367,5472 size 64x16
                             block <p> at 375,5472 size 48x16
-                              line at y 5472: "                                               float"
+                              line at y 5472: "                                               list"
                         block <tr> at 231,5504 size 208x16
                           block <td> at 239,5504 size 120x16
                             block <p> at 247,5504 size 104x16
-                              line at y 5504: "                               true"
+                              line at y 5504: "                               string"
                           block <td> at 367,5504 size 64x16
                             block <p> at 375,5504 size 48x16
-                              line at y 5504: "                                               True"
+                              line at y 5504: "                                               str"
                         block <tr> at 231,5536 size 208x16
                           block <td> at 239,5536 size 120x16
                             block <p> at 247,5536 size 104x16
-                              line at y 5536: "                               false"
+                              line at y 5536: "                               number (int)"
                           block <td> at 367,5536 size 64x16
                             block <p> at 375,5536 size 48x16
-                              line at y 5536: "                                               False"
+                              line at y 5536: "                                               int"
                         block <tr> at 231,5568 size 208x16
                           block <td> at 239,5568 size 120x16
                             block <p> at 247,5568 size 104x16
-                              line at y 5568: "                               null"
+                              line at y 5568: "                               number (real)"
                           block <td> at 367,5568 size 64x16
                             block <p> at 375,5568 size 48x16
-                              line at y 5568: "                                               None"
-                    block <p> at 46,5616 size 578x32
-                      line at y 5616: "      It also understands NaN, Infinity, and -Infinity as their corresponding"
-                      line at y 5632: "      float values, which is outside the JSON spec."
-                    block <p> at 46,5664 size 578x64
-                      line at y 5664: "      object_hook is an optional function that will be called with the result"
-                      line at y 5680: "      of every JSON object decoded and its return value will be used in place"
-                      line at y 5696: "      of the given [82]dict. This can be used to provide custom"
-                      line at y 5712: "      deserializations (e.g. to support [83]JSON-RPC class hinting)."
-                    block <p> at 46,5744 size 578x80
-                      line at y 5744: "      object_pairs_hook is an optional function that will be called with the"
-                      line at y 5760: "      result of every JSON object decoded with an ordered list of pairs. The"
-                      line at y 5776: "      return value of object_pairs_hook will be used instead of the [84]dict."
-                      line at y 5792: "      This feature can be used to implement custom decoders. If object_hook is"
-                      line at y 5808: "      also defined, the object_pairs_hook takes priority."
-                    block <div> at 46,5840 size 578x16
-                      block <p> at 62,5840 size 546x16
-                        line at y 5840: "        Changed in version 3.1: Added support for object_pairs_hook."
-                    block <p> at 46,5872 size 578x64
-                      line at y 5872: "      array_hook is an optional function that will be called with the result"
-                      line at y 5888: "      of every JSON array decoded as a list. The return value of array_hook"
-                      line at y 5904: "      will be used instead of the [85]list. This feature can be used to"
-                      line at y 5920: "      implement custom decoders."
-                    block <div> at 46,5952 size 578x16
-                      block <p> at 62,5952 size 546x16
-                        line at y 5952: "        Changed in version 3.15: Added support for array_hook."
-                    block <p> at 46,5984 size 578x64
-                      line at y 5984: "      parse_float is an optional function that will be called with the string"
-                      line at y 6000: "      of every JSON float to be decoded. By default, this is equivalent to"
-                      line at y 6016: "      float(num_str). This can be used to use another datatype or parser for"
-                      line at y 6032: "      JSON floats (e.g. [86]decimal.Decimal)."
-                    block <p> at 46,6064 size 578x64
-                      line at y 6064: "      parse_int is an optional function that will be called with the string of"
-                      line at y 6080: "      every JSON int to be decoded. By default, this is equivalent to"
-                      line at y 6096: "      int(num_str). This can be used to use another datatype or parser for"
-                      line at y 6112: "      JSON integers (e.g. [87]float)."
-                    block <p> at 46,6144 size 578x48
-                      line at y 6144: "      parse_constant is an optional function that will be called with one of"
-                      line at y 6160: "      the following strings: '-Infinity', 'Infinity', 'NaN'. This can be used"
-                      line at y 6176: "      to raise an exception if invalid JSON numbers are encountered."
-                    block <p> at 46,6208 size 578x64
-                      line at y 6208: "      If strict is false (True is the default), then control characters will"
-                      line at y 6224: "      be allowed inside strings. Control characters in this context are those"
-                      line at y 6240: "      with character codes in the 0–31 range, including '\\t' (tab), '\\n', '\\r'"
-                      line at y 6256: "      and '\\0'."
-                    block <p> at 46,6288 size 578x32
-                      line at y 6288: "      If the data being deserialized is not a valid JSON document, a"
-                      line at y 6304: "      [88]JSONDecodeError will be raised."
-                    block <div> at 46,6336 size 578x16
-                      block <p> at 62,6336 size 546x16
-                        line at y 6336: "        Changed in version 3.6: All parameters are now [89]keyword-only."
-                    block <dl> at 46,6368 size 578x99
-                      block <dt#json.JSONDecoder.decode> at 46,6368 size 578x16
-                        line at y 6368: "      decode(s)"
-                      block <dd> at 76,6387 size 548x80
-                        block <p> at 76,6387 size 548x32
-                          line at y 6387: "          Return the Python representation of s (a [90]str instance containing"
-                          line at y 6403: "          a JSON document)."
-                        block <p> at 76,6435 size 548x32
-                          line at y 6435: "          [91]JSONDecodeError will be raised if the given JSON document is not"
-                          line at y 6451: "          valid."
-                    block <dl> at 46,6482 size 578x115
-                      block <dt#json.JSONDecoder.raw_decode> at 46,6482 size 578x16
-                        line at y 6482: "      raw_decode(s)"
-                      block <dd> at 76,6501 size 548x96
-                        block <p> at 76,6501 size 548x48
-                          line at y 6501: "          Decode a JSON document from s (a [92]str beginning with a JSON"
-                          line at y 6517: "          document) and return a 2-tuple of the Python representation and the"
-                          line at y 6533: "          index in s where the document ended."
-                        block <p> at 76,6565 size 548x32
-                          line at y 6565: "          This can be used to decode a JSON document from a string that may"
-                          line at y 6581: "          have extraneous data at the end."
-                block <dl> at 16,6613 size 608x1888
-                  block <dt#json.JSONEncoder> at 16,6613 size 608x48
-                    line at y 6613: "  class json.JSONEncoder(*, skipkeys=False, ensure_ascii=True,"
-                    line at y 6629: "  check_circular=True, allow_nan=True, sort_keys=False, indent=None,"
-                    line at y 6645: "  separators=None, default=None)"
-                  block <dd> at 46,6664 size 578x1837
-                    block <p> at 46,6664 size 578x16
-                      line at y 6664: "      Extensible JSON encoder for Python data structures."
-                    block <p> at 46,6696 size 578x16
-                      line at y 6696: "      Supports the following objects and types by default:"
-                    block <table#py-to-json-table> at 131,6728 size 408x280
-                      block <thead> at 131,6752 size 408x16
-                        block <tr> at 131,6752 size 408x16
-                          block <th> at 139,6752 size 320x16
-                            block <p> at 147,6752 size 304x16
-                              line at y 6752: "                  Python"
-                          block <th> at 467,6752 size 64x16
-                            block <p> at 475,6752 size 48x16
-                              line at y 6752: "                                                           JSON"
-                      block <tbody> at 131,6784 size 408x208
-                        block <tr> at 131,6784 size 408x16
-                          block <td> at 139,6784 size 320x16
-                            block <p> at 147,6784 size 304x16
-                              line at y 6784: "                  dict, frozendict"
-                          block <td> at 467,6784 size 64x16
-                            block <p> at 475,6784 size 48x16
-                              line at y 6784: "                                                           object"
-                        block <tr> at 131,6816 size 408x16
-                          block <td> at 139,6816 size 320x16
-                            block <p> at 147,6816 size 304x16
-                              line at y 6816: "                  list, tuple"
-                          block <td> at 467,6816 size 64x16
-                            block <p> at 475,6816 size 48x16
-                              line at y 6816: "                                                           array"
-                        block <tr> at 131,6848 size 408x16
-                          block <td> at 139,6848 size 320x16
-                            block <p> at 147,6848 size 304x16
-                              line at y 6848: "                  str"
-                          block <td> at 467,6848 size 64x16
-                            block <p> at 475,6848 size 48x16
-                              line at y 6848: "                                                           string"
-                        block <tr> at 131,6880 size 408x16
-                          block <td> at 139,6880 size 320x16
-                            block <p> at 147,6880 size 304x16
-                              line at y 6880: "                  int, float, int- & float-derived Enums"
-                          block <td> at 467,6880 size 64x16
-                            block <p> at 475,6880 size 48x16
-                              line at y 6880: "                                                           number"
-                        block <tr> at 131,6912 size 408x16
-                          block <td> at 139,6912 size 320x16
-                            block <p> at 147,6912 size 304x16
-                              line at y 6912: "                  True"
-                          block <td> at 467,6912 size 64x16
-                            block <p> at 475,6912 size 48x16
-                              line at y 6912: "                                                           true"
-                        block <tr> at 131,6944 size 408x16
-                          block <td> at 139,6944 size 320x16
-                            block <p> at 147,6944 size 304x16
-                              line at y 6944: "                  False"
-                          block <td> at 467,6944 size 64x16
-                            block <p> at 475,6944 size 48x16
-                              line at y 6944: "                                                           false"
-                        block <tr> at 131,6976 size 408x16
-                          block <td> at 139,6976 size 320x16
-                            block <p> at 147,6976 size 304x16
-                              line at y 6976: "                  None"
-                          block <td> at 467,6976 size 64x16
-                            block <p> at 475,6976 size 48x16
-                              line at y 6976: "                                                           null"
-                    block <div> at 46,7024 size 578x32
-                      block <p> at 62,7024 size 546x32
-                        line at y 7024: "        Changed in version 3.4: Added support for int- and float-derived"
-                        line at y 7040: "        Enum classes."
-                    block <div> at 46,7072 size 578x16
-                      block <p> at 62,7072 size 546x16
-                        line at y 7072: "        Changed in version 3.15: Added support for [93]frozendict."
-                    block <p> at 46,7104 size 578x64
-                      line at y 7104: "      To extend this to recognize other objects, subclass and implement a"
-                      line at y 7120: "      [94]default() method with another method that returns a serializable"
-                      line at y 7136: "      object for o if possible, otherwise it should call the superclass"
-                      line at y 7152: "      implementation (to raise [95]TypeError)."
-                    block <p> at 46,7184 size 578x48
-                      line at y 7184: "      If skipkeys is false (the default), a [96]TypeError will be raised when"
-                      line at y 7200: "      trying to encode keys that are not [97]str, [98]int, [99]float,"
-                      line at y 7216: "      [100]bool or None. If skipkeys is true, such items are simply skipped."
-                    block <p> at 46,7248 size 578x80
-                      line at y 7248: "      If ensure_ascii is true (the default), the output is guaranteed to have"
-                      line at y 7264: "      all incoming non-ASCII and non-printable characters escaped. If"
-                      line at y 7280: "      ensure_ascii is false, all characters will be output as-is, except for"
-                      line at y 7296: "      the characters that must be escaped: quotation mark, reverse solidus,"
-                      line at y 7312: "      and the control characters U+0000 through U+001F."
-                    block <p> at 46,7344 size 578x64
-                      line at y 7344: "      If check_circular is true (the default), then lists, dicts, and custom"
-                      line at y 7360: "      encoded objects will be checked for circular references during encoding"
-                      line at y 7376: "      to prevent an infinite recursion (which would cause a"
-                      line at y 7392: "      [101]RecursionError). Otherwise, no such check takes place."
+                              line at y 5568: "                                               float"
+                        block <tr> at 231,5600 size 208x16
+                          block <td> at 239,5600 size 120x16
+                            block <p> at 247,5600 size 104x16
+                              line at y 5600: "                               true"
+                          block <td> at 367,5600 size 64x16
+                            block <p> at 375,5600 size 48x16
+                              line at y 5600: "                                               True"
+                        block <tr> at 231,5632 size 208x16
+                          block <td> at 239,5632 size 120x16
+                            block <p> at 247,5632 size 104x16
+                              line at y 5632: "                               false"
+                          block <td> at 367,5632 size 64x16
+                            block <p> at 375,5632 size 48x16
+                              line at y 5632: "                                               False"
+                        block <tr> at 231,5664 size 208x16
+                          block <td> at 239,5664 size 120x16
+                            block <p> at 247,5664 size 104x16
+                              line at y 5664: "                               null"
+                          block <td> at 367,5664 size 64x16
+                            block <p> at 375,5664 size 48x16
+                              line at y 5664: "                                               None"
+                    block <p> at 46,5712 size 578x32
+                      line at y 5712: "      It also understands NaN, Infinity, and -Infinity as their corresponding"
+                      line at y 5728: "      float values, which is outside the JSON spec."
+                    block <p> at 46,5760 size 578x64
+                      line at y 5760: "      object_hook is an optional function that will be called with the result"
+                      line at y 5776: "      of every JSON object decoded and its return value will be used in place"
+                      line at y 5792: "      of the given [82]dict. This can be used to provide custom"
+                      line at y 5808: "      deserializations (e.g. to support [83]JSON-RPC class hinting)."
+                    block <p> at 46,5840 size 578x80
+                      line at y 5840: "      object_pairs_hook is an optional function that will be called with the"
+                      line at y 5856: "      result of every JSON object decoded with an ordered list of pairs. The"
+                      line at y 5872: "      return value of object_pairs_hook will be used instead of the [84]dict."
+                      line at y 5888: "      This feature can be used to implement custom decoders. If object_hook is"
+                      line at y 5904: "      also defined, the object_pairs_hook takes priority."
+                    block <div> at 46,5936 size 578x16
+                      block <p> at 62,5936 size 546x16
+                        line at y 5936: "        Changed in version 3.1: Added support for object_pairs_hook."
+                    block <p> at 46,5968 size 578x64
+                      line at y 5968: "      array_hook is an optional function that will be called with the result"
+                      line at y 5984: "      of every JSON array decoded as a list. The return value of array_hook"
+                      line at y 6000: "      will be used instead of the [85]list. This feature can be used to"
+                      line at y 6016: "      implement custom decoders."
+                    block <div> at 46,6048 size 578x16
+                      block <p> at 62,6048 size 546x16
+                        line at y 6048: "        Changed in version 3.15: Added support for array_hook."
+                    block <p> at 46,6080 size 578x64
+                      line at y 6080: "      parse_float is an optional function that will be called with the string"
+                      line at y 6096: "      of every JSON float to be decoded. By default, this is equivalent to"
+                      line at y 6112: "      float(num_str). This can be used to use another datatype or parser for"
+                      line at y 6128: "      JSON floats (e.g. [86]decimal.Decimal)."
+                    block <p> at 46,6160 size 578x64
+                      line at y 6160: "      parse_int is an optional function that will be called with the string of"
+                      line at y 6176: "      every JSON int to be decoded. By default, this is equivalent to"
+                      line at y 6192: "      int(num_str). This can be used to use another datatype or parser for"
+                      line at y 6208: "      JSON integers (e.g. [87]float)."
+                    block <p> at 46,6240 size 578x48
+                      line at y 6240: "      parse_constant is an optional function that will be called with one of"
+                      line at y 6256: "      the following strings: '-Infinity', 'Infinity', 'NaN'. This can be used"
+                      line at y 6272: "      to raise an exception if invalid JSON numbers are encountered."
+                    block <p> at 46,6304 size 578x64
+                      line at y 6304: "      If strict is false (True is the default), then control characters will"
+                      line at y 6320: "      be allowed inside strings. Control characters in this context are those"
+                      line at y 6336: "      with character codes in the 0–31 range, including '\\t' (tab), '\\n', '\\r'"
+                      line at y 6352: "      and '\\0'."
+                    block <p> at 46,6384 size 578x32
+                      line at y 6384: "      If the data being deserialized is not a valid JSON document, a"
+                      line at y 6400: "      [88]JSONDecodeError will be raised."
+                    block <div> at 46,6432 size 578x16
+                      block <p> at 62,6432 size 546x16
+                        line at y 6432: "        Changed in version 3.6: All parameters are now [89]keyword-only."
+                    block <dl> at 46,6464 size 578x96
+                      block <dt#json.JSONDecoder.decode> at 46,6464 size 578x16
+                        line at y 6464: "      decode(s)"
+                      block <dd> at 76,6480 size 548x80
+                        block <p> at 76,6480 size 548x32
+                          line at y 6480: "          Return the Python representation of s (a [90]str instance containing"
+                          line at y 6496: "          a JSON document)."
+                        block <p> at 76,6528 size 548x32
+                          line at y 6528: "          [91]JSONDecodeError will be raised if the given JSON document is not"
+                          line at y 6544: "          valid."
+                    block <dl> at 46,6576 size 578x112
+                      block <dt#json.JSONDecoder.raw_decode> at 46,6576 size 578x16
+                        line at y 6576: "      raw_decode(s)"
+                      block <dd> at 76,6592 size 548x96
+                        block <p> at 76,6592 size 548x48
+                          line at y 6592: "          Decode a JSON document from s (a [92]str beginning with a JSON"
+                          line at y 6608: "          document) and return a 2-tuple of the Python representation and the"
+                          line at y 6624: "          index in s where the document ended."
+                        block <p> at 76,6656 size 548x32
+                          line at y 6656: "          This can be used to decode a JSON document from a string that may"
+                          line at y 6672: "          have extraneous data at the end."
+                block <dl> at 16,6704 size 608x1888
+                  block <dt#json.JSONEncoder> at 16,6704 size 608x48
+                    line at y 6704: "  class json.JSONEncoder(*, skipkeys=False, ensure_ascii=True,"
+                    line at y 6720: "  check_circular=True, allow_nan=True, sort_keys=False, indent=None,"
+                    line at y 6736: "  separators=None, default=None)"
+                  block <dd> at 46,6752 size 578x1840
+                    block <p> at 46,6752 size 578x16
+                      line at y 6752: "      Extensible JSON encoder for Python data structures."
+                    block <p> at 46,6784 size 578x16
+                      line at y 6784: "      Supports the following objects and types by default:"
+                    block <table#py-to-json-table> at 131,6816 size 408x272
+                      block <thead> at 131,6832 size 408x16
+                        block <tr> at 131,6832 size 408x16
+                          block <th> at 139,6832 size 320x16
+                            block <p> at 147,6832 size 304x16
+                              line at y 6832: "                  Python"
+                          block <th> at 467,6832 size 64x16
+                            block <p> at 475,6832 size 48x16
+                              line at y 6832: "                                                           JSON"
+                      block <tbody> at 131,6864 size 408x208
+                        block <tr> at 131,6864 size 408x16
+                          block <td> at 139,6864 size 320x16
+                            block <p> at 147,6864 size 304x16
+                              line at y 6864: "                  dict, frozendict"
+                          block <td> at 467,6864 size 64x16
+                            block <p> at 475,6864 size 48x16
+                              line at y 6864: "                                                           object"
+                        block <tr> at 131,6896 size 408x16
+                          block <td> at 139,6896 size 320x16
+                            block <p> at 147,6896 size 304x16
+                              line at y 6896: "                  list, tuple"
+                          block <td> at 467,6896 size 64x16
+                            block <p> at 475,6896 size 48x16
+                              line at y 6896: "                                                           array"
+                        block <tr> at 131,6928 size 408x16
+                          block <td> at 139,6928 size 320x16
+                            block <p> at 147,6928 size 304x16
+                              line at y 6928: "                  str"
+                          block <td> at 467,6928 size 64x16
+                            block <p> at 475,6928 size 48x16
+                              line at y 6928: "                                                           string"
+                        block <tr> at 131,6960 size 408x16
+                          block <td> at 139,6960 size 320x16
+                            block <p> at 147,6960 size 304x16
+                              line at y 6960: "                  int, float, int- & float-derived Enums"
+                          block <td> at 467,6960 size 64x16
+                            block <p> at 475,6960 size 48x16
+                              line at y 6960: "                                                           number"
+                        block <tr> at 131,6992 size 408x16
+                          block <td> at 139,6992 size 320x16
+                            block <p> at 147,6992 size 304x16
+                              line at y 6992: "                  True"
+                          block <td> at 467,6992 size 64x16
+                            block <p> at 475,6992 size 48x16
+                              line at y 6992: "                                                           true"
+                        block <tr> at 131,7024 size 408x16
+                          block <td> at 139,7024 size 320x16
+                            block <p> at 147,7024 size 304x16
+                              line at y 7024: "                  False"
+                          block <td> at 467,7024 size 64x16
+                            block <p> at 475,7024 size 48x16
+                              line at y 7024: "                                                           false"
+                        block <tr> at 131,7056 size 408x16
+                          block <td> at 139,7056 size 320x16
+                            block <p> at 147,7056 size 304x16
+                              line at y 7056: "                  None"
+                          block <td> at 467,7056 size 64x16
+                            block <p> at 475,7056 size 48x16
+                              line at y 7056: "                                                           null"
+                    block <div> at 46,7104 size 578x32
+                      block <p> at 62,7104 size 546x32
+                        line at y 7104: "        Changed in version 3.4: Added support for int- and float-derived"
+                        line at y 7120: "        Enum classes."
+                    block <div> at 46,7152 size 578x16
+                      block <p> at 62,7152 size 546x16
+                        line at y 7152: "        Changed in version 3.15: Added support for [93]frozendict."
+                    block <p> at 46,7184 size 578x64
+                      line at y 7184: "      To extend this to recognize other objects, subclass and implement a"
+                      line at y 7200: "      [94]default() method with another method that returns a serializable"
+                      line at y 7216: "      object for o if possible, otherwise it should call the superclass"
+                      line at y 7232: "      implementation (to raise [95]TypeError)."
+                    block <p> at 46,7264 size 578x48
+                      line at y 7264: "      If skipkeys is false (the default), a [96]TypeError will be raised when"
+                      line at y 7280: "      trying to encode keys that are not [97]str, [98]int, [99]float,"
+                      line at y 7296: "      [100]bool or None. If skipkeys is true, such items are simply skipped."
+                    block <p> at 46,7328 size 578x80
+                      line at y 7328: "      If ensure_ascii is true (the default), the output is guaranteed to have"
+                      line at y 7344: "      all incoming non-ASCII and non-printable characters escaped. If"
+                      line at y 7360: "      ensure_ascii is false, all characters will be output as-is, except for"
+                      line at y 7376: "      the characters that must be escaped: quotation mark, reverse solidus,"
+                      line at y 7392: "      and the control characters U+0000 through U+001F."
                     block <p> at 46,7424 size 578x64
-                      line at y 7424: "      If allow_nan is true (the default), then NaN, Infinity, and -Infinity"
-                      line at y 7440: "      will be encoded as such. This behavior is not JSON specification"
-                      line at y 7456: "      compliant, but is consistent with most JavaScript based encoders and"
-                      line at y 7472: "      decoders. Otherwise, it will be a [102]ValueError to encode such floats."
-                    block <p> at 46,7504 size 578x48
-                      line at y 7504: "      If sort_keys is true (default: False), then the output of dictionaries"
-                      line at y 7520: "      will be sorted by key; this is useful for regression tests to ensure"
-                      line at y 7536: "      that JSON serializations can be compared on a day-to-day basis."
-                    block <p> at 46,7568 size 578x96
-                      line at y 7568: "      If indent is a non-negative integer or string, then JSON array elements"
-                      line at y 7584: "      and object members will be pretty-printed with that indent level. An"
-                      line at y 7600: "      indent level of 0, negative, or \"\" will only insert newlines. None (the"
-                      line at y 7616: "      default) selects the most compact representation. Using a positive"
-                      line at y 7632: "      integer indent indents that many spaces per level. If indent is a string"
-                      line at y 7648: "      (such as \"\\t\"), that string is used to indent each level."
-                    block <div> at 46,7680 size 578x32
-                      block <p> at 62,7680 size 546x32
-                        line at y 7680: "        Changed in version 3.2: Allow strings for indent in addition to"
-                        line at y 7696: "        integers."
-                    block <p> at 46,7728 size 578x64
-                      line at y 7728: "      If specified, separators should be an (item_separator, key_separator)"
-                      line at y 7744: "      tuple. The default is (', ', ': ') if indent is None and (',', ': ')"
-                      line at y 7760: "      otherwise. To get the most compact JSON representation, you should"
-                      line at y 7776: "      specify (',', ':') to eliminate whitespace."
-                    block <div> at 46,7808 size 578x32
-                      block <p> at 62,7808 size 546x32
-                        line at y 7808: "        Changed in version 3.4: Use (',', ': ') as default if indent is not"
-                        line at y 7824: "        None."
-                    block <p> at 46,7856 size 578x64
-                      line at y 7856: "      If specified, default should be a function that gets called for objects"
-                      line at y 7872: "      that can’t otherwise be serialized. It should return a JSON encodable"
-                      line at y 7888: "      version of the object or raise a [103]TypeError. If not specified,"
-                      line at y 7904: "      TypeError is raised."
-                    block <div> at 46,7936 size 578x16
-                      block <p> at 62,7936 size 546x16
-                        line at y 7936: "        Changed in version 3.6: All parameters are now [104]keyword-only."
-                    block <dl> at 46,7968 size 578x285
-                      block <dt#json.JSONEncoder.default> at 46,7968 size 578x16
-                        line at y 7968: "      default(o)"
-                      block <dd> at 76,7987 size 548x266
-                        block <p> at 76,7987 size 548x48
-                          line at y 7987: "          Implement this method in a subclass such that it returns a"
-                          line at y 8003: "          serializable object for o, or calls the base implementation (to"
-                          line at y 8019: "          raise a [105]TypeError)."
-                        block <p> at 76,8051 size 548x32
-                          line at y 8051: "          For example, to support arbitrary iterators, you could implement"
-                          line at y 8067: "          default() like this:"
-                        block <div> at 76,8099 size 548x154
-                          block <div> at 76,8099 size 548x154
-                            block <pre> at 76,8099 size 548x154
-                              line at y 8104: "          def default(self, o):"
-                              line at y 8120: "             try:"
-                              line at y 8136: "                 iterable = iter(o)"
-                              line at y 8152: "             except TypeError:"
-                              line at y 8168: "                 pass"
-                              line at y 8184: "             else:"
-                              line at y 8200: "                 return list(iterable)"
-                              line at y 8216: "             # Let the base class default method raise the TypeError"
-                              line at y 8232: "             return super().default(o)"
-                    block <dl> at 46,8268 size 578x109
-                      block <dt#json.JSONEncoder.encode> at 46,8268 size 578x16
-                        line at y 8268: "      encode(o)"
-                      block <dd> at 76,8287 size 548x90
-                        block <p> at 76,8287 size 548x32
-                          line at y 8287: "          Return a JSON string representation of a Python data structure, o."
-                          line at y 8303: "          For example:"
-                        block <div> at 76,8335 size 548x42
-                          block <div> at 76,8335 size 548x42
-                            block <pre> at 76,8335 size 548x42
-                              line at y 8340: "          >>> json.JSONEncoder().encode({\"foo\": [\"bar\", \"baz\"]})"
-                              line at y 8356: "          '{\"foo\": [\"bar\", \"baz\"]}'"
-                    block <dl> at 46,8392 size 578x109
-                      block <dt#json.JSONEncoder.iterencode> at 46,8392 size 578x16
-                        line at y 8392: "      iterencode(o)"
-                      block <dd> at 76,8411 size 548x90
-                        block <p> at 76,8411 size 548x32
-                          line at y 8411: "          Encode the given object, o, and yield each string representation as"
-                          line at y 8427: "          available. For example:"
-                        block <div> at 76,8459 size 548x42
-                          block <div> at 76,8459 size 548x42
-                            block <pre> at 76,8459 size 548x42
-                              line at y 8464: "          for chunk in json.JSONEncoder().iterencode(bigobject):"
-                              line at y 8480: "              mysocket.write(chunk)"
-              block <section#exceptions> at 16,8516 size 608x359.60
-                block <h2> at 16,8516 size 608x25.60
-                  line at y 8520.80: "  Exceptions"
-                block <dl> at 16,8557.60 size 608x318
-                  block <dt#json.JSONDecodeError> at 16,8557.60 size 608x16
-                    line at y 8557.60: "  exception json.JSONDecodeError(msg, doc, pos)"
-                  block <dd> at 46,8576.60 size 578x299
-                    block <p> at 46,8576.60 size 578x16
-                      line at y 8576.60: "      Subclass of [106]ValueError with the following additional attributes:"
-                    block <dl> at 46,8608.60 size 578x35
-                      block <dt#json.JSONDecodeError.msg> at 46,8608.60 size 578x16
-                        line at y 8608.60: "      msg"
-                      block <dd> at 76,8627.60 size 548x16
-                        block <p> at 76,8627.60 size 548x16
-                          line at y 8627.60: "          The unformatted error message."
-                    block <dl> at 46,8658.60 size 578x35
-                      block <dt#json.JSONDecodeError.doc> at 46,8658.60 size 578x16
-                        line at y 8658.60: "      doc"
-                      block <dd> at 76,8677.60 size 548x16
-                        block <p> at 76,8677.60 size 548x16
-                          line at y 8677.60: "          The JSON document being parsed."
-                    block <dl> at 46,8708.60 size 578x35
-                      block <dt#json.JSONDecodeError.pos> at 46,8708.60 size 578x16
-                        line at y 8708.60: "      pos"
-                      block <dd> at 76,8727.60 size 548x16
-                        block <p> at 76,8727.60 size 548x16
-                          line at y 8727.60: "          The start index of doc where parsing failed."
-                    block <dl> at 46,8758.60 size 578x35
-                      block <dt#json.JSONDecodeError.lineno> at 46,8758.60 size 578x16
-                        line at y 8758.60: "      lineno"
-                      block <dd> at 76,8777.60 size 548x16
-                        block <p> at 76,8777.60 size 548x16
-                          line at y 8777.60: "          The line corresponding to pos."
-                    block <dl> at 46,8808.60 size 578x35
-                      block <dt#json.JSONDecodeError.colno> at 46,8808.60 size 578x16
-                        line at y 8808.60: "      colno"
-                      block <dd> at 76,8827.60 size 548x16
-                        block <p> at 76,8827.60 size 548x16
-                          line at y 8827.60: "          The column corresponding to pos."
-                    block <div> at 46,8859.60 size 578x16
-                      block <p> at 62,8859.60 size 546x16
-                        line at y 8859.60: "        Added in version 3.5."
-              block <section#standard-compliance-and-interoperability> at 16,8891.60 size 608x1821.60
-                block <h2> at 16,8891.60 size 608x25.60
-                  line at y 8896.40: "  Standard Compliance and Interoperability"
-                block <p> at 16,8933.20 size 608x64
-                  line at y 8933.20: "  The JSON format is specified by [107]RFC 7159 and by [108]ECMA-404. This"
-                  line at y 8949.20: "  section details this module’s level of compliance with the RFC. For"
-                  line at y 8965.20: "  simplicity, [109]JSONEncoder and [110]JSONDecoder subclasses, and parameters"
-                  line at y 8981.20: "  other than those explicitly mentioned, are not considered."
-                block <p> at 16,9013.20 size 608x32
-                  line at y 9013.20: "  This module does not comply with the RFC in a strict fashion, implementing"
-                  line at y 9029.20: "  some extensions that are valid JavaScript but not valid JSON. In particular:"
-                block <ul> at 16,9061.20 size 608x48
-                  block <li> marker "* " at 56,9061.20 size 568x16
-                    block <p> at 56,9061.20 size 568x16
-                      line at y 9061.20: "     * Infinite and NaN number values are accepted and output;"
-                  block <li> marker "* " at 56,9077.20 size 568x32
-                    block <p> at 56,9077.20 size 568x32
-                      line at y 9077.20: "     * Repeated names within an object are accepted, and only the value of the"
-                      line at y 9093.20: "       last name-value pair is used."
-                block <p> at 16,9125.20 size 608x48
-                  line at y 9125.20: "  Since the RFC permits RFC-compliant parsers to accept input texts that are"
-                  line at y 9141.20: "  not RFC-compliant, this module’s deserializer is technically RFC-compliant"
-                  line at y 9157.20: "  under default settings."
-                block <section#character-encodings> at 16,9189.20 size 608x409.60
-                  block <h3> at 16,9189.20 size 608x25.60
-                    line at y 9194.00: "  Character Encodings"
-                  block <p> at 16,9230.80 size 608x48
-                    line at y 9230.80: "  The RFC requires that JSON be represented using either UTF-8, UTF-16, or"
-                    line at y 9246.80: "  UTF-32, with UTF-8 being the recommended default for maximum"
-                    line at y 9262.80: "  interoperability."
-                  block <p> at 16,9294.80 size 608x48
-                    line at y 9294.80: "  As permitted, though not required, by the RFC, this module’s serializer sets"
-                    line at y 9310.80: "  ensure_ascii=True by default, thus escaping the output so that the resulting"
-                    line at y 9326.80: "  strings only contain printable ASCII characters."
-                  block <p> at 16,9358.80 size 608x48
-                    line at y 9358.80: "  Other than the ensure_ascii parameter, this module is defined strictly in"
-                    line at y 9374.80: "  terms of conversion between Python objects and [111]Unicode strings, and"
-                    line at y 9390.80: "  thus does not otherwise directly address the issue of character encodings."
-                  block <p> at 16,9422.80 size 608x80
-                    line at y 9422.80: "  The RFC prohibits adding a byte order mark (BOM) to the start of a JSON"
-                    line at y 9438.80: "  text, and this module’s serializer does not add a BOM to its output. The RFC"
-                    line at y 9454.80: "  permits, but does not require, JSON deserializers to ignore an initial BOM"
-                    line at y 9470.80: "  in their input. This module’s deserializer raises a [112]ValueError when an"
-                    line at y 9486.80: "  initial BOM is present."
-                  block <p> at 16,9518.80 size 608x80
-                    line at y 9518.80: "  The RFC does not explicitly forbid JSON strings which contain byte sequences"
-                    line at y 9534.80: "  that don’t correspond to valid Unicode characters (e.g. unpaired UTF-16"
-                    line at y 9550.80: "  surrogates), but it does note that they may cause interoperability problems."
-                    line at y 9566.80: "  By default, this module accepts and outputs (when present in the original"
-                    line at y 9582.80: "  [113]str) code points for such sequences."
-                block <section#infinite-and-nan-number-values> at 16,9614.80 size 608x339.60
-                  block <h3> at 16,9614.80 size 608x25.60
-                    line at y 9619.60: "  Infinite and NaN Number Values"
-                  block <p> at 16,9656.40 size 608x48
-                    line at y 9656.40: "  The RFC does not permit the representation of infinite or NaN number values."
-                    line at y 9672.40: "  Despite that, by default, this module accepts and outputs Infinity,"
-                    line at y 9688.40: "  -Infinity, and NaN as if they were valid JSON number literal values:"
-                  block <div> at 16,9720.40 size 608x170
-                    block <div> at 16,9720.40 size 608x170
-                      block <pre> at 16,9720.40 size 608x170
-                        line at y 9725.40: "   >>> # Neither of these calls raises an exception, but the results are not valid JSON"
-                        line at y 9741.40: "   >>> json.dumps(float('-inf'))"
-                        line at y 9757.40: "   '-Infinity'"
-                        line at y 9773.40: "   >>> json.dumps(float('nan'))"
-                        line at y 9789.40: "   'NaN'"
-                        line at y 9805.40: "   >>> # Same when deserializing"
-                        line at y 9821.40: "   >>> json.loads('-Infinity')"
-                        line at y 9837.40: "   -inf"
-                        line at y 9853.40: "   >>> json.loads('NaN')"
-                        line at y 9869.40: "   nan"
-                  block <p> at 16,9906.40 size 608x48
-                    line at y 9906.40: "  In the serializer, the allow_nan parameter can be used to alter this"
-                    line at y 9922.40: "  behavior. In the deserializer, the parse_constant parameter can be used to"
-                    line at y 9938.40: "  alter this behavior."
-                block <section#repeated-names-within-an-object> at 16,9970.40 size 608x211.60
-                  block <h3> at 16,9970.40 size 608x25.60
-                    line at y 9975.20: "  Repeated Names Within an Object"
-                  block <p> at 16,10012.00 size 608x64
-                    line at y 10012.00: "  The RFC specifies that the names within a JSON object should be unique, but"
-                    line at y 10028.00: "  does not mandate how repeated names in JSON objects should be handled. By"
-                    line at y 10044.00: "  default, this module does not raise an exception; instead, it ignores all"
-                    line at y 10060.00: "  but the last name-value pair for a given name:"
-                  block <div> at 16,10092.00 size 608x58
-                    block <div> at 16,10092.00 size 608x58
-                      block <pre> at 16,10092.00 size 608x58
-                        line at y 10097.00: "   >>> weird_json = '{\"x\": 1, \"x\": 2, \"x\": 3}'"
-                        line at y 10113.00: "   >>> json.loads(weird_json)"
-                        line at y 10129.00: "   {'x': 3}"
-                  block <p> at 16,10166.00 size 608x16
-                    line at y 10166.00: "  The object_pairs_hook parameter can be used to alter this behavior."
-                block <section#top-level-non-object-non-array-values> at 16,10198.00 size 608x185.60
-                  block <h3> at 16,10198.00 size 608x25.60
-                    line at y 10202.80: "  Top-level Non-Object, Non-Array Values"
-                  block <p> at 16,10239.60 size 608x96
-                    line at y 10239.60: "  The old version of JSON specified by the obsolete [114]RFC 4627 required"
-                    line at y 10255.60: "  that the top-level value of a JSON text must be either a JSON object or"
-                    line at y 10271.60: "  array (Python [115]dict or [116]list), and could not be a JSON null,"
-                    line at y 10287.60: "  boolean, number, or string value. [117]RFC 7159 removed that restriction,"
-                    line at y 10303.60: "  and this module does not and has never implemented that restriction in"
-                    line at y 10319.60: "  either its serializer or its deserializer."
-                  block <p> at 16,10351.60 size 608x32
-                    line at y 10351.60: "  Regardless, for maximum interoperability, you may wish to voluntarily adhere"
-                    line at y 10367.60: "  to the restriction yourself."
-                block <section#implementation-limitations> at 16,10399.60 size 608x313.60
-                  block <h3> at 16,10399.60 size 608x25.60
-                    line at y 10404.40: "  Implementation Limitations"
-                  block <p> at 16,10441.20 size 608x16
-                    line at y 10441.20: "  Some JSON deserializer implementations may set limits on:"
-                  block <ul> at 16,10473.20 size 608x64
-                    block <li> marker "* " at 56,10473.20 size 568x16
-                      block <p> at 56,10473.20 size 568x16
-                        line at y 10473.20: "     * the size of accepted JSON texts"
-                    block <li> marker "* " at 56,10489.20 size 568x16
-                      block <p> at 56,10489.20 size 568x16
-                        line at y 10489.20: "     * the maximum level of nesting of JSON objects and arrays"
-                    block <li> marker "* " at 56,10505.20 size 568x16
-                      block <p> at 56,10505.20 size 568x16
-                        line at y 10505.20: "     * the range and precision of JSON numbers"
-                    block <li> marker "* " at 56,10521.20 size 568x16
-                      block <p> at 56,10521.20 size 568x16
-                        line at y 10521.20: "     * the content and maximum length of JSON strings"
-                  block <p> at 16,10553.20 size 608x32
-                    line at y 10553.20: "  This module does not impose any such limits beyond those of the relevant"
-                    line at y 10569.20: "  Python datatypes themselves or the Python interpreter itself."
-                  block <p> at 16,10601.20 size 608x112
-                    line at y 10601.20: "  When serializing to JSON, beware any such limitations in applications that"
-                    line at y 10617.20: "  may consume your JSON. In particular, it is common for JSON numbers to be"
-                    line at y 10633.20: "  deserialized into IEEE 754 double precision numbers and thus subject to that"
-                    line at y 10649.20: "  representation’s range and precision limitations. This is especially"
-                    line at y 10665.20: "  relevant when serializing Python [118]int values of extremely large"
-                    line at y 10681.20: "  magnitude, or when serializing instances of “exotic” numerical types such as"
-                    line at y 10697.20: "  [119]decimal.Decimal."
-              block <section#module-json.tool> at 16,10729.20 size 608x1370.20
-                anonymous block at 16,10729.20 size 608x0
-                block <h2> at 16,10729.20 size 608x25.60
-                  line at y 10734.00: "  Command-line interface"
-                block <p> at 16,10770.80 size 608x16
-                  line at y 10770.80: "  Source code: [120]Lib/json/tool.py"
-                rule at 16,10802.80 size 608x16
-                block <p> at 16,10834.80 size 608x48
-                  line at y 10834.80: "  The json module can be invoked as a script via python -m json to validate"
-                  line at y 10850.80: "  and pretty-print JSON objects. The json.tool submodule implements this"
-                  line at y 10866.80: "  interface."
-                block <p> at 16,10898.80 size 608x32
-                  line at y 10898.80: "  If the optional infile and outfile arguments are not specified,"
-                  line at y 10914.80: "  [121]sys.stdin and [122]sys.stdout will be used respectively:"
-                block <div> at 16,10946.80 size 608x106
-                  block <div> at 16,10946.80 size 608x106
-                    block <pre> at 16,10946.80 size 608x106
-                      line at y 10951.80: "   $ echo '{\"json\": \"obj\"}' | python -m json"
-                      line at y 10967.80: "   {"
-                      line at y 10983.80: "       \"json\": \"obj\""
-                      line at y 10999.80: "   }"
-                      line at y 11015.80: "   $ echo '{1.2:3.4}' | python -m json"
-                      line at y 11031.80: "   Expecting property name enclosed in double quotes: line 1 column 2 (char 1)"
-                block <div> at 16,11068.80 size 608x48
-                  block <p> at 32,11068.80 size 576x48
-                    line at y 11068.80: "    Changed in version 3.5: The output is now in the same order as the"
-                    line at y 11084.80: "    input. Use the [123]--sort-keys option to sort the output of"
-                    line at y 11100.80: "    dictionaries alphabetically by key."
-                block <div> at 16,11132.80 size 608x48
-                  block <p> at 32,11132.80 size 576x48
-                    line at y 11132.80: "    Changed in version 3.14: The json module may now be directly executed as"
-                    line at y 11148.80: "    python -m json. For backwards compatibility, invoking the CLI as python"
-                    line at y 11164.80: "    -m json.tool remains supported."
-                block <section#command-line-options> at 16,11196.80 size 608x902.60
-                  block <h3> at 16,11196.80 size 608x25.60
-                    line at y 11201.60: "  Command-line options"
-                  block <dl> at 16,11238.40 size 608x269
-                    block <dt#cmdoption-json-arg-infile> at 16,11238.40 size 608x16
-                      line at y 11238.40: "  infile"
-                    block <dd> at 46,11257.40 size 578x250
-                      block <p> at 46,11257.40 size 578x16
-                        line at y 11257.40: "      The JSON file to be validated or pretty-printed:"
-                      block <div> at 46,11289.40 size 578x186
-                        block <div> at 46,11289.40 size 578x186
-                          block <pre> at 46,11289.40 size 578x186
-                            line at y 11294.40: "      $ python -m json mp_films.json"
-                            line at y 11310.40: "      ["
-                            line at y 11326.40: "          {"
-                            line at y 11342.40: "              \"title\": \"And Now for Something Completely Different\","
-                            line at y 11358.40: "              \"year\": 1971"
-                            line at y 11374.40: "          },"
-                            line at y 11390.40: "          {"
-                            line at y 11406.40: "              \"title\": \"Monty Python and the Holy Grail\","
-                            line at y 11422.40: "              \"year\": 1975"
-                            line at y 11438.40: "          }"
-                            line at y 11454.40: "      ]"
-                      block <p> at 46,11491.40 size 578x16
-                        line at y 11491.40: "      If infile is not specified, read from [124]sys.stdin."
-                  block <dl> at 16,11523.40 size 608x51
-                    block <dt#cmdoption-json-arg-outfile> at 16,11523.40 size 608x16
-                      line at y 11523.40: "  outfile"
-                    block <dd> at 46,11542.40 size 578x32
-                      block <p> at 46,11542.40 size 578x32
-                        line at y 11542.40: "      Write the output of the infile to the given outfile. Otherwise, write it"
-                        line at y 11558.40: "      to [125]sys.stdout."
-                  block <dl> at 16,11590.40 size 608x67
-                    block <dt#cmdoption-json-sort-keys> at 16,11590.40 size 608x16
-                      line at y 11590.40: "  --sort-keys"
-                    block <dd> at 46,11609.40 size 578x48
-                      block <p> at 46,11609.40 size 578x16
-                        line at y 11609.40: "      Sort the output of dictionaries alphabetically by key."
-                      block <div> at 46,11641.40 size 578x16
-                        block <p> at 62,11641.40 size 546x16
-                          line at y 11641.40: "        Added in version 3.5."
-                  block <dl> at 16,11673.40 size 608x83
-                    block <dt#cmdoption-json-no-ensure-ascii> at 16,11673.40 size 608x16
-                      line at y 11673.40: "  --no-ensure-ascii"
-                    block <dd> at 46,11692.40 size 578x64
-                      block <p> at 46,11692.40 size 578x32
-                        line at y 11692.40: "      Disable escaping of non-ascii characters, see [126]json.dumps() for more"
-                        line at y 11708.40: "      information."
-                      block <div> at 46,11740.40 size 578x16
-                        block <p> at 62,11740.40 size 546x16
-                          line at y 11740.40: "        Added in version 3.9."
-                  block <dl> at 16,11772.40 size 608x67
-                    block <dt#cmdoption-json-json-lines> at 16,11772.40 size 608x16
-                      line at y 11772.40: "  --json-lines"
-                    block <dd> at 46,11791.40 size 578x48
-                      block <p> at 46,11791.40 size 578x16
-                        line at y 11791.40: "      Parse every input line as separate JSON object."
-                      block <div> at 46,11823.40 size 578x16
-                        block <p> at 62,11823.40 size 546x16
-                          line at y 11823.40: "        Added in version 3.8."
-                  block <dl> at 16,11855.40 size 608x67
-                    block <dt#cmdoption-json-indent> at 16,11855.40 size 608x16
-                      line at y 11855.40: "  --indent, --tab, --no-indent, --compact"
-                    block <dd> at 46,11874.40 size 578x48
-                      block <p> at 46,11874.40 size 578x16
-                        line at y 11874.40: "      Mutually exclusive options for whitespace control."
-                      block <div> at 46,11906.40 size 578x16
-                        block <p> at 62,11906.40 size 546x16
-                          line at y 11906.40: "        Added in version 3.9."
-                  block <dl> at 16,11938.40 size 608x35
-                    block <dt#cmdoption-json-h> at 16,11938.40 size 608x16
-                      line at y 11938.40: "  -h, --help"
-                    block <dd> at 46,11957.40 size 578x16
-                      block <p> at 46,11957.40 size 578x16
-                        line at y 11957.40: "      Show the help message."
-                  block <p> at 16,12003.40 size 608x16
-                    line at y 12003.40: "  Footnotes"
-                  block <aside> at 16,12035.40 size 608x64
-                    block <aside#rfc-errata> at 16,12035.40 size 608x64
-                      anonymous block at 16,12035.40 size 608x0
-                        float <span> at 16,12035.40 size 72x16
-                          line at y 12035.40: "  [[127]1]"
-                      block <p> at 48,12051.40 size 576x48
-                        line at y 12051.40: "      As noted in [128]the errata for RFC 7159, JSON permits literal U+2028"
-                        line at y 12067.40: "      (LINE SEPARATOR) and U+2029 (PARAGRAPH SEPARATOR) characters in strings,"
-                        line at y 12083.40: "      whereas JavaScript (as of ECMAScript Edition 5.1) does not."
-            block <div> at 16,12099.40 size 608x0
-      block <div> at 16,107.20 size 0x11987.40
-    block <div> at 16,12102.60 size 608x48
-      block <ul> at 16,12110.60 size 608x32
-        line at y 12110.60: "  [129]3.15.3 documentation » [130]The Python standard library » [131]Internet"
-        line at y 12126.60: "  Data Handling » [132]json — JSON encoder and decoder"
-    block <div> at 16,12169.80 size 608x210
-      line at y 12178.80: "                             © [133]Copyright 2001 Python Software Foundation."
-      line at y 12194.80: "    This page is licensed under the Python Software Foundation License Version"
-      line at y 12210.80: "                                                                            2."
-      line at y 12226.80: "       Examples, recipes, and other code in the documentation are additionally"
-      line at y 12242.80: "                                   licensed under the Zero Clause BSD License."
-      line at y 12258.80: "                            See [134]History and License for more information."
-      line at y 12274.80: ""
-      line at y 12290.80: "       The Python Software Foundation is a non-profit corporation. [135]Please"
-      line at y 12306.80: "                                                                       donate."
-      line at y 12322.80: ""
-      line at y 12338.80: "                   Last updated on Dec 14, 2026 (17:31 UTC). [136]Found a bug?"
-      line at y 12354.80: "                                              Created using [137]Sphinx 9.1.1."
+                      line at y 7424: "      If check_circular is true (the default), then lists, dicts, and custom"
+                      line at y 7440: "      encoded objects will be checked for circular references during encoding"
+                      line at y 7456: "      to prevent an infinite recursion (which would cause a"
+                      line at y 7472: "      [101]RecursionError). Otherwise, no such check takes place."
+                    block <p> at 46,7504 size 578x64
+                      line at y 7504: "      If allow_nan is true (the default), then NaN, Infinity, and -Infinity"
+                      line at y 7520: "      will be encoded as such. This behavior is not JSON specification"
+                      line at y 7536: "      compliant, but is consistent with most JavaScript based encoders and"
+                      line at y 7552: "      decoders. Otherwise, it will be a [102]ValueError to encode such floats."
+                    block <p> at 46,7584 size 578x48
+                      line at y 7584: "      If sort_keys is true (default: False), then the output of dictionaries"
+                      line at y 7600: "      will be sorted by key; this is useful for regression tests to ensure"
+                      line at y 7616: "      that JSON serializations can be compared on a day-to-day basis."
+                    block <p> at 46,7648 size 578x96
+                      line at y 7648: "      If indent is a non-negative integer or string, then JSON array elements"
+                      line at y 7664: "      and object members will be pretty-printed with that indent level. An"
+                      line at y 7680: "      indent level of 0, negative, or \"\" will only insert newlines. None (the"
+                      line at y 7696: "      default) selects the most compact representation. Using a positive"
+                      line at y 7712: "      integer indent indents that many spaces per level. If indent is a string"
+                      line at y 7728: "      (such as \"\\t\"), that string is used to indent each level."
+                    block <div> at 46,7760 size 578x32
+                      block <p> at 62,7760 size 546x32
+                        line at y 7760: "        Changed in version 3.2: Allow strings for indent in addition to"
+                        line at y 7776: "        integers."
+                    block <p> at 46,7808 size 578x64
+                      line at y 7808: "      If specified, separators should be an (item_separator, key_separator)"
+                      line at y 7824: "      tuple. The default is (', ', ': ') if indent is None and (',', ': ')"
+                      line at y 7840: "      otherwise. To get the most compact JSON representation, you should"
+                      line at y 7856: "      specify (',', ':') to eliminate whitespace."
+                    block <div> at 46,7888 size 578x32
+                      block <p> at 62,7888 size 546x32
+                        line at y 7888: "        Changed in version 3.4: Use (',', ': ') as default if indent is not"
+                        line at y 7904: "        None."
+                    block <p> at 46,7936 size 578x64
+                      line at y 7936: "      If specified, default should be a function that gets called for objects"
+                      line at y 7952: "      that can’t otherwise be serialized. It should return a JSON encodable"
+                      line at y 7968: "      version of the object or raise a [103]TypeError. If not specified,"
+                      line at y 7984: "      TypeError is raised."
+                    block <div> at 46,8016 size 578x16
+                      block <p> at 62,8016 size 546x16
+                        line at y 8016: "        Changed in version 3.6: All parameters are now [104]keyword-only."
+                    block <dl> at 46,8048 size 578x288
+                      block <dt#json.JSONEncoder.default> at 46,8048 size 578x16
+                        line at y 8048: "      default(o)"
+                      block <dd> at 76,8064 size 548x272
+                        block <p> at 76,8064 size 548x48
+                          line at y 8064: "          Implement this method in a subclass such that it returns a"
+                          line at y 8080: "          serializable object for o, or calls the base implementation (to"
+                          line at y 8096: "          raise a [105]TypeError)."
+                        block <p> at 76,8128 size 548x32
+                          line at y 8128: "          For example, to support arbitrary iterators, you could implement"
+                          line at y 8144: "          default() like this:"
+                        block <div> at 76,8176 size 548x160
+                          block <div> at 76,8176 size 548x160
+                            block <pre> at 76,8176 size 548x160
+                              line at y 8176: "          def default(self, o):"
+                              line at y 8192: "             try:"
+                              line at y 8208: "                 iterable = iter(o)"
+                              line at y 8224: "             except TypeError:"
+                              line at y 8240: "                 pass"
+                              line at y 8256: "             else:"
+                              line at y 8272: "                 return list(iterable)"
+                              line at y 8288: "             # Let the base class default method raise the TypeError"
+                              line at y 8304: "             return super().default(o)"
+                    block <dl> at 46,8352 size 578x112
+                      block <dt#json.JSONEncoder.encode> at 46,8352 size 578x16
+                        line at y 8352: "      encode(o)"
+                      block <dd> at 76,8368 size 548x96
+                        block <p> at 76,8368 size 548x32
+                          line at y 8368: "          Return a JSON string representation of a Python data structure, o."
+                          line at y 8384: "          For example:"
+                        block <div> at 76,8416 size 548x48
+                          block <div> at 76,8416 size 548x48
+                            block <pre> at 76,8416 size 548x48
+                              line at y 8416: "          >>> json.JSONEncoder().encode({\"foo\": [\"bar\", \"baz\"]})"
+                              line at y 8432: "          '{\"foo\": [\"bar\", \"baz\"]}'"
+                    block <dl> at 46,8480 size 578x112
+                      block <dt#json.JSONEncoder.iterencode> at 46,8480 size 578x16
+                        line at y 8480: "      iterencode(o)"
+                      block <dd> at 76,8496 size 548x96
+                        block <p> at 76,8496 size 548x32
+                          line at y 8496: "          Encode the given object, o, and yield each string representation as"
+                          line at y 8512: "          available. For example:"
+                        block <div> at 76,8544 size 548x48
+                          block <div> at 76,8544 size 548x48
+                            block <pre> at 76,8544 size 548x48
+                              line at y 8544: "          for chunk in json.JSONEncoder().iterencode(bigobject):"
+                              line at y 8560: "              mysocket.write(chunk)"
+              block <section#exceptions> at 16,8608 size 608x352
+                block <h2> at 16,8608 size 608x32
+                  line at y 8608: "  Exceptions"
+                block <dl> at 16,8656 size 608x304
+                  block <dt#json.JSONDecodeError> at 16,8656 size 608x16
+                    line at y 8656: "  exception json.JSONDecodeError(msg, doc, pos)"
+                  block <dd> at 46,8672 size 578x288
+                    block <p> at 46,8672 size 578x16
+                      line at y 8672: "      Subclass of [106]ValueError with the following additional attributes:"
+                    block <dl> at 46,8704 size 578x32
+                      block <dt#json.JSONDecodeError.msg> at 46,8704 size 578x16
+                        line at y 8704: "      msg"
+                      block <dd> at 76,8720 size 548x16
+                        block <p> at 76,8720 size 548x16
+                          line at y 8720: "          The unformatted error message."
+                    block <dl> at 46,8752 size 578x32
+                      block <dt#json.JSONDecodeError.doc> at 46,8752 size 578x16
+                        line at y 8752: "      doc"
+                      block <dd> at 76,8768 size 548x16
+                        block <p> at 76,8768 size 548x16
+                          line at y 8768: "          The JSON document being parsed."
+                    block <dl> at 46,8800 size 578x32
+                      block <dt#json.JSONDecodeError.pos> at 46,8800 size 578x16
+                        line at y 8800: "      pos"
+                      block <dd> at 76,8816 size 548x16
+                        block <p> at 76,8816 size 548x16
+                          line at y 8816: "          The start index of doc where parsing failed."
+                    block <dl> at 46,8848 size 578x32
+                      block <dt#json.JSONDecodeError.lineno> at 46,8848 size 578x16
+                        line at y 8848: "      lineno"
+                      block <dd> at 76,8864 size 548x16
+                        block <p> at 76,8864 size 548x16
+                          line at y 8864: "          The line corresponding to pos."
+                    block <dl> at 46,8896 size 578x32
+                      block <dt#json.JSONDecodeError.colno> at 46,8896 size 578x16
+                        line at y 8896: "      colno"
+                      block <dd> at 76,8912 size 548x16
+                        block <p> at 76,8912 size 548x16
+                          line at y 8912: "          The column corresponding to pos."
+                    block <div> at 46,8944 size 578x16
+                      block <p> at 62,8944 size 546x16
+                        line at y 8944: "        Added in version 3.5."
+              block <section#standard-compliance-and-interoperability> at 16,8976 size 608x1872
+                block <h2> at 16,8976 size 608x32
+                  line at y 8976: "  Standard Compliance and Interoperability"
+                block <p> at 16,9024 size 608x64
+                  line at y 9024: "  The JSON format is specified by [107]RFC 7159 and by [108]ECMA-404. This"
+                  line at y 9040: "  section details this module’s level of compliance with the RFC. For"
+                  line at y 9056: "  simplicity, [109]JSONEncoder and [110]JSONDecoder subclasses, and parameters"
+                  line at y 9072: "  other than those explicitly mentioned, are not considered."
+                block <p> at 16,9104 size 608x32
+                  line at y 9104: "  This module does not comply with the RFC in a strict fashion, implementing"
+                  line at y 9120: "  some extensions that are valid JavaScript but not valid JSON. In particular:"
+                block <ul> at 16,9152 size 608x48
+                  block <li> marker "* " at 56,9152 size 568x16
+                    block <p> at 56,9152 size 568x16
+                      line at y 9152: "     * Infinite and NaN number values are accepted and output;"
+                  block <li> marker "* " at 56,9168 size 568x32
+                    block <p> at 56,9168 size 568x32
+                      line at y 9168: "     * Repeated names within an object are accepted, and only the value of the"
+                      line at y 9184: "       last name-value pair is used."
+                block <p> at 16,9216 size 608x48
+                  line at y 9216: "  Since the RFC permits RFC-compliant parsers to accept input texts that are"
+                  line at y 9232: "  not RFC-compliant, this module’s deserializer is technically RFC-compliant"
+                  line at y 9248: "  under default settings."
+                block <section#character-encodings> at 16,9280 size 608x416
+                  block <h3> at 16,9280 size 608x32
+                    line at y 9280: "  Character Encodings"
+                  block <p> at 16,9328 size 608x48
+                    line at y 9328: "  The RFC requires that JSON be represented using either UTF-8, UTF-16, or"
+                    line at y 9344: "  UTF-32, with UTF-8 being the recommended default for maximum"
+                    line at y 9360: "  interoperability."
+                  block <p> at 16,9392 size 608x48
+                    line at y 9392: "  As permitted, though not required, by the RFC, this module’s serializer sets"
+                    line at y 9408: "  ensure_ascii=True by default, thus escaping the output so that the resulting"
+                    line at y 9424: "  strings only contain printable ASCII characters."
+                  block <p> at 16,9456 size 608x48
+                    line at y 9456: "  Other than the ensure_ascii parameter, this module is defined strictly in"
+                    line at y 9472: "  terms of conversion between Python objects and [111]Unicode strings, and"
+                    line at y 9488: "  thus does not otherwise directly address the issue of character encodings."
+                  block <p> at 16,9520 size 608x80
+                    line at y 9520: "  The RFC prohibits adding a byte order mark (BOM) to the start of a JSON"
+                    line at y 9536: "  text, and this module’s serializer does not add a BOM to its output. The RFC"
+                    line at y 9552: "  permits, but does not require, JSON deserializers to ignore an initial BOM"
+                    line at y 9568: "  in their input. This module’s deserializer raises a [112]ValueError when an"
+                    line at y 9584: "  initial BOM is present."
+                  block <p> at 16,9616 size 608x80
+                    line at y 9616: "  The RFC does not explicitly forbid JSON strings which contain byte sequences"
+                    line at y 9632: "  that don’t correspond to valid Unicode characters (e.g. unpaired UTF-16"
+                    line at y 9648: "  surrogates), but it does note that they may cause interoperability problems."
+                    line at y 9664: "  By default, this module accepts and outputs (when present in the original"
+                    line at y 9680: "  [113]str) code points for such sequences."
+                block <section#infinite-and-nan-number-values> at 16,9712 size 608x352
+                  block <h3> at 16,9712 size 608x32
+                    line at y 9712: "  Infinite and NaN Number Values"
+                  block <p> at 16,9760 size 608x48
+                    line at y 9760: "  The RFC does not permit the representation of infinite or NaN number values."
+                    line at y 9776: "  Despite that, by default, this module accepts and outputs Infinity,"
+                    line at y 9792: "  -Infinity, and NaN as if they were valid JSON number literal values:"
+                  block <div> at 16,9824 size 608x176
+                    block <div> at 16,9824 size 608x176
+                      block <pre> at 16,9824 size 608x176
+                        line at y 9824: "   >>> # Neither of these calls raises an exception, but the results are not valid JSON"
+                        line at y 9840: "   >>> json.dumps(float('-inf'))"
+                        line at y 9856: "   '-Infinity'"
+                        line at y 9872: "   >>> json.dumps(float('nan'))"
+                        line at y 9888: "   'NaN'"
+                        line at y 9904: "   >>> # Same when deserializing"
+                        line at y 9920: "   >>> json.loads('-Infinity')"
+                        line at y 9936: "   -inf"
+                        line at y 9952: "   >>> json.loads('NaN')"
+                        line at y 9968: "   nan"
+                  block <p> at 16,10016 size 608x48
+                    line at y 10016: "  In the serializer, the allow_nan parameter can be used to alter this"
+                    line at y 10032: "  behavior. In the deserializer, the parse_constant parameter can be used to"
+                    line at y 10048: "  alter this behavior."
+                block <section#repeated-names-within-an-object> at 16,10080 size 608x224
+                  block <h3> at 16,10080 size 608x32
+                    line at y 10080: "  Repeated Names Within an Object"
+                  block <p> at 16,10128 size 608x64
+                    line at y 10128: "  The RFC specifies that the names within a JSON object should be unique, but"
+                    line at y 10144: "  does not mandate how repeated names in JSON objects should be handled. By"
+                    line at y 10160: "  default, this module does not raise an exception; instead, it ignores all"
+                    line at y 10176: "  but the last name-value pair for a given name:"
+                  block <div> at 16,10208 size 608x64
+                    block <div> at 16,10208 size 608x64
+                      block <pre> at 16,10208 size 608x64
+                        line at y 10208: "   >>> weird_json = '{\"x\": 1, \"x\": 2, \"x\": 3}'"
+                        line at y 10224: "   >>> json.loads(weird_json)"
+                        line at y 10240: "   {'x': 3}"
+                  block <p> at 16,10288 size 608x16
+                    line at y 10288: "  The object_pairs_hook parameter can be used to alter this behavior."
+                block <section#top-level-non-object-non-array-values> at 16,10320 size 608x192
+                  block <h3> at 16,10320 size 608x32
+                    line at y 10320: "  Top-level Non-Object, Non-Array Values"
+                  block <p> at 16,10368 size 608x96
+                    line at y 10368: "  The old version of JSON specified by the obsolete [114]RFC 4627 required"
+                    line at y 10384: "  that the top-level value of a JSON text must be either a JSON object or"
+                    line at y 10400: "  array (Python [115]dict or [116]list), and could not be a JSON null,"
+                    line at y 10416: "  boolean, number, or string value. [117]RFC 7159 removed that restriction,"
+                    line at y 10432: "  and this module does not and has never implemented that restriction in"
+                    line at y 10448: "  either its serializer or its deserializer."
+                  block <p> at 16,10480 size 608x32
+                    line at y 10480: "  Regardless, for maximum interoperability, you may wish to voluntarily adhere"
+                    line at y 10496: "  to the restriction yourself."
+                block <section#implementation-limitations> at 16,10528 size 608x320
+                  block <h3> at 16,10528 size 608x32
+                    line at y 10528: "  Implementation Limitations"
+                  block <p> at 16,10576 size 608x16
+                    line at y 10576: "  Some JSON deserializer implementations may set limits on:"
+                  block <ul> at 16,10608 size 608x64
+                    block <li> marker "* " at 56,10608 size 568x16
+                      block <p> at 56,10608 size 568x16
+                        line at y 10608: "     * the size of accepted JSON texts"
+                    block <li> marker "* " at 56,10624 size 568x16
+                      block <p> at 56,10624 size 568x16
+                        line at y 10624: "     * the maximum level of nesting of JSON objects and arrays"
+                    block <li> marker "* " at 56,10640 size 568x16
+                      block <p> at 56,10640 size 568x16
+                        line at y 10640: "     * the range and precision of JSON numbers"
+                    block <li> marker "* " at 56,10656 size 568x16
+                      block <p> at 56,10656 size 568x16
+                        line at y 10656: "     * the content and maximum length of JSON strings"
+                  block <p> at 16,10688 size 608x32
+                    line at y 10688: "  This module does not impose any such limits beyond those of the relevant"
+                    line at y 10704: "  Python datatypes themselves or the Python interpreter itself."
+                  block <p> at 16,10736 size 608x112
+                    line at y 10736: "  When serializing to JSON, beware any such limitations in applications that"
+                    line at y 10752: "  may consume your JSON. In particular, it is common for JSON numbers to be"
+                    line at y 10768: "  deserialized into IEEE 754 double precision numbers and thus subject to that"
+                    line at y 10784: "  representation’s range and precision limitations. This is especially"
+                    line at y 10800: "  relevant when serializing Python [118]int values of extremely large"
+                    line at y 10816: "  magnitude, or when serializing instances of “exotic” numerical types such as"
+                    line at y 10832: "  [119]decimal.Decimal."
+              block <section#module-json.tool> at 16,10864 size 608x1376
+                anonymous block at 16,10864 size 608x0
+                block <h2> at 16,10864 size 608x32
+                  line at y 10864: "  Command-line interface"
+                block <p> at 16,10912 size 608x16
+                  line at y 10912: "  Source code: [120]Lib/json/tool.py"
+                rule at 16,10944 size 608x16
+                block <p> at 16,10976 size 608x48
+                  line at y 10976: "  The json module can be invoked as a script via python -m json to validate"
+                  line at y 10992: "  and pretty-print JSON objects. The json.tool submodule implements this"
+                  line at y 11008: "  interface."
+                block <p> at 16,11040 size 608x32
+                  line at y 11040: "  If the optional infile and outfile arguments are not specified,"
+                  line at y 11056: "  [121]sys.stdin and [122]sys.stdout will be used respectively:"
+                block <div> at 16,11088 size 608x112
+                  block <div> at 16,11088 size 608x112
+                    block <pre> at 16,11088 size 608x112
+                      line at y 11088: "   $ echo '{\"json\": \"obj\"}' | python -m json"
+                      line at y 11104: "   {"
+                      line at y 11120: "       \"json\": \"obj\""
+                      line at y 11136: "   }"
+                      line at y 11152: "   $ echo '{1.2:3.4}' | python -m json"
+                      line at y 11168: "   Expecting property name enclosed in double quotes: line 1 column 2 (char 1)"
+                block <div> at 16,11216 size 608x48
+                  block <p> at 32,11216 size 576x48
+                    line at y 11216: "    Changed in version 3.5: The output is now in the same order as the"
+                    line at y 11232: "    input. Use the [123]--sort-keys option to sort the output of"
+                    line at y 11248: "    dictionaries alphabetically by key."
+                block <div> at 16,11280 size 608x48
+                  block <p> at 32,11280 size 576x48
+                    line at y 11280: "    Changed in version 3.14: The json module may now be directly executed as"
+                    line at y 11296: "    python -m json. For backwards compatibility, invoking the CLI as python"
+                    line at y 11312: "    -m json.tool remains supported."
+                block <section#command-line-options> at 16,11344 size 608x896
+                  block <h3> at 16,11344 size 608x32
+                    line at y 11344: "  Command-line options"
+                  block <dl> at 16,11392 size 608x272
+                    block <dt#cmdoption-json-arg-infile> at 16,11392 size 608x16
+                      line at y 11392: "  infile"
+                    block <dd> at 46,11408 size 578x256
+                      block <p> at 46,11408 size 578x16
+                        line at y 11408: "      The JSON file to be validated or pretty-printed:"
+                      block <div> at 46,11440 size 578x192
+                        block <div> at 46,11440 size 578x192
+                          block <pre> at 46,11440 size 578x192
+                            line at y 11440: "      $ python -m json mp_films.json"
+                            line at y 11456: "      ["
+                            line at y 11472: "          {"
+                            line at y 11488: "              \"title\": \"And Now for Something Completely Different\","
+                            line at y 11504: "              \"year\": 1971"
+                            line at y 11520: "          },"
+                            line at y 11536: "          {"
+                            line at y 11552: "              \"title\": \"Monty Python and the Holy Grail\","
+                            line at y 11568: "              \"year\": 1975"
+                            line at y 11584: "          }"
+                            line at y 11600: "      ]"
+                      block <p> at 46,11648 size 578x16
+                        line at y 11648: "      If infile is not specified, read from [124]sys.stdin."
+                  block <dl> at 16,11680 size 608x48
+                    block <dt#cmdoption-json-arg-outfile> at 16,11680 size 608x16
+                      line at y 11680: "  outfile"
+                    block <dd> at 46,11696 size 578x32
+                      block <p> at 46,11696 size 578x32
+                        line at y 11696: "      Write the output of the infile to the given outfile. Otherwise, write it"
+                        line at y 11712: "      to [125]sys.stdout."
+                  block <dl> at 16,11744 size 608x64
+                    block <dt#cmdoption-json-sort-keys> at 16,11744 size 608x16
+                      line at y 11744: "  --sort-keys"
+                    block <dd> at 46,11760 size 578x48
+                      block <p> at 46,11760 size 578x16
+                        line at y 11760: "      Sort the output of dictionaries alphabetically by key."
+                      block <div> at 46,11792 size 578x16
+                        block <p> at 62,11792 size 546x16
+                          line at y 11792: "        Added in version 3.5."
+                  block <dl> at 16,11824 size 608x80
+                    block <dt#cmdoption-json-no-ensure-ascii> at 16,11824 size 608x16
+                      line at y 11824: "  --no-ensure-ascii"
+                    block <dd> at 46,11840 size 578x64
+                      block <p> at 46,11840 size 578x32
+                        line at y 11840: "      Disable escaping of non-ascii characters, see [126]json.dumps() for more"
+                        line at y 11856: "      information."
+                      block <div> at 46,11888 size 578x16
+                        block <p> at 62,11888 size 546x16
+                          line at y 11888: "        Added in version 3.9."
+                  block <dl> at 16,11920 size 608x64
+                    block <dt#cmdoption-json-json-lines> at 16,11920 size 608x16
+                      line at y 11920: "  --json-lines"
+                    block <dd> at 46,11936 size 578x48
+                      block <p> at 46,11936 size 578x16
+                        line at y 11936: "      Parse every input line as separate JSON object."
+                      block <div> at 46,11968 size 578x16
+                        block <p> at 62,11968 size 546x16
+                          line at y 11968: "        Added in version 3.8."
+                  block <dl> at 16,12000 size 608x64
+                    block <dt#cmdoption-json-indent> at 16,12000 size 608x16
+                      line at y 12000: "  --indent, --tab, --no-indent, --compact"
+                    block <dd> at 46,12016 size 578x48
+                      block <p> at 46,12016 size 578x16
+                        line at y 12016: "      Mutually exclusive options for whitespace control."
+                      block <div> at 46,12048 size 578x16
+                        block <p> at 62,12048 size 546x16
+                          line at y 12048: "        Added in version 3.9."
+                  block <dl> at 16,12080 size 608x32
+                    block <dt#cmdoption-json-h> at 16,12080 size 608x16
+                      line at y 12080: "  -h, --help"
+                    block <dd> at 46,12096 size 578x16
+                      block <p> at 46,12096 size 578x16
+                        line at y 12096: "      Show the help message."
+                  block <p> at 16,12144 size 608x16
+                    line at y 12144: "  Footnotes"
+                  block <aside> at 16,12176 size 608x64
+                    block <aside#rfc-errata> at 16,12176 size 608x64
+                      anonymous block at 16,12176 size 608x0
+                        float <span> at 16,12176 size 72x16
+                          line at y 12176: "  [[127]1]"
+                      block <p> at 48,12192 size 576x48
+                        line at y 12192: "      As noted in [128]the errata for RFC 7159, JSON permits literal U+2028"
+                        line at y 12208: "      (LINE SEPARATOR) and U+2029 (PARAGRAPH SEPARATOR) characters in strings,"
+                        line at y 12224: "      whereas JavaScript (as of ECMAScript Edition 5.1) does not."
+            block <div> at 16,12240 size 608x0
+      block <div> at 16,112 size 0x12128
+    block <div> at 16,12256 size 608x48
+      block <ul> at 16,12256 size 608x32
+        line at y 12256: "  [129]3.15.3 documentation » [130]The Python standard library » [131]Internet"
+        line at y 12272: "  Data Handling » [132]json — JSON encoder and decoder"
+    block <div> at 16,12320 size 608x208
+      line at y 12336: "                             © [133]Copyright 2001 Python Software Foundation."
+      line at y 12352: "    This page is licensed under the Python Software Foundation License Version"
+      line at y 12368: "                                                                            2."
+      line at y 12384: "       Examples, recipes, and other code in the documentation are additionally"
+      line at y 12400: "                                   licensed under the Zero Clause BSD License."
+      line at y 12416: "                            See [134]History and License for more information."
+      line at y 12432: ""
+      line at y 12448: "       The Python Software Foundation is a non-profit corporation. [135]Please"
+      line at y 12464: "                                                                       donate."
+      line at y 12480: ""
+      line at y 12496: "                   Last updated on Dec 14, 2026 (17:31 UTC). [136]Found a bug?"
+      line at y 12512: "                                              Created using [137]Sphinx 9.1.1."
     block <div> at 16,0 size 640x0
-      block <nav> at 16,0 size 640x24
-        block <label> control at 16,0 size 40x24
-          block <span> at 24,8 size 24x0
-        block <span> at 56,0 size 600x24
-          block <a> link 1 "https://www.python.org/" at 60,4 size 120x16
-            line at y 4: "        [1] Python logo"
-          block <span> at 180,4 size 0x16
-          block <form> at 180,4 size 472x16
-            block <input> control at 180,4 size 440x16
-              line at y 4: "                       [Quick search        ]"
-            block <input> control at 620,4 size 32x16
-              line at y 4: "                                                                              [Go]"
+      block <nav> at 16,0 size 640x32
+        block <label> control at 16,0 size 40x32
+          block <span> at 24,0 size 24x0
+        block <span> at 56,0 size 600x32
+          block <a> link 1 "https://www.python.org/" at 60,0 size 120x16
+            line at y 0: "        [1] Python logo"
+          block <span> at 180,0 size 0x16
+          block <form> at 180,0 size 472x16
+            block <input> control at 180,0 size 440x16
+              line at y 0: "                       [Quick search        ]"
+            block <input> control at 620,0 size 32x16
+              line at y 0: "                                                                              [Go]"

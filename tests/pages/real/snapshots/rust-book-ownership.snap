@@ -95,7 +95,6 @@ input_file: tests/pages/real/rust-book-ownership.html
      knowing that the main purpose of ownership is to manage heap data can
      help explain why it works the way it does.
 
-
    [3]Ownership Rules
 
    First, let’s take a look at the ownership rules. Keep these rules in mind

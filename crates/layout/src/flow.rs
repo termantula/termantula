@@ -296,6 +296,37 @@ pub fn layout(tree: BoxTree, width: f32) -> PageLayout {
     }
 }
 
+/// A vertical gap (a margin or padding) of `px` pixels, rounded to whole
+/// lines: half a line or more makes a line. Text is drawn in rows, so a
+/// gap of part of a line would show as a blank line or as none, depending
+/// on where on the page it falls; rounded, the same CSS makes the same gap
+/// everywhere. (Browsers keep the pixels.)
+fn snap_gap(px: f32) -> f32 {
+    (px / LINE_HEIGHT).round() * LINE_HEIGHT
+}
+
+/// A box's top and bottom padding, `top` and `bottom` pixels, in whole
+/// lines (see [`snap_gap`]) that add up to their sum rounded, so half a line
+/// above and below the text makes one line, not two. A half line goes to
+/// the side with more padding, or below the text if they are equal.
+fn snap_padding(top: f32, bottom: f32) -> (f32, f32) {
+    let total = snap_gap(top + bottom);
+    let snapped_top = if top > bottom {
+        snap_gap(top)
+    } else {
+        snap_offset(top)
+    }
+    .clamp(0.0, total);
+    (snapped_top, total - snapped_top)
+}
+
+/// An offset of `px` pixels down, in whole lines, with half a line
+/// rounded down: an item centred beside one a line taller shares its first
+/// row, rather than going to its second.
+fn snap_offset(px: f32) -> f32 {
+    (px / LINE_HEIGHT - 0.5).ceil() * LINE_HEIGHT
+}
+
 /// Collapsing margins: the largest positive margin and the most negative
 /// one of a set of adjoining margins. Together they make one margin.
 /// See https://www.w3.org/TR/CSS2/box.html#collapsing-margins
@@ -323,9 +354,10 @@ impl Strut {
         self.with(other.positive).with(other.negative)
     }
 
-    /// The size of the collapsed margin.
+    /// The size of the collapsed margin, in whole lines (see
+    /// [`snap_gap`]).
     fn value(self) -> f32 {
-        self.positive + self.negative
+        snap_gap(self.positive + self.negative)
     }
 }
 
@@ -524,8 +556,10 @@ impl Flow<'_> {
         let widths = block_widths(style, containing);
         let border_x = x + widths.margin_left;
         let content_x = border_x + widths.padding_left;
-        let padding_top = resolve(style.padding[0], containing).max(0.0);
-        let padding_bottom = resolve(style.padding[2], containing).max(0.0);
+        let (padding_top, padding_bottom) = snap_padding(
+            resolve(style.padding[0], containing).max(0.0),
+            resolve(style.padding[2], containing).max(0.0),
+        );
         let padding_right = resolve(style.padding[1], containing).max(0.0);
         let content_y = y + padding_top;
         let text = text_style(style, &parent_text);

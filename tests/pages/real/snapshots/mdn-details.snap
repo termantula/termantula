@@ -11,6 +11,7 @@ input_file: tests/pages/real/mdn-details.html
         Baseline  Widely available  *
 
 
+
 The <details> [5]HTML element creates a disclosure widget in which information
 is visible only when the widget is toggled into an open state. A summary or
 label must be provided using the [6]<summary> element.
@@ -40,6 +41,7 @@ In this article
 This element includes the [18]global attributes.
 
 [19]open
+
   This Boolean attribute indicates whether the details — that is, the contents
   of the <details> element — are currently visible. The details are shown when
   this attribute exists, or hidden when this attribute is absent. By default
@@ -360,30 +362,31 @@ Your blueprint for a better internet.
 
 
 MDN                                      Contribute
-[66] About                               [72] MDN Community
 
+[66] About                               [72] MDN Community
 [67] Blog                                [73] Community resources
 
 [68] Mozilla careers                     [74] Writing guidelines
 
 [69] Advertise with us                   [75] MDN Discord
-[70] MDN Plus                            [76] MDN on GitHub
 
+[70] MDN Plus                            [76] MDN on GitHub
 [71] Product help
+
 
 
 Developers
 
 [77] Web technologies
-
 [78] Learn web development
+
 [79] Guides
 
 [80] Tutorials
 
 [81] Glossary
-
 [82] Hacks blog
+
    [83]Website Privacy Notice  [84]Telemetry Settings  [85]Legal
    [86]Community Participation Guidelines
 

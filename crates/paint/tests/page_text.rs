@@ -617,6 +617,24 @@ fn empty_pseudo_elements_take_their_room_in_flex_containers() {
 }
 
 #[test]
+fn equal_gaps_make_equal_blank_lines() {
+    // Half a line (8px) is a blank line wherever it falls, rather than
+    // one or none as the rows round.
+    assert_eq!(
+        text(
+            "<style>p { margin: 0 0 8px } div { padding-top: 8px }</style>\
+             <p>A</p><p>B</p><p>C</p><div>D</div><p>E</p>"
+        ),
+        "A\n\nB\n\nC\n\n\nD\nE"
+    );
+    // Half a line above and below is one line, not two: below the text.
+    assert_eq!(
+        text("<div style='padding: 8px 0'>Boxed</div><p style='margin: 0'>After</p>"),
+        "Boxed\n\nAfter"
+    );
+}
+
+#[test]
 fn white_space_pre_in_css() {
     assert_eq!(
         text("<style>.code { white-space: pre }</style><div class=code>  a   b\n    c</div>"),

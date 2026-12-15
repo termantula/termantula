@@ -11,8 +11,8 @@ input_file: tests/pages/real/docs-rs-serde.html
   Crate serde
   [18]Source
 
-  Collapse
      Serde
+
 
      Serde is a framework for serializing and deserializing Rust data
      structures efficiently and generically.
@@ -26,8 +26,8 @@ input_file: tests/pages/real/docs-rs-serde.html
 
      See the Serde website [19]https://serde.rs for additional documentation
      and usage examples.
-     Design
 
+     Design
      Where many other languages rely on runtime reflection for serializing
      data, Serde is instead built on Rust’s powerful trait system. A data
      structure that knows how to serialize and deserialize itself is one that
@@ -41,7 +41,6 @@ input_file: tests/pages/real/docs-rs-serde.html
      data format.
 
      Data formats
-
      The following is a partial list of data formats that have been
      implemented for Serde by the community.
 
@@ -49,49 +48,41 @@ input_file: tests/pages/real/docs-rs-serde.html
         APIs.
       * [21]Postcard, a no_std and embedded-systems friendly compact binary
         format.
-
       * [22]CBOR, a Concise Binary Object Representation designed for small
         message size without the need for version negotiation.
       * [23]YAML, a self-proclaimed human-friendly configuration language that
         ain’t markup language.
       * [24]MessagePack, an efficient binary format that resembles a compact
         JSON.
-
       * [25]TOML, a minimal configuration format used by [26]Cargo.
       * [27]Pickle, a format common in the Python world.
-
       * [28]RON, a Rusty Object Notation.
       * [29]BSON, the data storage and network transfer format used by
         MongoDB.
       * [30]Avro, a binary format used within Apache Hadoop, with support for
         schema definition.
-
       * [31]JSON5, a superset of JSON including some productions from ES5.
       * [32]URL query strings, in the x-www-form-urlencoded format.
-
       * [33]Starlark, the format used for describing build targets by the
         Bazel and Buck build systems. (serialization only)
       * [34]Envy, a way to deserialize environment variables into Rust
         structs. (deserialization only)
       * [35]Envy Store, a way to deserialize [36]AWS Parameter Store
         parameters into Rust structs. (deserialization only)
-
       * [37]S-expressions, the textual representation of code and data used by
         the Lisp language family.
       * [38]D-Bus’s binary wire format.
-
       * [39]FlexBuffers, the schemaless cousin of Google’s FlatBuffers
         zero-copy serialization format.
       * [40]Bencode, a simple binary format used in the BitTorrent protocol.
       * [41]Token streams, for processing Rust procedural macro input.
         (deserialization only)
-
       * [42]DynamoDB Items, the format used by [43]rusoto_dynamodb to transfer
         data to and from DynamoDB.
       * [44]Hjson, a syntax extension to JSON designed around human reading
         and editing. (deserialization only)
-
       * [45]CSV, Comma-separated values is a tabular text file format.
+
 
   Modules
 
@@ -104,12 +95,14 @@ input_file: tests/pages/real/docs-rs-serde.html
 
   Macros
 
+
   [48]forward_to_deserialize_anydocsrs
       Helper macro when implementing the Deserializer part of a new data
       format for Serde.
 
 
   Traits
+
 
   [49]Deserialize
       A data structure that can be deserialized from any data format supported

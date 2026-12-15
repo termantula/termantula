@@ -188,10 +188,15 @@ between cells.
 
 Lengths (`px`, `em` and `rem` as 16px, `ch` and `ex` as 8px, `in`, `cm`, `mm`,
 `pt`, `pc`), percentages and `auto` (which centres a box with a `width`).
-Vertical margins collapse. Positions are rounded to whole cells. `calc()` works
-here and wherever lengths and percentages do, mixing them too (`calc(100% -
-2em)`). Not yet `vw`/`vh`, or logical properties (`margin-inline`,
-`margin-block`).
+Vertical margins collapse. Positions are rounded to whole cells. Vertical
+margins and padding are rounded to whole lines (16px) in layout, so the same gap
+looks the same wherever it falls: half a line or more makes a blank line. A
+box's top and bottom padding are rounded together, so half a line above and
+below its text makes one line (below it). Flex and grid items are placed in
+whole lines below their container's top, half a line rounded down, so an item
+centred beside a taller one shares its first row. `calc()` works here and
+wherever lengths and percentages do, mixing them too (`calc(100% - 2em)`). Not
+yet `vw`/`vh`, or logical properties (`margin-inline`, `margin-block`).
 
 ### `width`, `min-width`, `max-width`
 

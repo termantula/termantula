@@ -201,3 +201,9 @@ CI) or **manual**.
   category. Custom elements and shadow DOM stay (docs.rs, the Rust Book and
   MDN use them). `Intl` was removed: only MDN's scripts use it, and they
   can't run yet; pages with scripts start about 6 ms faster without it.
+- **Vertical gaps in whole lines** (Dec 2026): layout rounds margins,
+  padding and the offsets of flex and grid items to whole lines, rather than
+  leaving the painter to round each line's position. The same CSS then
+  makes the same gap anywhere on a page (an RFC's headings had a blank line
+  under some and none under others). Layout dumps no longer match browsers'
+  pixels exactly above and below boxes.

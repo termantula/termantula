@@ -3,484 +3,484 @@ source: tests/pages.rs
 expression: layout
 input_file: tests/pages/real/rust-blog-release.html
 ---
-block <html> at 0,0 size 640x8595
-  block <body> at 0,0 size 640x8595
-    block <nav> at 0,0 size 640x99
-      block <div> at 16,3 size 592x16
-        line at y 3: "                                [1] Rust Blog"
-      block <ul> at 16,19 size 592x80
-        block <li> at 52,27 size 120x32
-          line at y 35: "           [2]Rust"
-        block <li> at 172,27 size 144x32
-          line at y 35: "                          [3]Install"
-        block <li> at 316,27 size 128x32
-          line at y 35: "                                            [4]Learn"
-        block <li> at 444,27 size 128x32
-          line at y 35: "                                                            [5]Tools"
-        block <li> at 148,59 size 168x32
-          line at y 67: "                       [6]Governance"
-        block <li> at 316,59 size 160x32
-          line at y 67: "                                            [7]Community"
-    block <section#Announcing Rust 1.100.0> at 0,99 size 640x8110
-      block <div> at 0,129 size 640x8020
-        block <header> at 16,129 size 608x122
-          anonymous block at 16,159 size 608x16
-            line at y 159: "  Announcing Rust 1.100.0"
-          block <div> at 6,183 size 729.60x0
-        block <div> at 16,191 size 608x16
-          line at y 191: "  Nov. 12, 2026 · The Rust Release Team"
-        block <div> at 16,267 size 608x7882
-          block <p> at 16,267 size 608x48
-            line at y 267: "  The Rust team is happy to announce a new version of Rust, 1.100.0. Rust is a"
-            line at y 283: "  programming language empowering everyone to build reliable and efficient"
-            line at y 299: "  software."
-          block <p> at 16,355 size 608x32
-            line at y 355: "  If you have a previous version of Rust installed via rustup, you can get"
-            line at y 371: "  1.100.0 with:"
-          block <pre> at 16,427 size 608x48
-            block <code> at 19.20,427 size 601.60x48
-              line at y 443: "     $ rustup update stable"
-          block <p> at 16,515 size 608x48
-            line at y 515: "  If you don't have it already, you can get [8]rustup from the appropriate"
-            line at y 531: "  page on our website, and check out the [9]detailed release notes for"
-            line at y 547: "  1.100.0."
-          block <p> at 16,603 size 608x64
-            line at y 603: "  If you'd like to help us out by testing future releases, you might consider"
-            line at y 619: "  updating locally to use the beta channel (rustup default beta) or the"
-            line at y 635: "  nightly channel (rustup default nightly). Please [10]report any bugs you"
-            line at y 651: "  might come across!"
-          anonymous block at 16,707 size 608x16
-            line at y 707: "  [11] What's in 1.100.0 stable"
-          block <ul> at 16,723 size 608x240
-            block <li> marker "* " at 35.20,723 size 588.80x16
-              line at y 723: "  * [12]Never type"
-            block <li> marker "* " at 35.20,755 size 588.80x16
-              line at y 755: "  * [13]Allocator API"
-            block <li> marker "* " at 35.20,787 size 588.80x16
-              line at y 787: "  * [14]DropGuard API"
-            block <li> marker "* " at 35.20,819 size 588.80x16
-              line at y 819: "  * [15]Conjuring zero-sized types"
-            block <li> marker "* " at 35.20,851 size 588.80x16
-              line at y 851: "  * [16]Reporting unused dependencies in Cargo"
-            block <li> marker "* " at 35.20,883 size 588.80x16
-              line at y 883: "  * [17]Reducing Cargo cache collisions"
-            block <li> marker "* " at 35.20,915 size 588.80x16
-              line at y 915: "  * [18]Cargo min-publish-age"
-            block <li> marker "* " at 35.20,947 size 588.80x16
-              line at y 947: "  * [19]Stabilized APIs"
-          block <h3#never-type> at 16,1003 size 608x16
-            line at y 1003: "  [20] Never type"
-          block <p> at 16,1051 size 608x32
-            line at y 1051: "  After 10 years and 5 failed stabilization attempts, the [21]never type is"
-            line at y 1067: "  finally stable! This also completes the [22]project goal for this work."
-          block <p> at 16,1123 size 608x80
-            line at y 1123: "  The never type, spelled ! in code, is the canonical uninhabited type. It"
-            line at y 1139: "  represents the type of diverging computations – computations which never"
-            line at y 1155: "  resolve to any value – where any code that follows is unreachable."
-            line at y 1171: "  Expressions that terminate control flow, such as return, break, and"
-            line at y 1187: "  [23]std::process::exit, also have the type !."
-          block <p> at 16,1243 size 608x64
-            line at y 1243: "  Since having a value of the never type is impossible, Rust permits a"
-            line at y 1259: "  never-to-any coercion, allowing to turn ! into any other type (this is what"
-            line at y 1275: "  distinguishes it from any other uninhabited types). This can be used, for"
-            line at y 1291: "  example, to not return a value from one of the branches of a match or an if:"
-          block <pre> at 16,1347 size 608x192
-            block <code> at 19.20,1347 size 601.60x192
-              line at y 1363: "     fn mrrrow(option: Option<u32>) {"
-              line at y 1379: "         let value = match option {"
-              line at y 1395: "             // `x` has type `u32`"
-              line at y 1411: "             Some(x) => x,"
-              line at y 1427: "             // `return` has type `!`, which is then coerced to `u32`,"
-              line at y 1443: "             // allowing the `match` to pass type checking."
-              line at y 1459: "             None => return,"
-              line at y 1475: "         };"
-              line at y 1491: "         // ..."
-              line at y 1507: "     }"
-          block <p> at 16,1579 size 608x48
-            line at y 1579: "  While the never type could already be used and observed this way, and even"
-            line at y 1595: "  named in the return type of functions (-> !), this release allows naming the"
-            line at y 1611: "  never type anywhere:"
-          block <pre> at 16,1667 size 608x112
-            block <code> at 19.20,1667 size 601.60x112
-              line at y 1683: "     fn infallible_unwrap<T>(res: Result<T, !>) -> T {"
-              line at y 1699: "         // ^^ writing `Result<_, !>` was not allowed before"
-              line at y 1715: "         let Ok(v) = res;"
-              line at y 1731: "         v"
-              line at y 1747: "     }"
-          block <p> at 16,1819 size 608x80
-            line at y 1819: "  Additionally this release changes [24]Infallible to be an alias to the never"
-            line at y 1835: "  type. That makes all old APIs that used Infallible be compatible with using"
-            line at y 1851: "  !. This was the plan ever since the introduction of Infallible and is one of"
-            line at y 1867: "  the reasons why the never type stabilization was so hard (waffle gave a"
-            line at y 1883: "  [25]talk about some of the troubles of the stabilization)."
-          block <p> at 16,1939 size 608x112
-            line at y 1939: "  Unfortunately, to allow changing Infallible, we had to introduce a breaking"
-            line at y 1955: "  change. This release changes the \"never type fallback\" from () to ! in"
-            line at y 1971: "  editions before 2024 (i.e. 2015, 2018, and 2021), similarly to what has"
-            line at y 1987: "  [26]already been done in edition 2024. This should largely be unnoticeable,"
-            line at y 2003: "  but can affect code in some rare cases (for example when ignoring a result"
-            line at y 2019: "  of a function returning a generic parameter). Note that this change might"
-            line at y 2035: "  also make the compiler detect more code as unreachable."
-          block <p> at 16,2091 size 608x80
-            line at y 2091: "  We tried to minimize the impact of this breaking change as much as possible,"
-            line at y 2107: "  by providing future compatibility warnings far in advance and releasing"
-            line at y 2123: "  fixes to public crates that have been broken by this. If a dependency is"
-            line at y 2139: "  failing due to issues with the never type, consider updating it, as a fix"
-            line at y 2155: "  might have already been released for it."
-          block <h3#allocator-api> at 16,2211 size 608x16
-            line at y 2211: "  [27] Allocator API"
-          block <p> at 16,2259 size 608x64
-            line at y 2259: "  This release brings about the stabilization of the core parts of"
-            line at y 2275: "  [28]allocator_api, enabling library authors to define custom allocators that"
-            line at y 2291: "  can be used together with certain standard library types - currently Vec and"
-            line at y 2307: "  Box. These are enabled through the newly-stabilized [29]Allocator trait."
-          block <p> at 16,2363 size 608x80
-            line at y 2363: "  This is the foundation of the [30]Allocators 1.0 project goal. A lot remains"
-            line at y 2379: "  to be done still, including expanding the API surface usable with custom"
-            line at y 2395: "  allocators and stabilizing their use on more collections and pointer types;"
-            line at y 2411: "  with the core trait and design out of the way though, expect to see more"
-            line at y 2427: "  being stabilized soon!"
-          block <h3#dropguard-run-a-closure-on-every-exit-path> at 16,2483 size 608x16
-            line at y 2483: "  [31] DropGuard: run a closure on every exit path"
-          block <p> at 16,2531 size 608x48
-            line at y 2531: "  The Drop trait in Rust makes it possible to run code when a variable goes"
-            line at y 2547: "  out of scope, regardless of whether we return, ?, or panic. Drop being a"
-            line at y 2563: "  part of types means that [32]in Rust you never have to close a socket."
-          block <p> at 16,2619 size 608x64
-            line at y 2619: "  Implementing Drop can however feel a little inconvenient when all you want"
-            line at y 2635: "  is to run some code unconditionally when a function exits. This is why we’re"
-            line at y 2651: "  introducing core::mem::DropGuard: a new helper type that runs a closure when"
-            line at y 2667: "  dropped."
-          block <p> at 16,2723 size 608x48
-            line at y 2723: "  DropGuard takes two arguments: a variable and a closure. It implements Deref"
-            line at y 2739: "  and DerefMut so you can keep working with the variable as normal. But when"
-            line at y 2755: "  dropped it runs the closure and consumes the variable."
-          block <p> at 16,2811 size 608x80
-            line at y 2811: "  DropGuard also implements a dismiss associated function[33][1] which returns"
-            line at y 2827: "  the variable from the guard without running the destructor. This makes it"
-            line at y 2843: "  possible to quickly implement all-or-nothing transaction-like APIs with a"
-            line at y 2859: "  rollback. Here is an example implementing a parser which uses a guard to"
-            line at y 2875: "  roll back mutations in case of failure:"
-          block <pre> at 16,2931 size 608x320
-            block <code> at 19.20,2931 size 601.60x320
-              line at y 2947: "     use std::mem::DropGuard;"
-              line at y 2963: "     use std::num::ParseIntError;"
-              line at y 2979: ""
-              line at y 2995: "     /// Attempt to parse all `strings` and push them into `nums`."
-              line at y 3011: "     /// If parsing any of them fails, `nums` remains unchanged."
-              line at y 3027: "     fn parse_all(nums: &mut Vec<u32>, strings: &[&str]) -> Result<(), ParseIntError> {"
-              line at y 3043: "         let len = nums.len();"
-              line at y 3059: "         let mut nums = DropGuard::new(nums, move |nums| {"
-              line at y 3075: "             nums.truncate(len);    // ← 1. Reset the vec on failure"
-              line at y 3091: "         });"
-              line at y 3107: ""
-              line at y 3123: "         for s in strings {"
-              line at y 3139: "             nums.push(s.parse()?); // ← 2. If `?` returns an error, roll back"
-              line at y 3155: "         }"
-              line at y 3171: ""
-              line at y 3187: "         DropGuard::dismiss(nums);  // ← 3. Parsing successful, dismiss the guard"
-              line at y 3203: "         Ok(())"
-              line at y 3219: "     }"
-          block <h3#conjuring-zero-sized-types> at 16,3291 size 608x16
-            line at y 3291: "  [34] Conjuring zero-sized types"
-          block <p> at 16,3339 size 608x64
-            line at y 3339: "  As Rust's [35]unsafe code guidelines are still being decided, it became"
-            line at y 3355: "  clear that it would be very useful to decide what exactly it means to create"
-            line at y 3371: "  zero-sized types in an unsafe way, and what we should recommend for people"
-            line at y 3387: "  to do this."
-          block <p> at 16,3443 size 608x32
-            line at y 3443: "  This question is answered in Rust 1.100 with a single function:"
-            line at y 3459: "  [36]std::mem::conjure_zst."
-          block <p> at 16,3515 size 608x64
-            line at y 3515: "  Instead of transmuting (), MaybeUninit::uninit().assume_init(), or various"
-            line at y 3531: "  other incantations, this is the dedicated way to create a value of a"
-            line at y 3547: "  zero-sized type when you know that doing so is safe to do. If an inhabited"
-            line at y 3563: "  type has no size, we know exactly what value it must be: nothing."
-          block <p> at 16,3619 size 608x96
-            line at y 3619: "  Of course, APIs often rely on the inability to construct such types for"
-            line at y 3635: "  safety, and that's why this function is unsafe. For example, PyO3's"
-            line at y 3651: "  [37]Python<'py> is a zero-sized marker token that represents holding the"
-            line at y 3667: "  Python GIL (global interpreter lock). Many of Python's APIs require holding"
-            line at y 3683: "  this lock to be safe, but conjuring a token from thin air would allow safe"
-            line at y 3699: "  PyO3 calls to violate that precondition."
-          block <h3#reporting-unused-dependencies-in-cargo> at 16,3755 size 608x16
-            line at y 3755: "  [38] Reporting unused dependencies in Cargo"
-          block <p> at 16,3803 size 608x96
-            line at y 3803: "  Building dependencies that are no longer used or are only needed for"
-            line at y 3819: "  specific platforms can slow down builds. Rustc has the"
-            line at y 3835: "  unused_crate_dependencies lint for this but it has false positives when used"
-            line at y 3851: "  with Cargo because dependencies may be shared between multiple build"
-            line at y 3867: "  targets, e.g. dependencies.tracing-subscriber being available for every bin"
-            line at y 3883: "  in a package when only some may use it."
-          block <p> at 16,3939 size 608x16
-            line at y 3939: "  Cargo now reports unused dependencies to users, e.g."
-          block <pre> at 16,3995 size 608x160
-            block <code> at 19.20,3995 size 601.60x160
-              line at y 4011: "     warning: unused dependency `tracing-subscriber`"
-              line at y 4027: "       --> Cargo.toml:23:1"
-              line at y 4043: "        |"
-              line at y 4059: "     23 | tracing-subscriber.workspace = true"
-              line at y 4075: "        | ^^^^^^^^^^^^^^^^^^"
-              line at y 4091: "        |"
-              line at y 4107: "        = note: `cargo::unused_dependencies` is set to `warn` by default"
-              line at y 4123: "     help: consider removing the dependency on `tracing-subscriber`"
-          block <p> at 16,4195 size 608x96
-            line at y 4195: "  A limitation of this warning is that it will only appear when building every"
-            line at y 4211: "  build target that may use an entry in a dependencies table. For example,"
-            line at y 4227: "  running cargo check --bin foo won't show warnings for unused [dependencies]"
-            line at y 4243: "  because another bin may be present that uses them. No warning will be shown"
-            line at y 4259: "  for unused dev-dependencies because there isn't a way to ensure every"
-            line at y 4275: "  development build target is built."
-          block <p> at 16,4331 size 608x48
-            line at y 4331: "  This warning is being introduced as part of a new linting system for Cargo,"
-            line at y 4347: "  controlled by the [lints.cargo] table in Cargo.toml, completing this"
-            line at y 4363: "  [39]project goal. See also the [40]other lints that have been introduced."
-          block <h3#reducing-cargo-cache-collisions> at 16,4419 size 608x16
-            line at y 4419: "  [41] Reducing Cargo cache collisions"
-          block <p> at 16,4467 size 608x144
-            line at y 4467: "  Cargo builds all libraries and binaries in the build-dir and then uplifts"
-            line at y 4483: "  final artifacts to the target-dir. At this time, these share a common parent"
-            line at y 4499: "  directory. Different build configurations, like --features, can lead to"
-            line at y 4515: "  different copies of libraries and binaries in the build-dir. These copies"
-            line at y 4531: "  are kept unique by a build-configuration hash but this hash was not always"
-            line at y 4547: "  applied due to platform constraints. This can lead to extra rebuilds, missed"
-            line at y 4563: "  rebuilds, confusion over what binaries or libraries are used, and so on."
-            line at y 4579: "  These problems get exacerbated when sharing a build-dir across git"
-            line at y 4595: "  worktrees."
-          block <p> at 16,4651 size 608x64
-            line at y 4651: "  The build-dir now consistently applies the build-configuration hash to all"
-            line at y 4667: "  content by organizing the directories around their build step, rather than"
-            line at y 4683: "  their file type, and moving the hash from a file's name to the parent"
-            line at y 4699: "  directory."
-          block <p> at 16,4755 size 608x80
-            line at y 4755: "  This work began with the [42]build directory layout project goal in 2025,"
-            line at y 4771: "  and its stabilization is a milestone toward a new [43]project goal,"
-            line at y 4787: "  unblocking future improvements such as cache garbage collection,"
-            line at y 4803: "  cross-workspace cache de-duplication, cross-workspace caching, and fine"
-            line at y 4819: "  grain locking."
-          block <p> at 16,4875 size 608x80
-            line at y 4875: "  We previously published a [44]call for testing for the changes that are now"
-            line at y 4891: "  taking effect. While this is an internal change, this may break build"
-            line at y 4907: "  processes and tests that had workarounds for missing or incomplete features."
-            line at y 4923: "  In some cases, the workaround is no longer needed. See [45]cargo#17287 for"
-            line at y 4939: "  possible solutions and to add any new use cases."
-          block <h3#cargo-min-publish-age-a-k-a-dependency-cooldowns> at 16,4995 size 608x16
-            line at y 4995: "  [46] Cargo min-publish-age a.k.a. dependency cooldowns"
-          block <p> at 16,5043 size 608x80
-            line at y 5043: "  Malicious versions of packages are often caught within hours or days after"
-            line at y 5059: "  being published, by either automated scanners or by the community. Rust"
-            line at y 5075: "  1.100 stabilizes Cargo's min-publish-age aware dependency resolution, which"
-            line at y 5091: "  lets you wait for that window before it picks up newly published versions."
-            line at y 5107: "  This practice is also known as dependency cooldowns."
-          block <p> at 16,5163 size 608x16
-            line at y 5163: "  You can opt in via [47].cargo/config.toml:"
-          block <pre> at 16,5219 size 608x64
-            block <code> at 19.20,5219 size 601.60x64
-              line at y 5235: "     [registry]"
-              line at y 5251: "     global-min-publish-age = \"3 days\""
-          block <p> at 16,5323 size 608x32
-            line at y 5323: "  When selecting versions, Cargo now skips any version published more recently"
-            line at y 5339: "  than that, and tells you what it held back:"
-          block <pre> at 16,5395 size 608x112
-            block <code> at 19.20,5395 size 601.60x112
-              line at y 5411: "     $ cargo update"
-              line at y 5427: "         Updating crates.io index"
-              line at y 5443: "          Locking 2 packages to highest compatible version as of min-publish-age"
-              line at y 5459: "           Adding cc v1.11.0 (available: v1.18.0, published 3 hours ago)"
-              line at y 5475: "           Adding clap 4.6.7 (available: 4.6.9, published 2 days ago)"
-          block <p> at 16,5547 size 608x32
-            line at y 5547: "  When a new version is needed right away, you can override the check for a"
-            line at y 5563: "  single update:"
-          block <pre> at 16,5619 size 608x80
-            block <code> at 19.20,5619 size 601.60x80
-              line at y 5635: "     $ CARGO_RESOLVER_INCOMPATIBLE_PUBLISH_AGE=allow cargo update clap --precise 4.6.9"
-              line at y 5651: "         Updating crates.io index"
-              line at y 5667: "         Updating clap 4.6.7 -> clap 4.6.9 (published 2 days ago, minimum age 3 days)"
-          block <p> at 16,5739 size 608x32
-            line at y 5739: "  The newer version will be recorded in Cargo.lock and kept from then on until"
-            line at y 5755: "  a later cargo update re-resolves it."
-          block <p> at 16,5811 size 608x16
-            line at y 5811: "  A few things to keep in mind:"
-          block <ul> at 16,5867 size 608x208
-            block <li> marker "* " at 35.20,5867 size 588.80x32
-              block <p> at 35.20,5867 size 588.80x32
-                line at y 5867: "  * This depends on the registry recording when each version was published."
-                line at y 5883: "    Versions without a pubtime field in the index are never held back."
-            block <li> marker "* " at 35.20,5939 size 588.80x48
-              block <p> at 35.20,5939 size 588.80x48
-                line at y 5939: "  * cargo install ignores the minimum publish age, for both the installed"
-                line at y 5955: "    crate and its dependencies. Pin a version with cargo install foo@1.2.3 if"
-                line at y 5971: "    needed."
-            block <li> marker "* " at 35.20,6027 size 588.80x48
-              block <p> at 35.20,6027 size 588.80x48
-                line at y 6027: "  * Cooldowns reduce the risk from some supply chain attacks but are not a"
-                line at y 6043: "    complete defense on their own. Please keep reviewing dependency updates"
-                line at y 6059: "    as you otherwise would."
-          block <p> at 16,6115 size 608x48
-            line at y 6115: "  Further work to protect the ecosystem is planned under the [48]crates.io"
-            line at y 6131: "  supply chain hardening project goal, including quarantine support and"
-            line at y 6147: "  automated detection of suspicious releases."
-          block <h3#stabilized-apis> at 16,6203 size 608x16
-            line at y 6203: "  [49] Stabilized APIs"
-          block <ul> at 16,6251 size 608x1488
-            block <li> marker "* " at 35.20,6251 size 588.80x16
-              line at y 6251: "  * [50]impl PartialEq<Cow<'_, [U]>> for Vec<T, A>"
-            block <li> marker "* " at 35.20,6283 size 588.80x16
-              line at y 6283: "  * [51]impl PartialEq<Cow<'_, [U]>> for &[T]"
-            block <li> marker "* " at 35.20,6315 size 588.80x16
-              line at y 6315: "  * [52]impl PartialEq<Cow<'_, [U]>> for &mut [T]"
-            block <li> marker "* " at 35.20,6347 size 588.80x16
-              line at y 6347: "  * [53]std::alloc::Allocator"
-            block <li> marker "* " at 35.20,6379 size 588.80x16
-              line at y 6379: "  * [54]std::alloc::Global"
-            block <li> marker "* " at 35.20,6411 size 588.80x16
-              line at y 6411: "  * [55]std::alloc::System"
-            block <li> marker "* " at 35.20,6443 size 588.80x16
-              line at y 6443: "  * [56]impl Allocator for Global"
-            block <li> marker "* " at 35.20,6475 size 588.80x16
-              line at y 6475: "  * [57]impl Allocator for System"
-            block <li> marker "* " at 35.20,6507 size 588.80x16
-              line at y 6507: "  * [58]impl<A: Allocator> Allocator for &A"
-            block <li> marker "* " at 35.20,6539 size 588.80x16
-              line at y 6539: "  * [59]impl<T: Allocator, A: Allocator> Allocator for Box<T, A>"
-            block <li> marker "* " at 35.20,6571 size 588.80x16
-              line at y 6571: "  * [60]impl<A: Allocator> Allocator for &mut A"
-            block <li> marker "* " at 35.20,6603 size 588.80x16
-              line at y 6603: "  * [61]impl<T: Allocator, A: Allocator> Allocator for Arc<T, A>"
-            block <li> marker "* " at 35.20,6635 size 588.80x16
-              line at y 6635: "  * [62]impl<T: Allocator, A: Allocator> Allocator for Rc<T, A>"
-            block <li> marker "* " at 35.20,6667 size 588.80x16
-              line at y 6667: "  * [63]Box::new_in"
-            block <li> marker "* " at 35.20,6699 size 588.80x16
-              line at y 6699: "  * [64]Box::from_raw_in"
-            block <li> marker "* " at 35.20,6731 size 588.80x16
-              line at y 6731: "  * [65]Box::from_non_null_in"
-            block <li> marker "* " at 35.20,6763 size 588.80x16
-              line at y 6763: "  * [66]Box::into_raw_with_allocator"
-            block <li> marker "* " at 35.20,6795 size 588.80x16
-              line at y 6795: "  * [67]Box::into_non_null_with_allocator"
-            block <li> marker "* " at 35.20,6827 size 588.80x16
-              line at y 6827: "  * [68]Box::allocator"
-            block <li> marker "* " at 35.20,6859 size 588.80x16
-              line at y 6859: "  * [69]Vec::new_in"
-            block <li> marker "* " at 35.20,6891 size 588.80x16
-              line at y 6891: "  * [70]Vec::with_capacity_in"
-            block <li> marker "* " at 35.20,6923 size 588.80x16
-              line at y 6923: "  * [71]Vec::from_raw_parts_in"
-            block <li> marker "* " at 35.20,6955 size 588.80x16
-              line at y 6955: "  * [72]Vec::from_parts_in"
-            block <li> marker "* " at 35.20,6987 size 588.80x16
-              line at y 6987: "  * [73]Vec::into_raw_parts_with_allocator"
-            block <li> marker "* " at 35.20,7019 size 588.80x16
-              line at y 7019: "  * [74]Vec::into_parts_with_allocator"
-            block <li> marker "* " at 35.20,7051 size 588.80x16
-              line at y 7051: "  * [75]Vec::allocator"
-            block <li> marker "* " at 35.20,7083 size 588.80x16
-              line at y 7083: "  * [76]Child::main_thread_handle"
-            block <li> marker "* " at 35.20,7115 size 588.80x16
-              line at y 7115: "  * [77]impl Default for std::sync::Once"
-            block <li> marker "* " at 35.20,7147 size 588.80x16
-              line at y 7147: "  * [78]bool::toggle"
-            block <li> marker "* " at 35.20,7179 size 588.80x16
-              line at y 7179: "  * [79]Box::take"
-            block <li> marker "* " at 35.20,7211 size 588.80x16
-              line at y 7211: "  * [80]Box::map"
-            block <li> marker "* " at 35.20,7243 size 588.80x16
-              line at y 7243: "  * [81]Rc::map"
-            block <li> marker "* " at 35.20,7275 size 588.80x16
-              line at y 7275: "  * [82]Arc::map"
-            block <li> marker "* " at 35.20,7307 size 588.80x16
-              line at y 7307: "  * [83]impl AsRef<T> for !"
-            block <li> marker "* " at 35.20,7339 size 588.80x16
-              line at y 7339: "  * [84]impl AsMut<T> for !"
-            block <li> marker "* " at 35.20,7371 size 588.80x16
-              line at y 7371: "  * [85]core::mem::DropGuard"
-            block <li> marker "* " at 35.20,7403 size 588.80x16
-              line at y 7403: "  * [86]core::mem::conjure_zst"
-            block <li> marker "* " at 35.20,7435 size 588.80x16
-              line at y 7435: "  * [87]UnsafeCell::replace"
-            block <li> marker "* " at 35.20,7467 size 588.80x16
-              line at y 7467: "  * [88]UnsafeCell::as_ref_unchecked"
-            block <li> marker "* " at 35.20,7499 size 588.80x16
-              line at y 7499: "  * [89]UnsafeCell::as_mut_unchecked"
-            block <li> marker "* " at 35.20,7531 size 588.80x16
-              line at y 7531: "  * [90]str::trim_prefix"
-            block <li> marker "* " at 35.20,7563 size 588.80x16
-              line at y 7563: "  * [91]str::trim_suffix"
-            block <li> marker "* " at 35.20,7595 size 588.80x16
-              line at y 7595: "  * [92][T]::trim_prefix"
-            block <li> marker "* " at 35.20,7627 size 588.80x16
-              line at y 7627: "  * [93][T]::trim_suffix"
-            block <li> marker "* " at 35.20,7659 size 588.80x16
-              line at y 7659: "  * [94]Path::trim_prefix"
-            block <li> marker "* " at 35.20,7691 size 588.80x16
-              line at y 7691: "  * [95]Vec::from_fn"
-            block <li> marker "* " at 35.20,7723 size 588.80x16
-              line at y 7723: "  * [96]os::windows::process::CommandExt::show_window"
-          block <h3#other-changes> at 16,7779 size 608x16
-            line at y 7779: "  [97] Other changes"
-          block <p> at 16,7827 size 608x16
-            line at y 7827: "  Check out everything that changed in [98]Rust, [99]Cargo, and [100]Clippy."
-          anonymous block at 16,7883 size 608x16
-            line at y 7883: "  [101] Contributors to 1.100.0"
-          block <p> at 16,7899 size 608x32
-            line at y 7899: "  Many people came together to create Rust 1.100.0. We couldn't have done it"
-            line at y 7915: "  without all of you. [102]Thanks!"
-          block <section> at 16,7971 size 608x178
-            block <ol> at 16,8001 size 608x48
-              block <li#fn-not_a_method> marker "1. " at 35.20,8001 size 588.80x48
-                block <p> at 35.20,8001 size 588.80x48
-                  line at y 8001: " 1. it has deliberately been chosen not to be a method to avoid name"
-                  line at y 8017: "    collisions with the DerefMut-enabled method resolution on the inner type."
-                  line at y 8033: "    [103]↩"
-    block <footer> at 0,8209 size 640x386
-      block <div> at 0,8239 size 640x326
-        block <div> at 16,8239 size 608x280
-          float <div#get-help> at 16,8255 size 186.45x152
-            block <h4> at 16,8255 size 186.45x16
-              line at y 8255: "  Get help!"
-            block <ul> at 16,8303 size 186.45x64
-              block <li> at 16,8303 size 186.45x16
-                line at y 8303: "  [104]Documentation"
-              block <li> at 16,8335 size 186.45x32
-                line at y 8335: "  [105]Contact the Rust"
-                line at y 8351: "  Team"
-          float <div> at 226.77,8255 size 186.45x264
-            block <h4> at 226.77,8255 size 186.45x16
-              line at y 8255: "                            Terms and policies"
-            block <ul> at 226.77,8303 size 186.45x176
-              block <li> at 226.77,8303 size 186.45x16
-                line at y 8303: "                            [106]Code of Conduct"
-              block <li> at 226.77,8335 size 186.45x16
-                line at y 8335: "                            [107]Licenses"
-              block <li> at 226.77,8367 size 186.45x32
-                line at y 8367: "                            [108]Logo Policy and"
-                line at y 8383: "                            Media Guide"
-              block <li> at 226.77,8415 size 186.45x32
-                line at y 8415: "                            [109]Security"
-                line at y 8431: "                            Disclosures"
-              block <li> at 226.77,8463 size 186.45x16
-                line at y 8463: "                            [110]All Policies"
-          float <div> at 437.55,8255 size 186.45x264
-            block <h4> at 437.55,8255 size 186.45x16
-              line at y 8255: "                                                       Social"
-            block <div> at 437.55,8303 size 186.45x64
-              block <a> link 111 "https://social.rust-lang.org/@rust" at 437.55,8303 size 104x16
-                line at y 8303: "                                                       [111]Mastodon"
-              block <a> link 112 "https://bsky.app/profile/rust-lang.org" at 437.55,8319 size 96x16
-                line at y 8319: "                                                       [112]Bluesky"
-              block <a> link 113 "https://www.youtube.com/channel/UCaYhcUwRBNscFNUKTjgPFiA" at 437.55,8335 size 96x16
-                line at y 8335: "                                                       [113]YouTube"
-              block <a> link 114 "https://discord.gg/rust-lang" at 437.55,8351 size 96x16
-                line at y 8351: "                                                       [114]Discord"
-              block <a> link 115 "https://github.com/rust-lang" at 533.55,8351 size 88x16
-                line at y 8351: "                                                                   [115]GitHub"
-            block <h4> at 437.55,8399 size 186.45x16
-              line at y 8399: "                                                       RSS"
-            block <ul> at 437.55,8431 size 186.45x48
-              block <li> at 437.55,8431 size 186.45x16
-                line at y 8431: "                                                       [116]Main Blog"
-              block <li> at 437.55,8463 size 186.45x16
-                line at y 8463: "                                                       [117]\"Inside Rust\" Blog"
-        block <div> at 16,8519 size 608x46
-          line at y 8549: "         Maintained by the Rust Team. See a typo? [118]Send a fix here!"
+block <html> at 0,0 size 640x9040
+  block <body> at 0,0 size 640x9040
+    block <nav> at 0,0 size 640x96
+      block <div> at 16,0 size 592x16
+        line at y 0: "                                [1] Rust Blog"
+      block <ul> at 16,16 size 592x80
+        block <li> at 52,16 size 120x32
+          line at y 16: "           [2]Rust"
+        block <li> at 172,16 size 144x32
+          line at y 16: "                          [3]Install"
+        block <li> at 316,16 size 128x32
+          line at y 16: "                                            [4]Learn"
+        block <li> at 444,16 size 128x32
+          line at y 16: "                                                            [5]Tools"
+        block <li> at 148,48 size 168x32
+          line at y 48: "                       [6]Governance"
+        block <li> at 316,48 size 160x32
+          line at y 48: "                                            [7]Community"
+    block <section#Announcing Rust 1.100.0> at 0,96 size 640x8544
+      block <div> at 0,128 size 640x8448
+        block <header> at 16,128 size 608x128
+          anonymous block at 16,160 size 608x16
+            line at y 160: "  Announcing Rust 1.100.0"
+          block <div> at 6,192 size 729.60x0
+        block <div> at 16,192 size 608x16
+          line at y 192: "  Nov. 12, 2026 · The Rust Release Team"
+        block <div> at 16,272 size 608x8304
+          block <p> at 16,272 size 608x48
+            line at y 272: "  The Rust team is happy to announce a new version of Rust, 1.100.0. Rust is a"
+            line at y 288: "  programming language empowering everyone to build reliable and efficient"
+            line at y 304: "  software."
+          block <p> at 16,368 size 608x32
+            line at y 368: "  If you have a previous version of Rust installed via rustup, you can get"
+            line at y 384: "  1.100.0 with:"
+          block <pre> at 16,448 size 608x48
+            block <code> at 19.20,448 size 601.60x48
+              line at y 464: "     $ rustup update stable"
+          block <p> at 16,544 size 608x48
+            line at y 544: "  If you don't have it already, you can get [8]rustup from the appropriate"
+            line at y 560: "  page on our website, and check out the [9]detailed release notes for"
+            line at y 576: "  1.100.0."
+          block <p> at 16,640 size 608x64
+            line at y 640: "  If you'd like to help us out by testing future releases, you might consider"
+            line at y 656: "  updating locally to use the beta channel (rustup default beta) or the"
+            line at y 672: "  nightly channel (rustup default nightly). Please [10]report any bugs you"
+            line at y 688: "  might come across!"
+          anonymous block at 16,752 size 608x16
+            line at y 752: "  [11] What's in 1.100.0 stable"
+          block <ul> at 16,768 size 608x240
+            block <li> marker "* " at 35.20,768 size 588.80x16
+              line at y 768: "  * [12]Never type"
+            block <li> marker "* " at 35.20,800 size 588.80x16
+              line at y 800: "  * [13]Allocator API"
+            block <li> marker "* " at 35.20,832 size 588.80x16
+              line at y 832: "  * [14]DropGuard API"
+            block <li> marker "* " at 35.20,864 size 588.80x16
+              line at y 864: "  * [15]Conjuring zero-sized types"
+            block <li> marker "* " at 35.20,896 size 588.80x16
+              line at y 896: "  * [16]Reporting unused dependencies in Cargo"
+            block <li> marker "* " at 35.20,928 size 588.80x16
+              line at y 928: "  * [17]Reducing Cargo cache collisions"
+            block <li> marker "* " at 35.20,960 size 588.80x16
+              line at y 960: "  * [18]Cargo min-publish-age"
+            block <li> marker "* " at 35.20,992 size 588.80x16
+              line at y 992: "  * [19]Stabilized APIs"
+          block <h3#never-type> at 16,1056 size 608x16
+            line at y 1056: "  [20] Never type"
+          block <p> at 16,1104 size 608x32
+            line at y 1104: "  After 10 years and 5 failed stabilization attempts, the [21]never type is"
+            line at y 1120: "  finally stable! This also completes the [22]project goal for this work."
+          block <p> at 16,1184 size 608x80
+            line at y 1184: "  The never type, spelled ! in code, is the canonical uninhabited type. It"
+            line at y 1200: "  represents the type of diverging computations – computations which never"
+            line at y 1216: "  resolve to any value – where any code that follows is unreachable."
+            line at y 1232: "  Expressions that terminate control flow, such as return, break, and"
+            line at y 1248: "  [23]std::process::exit, also have the type !."
+          block <p> at 16,1312 size 608x64
+            line at y 1312: "  Since having a value of the never type is impossible, Rust permits a"
+            line at y 1328: "  never-to-any coercion, allowing to turn ! into any other type (this is what"
+            line at y 1344: "  distinguishes it from any other uninhabited types). This can be used, for"
+            line at y 1360: "  example, to not return a value from one of the branches of a match or an if:"
+          block <pre> at 16,1424 size 608x192
+            block <code> at 19.20,1424 size 601.60x192
+              line at y 1440: "     fn mrrrow(option: Option<u32>) {"
+              line at y 1456: "         let value = match option {"
+              line at y 1472: "             // `x` has type `u32`"
+              line at y 1488: "             Some(x) => x,"
+              line at y 1504: "             // `return` has type `!`, which is then coerced to `u32`,"
+              line at y 1520: "             // allowing the `match` to pass type checking."
+              line at y 1536: "             None => return,"
+              line at y 1552: "         };"
+              line at y 1568: "         // ..."
+              line at y 1584: "     }"
+          block <p> at 16,1664 size 608x48
+            line at y 1664: "  While the never type could already be used and observed this way, and even"
+            line at y 1680: "  named in the return type of functions (-> !), this release allows naming the"
+            line at y 1696: "  never type anywhere:"
+          block <pre> at 16,1760 size 608x112
+            block <code> at 19.20,1760 size 601.60x112
+              line at y 1776: "     fn infallible_unwrap<T>(res: Result<T, !>) -> T {"
+              line at y 1792: "         // ^^ writing `Result<_, !>` was not allowed before"
+              line at y 1808: "         let Ok(v) = res;"
+              line at y 1824: "         v"
+              line at y 1840: "     }"
+          block <p> at 16,1920 size 608x80
+            line at y 1920: "  Additionally this release changes [24]Infallible to be an alias to the never"
+            line at y 1936: "  type. That makes all old APIs that used Infallible be compatible with using"
+            line at y 1952: "  !. This was the plan ever since the introduction of Infallible and is one of"
+            line at y 1968: "  the reasons why the never type stabilization was so hard (waffle gave a"
+            line at y 1984: "  [25]talk about some of the troubles of the stabilization)."
+          block <p> at 16,2048 size 608x112
+            line at y 2048: "  Unfortunately, to allow changing Infallible, we had to introduce a breaking"
+            line at y 2064: "  change. This release changes the \"never type fallback\" from () to ! in"
+            line at y 2080: "  editions before 2024 (i.e. 2015, 2018, and 2021), similarly to what has"
+            line at y 2096: "  [26]already been done in edition 2024. This should largely be unnoticeable,"
+            line at y 2112: "  but can affect code in some rare cases (for example when ignoring a result"
+            line at y 2128: "  of a function returning a generic parameter). Note that this change might"
+            line at y 2144: "  also make the compiler detect more code as unreachable."
+          block <p> at 16,2208 size 608x80
+            line at y 2208: "  We tried to minimize the impact of this breaking change as much as possible,"
+            line at y 2224: "  by providing future compatibility warnings far in advance and releasing"
+            line at y 2240: "  fixes to public crates that have been broken by this. If a dependency is"
+            line at y 2256: "  failing due to issues with the never type, consider updating it, as a fix"
+            line at y 2272: "  might have already been released for it."
+          block <h3#allocator-api> at 16,2336 size 608x16
+            line at y 2336: "  [27] Allocator API"
+          block <p> at 16,2384 size 608x64
+            line at y 2384: "  This release brings about the stabilization of the core parts of"
+            line at y 2400: "  [28]allocator_api, enabling library authors to define custom allocators that"
+            line at y 2416: "  can be used together with certain standard library types - currently Vec and"
+            line at y 2432: "  Box. These are enabled through the newly-stabilized [29]Allocator trait."
+          block <p> at 16,2496 size 608x80
+            line at y 2496: "  This is the foundation of the [30]Allocators 1.0 project goal. A lot remains"
+            line at y 2512: "  to be done still, including expanding the API surface usable with custom"
+            line at y 2528: "  allocators and stabilizing their use on more collections and pointer types;"
+            line at y 2544: "  with the core trait and design out of the way though, expect to see more"
+            line at y 2560: "  being stabilized soon!"
+          block <h3#dropguard-run-a-closure-on-every-exit-path> at 16,2624 size 608x16
+            line at y 2624: "  [31] DropGuard: run a closure on every exit path"
+          block <p> at 16,2672 size 608x48
+            line at y 2672: "  The Drop trait in Rust makes it possible to run code when a variable goes"
+            line at y 2688: "  out of scope, regardless of whether we return, ?, or panic. Drop being a"
+            line at y 2704: "  part of types means that [32]in Rust you never have to close a socket."
+          block <p> at 16,2768 size 608x64
+            line at y 2768: "  Implementing Drop can however feel a little inconvenient when all you want"
+            line at y 2784: "  is to run some code unconditionally when a function exits. This is why we’re"
+            line at y 2800: "  introducing core::mem::DropGuard: a new helper type that runs a closure when"
+            line at y 2816: "  dropped."
+          block <p> at 16,2880 size 608x48
+            line at y 2880: "  DropGuard takes two arguments: a variable and a closure. It implements Deref"
+            line at y 2896: "  and DerefMut so you can keep working with the variable as normal. But when"
+            line at y 2912: "  dropped it runs the closure and consumes the variable."
+          block <p> at 16,2976 size 608x80
+            line at y 2976: "  DropGuard also implements a dismiss associated function[33][1] which returns"
+            line at y 2992: "  the variable from the guard without running the destructor. This makes it"
+            line at y 3008: "  possible to quickly implement all-or-nothing transaction-like APIs with a"
+            line at y 3024: "  rollback. Here is an example implementing a parser which uses a guard to"
+            line at y 3040: "  roll back mutations in case of failure:"
+          block <pre> at 16,3104 size 608x320
+            block <code> at 19.20,3104 size 601.60x320
+              line at y 3120: "     use std::mem::DropGuard;"
+              line at y 3136: "     use std::num::ParseIntError;"
+              line at y 3152: ""
+              line at y 3168: "     /// Attempt to parse all `strings` and push them into `nums`."
+              line at y 3184: "     /// If parsing any of them fails, `nums` remains unchanged."
+              line at y 3200: "     fn parse_all(nums: &mut Vec<u32>, strings: &[&str]) -> Result<(), ParseIntError> {"
+              line at y 3216: "         let len = nums.len();"
+              line at y 3232: "         let mut nums = DropGuard::new(nums, move |nums| {"
+              line at y 3248: "             nums.truncate(len);    // ← 1. Reset the vec on failure"
+              line at y 3264: "         });"
+              line at y 3280: ""
+              line at y 3296: "         for s in strings {"
+              line at y 3312: "             nums.push(s.parse()?); // ← 2. If `?` returns an error, roll back"
+              line at y 3328: "         }"
+              line at y 3344: ""
+              line at y 3360: "         DropGuard::dismiss(nums);  // ← 3. Parsing successful, dismiss the guard"
+              line at y 3376: "         Ok(())"
+              line at y 3392: "     }"
+          block <h3#conjuring-zero-sized-types> at 16,3472 size 608x16
+            line at y 3472: "  [34] Conjuring zero-sized types"
+          block <p> at 16,3520 size 608x64
+            line at y 3520: "  As Rust's [35]unsafe code guidelines are still being decided, it became"
+            line at y 3536: "  clear that it would be very useful to decide what exactly it means to create"
+            line at y 3552: "  zero-sized types in an unsafe way, and what we should recommend for people"
+            line at y 3568: "  to do this."
+          block <p> at 16,3632 size 608x32
+            line at y 3632: "  This question is answered in Rust 1.100 with a single function:"
+            line at y 3648: "  [36]std::mem::conjure_zst."
+          block <p> at 16,3712 size 608x64
+            line at y 3712: "  Instead of transmuting (), MaybeUninit::uninit().assume_init(), or various"
+            line at y 3728: "  other incantations, this is the dedicated way to create a value of a"
+            line at y 3744: "  zero-sized type when you know that doing so is safe to do. If an inhabited"
+            line at y 3760: "  type has no size, we know exactly what value it must be: nothing."
+          block <p> at 16,3824 size 608x96
+            line at y 3824: "  Of course, APIs often rely on the inability to construct such types for"
+            line at y 3840: "  safety, and that's why this function is unsafe. For example, PyO3's"
+            line at y 3856: "  [37]Python<'py> is a zero-sized marker token that represents holding the"
+            line at y 3872: "  Python GIL (global interpreter lock). Many of Python's APIs require holding"
+            line at y 3888: "  this lock to be safe, but conjuring a token from thin air would allow safe"
+            line at y 3904: "  PyO3 calls to violate that precondition."
+          block <h3#reporting-unused-dependencies-in-cargo> at 16,3968 size 608x16
+            line at y 3968: "  [38] Reporting unused dependencies in Cargo"
+          block <p> at 16,4016 size 608x96
+            line at y 4016: "  Building dependencies that are no longer used or are only needed for"
+            line at y 4032: "  specific platforms can slow down builds. Rustc has the"
+            line at y 4048: "  unused_crate_dependencies lint for this but it has false positives when used"
+            line at y 4064: "  with Cargo because dependencies may be shared between multiple build"
+            line at y 4080: "  targets, e.g. dependencies.tracing-subscriber being available for every bin"
+            line at y 4096: "  in a package when only some may use it."
+          block <p> at 16,4160 size 608x16
+            line at y 4160: "  Cargo now reports unused dependencies to users, e.g."
+          block <pre> at 16,4224 size 608x160
+            block <code> at 19.20,4224 size 601.60x160
+              line at y 4240: "     warning: unused dependency `tracing-subscriber`"
+              line at y 4256: "       --> Cargo.toml:23:1"
+              line at y 4272: "        |"
+              line at y 4288: "     23 | tracing-subscriber.workspace = true"
+              line at y 4304: "        | ^^^^^^^^^^^^^^^^^^"
+              line at y 4320: "        |"
+              line at y 4336: "        = note: `cargo::unused_dependencies` is set to `warn` by default"
+              line at y 4352: "     help: consider removing the dependency on `tracing-subscriber`"
+          block <p> at 16,4432 size 608x96
+            line at y 4432: "  A limitation of this warning is that it will only appear when building every"
+            line at y 4448: "  build target that may use an entry in a dependencies table. For example,"
+            line at y 4464: "  running cargo check --bin foo won't show warnings for unused [dependencies]"
+            line at y 4480: "  because another bin may be present that uses them. No warning will be shown"
+            line at y 4496: "  for unused dev-dependencies because there isn't a way to ensure every"
+            line at y 4512: "  development build target is built."
+          block <p> at 16,4576 size 608x48
+            line at y 4576: "  This warning is being introduced as part of a new linting system for Cargo,"
+            line at y 4592: "  controlled by the [lints.cargo] table in Cargo.toml, completing this"
+            line at y 4608: "  [39]project goal. See also the [40]other lints that have been introduced."
+          block <h3#reducing-cargo-cache-collisions> at 16,4672 size 608x16
+            line at y 4672: "  [41] Reducing Cargo cache collisions"
+          block <p> at 16,4720 size 608x144
+            line at y 4720: "  Cargo builds all libraries and binaries in the build-dir and then uplifts"
+            line at y 4736: "  final artifacts to the target-dir. At this time, these share a common parent"
+            line at y 4752: "  directory. Different build configurations, like --features, can lead to"
+            line at y 4768: "  different copies of libraries and binaries in the build-dir. These copies"
+            line at y 4784: "  are kept unique by a build-configuration hash but this hash was not always"
+            line at y 4800: "  applied due to platform constraints. This can lead to extra rebuilds, missed"
+            line at y 4816: "  rebuilds, confusion over what binaries or libraries are used, and so on."
+            line at y 4832: "  These problems get exacerbated when sharing a build-dir across git"
+            line at y 4848: "  worktrees."
+          block <p> at 16,4912 size 608x64
+            line at y 4912: "  The build-dir now consistently applies the build-configuration hash to all"
+            line at y 4928: "  content by organizing the directories around their build step, rather than"
+            line at y 4944: "  their file type, and moving the hash from a file's name to the parent"
+            line at y 4960: "  directory."
+          block <p> at 16,5024 size 608x80
+            line at y 5024: "  This work began with the [42]build directory layout project goal in 2025,"
+            line at y 5040: "  and its stabilization is a milestone toward a new [43]project goal,"
+            line at y 5056: "  unblocking future improvements such as cache garbage collection,"
+            line at y 5072: "  cross-workspace cache de-duplication, cross-workspace caching, and fine"
+            line at y 5088: "  grain locking."
+          block <p> at 16,5152 size 608x80
+            line at y 5152: "  We previously published a [44]call for testing for the changes that are now"
+            line at y 5168: "  taking effect. While this is an internal change, this may break build"
+            line at y 5184: "  processes and tests that had workarounds for missing or incomplete features."
+            line at y 5200: "  In some cases, the workaround is no longer needed. See [45]cargo#17287 for"
+            line at y 5216: "  possible solutions and to add any new use cases."
+          block <h3#cargo-min-publish-age-a-k-a-dependency-cooldowns> at 16,5280 size 608x16
+            line at y 5280: "  [46] Cargo min-publish-age a.k.a. dependency cooldowns"
+          block <p> at 16,5328 size 608x80
+            line at y 5328: "  Malicious versions of packages are often caught within hours or days after"
+            line at y 5344: "  being published, by either automated scanners or by the community. Rust"
+            line at y 5360: "  1.100 stabilizes Cargo's min-publish-age aware dependency resolution, which"
+            line at y 5376: "  lets you wait for that window before it picks up newly published versions."
+            line at y 5392: "  This practice is also known as dependency cooldowns."
+          block <p> at 16,5456 size 608x16
+            line at y 5456: "  You can opt in via [47].cargo/config.toml:"
+          block <pre> at 16,5520 size 608x64
+            block <code> at 19.20,5520 size 601.60x64
+              line at y 5536: "     [registry]"
+              line at y 5552: "     global-min-publish-age = \"3 days\""
+          block <p> at 16,5632 size 608x32
+            line at y 5632: "  When selecting versions, Cargo now skips any version published more recently"
+            line at y 5648: "  than that, and tells you what it held back:"
+          block <pre> at 16,5712 size 608x112
+            block <code> at 19.20,5712 size 601.60x112
+              line at y 5728: "     $ cargo update"
+              line at y 5744: "         Updating crates.io index"
+              line at y 5760: "          Locking 2 packages to highest compatible version as of min-publish-age"
+              line at y 5776: "           Adding cc v1.11.0 (available: v1.18.0, published 3 hours ago)"
+              line at y 5792: "           Adding clap 4.6.7 (available: 4.6.9, published 2 days ago)"
+          block <p> at 16,5872 size 608x32
+            line at y 5872: "  When a new version is needed right away, you can override the check for a"
+            line at y 5888: "  single update:"
+          block <pre> at 16,5952 size 608x80
+            block <code> at 19.20,5952 size 601.60x80
+              line at y 5968: "     $ CARGO_RESOLVER_INCOMPATIBLE_PUBLISH_AGE=allow cargo update clap --precise 4.6.9"
+              line at y 5984: "         Updating crates.io index"
+              line at y 6000: "         Updating clap 4.6.7 -> clap 4.6.9 (published 2 days ago, minimum age 3 days)"
+          block <p> at 16,6080 size 608x32
+            line at y 6080: "  The newer version will be recorded in Cargo.lock and kept from then on until"
+            line at y 6096: "  a later cargo update re-resolves it."
+          block <p> at 16,6160 size 608x16
+            line at y 6160: "  A few things to keep in mind:"
+          block <ul> at 16,6224 size 608x224
+            block <li> marker "* " at 35.20,6224 size 588.80x32
+              block <p> at 35.20,6224 size 588.80x32
+                line at y 6224: "  * This depends on the registry recording when each version was published."
+                line at y 6240: "    Versions without a pubtime field in the index are never held back."
+            block <li> marker "* " at 35.20,6304 size 588.80x48
+              block <p> at 35.20,6304 size 588.80x48
+                line at y 6304: "  * cargo install ignores the minimum publish age, for both the installed"
+                line at y 6320: "    crate and its dependencies. Pin a version with cargo install foo@1.2.3 if"
+                line at y 6336: "    needed."
+            block <li> marker "* " at 35.20,6400 size 588.80x48
+              block <p> at 35.20,6400 size 588.80x48
+                line at y 6400: "  * Cooldowns reduce the risk from some supply chain attacks but are not a"
+                line at y 6416: "    complete defense on their own. Please keep reviewing dependency updates"
+                line at y 6432: "    as you otherwise would."
+          block <p> at 16,6496 size 608x48
+            line at y 6496: "  Further work to protect the ecosystem is planned under the [48]crates.io"
+            line at y 6512: "  supply chain hardening project goal, including quarantine support and"
+            line at y 6528: "  automated detection of suspicious releases."
+          block <h3#stabilized-apis> at 16,6592 size 608x16
+            line at y 6592: "  [49] Stabilized APIs"
+          block <ul> at 16,6640 size 608x1488
+            block <li> marker "* " at 35.20,6640 size 588.80x16
+              line at y 6640: "  * [50]impl PartialEq<Cow<'_, [U]>> for Vec<T, A>"
+            block <li> marker "* " at 35.20,6672 size 588.80x16
+              line at y 6672: "  * [51]impl PartialEq<Cow<'_, [U]>> for &[T]"
+            block <li> marker "* " at 35.20,6704 size 588.80x16
+              line at y 6704: "  * [52]impl PartialEq<Cow<'_, [U]>> for &mut [T]"
+            block <li> marker "* " at 35.20,6736 size 588.80x16
+              line at y 6736: "  * [53]std::alloc::Allocator"
+            block <li> marker "* " at 35.20,6768 size 588.80x16
+              line at y 6768: "  * [54]std::alloc::Global"
+            block <li> marker "* " at 35.20,6800 size 588.80x16
+              line at y 6800: "  * [55]std::alloc::System"
+            block <li> marker "* " at 35.20,6832 size 588.80x16
+              line at y 6832: "  * [56]impl Allocator for Global"
+            block <li> marker "* " at 35.20,6864 size 588.80x16
+              line at y 6864: "  * [57]impl Allocator for System"
+            block <li> marker "* " at 35.20,6896 size 588.80x16
+              line at y 6896: "  * [58]impl<A: Allocator> Allocator for &A"
+            block <li> marker "* " at 35.20,6928 size 588.80x16
+              line at y 6928: "  * [59]impl<T: Allocator, A: Allocator> Allocator for Box<T, A>"
+            block <li> marker "* " at 35.20,6960 size 588.80x16
+              line at y 6960: "  * [60]impl<A: Allocator> Allocator for &mut A"
+            block <li> marker "* " at 35.20,6992 size 588.80x16
+              line at y 6992: "  * [61]impl<T: Allocator, A: Allocator> Allocator for Arc<T, A>"
+            block <li> marker "* " at 35.20,7024 size 588.80x16
+              line at y 7024: "  * [62]impl<T: Allocator, A: Allocator> Allocator for Rc<T, A>"
+            block <li> marker "* " at 35.20,7056 size 588.80x16
+              line at y 7056: "  * [63]Box::new_in"
+            block <li> marker "* " at 35.20,7088 size 588.80x16
+              line at y 7088: "  * [64]Box::from_raw_in"
+            block <li> marker "* " at 35.20,7120 size 588.80x16
+              line at y 7120: "  * [65]Box::from_non_null_in"
+            block <li> marker "* " at 35.20,7152 size 588.80x16
+              line at y 7152: "  * [66]Box::into_raw_with_allocator"
+            block <li> marker "* " at 35.20,7184 size 588.80x16
+              line at y 7184: "  * [67]Box::into_non_null_with_allocator"
+            block <li> marker "* " at 35.20,7216 size 588.80x16
+              line at y 7216: "  * [68]Box::allocator"
+            block <li> marker "* " at 35.20,7248 size 588.80x16
+              line at y 7248: "  * [69]Vec::new_in"
+            block <li> marker "* " at 35.20,7280 size 588.80x16
+              line at y 7280: "  * [70]Vec::with_capacity_in"
+            block <li> marker "* " at 35.20,7312 size 588.80x16
+              line at y 7312: "  * [71]Vec::from_raw_parts_in"
+            block <li> marker "* " at 35.20,7344 size 588.80x16
+              line at y 7344: "  * [72]Vec::from_parts_in"
+            block <li> marker "* " at 35.20,7376 size 588.80x16
+              line at y 7376: "  * [73]Vec::into_raw_parts_with_allocator"
+            block <li> marker "* " at 35.20,7408 size 588.80x16
+              line at y 7408: "  * [74]Vec::into_parts_with_allocator"
+            block <li> marker "* " at 35.20,7440 size 588.80x16
+              line at y 7440: "  * [75]Vec::allocator"
+            block <li> marker "* " at 35.20,7472 size 588.80x16
+              line at y 7472: "  * [76]Child::main_thread_handle"
+            block <li> marker "* " at 35.20,7504 size 588.80x16
+              line at y 7504: "  * [77]impl Default for std::sync::Once"
+            block <li> marker "* " at 35.20,7536 size 588.80x16
+              line at y 7536: "  * [78]bool::toggle"
+            block <li> marker "* " at 35.20,7568 size 588.80x16
+              line at y 7568: "  * [79]Box::take"
+            block <li> marker "* " at 35.20,7600 size 588.80x16
+              line at y 7600: "  * [80]Box::map"
+            block <li> marker "* " at 35.20,7632 size 588.80x16
+              line at y 7632: "  * [81]Rc::map"
+            block <li> marker "* " at 35.20,7664 size 588.80x16
+              line at y 7664: "  * [82]Arc::map"
+            block <li> marker "* " at 35.20,7696 size 588.80x16
+              line at y 7696: "  * [83]impl AsRef<T> for !"
+            block <li> marker "* " at 35.20,7728 size 588.80x16
+              line at y 7728: "  * [84]impl AsMut<T> for !"
+            block <li> marker "* " at 35.20,7760 size 588.80x16
+              line at y 7760: "  * [85]core::mem::DropGuard"
+            block <li> marker "* " at 35.20,7792 size 588.80x16
+              line at y 7792: "  * [86]core::mem::conjure_zst"
+            block <li> marker "* " at 35.20,7824 size 588.80x16
+              line at y 7824: "  * [87]UnsafeCell::replace"
+            block <li> marker "* " at 35.20,7856 size 588.80x16
+              line at y 7856: "  * [88]UnsafeCell::as_ref_unchecked"
+            block <li> marker "* " at 35.20,7888 size 588.80x16
+              line at y 7888: "  * [89]UnsafeCell::as_mut_unchecked"
+            block <li> marker "* " at 35.20,7920 size 588.80x16
+              line at y 7920: "  * [90]str::trim_prefix"
+            block <li> marker "* " at 35.20,7952 size 588.80x16
+              line at y 7952: "  * [91]str::trim_suffix"
+            block <li> marker "* " at 35.20,7984 size 588.80x16
+              line at y 7984: "  * [92][T]::trim_prefix"
+            block <li> marker "* " at 35.20,8016 size 588.80x16
+              line at y 8016: "  * [93][T]::trim_suffix"
+            block <li> marker "* " at 35.20,8048 size 588.80x16
+              line at y 8048: "  * [94]Path::trim_prefix"
+            block <li> marker "* " at 35.20,8080 size 588.80x16
+              line at y 8080: "  * [95]Vec::from_fn"
+            block <li> marker "* " at 35.20,8112 size 588.80x16
+              line at y 8112: "  * [96]os::windows::process::CommandExt::show_window"
+          block <h3#other-changes> at 16,8176 size 608x16
+            line at y 8176: "  [97] Other changes"
+          block <p> at 16,8224 size 608x16
+            line at y 8224: "  Check out everything that changed in [98]Rust, [99]Cargo, and [100]Clippy."
+          anonymous block at 16,8288 size 608x16
+            line at y 8288: "  [101] Contributors to 1.100.0"
+          block <p> at 16,8304 size 608x32
+            line at y 8304: "  Many people came together to create Rust 1.100.0. We couldn't have done it"
+            line at y 8320: "  without all of you. [102]Thanks!"
+          block <section> at 16,8384 size 608x192
+            block <ol> at 16,8416 size 608x48
+              block <li#fn-not_a_method> marker "1. " at 35.20,8416 size 588.80x48
+                block <p> at 35.20,8416 size 588.80x48
+                  line at y 8416: " 1. it has deliberately been chosen not to be a method to avoid name"
+                  line at y 8432: "    collisions with the DerefMut-enabled method resolution on the inner type."
+                  line at y 8448: "    [103]↩"
+    block <footer> at 0,8640 size 640x400
+      block <div> at 0,8672 size 640x336
+        block <div> at 16,8672 size 608x288
+          float <div#get-help> at 16,8688 size 186.45x160
+            block <h4> at 16,8688 size 186.45x16
+              line at y 8688: "  Get help!"
+            block <ul> at 16,8736 size 186.45x64
+              block <li> at 16,8736 size 186.45x16
+                line at y 8736: "  [104]Documentation"
+              block <li> at 16,8768 size 186.45x32
+                line at y 8768: "  [105]Contact the Rust"
+                line at y 8784: "  Team"
+          float <div> at 226.77,8688 size 186.45x272
+            block <h4> at 226.77,8688 size 186.45x16
+              line at y 8688: "                            Terms and policies"
+            block <ul> at 226.77,8736 size 186.45x176
+              block <li> at 226.77,8736 size 186.45x16
+                line at y 8736: "                            [106]Code of Conduct"
+              block <li> at 226.77,8768 size 186.45x16
+                line at y 8768: "                            [107]Licenses"
+              block <li> at 226.77,8800 size 186.45x32
+                line at y 8800: "                            [108]Logo Policy and"
+                line at y 8816: "                            Media Guide"
+              block <li> at 226.77,8848 size 186.45x32
+                line at y 8848: "                            [109]Security"
+                line at y 8864: "                            Disclosures"
+              block <li> at 226.77,8896 size 186.45x16
+                line at y 8896: "                            [110]All Policies"
+          float <div> at 437.55,8688 size 186.45x272
+            block <h4> at 437.55,8688 size 186.45x16
+              line at y 8688: "                                                       Social"
+            block <div> at 437.55,8736 size 186.45x64
+              block <a> link 111 "https://social.rust-lang.org/@rust" at 437.55,8736 size 104x16
+                line at y 8736: "                                                       [111]Mastodon"
+              block <a> link 112 "https://bsky.app/profile/rust-lang.org" at 437.55,8752 size 96x16
+                line at y 8752: "                                                       [112]Bluesky"
+              block <a> link 113 "https://www.youtube.com/channel/UCaYhcUwRBNscFNUKTjgPFiA" at 437.55,8768 size 96x16
+                line at y 8768: "                                                       [113]YouTube"
+              block <a> link 114 "https://discord.gg/rust-lang" at 437.55,8784 size 96x16
+                line at y 8784: "                                                       [114]Discord"
+              block <a> link 115 "https://github.com/rust-lang" at 533.55,8784 size 88x16
+                line at y 8784: "                                                                   [115]GitHub"
+            block <h4> at 437.55,8832 size 186.45x16
+              line at y 8832: "                                                       RSS"
+            block <ul> at 437.55,8864 size 186.45x48
+              block <li> at 437.55,8864 size 186.45x16
+                line at y 8864: "                                                       [116]Main Blog"
+              block <li> at 437.55,8896 size 186.45x16
+                line at y 8896: "                                                       [117]\"Inside Rust\" Blog"
+        block <div> at 16,8960 size 608x48
+          line at y 8992: "         Maintained by the Rust Team. See a typo? [118]Send a fix here!"

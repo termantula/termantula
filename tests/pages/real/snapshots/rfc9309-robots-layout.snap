@@ -3,9 +3,9 @@ source: tests/pages.rs
 expression: layout
 input_file: tests/pages/real/rfc9309-robots.html
 ---
-block <html> at 0,24 size 640x9272.80
-  block <body> at 32,24 size 576x9272.80
-    block <div#internal-metadata> at 32,56 size 576x16
+block <html> at 0,32 size 640x9632
+  block <body> at 32,32 size 576x9632
+    block <div#internal-metadata> at 32,64 size 576x16
       block <dl#identifiers> at 40,64 size 560x0
         float <dt> at 40,64 size 128x16
           line at y 64: "     Stream:"
@@ -29,793 +29,793 @@ block <html> at 0,24 size 640x9272.80
           line at y 128: "                         2070-1721"
         float <dt> at 40,144 size 128x16
           line at y 144: "     Authors:"
-        float <dd> at 200,144 size 104x128
-          block <div> at 200,144 size 80x20
+        float <dd> at 200,144 size 104x112
+          block <div> at 200,144 size 80x16
             block <div> at 200,144 size 80x16
               line at y 144: "                         M. Koster"
-          block <div> at 200,164 size 80x36
-            block <div> at 200,164 size 80x16
-              line at y 164: "                         G. Illyes"
-            block <div> at 200,180 size 80x16
-              line at y 180: "                         Google LLC"
-          block <div> at 200,200 size 80x36
-            block <div> at 200,200 size 80x16
-              line at y 200: "                         H. Zeller"
-            block <div> at 200,216 size 80x16
-              line at y 216: "                         Google LLC"
-          block <div> at 200,236 size 80x36
-            block <div> at 200,236 size 80x16
-              line at y 236: "                         L. Sassman"
-            block <div> at 200,252 size 80x16
-              line at y 252: "                         Google LLC"
-    block <h1#rfcnum> at 32,272 size 576x32
-      line at y 288: "    RFC 9309"
-    block <h1#title> at 32,288 size 576x48
-      line at y 304: "    Robots Exclusion Protocol"
-    block <section#section-abstract> at 32,326 size 576x151
-      block <h2#abstract> at 32,326 size 576x47
-        line at y 357: "    [2]Abstract"
-      block <p#section-abstract-1> at 32,381 size 576x96
-        line at y 381: "    This document specifies and extends the \"Robots Exclusion Protocol\""
-        line at y 397: "    method originally defined by Martijn Koster in 1994 for service owners"
-        line at y 413: "    to control how content served by their services may be accessed, if at"
-        line at y 429: "    all, by automatic clients known as crawlers. Specifically, it adds"
-        line at y 445: "    definition language for the protocol, instructions for handling errors,"
-        line at y 461: "    and instructions for caching."
-    block <div#status-of-memo> at 32,475 size 576x231
-      block <section#section-boilerplate.1> at 32,475 size 576x231
-        block <h2#name-status-of-this-memo> at 32,475 size 576x47
-          line at y 506: "    [3]Status of This Memo"
-        block <p#section-boilerplate.1-1> at 32,530 size 576x16
-          line at y 530: "    This is an Internet Standards Track document."
-        block <p#section-boilerplate.1-2> at 32,562 size 576x80
-          line at y 562: "    This document is a product of the Internet Engineering Task Force"
-          line at y 578: "    (IETF). It represents the consensus of the IETF community. It has"
-          line at y 594: "    received public review and has been approved for publication by the"
-          line at y 610: "    Internet Engineering Steering Group (IESG). Further information on"
-          line at y 626: "    Internet Standards is available in Section 2 of RFC 7841."
-        block <p#section-boilerplate.1-3> at 32,658 size 576x48
-          line at y 658: "    Information about the current status of this document, any errata, and"
-          line at y 674: "    how to provide feedback on it may be obtained at"
-          line at y 690: "    [4]https://www.rfc-editor.org/info/rfc9309."
-    block <div#copyright> at 32,704 size 576x231
-      block <section#section-boilerplate.2> at 32,704 size 576x231
-        block <h2#name-copyright-notice> at 32,704 size 576x47
-          line at y 735: "    [5]Copyright Notice"
-        block <p#section-boilerplate.2-1> at 32,759 size 576x32
-          line at y 759: "    Copyright (c) 2022 IETF Trust and the persons identified as the document"
-          line at y 775: "    authors. All rights reserved."
-        block <p#section-boilerplate.2-2> at 32,807 size 576x128
-          line at y 807: "    This document is subject to BCP 78 and the IETF Trust's Legal Provisions"
-          line at y 823: "    Relating to IETF Documents ([6]https://trustee.ietf.org/license-info) in"
-          line at y 839: "    effect on the date of publication of this document. Please review these"
-          line at y 855: "    documents carefully, as they describe your rights and restrictions with"
-          line at y 871: "    respect to this document. Code Components extracted from this document"
-          line at y 887: "    must include Revised BSD License text as described in Section 4.e of the"
-          line at y 903: "    Trust Legal Provisions and are provided without warranty as described in"
-          line at y 919: "    the Revised BSD License."
-    block <div#introduction> at 32,933 size 576x421
-      block <section#section-1> at 32,933 size 576x421
-        block <h2#name-introduction> at 32,933 size 576x47
-          line at y 964: "    [9]1. [10]Introduction"
-        block <p#section-1-1> at 32,988 size 576x64
-          line at y 988: "    This document applies to services that provide resources that clients"
-          line at y 1004: "    can access through URIs as defined in [[11]RFC3986]. For example, in the"
-          line at y 1020: "    context of HTTP, a browser is a client that displays the content of a"
-          line at y 1036: "    web page."
-        block <p#section-1-2> at 32,1068 size 576x48
-          line at y 1068: "    Crawlers are automated clients. Search engines, for instance, have"
-          line at y 1084: "    crawlers to recursively traverse links for indexing as defined in"
-          line at y 1100: "    [[12]RFC8288]."
-        block <p#section-1-3> at 32,1132 size 576x64
-          line at y 1132: "    It may be inconvenient for service owners if crawlers visit the entirety"
-          line at y 1148: "    of their URI space. This document specifies the rules originally defined"
-          line at y 1164: "    by the \"Robots Exclusion Protocol\" [[13]ROBOTSTXT] that crawlers are"
-          line at y 1180: "    requested to honor when accessing URIs."
-        block <p#section-1-4> at 32,1212 size 576x16
-          line at y 1212: "    These rules are not a form of access authorization."
-        block <div#requirements-language> at 32,1226 size 576x128
-          block <section#section-1.1> at 32,1226 size 576x128
-            block <h3#name-requirements-language> at 32,1226 size 576x40
-              line at y 1250: "    [14]1.1. [15]Requirements Language"
-            block <p#section-1.1-1> at 32,1274 size 576x80
-              line at y 1274: "    The key words \"MUST\", \"MUST NOT\", \"REQUIRED\", \"SHALL\", \"SHALL NOT\","
-              line at y 1290: "    \"SHOULD\", \"SHOULD NOT\", \"RECOMMENDED\", \"NOT RECOMMENDED\", \"MAY\", and"
-              line at y 1306: "    \"OPTIONAL\" in this document are to be interpreted as described in BCP 14"
-              line at y 1322: "    [[16]RFC2119] [[17]RFC8174] when, and only when, they appear in all"
-              line at y 1338: "    capitals, as shown here."
-    block <div#specification> at 32,1352 size 576x5055.80
-      block <section#section-2> at 32,1352 size 576x5055.80
-        block <h2#name-specification> at 32,1352 size 576x47
-          line at y 1383: "    [18]2. [19]Specification"
-        block <div#protocol-definition> at 32,1389 size 576x220.80
-          block <section#section-2.1> at 32,1389 size 576x220.80
-            block <h3#name-protocol-definition> at 32,1389 size 576x40
-              line at y 1413: "    [20]2.1. [21]Protocol Definition"
-            block <p#section-2.1-1> at 32,1437 size 576x48
-              line at y 1437: "    The protocol language consists of rule(s) and group(s) that the service"
-              line at y 1453: "    makes available in a file named \"robots.txt\" as described in [22]Section"
-              line at y 1469: "    2.3:"
-            anonymous block at 32,1501 size 576x0
-            block <dl#section-2.1-2> at 32,1501 size 576x108.80
-              anonymous block at 32,1501 size 576x0
-                float <dt#section-2.1-2.1> at 32,1501 size 40x16
-                  line at y 1501: "    Rule:"
-              block <dd#section-2.1-2.2> at 56,1501 size 552x32
-                line at y 1501: "           A line with a key-value pair that defines how a crawler may"
-                line at y 1517: "       access URIs. See [23]Section 2.2.2."
-              block <dd> at 72,1545.80 size 536x0
-              anonymous block at 32,1545.80 size 576x0
-                float <dt#section-2.1-2.3> at 32,1545.80 size 48x16
-                  line at y 1545.80: "    Group:"
-              block <dd#section-2.1-2.4> at 56,1545.80 size 552x64
-                line at y 1545.80: "            One or more user-agent lines that are followed by one or more"
-                line at y 1561.80: "       rules. The group is terminated by a user-agent line or end of file."
-                line at y 1577.80: "       See [24]Section 2.2.1. The last group may have no rules, which means"
-                line at y 1593.80: "       it implicitly allows everything."
-              block <dd> at 72,1622.60 size 536x0
-        block <div#formal-syntax> at 32,1607.80 size 576x3560.00
-          block <section#section-2.2> at 32,1607.80 size 576x3560.00
-            block <h3#name-formal-syntax> at 32,1607.80 size 576x40
-              line at y 1631.80: "    [25]2.2. [26]Formal Syntax"
-            block <p#section-2.2-1> at 32,1655.80 size 576x32
-              line at y 1655.80: "    Below is an Augmented Backus-Naur Form (ABNF) description, as described"
-              line at y 1671.80: "    in [[27]RFC5234]."
-            block <div#section-2.2-2> at 32,1703.80 size 576x672
-              block <pre> at 32,1703.80 size 576x672
-                line at y 1719.80: "       robotstxt = *(group / emptyline)"
-                line at y 1735.80: "       group = startgroupline                ; We start with a user-agent"
-                line at y 1751.80: "                                             ; line"
-                line at y 1767.80: "              *(startgroupline / emptyline)  ; ... and possibly more"
-                line at y 1783.80: "                                             ; user-agent lines"
-                line at y 1799.80: "              *(rule / emptyline)            ; followed by rules relevant"
-                line at y 1815.80: "                                             ; for the preceding"
-                line at y 1831.80: "                                             ; user-agent lines"
-                line at y 1847.80: ""
-                line at y 1863.80: "       startgroupline = *WS \"user-agent\" *WS \":\" *WS product-token EOL"
-                line at y 1879.80: ""
-                line at y 1895.80: "       rule = *WS (\"allow\" / \"disallow\") *WS \":\""
-                line at y 1911.80: "             *WS (path-pattern / empty-pattern) EOL"
-                line at y 1927.80: ""
-                line at y 1943.80: "       ; parser implementors: define additional lines you need (for"
-                line at y 1959.80: "       ; example, Sitemaps)."
-                line at y 1975.80: ""
-                line at y 1991.80: "       product-token = identifier / \"*\""
-                line at y 2007.80: "       path-pattern = \"/\" *UTF8-char-noctl ; valid URI path pattern"
-                line at y 2023.80: "       empty-pattern = *WS"
-                line at y 2039.80: ""
-                line at y 2055.80: "       identifier = 1*(%x2D / %x41-5A / %x5F / %x61-7A)"
-                line at y 2071.80: "       comment = \"#\" *(UTF8-char-noctl / WS / \"#\")"
-                line at y 2087.80: "       emptyline = EOL"
-                line at y 2103.80: "       EOL = *WS [comment] NL ; end-of-line may have"
-                line at y 2119.80: "                              ; optional trailing comment"
-                line at y 2135.80: "       NL = %x0D / %x0A / %x0D.0A"
-                line at y 2151.80: "       WS = %x20 / %x09"
-                line at y 2167.80: ""
-                line at y 2183.80: "       ; UTF8 derived from RFC 3629, but excluding control characters"
-                line at y 2199.80: ""
-                line at y 2215.80: "       UTF8-char-noctl = UTF8-1-noctl / UTF8-2 / UTF8-3 / UTF8-4"
-                line at y 2231.80: "       UTF8-1-noctl = %x21 / %x22 / %x24-7F ; excluding control, space, \"#\""
-                line at y 2247.80: "       UTF8-2 = %xC2-DF UTF8-tail"
-                line at y 2263.80: "       UTF8-3 = %xE0 %xA0-BF UTF8-tail / %xE1-EC 2UTF8-tail /"
-                line at y 2279.80: "                %xED %x80-9F UTF8-tail / %xEE-EF 2UTF8-tail"
-                line at y 2295.80: "       UTF8-4 = %xF0 %x90-BF 2UTF8-tail / %xF1-F3 3UTF8-tail /"
-                line at y 2311.80: "                %xF4 %x80-8F 2UTF8-tail"
-                line at y 2327.80: ""
-                line at y 2343.80: "       UTF8-tail = %x80-BF"
-            block <div#the-user-agent-line> at 32,2357.80 size 576x1152
-              block <section#section-2.2.1> at 32,2357.80 size 576x1152
-                block <h4#name-the-user-agent-line> at 32,2357.80 size 576x40
-                  line at y 2381.80: "    [28]2.2.1. [29]The User-Agent Line"
-                block <p#section-2.2.1-1> at 32,2405.80 size 576x176
-                  line at y 2405.80: "    Crawlers set their own name, which is called a product token, to find"
-                  line at y 2421.80: "    relevant groups. The product token MUST contain only uppercase and"
-                  line at y 2437.80: "    lowercase letters (\"a-z\" and \"A-Z\"), underscores (\"_\"), and hyphens"
-                  line at y 2453.80: "    (\"-\"). The product token SHOULD be a substring of the identification"
-                  line at y 2469.80: "    string that the crawler sends to the service. For example, in the case"
-                  line at y 2485.80: "    of HTTP [[30]RFC9110], the product token SHOULD be a substring in the"
-                  line at y 2501.80: "    User-Agent header. The identification string SHOULD describe the purpose"
-                  line at y 2517.80: "    of the crawler. Here's an example of a User-Agent HTTP request header"
-                  line at y 2533.80: "    with a link pointing to a page describing the purpose of the ExampleBot"
-                  line at y 2549.80: "    crawler, which appears as a substring in the User-Agent HTTP header and"
-                  line at y 2565.80: "    as a product token in the robots.txt user-agent line:"
-                anonymous block at 32,2597.80 size 576x0
-                block <div#fig-1> at 32,2597.80 size 576x176
-                  block <figure#figure-1> at 32,2597.80 size 576x176
-                    block <div#section-2.2.1-2.1> at 32,2597.80 size 576x144
-                      block <pre> at 59,2613.80 size 522x128
-                        line at y 2613.80: "       +==========================================+========================+"
-                        line at y 2629.80: "       | User-Agent HTTP header                   | robots.txt user-agent  |"
-                        line at y 2645.80: "       |                                          | line                   |"
-                        line at y 2661.80: "       +==========================================+========================+"
-                        line at y 2677.80: "       | User-Agent: Mozilla/5.0 (compatible;     | user-agent: ExampleBot |"
-                        line at y 2693.80: "       | ExampleBot/0.1;                          |                        |"
-                        line at y 2709.80: "       | https://www.example.com/bot.html)        |                        |"
-                        line at y 2725.80: "       +------------------------------------------+------------------------+"
-                    block <figcaption> at 32,2741.80 size 576x32
-                      line at y 2741.80: "    [31]Figure 1: [32]Example of a User-Agent HTTP header and robots.txt"
-                      line at y 2757.80: "    user-agent line for the ExampleBot product token"
-                block <p#section-2.2.1-3> at 32,2789.80 size 576x32
-                  line at y 2789.80: "    Note that the product token (ExampleBot) is a substring of the"
-                  line at y 2805.80: "    User-Agent HTTP header."
-                block <p#section-2.2.1-4> at 32,2837.80 size 576x80
-                  line at y 2837.80: "    Crawlers MUST use case-insensitive matching to find the group that"
-                  line at y 2853.80: "    matches the product token and then obey the rules of the group. If there"
-                  line at y 2869.80: "    is more than one group matching the user-agent, the matching groups'"
-                  line at y 2885.80: "    rules MUST be combined into one group and parsed according to"
-                  line at y 2901.80: "    [33]Section 2.2.2."
-                anonymous block at 32,2933.80 size 576x0
-                block <div#fig-2> at 32,2933.80 size 576x224
-                  block <figure#figure-2> at 32,2933.80 size 576x224
-                    block <div#section-2.2.1-5.1> at 32,2933.80 size 576x192
-                      block <pre> at 59,2949.80 size 522x176
-                        line at y 2949.80: "       +========================================+========================+"
-                        line at y 2965.80: "       | Two groups that match the same product | Merged group           |"
-                        line at y 2981.80: "       | token exactly                          |                        |"
-                        line at y 2997.80: "       +========================================+========================+"
-                        line at y 3013.80: "       | user-agent: ExampleBot                 | user-agent: ExampleBot |"
-                        line at y 3029.80: "       | disallow: /foo                         | disallow: /foo         |"
-                        line at y 3045.80: "       | disallow: /bar                         | disallow: /bar         |"
-                        line at y 3061.80: "       |                                        | disallow: /baz         |"
-                        line at y 3077.80: "       | user-agent: ExampleBot                 |                        |"
-                        line at y 3093.80: "       | disallow: /baz                         |                        |"
-                        line at y 3109.80: "       +----------------------------------------+------------------------+"
-                    block <figcaption> at 32,3125.80 size 576x32
-                      line at y 3125.80: "    [34]Figure 2: [35]Example of how to merge two robots.txt groups that"
-                      line at y 3141.80: "    match the same product token"
-                block <p#section-2.2.1-6> at 32,3173.80 size 576x32
-                  line at y 3173.80: "    If no matching group exists, crawlers MUST obey the group with a"
-                  line at y 3189.80: "    user-agent line with the \"*\" value, if present."
-                anonymous block at 32,3221.80 size 576x0
-                block <div#fig-3> at 32,3221.80 size 576x224
-                  block <figure#figure-3> at 32,3221.80 size 576x224
-                    block <div#section-2.2.1-7.1> at 32,3221.80 size 576x192
-                      block <pre> at 59,3237.80 size 522x176
-                        line at y 3237.80: "       +==================================+======================+"
-                        line at y 3253.80: "       | Two groups that don't explicitly | Applicable group for |"
-                        line at y 3269.80: "       | match ExampleBot                 | ExampleBot           |"
-                        line at y 3285.80: "       +==================================+======================+"
-                        line at y 3301.80: "       | user-agent: *                    | user-agent: *        |"
-                        line at y 3317.80: "       | disallow: /foo                   | disallow: /foo       |"
-                        line at y 3333.80: "       | disallow: /bar                   | disallow: /bar       |"
-                        line at y 3349.80: "       |                                  |                      |"
-                        line at y 3365.80: "       | user-agent: BazBot               |                      |"
-                        line at y 3381.80: "       | disallow: /baz                   |                      |"
-                        line at y 3397.80: "       +----------------------------------+----------------------+"
-                    block <figcaption> at 32,3413.80 size 576x32
-                      line at y 3413.80: "    [36]Figure 3: [37]Example of no matching groups other than the \"*\" for"
-                      line at y 3429.80: "    the ExampleBot product token"
-                block <p#section-2.2.1-8> at 32,3461.80 size 576x48
-                  line at y 3461.80: "    If no group matches the product token and there is no group with a"
-                  line at y 3477.80: "    user-agent line with the \"*\" value, or no groups are present at all, no"
-                  line at y 3493.80: "    rules apply."
-            block <div#the-allow-and-disallow-lines> at 32,3507.80 size 576x912.00
-              block <section#section-2.2.2> at 32,3507.80 size 576x912.00
-                block <h4#name-the-allow-and-disallow-line> at 32,3507.80 size 576x40
-                  line at y 3531.80: "    [38]2.2.2. [39]The \"Allow\" and \"Disallow\" Lines"
-                block <p#section-2.2.2-1> at 32,3555.80 size 576x32
-                  line at y 3555.80: "    These lines indicate whether accessing a URI that matches the"
-                  line at y 3571.80: "    corresponding path is allowed or disallowed."
-                block <p#section-2.2.2-2> at 32,3603.80 size 576x160
-                  line at y 3603.80: "    To evaluate if access to a URI is allowed, a crawler MUST match the"
-                  line at y 3619.80: "    paths in \"allow\" and \"disallow\" rules against the URI. The matching"
-                  line at y 3635.80: "    SHOULD be case sensitive. The matching MUST start with the first octet"
-                  line at y 3651.80: "    of the path. The most specific match found MUST be used. The most"
-                  line at y 3667.80: "    specific match is the match that has the most octets. Duplicate rules in"
-                  line at y 3683.80: "    a group MAY be deduplicated. If an \"allow\" rule and a \"disallow\" rule"
-                  line at y 3699.80: "    are equivalent, then the \"allow\" rule SHOULD be used. If no match is"
-                  line at y 3715.80: "    found amongst the rules in a group for a matching user-agent or there"
-                  line at y 3731.80: "    are no rules in the group, the URI is allowed. The /robots.txt URI is"
-                  line at y 3747.80: "    implicitly allowed."
-                block <p#section-2.2.2-3> at 32,3779.80 size 576x64
-                  line at y 3779.80: "    Octets in the URI and robots.txt paths outside the range of the ASCII"
-                  line at y 3795.80: "    coded character set, and those in the reserved range defined by"
-                  line at y 3811.80: "    [[40]RFC3986], MUST be percent-encoded as defined by [[41]RFC3986] prior"
-                  line at y 3827.80: "    to comparison."
-                block <p#section-2.2.2-4> at 32,3859.80 size 576x96
-                  line at y 3859.80: "    If a percent-encoded ASCII octet is encountered in the URI, it MUST be"
-                  line at y 3875.80: "    unencoded prior to comparison, unless it is a reserved character in the"
-                  line at y 3891.80: "    URI as defined by [[42]RFC3986] or the character is outside the"
-                  line at y 3907.80: "    unreserved character range. The match evaluates positively if and only"
-                  line at y 3923.80: "    if the end of the path from the rule is reached before a difference in"
-                  line at y 3939.80: "    octets is encountered."
-                block <p#section-2.2.2-5> at 32,3971.80 size 576x16
-                  line at y 3971.80: "    For example:"
-                anonymous block at 32,4003.80 size 576x0
-                block <div#fig-4> at 32,4003.80 size 576x304.00
-                  block <figure#figure-4> at 32,4003.80 size 576x304.00
-                    block <div#section-2.2.2-6.1> at 32,4003.80 size 576x288.00
-                      block <pre> at 59,4019.80 size 522x272.00
-                        line at y 4019.80: "       +==================+=======================+=======================+"
-                        line at y 4035.80: "       | Path             | Encoded Path          | Path to Match         |"
-                        line at y 4051.80: "       +==================+=======================+=======================+"
-                        line at y 4067.80: "       | /foo/bar?baz=quz | /foo/bar?baz=quz      | /foo/bar?baz=quz      |"
-                        line at y 4083.80: "       +------------------+-----------------------+-----------------------+"
-                        line at y 4099.80: "       | /foo/bar?baz=    | /foo/bar?baz=         | /foo/bar?baz=         |"
-                        line at y 4115.80: "       | https://foo.bar  | https%3A%2F%2Ffoo.bar | https%3A%2F%2Ffoo.bar |"
-                        line at y 4131.80: "       +------------------+-----------------------+-----------------------+"
-                        line at y 4147.80: "       | /foo/bar/        | /foo/bar/%E3%83%84    | /foo/bar/%E3%83%84    |"
-                        line at y 4163.80: "       | U+E38384         |                       |                       |"
-                        line at y 4179.80: "       +------------------+-----------------------+-----------------------+"
-                        line at y 4195.80: "       | /foo/            | /foo/bar/%E3%83%84    | /foo/bar/%E3%83%84    |"
-                        line at y 4211.80: "       | bar/%E3%83%84    |                       |                       |"
-                        line at y 4227.80: "       +------------------+-----------------------+-----------------------+"
-                        line at y 4243.80: "       | /foo/            | /foo/bar/%62%61%7A    | /foo/bar/baz          |"
-                        line at y 4259.80: "       | bar/%62%61%7A    |                       |                       |"
-                        line at y 4275.80: "       +------------------+-----------------------+-----------------------+"
-                    block <figcaption> at 32,4291.80 size 576x16
-                      line at y 4291.80: "    [43]Figure 4: [44]Examples of matching percent-encoded URI components"
-                block <p#section-2.2.2-7> at 32,4323.80 size 576x48
-                  line at y 4323.80: "    The crawler SHOULD ignore \"disallow\" and \"allow\" rules that are not in"
-                  line at y 4339.80: "    any group (for example, any rule that precedes the first user-agent"
-                  line at y 4355.80: "    line)."
-                block <p#section-2.2.2-8> at 32,4387.80 size 576x32
-                  line at y 4387.80: "    Implementors MAY bridge encoding mismatches if they detect that the"
-                  line at y 4403.80: "    robots.txt file is not UTF-8 encoded."
-            block <div#special-characters> at 32,4417.80 size 576x576
-              block <section#section-2.2.3> at 32,4417.80 size 576x576
-                block <h4#name-special-characters> at 32,4417.80 size 576x40
-                  line at y 4441.80: "    [45]2.2.3. [46]Special Characters"
-                block <p#section-2.2.3-1> at 32,4465.80 size 576x16
-                  line at y 4465.80: "    Crawlers MUST support the following special characters:"
-                anonymous block at 32,4497.80 size 576x0
-                block <div#fig-5> at 32,4497.80 size 576x272
-                  block <figure#figure-5> at 32,4497.80 size 576x272
-                    block <div#section-2.2.3-2.1> at 32,4497.80 size 576x256
-                      block <pre> at 59,4513.80 size 522x240
-                        line at y 4513.80: "       +===========+===================+==============================+"
-                        line at y 4529.80: "       | Character | Description       | Example                      |"
-                        line at y 4545.80: "       +===========+===================+==============================+"
-                        line at y 4561.80: "       | #         | Designates a line | allow: / # comment in line   |"
-                        line at y 4577.80: "       |           | comment.          |                              |"
-                        line at y 4593.80: "       |           |                   | # comment on its own line    |"
-                        line at y 4609.80: "       +-----------+-------------------+------------------------------+"
-                        line at y 4625.80: "       | $         | Designates the    | allow: /this/path/exactly$   |"
-                        line at y 4641.80: "       |           | end of the match  |                              |"
-                        line at y 4657.80: "       |           | pattern.          |                              |"
-                        line at y 4673.80: "       +-----------+-------------------+------------------------------+"
-                        line at y 4689.80: "       | *         | Designates 0 or   | allow: /this/*/exactly       |"
-                        line at y 4705.80: "       |           | more instances of |                              |"
-                        line at y 4721.80: "       |           | any character.    |                              |"
-                        line at y 4737.80: "       +-----------+-------------------+------------------------------+"
-                    block <figcaption> at 32,4753.80 size 576x16
-                      line at y 4753.80: "    [47]Figure 5: [48]List of special characters in robots.txt files"
-                block <p#section-2.2.3-3> at 32,4785.80 size 576x32
-                  line at y 4785.80: "    If crawlers match special characters verbatim in the URI, crawlers"
-                  line at y 4801.80: "    SHOULD use \"%\" encoding. For example:"
-                anonymous block at 32,4833.80 size 576x0
-                block <div#fig-6> at 32,4833.80 size 576x160
-                  block <figure#figure-6> at 32,4833.80 size 576x160
-                    block <div#section-2.2.3-4.1> at 32,4833.80 size 576x144
-                      block <pre> at 59,4849.80 size 522x128
-                        line at y 4849.80: "       +============================+====================================+"
-                        line at y 4865.80: "       | Percent-encoded Pattern    | URI                                |"
-                        line at y 4881.80: "       +============================+====================================+"
-                        line at y 4897.80: "       | /path/file-with-a-%2A.html | https://www.example.com/path/      |"
-                        line at y 4913.80: "       |                            | file-with-a-*.html                 |"
-                        line at y 4929.80: "       +----------------------------+------------------------------------+"
-                        line at y 4945.80: "       | /path/foo-%24              | https://www.example.com/path/foo-$ |"
-                        line at y 4961.80: "       +----------------------------+------------------------------------+"
-                    block <figcaption> at 32,4977.80 size 576x16
-                      line at y 4977.80: "    [49]Figure 6: [50]Example of percent-encoding"
-            block <div#other-records> at 32,4991.80 size 576x176
-              block <section#section-2.2.4> at 32,4991.80 size 576x176
-                block <h4#name-other-records> at 32,4991.80 size 576x40
-                  line at y 5015.80: "    [51]2.2.4. [52]Other Records"
-                block <p#section-2.2.4-1> at 32,5039.80 size 576x64
-                  line at y 5039.80: "    Crawlers MAY interpret other records that are not part of the robots.txt"
-                  line at y 5055.80: "    protocol -- for example, \"Sitemaps\" [[53]SITEMAPS]. Crawlers MAY be"
-                  line at y 5071.80: "    lenient when interpreting other records. For example, crawlers may"
-                  line at y 5087.80: "    accept common misspellings of the record."
-                block <p#section-2.2.4-2> at 32,5119.80 size 576x48
-                  line at y 5119.80: "    Parsing of other records MUST NOT interfere with the parsing of"
-                  line at y 5135.80: "    explicitly defined records in [54]Section 2. For example, a \"Sitemaps\""
-                  line at y 5151.80: "    record MUST NOT terminate a group."
-        block <div#access-method> at 32,5165.80 size 576x1038
-          block <section#section-2.3> at 32,5165.80 size 576x1038
-            block <h3#name-access-method> at 32,5165.80 size 576x40
-              line at y 5189.80: "    [55]2.3. [56]Access Method"
-            block <p#section-2.3-1> at 32,5213.80 size 576x64
-              line at y 5213.80: "    The rules MUST be accessible in a file named \"/robots.txt\" (all"
-              line at y 5229.80: "    lowercase) in the top-level path of the service. The file MUST be UTF-8"
-              line at y 5245.80: "    encoded (as defined in [[57]RFC3629]) and Internet Media Type"
-              line at y 5261.80: "    \"text/plain\" (as defined in [[58]RFC2046])."
-            block <p#section-2.3-2> at 32,5293.80 size 576x16
-              line at y 5293.80: "    As per [[59]RFC3986], the URI of the robots.txt file is:"
-            block <p#section-2.3-3> at 32,5325.80 size 576x16
-              line at y 5325.80: "    \"scheme:[//authority]/robots.txt\""
-            block <p#section-2.3-4> at 32,5357.80 size 576x16
-              line at y 5357.80: "    For example, in the context of HTTP or FTP, the URI is:"
-            block <div#section-2.3-5> at 32,5389.80 size 576x80
-              block <pre> at 32,5389.80 size 576x80
-                line at y 5405.80: "                https://www.example.com/robots.txt"
-                line at y 5421.80: ""
-                line at y 5437.80: "                ftp://ftp.example.com/robots.txt"
-            block <div#access-results> at 32,5451.80 size 576x752
-              block <section#section-2.3.1> at 32,5451.80 size 576x752
-                block <h4#name-access-results> at 32,5451.80 size 576x40
-                  line at y 5475.80: "    [60]2.3.1. [61]Access Results"
-                block <div#successful-access> at 32,5507.80 size 576x56
-                  block <section#section-2.3.1.1> at 32,5507.80 size 576x56
-                    block <h5#name-successful-access> at 32,5507.80 size 576x16
-                      line at y 5507.80: "    [62]2.3.1.1. [63]Successful Access"
-                    block <p#section-2.3.1.1-1> at 32,5531.80 size 576x32
-                      line at y 5531.80: "    If the crawler successfully downloads the robots.txt file, the crawler"
-                      line at y 5547.80: "    MUST follow the parseable rules."
-                block <div#redirects> at 32,5579.80 size 576x200
-                  block <section#section-2.3.1.2> at 32,5579.80 size 576x200
-                    block <h5#name-redirects> at 32,5579.80 size 576x16
-                      line at y 5579.80: "    [64]2.3.1.2. [65]Redirects"
-                    block <p#section-2.3.1.2-1> at 32,5603.80 size 576x64
-                      line at y 5603.80: "    It's possible that a server responds to a robots.txt fetch request with"
-                      line at y 5619.80: "    a redirect, such as HTTP 301 or HTTP 302 in the case of HTTP. The"
-                      line at y 5635.80: "    crawlers SHOULD follow at least five consecutive redirects, even across"
-                      line at y 5651.80: "    authorities (for example, hosts in the case of HTTP)."
-                    block <p#section-2.3.1.2-2> at 32,5683.80 size 576x48
-                      line at y 5683.80: "    If a robots.txt file is reached within five consecutive redirects, the"
-                      line at y 5699.80: "    robots.txt file MUST be fetched, parsed, and its rules followed in the"
-                      line at y 5715.80: "    context of the initial authority."
-                    block <p#section-2.3.1.2-3> at 32,5747.80 size 576x32
-                      line at y 5747.80: "    If there are more than five consecutive redirects, crawlers MAY assume"
-                      line at y 5763.80: "    that the robots.txt file is unavailable."
-                block <div#unavailable-status> at 32,5795.80 size 576x152
-                  block <section#section-2.3.1.3> at 32,5795.80 size 576x152
-                    block <h5#name-unavailable-status> at 32,5795.80 size 576x16
-                      line at y 5795.80: "    [66]2.3.1.3. [67]\"Unavailable\" Status"
-                    block <p#section-2.3.1.3-1> at 32,5819.80 size 576x64
-                      line at y 5819.80: "    \"Unavailable\" means the crawler tries to fetch the robots.txt file and"
-                      line at y 5835.80: "    the server responds with status codes indicating that the resource in"
-                      line at y 5851.80: "    question is unavailable. For example, in the context of HTTP, such"
-                      line at y 5867.80: "    status codes are in the 400-499 range."
-                    block <p#section-2.3.1.3-2> at 32,5899.80 size 576x48
-                      line at y 5899.80: "    If a server status code indicates that the robots.txt file is"
-                      line at y 5915.80: "    unavailable to the crawler, then the crawler MAY access any resources on"
-                      line at y 5931.80: "    the server."
-                block <div#unreachable-status> at 32,5963.80 size 576x168
-                  block <section#section-2.3.1.4> at 32,5963.80 size 576x168
-                    block <h5#name-unreachable-status> at 32,5963.80 size 576x16
-                      line at y 5963.80: "    [68]2.3.1.4. [69]\"Unreachable\" Status"
-                    block <p#section-2.3.1.4-1> at 32,5987.80 size 576x64
-                      line at y 5987.80: "    If the robots.txt file is unreachable due to server or network errors,"
-                      line at y 6003.80: "    this means the robots.txt file is undefined and the crawler MUST assume"
-                      line at y 6019.80: "    complete disallow. For example, in the context of HTTP, server errors"
-                      line at y 6035.80: "    are identified by status codes in the 500-599 range."
-                    block <p#section-2.3.1.4-2> at 32,6067.80 size 576x64
-                      line at y 6067.80: "    If the robots.txt file is undefined for a reasonably long period of time"
-                      line at y 6083.80: "    (for example, 30 days), crawlers MAY assume that the robots.txt file is"
-                      line at y 6099.80: "    unavailable as defined in [70]Section 2.3.1.3 or continue to use a"
-                      line at y 6115.80: "    cached copy."
-                block <div#parsing-errors> at 32,6147.80 size 576x56
-                  block <section#section-2.3.1.5> at 32,6147.80 size 576x56
-                    block <h5#name-parsing-errors> at 32,6147.80 size 576x16
-                      line at y 6147.80: "    [71]2.3.1.5. [72]Parsing Errors"
-                    block <p#section-2.3.1.5-1> at 32,6171.80 size 576x32
-                      line at y 6171.80: "    Crawlers MUST try to parse each line of the robots.txt file. Crawlers"
-                      line at y 6187.80: "    MUST use the parseable rules."
-        block <div#caching> at 32,6201.80 size 576x112
-          block <section#section-2.4> at 32,6201.80 size 576x112
-            block <h3#name-caching> at 32,6201.80 size 576x40
-              line at y 6225.80: "    [73]2.4. [74]Caching"
-            block <p#section-2.4-1> at 32,6249.80 size 576x64
-              line at y 6249.80: "    Crawlers MAY cache the fetched robots.txt file's contents. Crawlers MAY"
-              line at y 6265.80: "    use standard cache control as defined in [[75]RFC9111]. Crawlers SHOULD"
-              line at y 6281.80: "    NOT use the cached version for more than 24 hours, unless the robots.txt"
-              line at y 6297.80: "    file is unreachable."
-        block <div#limits> at 32,6311.80 size 576x96
-          block <section#section-2.5> at 32,6311.80 size 576x96
-            block <h3#name-limits> at 32,6311.80 size 576x40
-              line at y 6335.80: "    [76]2.5. [77]Limits"
-            block <p#section-2.5-1> at 32,6359.80 size 576x48
-              line at y 6359.80: "    Crawlers SHOULD impose a parsing limit to protect their systems; see"
-              line at y 6375.80: "    [78]Section 3. The parsing limit MUST be at least 500 kibibytes"
-              line at y 6391.80: "    [[79]KiB]."
-    block <div#security> at 32,6405.80 size 576x464.60
-      block <section#section-3> at 32,6405.80 size 576x464.60
-        block <h2#name-security-considerations> at 32,6405.80 size 576x47
-          line at y 6436.80: "    [80]3. [81]Security Considerations"
-        block <p#section-3-1> at 32,6460.80 size 576x112
-          line at y 6460.80: "    The Robots Exclusion Protocol is not a substitute for valid content"
-          line at y 6476.80: "    security measures. Listing paths in the robots.txt file exposes them"
-          line at y 6492.80: "    publicly and thus makes the paths discoverable. To control access to the"
-          line at y 6508.80: "    URI paths in a robots.txt file, users of the protocol should employ a"
-          line at y 6524.80: "    valid security measure relevant to the application layer on which the"
-          line at y 6540.80: "    robots.txt file is served -- for example, in the case of HTTP, HTTP"
-          line at y 6556.80: "    Authentication as defined in [[82]RFC9110]."
-        block <p#section-3-2> at 32,6588.80 size 576x48
-          line at y 6588.80: "    To protect against attacks against their system, implementors of"
-          line at y 6604.80: "    robots.txt parsing and matching logic should take the following"
-          line at y 6620.80: "    considerations into account:"
-        anonymous block at 32,6652.80 size 576x0
-        block <dl#section-3-3> at 32,6652.80 size 576x217.60
-          anonymous block at 32,6652.80 size 576x0
-            float <dt#section-3-3.1> at 32,6652.80 size 144x16
-              line at y 6652.80: "    Memory management:"
-          block <dd#section-3-3.2> at 56,6652.80 size 552x48
-            line at y 6652.80: "                        [83]Section 2.5 defines the lower limit of bytes"
-            line at y 6668.80: "       that must be processed, which inherently also protects the parser"
-            line at y 6684.80: "       from out-of-memory scenarios."
-          block <dd> at 72,6713.60 size 536x0
-          anonymous block at 32,6713.60 size 576x0
-            float <dt#section-3-3.3> at 32,6713.60 size 152x16
-              line at y 6713.60: "    Invalid characters:"
-          block <dd#section-3-3.4> at 56,6713.60 size 552x64
-            line at y 6713.60: "                         [84]Section 2.2 defines a set of characters that"
-            line at y 6729.60: "       parsers and matchers can expect in robots.txt files. Out-of-bound"
-            line at y 6745.60: "       characters should be rejected as invalid, which limits the available"
-            line at y 6761.60: "       attack vectors that attempt to compromise the system."
-          block <dd> at 72,6790.40 size 536x0
-          anonymous block at 32,6790.40 size 576x0
-            float <dt#section-3-3.5> at 32,6790.40 size 144x16
-              line at y 6790.40: "    Untrusted content:"
-          block <dd#section-3-3.6> at 56,6790.40 size 552x80
-            line at y 6790.40: "                        Implementors should treat the content of a"
-            line at y 6806.40: "       robots.txt file as untrusted content, as defined by the specification"
-            line at y 6822.40: "       of the application layer used. For example, in the context of HTTP,"
-            line at y 6838.40: "       implementors should follow the Security Considerations section of"
-            line at y 6854.40: "       [[85]RFC9110]."
-          block <dd> at 72,6883.20 size 536x0
-    block <div#IANA> at 32,6868.40 size 576x71
-      block <section#section-4> at 32,6868.40 size 576x71
-        block <h2#name-iana-considerations> at 32,6868.40 size 576x47
-          line at y 6899.40: "    [86]4. [87]IANA Considerations"
-        block <p#section-4-1> at 32,6923.40 size 576x16
-          line at y 6923.40: "    This document has no IANA actions."
-    block <div#examples> at 32,6937.40 size 576x937.40
-      block <section#section-5> at 32,6937.40 size 576x937.40
-        block <h2#name-examples> at 32,6937.40 size 576x47
-          line at y 6968.40: "    [88]5. [89]Examples"
-        block <div#simple-example> at 32,6974.40 size 576x710.40
-          block <section#section-5.1> at 32,6974.40 size 576x710.40
-            block <h3#name-simple-example> at 32,6974.40 size 576x40
-              line at y 6998.40: "    [90]5.1. [91]Simple Example"
-            block <p#section-5.1-1> at 32,7022.40 size 576x16
-              line at y 7022.40: "    The following example shows:"
-            anonymous block at 32,7054.40 size 576x0
-            block <dl#section-5.1-2> at 32,7054.40 size 576x310.40
-              anonymous block at 32,7054.40 size 576x0
-                float <dt#section-5.1-2.1> at 32,7054.40 size 16x16
-                  line at y 7054.40: "    *:"
-              block <dd#section-5.1-2.2> at 56,7054.40 size 552x96
-                line at y 7054.40: "        A group that's relevant to all user agents that don't have an"
-                line at y 7070.40: "       explicitly defined matching group. It allows access to the URLs with"
-                line at y 7086.40: "       the /publications/ path prefix, and it restricts access to the URLs"
-                line at y 7102.40: "       with the /example/ path prefix and to all URLs with a .gif suffix."
-                line at y 7118.40: "       The \"*\" character designates any character, including the"
-                line at y 7134.40: "       otherwise-required forward slash; see [92]Section 2.2."
-              block <dd> at 72,7163.20 size 536x0
-              anonymous block at 32,7163.20 size 576x0
-                float <dt#section-5.1-2.3> at 32,7163.20 size 56x16
-                  line at y 7163.20: "    foobot:"
-              block <dd#section-5.1-2.4> at 56,7163.20 size 552x80
-                line at y 7163.20: "             A regular case. A single user agent followed by rules. The"
-                line at y 7179.20: "       crawler only has access to two URL path prefixes on the site --"
-                line at y 7195.20: "       /example/page.html and /example/allowed.gif. The rules of the group"
-                line at y 7211.20: "       are missing the optional space character, which is acceptable as"
-                line at y 7227.20: "       defined in [93]Section 2.2."
-              block <dd> at 72,7256.00 size 536x0
-              anonymous block at 32,7256.00 size 576x0
-                float <dt#section-5.1-2.5> at 32,7256.00 size 144x16
-                  line at y 7256.00: "    barbot and bazbot:"
-              block <dd#section-5.1-2.6> at 56,7256.00 size 552x64
-                line at y 7256.00: "                        A group that's relevant for more than one user"
-                line at y 7272.00: "       agent. The crawlers are not allowed to access the URLs with the"
-                line at y 7288.00: "       /example/page.html path prefix but otherwise have unrestricted access"
-                line at y 7304.00: "       to the rest of the URLs on the site."
-              block <dd> at 72,7332.80 size 536x0
-              anonymous block at 32,7332.80 size 576x0
-                float <dt#section-5.1-2.7> at 32,7332.80 size 56x16
-                  line at y 7332.80: "    quxbot:"
-              block <dd#section-5.1-2.8> at 56,7332.80 size 552x32
-                line at y 7332.80: "             An empty group at the end of the file. The crawler has"
-                line at y 7348.80: "       unrestricted access to the URLs on the site."
-              block <dd> at 72,7377.60 size 536x0
-            block <div#section-5.1-3> at 32,7380.80 size 576x304
-              block <pre> at 32,7380.80 size 576x304
-                line at y 7396.80: "                  User-Agent: *"
-                line at y 7412.80: "                  Disallow: *.gif$"
-                line at y 7428.80: "                  Disallow: /example/"
-                line at y 7444.80: "                  Allow: /publications/"
-                line at y 7460.80: ""
-                line at y 7476.80: "                  User-Agent: foobot"
-                line at y 7492.80: "                  Disallow:/"
-                line at y 7508.80: "                  Allow:/example/page.html"
-                line at y 7524.80: "                  Allow:/example/allowed.gif"
-                line at y 7540.80: ""
-                line at y 7556.80: "                  User-Agent: barbot"
-                line at y 7572.80: "                  User-Agent: bazbot"
-                line at y 7588.80: "                  Disallow: /example/page.html"
-                line at y 7604.80: ""
-                line at y 7620.80: "                  User-Agent: quxbot"
-                line at y 7636.80: ""
-                line at y 7652.80: "                  EOF"
-        block <div#longest-match> at 32,7666.80 size 576x208
-          block <section#section-5.2> at 32,7666.80 size 576x208
-            block <h3#name-longest-match> at 32,7666.80 size 576x40
-              line at y 7690.80: "    [94]5.2. [95]Longest Match"
-            block <p#section-5.2-1> at 32,7714.80 size 576x64
-              line at y 7714.80: "    The following example shows that in the case of two rules, the longest"
-              line at y 7730.80: "    one is used for matching. In the following case,"
-              line at y 7746.80: "    /example/page/disallowed.gif MUST be used for the URI"
-              line at y 7762.80: "    example.com/example/page/disallow.gif."
-            block <div#section-5.2-2> at 32,7794.80 size 576x80
-              block <pre> at 32,7794.80 size 576x80
-                line at y 7810.80: "                  User-Agent: foobot"
-                line at y 7826.80: "                  Allow: /example/page/"
-                line at y 7842.80: "                  Disallow: /example/page/disallowed.gif"
-    block <section#section-6> at 32,7856.80 size 576x931.00
-      block <h2#name-references> at 32,7856.80 size 576x47
-        line at y 7887.80: "    [96]6. [97]References"
-      block <section#section-6.1> at 32,7893.80 size 576x702.40
-        block <h3#name-normative-references> at 32,7893.80 size 576x40
-          line at y 7917.80: "    [98]6.1. [99]Normative References"
-        block <dl> at 32,7949.80 size 576x646.40
-          anonymous block at 32,7949.80 size 576x0
-            float <dt#RFC2046> at 32,7949.80 size 112x16
-              line at y 7949.80: "         [RFC2046]"
-          block <dd> at 160,7949.80 size 448x64
-            line at y 7949.80: "                    Freed, N. and N. Borenstein, \"Multipurpose Internet Mail"
-            line at y 7965.80: "                    Extensions (MIME) Part Two: Media Types\", RFC 2046, DOI"
-            line at y 7981.80: "                    10.17487/RFC2046, November 1996,"
-            line at y 7997.80: "                    <[100]https://www.rfc-editor.org/info/rfc2046>."
-          block <dd> at 160,8026.60 size 448x0
-          anonymous block at 32,8026.60 size 576x0
-            float <dt#RFC2119> at 32,8026.60 size 112x16
-              line at y 8026.60: "         [RFC2119]"
-          block <dd> at 160,8026.60 size 448x64
-            line at y 8026.60: "                    Bradner, S., \"Key words for use in RFCs to Indicate"
-            line at y 8042.60: "                    Requirement Levels\", BCP 14, RFC 2119, DOI"
-            line at y 8058.60: "                    10.17487/RFC2119, March 1997,"
-            line at y 8074.60: "                    <[101]https://www.rfc-editor.org/info/rfc2119>."
-          block <dd> at 160,8103.40 size 448x0
-          anonymous block at 32,8103.40 size 576x0
-            float <dt#RFC3629> at 32,8103.40 size 112x16
-              line at y 8103.40: "         [RFC3629]"
-          block <dd> at 160,8103.40 size 448x48
-            line at y 8103.40: "                    Yergeau, F., \"UTF-8, a transformation format of ISO"
-            line at y 8119.40: "                    10646\", STD 63, RFC 3629, DOI 10.17487/RFC3629, November"
-            line at y 8135.40: "                    2003, <[102]https://www.rfc-editor.org/info/rfc3629>."
-          block <dd> at 160,8164.20 size 448x0
-          anonymous block at 32,8164.20 size 576x0
-            float <dt#RFC3986> at 32,8164.20 size 112x16
-              line at y 8164.20: "         [RFC3986]"
-          block <dd> at 160,8164.20 size 448x64
-            line at y 8164.20: "                    Berners-Lee, T., Fielding, R., and L. Masinter, \"Uniform"
-            line at y 8180.20: "                    Resource Identifier (URI): Generic Syntax\", STD 66, RFC"
-            line at y 8196.20: "                    3986, DOI 10.17487/RFC3986, January 2005,"
-            line at y 8212.20: "                    <[103]https://www.rfc-editor.org/info/rfc3986>."
-          block <dd> at 160,8241.00 size 448x0
-          anonymous block at 32,8241.00 size 576x0
-            float <dt#RFC5234> at 32,8241.00 size 112x16
-              line at y 8241.00: "         [RFC5234]"
-          block <dd> at 160,8241.00 size 448x64
-            line at y 8241.00: "                    Crocker, D., Ed. and P. Overell, \"Augmented BNF for"
-            line at y 8257.00: "                    Syntax Specifications: ABNF\", STD 68, RFC 5234, DOI"
-            line at y 8273.00: "                    10.17487/RFC5234, January 2008,"
-            line at y 8289.00: "                    <[104]https://www.rfc-editor.org/info/rfc5234>."
-          block <dd> at 160,8317.80 size 448x0
-          anonymous block at 32,8317.80 size 576x0
-            float <dt#RFC8174> at 32,8317.80 size 112x16
-              line at y 8317.80: "         [RFC8174]"
-          block <dd> at 160,8317.80 size 448x64
-            line at y 8317.80: "                    Leiba, B., \"Ambiguity of Uppercase vs Lowercase in RFC"
-            line at y 8333.80: "                    2119 Key Words\", BCP 14, RFC 8174, DOI 10.17487/RFC8174,"
-            line at y 8349.80: "                    May 2017,"
-            line at y 8365.80: "                    <[105]https://www.rfc-editor.org/info/rfc8174>."
-          block <dd> at 160,8394.60 size 448x0
-          anonymous block at 32,8394.60 size 576x0
-            float <dt#RFC8288> at 32,8394.60 size 112x16
-              line at y 8394.60: "         [RFC8288]"
-          block <dd> at 160,8394.60 size 448x48
-            line at y 8394.60: "                    Nottingham, M., \"Web Linking\", RFC 8288, DOI"
-            line at y 8410.60: "                    10.17487/RFC8288, October 2017,"
-            line at y 8426.60: "                    <[106]https://www.rfc-editor.org/info/rfc8288>."
-          block <dd> at 160,8455.40 size 448x0
-          anonymous block at 32,8455.40 size 576x0
-            float <dt#RFC9110> at 32,8455.40 size 112x16
-              line at y 8455.40: "         [RFC9110]"
-          block <dd> at 160,8455.40 size 448x64
-            line at y 8455.40: "                    Fielding, R., Ed., Nottingham, M., Ed., and J. Reschke,"
-            line at y 8471.40: "                    Ed., \"HTTP Semantics\", STD 97, RFC 9110, DOI"
-            line at y 8487.40: "                    10.17487/RFC9110, June 2022,"
-            line at y 8503.40: "                    <[107]https://www.rfc-editor.org/info/rfc9110>."
-          block <dd> at 160,8532.20 size 448x0
-          anonymous block at 32,8532.20 size 576x0
-            float <dt#RFC9111> at 32,8532.20 size 112x16
-              line at y 8532.20: "         [RFC9111]"
-          block <dd> at 160,8532.20 size 448x64
-            line at y 8532.20: "                    Fielding, R., Ed., Nottingham, M., Ed., and J. Reschke,"
-            line at y 8548.20: "                    Ed., \"HTTP Caching\", STD 98, RFC 9111, DOI"
-            line at y 8564.20: "                    10.17487/RFC9111, June 2022,"
-            line at y 8580.20: "                    <[108]https://www.rfc-editor.org/info/rfc9111>."
-          block <dd> at 160,8609.00 size 448x0
-      block <section#section-6.2> at 32,8594.20 size 576x193.60
-        block <h3#name-informative-references> at 32,8594.20 size 576x40
-          line at y 8618.20: "    [109]6.2. [110]Informative References"
-        block <dl> at 32,8650.20 size 576x137.60
-          anonymous block at 32,8650.20 size 576x0
-            float <dt#KiB> at 32,8650.20 size 112x16
-              line at y 8650.20: "             [KiB]"
-          block <dd> at 160,8650.20 size 448x48
-            line at y 8650.20: "                    \"Kibibyte\", Simple English Wikipedia, the free"
-            line at y 8666.20: "                    encyclopedia, 17 September 2020,"
-            line at y 8682.20: "                    <[111]https://simple.wikipedia.org/wiki/Kibibyte>."
-          block <dd> at 160,8711.00 size 448x0
-          anonymous block at 32,8711.00 size 576x0
-            float <dt#ROBOTSTXT> at 32,8711.00 size 112x16
-              line at y 8711.00: "       [ROBOTSTXT]"
-          block <dd> at 160,8711.00 size 448x32
-            line at y 8711.00: "                    \"The Web Robots Pages (including /robots.txt)\", 2007,"
-            line at y 8727.00: "                    <[112]https://www.robotstxt.org/>."
-          block <dd> at 160,8755.80 size 448x0
-          anonymous block at 32,8755.80 size 576x0
-            float <dt#SITEMAPS> at 32,8755.80 size 112x16
-              line at y 8755.80: "        [SITEMAPS]"
-          block <dd> at 160,8755.80 size 448x32
-            line at y 8755.80: "                    \"What are Sitemaps? (Sitemap protocol)\", April 2020,"
-            line at y 8771.80: "                    <[113]https://www.sitemaps.org/index.html>."
-          block <dd> at 160,8800.60 size 448x0
-    block <div#authors-addresses> at 32,8785.80 size 576x511
-      block <section#appendix-A> at 32,8785.80 size 576x511
-        block <h2#name-authors-addresses> at 32,8785.80 size 576x47
-          line at y 8816.80: "    [114]Authors' Addresses"
-        block <address> at 32,8848.80 size 480x112
-          block <div> at 32,8848.80 size 480x16
-            line at y 8848.80: "    Martijn Koster"
-          block <div> at 32,8864.80 size 480x16
-            line at y 8864.80: "    Stalworthy Manor Farm"
-          block <div> at 32,8880.80 size 480x16
-            line at y 8880.80: "    Suton Lane"
-          block <div> at 32,8896.80 size 480x16
-            line at y 8896.80: "    Wymondham, Norfolk"
-          block <div> at 32,8912.80 size 480x16
-            line at y 8912.80: "    NR18 9JG"
-          block <div> at 32,8928.80 size 480x16
-            line at y 8928.80: "    United Kingdom"
-          block <div> at 32,8944.80 size 480x16
-            line at y 8944.80: "    Email: [115]m.koster@greenhills.co.uk"
-        block <address> at 32,8976.80 size 480x96
-          block <div> at 32,8976.80 size 480x16
-            line at y 8976.80: "    Gary Illyes"
-          block <div> at 32,8992.80 size 480x16
-            line at y 8992.80: "    Google LLC"
-          block <div> at 32,9008.80 size 480x16
-            line at y 9008.80: "    Brandschenkestrasse 110"
-          block <div> at 32,9024.80 size 480x16
-            line at y 9024.80: "    CH-8002 Zürich"
-          block <div> at 32,9040.80 size 480x16
-            line at y 9040.80: "    Switzerland"
-          block <div> at 32,9056.80 size 480x16
-            line at y 9056.80: "    Email: [116]garyillyes@google.com"
-        block <address> at 32,9088.80 size 480x96
-          block <div> at 32,9088.80 size 480x16
-            line at y 9088.80: "    Henner Zeller"
-          block <div> at 32,9104.80 size 480x16
-            line at y 9104.80: "    Google LLC"
-          block <div> at 32,9120.80 size 480x16
-            line at y 9120.80: "    1600 Amphitheatre Pkwy"
-          block <div> at 32,9136.80 size 480x16
-            line at y 9136.80: "    Mountain View, CA 94043"
-          block <div> at 32,9152.80 size 480x16
-            line at y 9152.80: "    United States of America"
-          block <div> at 32,9168.80 size 480x16
-            line at y 9168.80: "    Email: [117]henner@google.com"
-        block <address> at 32,9200.80 size 480x96
-          block <div> at 32,9200.80 size 480x16
-            line at y 9200.80: "    Lizzi Sassman"
-          block <div> at 32,9216.80 size 480x16
-            line at y 9216.80: "    Google LLC"
-          block <div> at 32,9232.80 size 480x16
-            line at y 9232.80: "    Brandschenkestrasse 110"
-          block <div> at 32,9248.80 size 480x16
-            line at y 9248.80: "    CH-8002 Zürich"
-          block <div> at 32,9264.80 size 480x16
-            line at y 9264.80: "    Switzerland"
-          block <div> at 32,9280.80 size 480x16
-            line at y 9280.80: "    Email: [118]lizzi@google.com"
-    block <div#toc> at 424,0 size 216x23
-      block <section#section-toc.1> at 424,0 size 216x23
+          block <div> at 200,160 size 80x32
+            block <div> at 200,160 size 80x16
+              line at y 160: "                         G. Illyes"
+            block <div> at 200,176 size 80x16
+              line at y 176: "                         Google LLC"
+          block <div> at 200,192 size 80x32
+            block <div> at 200,192 size 80x16
+              line at y 192: "                         H. Zeller"
+            block <div> at 200,208 size 80x16
+              line at y 208: "                         Google LLC"
+          block <div> at 200,224 size 80x32
+            block <div> at 200,224 size 80x16
+              line at y 224: "                         L. Sassman"
+            block <div> at 200,240 size 80x16
+              line at y 240: "                         Google LLC"
+    block <h1#rfcnum> at 32,256 size 576x32
+      line at y 272: "    RFC 9309"
+    block <h1#title> at 32,272 size 576x48
+      line at y 288: "    Robots Exclusion Protocol"
+    block <section#section-abstract> at 32,304 size 576x160
+      block <h2#abstract> at 32,304 size 576x48
+        line at y 336: "    [2]Abstract"
+      block <p#section-abstract-1> at 32,368 size 576x96
+        line at y 368: "    This document specifies and extends the \"Robots Exclusion Protocol\""
+        line at y 384: "    method originally defined by Martijn Koster in 1994 for service owners"
+        line at y 400: "    to control how content served by their services may be accessed, if at"
+        line at y 416: "    all, by automatic clients known as crawlers. Specifically, it adds"
+        line at y 432: "    definition language for the protocol, instructions for handling errors,"
+        line at y 448: "    and instructions for caching."
+    block <div#status-of-memo> at 32,464 size 576x240
+      block <section#section-boilerplate.1> at 32,464 size 576x240
+        block <h2#name-status-of-this-memo> at 32,464 size 576x48
+          line at y 496: "    [3]Status of This Memo"
+        block <p#section-boilerplate.1-1> at 32,528 size 576x16
+          line at y 528: "    This is an Internet Standards Track document."
+        block <p#section-boilerplate.1-2> at 32,560 size 576x80
+          line at y 560: "    This document is a product of the Internet Engineering Task Force"
+          line at y 576: "    (IETF). It represents the consensus of the IETF community. It has"
+          line at y 592: "    received public review and has been approved for publication by the"
+          line at y 608: "    Internet Engineering Steering Group (IESG). Further information on"
+          line at y 624: "    Internet Standards is available in Section 2 of RFC 7841."
+        block <p#section-boilerplate.1-3> at 32,656 size 576x48
+          line at y 656: "    Information about the current status of this document, any errata, and"
+          line at y 672: "    how to provide feedback on it may be obtained at"
+          line at y 688: "    [4]https://www.rfc-editor.org/info/rfc9309."
+    block <div#copyright> at 32,704 size 576x240
+      block <section#section-boilerplate.2> at 32,704 size 576x240
+        block <h2#name-copyright-notice> at 32,704 size 576x48
+          line at y 736: "    [5]Copyright Notice"
+        block <p#section-boilerplate.2-1> at 32,768 size 576x32
+          line at y 768: "    Copyright (c) 2022 IETF Trust and the persons identified as the document"
+          line at y 784: "    authors. All rights reserved."
+        block <p#section-boilerplate.2-2> at 32,816 size 576x128
+          line at y 816: "    This document is subject to BCP 78 and the IETF Trust's Legal Provisions"
+          line at y 832: "    Relating to IETF Documents ([6]https://trustee.ietf.org/license-info) in"
+          line at y 848: "    effect on the date of publication of this document. Please review these"
+          line at y 864: "    documents carefully, as they describe your rights and restrictions with"
+          line at y 880: "    respect to this document. Code Components extracted from this document"
+          line at y 896: "    must include Revised BSD License text as described in Section 4.e of the"
+          line at y 912: "    Trust Legal Provisions and are provided without warranty as described in"
+          line at y 928: "    the Revised BSD License."
+    block <div#introduction> at 32,944 size 576x448
+      block <section#section-1> at 32,944 size 576x448
+        block <h2#name-introduction> at 32,944 size 576x48
+          line at y 976: "    [9]1. [10]Introduction"
+        block <p#section-1-1> at 32,1008 size 576x64
+          line at y 1008: "    This document applies to services that provide resources that clients"
+          line at y 1024: "    can access through URIs as defined in [[11]RFC3986]. For example, in the"
+          line at y 1040: "    context of HTTP, a browser is a client that displays the content of a"
+          line at y 1056: "    web page."
+        block <p#section-1-2> at 32,1088 size 576x48
+          line at y 1088: "    Crawlers are automated clients. Search engines, for instance, have"
+          line at y 1104: "    crawlers to recursively traverse links for indexing as defined in"
+          line at y 1120: "    [[12]RFC8288]."
+        block <p#section-1-3> at 32,1152 size 576x64
+          line at y 1152: "    It may be inconvenient for service owners if crawlers visit the entirety"
+          line at y 1168: "    of their URI space. This document specifies the rules originally defined"
+          line at y 1184: "    by the \"Robots Exclusion Protocol\" [[13]ROBOTSTXT] that crawlers are"
+          line at y 1200: "    requested to honor when accessing URIs."
+        block <p#section-1-4> at 32,1232 size 576x16
+          line at y 1232: "    These rules are not a form of access authorization."
+        block <div#requirements-language> at 32,1248 size 576x144
+          block <section#section-1.1> at 32,1248 size 576x144
+            block <h3#name-requirements-language> at 32,1248 size 576x48
+              line at y 1280: "    [14]1.1. [15]Requirements Language"
+            block <p#section-1.1-1> at 32,1312 size 576x80
+              line at y 1312: "    The key words \"MUST\", \"MUST NOT\", \"REQUIRED\", \"SHALL\", \"SHALL NOT\","
+              line at y 1328: "    \"SHOULD\", \"SHOULD NOT\", \"RECOMMENDED\", \"NOT RECOMMENDED\", \"MAY\", and"
+              line at y 1344: "    \"OPTIONAL\" in this document are to be interpreted as described in BCP 14"
+              line at y 1360: "    [[16]RFC2119] [[17]RFC8174] when, and only when, they appear in all"
+              line at y 1376: "    capitals, as shown here."
+    block <div#specification> at 32,1392 size 576x5264
+      block <section#section-2> at 32,1392 size 576x5264
+        block <h2#name-specification> at 32,1392 size 576x48
+          line at y 1424: "    [18]2. [19]Specification"
+        block <div#protocol-definition> at 32,1424 size 576x240
+          block <section#section-2.1> at 32,1424 size 576x240
+            block <h3#name-protocol-definition> at 32,1424 size 576x48
+              line at y 1456: "    [20]2.1. [21]Protocol Definition"
+            block <p#section-2.1-1> at 32,1488 size 576x48
+              line at y 1488: "    The protocol language consists of rule(s) and group(s) that the service"
+              line at y 1504: "    makes available in a file named \"robots.txt\" as described in [22]Section"
+              line at y 1520: "    2.3:"
+            anonymous block at 32,1552 size 576x0
+            block <dl#section-2.1-2> at 32,1552 size 576x112
+              anonymous block at 32,1552 size 576x0
+                float <dt#section-2.1-2.1> at 32,1552 size 40x16
+                  line at y 1552: "    Rule:"
+              block <dd#section-2.1-2.2> at 56,1552 size 552x32
+                line at y 1552: "           A line with a key-value pair that defines how a crawler may"
+                line at y 1568: "       access URIs. See [23]Section 2.2.2."
+              block <dd> at 72,1600 size 536x0
+              anonymous block at 32,1600 size 576x0
+                float <dt#section-2.1-2.3> at 32,1600 size 48x16
+                  line at y 1600: "    Group:"
+              block <dd#section-2.1-2.4> at 56,1600 size 552x64
+                line at y 1600: "            One or more user-agent lines that are followed by one or more"
+                line at y 1616: "       rules. The group is terminated by a user-agent line or end of file."
+                line at y 1632: "       See [24]Section 2.2.1. The last group may have no rules, which means"
+                line at y 1648: "       it implicitly allows everything."
+              block <dd> at 72,1680 size 536x0
+        block <div#formal-syntax> at 32,1664 size 576x3648
+          block <section#section-2.2> at 32,1664 size 576x3648
+            block <h3#name-formal-syntax> at 32,1664 size 576x48
+              line at y 1696: "    [25]2.2. [26]Formal Syntax"
+            block <p#section-2.2-1> at 32,1728 size 576x32
+              line at y 1728: "    Below is an Augmented Backus-Naur Form (ABNF) description, as described"
+              line at y 1744: "    in [[27]RFC5234]."
+            block <div#section-2.2-2> at 32,1776 size 576x672
+              block <pre> at 32,1776 size 576x672
+                line at y 1792: "       robotstxt = *(group / emptyline)"
+                line at y 1808: "       group = startgroupline                ; We start with a user-agent"
+                line at y 1824: "                                             ; line"
+                line at y 1840: "              *(startgroupline / emptyline)  ; ... and possibly more"
+                line at y 1856: "                                             ; user-agent lines"
+                line at y 1872: "              *(rule / emptyline)            ; followed by rules relevant"
+                line at y 1888: "                                             ; for the preceding"
+                line at y 1904: "                                             ; user-agent lines"
+                line at y 1920: ""
+                line at y 1936: "       startgroupline = *WS \"user-agent\" *WS \":\" *WS product-token EOL"
+                line at y 1952: ""
+                line at y 1968: "       rule = *WS (\"allow\" / \"disallow\") *WS \":\""
+                line at y 1984: "             *WS (path-pattern / empty-pattern) EOL"
+                line at y 2000: ""
+                line at y 2016: "       ; parser implementors: define additional lines you need (for"
+                line at y 2032: "       ; example, Sitemaps)."
+                line at y 2048: ""
+                line at y 2064: "       product-token = identifier / \"*\""
+                line at y 2080: "       path-pattern = \"/\" *UTF8-char-noctl ; valid URI path pattern"
+                line at y 2096: "       empty-pattern = *WS"
+                line at y 2112: ""
+                line at y 2128: "       identifier = 1*(%x2D / %x41-5A / %x5F / %x61-7A)"
+                line at y 2144: "       comment = \"#\" *(UTF8-char-noctl / WS / \"#\")"
+                line at y 2160: "       emptyline = EOL"
+                line at y 2176: "       EOL = *WS [comment] NL ; end-of-line may have"
+                line at y 2192: "                              ; optional trailing comment"
+                line at y 2208: "       NL = %x0D / %x0A / %x0D.0A"
+                line at y 2224: "       WS = %x20 / %x09"
+                line at y 2240: ""
+                line at y 2256: "       ; UTF8 derived from RFC 3629, but excluding control characters"
+                line at y 2272: ""
+                line at y 2288: "       UTF8-char-noctl = UTF8-1-noctl / UTF8-2 / UTF8-3 / UTF8-4"
+                line at y 2304: "       UTF8-1-noctl = %x21 / %x22 / %x24-7F ; excluding control, space, \"#\""
+                line at y 2320: "       UTF8-2 = %xC2-DF UTF8-tail"
+                line at y 2336: "       UTF8-3 = %xE0 %xA0-BF UTF8-tail / %xE1-EC 2UTF8-tail /"
+                line at y 2352: "                %xED %x80-9F UTF8-tail / %xEE-EF 2UTF8-tail"
+                line at y 2368: "       UTF8-4 = %xF0 %x90-BF 2UTF8-tail / %xF1-F3 3UTF8-tail /"
+                line at y 2384: "                %xF4 %x80-8F 2UTF8-tail"
+                line at y 2400: ""
+                line at y 2416: "       UTF8-tail = %x80-BF"
+            block <div#the-user-agent-line> at 32,2432 size 576x1168
+              block <section#section-2.2.1> at 32,2432 size 576x1168
+                block <h4#name-the-user-agent-line> at 32,2432 size 576x48
+                  line at y 2464: "    [28]2.2.1. [29]The User-Agent Line"
+                block <p#section-2.2.1-1> at 32,2496 size 576x176
+                  line at y 2496: "    Crawlers set their own name, which is called a product token, to find"
+                  line at y 2512: "    relevant groups. The product token MUST contain only uppercase and"
+                  line at y 2528: "    lowercase letters (\"a-z\" and \"A-Z\"), underscores (\"_\"), and hyphens"
+                  line at y 2544: "    (\"-\"). The product token SHOULD be a substring of the identification"
+                  line at y 2560: "    string that the crawler sends to the service. For example, in the case"
+                  line at y 2576: "    of HTTP [[30]RFC9110], the product token SHOULD be a substring in the"
+                  line at y 2592: "    User-Agent header. The identification string SHOULD describe the purpose"
+                  line at y 2608: "    of the crawler. Here's an example of a User-Agent HTTP request header"
+                  line at y 2624: "    with a link pointing to a page describing the purpose of the ExampleBot"
+                  line at y 2640: "    crawler, which appears as a substring in the User-Agent HTTP header and"
+                  line at y 2656: "    as a product token in the robots.txt user-agent line:"
+                anonymous block at 32,2688 size 576x0
+                block <div#fig-1> at 32,2688 size 576x176
+                  block <figure#figure-1> at 32,2688 size 576x176
+                    block <div#section-2.2.1-2.1> at 32,2688 size 576x144
+                      block <pre> at 59,2704 size 522x128
+                        line at y 2704: "       +==========================================+========================+"
+                        line at y 2720: "       | User-Agent HTTP header                   | robots.txt user-agent  |"
+                        line at y 2736: "       |                                          | line                   |"
+                        line at y 2752: "       +==========================================+========================+"
+                        line at y 2768: "       | User-Agent: Mozilla/5.0 (compatible;     | user-agent: ExampleBot |"
+                        line at y 2784: "       | ExampleBot/0.1;                          |                        |"
+                        line at y 2800: "       | https://www.example.com/bot.html)        |                        |"
+                        line at y 2816: "       +------------------------------------------+------------------------+"
+                    block <figcaption> at 32,2832 size 576x32
+                      line at y 2832: "    [31]Figure 1: [32]Example of a User-Agent HTTP header and robots.txt"
+                      line at y 2848: "    user-agent line for the ExampleBot product token"
+                block <p#section-2.2.1-3> at 32,2880 size 576x32
+                  line at y 2880: "    Note that the product token (ExampleBot) is a substring of the"
+                  line at y 2896: "    User-Agent HTTP header."
+                block <p#section-2.2.1-4> at 32,2928 size 576x80
+                  line at y 2928: "    Crawlers MUST use case-insensitive matching to find the group that"
+                  line at y 2944: "    matches the product token and then obey the rules of the group. If there"
+                  line at y 2960: "    is more than one group matching the user-agent, the matching groups'"
+                  line at y 2976: "    rules MUST be combined into one group and parsed according to"
+                  line at y 2992: "    [33]Section 2.2.2."
+                anonymous block at 32,3024 size 576x0
+                block <div#fig-2> at 32,3024 size 576x224
+                  block <figure#figure-2> at 32,3024 size 576x224
+                    block <div#section-2.2.1-5.1> at 32,3024 size 576x192
+                      block <pre> at 59,3040 size 522x176
+                        line at y 3040: "       +========================================+========================+"
+                        line at y 3056: "       | Two groups that match the same product | Merged group           |"
+                        line at y 3072: "       | token exactly                          |                        |"
+                        line at y 3088: "       +========================================+========================+"
+                        line at y 3104: "       | user-agent: ExampleBot                 | user-agent: ExampleBot |"
+                        line at y 3120: "       | disallow: /foo                         | disallow: /foo         |"
+                        line at y 3136: "       | disallow: /bar                         | disallow: /bar         |"
+                        line at y 3152: "       |                                        | disallow: /baz         |"
+                        line at y 3168: "       | user-agent: ExampleBot                 |                        |"
+                        line at y 3184: "       | disallow: /baz                         |                        |"
+                        line at y 3200: "       +----------------------------------------+------------------------+"
+                    block <figcaption> at 32,3216 size 576x32
+                      line at y 3216: "    [34]Figure 2: [35]Example of how to merge two robots.txt groups that"
+                      line at y 3232: "    match the same product token"
+                block <p#section-2.2.1-6> at 32,3264 size 576x32
+                  line at y 3264: "    If no matching group exists, crawlers MUST obey the group with a"
+                  line at y 3280: "    user-agent line with the \"*\" value, if present."
+                anonymous block at 32,3312 size 576x0
+                block <div#fig-3> at 32,3312 size 576x224
+                  block <figure#figure-3> at 32,3312 size 576x224
+                    block <div#section-2.2.1-7.1> at 32,3312 size 576x192
+                      block <pre> at 59,3328 size 522x176
+                        line at y 3328: "       +==================================+======================+"
+                        line at y 3344: "       | Two groups that don't explicitly | Applicable group for |"
+                        line at y 3360: "       | match ExampleBot                 | ExampleBot           |"
+                        line at y 3376: "       +==================================+======================+"
+                        line at y 3392: "       | user-agent: *                    | user-agent: *        |"
+                        line at y 3408: "       | disallow: /foo                   | disallow: /foo       |"
+                        line at y 3424: "       | disallow: /bar                   | disallow: /bar       |"
+                        line at y 3440: "       |                                  |                      |"
+                        line at y 3456: "       | user-agent: BazBot               |                      |"
+                        line at y 3472: "       | disallow: /baz                   |                      |"
+                        line at y 3488: "       +----------------------------------+----------------------+"
+                    block <figcaption> at 32,3504 size 576x32
+                      line at y 3504: "    [36]Figure 3: [37]Example of no matching groups other than the \"*\" for"
+                      line at y 3520: "    the ExampleBot product token"
+                block <p#section-2.2.1-8> at 32,3552 size 576x48
+                  line at y 3552: "    If no group matches the product token and there is no group with a"
+                  line at y 3568: "    user-agent line with the \"*\" value, or no groups are present at all, no"
+                  line at y 3584: "    rules apply."
+            block <div#the-allow-and-disallow-lines> at 32,3600 size 576x928
+              block <section#section-2.2.2> at 32,3600 size 576x928
+                block <h4#name-the-allow-and-disallow-line> at 32,3600 size 576x48
+                  line at y 3632: "    [38]2.2.2. [39]The \"Allow\" and \"Disallow\" Lines"
+                block <p#section-2.2.2-1> at 32,3664 size 576x32
+                  line at y 3664: "    These lines indicate whether accessing a URI that matches the"
+                  line at y 3680: "    corresponding path is allowed or disallowed."
+                block <p#section-2.2.2-2> at 32,3712 size 576x160
+                  line at y 3712: "    To evaluate if access to a URI is allowed, a crawler MUST match the"
+                  line at y 3728: "    paths in \"allow\" and \"disallow\" rules against the URI. The matching"
+                  line at y 3744: "    SHOULD be case sensitive. The matching MUST start with the first octet"
+                  line at y 3760: "    of the path. The most specific match found MUST be used. The most"
+                  line at y 3776: "    specific match is the match that has the most octets. Duplicate rules in"
+                  line at y 3792: "    a group MAY be deduplicated. If an \"allow\" rule and a \"disallow\" rule"
+                  line at y 3808: "    are equivalent, then the \"allow\" rule SHOULD be used. If no match is"
+                  line at y 3824: "    found amongst the rules in a group for a matching user-agent or there"
+                  line at y 3840: "    are no rules in the group, the URI is allowed. The /robots.txt URI is"
+                  line at y 3856: "    implicitly allowed."
+                block <p#section-2.2.2-3> at 32,3888 size 576x64
+                  line at y 3888: "    Octets in the URI and robots.txt paths outside the range of the ASCII"
+                  line at y 3904: "    coded character set, and those in the reserved range defined by"
+                  line at y 3920: "    [[40]RFC3986], MUST be percent-encoded as defined by [[41]RFC3986] prior"
+                  line at y 3936: "    to comparison."
+                block <p#section-2.2.2-4> at 32,3968 size 576x96
+                  line at y 3968: "    If a percent-encoded ASCII octet is encountered in the URI, it MUST be"
+                  line at y 3984: "    unencoded prior to comparison, unless it is a reserved character in the"
+                  line at y 4000: "    URI as defined by [[42]RFC3986] or the character is outside the"
+                  line at y 4016: "    unreserved character range. The match evaluates positively if and only"
+                  line at y 4032: "    if the end of the path from the rule is reached before a difference in"
+                  line at y 4048: "    octets is encountered."
+                block <p#section-2.2.2-5> at 32,4080 size 576x16
+                  line at y 4080: "    For example:"
+                anonymous block at 32,4112 size 576x0
+                block <div#fig-4> at 32,4112 size 576x304
+                  block <figure#figure-4> at 32,4112 size 576x304
+                    block <div#section-2.2.2-6.1> at 32,4112 size 576x288
+                      block <pre> at 59,4128 size 522x272
+                        line at y 4128: "       +==================+=======================+=======================+"
+                        line at y 4144: "       | Path             | Encoded Path          | Path to Match         |"
+                        line at y 4160: "       +==================+=======================+=======================+"
+                        line at y 4176: "       | /foo/bar?baz=quz | /foo/bar?baz=quz      | /foo/bar?baz=quz      |"
+                        line at y 4192: "       +------------------+-----------------------+-----------------------+"
+                        line at y 4208: "       | /foo/bar?baz=    | /foo/bar?baz=         | /foo/bar?baz=         |"
+                        line at y 4224: "       | https://foo.bar  | https%3A%2F%2Ffoo.bar | https%3A%2F%2Ffoo.bar |"
+                        line at y 4240: "       +------------------+-----------------------+-----------------------+"
+                        line at y 4256: "       | /foo/bar/        | /foo/bar/%E3%83%84    | /foo/bar/%E3%83%84    |"
+                        line at y 4272: "       | U+E38384         |                       |                       |"
+                        line at y 4288: "       +------------------+-----------------------+-----------------------+"
+                        line at y 4304: "       | /foo/            | /foo/bar/%E3%83%84    | /foo/bar/%E3%83%84    |"
+                        line at y 4320: "       | bar/%E3%83%84    |                       |                       |"
+                        line at y 4336: "       +------------------+-----------------------+-----------------------+"
+                        line at y 4352: "       | /foo/            | /foo/bar/%62%61%7A    | /foo/bar/baz          |"
+                        line at y 4368: "       | bar/%62%61%7A    |                       |                       |"
+                        line at y 4384: "       +------------------+-----------------------+-----------------------+"
+                    block <figcaption> at 32,4400 size 576x16
+                      line at y 4400: "    [43]Figure 4: [44]Examples of matching percent-encoded URI components"
+                block <p#section-2.2.2-7> at 32,4432 size 576x48
+                  line at y 4432: "    The crawler SHOULD ignore \"disallow\" and \"allow\" rules that are not in"
+                  line at y 4448: "    any group (for example, any rule that precedes the first user-agent"
+                  line at y 4464: "    line)."
+                block <p#section-2.2.2-8> at 32,4496 size 576x32
+                  line at y 4496: "    Implementors MAY bridge encoding mismatches if they detect that the"
+                  line at y 4512: "    robots.txt file is not UTF-8 encoded."
+            block <div#special-characters> at 32,4528 size 576x592
+              block <section#section-2.2.3> at 32,4528 size 576x592
+                block <h4#name-special-characters> at 32,4528 size 576x48
+                  line at y 4560: "    [45]2.2.3. [46]Special Characters"
+                block <p#section-2.2.3-1> at 32,4592 size 576x16
+                  line at y 4592: "    Crawlers MUST support the following special characters:"
+                anonymous block at 32,4624 size 576x0
+                block <div#fig-5> at 32,4624 size 576x272
+                  block <figure#figure-5> at 32,4624 size 576x272
+                    block <div#section-2.2.3-2.1> at 32,4624 size 576x256
+                      block <pre> at 59,4640 size 522x240
+                        line at y 4640: "       +===========+===================+==============================+"
+                        line at y 4656: "       | Character | Description       | Example                      |"
+                        line at y 4672: "       +===========+===================+==============================+"
+                        line at y 4688: "       | #         | Designates a line | allow: / # comment in line   |"
+                        line at y 4704: "       |           | comment.          |                              |"
+                        line at y 4720: "       |           |                   | # comment on its own line    |"
+                        line at y 4736: "       +-----------+-------------------+------------------------------+"
+                        line at y 4752: "       | $         | Designates the    | allow: /this/path/exactly$   |"
+                        line at y 4768: "       |           | end of the match  |                              |"
+                        line at y 4784: "       |           | pattern.          |                              |"
+                        line at y 4800: "       +-----------+-------------------+------------------------------+"
+                        line at y 4816: "       | *         | Designates 0 or   | allow: /this/*/exactly       |"
+                        line at y 4832: "       |           | more instances of |                              |"
+                        line at y 4848: "       |           | any character.    |                              |"
+                        line at y 4864: "       +-----------+-------------------+------------------------------+"
+                    block <figcaption> at 32,4880 size 576x16
+                      line at y 4880: "    [47]Figure 5: [48]List of special characters in robots.txt files"
+                block <p#section-2.2.3-3> at 32,4912 size 576x32
+                  line at y 4912: "    If crawlers match special characters verbatim in the URI, crawlers"
+                  line at y 4928: "    SHOULD use \"%\" encoding. For example:"
+                anonymous block at 32,4960 size 576x0
+                block <div#fig-6> at 32,4960 size 576x160
+                  block <figure#figure-6> at 32,4960 size 576x160
+                    block <div#section-2.2.3-4.1> at 32,4960 size 576x144
+                      block <pre> at 59,4976 size 522x128
+                        line at y 4976: "       +============================+====================================+"
+                        line at y 4992: "       | Percent-encoded Pattern    | URI                                |"
+                        line at y 5008: "       +============================+====================================+"
+                        line at y 5024: "       | /path/file-with-a-%2A.html | https://www.example.com/path/      |"
+                        line at y 5040: "       |                            | file-with-a-*.html                 |"
+                        line at y 5056: "       +----------------------------+------------------------------------+"
+                        line at y 5072: "       | /path/foo-%24              | https://www.example.com/path/foo-$ |"
+                        line at y 5088: "       +----------------------------+------------------------------------+"
+                    block <figcaption> at 32,5104 size 576x16
+                      line at y 5104: "    [49]Figure 6: [50]Example of percent-encoding"
+            block <div#other-records> at 32,5120 size 576x192
+              block <section#section-2.2.4> at 32,5120 size 576x192
+                block <h4#name-other-records> at 32,5120 size 576x48
+                  line at y 5152: "    [51]2.2.4. [52]Other Records"
+                block <p#section-2.2.4-1> at 32,5184 size 576x64
+                  line at y 5184: "    Crawlers MAY interpret other records that are not part of the robots.txt"
+                  line at y 5200: "    protocol -- for example, \"Sitemaps\" [[53]SITEMAPS]. Crawlers MAY be"
+                  line at y 5216: "    lenient when interpreting other records. For example, crawlers may"
+                  line at y 5232: "    accept common misspellings of the record."
+                block <p#section-2.2.4-2> at 32,5264 size 576x48
+                  line at y 5264: "    Parsing of other records MUST NOT interfere with the parsing of"
+                  line at y 5280: "    explicitly defined records in [54]Section 2. For example, a \"Sitemaps\""
+                  line at y 5296: "    record MUST NOT terminate a group."
+        block <div#access-method> at 32,5312 size 576x1104
+          block <section#section-2.3> at 32,5312 size 576x1104
+            block <h3#name-access-method> at 32,5312 size 576x48
+              line at y 5344: "    [55]2.3. [56]Access Method"
+            block <p#section-2.3-1> at 32,5376 size 576x64
+              line at y 5376: "    The rules MUST be accessible in a file named \"/robots.txt\" (all"
+              line at y 5392: "    lowercase) in the top-level path of the service. The file MUST be UTF-8"
+              line at y 5408: "    encoded (as defined in [[57]RFC3629]) and Internet Media Type"
+              line at y 5424: "    \"text/plain\" (as defined in [[58]RFC2046])."
+            block <p#section-2.3-2> at 32,5456 size 576x16
+              line at y 5456: "    As per [[59]RFC3986], the URI of the robots.txt file is:"
+            block <p#section-2.3-3> at 32,5488 size 576x16
+              line at y 5488: "    \"scheme:[//authority]/robots.txt\""
+            block <p#section-2.3-4> at 32,5520 size 576x16
+              line at y 5520: "    For example, in the context of HTTP or FTP, the URI is:"
+            block <div#section-2.3-5> at 32,5552 size 576x80
+              block <pre> at 32,5552 size 576x80
+                line at y 5568: "                https://www.example.com/robots.txt"
+                line at y 5584: ""
+                line at y 5600: "                ftp://ftp.example.com/robots.txt"
+            block <div#access-results> at 32,5616 size 576x800
+              block <section#section-2.3.1> at 32,5616 size 576x800
+                block <h4#name-access-results> at 32,5616 size 576x48
+                  line at y 5648: "    [60]2.3.1. [61]Access Results"
+                block <div#successful-access> at 32,5680 size 576x64
+                  block <section#section-2.3.1.1> at 32,5680 size 576x64
+                    block <h5#name-successful-access> at 32,5680 size 576x16
+                      line at y 5680: "    [62]2.3.1.1. [63]Successful Access"
+                    block <p#section-2.3.1.1-1> at 32,5712 size 576x32
+                      line at y 5712: "    If the crawler successfully downloads the robots.txt file, the crawler"
+                      line at y 5728: "    MUST follow the parseable rules."
+                block <div#redirects> at 32,5760 size 576x208
+                  block <section#section-2.3.1.2> at 32,5760 size 576x208
+                    block <h5#name-redirects> at 32,5760 size 576x16
+                      line at y 5760: "    [64]2.3.1.2. [65]Redirects"
+                    block <p#section-2.3.1.2-1> at 32,5792 size 576x64
+                      line at y 5792: "    It's possible that a server responds to a robots.txt fetch request with"
+                      line at y 5808: "    a redirect, such as HTTP 301 or HTTP 302 in the case of HTTP. The"
+                      line at y 5824: "    crawlers SHOULD follow at least five consecutive redirects, even across"
+                      line at y 5840: "    authorities (for example, hosts in the case of HTTP)."
+                    block <p#section-2.3.1.2-2> at 32,5872 size 576x48
+                      line at y 5872: "    If a robots.txt file is reached within five consecutive redirects, the"
+                      line at y 5888: "    robots.txt file MUST be fetched, parsed, and its rules followed in the"
+                      line at y 5904: "    context of the initial authority."
+                    block <p#section-2.3.1.2-3> at 32,5936 size 576x32
+                      line at y 5936: "    If there are more than five consecutive redirects, crawlers MAY assume"
+                      line at y 5952: "    that the robots.txt file is unavailable."
+                block <div#unavailable-status> at 32,5984 size 576x160
+                  block <section#section-2.3.1.3> at 32,5984 size 576x160
+                    block <h5#name-unavailable-status> at 32,5984 size 576x16
+                      line at y 5984: "    [66]2.3.1.3. [67]\"Unavailable\" Status"
+                    block <p#section-2.3.1.3-1> at 32,6016 size 576x64
+                      line at y 6016: "    \"Unavailable\" means the crawler tries to fetch the robots.txt file and"
+                      line at y 6032: "    the server responds with status codes indicating that the resource in"
+                      line at y 6048: "    question is unavailable. For example, in the context of HTTP, such"
+                      line at y 6064: "    status codes are in the 400-499 range."
+                    block <p#section-2.3.1.3-2> at 32,6096 size 576x48
+                      line at y 6096: "    If a server status code indicates that the robots.txt file is"
+                      line at y 6112: "    unavailable to the crawler, then the crawler MAY access any resources on"
+                      line at y 6128: "    the server."
+                block <div#unreachable-status> at 32,6160 size 576x176
+                  block <section#section-2.3.1.4> at 32,6160 size 576x176
+                    block <h5#name-unreachable-status> at 32,6160 size 576x16
+                      line at y 6160: "    [68]2.3.1.4. [69]\"Unreachable\" Status"
+                    block <p#section-2.3.1.4-1> at 32,6192 size 576x64
+                      line at y 6192: "    If the robots.txt file is unreachable due to server or network errors,"
+                      line at y 6208: "    this means the robots.txt file is undefined and the crawler MUST assume"
+                      line at y 6224: "    complete disallow. For example, in the context of HTTP, server errors"
+                      line at y 6240: "    are identified by status codes in the 500-599 range."
+                    block <p#section-2.3.1.4-2> at 32,6272 size 576x64
+                      line at y 6272: "    If the robots.txt file is undefined for a reasonably long period of time"
+                      line at y 6288: "    (for example, 30 days), crawlers MAY assume that the robots.txt file is"
+                      line at y 6304: "    unavailable as defined in [70]Section 2.3.1.3 or continue to use a"
+                      line at y 6320: "    cached copy."
+                block <div#parsing-errors> at 32,6352 size 576x64
+                  block <section#section-2.3.1.5> at 32,6352 size 576x64
+                    block <h5#name-parsing-errors> at 32,6352 size 576x16
+                      line at y 6352: "    [71]2.3.1.5. [72]Parsing Errors"
+                    block <p#section-2.3.1.5-1> at 32,6384 size 576x32
+                      line at y 6384: "    Crawlers MUST try to parse each line of the robots.txt file. Crawlers"
+                      line at y 6400: "    MUST use the parseable rules."
+        block <div#caching> at 32,6416 size 576x128
+          block <section#section-2.4> at 32,6416 size 576x128
+            block <h3#name-caching> at 32,6416 size 576x48
+              line at y 6448: "    [73]2.4. [74]Caching"
+            block <p#section-2.4-1> at 32,6480 size 576x64
+              line at y 6480: "    Crawlers MAY cache the fetched robots.txt file's contents. Crawlers MAY"
+              line at y 6496: "    use standard cache control as defined in [[75]RFC9111]. Crawlers SHOULD"
+              line at y 6512: "    NOT use the cached version for more than 24 hours, unless the robots.txt"
+              line at y 6528: "    file is unreachable."
+        block <div#limits> at 32,6544 size 576x112
+          block <section#section-2.5> at 32,6544 size 576x112
+            block <h3#name-limits> at 32,6544 size 576x48
+              line at y 6576: "    [76]2.5. [77]Limits"
+            block <p#section-2.5-1> at 32,6608 size 576x48
+              line at y 6608: "    Crawlers SHOULD impose a parsing limit to protect their systems; see"
+              line at y 6624: "    [78]Section 3. The parsing limit MUST be at least 500 kibibytes"
+              line at y 6640: "    [[79]KiB]."
+    block <div#security> at 32,6656 size 576x480
+      block <section#section-3> at 32,6656 size 576x480
+        block <h2#name-security-considerations> at 32,6656 size 576x48
+          line at y 6688: "    [80]3. [81]Security Considerations"
+        block <p#section-3-1> at 32,6720 size 576x112
+          line at y 6720: "    The Robots Exclusion Protocol is not a substitute for valid content"
+          line at y 6736: "    security measures. Listing paths in the robots.txt file exposes them"
+          line at y 6752: "    publicly and thus makes the paths discoverable. To control access to the"
+          line at y 6768: "    URI paths in a robots.txt file, users of the protocol should employ a"
+          line at y 6784: "    valid security measure relevant to the application layer on which the"
+          line at y 6800: "    robots.txt file is served -- for example, in the case of HTTP, HTTP"
+          line at y 6816: "    Authentication as defined in [[82]RFC9110]."
+        block <p#section-3-2> at 32,6848 size 576x48
+          line at y 6848: "    To protect against attacks against their system, implementors of"
+          line at y 6864: "    robots.txt parsing and matching logic should take the following"
+          line at y 6880: "    considerations into account:"
+        anonymous block at 32,6912 size 576x0
+        block <dl#section-3-3> at 32,6912 size 576x224
+          anonymous block at 32,6912 size 576x0
+            float <dt#section-3-3.1> at 32,6912 size 144x16
+              line at y 6912: "    Memory management:"
+          block <dd#section-3-3.2> at 56,6912 size 552x48
+            line at y 6912: "                        [83]Section 2.5 defines the lower limit of bytes"
+            line at y 6928: "       that must be processed, which inherently also protects the parser"
+            line at y 6944: "       from out-of-memory scenarios."
+          block <dd> at 72,6976 size 536x0
+          anonymous block at 32,6976 size 576x0
+            float <dt#section-3-3.3> at 32,6976 size 152x16
+              line at y 6976: "    Invalid characters:"
+          block <dd#section-3-3.4> at 56,6976 size 552x64
+            line at y 6976: "                         [84]Section 2.2 defines a set of characters that"
+            line at y 6992: "       parsers and matchers can expect in robots.txt files. Out-of-bound"
+            line at y 7008: "       characters should be rejected as invalid, which limits the available"
+            line at y 7024: "       attack vectors that attempt to compromise the system."
+          block <dd> at 72,7056 size 536x0
+          anonymous block at 32,7056 size 576x0
+            float <dt#section-3-3.5> at 32,7056 size 144x16
+              line at y 7056: "    Untrusted content:"
+          block <dd#section-3-3.6> at 56,7056 size 552x80
+            line at y 7056: "                        Implementors should treat the content of a"
+            line at y 7072: "       robots.txt file as untrusted content, as defined by the specification"
+            line at y 7088: "       of the application layer used. For example, in the context of HTTP,"
+            line at y 7104: "       implementors should follow the Security Considerations section of"
+            line at y 7120: "       [[85]RFC9110]."
+          block <dd> at 72,7152 size 536x0
+    block <div#IANA> at 32,7136 size 576x80
+      block <section#section-4> at 32,7136 size 576x80
+        block <h2#name-iana-considerations> at 32,7136 size 576x48
+          line at y 7168: "    [86]4. [87]IANA Considerations"
+        block <p#section-4-1> at 32,7200 size 576x16
+          line at y 7200: "    This document has no IANA actions."
+    block <div#examples> at 32,7216 size 576x976
+      block <section#section-5> at 32,7216 size 576x976
+        block <h2#name-examples> at 32,7216 size 576x48
+          line at y 7248: "    [88]5. [89]Examples"
+        block <div#simple-example> at 32,7248 size 576x736
+          block <section#section-5.1> at 32,7248 size 576x736
+            block <h3#name-simple-example> at 32,7248 size 576x48
+              line at y 7280: "    [90]5.1. [91]Simple Example"
+            block <p#section-5.1-1> at 32,7312 size 576x16
+              line at y 7312: "    The following example shows:"
+            anonymous block at 32,7344 size 576x0
+            block <dl#section-5.1-2> at 32,7344 size 576x320
+              anonymous block at 32,7344 size 576x0
+                float <dt#section-5.1-2.1> at 32,7344 size 16x16
+                  line at y 7344: "    *:"
+              block <dd#section-5.1-2.2> at 56,7344 size 552x96
+                line at y 7344: "        A group that's relevant to all user agents that don't have an"
+                line at y 7360: "       explicitly defined matching group. It allows access to the URLs with"
+                line at y 7376: "       the /publications/ path prefix, and it restricts access to the URLs"
+                line at y 7392: "       with the /example/ path prefix and to all URLs with a .gif suffix."
+                line at y 7408: "       The \"*\" character designates any character, including the"
+                line at y 7424: "       otherwise-required forward slash; see [92]Section 2.2."
+              block <dd> at 72,7456 size 536x0
+              anonymous block at 32,7456 size 576x0
+                float <dt#section-5.1-2.3> at 32,7456 size 56x16
+                  line at y 7456: "    foobot:"
+              block <dd#section-5.1-2.4> at 56,7456 size 552x80
+                line at y 7456: "             A regular case. A single user agent followed by rules. The"
+                line at y 7472: "       crawler only has access to two URL path prefixes on the site --"
+                line at y 7488: "       /example/page.html and /example/allowed.gif. The rules of the group"
+                line at y 7504: "       are missing the optional space character, which is acceptable as"
+                line at y 7520: "       defined in [93]Section 2.2."
+              block <dd> at 72,7552 size 536x0
+              anonymous block at 32,7552 size 576x0
+                float <dt#section-5.1-2.5> at 32,7552 size 144x16
+                  line at y 7552: "    barbot and bazbot:"
+              block <dd#section-5.1-2.6> at 56,7552 size 552x64
+                line at y 7552: "                        A group that's relevant for more than one user"
+                line at y 7568: "       agent. The crawlers are not allowed to access the URLs with the"
+                line at y 7584: "       /example/page.html path prefix but otherwise have unrestricted access"
+                line at y 7600: "       to the rest of the URLs on the site."
+              block <dd> at 72,7632 size 536x0
+              anonymous block at 32,7632 size 576x0
+                float <dt#section-5.1-2.7> at 32,7632 size 56x16
+                  line at y 7632: "    quxbot:"
+              block <dd#section-5.1-2.8> at 56,7632 size 552x32
+                line at y 7632: "             An empty group at the end of the file. The crawler has"
+                line at y 7648: "       unrestricted access to the URLs on the site."
+              block <dd> at 72,7680 size 536x0
+            block <div#section-5.1-3> at 32,7680 size 576x304
+              block <pre> at 32,7680 size 576x304
+                line at y 7696: "                  User-Agent: *"
+                line at y 7712: "                  Disallow: *.gif$"
+                line at y 7728: "                  Disallow: /example/"
+                line at y 7744: "                  Allow: /publications/"
+                line at y 7760: ""
+                line at y 7776: "                  User-Agent: foobot"
+                line at y 7792: "                  Disallow:/"
+                line at y 7808: "                  Allow:/example/page.html"
+                line at y 7824: "                  Allow:/example/allowed.gif"
+                line at y 7840: ""
+                line at y 7856: "                  User-Agent: barbot"
+                line at y 7872: "                  User-Agent: bazbot"
+                line at y 7888: "                  Disallow: /example/page.html"
+                line at y 7904: ""
+                line at y 7920: "                  User-Agent: quxbot"
+                line at y 7936: ""
+                line at y 7952: "                  EOF"
+        block <div#longest-match> at 32,7968 size 576x224
+          block <section#section-5.2> at 32,7968 size 576x224
+            block <h3#name-longest-match> at 32,7968 size 576x48
+              line at y 8000: "    [94]5.2. [95]Longest Match"
+            block <p#section-5.2-1> at 32,8032 size 576x64
+              line at y 8032: "    The following example shows that in the case of two rules, the longest"
+              line at y 8048: "    one is used for matching. In the following case,"
+              line at y 8064: "    /example/page/disallowed.gif MUST be used for the URI"
+              line at y 8080: "    example.com/example/page/disallow.gif."
+            block <div#section-5.2-2> at 32,8112 size 576x80
+              block <pre> at 32,8112 size 576x80
+                line at y 8128: "                  User-Agent: foobot"
+                line at y 8144: "                  Allow: /example/page/"
+                line at y 8160: "                  Disallow: /example/page/disallowed.gif"
+    block <section#section-6> at 32,8176 size 576x976
+      block <h2#name-references> at 32,8176 size 576x48
+        line at y 8208: "    [96]6. [97]References"
+      block <section#section-6.1> at 32,8208 size 576x736
+        block <h3#name-normative-references> at 32,8208 size 576x48
+          line at y 8240: "    [98]6.1. [99]Normative References"
+        block <dl> at 32,8272 size 576x672
+          anonymous block at 32,8272 size 576x0
+            float <dt#RFC2046> at 32,8272 size 112x16
+              line at y 8272: "         [RFC2046]"
+          block <dd> at 160,8272 size 448x64
+            line at y 8272: "                    Freed, N. and N. Borenstein, \"Multipurpose Internet Mail"
+            line at y 8288: "                    Extensions (MIME) Part Two: Media Types\", RFC 2046, DOI"
+            line at y 8304: "                    10.17487/RFC2046, November 1996,"
+            line at y 8320: "                    <[100]https://www.rfc-editor.org/info/rfc2046>."
+          block <dd> at 160,8352 size 448x0
+          anonymous block at 32,8352 size 576x0
+            float <dt#RFC2119> at 32,8352 size 112x16
+              line at y 8352: "         [RFC2119]"
+          block <dd> at 160,8352 size 448x64
+            line at y 8352: "                    Bradner, S., \"Key words for use in RFCs to Indicate"
+            line at y 8368: "                    Requirement Levels\", BCP 14, RFC 2119, DOI"
+            line at y 8384: "                    10.17487/RFC2119, March 1997,"
+            line at y 8400: "                    <[101]https://www.rfc-editor.org/info/rfc2119>."
+          block <dd> at 160,8432 size 448x0
+          anonymous block at 32,8432 size 576x0
+            float <dt#RFC3629> at 32,8432 size 112x16
+              line at y 8432: "         [RFC3629]"
+          block <dd> at 160,8432 size 448x48
+            line at y 8432: "                    Yergeau, F., \"UTF-8, a transformation format of ISO"
+            line at y 8448: "                    10646\", STD 63, RFC 3629, DOI 10.17487/RFC3629, November"
+            line at y 8464: "                    2003, <[102]https://www.rfc-editor.org/info/rfc3629>."
+          block <dd> at 160,8496 size 448x0
+          anonymous block at 32,8496 size 576x0
+            float <dt#RFC3986> at 32,8496 size 112x16
+              line at y 8496: "         [RFC3986]"
+          block <dd> at 160,8496 size 448x64
+            line at y 8496: "                    Berners-Lee, T., Fielding, R., and L. Masinter, \"Uniform"
+            line at y 8512: "                    Resource Identifier (URI): Generic Syntax\", STD 66, RFC"
+            line at y 8528: "                    3986, DOI 10.17487/RFC3986, January 2005,"
+            line at y 8544: "                    <[103]https://www.rfc-editor.org/info/rfc3986>."
+          block <dd> at 160,8576 size 448x0
+          anonymous block at 32,8576 size 576x0
+            float <dt#RFC5234> at 32,8576 size 112x16
+              line at y 8576: "         [RFC5234]"
+          block <dd> at 160,8576 size 448x64
+            line at y 8576: "                    Crocker, D., Ed. and P. Overell, \"Augmented BNF for"
+            line at y 8592: "                    Syntax Specifications: ABNF\", STD 68, RFC 5234, DOI"
+            line at y 8608: "                    10.17487/RFC5234, January 2008,"
+            line at y 8624: "                    <[104]https://www.rfc-editor.org/info/rfc5234>."
+          block <dd> at 160,8656 size 448x0
+          anonymous block at 32,8656 size 576x0
+            float <dt#RFC8174> at 32,8656 size 112x16
+              line at y 8656: "         [RFC8174]"
+          block <dd> at 160,8656 size 448x64
+            line at y 8656: "                    Leiba, B., \"Ambiguity of Uppercase vs Lowercase in RFC"
+            line at y 8672: "                    2119 Key Words\", BCP 14, RFC 8174, DOI 10.17487/RFC8174,"
+            line at y 8688: "                    May 2017,"
+            line at y 8704: "                    <[105]https://www.rfc-editor.org/info/rfc8174>."
+          block <dd> at 160,8736 size 448x0
+          anonymous block at 32,8736 size 576x0
+            float <dt#RFC8288> at 32,8736 size 112x16
+              line at y 8736: "         [RFC8288]"
+          block <dd> at 160,8736 size 448x48
+            line at y 8736: "                    Nottingham, M., \"Web Linking\", RFC 8288, DOI"
+            line at y 8752: "                    10.17487/RFC8288, October 2017,"
+            line at y 8768: "                    <[106]https://www.rfc-editor.org/info/rfc8288>."
+          block <dd> at 160,8800 size 448x0
+          anonymous block at 32,8800 size 576x0
+            float <dt#RFC9110> at 32,8800 size 112x16
+              line at y 8800: "         [RFC9110]"
+          block <dd> at 160,8800 size 448x64
+            line at y 8800: "                    Fielding, R., Ed., Nottingham, M., Ed., and J. Reschke,"
+            line at y 8816: "                    Ed., \"HTTP Semantics\", STD 97, RFC 9110, DOI"
+            line at y 8832: "                    10.17487/RFC9110, June 2022,"
+            line at y 8848: "                    <[107]https://www.rfc-editor.org/info/rfc9110>."
+          block <dd> at 160,8880 size 448x0
+          anonymous block at 32,8880 size 576x0
+            float <dt#RFC9111> at 32,8880 size 112x16
+              line at y 8880: "         [RFC9111]"
+          block <dd> at 160,8880 size 448x64
+            line at y 8880: "                    Fielding, R., Ed., Nottingham, M., Ed., and J. Reschke,"
+            line at y 8896: "                    Ed., \"HTTP Caching\", STD 98, RFC 9111, DOI"
+            line at y 8912: "                    10.17487/RFC9111, June 2022,"
+            line at y 8928: "                    <[108]https://www.rfc-editor.org/info/rfc9111>."
+          block <dd> at 160,8960 size 448x0
+      block <section#section-6.2> at 32,8944 size 576x208
+        block <h3#name-informative-references> at 32,8944 size 576x48
+          line at y 8976: "    [109]6.2. [110]Informative References"
+        block <dl> at 32,9008 size 576x144
+          anonymous block at 32,9008 size 576x0
+            float <dt#KiB> at 32,9008 size 112x16
+              line at y 9008: "             [KiB]"
+          block <dd> at 160,9008 size 448x48
+            line at y 9008: "                    \"Kibibyte\", Simple English Wikipedia, the free"
+            line at y 9024: "                    encyclopedia, 17 September 2020,"
+            line at y 9040: "                    <[111]https://simple.wikipedia.org/wiki/Kibibyte>."
+          block <dd> at 160,9072 size 448x0
+          anonymous block at 32,9072 size 576x0
+            float <dt#ROBOTSTXT> at 32,9072 size 112x16
+              line at y 9072: "       [ROBOTSTXT]"
+          block <dd> at 160,9072 size 448x32
+            line at y 9072: "                    \"The Web Robots Pages (including /robots.txt)\", 2007,"
+            line at y 9088: "                    <[112]https://www.robotstxt.org/>."
+          block <dd> at 160,9120 size 448x0
+          anonymous block at 32,9120 size 576x0
+            float <dt#SITEMAPS> at 32,9120 size 112x16
+              line at y 9120: "        [SITEMAPS]"
+          block <dd> at 160,9120 size 448x32
+            line at y 9120: "                    \"What are Sitemaps? (Sitemap protocol)\", April 2020,"
+            line at y 9136: "                    <[113]https://www.sitemaps.org/index.html>."
+          block <dd> at 160,9168 size 448x0
+    block <div#authors-addresses> at 32,9152 size 576x512
+      block <section#appendix-A> at 32,9152 size 576x512
+        block <h2#name-authors-addresses> at 32,9152 size 576x48
+          line at y 9184: "    [114]Authors' Addresses"
+        block <address> at 32,9216 size 480x112
+          block <div> at 32,9216 size 480x16
+            line at y 9216: "    Martijn Koster"
+          block <div> at 32,9232 size 480x16
+            line at y 9232: "    Stalworthy Manor Farm"
+          block <div> at 32,9248 size 480x16
+            line at y 9248: "    Suton Lane"
+          block <div> at 32,9264 size 480x16
+            line at y 9264: "    Wymondham, Norfolk"
+          block <div> at 32,9280 size 480x16
+            line at y 9280: "    NR18 9JG"
+          block <div> at 32,9296 size 480x16
+            line at y 9296: "    United Kingdom"
+          block <div> at 32,9312 size 480x16
+            line at y 9312: "    Email: [115]m.koster@greenhills.co.uk"
+        block <address> at 32,9344 size 480x96
+          block <div> at 32,9344 size 480x16
+            line at y 9344: "    Gary Illyes"
+          block <div> at 32,9360 size 480x16
+            line at y 9360: "    Google LLC"
+          block <div> at 32,9376 size 480x16
+            line at y 9376: "    Brandschenkestrasse 110"
+          block <div> at 32,9392 size 480x16
+            line at y 9392: "    CH-8002 Zürich"
+          block <div> at 32,9408 size 480x16
+            line at y 9408: "    Switzerland"
+          block <div> at 32,9424 size 480x16
+            line at y 9424: "    Email: [116]garyillyes@google.com"
+        block <address> at 32,9456 size 480x96
+          block <div> at 32,9456 size 480x16
+            line at y 9456: "    Henner Zeller"
+          block <div> at 32,9472 size 480x16
+            line at y 9472: "    Google LLC"
+          block <div> at 32,9488 size 480x16
+            line at y 9488: "    1600 Amphitheatre Pkwy"
+          block <div> at 32,9504 size 480x16
+            line at y 9504: "    Mountain View, CA 94043"
+          block <div> at 32,9520 size 480x16
+            line at y 9520: "    United States of America"
+          block <div> at 32,9536 size 480x16
+            line at y 9536: "    Email: [117]henner@google.com"
+        block <address> at 32,9568 size 480x96
+          block <div> at 32,9568 size 480x16
+            line at y 9568: "    Lizzi Sassman"
+          block <div> at 32,9584 size 480x16
+            line at y 9584: "    Google LLC"
+          block <div> at 32,9600 size 480x16
+            line at y 9600: "    Brandschenkestrasse 110"
+          block <div> at 32,9616 size 480x16
+            line at y 9616: "    CH-8002 Zürich"
+          block <div> at 32,9632 size 480x16
+            line at y 9632: "    Switzerland"
+          block <div> at 32,9648 size 480x16
+            line at y 9648: "    Email: [118]lizzi@google.com"
+    block <div#toc> at 424,0 size 216x32
+      block <section#section-toc.1> at 424,0 size 216x32
         anonymous block at 424,0 size 216x0
           float <a> link 7 "#" at 600,0 size 32x16
             line at y 0: "                                                                           [7]▲"
-        block <h2#name-table-of-contents> at 424,-1 size 216x24
-          line at y 3: "                                                       [8]Table of Contents"
+        block <h2#name-table-of-contents> at 424,0 size 216x32
+          line at y 0: "                                                       [8]Table of Contents"

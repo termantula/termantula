@@ -56,18 +56,18 @@ input_file: tests/pages/real/github-ripgrep-readme.html
 16:30 " for a release history."  #1f2328 on #ffffff
 16:53 "                            "  on #ffffff
 17:1 "                                                                                "  on #ffffff
-18:1 "  "  on #ffffff
-18:3 "Documentation quick links"  #1f2328 on #ffffff bold
-18:28 "                                                     "  on #ffffff
-19:1 "    "  on #ffffff
-19:5 "* "  #1f2328 on #ffffff
-19:7 "[7]Installation"  #0969da on #ffffff
-19:22 "                                                           "  on #ffffff
+18:1 "                                                                                "  on #ffffff
+19:1 "  "  on #ffffff
+19:3 "Documentation quick links"  #1f2328 on #ffffff bold
+19:28 "                                                     "  on #ffffff
 20:1 "    "  on #ffffff
 20:5 "* "  #1f2328 on #ffffff
-20:7 "[8]User Guide"  #0969da on #ffffff
-20:20 "                                                             "  on #ffffff
-21:1 "                                                                                "  on #ffffff
+20:7 "[7]Installation"  #0969da on #ffffff
+20:22 "                                                           "  on #ffffff
+21:1 "    "  on #ffffff
+21:5 "* "  #1f2328 on #ffffff
+21:7 "[8]User Guide"  #0969da on #ffffff
+21:20 "                                                             "  on #ffffff
 22:1 "    "  on #ffffff
 22:5 "* "  #1f2328 on #ffffff
 22:7 "[9]Frequently Asked Questions"  #0969da on #ffffff
@@ -84,15 +84,15 @@ input_file: tests/pages/real/github-ripgrep-readme.html
 25:5 "* "  #1f2328 on #ffffff
 25:7 "[12]Shell completions"  #0969da on #ffffff
 25:28 "                                                     "  on #ffffff
-26:1 "                                                                                "  on #ffffff
+26:1 "    "  on #ffffff
+26:5 "* "  #1f2328 on #ffffff
+26:7 "[13]Building"  #0969da on #ffffff
+26:19 "                                                              "  on #ffffff
 27:1 "    "  on #ffffff
 27:5 "* "  #1f2328 on #ffffff
-27:7 "[13]Building"  #0969da on #ffffff
-27:19 "                                                              "  on #ffffff
-28:1 "    "  on #ffffff
-28:5 "* "  #1f2328 on #ffffff
-28:7 "[14]Translations"  #0969da on #ffffff
-28:23 "                                                          "  on #ffffff
+27:7 "[14]Translations"  #0969da on #ffffff
+27:23 "                                                          "  on #ffffff
+28:1 "                                                                                "  on #ffffff
 29:1 "                                                                                "  on #ffffff
 30:1 "  "  on #ffffff
 30:3 "Screenshot of search results"  #1f2328 on #ffffff bold
@@ -1429,1126 +1429,1116 @@ input_file: tests/pages/real/github-ripgrep-readme.html
 186:1 "      "  on #ffffff
 186:7 "stays fast while supporting Unicode (which is always on)."  #1f2328 on #ffffff
 186:64 "                 "  on #ffffff
-187:1 "                                                                                "  on #ffffff
-188:1 "    "  on #ffffff
-188:5 "* ripgrep has optional support for switching its regex engine to use"  #1f2328 on #ffffff
-188:73 "        "  on #ffffff
+187:1 "    "  on #ffffff
+187:5 "* ripgrep has optional support for switching its regex engine to use"  #1f2328 on #ffffff
+187:73 "        "  on #ffffff
+188:1 "      "  on #ffffff
+188:7 "PCRE2. Among other things, this makes it possible to use look-around and"  #1f2328 on #ffffff
+188:79 "  "  on #ffffff
 189:1 "      "  on #ffffff
-189:7 "PCRE2. Among other things, this makes it possible to use look-around and"  #1f2328 on #ffffff
-189:79 "  "  on #ffffff
+189:7 "backreferences in your patterns, which are not supported in ripgrep's"  #1f2328 on #ffffff
+189:76 "     "  on #ffffff
 190:1 "      "  on #ffffff
-190:7 "backreferences in your patterns, which are not supported in ripgrep's"  #1f2328 on #ffffff
-190:76 "     "  on #ffffff
+190:7 "default regex engine. PCRE2 support can be enabled with "  #1f2328 on #ffffff
+190:63 "-P/--pcre2"  #1f2328 on #818b981f
+190:73 " (use"  #1f2328 on #ffffff
+190:78 "   "  on #ffffff
 191:1 "      "  on #ffffff
-191:7 "default regex engine. PCRE2 support can be enabled with "  #1f2328 on #ffffff
-191:63 "-P/--pcre2"  #1f2328 on #818b981f
-191:73 " (use"  #1f2328 on #ffffff
-191:78 "   "  on #ffffff
+191:7 "PCRE2 always) or "  #1f2328 on #ffffff
+191:24 "--auto-hybrid-regex"  #1f2328 on #818b981f
+191:43 " (use PCRE2 only if needed). An"  #1f2328 on #ffffff
+191:74 "       "  on #ffffff
 192:1 "      "  on #ffffff
-192:7 "PCRE2 always) or "  #1f2328 on #ffffff
-192:24 "--auto-hybrid-regex"  #1f2328 on #818b981f
-192:43 " (use PCRE2 only if needed). An"  #1f2328 on #ffffff
-192:74 "       "  on #ffffff
+192:7 "alternative syntax is provided via the "  #1f2328 on #ffffff
+192:46 "--engine (default|pcre2|auto)"  #1f2328 on #818b981f
+192:75 "      "  on #ffffff
 193:1 "      "  on #ffffff
-193:7 "alternative syntax is provided via the "  #1f2328 on #ffffff
-193:46 "--engine (default|pcre2|auto)"  #1f2328 on #818b981f
-193:75 "      "  on #ffffff
-194:1 "      "  on #ffffff
-194:7 "option."  #1f2328 on #ffffff
-194:14 "                                                                   "  on #ffffff
-195:1 "    "  on #ffffff
-195:5 "* ripgrep has "  #1f2328 on #ffffff
-195:19 "[41]rudimentary support for replacements"  #0969da on #ffffff
-195:59 ", which permit"  #1f2328 on #ffffff
-195:73 "        "  on #ffffff
-196:1 "      "  on #ffffff
-196:7 "rewriting output based on what was matched."  #1f2328 on #ffffff
-196:50 "                               "  on #ffffff
-197:1 "    "  on #ffffff
-197:5 "* ripgrep supports "  #1f2328 on #ffffff
-197:24 "[42]searching files in text encodings"  #0969da on #ffffff
-197:61 " other than UTF-8,"  #1f2328 on #ffffff
-197:79 "  "  on #ffffff
+193:7 "option."  #1f2328 on #ffffff
+193:14 "                                                                   "  on #ffffff
+194:1 "    "  on #ffffff
+194:5 "* ripgrep has "  #1f2328 on #ffffff
+194:19 "[41]rudimentary support for replacements"  #0969da on #ffffff
+194:59 ", which permit"  #1f2328 on #ffffff
+194:73 "        "  on #ffffff
+195:1 "      "  on #ffffff
+195:7 "rewriting output based on what was matched."  #1f2328 on #ffffff
+195:50 "                               "  on #ffffff
+196:1 "    "  on #ffffff
+196:5 "* ripgrep supports "  #1f2328 on #ffffff
+196:24 "[42]searching files in text encodings"  #0969da on #ffffff
+196:61 " other than UTF-8,"  #1f2328 on #ffffff
+196:79 "  "  on #ffffff
+197:1 "      "  on #ffffff
+197:7 "such as UTF-16, latin-1, GBK, EUC-JP, Shift_JIS and more. (Some support"  #1f2328 on #ffffff
+197:78 "   "  on #ffffff
 198:1 "      "  on #ffffff
-198:7 "such as UTF-16, latin-1, GBK, EUC-JP, Shift_JIS and more. (Some support"  #1f2328 on #ffffff
-198:78 "   "  on #ffffff
+198:7 "for automatically detecting UTF-16 is provided. Other text encodings"  #1f2328 on #ffffff
+198:75 "      "  on #ffffff
 199:1 "      "  on #ffffff
-199:7 "for automatically detecting UTF-16 is provided. Other text encodings"  #1f2328 on #ffffff
-199:75 "      "  on #ffffff
-200:1 "      "  on #ffffff
-200:7 "must be specifically specified with the "  #1f2328 on #ffffff
-200:47 "-E/--encoding"  #1f2328 on #818b981f
-200:60 " flag.)"  #1f2328 on #ffffff
-200:67 "              "  on #ffffff
-201:1 "    "  on #ffffff
-201:5 "* ripgrep supports searching files compressed in a common format (brotli,"  #1f2328 on #ffffff
-201:78 "   "  on #ffffff
-202:1 "      "  on #ffffff
-202:7 "bzip2, gzip, lz4, lzma, xz, or zstandard) with the "  #1f2328 on #ffffff
-202:58 "-z/--search-zip"  #1f2328 on #818b981f
-202:73 " flag."  #1f2328 on #ffffff
-202:79 "  "  on #ffffff
-203:1 "                                                                                "  on #ffffff
-204:1 "    "  on #ffffff
-204:5 "* ripgrep supports "  #1f2328 on #ffffff
-204:24 "[43]arbitrary input preprocessing filters"  #0969da on #ffffff
-204:65 " which could"  #1f2328 on #ffffff
-204:77 "    "  on #ffffff
-205:1 "      "  on #ffffff
-205:7 "be PDF text extraction, less supported decompression, decrypting,"  #1f2328 on #ffffff
-205:72 "         "  on #ffffff
-206:1 "      "  on #ffffff
-206:7 "automatic encoding detection and so on."  #1f2328 on #ffffff
-206:46 "                                   "  on #ffffff
-207:1 "    "  on #ffffff
-207:5 "* ripgrep can be configured via a "  #1f2328 on #ffffff
-207:39 "[44]configuration file"  #0969da on #ffffff
-207:61 "."  #1f2328 on #ffffff
-207:62 "                   "  on #ffffff
-208:1 "                                                                                "  on #ffffff
-209:1 "  "  on #ffffff
-209:3 "In other words, use ripgrep if you like speed, filtering by default, fewer"  #1f2328 on #ffffff
-209:77 "    "  on #ffffff
-210:1 "  "  on #ffffff
-210:3 "bugs and Unicode support."  #1f2328 on #ffffff
-210:28 "                                                     "  on #ffffff
-211:1 "                                                                                "  on #ffffff
+199:7 "must be specifically specified with the "  #1f2328 on #ffffff
+199:47 "-E/--encoding"  #1f2328 on #818b981f
+199:60 " flag.)"  #1f2328 on #ffffff
+199:67 "              "  on #ffffff
+200:1 "    "  on #ffffff
+200:5 "* ripgrep supports searching files compressed in a common format (brotli,"  #1f2328 on #ffffff
+200:78 "   "  on #ffffff
+201:1 "      "  on #ffffff
+201:7 "bzip2, gzip, lz4, lzma, xz, or zstandard) with the "  #1f2328 on #ffffff
+201:58 "-z/--search-zip"  #1f2328 on #818b981f
+201:73 " flag."  #1f2328 on #ffffff
+201:79 "  "  on #ffffff
+202:1 "    "  on #ffffff
+202:5 "* ripgrep supports "  #1f2328 on #ffffff
+202:24 "[43]arbitrary input preprocessing filters"  #0969da on #ffffff
+202:65 " which could"  #1f2328 on #ffffff
+202:77 "    "  on #ffffff
+203:1 "      "  on #ffffff
+203:7 "be PDF text extraction, less supported decompression, decrypting,"  #1f2328 on #ffffff
+203:72 "         "  on #ffffff
+204:1 "      "  on #ffffff
+204:7 "automatic encoding detection and so on."  #1f2328 on #ffffff
+204:46 "                                   "  on #ffffff
+205:1 "    "  on #ffffff
+205:5 "* ripgrep can be configured via a "  #1f2328 on #ffffff
+205:39 "[44]configuration file"  #0969da on #ffffff
+205:61 "."  #1f2328 on #ffffff
+205:62 "                   "  on #ffffff
+206:1 "                                                                                "  on #ffffff
+207:1 "  "  on #ffffff
+207:3 "In other words, use ripgrep if you like speed, filtering by default, fewer"  #1f2328 on #ffffff
+207:77 "    "  on #ffffff
+208:1 "  "  on #ffffff
+208:3 "bugs and Unicode support."  #1f2328 on #ffffff
+208:28 "                                                     "  on #ffffff
+209:1 "                                                                                "  on #ffffff
+210:1 "                                                                                "  on #ffffff
+211:1 "  "  on #ffffff
+211:3 "Why shouldn't I use ripgrep?"  #1f2328 on #ffffff bold
+211:31 "                                                  "  on #ffffff
 212:1 "  "  on #ffffff
-212:3 "Why shouldn't I use ripgrep?"  #1f2328 on #ffffff bold
-212:31 "                                                  "  on #ffffff
+212:3 "Despite initially not wanting to add every feature under the sun to ripgrep,"  #1f2328 on #ffffff
+212:79 "  "  on #ffffff
 213:1 "  "  on #ffffff
-213:3 "Despite initially not wanting to add every feature under the sun to ripgrep,"  #1f2328 on #ffffff
-213:79 "  "  on #ffffff
+213:3 "over time, ripgrep has grown support for most features found in other file"  #1f2328 on #ffffff
+213:77 "    "  on #ffffff
 214:1 "  "  on #ffffff
-214:3 "over time, ripgrep has grown support for most features found in other file"  #1f2328 on #ffffff
-214:77 "    "  on #ffffff
+214:3 "searching tools. This includes searching for results spanning across"  #1f2328 on #ffffff
+214:71 "          "  on #ffffff
 215:1 "  "  on #ffffff
-215:3 "searching tools. This includes searching for results spanning across"  #1f2328 on #ffffff
-215:71 "          "  on #ffffff
+215:3 "multiple lines, and opt-in support for PCRE2, which provides look-around and"  #1f2328 on #ffffff
+215:79 "  "  on #ffffff
 216:1 "  "  on #ffffff
-216:3 "multiple lines, and opt-in support for PCRE2, which provides look-around and"  #1f2328 on #ffffff
-216:79 "  "  on #ffffff
-217:1 "  "  on #ffffff
-217:3 "backreference support."  #1f2328 on #ffffff
-217:25 "                                                        "  on #ffffff
-218:1 "                                                                                "  on #ffffff
+216:3 "backreference support."  #1f2328 on #ffffff
+216:25 "                                                        "  on #ffffff
+217:1 "                                                                                "  on #ffffff
+218:1 "  "  on #ffffff
+218:3 "At this point, the primary reasons not to use ripgrep probably consist of"  #1f2328 on #ffffff
+218:76 "     "  on #ffffff
 219:1 "  "  on #ffffff
-219:3 "At this point, the primary reasons not to use ripgrep probably consist of"  #1f2328 on #ffffff
-219:76 "     "  on #ffffff
-220:1 "  "  on #ffffff
-220:3 "one or more of the following:"  #1f2328 on #ffffff
-220:32 "                                                 "  on #ffffff
-221:1 "                                                                                "  on #ffffff
-222:1 "    "  on #ffffff
-222:5 "* You need a portable and ubiquitous tool. While ripgrep works on Windows,"  #1f2328 on #ffffff
-222:79 "  "  on #ffffff
+219:3 "one or more of the following:"  #1f2328 on #ffffff
+219:32 "                                                 "  on #ffffff
+220:1 "                                                                                "  on #ffffff
+221:1 "    "  on #ffffff
+221:5 "* You need a portable and ubiquitous tool. While ripgrep works on Windows,"  #1f2328 on #ffffff
+221:79 "  "  on #ffffff
+222:1 "      "  on #ffffff
+222:7 "macOS and Linux, it is not ubiquitous and it does not conform to any"  #1f2328 on #ffffff
+222:75 "      "  on #ffffff
 223:1 "      "  on #ffffff
-223:7 "macOS and Linux, it is not ubiquitous and it does not conform to any"  #1f2328 on #ffffff
+223:7 "standard such as POSIX. The best tool for this job is good old grep."  #1f2328 on #ffffff
 223:75 "      "  on #ffffff
-224:1 "      "  on #ffffff
-224:7 "standard such as POSIX. The best tool for this job is good old grep."  #1f2328 on #ffffff
-224:75 "      "  on #ffffff
-225:1 "                                                                                "  on #ffffff
+224:1 "    "  on #ffffff
+224:5 "* There still exists some other feature (or bug) not listed in this README"  #1f2328 on #ffffff
+224:79 "  "  on #ffffff
+225:1 "      "  on #ffffff
+225:7 "that you rely on that's in another tool that isn't in ripgrep."  #1f2328 on #ffffff
+225:69 "            "  on #ffffff
 226:1 "    "  on #ffffff
-226:5 "* There still exists some other feature (or bug) not listed in this README"  #1f2328 on #ffffff
-226:79 "  "  on #ffffff
+226:5 "* There is a performance edge case where ripgrep doesn't do well where"  #1f2328 on #ffffff
+226:75 "      "  on #ffffff
 227:1 "      "  on #ffffff
-227:7 "that you rely on that's in another tool that isn't in ripgrep."  #1f2328 on #ffffff
-227:69 "            "  on #ffffff
+227:7 "another tool does do well. (Please file a bug report!)"  #1f2328 on #ffffff
+227:61 "                    "  on #ffffff
 228:1 "    "  on #ffffff
-228:5 "* There is a performance edge case where ripgrep doesn't do well where"  #1f2328 on #ffffff
-228:75 "      "  on #ffffff
+228:5 "* ripgrep isn't possible to install on your machine or isn't available for"  #1f2328 on #ffffff
+228:79 "  "  on #ffffff
 229:1 "      "  on #ffffff
-229:7 "another tool does do well. (Please file a bug report!)"  #1f2328 on #ffffff
-229:61 "                    "  on #ffffff
-230:1 "    "  on #ffffff
-230:5 "* ripgrep isn't possible to install on your machine or isn't available for"  #1f2328 on #ffffff
-230:79 "  "  on #ffffff
-231:1 "      "  on #ffffff
-231:7 "your platform. (Please file a bug report!)"  #1f2328 on #ffffff
-231:49 "                                "  on #ffffff
-232:1 "                                                                                "  on #ffffff
-233:1 "                                                                                "  on #ffffff
+229:7 "your platform. (Please file a bug report!)"  #1f2328 on #ffffff
+229:49 "                                "  on #ffffff
+230:1 "                                                                                "  on #ffffff
+231:1 "                                                                                "  on #ffffff
+232:1 "  "  on #ffffff
+232:3 "Is it really faster than everything else?"  #1f2328 on #ffffff bold
+232:44 "                                     "  on #ffffff
+233:1 "  "  on #ffffff
+233:3 "Generally, yes. A large number of benchmarks with detailed analysis for each"  #1f2328 on #ffffff
+233:79 "  "  on #ffffff
 234:1 "  "  on #ffffff
-234:3 "Is it really faster than everything else?"  #1f2328 on #ffffff bold
-234:44 "                                     "  on #ffffff
-235:1 "  "  on #ffffff
-235:3 "Generally, yes. A large number of benchmarks with detailed analysis for each"  #1f2328 on #ffffff
-235:79 "  "  on #ffffff
+234:3 "is "  #1f2328 on #ffffff
+234:6 "[45]available on my blog"  #0969da on #ffffff
+234:30 "."  #1f2328 on #ffffff
+234:31 "                                                  "  on #ffffff
+235:1 "                                                                                "  on #ffffff
 236:1 "  "  on #ffffff
-236:3 "is "  #1f2328 on #ffffff
-236:6 "[45]available on my blog"  #0969da on #ffffff
-236:30 "."  #1f2328 on #ffffff
-236:31 "                                                  "  on #ffffff
+236:3 "Summarizing, ripgrep is fast because:"  #1f2328 on #ffffff
+236:40 "                                         "  on #ffffff
 237:1 "                                                                                "  on #ffffff
-238:1 "  "  on #ffffff
-238:3 "Summarizing, ripgrep is fast because:"  #1f2328 on #ffffff
-238:40 "                                         "  on #ffffff
-239:1 "                                                                                "  on #ffffff
-240:1 "    "  on #ffffff
-240:5 "* It is built on top of "  #1f2328 on #ffffff
-240:29 "[46]Rust's regex engine"  #0969da on #ffffff
-240:52 ". Rust's regex engine uses"  #1f2328 on #ffffff
-240:78 "   "  on #ffffff
+238:1 "    "  on #ffffff
+238:5 "* It is built on top of "  #1f2328 on #ffffff
+238:29 "[46]Rust's regex engine"  #0969da on #ffffff
+238:52 ". Rust's regex engine uses"  #1f2328 on #ffffff
+238:78 "   "  on #ffffff
+239:1 "      "  on #ffffff
+239:7 "finite automata, SIMD and aggressive literal optimizations to make"  #1f2328 on #ffffff
+239:73 "        "  on #ffffff
+240:1 "      "  on #ffffff
+240:7 "searching very fast. (PCRE2 support can be opted into with the"  #1f2328 on #ffffff
+240:69 "            "  on #ffffff
 241:1 "      "  on #ffffff
-241:7 "finite automata, SIMD and aggressive literal optimizations to make"  #1f2328 on #ffffff
-241:73 "        "  on #ffffff
-242:1 "      "  on #ffffff
-242:7 "searching very fast. (PCRE2 support can be opted into with the"  #1f2328 on #ffffff
-242:69 "            "  on #ffffff
+241:7 "-P/--pcre2"  #1f2328 on #818b981f
+241:17 " flag.)"  #1f2328 on #ffffff
+241:24 "                                                         "  on #ffffff
+242:1 "    "  on #ffffff
+242:5 "* Rust's regex library maintains performance with full Unicode support by"  #1f2328 on #ffffff
+242:78 "   "  on #ffffff
 243:1 "      "  on #ffffff
-243:7 "-P/--pcre2"  #1f2328 on #818b981f
-243:17 " flag.)"  #1f2328 on #ffffff
-243:24 "                                                         "  on #ffffff
-244:1 "    "  on #ffffff
-244:5 "* Rust's regex library maintains performance with full Unicode support by"  #1f2328 on #ffffff
-244:78 "   "  on #ffffff
-245:1 "      "  on #ffffff
-245:7 "building UTF-8 decoding directly into its deterministic finite automaton"  #1f2328 on #ffffff
-245:79 "  "  on #ffffff
+243:7 "building UTF-8 decoding directly into its deterministic finite automaton"  #1f2328 on #ffffff
+243:79 "  "  on #ffffff
+244:1 "      "  on #ffffff
+244:7 "engine."  #1f2328 on #ffffff
+244:14 "                                                                   "  on #ffffff
+245:1 "    "  on #ffffff
+245:5 "* It supports searching with either memory maps or by searching"  #1f2328 on #ffffff
+245:68 "             "  on #ffffff
 246:1 "      "  on #ffffff
-246:7 "engine."  #1f2328 on #ffffff
-246:14 "                                                                   "  on #ffffff
-247:1 "    "  on #ffffff
-247:5 "* It supports searching with either memory maps or by searching"  #1f2328 on #ffffff
-247:68 "             "  on #ffffff
+246:7 "incrementally with an intermediate buffer. The former is better for"  #1f2328 on #ffffff
+246:74 "       "  on #ffffff
+247:1 "      "  on #ffffff
+247:7 "single files and the latter is better for large directories. ripgrep"  #1f2328 on #ffffff
+247:75 "      "  on #ffffff
 248:1 "      "  on #ffffff
-248:7 "incrementally with an intermediate buffer. The former is better for"  #1f2328 on #ffffff
-248:74 "       "  on #ffffff
-249:1 "      "  on #ffffff
-249:7 "single files and the latter is better for large directories. ripgrep"  #1f2328 on #ffffff
-249:75 "      "  on #ffffff
+248:7 "chooses the best searching strategy for you automatically."  #1f2328 on #ffffff
+248:65 "                "  on #ffffff
+249:1 "    "  on #ffffff
+249:5 "* Applies your ignore patterns in "  #1f2328 on #ffffff
+249:39 ".gitignore"  #1f2328 on #818b981f
+249:49 " files using a "  #1f2328 on #ffffff
+249:64 "[47]"  #0969da on #ffffff
+249:68 "RegexSet"  #0969da on #818b981f
+249:76 "."  #1f2328 on #ffffff
+249:77 "    "  on #ffffff
 250:1 "      "  on #ffffff
-250:7 "chooses the best searching strategy for you automatically."  #1f2328 on #ffffff
-250:65 "                "  on #ffffff
-251:1 "    "  on #ffffff
-251:5 "* Applies your ignore patterns in "  #1f2328 on #ffffff
-251:39 ".gitignore"  #1f2328 on #818b981f
-251:49 " files using a "  #1f2328 on #ffffff
-251:64 "[47]"  #0969da on #ffffff
-251:68 "RegexSet"  #0969da on #818b981f
-251:76 "."  #1f2328 on #ffffff
-251:77 "    "  on #ffffff
-252:1 "      "  on #ffffff
-252:7 "That means a single file path can be matched against multiple glob"  #1f2328 on #ffffff
-252:73 "        "  on #ffffff
+250:7 "That means a single file path can be matched against multiple glob"  #1f2328 on #ffffff
+250:73 "        "  on #ffffff
+251:1 "      "  on #ffffff
+251:7 "patterns simultaneously."  #1f2328 on #ffffff
+251:31 "                                                  "  on #ffffff
+252:1 "    "  on #ffffff
+252:5 "* It uses a lock-free parallel recursive directory iterator, courtesy of"  #1f2328 on #ffffff
+252:77 "    "  on #ffffff
 253:1 "      "  on #ffffff
-253:7 "patterns simultaneously."  #1f2328 on #ffffff
-253:31 "                                                  "  on #ffffff
+253:7 "[48]"  #0969da on #ffffff
+253:11 "crossbeam"  #0969da on #818b981f
+253:20 " and "  #1f2328 on #ffffff
+253:25 "[49]"  #0969da on #ffffff
+253:29 "ignore"  #0969da on #818b981f
+253:35 "."  #1f2328 on #ffffff
+253:36 "                                             "  on #ffffff
 254:1 "                                                                                "  on #ffffff
-255:1 "    "  on #ffffff
-255:5 "* It uses a lock-free parallel recursive directory iterator, courtesy of"  #1f2328 on #ffffff
-255:77 "    "  on #ffffff
-256:1 "      "  on #ffffff
-256:7 "[48]"  #0969da on #ffffff
-256:11 "crossbeam"  #0969da on #818b981f
-256:20 " and "  #1f2328 on #ffffff
-256:25 "[49]"  #0969da on #ffffff
-256:29 "ignore"  #0969da on #818b981f
-256:35 "."  #1f2328 on #ffffff
-256:36 "                                             "  on #ffffff
-257:1 "                                                                                "  on #ffffff
+255:1 "                                                                                "  on #ffffff
+256:1 "  "  on #ffffff
+256:3 "Feature comparison"  #1f2328 on #ffffff bold
+256:21 "                                                            "  on #ffffff
+257:1 "  "  on #ffffff
+257:3 "Andy Lester, author of "  #1f2328 on #ffffff
+257:26 "[50]ack"  #0969da on #ffffff
+257:33 ", has published an excellent table comparing"  #1f2328 on #ffffff
+257:77 "    "  on #ffffff
 258:1 "  "  on #ffffff
-258:3 "Feature comparison"  #1f2328 on #ffffff bold
-258:21 "                                                            "  on #ffffff
+258:3 "the features of ack, ag, git-grep, GNU grep and ripgrep:"  #1f2328 on #ffffff
+258:59 "                      "  on #ffffff
 259:1 "  "  on #ffffff
-259:3 "Andy Lester, author of "  #1f2328 on #ffffff
-259:26 "[50]ack"  #0969da on #ffffff
-259:33 ", has published an excellent table comparing"  #1f2328 on #ffffff
-259:77 "    "  on #ffffff
-260:1 "  "  on #ffffff
-260:3 "the features of ack, ag, git-grep, GNU grep and ripgrep:"  #1f2328 on #ffffff
-260:59 "                      "  on #ffffff
+259:3 "[51]https://beyondgrep.com/feature-comparison/"  #0969da on #ffffff
+259:49 "                                "  on #ffffff
+260:1 "                                                                                "  on #ffffff
 261:1 "  "  on #ffffff
-261:3 "[51]https://beyondgrep.com/feature-comparison/"  #0969da on #ffffff
-261:49 "                                "  on #ffffff
-262:1 "                                                                                "  on #ffffff
+261:3 "Note that ripgrep has grown a few significant new features recently that are"  #1f2328 on #ffffff
+261:79 "  "  on #ffffff
+262:1 "  "  on #ffffff
+262:3 "not yet present in Andy's table. This includes, but is not limited to,"  #1f2328 on #ffffff
+262:73 "        "  on #ffffff
 263:1 "  "  on #ffffff
-263:3 "Note that ripgrep has grown a few significant new features recently that are"  #1f2328 on #ffffff
-263:79 "  "  on #ffffff
+263:3 "configuration files, passthru, support for searching compressed files,"  #1f2328 on #ffffff
+263:73 "        "  on #ffffff
 264:1 "  "  on #ffffff
-264:3 "not yet present in Andy's table. This includes, but is not limited to,"  #1f2328 on #ffffff
-264:73 "        "  on #ffffff
-265:1 "  "  on #ffffff
-265:3 "configuration files, passthru, support for searching compressed files,"  #1f2328 on #ffffff
-265:73 "        "  on #ffffff
-266:1 "  "  on #ffffff
-266:3 "multiline search and opt-in fancy regex support via PCRE2."  #1f2328 on #ffffff
-266:61 "                    "  on #ffffff
-267:1 "                                                                                "  on #ffffff
-268:1 "                                                                                "  on #ffffff
+264:3 "multiline search and opt-in fancy regex support via PCRE2."  #1f2328 on #ffffff
+264:61 "                    "  on #ffffff
+265:1 "                                                                                "  on #ffffff
+266:1 "                                                                                "  on #ffffff
+267:1 "  "  on #ffffff
+267:3 "Playground"  #1f2328 on #ffffff bold
+267:13 "                                                                    "  on #ffffff
+268:1 "  "  on #ffffff
+268:3 "If you'd like to try ripgrep before installing, there's an unofficial"  #1f2328 on #ffffff
+268:72 "         "  on #ffffff
 269:1 "  "  on #ffffff
-269:3 "Playground"  #1f2328 on #ffffff bold
-269:13 "                                                                    "  on #ffffff
-270:1 "  "  on #ffffff
-270:3 "If you'd like to try ripgrep before installing, there's an unofficial"  #1f2328 on #ffffff
-270:72 "         "  on #ffffff
+269:3 "[52]playground"  #0969da on #ffffff
+269:17 " and an "  #1f2328 on #ffffff
+269:25 "[53]interactive tutorial"  #0969da on #ffffff
+269:49 "."  #1f2328 on #ffffff
+269:50 "                               "  on #ffffff
+270:1 "                                                                                "  on #ffffff
 271:1 "  "  on #ffffff
-271:3 "[52]playground"  #0969da on #ffffff
-271:17 " and an "  #1f2328 on #ffffff
-271:25 "[53]interactive tutorial"  #0969da on #ffffff
-271:49 "."  #1f2328 on #ffffff
-271:50 "                               "  on #ffffff
-272:1 "                                                                                "  on #ffffff
-273:1 "  "  on #ffffff
-273:3 "If you have any questions about these, please open an issue in the"  #1f2328 on #ffffff
-273:69 "            "  on #ffffff
-274:1 "  "  on #ffffff
-274:3 "[54]tutorial repo"  #0969da on #ffffff
-274:20 "."  #1f2328 on #ffffff
-274:21 "                                                            "  on #ffffff
-275:1 "                                                                                "  on #ffffff
+271:3 "If you have any questions about these, please open an issue in the"  #1f2328 on #ffffff
+271:69 "            "  on #ffffff
+272:1 "  "  on #ffffff
+272:3 "[54]tutorial repo"  #0969da on #ffffff
+272:20 "."  #1f2328 on #ffffff
+272:21 "                                                            "  on #ffffff
+273:1 "                                                                                "  on #ffffff
+274:1 "                                                                                "  on #ffffff
+275:1 "  "  on #ffffff
+275:3 "Installation"  #1f2328 on #ffffff bold
+275:15 "                                                                  "  on #ffffff
 276:1 "  "  on #ffffff
-276:3 "Installation"  #1f2328 on #ffffff bold
-276:15 "                                                                  "  on #ffffff
-277:1 "  "  on #ffffff
-277:3 "The binary name for ripgrep is "  #1f2328 on #ffffff
-277:34 "rg"  #1f2328 on #818b981f
-277:36 "."  #1f2328 on #ffffff
-277:37 "                                            "  on #ffffff
-278:1 "                                                                                "  on #ffffff
+276:3 "The binary name for ripgrep is "  #1f2328 on #ffffff
+276:34 "rg"  #1f2328 on #818b981f
+276:36 "."  #1f2328 on #ffffff
+276:37 "                                            "  on #ffffff
+277:1 "                                                                                "  on #ffffff
+278:1 "  "  on #ffffff
+278:3 "[55]Archives of precompiled binaries for ripgrep are available for Windows,"  #0969da on #ffffff bold
+278:78 "   "  on #ffffff
 279:1 "  "  on #ffffff
-279:3 "[55]Archives of precompiled binaries for ripgrep are available for Windows,"  #0969da on #ffffff bold
-279:78 "   "  on #ffffff
+279:3 "macOS and Linux."  #0969da on #ffffff bold
+279:19 " Linux and Windows binaries are static executables. Users of"  #1f2328 on #ffffff
+279:79 "  "  on #ffffff
 280:1 "  "  on #ffffff
-280:3 "macOS and Linux."  #0969da on #ffffff bold
-280:19 " Linux and Windows binaries are static executables. Users of"  #1f2328 on #ffffff
-280:79 "  "  on #ffffff
+280:3 "platforms not explicitly mentioned below are advised to download one of"  #1f2328 on #ffffff
+280:74 "       "  on #ffffff
 281:1 "  "  on #ffffff
-281:3 "platforms not explicitly mentioned below are advised to download one of"  #1f2328 on #ffffff
-281:74 "       "  on #ffffff
-282:1 "  "  on #ffffff
-282:3 "these archives."  #1f2328 on #ffffff
-282:18 "                                                               "  on #ffffff
-283:1 "                                                                                "  on #ffffff
+281:3 "these archives."  #1f2328 on #ffffff
+281:18 "                                                               "  on #ffffff
+282:1 "                                                                                "  on #ffffff
+283:1 "  "  on #ffffff
+283:3 "If you're a "  #1f2328 on #ffffff
+283:15 "macOS Homebrew"  #1f2328 on #ffffff bold
+283:29 " or a "  #1f2328 on #ffffff
+283:35 "Linuxbrew"  #1f2328 on #ffffff bold
+283:44 " user, then you can install ripgrep"  #1f2328 on #ffffff
+283:79 "  "  on #ffffff
 284:1 "  "  on #ffffff
-284:3 "If you're a "  #1f2328 on #ffffff
-284:15 "macOS Homebrew"  #1f2328 on #ffffff bold
-284:29 " or a "  #1f2328 on #ffffff
-284:35 "Linuxbrew"  #1f2328 on #ffffff bold
-284:44 " user, then you can install ripgrep"  #1f2328 on #ffffff
-284:79 "  "  on #ffffff
-285:1 "  "  on #ffffff
-285:3 "from homebrew-core:"  #1f2328 on #ffffff
-285:22 "                                                           "  on #ffffff
-286:1 "                                                                                "  on #ffffff
+284:3 "from homebrew-core:"  #1f2328 on #ffffff
+284:22 "                                                           "  on #ffffff
+285:1 "                                                                                "  on #ffffff
+286:1 " "  on #ffffff
+286:2 "                                                                              "  on #f6f8fa
+286:80 " "  on #ffffff
 287:1 " "  on #ffffff
-287:2 "                                                                              "  on #f6f8fa
+287:2 "   "  on #f6f8fa
+287:5 "brew install ripgrep"  #1f2328 on #f6f8fa
+287:25 "                                                       "  on #f6f8fa
 287:80 " "  on #ffffff
 288:1 " "  on #ffffff
-288:2 "   "  on #f6f8fa
-288:5 "brew install ripgrep"  #1f2328 on #f6f8fa
-288:25 "                                                       "  on #f6f8fa
+288:2 "                                                                              "  on #f6f8fa
 288:80 " "  on #ffffff
-289:1 " "  on #ffffff
-289:2 "                                                                              "  on #f6f8fa
-289:80 " "  on #ffffff
-290:1 "                                                                                "  on #ffffff
+289:1 "                                                                                "  on #ffffff
+290:1 "  "  on #ffffff
+290:3 "If you're a "  #1f2328 on #ffffff
+290:15 "MacPorts"  #1f2328 on #ffffff bold
+290:23 " user, then you can install ripgrep from the"  #1f2328 on #ffffff
+290:67 "              "  on #ffffff
 291:1 "  "  on #ffffff
-291:3 "If you're a "  #1f2328 on #ffffff
-291:15 "MacPorts"  #1f2328 on #ffffff bold
-291:23 " user, then you can install ripgrep from the"  #1f2328 on #ffffff
-291:67 "              "  on #ffffff
-292:1 "  "  on #ffffff
-292:3 "[56]official ports"  #0969da on #ffffff
-292:21 ":"  #1f2328 on #ffffff
-292:22 "                                                           "  on #ffffff
-293:1 "                                                                                "  on #ffffff
+291:3 "[56]official ports"  #0969da on #ffffff
+291:21 ":"  #1f2328 on #ffffff
+291:22 "                                                           "  on #ffffff
+292:1 "                                                                                "  on #ffffff
+293:1 " "  on #ffffff
+293:2 "                                                                              "  on #f6f8fa
+293:80 " "  on #ffffff
 294:1 " "  on #ffffff
-294:2 "                                                                              "  on #f6f8fa
+294:2 "   "  on #f6f8fa
+294:5 "sudo port install ripgrep"  #1f2328 on #f6f8fa
+294:30 "                                                  "  on #f6f8fa
 294:80 " "  on #ffffff
 295:1 " "  on #ffffff
-295:2 "   "  on #f6f8fa
-295:5 "sudo port install ripgrep"  #1f2328 on #f6f8fa
-295:30 "                                                  "  on #f6f8fa
+295:2 "                                                                              "  on #f6f8fa
 295:80 " "  on #ffffff
-296:1 " "  on #ffffff
-296:2 "                                                                              "  on #f6f8fa
-296:80 " "  on #ffffff
-297:1 "                                                                                "  on #ffffff
+296:1 "                                                                                "  on #ffffff
+297:1 "  "  on #ffffff
+297:3 "If you're a "  #1f2328 on #ffffff
+297:15 "Windows Chocolatey"  #1f2328 on #ffffff bold
+297:33 " user, then you can install ripgrep from the"  #1f2328 on #ffffff
+297:77 "    "  on #ffffff
 298:1 "  "  on #ffffff
-298:3 "If you're a "  #1f2328 on #ffffff
-298:15 "Windows Chocolatey"  #1f2328 on #ffffff bold
-298:33 " user, then you can install ripgrep from the"  #1f2328 on #ffffff
-298:77 "    "  on #ffffff
-299:1 "  "  on #ffffff
-299:3 "[57]official repo"  #0969da on #ffffff
-299:20 ":"  #1f2328 on #ffffff
-299:21 "                                                            "  on #ffffff
-300:1 "                                                                                "  on #ffffff
+298:3 "[57]official repo"  #0969da on #ffffff
+298:20 ":"  #1f2328 on #ffffff
+298:21 "                                                            "  on #ffffff
+299:1 "                                                                                "  on #ffffff
+300:1 " "  on #ffffff
+300:2 "                                                                              "  on #f6f8fa
+300:80 " "  on #ffffff
 301:1 " "  on #ffffff
-301:2 "                                                                              "  on #f6f8fa
+301:2 "   "  on #f6f8fa
+301:5 "choco install ripgrep"  #1f2328 on #f6f8fa
+301:26 "                                                      "  on #f6f8fa
 301:80 " "  on #ffffff
 302:1 " "  on #ffffff
-302:2 "   "  on #f6f8fa
-302:5 "choco install ripgrep"  #1f2328 on #f6f8fa
-302:26 "                                                      "  on #f6f8fa
+302:2 "                                                                              "  on #f6f8fa
 302:80 " "  on #ffffff
-303:1 " "  on #ffffff
-303:2 "                                                                              "  on #f6f8fa
-303:80 " "  on #ffffff
-304:1 "                                                                                "  on #ffffff
+303:1 "                                                                                "  on #ffffff
+304:1 "  "  on #ffffff
+304:3 "If you're a "  #1f2328 on #ffffff
+304:15 "Windows Scoop"  #1f2328 on #ffffff bold
+304:28 " user, then you can install ripgrep from the"  #1f2328 on #ffffff
+304:72 "         "  on #ffffff
 305:1 "  "  on #ffffff
-305:3 "If you're a "  #1f2328 on #ffffff
-305:15 "Windows Scoop"  #1f2328 on #ffffff bold
-305:28 " user, then you can install ripgrep from the"  #1f2328 on #ffffff
-305:72 "         "  on #ffffff
-306:1 "  "  on #ffffff
-306:3 "[58]official bucket"  #0969da on #ffffff
-306:22 ":"  #1f2328 on #ffffff
-306:23 "                                                          "  on #ffffff
-307:1 "                                                                                "  on #ffffff
+305:3 "[58]official bucket"  #0969da on #ffffff
+305:22 ":"  #1f2328 on #ffffff
+305:23 "                                                          "  on #ffffff
+306:1 "                                                                                "  on #ffffff
+307:1 " "  on #ffffff
+307:2 "                                                                              "  on #f6f8fa
+307:80 " "  on #ffffff
 308:1 " "  on #ffffff
-308:2 "                                                                              "  on #f6f8fa
+308:2 "   "  on #f6f8fa
+308:5 "scoop install ripgrep"  #1f2328 on #f6f8fa
+308:26 "                                                      "  on #f6f8fa
 308:80 " "  on #ffffff
 309:1 " "  on #ffffff
-309:2 "   "  on #f6f8fa
-309:5 "scoop install ripgrep"  #1f2328 on #f6f8fa
-309:26 "                                                      "  on #f6f8fa
+309:2 "                                                                              "  on #f6f8fa
 309:80 " "  on #ffffff
-310:1 " "  on #ffffff
-310:2 "                                                                              "  on #f6f8fa
-310:80 " "  on #ffffff
-311:1 "                                                                                "  on #ffffff
+310:1 "                                                                                "  on #ffffff
+311:1 "  "  on #ffffff
+311:3 "If you're a "  #1f2328 on #ffffff
+311:15 "Windows Winget"  #1f2328 on #ffffff bold
+311:29 " user, then you can install ripgrep from the"  #1f2328 on #ffffff
+311:73 "        "  on #ffffff
 312:1 "  "  on #ffffff
-312:3 "If you're a "  #1f2328 on #ffffff
-312:15 "Windows Winget"  #1f2328 on #ffffff bold
-312:29 " user, then you can install ripgrep from the"  #1f2328 on #ffffff
-312:73 "        "  on #ffffff
-313:1 "  "  on #ffffff
-313:3 "[59]winget-pkgs"  #0969da on #ffffff
-313:18 " repository:"  #1f2328 on #ffffff
-313:30 "                                                   "  on #ffffff
-314:1 "                                                                                "  on #ffffff
+312:3 "[59]winget-pkgs"  #0969da on #ffffff
+312:18 " repository:"  #1f2328 on #ffffff
+312:30 "                                                   "  on #ffffff
+313:1 "                                                                                "  on #ffffff
+314:1 " "  on #ffffff
+314:2 "                                                                              "  on #f6f8fa
+314:80 " "  on #ffffff
 315:1 " "  on #ffffff
-315:2 "                                                                              "  on #f6f8fa
+315:2 "   "  on #f6f8fa
+315:5 "winget install BurntSushi.ripgrep.MSVC"  #1f2328 on #f6f8fa
+315:43 "                                     "  on #f6f8fa
 315:80 " "  on #ffffff
 316:1 " "  on #ffffff
-316:2 "   "  on #f6f8fa
-316:5 "winget install BurntSushi.ripgrep.MSVC"  #1f2328 on #f6f8fa
-316:43 "                                     "  on #f6f8fa
+316:2 "                                                                              "  on #f6f8fa
 316:80 " "  on #ffffff
-317:1 " "  on #ffffff
-317:2 "                                                                              "  on #f6f8fa
-317:80 " "  on #ffffff
-318:1 "                                                                                "  on #ffffff
+317:1 "                                                                                "  on #ffffff
+318:1 "  "  on #ffffff
+318:3 "If you're an "  #1f2328 on #ffffff
+318:16 "Arch Linux"  #1f2328 on #ffffff bold
+318:26 " user, then you can install ripgrep from the official"  #1f2328 on #ffffff
+318:79 "  "  on #ffffff
 319:1 "  "  on #ffffff
-319:3 "If you're an "  #1f2328 on #ffffff
-319:16 "Arch Linux"  #1f2328 on #ffffff bold
-319:26 " user, then you can install ripgrep from the official"  #1f2328 on #ffffff
-319:79 "  "  on #ffffff
-320:1 "  "  on #ffffff
-320:3 "repos:"  #1f2328 on #ffffff
-320:9 "                                                                        "  on #ffffff
-321:1 "                                                                                "  on #ffffff
+319:3 "repos:"  #1f2328 on #ffffff
+319:9 "                                                                        "  on #ffffff
+320:1 "                                                                                "  on #ffffff
+321:1 " "  on #ffffff
+321:2 "                                                                              "  on #f6f8fa
+321:80 " "  on #ffffff
 322:1 " "  on #ffffff
-322:2 "                                                                              "  on #f6f8fa
+322:2 "   "  on #f6f8fa
+322:5 "sudo pacman -S ripgrep"  #1f2328 on #f6f8fa
+322:27 "                                                     "  on #f6f8fa
 322:80 " "  on #ffffff
 323:1 " "  on #ffffff
-323:2 "   "  on #f6f8fa
-323:5 "sudo pacman -S ripgrep"  #1f2328 on #f6f8fa
-323:27 "                                                     "  on #f6f8fa
+323:2 "                                                                              "  on #f6f8fa
 323:80 " "  on #ffffff
-324:1 " "  on #ffffff
-324:2 "                                                                              "  on #f6f8fa
-324:80 " "  on #ffffff
-325:1 "                                                                                "  on #ffffff
-326:1 "  "  on #ffffff
-326:3 "If you're a "  #1f2328 on #ffffff
-326:15 "Gentoo"  #1f2328 on #ffffff bold
-326:21 " user, you can install ripgrep from the "  #1f2328 on #ffffff
-326:61 "[60]official repo"  #0969da on #ffffff
-326:78 ":"  #1f2328 on #ffffff
-326:79 "  "  on #ffffff
-327:1 "                                                                                "  on #ffffff
+324:1 "                                                                                "  on #ffffff
+325:1 "  "  on #ffffff
+325:3 "If you're a "  #1f2328 on #ffffff
+325:15 "Gentoo"  #1f2328 on #ffffff bold
+325:21 " user, you can install ripgrep from the "  #1f2328 on #ffffff
+325:61 "[60]official repo"  #0969da on #ffffff
+325:78 ":"  #1f2328 on #ffffff
+325:79 "  "  on #ffffff
+326:1 "                                                                                "  on #ffffff
+327:1 " "  on #ffffff
+327:2 "                                                                              "  on #f6f8fa
+327:80 " "  on #ffffff
 328:1 " "  on #ffffff
-328:2 "                                                                              "  on #f6f8fa
+328:2 "   "  on #f6f8fa
+328:5 "sudo emerge sys-apps/ripgrep"  #1f2328 on #f6f8fa
+328:33 "                                               "  on #f6f8fa
 328:80 " "  on #ffffff
 329:1 " "  on #ffffff
-329:2 "   "  on #f6f8fa
-329:5 "sudo emerge sys-apps/ripgrep"  #1f2328 on #f6f8fa
-329:33 "                                               "  on #f6f8fa
+329:2 "                                                                              "  on #f6f8fa
 329:80 " "  on #ffffff
-330:1 " "  on #ffffff
-330:2 "                                                                              "  on #f6f8fa
-330:80 " "  on #ffffff
-331:1 "                                                                                "  on #ffffff
-332:1 "  "  on #ffffff
-332:3 "If you're a "  #1f2328 on #ffffff
-332:15 "Fedora"  #1f2328 on #ffffff bold
-332:21 " user, you can install ripgrep from official repositories."  #1f2328 on #ffffff
-332:79 "  "  on #ffffff
-333:1 "                                                                                "  on #ffffff
+330:1 "                                                                                "  on #ffffff
+331:1 "  "  on #ffffff
+331:3 "If you're a "  #1f2328 on #ffffff
+331:15 "Fedora"  #1f2328 on #ffffff bold
+331:21 " user, you can install ripgrep from official repositories."  #1f2328 on #ffffff
+331:79 "  "  on #ffffff
+332:1 "                                                                                "  on #ffffff
+333:1 " "  on #ffffff
+333:2 "                                                                              "  on #f6f8fa
+333:80 " "  on #ffffff
 334:1 " "  on #ffffff
-334:2 "                                                                              "  on #f6f8fa
+334:2 "   "  on #f6f8fa
+334:5 "sudo dnf install ripgrep"  #1f2328 on #f6f8fa
+334:29 "                                                   "  on #f6f8fa
 334:80 " "  on #ffffff
 335:1 " "  on #ffffff
-335:2 "   "  on #f6f8fa
-335:5 "sudo dnf install ripgrep"  #1f2328 on #f6f8fa
-335:29 "                                                   "  on #f6f8fa
+335:2 "                                                                              "  on #f6f8fa
 335:80 " "  on #ffffff
-336:1 " "  on #ffffff
-336:2 "                                                                              "  on #f6f8fa
-336:80 " "  on #ffffff
-337:1 "                                                                                "  on #ffffff
+336:1 "                                                                                "  on #ffffff
+337:1 "  "  on #ffffff
+337:3 "If you're an "  #1f2328 on #ffffff
+337:16 "openSUSE"  #1f2328 on #ffffff bold
+337:24 " user, ripgrep is included in "  #1f2328 on #ffffff
+337:54 "openSUSE Tumbleweed"  #1f2328 on #ffffff bold
+337:73 " and"  #1f2328 on #ffffff
+337:77 "    "  on #ffffff
 338:1 "  "  on #ffffff
-338:3 "If you're an "  #1f2328 on #ffffff
-338:16 "openSUSE"  #1f2328 on #ffffff bold
-338:24 " user, ripgrep is included in "  #1f2328 on #ffffff
-338:54 "openSUSE Tumbleweed"  #1f2328 on #ffffff bold
-338:73 " and"  #1f2328 on #ffffff
-338:77 "    "  on #ffffff
-339:1 "  "  on #ffffff
-339:3 "openSUSE Leap"  #1f2328 on #ffffff bold
-339:16 " since 15.1."  #1f2328 on #ffffff
-339:28 "                                                     "  on #ffffff
-340:1 "                                                                                "  on #ffffff
+338:3 "openSUSE Leap"  #1f2328 on #ffffff bold
+338:16 " since 15.1."  #1f2328 on #ffffff
+338:28 "                                                     "  on #ffffff
+339:1 "                                                                                "  on #ffffff
+340:1 " "  on #ffffff
+340:2 "                                                                              "  on #f6f8fa
+340:80 " "  on #ffffff
 341:1 " "  on #ffffff
-341:2 "                                                                              "  on #f6f8fa
+341:2 "   "  on #f6f8fa
+341:5 "sudo zypper install ripgrep"  #1f2328 on #f6f8fa
+341:32 "                                                "  on #f6f8fa
 341:80 " "  on #ffffff
 342:1 " "  on #ffffff
-342:2 "   "  on #f6f8fa
-342:5 "sudo zypper install ripgrep"  #1f2328 on #f6f8fa
-342:32 "                                                "  on #f6f8fa
+342:2 "                                                                              "  on #f6f8fa
 342:80 " "  on #ffffff
-343:1 " "  on #ffffff
-343:2 "                                                                              "  on #f6f8fa
-343:80 " "  on #ffffff
-344:1 "                                                                                "  on #ffffff
+343:1 "                                                                                "  on #ffffff
+344:1 "  "  on #ffffff
+344:3 "If you're a "  #1f2328 on #ffffff
+344:15 "CentOS Stream 10"  #1f2328 on #ffffff bold
+344:31 " user, you can install ripgrep from the "  #1f2328 on #ffffff
+344:71 "[61]EPEL"  #0969da on #ffffff
+344:79 "  "  on #ffffff
 345:1 "  "  on #ffffff
-345:3 "If you're a "  #1f2328 on #ffffff
-345:15 "CentOS Stream 10"  #1f2328 on #ffffff bold
-345:31 " user, you can install ripgrep from the "  #1f2328 on #ffffff
-345:71 "[61]EPEL"  #0969da on #ffffff
-345:79 "  "  on #ffffff
-346:1 "  "  on #ffffff
-346:3 "repository:"  #1f2328 on #ffffff
-346:14 "                                                                   "  on #ffffff
-347:1 "                                                                                "  on #ffffff
+345:3 "repository:"  #1f2328 on #ffffff
+345:14 "                                                                   "  on #ffffff
+346:1 "                                                                                "  on #ffffff
+347:1 " "  on #ffffff
+347:2 "                                                                              "  on #f6f8fa
+347:80 " "  on #ffffff
 348:1 " "  on #ffffff
-348:2 "                                                                              "  on #f6f8fa
+348:2 "   "  on #f6f8fa
+348:5 "sudo dnf config-manager --set-enabled crb"  #1f2328 on #f6f8fa
+348:46 "                                  "  on #f6f8fa
 348:80 " "  on #ffffff
 349:1 " "  on #ffffff
 349:2 "   "  on #f6f8fa
-349:5 "sudo dnf config-manager --set-enabled crb"  #1f2328 on #f6f8fa
-349:46 "                                  "  on #f6f8fa
-349:80 " "  on #ffffff
+349:5 "sudo dnf install https://dl.fedoraproject.org/pub/epel/epel-release-latest-"  #1f2328 on #f6f8fa
+349:80 "1"  #1f2328 on #ffffff
+349:81 "0.noarch.rpm"  #1f2328
 350:1 " "  on #ffffff
 350:2 "   "  on #f6f8fa
-350:5 "sudo dnf install https://dl.fedoraproject.org/pub/epel/epel-release-latest-"  #1f2328 on #f6f8fa
-350:80 "1"  #1f2328 on #ffffff
-350:81 "0.noarch.rpm"  #1f2328
+350:5 "sudo dnf install ripgrep"  #1f2328 on #f6f8fa
+350:29 "                                                   "  on #f6f8fa
+350:80 " "  on #ffffff
 351:1 " "  on #ffffff
-351:2 "   "  on #f6f8fa
-351:5 "sudo dnf install ripgrep"  #1f2328 on #f6f8fa
-351:29 "                                                   "  on #f6f8fa
+351:2 "                                                                              "  on #f6f8fa
 351:80 " "  on #ffffff
-352:1 " "  on #ffffff
-352:2 "                                                                              "  on #f6f8fa
-352:80 " "  on #ffffff
-353:1 "                                                                                "  on #ffffff
+352:1 "                                                                                "  on #ffffff
+353:1 "  "  on #ffffff
+353:3 "If you're a "  #1f2328 on #ffffff
+353:15 "Red Hat 10"  #1f2328 on #ffffff bold
+353:25 " user, you can install ripgrep from the "  #1f2328 on #ffffff
+353:65 "[62]EPEL"  #0969da on #ffffff
+353:73 "        "  on #ffffff
 354:1 "  "  on #ffffff
-354:3 "If you're a "  #1f2328 on #ffffff
-354:15 "Red Hat 10"  #1f2328 on #ffffff bold
-354:25 " user, you can install ripgrep from the "  #1f2328 on #ffffff
-354:65 "[62]EPEL"  #0969da on #ffffff
-354:73 "        "  on #ffffff
-355:1 "  "  on #ffffff
-355:3 "repository:"  #1f2328 on #ffffff
-355:14 "                                                                   "  on #ffffff
-356:1 "                                                                                "  on #ffffff
+354:3 "repository:"  #1f2328 on #ffffff
+354:14 "                                                                   "  on #ffffff
+355:1 "                                                                                "  on #ffffff
+356:1 " "  on #ffffff
+356:2 "                                                                              "  on #f6f8fa
+356:80 " "  on #ffffff
 357:1 " "  on #ffffff
-357:2 "                                                                              "  on #f6f8fa
-357:80 " "  on #ffffff
+357:2 "   "  on #f6f8fa
+357:5 "sudo subscription-manager repos --enable codeready-builder-for-rhel-10-$(ar"  #1f2328 on #f6f8fa
+357:80 "c"  #1f2328 on #ffffff
+357:81 "h)-rpms"  #1f2328
 358:1 " "  on #ffffff
 358:2 "   "  on #f6f8fa
-358:5 "sudo subscription-manager repos --enable codeready-builder-for-rhel-10-$(ar"  #1f2328 on #f6f8fa
-358:80 "c"  #1f2328 on #ffffff
-358:81 "h)-rpms"  #1f2328
+358:5 "sudo dnf install https://dl.fedoraproject.org/pub/epel/epel-release-latest-"  #1f2328 on #f6f8fa
+358:80 "1"  #1f2328 on #ffffff
+358:81 "0.noarch.rpm"  #1f2328
 359:1 " "  on #ffffff
 359:2 "   "  on #f6f8fa
-359:5 "sudo dnf install https://dl.fedoraproject.org/pub/epel/epel-release-latest-"  #1f2328 on #f6f8fa
-359:80 "1"  #1f2328 on #ffffff
-359:81 "0.noarch.rpm"  #1f2328
+359:5 "sudo dnf install ripgrep"  #1f2328 on #f6f8fa
+359:29 "                                                   "  on #f6f8fa
+359:80 " "  on #ffffff
 360:1 " "  on #ffffff
-360:2 "   "  on #f6f8fa
-360:5 "sudo dnf install ripgrep"  #1f2328 on #f6f8fa
-360:29 "                                                   "  on #f6f8fa
+360:2 "                                                                              "  on #f6f8fa
 360:80 " "  on #ffffff
-361:1 " "  on #ffffff
-361:2 "                                                                              "  on #f6f8fa
-361:80 " "  on #ffffff
-362:1 "                                                                                "  on #ffffff
+361:1 "                                                                                "  on #ffffff
+362:1 "  "  on #ffffff
+362:3 "If you're a "  #1f2328 on #ffffff
+362:15 "Rocky Linux 10"  #1f2328 on #ffffff bold
+362:29 " user, you can install ripgrep from the "  #1f2328 on #ffffff
+362:69 "[63]EPEL"  #0969da on #ffffff
+362:77 "    "  on #ffffff
 363:1 "  "  on #ffffff
-363:3 "If you're a "  #1f2328 on #ffffff
-363:15 "Rocky Linux 10"  #1f2328 on #ffffff bold
-363:29 " user, you can install ripgrep from the "  #1f2328 on #ffffff
-363:69 "[63]EPEL"  #0969da on #ffffff
-363:77 "    "  on #ffffff
-364:1 "  "  on #ffffff
-364:3 "repository:"  #1f2328 on #ffffff
-364:14 "                                                                   "  on #ffffff
-365:1 "                                                                                "  on #ffffff
+363:3 "repository:"  #1f2328 on #ffffff
+363:14 "                                                                   "  on #ffffff
+364:1 "                                                                                "  on #ffffff
+365:1 " "  on #ffffff
+365:2 "                                                                              "  on #f6f8fa
+365:80 " "  on #ffffff
 366:1 " "  on #ffffff
-366:2 "                                                                              "  on #f6f8fa
-366:80 " "  on #ffffff
+366:2 "   "  on #f6f8fa
+366:5 "sudo dnf install https://dl.fedoraproject.org/pub/epel/epel-release-latest-"  #1f2328 on #f6f8fa
+366:80 "1"  #1f2328 on #ffffff
+366:81 "0.noarch.rpm"  #1f2328
 367:1 " "  on #ffffff
 367:2 "   "  on #f6f8fa
-367:5 "sudo dnf install https://dl.fedoraproject.org/pub/epel/epel-release-latest-"  #1f2328 on #f6f8fa
-367:80 "1"  #1f2328 on #ffffff
-367:81 "0.noarch.rpm"  #1f2328
+367:5 "sudo dnf install ripgrep"  #1f2328 on #f6f8fa
+367:29 "                                                   "  on #f6f8fa
+367:80 " "  on #ffffff
 368:1 " "  on #ffffff
-368:2 "   "  on #f6f8fa
-368:5 "sudo dnf install ripgrep"  #1f2328 on #f6f8fa
-368:29 "                                                   "  on #f6f8fa
+368:2 "                                                                              "  on #f6f8fa
 368:80 " "  on #ffffff
-369:1 " "  on #ffffff
-369:2 "                                                                              "  on #f6f8fa
-369:80 " "  on #ffffff
-370:1 "                                                                                "  on #ffffff
-371:1 "  "  on #ffffff
-371:3 "If you're a "  #1f2328 on #ffffff
-371:15 "Nix"  #1f2328 on #ffffff bold
-371:18 " user, you can install ripgrep from "  #1f2328 on #ffffff
-371:54 "[64]nixpkgs"  #0969da on #ffffff
-371:65 ":"  #1f2328 on #ffffff
-371:66 "               "  on #ffffff
-372:1 "                                                                                "  on #ffffff
+369:1 "                                                                                "  on #ffffff
+370:1 "  "  on #ffffff
+370:3 "If you're a "  #1f2328 on #ffffff
+370:15 "Nix"  #1f2328 on #ffffff bold
+370:18 " user, you can install ripgrep from "  #1f2328 on #ffffff
+370:54 "[64]nixpkgs"  #0969da on #ffffff
+370:65 ":"  #1f2328 on #ffffff
+370:66 "               "  on #ffffff
+371:1 "                                                                                "  on #ffffff
+372:1 " "  on #ffffff
+372:2 "                                                                              "  on #f6f8fa
+372:80 " "  on #ffffff
 373:1 " "  on #ffffff
-373:2 "                                                                              "  on #f6f8fa
+373:2 "   "  on #f6f8fa
+373:5 "nix-env --install ripgrep"  #1f2328 on #f6f8fa
+373:30 "                                                  "  on #f6f8fa
 373:80 " "  on #ffffff
 374:1 " "  on #ffffff
-374:2 "   "  on #f6f8fa
-374:5 "nix-env --install ripgrep"  #1f2328 on #f6f8fa
-374:30 "                                                  "  on #f6f8fa
+374:2 "                                                                              "  on #f6f8fa
 374:80 " "  on #ffffff
-375:1 " "  on #ffffff
-375:2 "                                                                              "  on #f6f8fa
-375:80 " "  on #ffffff
-376:1 "                                                                                "  on #ffffff
-377:1 "  "  on #ffffff
-377:3 "If you're a "  #1f2328 on #ffffff
-377:15 "Flox"  #1f2328 on #ffffff bold
-377:19 " user, you can install ripgrep as follows:"  #1f2328 on #ffffff
-377:61 "                    "  on #ffffff
-378:1 "                                                                                "  on #ffffff
+375:1 "                                                                                "  on #ffffff
+376:1 "  "  on #ffffff
+376:3 "If you're a "  #1f2328 on #ffffff
+376:15 "Flox"  #1f2328 on #ffffff bold
+376:19 " user, you can install ripgrep as follows:"  #1f2328 on #ffffff
+376:61 "                    "  on #ffffff
+377:1 "                                                                                "  on #ffffff
+378:1 " "  on #ffffff
+378:2 "                                                                              "  on #f6f8fa
+378:80 " "  on #ffffff
 379:1 " "  on #ffffff
-379:2 "                                                                              "  on #f6f8fa
+379:2 "   "  on #f6f8fa
+379:5 "flox install ripgrep"  #1f2328 on #f6f8fa
+379:25 "                                                       "  on #f6f8fa
 379:80 " "  on #ffffff
 380:1 " "  on #ffffff
-380:2 "   "  on #f6f8fa
-380:5 "flox install ripgrep"  #1f2328 on #f6f8fa
-380:25 "                                                       "  on #f6f8fa
+380:2 "                                                                              "  on #f6f8fa
 380:80 " "  on #ffffff
-381:1 " "  on #ffffff
-381:2 "                                                                              "  on #f6f8fa
-381:80 " "  on #ffffff
-382:1 "                                                                                "  on #ffffff
+381:1 "                                                                                "  on #ffffff
+382:1 "  "  on #ffffff
+382:3 "If you're a "  #1f2328 on #ffffff
+382:15 "Guix"  #1f2328 on #ffffff bold
+382:19 " user, you can install ripgrep from the official package"  #1f2328 on #ffffff
+382:75 "      "  on #ffffff
 383:1 "  "  on #ffffff
-383:3 "If you're a "  #1f2328 on #ffffff
-383:15 "Guix"  #1f2328 on #ffffff bold
-383:19 " user, you can install ripgrep from the official package"  #1f2328 on #ffffff
-383:75 "      "  on #ffffff
-384:1 "  "  on #ffffff
-384:3 "collection:"  #1f2328 on #ffffff
-384:14 "                                                                   "  on #ffffff
-385:1 "                                                                                "  on #ffffff
+383:3 "collection:"  #1f2328 on #ffffff
+383:14 "                                                                   "  on #ffffff
+384:1 "                                                                                "  on #ffffff
+385:1 " "  on #ffffff
+385:2 "                                                                              "  on #f6f8fa
+385:80 " "  on #ffffff
 386:1 " "  on #ffffff
-386:2 "                                                                              "  on #f6f8fa
+386:2 "   "  on #f6f8fa
+386:5 "guix install ripgrep"  #1f2328 on #f6f8fa
+386:25 "                                                       "  on #f6f8fa
 386:80 " "  on #ffffff
 387:1 " "  on #ffffff
-387:2 "   "  on #f6f8fa
-387:5 "guix install ripgrep"  #1f2328 on #f6f8fa
-387:25 "                                                       "  on #f6f8fa
+387:2 "                                                                              "  on #f6f8fa
 387:80 " "  on #ffffff
-388:1 " "  on #ffffff
-388:2 "                                                                              "  on #f6f8fa
-388:80 " "  on #ffffff
-389:1 "                                                                                "  on #ffffff
+388:1 "                                                                                "  on #ffffff
+389:1 "  "  on #ffffff
+389:3 "If you're a "  #1f2328 on #ffffff
+389:15 "Debian"  #1f2328 on #ffffff bold
+389:21 " user (or a user of a Debian derivative like "  #1f2328 on #ffffff
+389:66 "Ubuntu"  #1f2328 on #ffffff bold
+389:72 "), then"  #1f2328 on #ffffff
+389:79 "  "  on #ffffff
 390:1 "  "  on #ffffff
-390:3 "If you're a "  #1f2328 on #ffffff
-390:15 "Debian"  #1f2328 on #ffffff bold
-390:21 " user (or a user of a Debian derivative like "  #1f2328 on #ffffff
-390:66 "Ubuntu"  #1f2328 on #ffffff bold
-390:72 "), then"  #1f2328 on #ffffff
-390:79 "  "  on #ffffff
+390:3 "ripgrep can be installed using a binary "  #1f2328 on #ffffff
+390:43 ".deb"  #1f2328 on #818b981f
+390:47 " file provided in each"  #1f2328 on #ffffff
+390:69 "            "  on #ffffff
 391:1 "  "  on #ffffff
-391:3 "ripgrep can be installed using a binary "  #1f2328 on #ffffff
-391:43 ".deb"  #1f2328 on #818b981f
-391:47 " file provided in each"  #1f2328 on #ffffff
-391:69 "            "  on #ffffff
-392:1 "  "  on #ffffff
-392:3 "[65]ripgrep release"  #0969da on #ffffff
-392:22 "."  #1f2328 on #ffffff
-392:23 "                                                          "  on #ffffff
-393:1 "                                                                                "  on #ffffff
+391:3 "[65]ripgrep release"  #0969da on #ffffff
+391:22 "."  #1f2328 on #ffffff
+391:23 "                                                          "  on #ffffff
+392:1 "                                                                                "  on #ffffff
+393:1 " "  on #ffffff
+393:2 "                                                                              "  on #f6f8fa
+393:80 " "  on #ffffff
 394:1 " "  on #ffffff
-394:2 "                                                                              "  on #f6f8fa
-394:80 " "  on #ffffff
+394:2 "   "  on #f6f8fa
+394:5 "curl -LO https://github.com/BurntSushi/ripgrep/releases/download/14.1.1/rip"  #1f2328 on #f6f8fa
+394:80 "g"  #1f2328 on #ffffff
+394:81 "rep_14.1.1-1_amd64.deb"  #1f2328
 395:1 " "  on #ffffff
 395:2 "   "  on #f6f8fa
-395:5 "curl -LO https://github.com/BurntSushi/ripgrep/releases/download/14.1.1/rip"  #1f2328 on #f6f8fa
-395:80 "g"  #1f2328 on #ffffff
-395:81 "rep_14.1.1-1_amd64.deb"  #1f2328
+395:5 "sudo dpkg -i ripgrep_14.1.1-1_amd64.deb"  #1f2328 on #f6f8fa
+395:44 "                                    "  on #f6f8fa
+395:80 " "  on #ffffff
 396:1 " "  on #ffffff
-396:2 "   "  on #f6f8fa
-396:5 "sudo dpkg -i ripgrep_14.1.1-1_amd64.deb"  #1f2328 on #f6f8fa
-396:44 "                                    "  on #f6f8fa
+396:2 "                                                                              "  on #f6f8fa
 396:80 " "  on #ffffff
-397:1 " "  on #ffffff
-397:2 "                                                                              "  on #f6f8fa
-397:80 " "  on #ffffff
-398:1 "                                                                                "  on #ffffff
+397:1 "                                                                                "  on #ffffff
+398:1 "  "  on #ffffff
+398:3 "If you run Debian stable, ripgrep is "  #1f2328 on #ffffff
+398:40 "[66]officially maintained by Debian"  #0969da on #ffffff
+398:75 ","  #1f2328 on #ffffff
+398:76 "     "  on #ffffff
 399:1 "  "  on #ffffff
-399:3 "If you run Debian stable, ripgrep is "  #1f2328 on #ffffff
-399:40 "[66]officially maintained by Debian"  #0969da on #ffffff
-399:75 ","  #1f2328 on #ffffff
-399:76 "     "  on #ffffff
+399:3 "although its version may be older than the "  #1f2328 on #ffffff
+399:46 "deb"  #1f2328 on #818b981f
+399:49 " package available in the"  #1f2328 on #ffffff
+399:74 "       "  on #ffffff
 400:1 "  "  on #ffffff
-400:3 "although its version may be older than the "  #1f2328 on #ffffff
-400:46 "deb"  #1f2328 on #818b981f
-400:49 " package available in the"  #1f2328 on #ffffff
-400:74 "       "  on #ffffff
-401:1 "  "  on #ffffff
-401:3 "previous step."  #1f2328 on #ffffff
-401:17 "                                                                "  on #ffffff
-402:1 "                                                                                "  on #ffffff
+400:3 "previous step."  #1f2328 on #ffffff
+400:17 "                                                                "  on #ffffff
+401:1 "                                                                                "  on #ffffff
+402:1 " "  on #ffffff
+402:2 "                                                                              "  on #f6f8fa
+402:80 " "  on #ffffff
 403:1 " "  on #ffffff
-403:2 "                                                                              "  on #f6f8fa
+403:2 "   "  on #f6f8fa
+403:5 "sudo apt-get install ripgrep"  #1f2328 on #f6f8fa
+403:33 "                                               "  on #f6f8fa
 403:80 " "  on #ffffff
 404:1 " "  on #ffffff
-404:2 "   "  on #f6f8fa
-404:5 "sudo apt-get install ripgrep"  #1f2328 on #f6f8fa
-404:33 "                                               "  on #f6f8fa
+404:2 "                                                                              "  on #f6f8fa
 404:80 " "  on #ffffff
-405:1 " "  on #ffffff
-405:2 "                                                                              "  on #f6f8fa
-405:80 " "  on #ffffff
-406:1 "                                                                                "  on #ffffff
+405:1 "                                                                                "  on #ffffff
+406:1 "  "  on #ffffff
+406:3 "If you're an "  #1f2328 on #ffffff
+406:16 "Ubuntu Cosmic (18.10)"  #1f2328 on #ffffff bold
+406:37 " (or newer) user, ripgrep is "  #1f2328 on #ffffff
+406:66 "[67]available"  #0969da on #ffffff
+406:79 "  "  on #ffffff
 407:1 "  "  on #ffffff
-407:3 "If you're an "  #1f2328 on #ffffff
-407:16 "Ubuntu Cosmic (18.10)"  #1f2328 on #ffffff bold
-407:37 " (or newer) user, ripgrep is "  #1f2328 on #ffffff
-407:66 "[67]available"  #0969da on #ffffff
-407:79 "  "  on #ffffff
-408:1 "  "  on #ffffff
-408:3 "using the same packaging as Debian:"  #1f2328 on #ffffff
-408:38 "                                           "  on #ffffff
-409:1 "                                                                                "  on #ffffff
+407:3 "using the same packaging as Debian:"  #1f2328 on #ffffff
+407:38 "                                           "  on #ffffff
+408:1 "                                                                                "  on #ffffff
+409:1 " "  on #ffffff
+409:2 "                                                                              "  on #f6f8fa
+409:80 " "  on #ffffff
 410:1 " "  on #ffffff
-410:2 "                                                                              "  on #f6f8fa
+410:2 "   "  on #f6f8fa
+410:5 "sudo apt-get install ripgrep"  #1f2328 on #f6f8fa
+410:33 "                                               "  on #f6f8fa
 410:80 " "  on #ffffff
 411:1 " "  on #ffffff
-411:2 "   "  on #f6f8fa
-411:5 "sudo apt-get install ripgrep"  #1f2328 on #f6f8fa
-411:33 "                                               "  on #f6f8fa
+411:2 "                                                                              "  on #f6f8fa
 411:80 " "  on #ffffff
-412:1 " "  on #ffffff
-412:2 "                                                                              "  on #f6f8fa
-412:80 " "  on #ffffff
-413:1 "                                                                                "  on #ffffff
+412:1 "                                                                                "  on #ffffff
+413:1 "  "  on #ffffff
+413:3 "(N.B. Various snaps for ripgrep on Ubuntu are also available, but none of"  #1f2328 on #ffffff
+413:76 "     "  on #ffffff
 414:1 "  "  on #ffffff
-414:3 "(N.B. Various snaps for ripgrep on Ubuntu are also available, but none of"  #1f2328 on #ffffff
+414:3 "them seem to work right and generate a number of very strange bug reports"  #1f2328 on #ffffff
 414:76 "     "  on #ffffff
 415:1 "  "  on #ffffff
-415:3 "them seem to work right and generate a number of very strange bug reports"  #1f2328 on #ffffff
-415:76 "     "  on #ffffff
+415:3 "that I don't know how to fix and don't have the time to fix. Therefore, it"  #1f2328 on #ffffff
+415:77 "    "  on #ffffff
 416:1 "  "  on #ffffff
-416:3 "that I don't know how to fix and don't have the time to fix. Therefore, it"  #1f2328 on #ffffff
-416:77 "    "  on #ffffff
-417:1 "  "  on #ffffff
-417:3 "is no longer a recommended installation option.)"  #1f2328 on #ffffff
-417:51 "                              "  on #ffffff
-418:1 "                                                                                "  on #ffffff
-419:1 "  "  on #ffffff
-419:3 "If you're an "  #1f2328 on #ffffff
-419:16 "ALT"  #1f2328 on #ffffff bold
-419:19 " user, you can install ripgrep from the "  #1f2328 on #ffffff
-419:59 "[68]official repo"  #0969da on #ffffff
-419:76 ":"  #1f2328 on #ffffff
-419:77 "    "  on #ffffff
-420:1 "                                                                                "  on #ffffff
+416:3 "is no longer a recommended installation option.)"  #1f2328 on #ffffff
+416:51 "                              "  on #ffffff
+417:1 "                                                                                "  on #ffffff
+418:1 "  "  on #ffffff
+418:3 "If you're an "  #1f2328 on #ffffff
+418:16 "ALT"  #1f2328 on #ffffff bold
+418:19 " user, you can install ripgrep from the "  #1f2328 on #ffffff
+418:59 "[68]official repo"  #0969da on #ffffff
+418:76 ":"  #1f2328 on #ffffff
+418:77 "    "  on #ffffff
+419:1 "                                                                                "  on #ffffff
+420:1 " "  on #ffffff
+420:2 "                                                                              "  on #f6f8fa
+420:80 " "  on #ffffff
 421:1 " "  on #ffffff
-421:2 "                                                                              "  on #f6f8fa
+421:2 "   "  on #f6f8fa
+421:5 "sudo apt-get install ripgrep"  #1f2328 on #f6f8fa
+421:33 "                                               "  on #f6f8fa
 421:80 " "  on #ffffff
 422:1 " "  on #ffffff
-422:2 "   "  on #f6f8fa
-422:5 "sudo apt-get install ripgrep"  #1f2328 on #f6f8fa
-422:33 "                                               "  on #f6f8fa
+422:2 "                                                                              "  on #f6f8fa
 422:80 " "  on #ffffff
-423:1 " "  on #ffffff
-423:2 "                                                                              "  on #f6f8fa
-423:80 " "  on #ffffff
-424:1 "                                                                                "  on #ffffff
+423:1 "                                                                                "  on #ffffff
+424:1 "  "  on #ffffff
+424:3 "If you're a "  #1f2328 on #ffffff
+424:15 "FreeBSD"  #1f2328 on #ffffff bold
+424:22 " user, then you can install ripgrep from the "  #1f2328 on #ffffff
+424:67 "[69]official"  #0969da on #ffffff
+424:79 "  "  on #ffffff
 425:1 "  "  on #ffffff
-425:3 "If you're a "  #1f2328 on #ffffff
-425:15 "FreeBSD"  #1f2328 on #ffffff bold
-425:22 " user, then you can install ripgrep from the "  #1f2328 on #ffffff
-425:67 "[69]official"  #0969da on #ffffff
-425:79 "  "  on #ffffff
-426:1 "  "  on #ffffff
-426:3 "ports"  #0969da on #ffffff
-426:8 ":"  #1f2328 on #ffffff
-426:9 "                                                                        "  on #ffffff
-427:1 "                                                                                "  on #ffffff
+425:3 "ports"  #0969da on #ffffff
+425:8 ":"  #1f2328 on #ffffff
+425:9 "                                                                        "  on #ffffff
+426:1 "                                                                                "  on #ffffff
+427:1 " "  on #ffffff
+427:2 "                                                                              "  on #f6f8fa
+427:80 " "  on #ffffff
 428:1 " "  on #ffffff
-428:2 "                                                                              "  on #f6f8fa
+428:2 "   "  on #f6f8fa
+428:5 "sudo pkg install ripgrep"  #1f2328 on #f6f8fa
+428:29 "                                                   "  on #f6f8fa
 428:80 " "  on #ffffff
 429:1 " "  on #ffffff
-429:2 "   "  on #f6f8fa
-429:5 "sudo pkg install ripgrep"  #1f2328 on #f6f8fa
-429:29 "                                                   "  on #f6f8fa
+429:2 "                                                                              "  on #f6f8fa
 429:80 " "  on #ffffff
-430:1 " "  on #ffffff
-430:2 "                                                                              "  on #f6f8fa
-430:80 " "  on #ffffff
-431:1 "                                                                                "  on #ffffff
+430:1 "                                                                                "  on #ffffff
+431:1 "  "  on #ffffff
+431:3 "If you're an "  #1f2328 on #ffffff
+431:16 "OpenBSD"  #1f2328 on #ffffff bold
+431:23 " user, then you can install ripgrep from the"  #1f2328 on #ffffff
+431:67 "              "  on #ffffff
 432:1 "  "  on #ffffff
-432:3 "If you're an "  #1f2328 on #ffffff
-432:16 "OpenBSD"  #1f2328 on #ffffff bold
-432:23 " user, then you can install ripgrep from the"  #1f2328 on #ffffff
-432:67 "              "  on #ffffff
-433:1 "  "  on #ffffff
-433:3 "[70]official ports"  #0969da on #ffffff
-433:21 ":"  #1f2328 on #ffffff
-433:22 "                                                           "  on #ffffff
-434:1 "                                                                                "  on #ffffff
+432:3 "[70]official ports"  #0969da on #ffffff
+432:21 ":"  #1f2328 on #ffffff
+432:22 "                                                           "  on #ffffff
+433:1 "                                                                                "  on #ffffff
+434:1 " "  on #ffffff
+434:2 "                                                                              "  on #f6f8fa
+434:80 " "  on #ffffff
 435:1 " "  on #ffffff
-435:2 "                                                                              "  on #f6f8fa
+435:2 "   "  on #f6f8fa
+435:5 "doas pkg_add ripgrep"  #1f2328 on #f6f8fa
+435:25 "                                                       "  on #f6f8fa
 435:80 " "  on #ffffff
 436:1 " "  on #ffffff
-436:2 "   "  on #f6f8fa
-436:5 "doas pkg_add ripgrep"  #1f2328 on #f6f8fa
-436:25 "                                                       "  on #f6f8fa
+436:2 "                                                                              "  on #f6f8fa
 436:80 " "  on #ffffff
-437:1 " "  on #ffffff
-437:2 "                                                                              "  on #f6f8fa
-437:80 " "  on #ffffff
-438:1 "                                                                                "  on #ffffff
-439:1 "  "  on #ffffff
-439:3 "If you're a "  #1f2328 on #ffffff
-439:15 "NetBSD"  #1f2328 on #ffffff bold
-439:21 " user, then you can install ripgrep from "  #1f2328 on #ffffff
-439:62 "[71]pkgsrc"  #0969da on #ffffff
-439:72 ":"  #1f2328 on #ffffff
-439:73 "        "  on #ffffff
-440:1 "                                                                                "  on #ffffff
+437:1 "                                                                                "  on #ffffff
+438:1 "  "  on #ffffff
+438:3 "If you're a "  #1f2328 on #ffffff
+438:15 "NetBSD"  #1f2328 on #ffffff bold
+438:21 " user, then you can install ripgrep from "  #1f2328 on #ffffff
+438:62 "[71]pkgsrc"  #0969da on #ffffff
+438:72 ":"  #1f2328 on #ffffff
+438:73 "        "  on #ffffff
+439:1 "                                                                                "  on #ffffff
+440:1 " "  on #ffffff
+440:2 "                                                                              "  on #f6f8fa
+440:80 " "  on #ffffff
 441:1 " "  on #ffffff
-441:2 "                                                                              "  on #f6f8fa
+441:2 "   "  on #f6f8fa
+441:5 "sudo pkgin install ripgrep"  #1f2328 on #f6f8fa
+441:31 "                                                 "  on #f6f8fa
 441:80 " "  on #ffffff
 442:1 " "  on #ffffff
-442:2 "   "  on #f6f8fa
-442:5 "sudo pkgin install ripgrep"  #1f2328 on #f6f8fa
-442:31 "                                                 "  on #f6f8fa
+442:2 "                                                                              "  on #f6f8fa
 442:80 " "  on #ffffff
-443:1 " "  on #ffffff
-443:2 "                                                                              "  on #f6f8fa
-443:80 " "  on #ffffff
-444:1 "                                                                                "  on #ffffff
+443:1 "                                                                                "  on #ffffff
+444:1 "  "  on #ffffff
+444:3 "If you're a "  #1f2328 on #ffffff
+444:15 "Haiku x86_64"  #1f2328 on #ffffff bold
+444:27 " user, then you can install ripgrep from the"  #1f2328 on #ffffff
+444:71 "          "  on #ffffff
 445:1 "  "  on #ffffff
-445:3 "If you're a "  #1f2328 on #ffffff
-445:15 "Haiku x86_64"  #1f2328 on #ffffff bold
-445:27 " user, then you can install ripgrep from the"  #1f2328 on #ffffff
-445:71 "          "  on #ffffff
-446:1 "  "  on #ffffff
-446:3 "[72]official ports"  #0969da on #ffffff
-446:21 ":"  #1f2328 on #ffffff
-446:22 "                                                           "  on #ffffff
-447:1 "                                                                                "  on #ffffff
+445:3 "[72]official ports"  #0969da on #ffffff
+445:21 ":"  #1f2328 on #ffffff
+445:22 "                                                           "  on #ffffff
+446:1 "                                                                                "  on #ffffff
+447:1 " "  on #ffffff
+447:2 "                                                                              "  on #f6f8fa
+447:80 " "  on #ffffff
 448:1 " "  on #ffffff
-448:2 "                                                                              "  on #f6f8fa
+448:2 "   "  on #f6f8fa
+448:5 "sudo pkgman install ripgrep"  #1f2328 on #f6f8fa
+448:32 "                                                "  on #f6f8fa
 448:80 " "  on #ffffff
 449:1 " "  on #ffffff
-449:2 "   "  on #f6f8fa
-449:5 "sudo pkgman install ripgrep"  #1f2328 on #f6f8fa
-449:32 "                                                "  on #f6f8fa
+449:2 "                                                                              "  on #f6f8fa
 449:80 " "  on #ffffff
-450:1 " "  on #ffffff
-450:2 "                                                                              "  on #f6f8fa
-450:80 " "  on #ffffff
-451:1 "                                                                                "  on #ffffff
+450:1 "                                                                                "  on #ffffff
+451:1 "  "  on #ffffff
+451:3 "If you're a "  #1f2328 on #ffffff
+451:15 "Haiku x86_gcc2"  #1f2328 on #ffffff bold
+451:29 " user, then you can install ripgrep from the same"  #1f2328 on #ffffff
+451:78 "   "  on #ffffff
 452:1 "  "  on #ffffff
-452:3 "If you're a "  #1f2328 on #ffffff
-452:15 "Haiku x86_gcc2"  #1f2328 on #ffffff bold
-452:29 " user, then you can install ripgrep from the same"  #1f2328 on #ffffff
-452:78 "   "  on #ffffff
-453:1 "  "  on #ffffff
-453:3 "port as Haiku x86_64 using the x86 secondary architecture build:"  #1f2328 on #ffffff
-453:67 "              "  on #ffffff
-454:1 "                                                                                "  on #ffffff
+452:3 "port as Haiku x86_64 using the x86 secondary architecture build:"  #1f2328 on #ffffff
+452:67 "              "  on #ffffff
+453:1 "                                                                                "  on #ffffff
+454:1 " "  on #ffffff
+454:2 "                                                                              "  on #f6f8fa
+454:80 " "  on #ffffff
 455:1 " "  on #ffffff
-455:2 "                                                                              "  on #f6f8fa
+455:2 "   "  on #f6f8fa
+455:5 "sudo pkgman install ripgrep_x86"  #1f2328 on #f6f8fa
+455:36 "                                            "  on #f6f8fa
 455:80 " "  on #ffffff
 456:1 " "  on #ffffff
-456:2 "   "  on #f6f8fa
-456:5 "sudo pkgman install ripgrep_x86"  #1f2328 on #f6f8fa
-456:36 "                                            "  on #f6f8fa
+456:2 "                                                                              "  on #f6f8fa
 456:80 " "  on #ffffff
-457:1 " "  on #ffffff
-457:2 "                                                                              "  on #f6f8fa
-457:80 " "  on #ffffff
-458:1 "                                                                                "  on #ffffff
+457:1 "                                                                                "  on #ffffff
+458:1 "  "  on #ffffff
+458:3 "If you're a "  #1f2328 on #ffffff
+458:15 "Void Linux"  #1f2328 on #ffffff bold
+458:25 " user, then you can install ripgrep from the"  #1f2328 on #ffffff
+458:69 "            "  on #ffffff
 459:1 "  "  on #ffffff
-459:3 "If you're a "  #1f2328 on #ffffff
-459:15 "Void Linux"  #1f2328 on #ffffff bold
-459:25 " user, then you can install ripgrep from the"  #1f2328 on #ffffff
-459:69 "            "  on #ffffff
-460:1 "  "  on #ffffff
-460:3 "[73]official repository"  #0969da on #ffffff
-460:26 ":"  #1f2328 on #ffffff
-460:27 "                                                      "  on #ffffff
-461:1 "                                                                                "  on #ffffff
+459:3 "[73]official repository"  #0969da on #ffffff
+459:26 ":"  #1f2328 on #ffffff
+459:27 "                                                      "  on #ffffff
+460:1 "                                                                                "  on #ffffff
+461:1 " "  on #ffffff
+461:2 "                                                                              "  on #f6f8fa
+461:80 " "  on #ffffff
 462:1 " "  on #ffffff
-462:2 "                                                                              "  on #f6f8fa
+462:2 "   "  on #f6f8fa
+462:5 "sudo xbps-install -Syv ripgrep"  #1f2328 on #f6f8fa
+462:35 "                                             "  on #f6f8fa
 462:80 " "  on #ffffff
 463:1 " "  on #ffffff
-463:2 "   "  on #f6f8fa
-463:5 "sudo xbps-install -Syv ripgrep"  #1f2328 on #f6f8fa
-463:35 "                                             "  on #f6f8fa
+463:2 "                                                                              "  on #f6f8fa
 463:80 " "  on #ffffff
-464:1 " "  on #ffffff
-464:2 "                                                                              "  on #f6f8fa
-464:80 " "  on #ffffff
-465:1 "                                                                                "  on #ffffff
-466:1 "  "  on #ffffff
-466:3 "If you're a "  #1f2328 on #ffffff
-466:15 "Rust programmer"  #1f2328 on #ffffff bold
-466:30 ", ripgrep can be installed with "  #1f2328 on #ffffff
-466:62 "cargo"  #1f2328 on #818b981f
-466:67 "."  #1f2328 on #ffffff
-466:68 "             "  on #ffffff
-467:1 "                                                                                "  on #ffffff
-468:1 "    "  on #ffffff
-468:5 "* Note that the minimum supported version of Rust for ripgrep is "  #1f2328 on #ffffff
-468:70 "1.96.0"  #1f2328 on #ffffff bold
-468:76 ","  #1f2328 on #ffffff
-468:77 "    "  on #ffffff
-469:1 "      "  on #ffffff
-469:7 "although ripgrep may work with older versions."  #1f2328 on #ffffff
-469:53 "                            "  on #ffffff
-470:1 "    "  on #ffffff
-470:5 "* Note that the binary may be bigger than expected because it contains"  #1f2328 on #ffffff
-470:75 "      "  on #ffffff
+464:1 "                                                                                "  on #ffffff
+465:1 "  "  on #ffffff
+465:3 "If you're a "  #1f2328 on #ffffff
+465:15 "Rust programmer"  #1f2328 on #ffffff bold
+465:30 ", ripgrep can be installed with "  #1f2328 on #ffffff
+465:62 "cargo"  #1f2328 on #818b981f
+465:67 "."  #1f2328 on #ffffff
+465:68 "             "  on #ffffff
+466:1 "                                                                                "  on #ffffff
+467:1 "    "  on #ffffff
+467:5 "* Note that the minimum supported version of Rust for ripgrep is "  #1f2328 on #ffffff
+467:70 "1.96.0"  #1f2328 on #ffffff bold
+467:76 ","  #1f2328 on #ffffff
+467:77 "    "  on #ffffff
+468:1 "      "  on #ffffff
+468:7 "although ripgrep may work with older versions."  #1f2328 on #ffffff
+468:53 "                            "  on #ffffff
+469:1 "    "  on #ffffff
+469:5 "* Note that the binary may be bigger than expected because it contains"  #1f2328 on #ffffff
+469:75 "      "  on #ffffff
+470:1 "      "  on #ffffff
+470:7 "debug symbols. This is intentional. To remove debug symbols and"  #1f2328 on #ffffff
+470:70 "           "  on #ffffff
 471:1 "      "  on #ffffff
-471:7 "debug symbols. This is intentional. To remove debug symbols and"  #1f2328 on #ffffff
-471:70 "           "  on #ffffff
-472:1 "      "  on #ffffff
-472:7 "therefore reduce the file size, run "  #1f2328 on #ffffff
-472:43 "strip"  #1f2328 on #818b981f
-472:48 " on the binary."  #1f2328 on #ffffff
-472:63 "                  "  on #ffffff
-473:1 "                                                                                "  on #ffffff
+471:7 "therefore reduce the file size, run "  #1f2328 on #ffffff
+471:43 "strip"  #1f2328 on #818b981f
+471:48 " on the binary."  #1f2328 on #ffffff
+471:63 "                  "  on #ffffff
+472:1 "                                                                                "  on #ffffff
+473:1 " "  on #ffffff
+473:2 "                                                                              "  on #f6f8fa
+473:80 " "  on #ffffff
 474:1 " "  on #ffffff
-474:2 "                                                                              "  on #f6f8fa
+474:2 "   "  on #f6f8fa
+474:5 "cargo install ripgrep"  #1f2328 on #f6f8fa
+474:26 "                                                      "  on #f6f8fa
 474:80 " "  on #ffffff
 475:1 " "  on #ffffff
-475:2 "   "  on #f6f8fa
-475:5 "cargo install ripgrep"  #1f2328 on #f6f8fa
-475:26 "                                                      "  on #f6f8fa
+475:2 "                                                                              "  on #f6f8fa
 475:80 " "  on #ffffff
-476:1 " "  on #ffffff
-476:2 "                                                                              "  on #f6f8fa
-476:80 " "  on #ffffff
-477:1 " "  on #ffffff
-477:2 "                                                                              "  on #f6f8fa
-477:80 " "  on #ffffff
+476:1 "                                                                                "  on #ffffff
+477:1 "  "  on #ffffff
+477:3 "Alternatively, one can use "  #1f2328 on #ffffff
+477:30 "[74]"  #0969da on #ffffff
+477:34 "cargo binstall"  #0969da on #818b981f
+477:48 " to install a ripgrep binary"  #1f2328 on #ffffff
+477:76 "     "  on #ffffff
 478:1 "  "  on #ffffff
-478:3 "Alternatively, one can use "  #1f2328 on #ffffff
-478:30 "[74]"  #0969da on #ffffff
-478:34 "cargo binstall"  #0969da on #818b981f
-478:48 " to install a ripgrep binary"  #1f2328 on #ffffff
-478:76 "     "  on #ffffff
-479:1 "  "  on #ffffff
-479:3 "directly from GitHub:"  #1f2328 on #ffffff
-479:24 "                                                         "  on #ffffff
-480:1 "                                                                                "  on #ffffff
+478:3 "directly from GitHub:"  #1f2328 on #ffffff
+478:24 "                                                         "  on #ffffff
+479:1 "                                                                                "  on #ffffff
+480:1 " "  on #ffffff
+480:2 "                                                                              "  on #f6f8fa
+480:80 " "  on #ffffff
 481:1 " "  on #ffffff
-481:2 "                                                                              "  on #f6f8fa
+481:2 "   "  on #f6f8fa
+481:5 "cargo binstall ripgrep"  #1f2328 on #f6f8fa
+481:27 "                                                     "  on #f6f8fa
 481:80 " "  on #ffffff
 482:1 " "  on #ffffff
-482:2 "   "  on #f6f8fa
-482:5 "cargo binstall ripgrep"  #1f2328 on #f6f8fa
-482:27 "                                                     "  on #f6f8fa
+482:2 "                                                                              "  on #f6f8fa
 482:80 " "  on #ffffff
-483:1 " "  on #ffffff
-483:2 "                                                                              "  on #f6f8fa
-483:80 " "  on #ffffff
-484:1 " "  on #ffffff
-484:2 "                                                                              "  on #f6f8fa
-484:80 " "  on #ffffff
-485:1 "                                                                                "  on #ffffff
+483:1 "                                                                                "  on #ffffff
+484:1 "                                                                                "  on #ffffff
+485:1 "  "  on #ffffff
+485:3 "Building"  #1f2328 on #ffffff bold
+485:11 "                                                                      "  on #ffffff
 486:1 "  "  on #ffffff
-486:3 "Building"  #1f2328 on #ffffff bold
-486:11 "                                                                      "  on #ffffff
+486:3 "ripgrep is written in Rust, so you'll need to grab a "  #1f2328 on #ffffff
+486:56 "[75]Rust installation"  #0969da on #ffffff
+486:77 "    "  on #ffffff
 487:1 "  "  on #ffffff
-487:3 "ripgrep is written in Rust, so you'll need to grab a "  #1f2328 on #ffffff
-487:56 "[75]Rust installation"  #0969da on #ffffff
-487:77 "    "  on #ffffff
+487:3 "in order to compile it. ripgrep compiles with Rust 1.96.0 (stable) or newer."  #1f2328 on #ffffff
+487:79 "  "  on #ffffff
 488:1 "  "  on #ffffff
-488:3 "in order to compile it. ripgrep compiles with Rust 1.96.0 (stable) or newer."  #1f2328 on #ffffff
-488:79 "  "  on #ffffff
-489:1 "  "  on #ffffff
-489:3 "In general, ripgrep tracks the latest stable release of the Rust compiler."  #1f2328 on #ffffff
-489:77 "    "  on #ffffff
-490:1 "                                                                                "  on #ffffff
-491:1 "  "  on #ffffff
-491:3 "To build ripgrep:"  #1f2328 on #ffffff
-491:20 "                                                             "  on #ffffff
+488:3 "In general, ripgrep tracks the latest stable release of the Rust compiler."  #1f2328 on #ffffff
+488:77 "    "  on #ffffff
+489:1 "                                                                                "  on #ffffff
+490:1 "  "  on #ffffff
+490:3 "To build ripgrep:"  #1f2328 on #ffffff
+490:20 "                                                             "  on #ffffff
+491:1 "                                                                                "  on #ffffff
 492:1 " "  on #ffffff
 492:2 "                                                                              "  on #f6f8fa
 492:80 " "  on #ffffff
 493:1 " "  on #ffffff
-493:2 "                                                                              "  on #f6f8fa
+493:2 "   "  on #f6f8fa
+493:5 "git clone https://github.com/BurntSushi/ripgrep"  #1f2328 on #f6f8fa
+493:52 "                            "  on #f6f8fa
 493:80 " "  on #ffffff
 494:1 " "  on #ffffff
 494:2 "   "  on #f6f8fa
-494:5 "git clone https://github.com/BurntSushi/ripgrep"  #1f2328 on #f6f8fa
-494:52 "                            "  on #f6f8fa
+494:5 "cd ripgrep"  #1f2328 on #f6f8fa
+494:15 "                                                                 "  on #f6f8fa
 494:80 " "  on #ffffff
 495:1 " "  on #ffffff
 495:2 "   "  on #f6f8fa
-495:5 "cd ripgrep"  #1f2328 on #f6f8fa
-495:15 "                                                                 "  on #f6f8fa
+495:5 "cargo build --release"  #1f2328 on #f6f8fa
+495:26 "                                                      "  on #f6f8fa
 495:80 " "  on #ffffff
 496:1 " "  on #ffffff
 496:2 "   "  on #f6f8fa
-496:5 "cargo build --release"  #1f2328 on #f6f8fa
-496:26 "                                                      "  on #f6f8fa
+496:5 "./target/release/rg --version"  #1f2328 on #f6f8fa
+496:34 "                                              "  on #f6f8fa
 496:80 " "  on #ffffff
 497:1 " "  on #ffffff
 497:2 "   "  on #f6f8fa
-497:5 "./target/release/rg --version"  #1f2328 on #f6f8fa
-497:34 "                                              "  on #f6f8fa
+497:5 "0.1.3"  #1f2328 on #f6f8fa
+497:10 "                                                                      "  on #f6f8fa
 497:80 " "  on #ffffff
 498:1 " "  on #ffffff
-498:2 "   "  on #f6f8fa
-498:5 "0.1.3"  #1f2328 on #f6f8fa
-498:10 "                                                                      "  on #f6f8fa
+498:2 "                                                                              "  on #f6f8fa
 498:80 " "  on #ffffff
-499:1 " "  on #ffffff
-499:2 "                                                                              "  on #f6f8fa
-499:80 " "  on #ffffff
-500:1 "                                                                                "  on #ffffff
+499:1 "                                                                                "  on #ffffff
+500:1 "  "  on #ffffff
+500:3 "NOTE:"  #1f2328 on #ffffff bold
+500:8 " In the past, ripgrep supported a "  #1f2328 on #ffffff
+500:42 "simd-accel"  #1f2328 on #818b981f
+500:52 " Cargo feature when using a"  #1f2328 on #ffffff
+500:79 "  "  on #ffffff
 501:1 "  "  on #ffffff
-501:3 "NOTE:"  #1f2328 on #ffffff bold
-501:8 " In the past, ripgrep supported a "  #1f2328 on #ffffff
-501:42 "simd-accel"  #1f2328 on #818b981f
-501:52 " Cargo feature when using a"  #1f2328 on #ffffff
-501:79 "  "  on #ffffff
+501:3 "Rust nightly compiler. This only benefited UTF-16 transcoding. Since it"  #1f2328 on #ffffff
+501:74 "       "  on #ffffff
 502:1 "  "  on #ffffff
-502:3 "Rust nightly compiler. This only benefited UTF-16 transcoding. Since it"  #1f2328 on #ffffff
-502:74 "       "  on #ffffff
+502:3 "required unstable features, this build mode was prone to breakage. Because"  #1f2328 on #ffffff
+502:77 "    "  on #ffffff
 503:1 "  "  on #ffffff
-503:3 "required unstable features, this build mode was prone to breakage. Because"  #1f2328 on #ffffff
-503:77 "    "  on #ffffff
+503:3 "of that, support for it has been removed. If you want SIMD optimizations for"  #1f2328 on #ffffff
+503:79 "  "  on #ffffff
 504:1 "  "  on #ffffff
-504:3 "of that, support for it has been removed. If you want SIMD optimizations for"  #1f2328 on #ffffff
+504:3 "UTF-16 transcoding, then you'll have to petition the "  #1f2328 on #ffffff
+504:56 "[76]"  #0969da on #ffffff
+504:60 "encoding_rs"  #0969da on #818b981f
+504:71 " project"  #1f2328 on #ffffff
 504:79 "  "  on #ffffff
 505:1 "  "  on #ffffff
-505:3 "UTF-16 transcoding, then you'll have to petition the "  #1f2328 on #ffffff
-505:56 "[76]"  #0969da on #ffffff
-505:60 "encoding_rs"  #0969da on #818b981f
-505:71 " project"  #1f2328 on #ffffff
-505:79 "  "  on #ffffff
-506:1 "  "  on #ffffff
-506:3 "to use stable APIs."  #1f2328 on #ffffff
-506:22 "                                                           "  on #ffffff
-507:1 "                                                                                "  on #ffffff
+505:3 "to use stable APIs."  #1f2328 on #ffffff
+505:22 "                                                           "  on #ffffff
+506:1 "                                                                                "  on #ffffff
+507:1 "  "  on #ffffff
+507:3 "Finally, optional PCRE2 support can be built with ripgrep by enabling the"  #1f2328 on #ffffff
+507:76 "     "  on #ffffff
 508:1 "  "  on #ffffff
-508:3 "Finally, optional PCRE2 support can be built with ripgrep by enabling the"  #1f2328 on #ffffff
-508:76 "     "  on #ffffff
-509:1 "  "  on #ffffff
-509:3 "pcre2"  #1f2328 on #818b981f
-509:8 " feature:"  #1f2328 on #ffffff
-509:17 "                                                                "  on #ffffff
+508:3 "pcre2"  #1f2328 on #818b981f
+508:8 " feature:"  #1f2328 on #ffffff
+508:17 "                                                                "  on #ffffff
+509:1 "                                                                                "  on #ffffff
 510:1 " "  on #ffffff
 510:2 "                                                                              "  on #f6f8fa
 510:80 " "  on #ffffff
 511:1 " "  on #ffffff
-511:2 "                                                                              "  on #f6f8fa
+511:2 "   "  on #f6f8fa
+511:5 "cargo build --release --features 'pcre2'"  #1f2328 on #f6f8fa
+511:45 "                                   "  on #f6f8fa
 511:80 " "  on #ffffff
 512:1 " "  on #ffffff
-512:2 "   "  on #f6f8fa
-512:5 "cargo build --release --features 'pcre2'"  #1f2328 on #f6f8fa
-512:45 "                                   "  on #f6f8fa
+512:2 "                                                                              "  on #f6f8fa
 512:80 " "  on #ffffff
-513:1 " "  on #ffffff
-513:2 "                                                                              "  on #f6f8fa
-513:80 " "  on #ffffff
-514:1 "                                                                                "  on #ffffff
+513:1 "                                                                                "  on #ffffff
+514:1 "  "  on #ffffff
+514:3 "Enabling the PCRE2 feature works with a stable Rust compiler and will"  #1f2328 on #ffffff
+514:72 "         "  on #ffffff
 515:1 "  "  on #ffffff
-515:3 "Enabling the PCRE2 feature works with a stable Rust compiler and will"  #1f2328 on #ffffff
-515:72 "         "  on #ffffff
+515:3 "attempt to automatically find and link with your system's PCRE2 library via"  #1f2328 on #ffffff
+515:78 "   "  on #ffffff
 516:1 "  "  on #ffffff
-516:3 "attempt to automatically find and link with your system's PCRE2 library via"  #1f2328 on #ffffff
+516:3 "pkg-config"  #1f2328 on #818b981f
+516:13 ". If one doesn't exist, then ripgrep will build PCRE2 from source"  #1f2328 on #ffffff
 516:78 "   "  on #ffffff
 517:1 "  "  on #ffffff
-517:3 "pkg-config"  #1f2328 on #818b981f
-517:13 ". If one doesn't exist, then ripgrep will build PCRE2 from source"  #1f2328 on #ffffff
-517:78 "   "  on #ffffff
+517:3 "using your system's C compiler and then statically link it into the final"  #1f2328 on #ffffff
+517:76 "     "  on #ffffff
 518:1 "  "  on #ffffff
-518:3 "using your system's C compiler and then statically link it into the final"  #1f2328 on #ffffff
-518:76 "     "  on #ffffff
+518:3 "executable. Static linking can be forced even when there is an available"  #1f2328 on #ffffff
+518:75 "      "  on #ffffff
 519:1 "  "  on #ffffff
-519:3 "executable. Static linking can be forced even when there is an available"  #1f2328 on #ffffff
-519:75 "      "  on #ffffff
+519:3 "PCRE2 system library by either building ripgrep with the MUSL target or by"  #1f2328 on #ffffff
+519:77 "    "  on #ffffff
 520:1 "  "  on #ffffff
-520:3 "PCRE2 system library by either building ripgrep with the MUSL target or by"  #1f2328 on #ffffff
-520:77 "    "  on #ffffff
-521:1 "  "  on #ffffff
-521:3 "setting "  #1f2328 on #ffffff
-521:11 "PCRE2_SYS_STATIC=1"  #1f2328 on #818b981f
-521:29 "."  #1f2328 on #ffffff
-521:30 "                                                   "  on #ffffff
-522:1 "                                                                                "  on #ffffff
+520:3 "setting "  #1f2328 on #ffffff
+520:11 "PCRE2_SYS_STATIC=1"  #1f2328 on #818b981f
+520:29 "."  #1f2328 on #ffffff
+520:30 "                                                   "  on #ffffff
+521:1 "                                                                                "  on #ffffff
+522:1 "  "  on #ffffff
+522:3 "ripgrep can be built with the MUSL target on Linux by first installing the"  #1f2328 on #ffffff
+522:77 "    "  on #ffffff
 523:1 "  "  on #ffffff
-523:3 "ripgrep can be built with the MUSL target on Linux by first installing the"  #1f2328 on #ffffff
-523:77 "    "  on #ffffff
+523:3 "MUSL library on your system (consult your friendly neighborhood package"  #1f2328 on #ffffff
+523:74 "       "  on #ffffff
 524:1 "  "  on #ffffff
-524:3 "MUSL library on your system (consult your friendly neighborhood package"  #1f2328 on #ffffff
-524:74 "       "  on #ffffff
+524:3 "manager). Then you just need to add MUSL support to your Rust toolchain and"  #1f2328 on #ffffff
+524:78 "   "  on #ffffff
 525:1 "  "  on #ffffff
-525:3 "manager). Then you just need to add MUSL support to your Rust toolchain and"  #1f2328 on #ffffff
-525:78 "   "  on #ffffff
-526:1 "  "  on #ffffff
-526:3 "rebuild ripgrep, which yields a fully static executable:"  #1f2328 on #ffffff
-526:59 "                      "  on #ffffff
+525:3 "rebuild ripgrep, which yields a fully static executable:"  #1f2328 on #ffffff
+525:59 "                      "  on #ffffff
+526:1 "                                                                                "  on #ffffff
 527:1 " "  on #ffffff
 527:2 "                                                                              "  on #f6f8fa
 527:80 " "  on #ffffff
 528:1 " "  on #ffffff
-528:2 "                                                                              "  on #f6f8fa
+528:2 "   "  on #f6f8fa
+528:5 "rustup target add x86_64-unknown-linux-musl"  #1f2328 on #f6f8fa
+528:48 "                                "  on #f6f8fa
 528:80 " "  on #ffffff
 529:1 " "  on #ffffff
 529:2 "   "  on #f6f8fa
-529:5 "rustup target add x86_64-unknown-linux-musl"  #1f2328 on #f6f8fa
-529:48 "                                "  on #f6f8fa
+529:5 "cargo build --release --target x86_64-unknown-linux-musl"  #1f2328 on #f6f8fa
+529:61 "                   "  on #f6f8fa
 529:80 " "  on #ffffff
 530:1 " "  on #ffffff
-530:2 "   "  on #f6f8fa
-530:5 "cargo build --release --target x86_64-unknown-linux-musl"  #1f2328 on #f6f8fa
-530:61 "                   "  on #f6f8fa
+530:2 "                                                                              "  on #f6f8fa
 530:80 " "  on #ffffff
-531:1 " "  on #ffffff
-531:2 "                                                                              "  on #f6f8fa
-531:80 " "  on #ffffff
-532:1 "                                                                                "  on #ffffff
+531:1 "                                                                                "  on #ffffff
+532:1 "  "  on #ffffff
+532:3 "Applying the "  #1f2328 on #ffffff
+532:16 "--features"  #1f2328 on #818b981f
+532:26 " flag from above works as expected. If you want to"  #1f2328 on #ffffff
+532:76 "     "  on #ffffff
 533:1 "  "  on #ffffff
-533:3 "Applying the "  #1f2328 on #ffffff
-533:16 "--features"  #1f2328 on #818b981f
-533:26 " flag from above works as expected. If you want to"  #1f2328 on #ffffff
+533:3 "build a static executable with MUSL and with PCRE2, then you will need to"  #1f2328 on #ffffff
 533:76 "     "  on #ffffff
 534:1 "  "  on #ffffff
-534:3 "build a static executable with MUSL and with PCRE2, then you will need to"  #1f2328 on #ffffff
-534:76 "     "  on #ffffff
+534:3 "have "  #1f2328 on #ffffff
+534:8 "musl-gcc"  #1f2328 on #818b981f
+534:16 " installed, which might be in a separate package from the"  #1f2328 on #ffffff
+534:73 "        "  on #ffffff
 535:1 "  "  on #ffffff
-535:3 "have "  #1f2328 on #ffffff
-535:8 "musl-gcc"  #1f2328 on #818b981f
-535:16 " installed, which might be in a separate package from the"  #1f2328 on #ffffff
-535:73 "        "  on #ffffff
-536:1 "  "  on #ffffff
-536:3 "actual MUSL library, depending on your Linux distribution."  #1f2328 on #ffffff
-536:61 "                    "  on #ffffff
+535:3 "actual MUSL library, depending on your Linux distribution."  #1f2328 on #ffffff
+535:61 "                    "  on #ffffff
+536:1 "                                                                                "  on #ffffff
 537:1 "                                                                                "  on #ffffff
 538:1 "  "  on #ffffff
 538:3 "Running tests"  #1f2328 on #ffffff bold
@@ -2571,9 +2561,7 @@ input_file: tests/pages/real/github-ripgrep-readme.html
 544:1 " "  on #ffffff
 544:2 "                                                                              "  on #f6f8fa
 544:80 " "  on #ffffff
-545:1 " "  on #ffffff
-545:2 "                                                                              "  on #f6f8fa
-545:80 " "  on #ffffff
+545:1 "                                                                                "  on #ffffff
 546:1 "  "  on #ffffff
 546:3 "from the repository root."  #1f2328 on #ffffff
 546:28 "                                                     "  on #ffffff
@@ -2602,38 +2590,39 @@ input_file: tests/pages/real/github-ripgrep-readme.html
 553:7 "details."  #1f2328 on #ffffff
 553:15 "                                                                  "  on #ffffff
 554:1 "                                                                                "  on #ffffff
-555:1 "  "  on #ffffff
-555:3 "Vulnerability reporting"  #1f2328 on #ffffff bold
-555:26 "                                                       "  on #ffffff
+555:1 "                                                                                "  on #ffffff
 556:1 "  "  on #ffffff
-556:3 "For reporting a security vulnerability, please "  #1f2328 on #ffffff
-556:50 "[79]contact Andrew Gallant"  #0969da on #ffffff
-556:76 "."  #1f2328 on #ffffff
-556:77 "    "  on #ffffff
+556:3 "Vulnerability reporting"  #1f2328 on #ffffff bold
+556:26 "                                                       "  on #ffffff
 557:1 "  "  on #ffffff
-557:3 "The contact page has my email address and PGP public key if you wish to send"  #1f2328 on #ffffff
-557:79 "  "  on #ffffff
+557:3 "For reporting a security vulnerability, please "  #1f2328 on #ffffff
+557:50 "[79]contact Andrew Gallant"  #0969da on #ffffff
+557:76 "."  #1f2328 on #ffffff
+557:77 "    "  on #ffffff
 558:1 "  "  on #ffffff
-558:3 "an encrypted message."  #1f2328 on #ffffff
-558:24 "                                                         "  on #ffffff
-559:1 "                                                                                "  on #ffffff
+558:3 "The contact page has my email address and PGP public key if you wish to send"  #1f2328 on #ffffff
+558:79 "  "  on #ffffff
+559:1 "  "  on #ffffff
+559:3 "an encrypted message."  #1f2328 on #ffffff
+559:24 "                                                         "  on #ffffff
 560:1 "                                                                                "  on #ffffff
-561:1 "  "  on #ffffff
-561:3 "Translations"  #1f2328 on #ffffff bold
-561:15 "                                                                  "  on #ffffff
+561:1 "                                                                                "  on #ffffff
 562:1 "  "  on #ffffff
-562:3 "The following is a list of known translations of ripgrep's documentation."  #1f2328 on #ffffff
-562:76 "     "  on #ffffff
+562:3 "Translations"  #1f2328 on #ffffff bold
+562:15 "                                                                  "  on #ffffff
 563:1 "  "  on #ffffff
-563:3 "These are unofficially maintained and may not be up to date."  #1f2328 on #ffffff
-563:63 "                  "  on #ffffff
-564:1 "                                                                                "  on #ffffff
-565:1 "    "  on #ffffff
-565:5 "* "  #1f2328 on #ffffff
-565:7 "[80]Chinese"  #0969da on #ffffff
-565:18 "                                                               "  on #ffffff
+563:3 "The following is a list of known translations of ripgrep's documentation."  #1f2328 on #ffffff
+563:76 "     "  on #ffffff
+564:1 "  "  on #ffffff
+564:3 "These are unofficially maintained and may not be up to date."  #1f2328 on #ffffff
+564:63 "                  "  on #ffffff
+565:1 "                                                                                "  on #ffffff
 566:1 "    "  on #ffffff
 566:5 "* "  #1f2328 on #ffffff
-566:7 "[81]Spanish"  #0969da on #ffffff
+566:7 "[80]Chinese"  #0969da on #ffffff
 566:18 "                                                               "  on #ffffff
-567:1 "                                                                                "  on #ffffff
+567:1 "    "  on #ffffff
+567:5 "* "  #1f2328 on #ffffff
+567:7 "[81]Spanish"  #0969da on #ffffff
+567:18 "                                                               "  on #ffffff
+568:1 "                                                                                "  on #ffffff

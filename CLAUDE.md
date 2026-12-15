@@ -88,7 +88,7 @@ termantula/
 **Key design rules:**
 
 - **Arenas, not pointers.** The DOM and box tree are `Vec<Node>` addressed by `NodeId(usize)`. Avoid `Rc<RefCell<…>>`. This keeps the borrow checker simple and makes trees easy to dump and snapshot.
-- **Lay out in pixels, snap to cells.** Layout works in CSS pixels using a cell size (default 8×16 px, or the real size queried from the terminal). The painter converts to cell coordinates at the end.
+- **Lay out in pixels, snap to cells.** Layout works in CSS pixels using a cell size (default 8×16 px, or the real size queried from the terminal). The painter converts to cell coordinates at the end; vertical gaps (margins, padding) are rounded to whole lines in layout, so equal gaps look equal.
 - **The engine never touches the terminal.** Only `tui` depends on `ratatui`/`crossterm`. A headless `--dump` mode must always work.
 - **Unknown is ignored, not fatal.** Unsupported CSS properties and HTML elements are skipped gracefully, and parse errors never crash the browser.
 

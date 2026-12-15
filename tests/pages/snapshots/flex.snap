@@ -6,12 +6,12 @@ input_file: tests/pages/flex.html
  Termantula                                          [1]Docs  [2]Blog  [3]About
 
 
-
  Fast                       Small                      Keyboard first
 
  Pages load in the          A single binary.           Vim keys, link hints and
  background while you                                  tabs.
  read.
+
 
 
                                   Centred text
@@ -21,8 +21,8 @@ Left                                                                       Right
 
 alpha  beta  gamma  delta
 epsilon
-   Name          Born
-*  Ada Lovelace  1815
+*  Name          Born
+   Ada Lovelace  1815
 
 References
 

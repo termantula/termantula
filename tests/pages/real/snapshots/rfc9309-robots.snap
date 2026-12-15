@@ -15,7 +15,6 @@ input_file: tests/pages/real/rfc9309-robots.html
      Authors:            M. Koster
                          G. Illyes
                          Google LLC
-
                          H. Zeller
                          Google LLC
                          L. Sassman
@@ -36,6 +35,7 @@ input_file: tests/pages/real/rfc9309-robots.html
 
 
     [3]Status of This Memo
+
     This is an Internet Standards Track document.
 
     This document is a product of the Internet Engineering Task Force
@@ -50,6 +50,7 @@ input_file: tests/pages/real/rfc9309-robots.html
 
 
     [5]Copyright Notice
+
     Copyright (c) 2022 IETF Trust and the persons identified as the document
     authors. All rights reserved.
 
@@ -81,6 +82,7 @@ input_file: tests/pages/real/rfc9309-robots.html
 
     These rules are not a form of access authorization.
 
+
     [14]1.1. [15]Requirements Language
 
     The key words "MUST", "MUST NOT", "REQUIRED", "SHALL", "SHALL NOT",
@@ -88,6 +90,7 @@ input_file: tests/pages/real/rfc9309-robots.html
     "OPTIONAL" in this document are to be interpreted as described in BCP 14
     [[16]RFC2119] [[17]RFC8174] when, and only when, they appear in all
     capitals, as shown here.
+
 
     [18]2. [19]Specification
 
@@ -105,7 +108,9 @@ input_file: tests/pages/real/rfc9309-robots.html
        See [24]Section 2.2.1. The last group may have no rules, which means
        it implicitly allows everything.
 
+
     [25]2.2. [26]Formal Syntax
+
     Below is an Augmented Backus-Naur Form (ABNF) description, as described
     in [[27]RFC5234].
 
@@ -153,6 +158,7 @@ input_file: tests/pages/real/rfc9309-robots.html
 
 
     [28]2.2.1. [29]The User-Agent Line
+
     Crawlers set their own name, which is called a product token, to find
     relevant groups. The product token MUST contain only uppercase and
     lowercase letters ("a-z" and "A-Z"), underscores ("_"), and hyphens
@@ -225,6 +231,7 @@ input_file: tests/pages/real/rfc9309-robots.html
 
 
     [38]2.2.2. [39]The "Allow" and "Disallow" Lines
+
     These lines indicate whether accessing a URI that matches the
     corresponding path is allowed or disallowed.
 
@@ -282,6 +289,7 @@ input_file: tests/pages/real/rfc9309-robots.html
 
 
     [45]2.2.3. [46]Special Characters
+
     Crawlers MUST support the following special characters:
 
 
@@ -316,6 +324,7 @@ input_file: tests/pages/real/rfc9309-robots.html
        +----------------------------+------------------------------------+
     [49]Figure 6: [50]Example of percent-encoding
 
+
     [51]2.2.4. [52]Other Records
 
     Crawlers MAY interpret other records that are not part of the robots.txt
@@ -326,6 +335,7 @@ input_file: tests/pages/real/rfc9309-robots.html
     Parsing of other records MUST NOT interfere with the parsing of
     explicitly defined records in [54]Section 2. For example, a "Sitemaps"
     record MUST NOT terminate a group.
+
 
     [55]2.3. [56]Access Method
 
@@ -345,6 +355,7 @@ input_file: tests/pages/real/rfc9309-robots.html
 
                 ftp://ftp.example.com/robots.txt
 
+
     [60]2.3.1. [61]Access Results
 
     [62]2.3.1.1. [63]Successful Access
@@ -353,6 +364,7 @@ input_file: tests/pages/real/rfc9309-robots.html
     MUST follow the parseable rules.
 
     [64]2.3.1.2. [65]Redirects
+
     It's possible that a server responds to a robots.txt fetch request with
     a redirect, such as HTTP 301 or HTTP 302 in the case of HTTP. The
     crawlers SHOULD follow at least five consecutive redirects, even across
@@ -377,6 +389,7 @@ input_file: tests/pages/real/rfc9309-robots.html
     the server.
 
     [68]2.3.1.4. [69]"Unreachable" Status
+
     If the robots.txt file is unreachable due to server or network errors,
     this means the robots.txt file is undefined and the crawler MUST assume
     complete disallow. For example, in the context of HTTP, server errors
@@ -392,6 +405,7 @@ input_file: tests/pages/real/rfc9309-robots.html
     Crawlers MUST try to parse each line of the robots.txt file. Crawlers
     MUST use the parseable rules.
 
+
     [73]2.4. [74]Caching
 
     Crawlers MAY cache the fetched robots.txt file's contents. Crawlers MAY
@@ -399,7 +413,9 @@ input_file: tests/pages/real/rfc9309-robots.html
     NOT use the cached version for more than 24 hours, unless the robots.txt
     file is unreachable.
 
+
     [76]2.5. [77]Limits
+
     Crawlers SHOULD impose a parsing limit to protect their systems; see
     [78]Section 3. The parsing limit MUST be at least 500 kibibytes
     [[79]KiB].
@@ -427,6 +443,7 @@ input_file: tests/pages/real/rfc9309-robots.html
        parsers and matchers can expect in robots.txt files. Out-of-bound
        characters should be rejected as invalid, which limits the available
        attack vectors that attempt to compromise the system.
+
     Untrusted content:  Implementors should treat the content of a
        robots.txt file as untrusted content, as defined by the specification
        of the application layer used. For example, in the context of HTTP,
@@ -440,6 +457,7 @@ input_file: tests/pages/real/rfc9309-robots.html
 
 
     [88]5. [89]Examples
+
     [90]5.1. [91]Simple Example
 
     The following example shows:
@@ -456,6 +474,7 @@ input_file: tests/pages/real/rfc9309-robots.html
        /example/page.html and /example/allowed.gif. The rules of the group
        are missing the optional space character, which is acceptable as
        defined in [93]Section 2.2.
+
     barbot and bazbot:  A group that's relevant for more than one user
        agent. The crawlers are not allowed to access the URLs with the
        /example/page.html path prefix but otherwise have unrestricted access
@@ -485,6 +504,7 @@ input_file: tests/pages/real/rfc9309-robots.html
 
 
     [94]5.2. [95]Longest Match
+
     The following example shows that in the case of two rules, the longest
     one is used for matching. In the following case,
     /example/page/disallowed.gif MUST be used for the URI
@@ -509,6 +529,7 @@ input_file: tests/pages/real/rfc9309-robots.html
                     Requirement Levels", BCP 14, RFC 2119, DOI
                     10.17487/RFC2119, March 1997,
                     <[101]https://www.rfc-editor.org/info/rfc2119>.
+
          [RFC3629]  Yergeau, F., "UTF-8, a transformation format of ISO
                     10646", STD 63, RFC 3629, DOI 10.17487/RFC3629, November
                     2003, <[102]https://www.rfc-editor.org/info/rfc3629>.
@@ -531,6 +552,7 @@ input_file: tests/pages/real/rfc9309-robots.html
          [RFC8288]  Nottingham, M., "Web Linking", RFC 8288, DOI
                     10.17487/RFC8288, October 2017,
                     <[106]https://www.rfc-editor.org/info/rfc8288>.
+
          [RFC9110]  Fielding, R., Ed., Nottingham, M., Ed., and J. Reschke,
                     Ed., "HTTP Semantics", STD 97, RFC 9110, DOI
                     10.17487/RFC9110, June 2022,
@@ -547,6 +569,7 @@ input_file: tests/pages/real/rfc9309-robots.html
              [KiB]  "Kibibyte", Simple English Wikipedia, the free
                     encyclopedia, 17 September 2020,
                     <[111]https://simple.wikipedia.org/wiki/Kibibyte>.
+
        [ROBOTSTXT]  "The Web Robots Pages (including /robots.txt)", 2007,
                     <[112]https://www.robotstxt.org/>.
 

@@ -63,6 +63,7 @@ input_file: tests/pages/real/urlo-release-ub.html
 
  The below Cargo.toml file is the one that works.
 
+
    [package]
    edition = "2024"
    name = "pico2"
@@ -290,6 +291,7 @@ input_file: tests/pages/real/urlo-release-ub.html
 
 
  here is the pid.rs file:-
+
 
    use AS5600_Driver::{self, AS5600Interface};
    use defmt::{info, panic};
@@ -573,6 +575,7 @@ input_file: tests/pages/real/urlo-release-ub.html
 
 
 
+
  [8]Joraspberry December 4, 2026, 8:52pm
  3
  Thanks for the quick reply, to clarify for any future readers the code
@@ -591,12 +594,14 @@ input_file: tests/pages/real/urlo-release-ub.html
 
 
 
+
  [10]miro December 5, 2026, 12:53am
  5
 
    Joraspberry:
 
    i.e the uart goes crazy
+
 
  I don't know if UART going crazy is panicking,
  i'd expect it to just halt/spinlock without going crazy upon panicking
@@ -614,6 +619,7 @@ input_file: tests/pages/real/urlo-release-ub.html
  6
 
    Joraspberry:
+
    in the below code if i change the
    [profile.release.package.tmc2209-uart]
    opt-level= 1 to an opt-level of 2 or 3 the resulting binary after
@@ -680,6 +686,7 @@ input_file: tests/pages/real/urlo-release-ub.html
  7
 
    RensTillmann:
+
    With opt-level = 0/1, the code runs slower and accidentally gives
    the TMC2209 enough time to let go of the wire. So this is a timing
    bug.
@@ -696,6 +703,7 @@ input_file: tests/pages/real/urlo-release-ub.html
 
 
 
+
  [14]Joraspberry December 5, 2026, 10:17pm
  9
  I shall make the advised changes, test and then post the results
@@ -708,6 +716,7 @@ input_file: tests/pages/real/urlo-release-ub.html
  [16]@RensTillmann what about the tx state, is it fine as is.
 
  thanks
+
 
 
 
@@ -739,6 +748,7 @@ input_file: tests/pages/real/urlo-release-ub.html
  motion control using the pico2 and tmc2209 along with a5600).
 
  Kindly Advise
+
 
 
 
@@ -780,10 +790,8 @@ input_file: tests/pages/real/urlo-release-ub.html
  [23] embedded
 
 
-
- [24]Code review on embedded project : 🚗
- [25] embedded                                       18        August 25, 2020
-
+ [24]Code review on embedded project : 🚗            18        August 25, 2020
+ [25] embedded
 
 
  [26]Simplex version of uart communication
@@ -791,18 +799,14 @@ input_file: tests/pages/real/urlo-release-ub.html
  [27] uncategorized
 
 
-
  [28]Help - Raspberry Pi Pico - Stepper
  motor A4988/DRV8825                                  0        August 17, 2022
  [29] embedded
 
 
-
  [30][Beginner] Trait Dependency Cycle Error
  E0391                                                9         June 14, 2026
  [31] help
-
-
 
 
 

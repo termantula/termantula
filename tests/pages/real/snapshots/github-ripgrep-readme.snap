@@ -20,17 +20,17 @@ input_file: tests/pages/real/github-ripgrep-readme.html
   CHANGELOG
   Please see the [6]CHANGELOG for a release history.
 
+
   Documentation quick links
     * [7]Installation
     * [8]User Guide
-
     * [9]Frequently Asked Questions
     * [10]Regex syntax
     * [11]Configuration files
     * [12]Shell completions
-
     * [13]Building
     * [14]Translations
+
 
   Screenshot of search results
   [15]A screenshot of a sample search with ripgrep
@@ -189,7 +189,6 @@ input_file: tests/pages/real/github-ripgrep-readme.html
       context of search results, searching multiple patterns, highlighting
       matches with color and full Unicode support. Unlike GNU grep, ripgrep
       stays fast while supporting Unicode (which is always on).
-
     * ripgrep has optional support for switching its regex engine to use
       PCRE2. Among other things, this makes it possible to use look-around and
       backreferences in your patterns, which are not supported in ripgrep's
@@ -205,7 +204,6 @@ input_file: tests/pages/real/github-ripgrep-readme.html
       must be specifically specified with the -E/--encoding flag.)
     * ripgrep supports searching files compressed in a common format (brotli,
       bzip2, gzip, lz4, lzma, xz, or zstandard) with the -z/--search-zip flag.
-
     * ripgrep supports [43]arbitrary input preprocessing filters which could
       be PDF text extraction, less supported decompression, decrypting,
       automatic encoding detection and so on.
@@ -213,6 +211,7 @@ input_file: tests/pages/real/github-ripgrep-readme.html
 
   In other words, use ripgrep if you like speed, filtering by default, fewer
   bugs and Unicode support.
+
 
   Why shouldn't I use ripgrep?
   Despite initially not wanting to add every feature under the sun to ripgrep,
@@ -227,7 +226,6 @@ input_file: tests/pages/real/github-ripgrep-readme.html
     * You need a portable and ubiquitous tool. While ripgrep works on Windows,
       macOS and Linux, it is not ubiquitous and it does not conform to any
       standard such as POSIX. The best tool for this job is good old grep.
-
     * There still exists some other feature (or bug) not listed in this README
       that you rely on that's in another tool that isn't in ripgrep.
     * There is a performance edge case where ripgrep doesn't do well where
@@ -256,9 +254,9 @@ input_file: tests/pages/real/github-ripgrep-readme.html
     * Applies your ignore patterns in .gitignore files using a [47]RegexSet.
       That means a single file path can be matched against multiple glob
       patterns simultaneously.
-
     * It uses a lock-free parallel recursive directory iterator, courtesy of
       [48]crossbeam and [49]ignore.
+
 
   Feature comparison
   Andy Lester, author of [50]ack, has published an excellent table comparing
@@ -277,6 +275,7 @@ input_file: tests/pages/real/github-ripgrep-readme.html
 
   If you have any questions about these, please open an issue in the
   [54]tutorial repo.
+
 
   Installation
   The binary name for ripgrep is rg.
@@ -540,6 +539,7 @@ input_file: tests/pages/real/github-ripgrep-readme.html
   have musl-gcc installed, which might be in a separate package from the
   actual MUSL library, depending on your Linux distribution.
 
+
   Running tests
   ripgrep is relatively well-tested, including both unit tests and integration
   tests. To run the full test suite, use:
@@ -556,6 +556,7 @@ input_file: tests/pages/real/github-ripgrep-readme.html
       output format. So all you need to do to make it work is rg --json
       pattern | delta. See [78]delta's manual section on grep for more
       details.
+
 
   Vulnerability reporting
   For reporting a security vulnerability, please [79]contact Andrew Gallant.

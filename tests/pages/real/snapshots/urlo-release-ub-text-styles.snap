@@ -6,7 +6,6 @@ input_file: tests/pages/real/urlo-release-ub.html
 1:1 " "  on #ffffff
 1:2 "[1]The Rust Programming Language Forum"  #0088cc on #ffffff underline
 1:40 "                                         "  on #ffffff
-2:1 "                                                                                "  on #ffffff
 3:2 "[2]Help! Undefined behaviour in release but not in debug builds"  #0088cc bold underline
 4:2 "[3] help"  #0088cc underline
 8:2 "[4]Joraspberry"  #0088cc bold underline
@@ -49,1663 +48,1654 @@ input_file: tests/pages/real/urlo-release-ub.html
 56:2 "I previously asked this question and the best reply i got was it was"  #222222
 57:2 "either the 'unsafe' or a bug in the rust compiler."  #222222
 59:2 "The below Cargo.toml file is the one that works."  #222222
-60:2 "                                                                        "  on #e9e9e9
-61:2 "  "  on #e9e9e9
-61:4 "[package]"  #434343 on #e9e9e9
-61:13 "                                                             "  on #e9e9e9
+61:2 "                                                                        "  on #e9e9e9
 62:2 "  "  on #e9e9e9
-62:4 "edition = \"2024\""  #434343 on #e9e9e9
-62:20 "                                                      "  on #e9e9e9
+62:4 "[package]"  #434343 on #e9e9e9
+62:13 "                                                             "  on #e9e9e9
 63:2 "  "  on #e9e9e9
-63:4 "name = \"pico2\""  #434343 on #e9e9e9
-63:18 "                                                        "  on #e9e9e9
+63:4 "edition = \"2024\""  #434343 on #e9e9e9
+63:20 "                                                      "  on #e9e9e9
 64:2 "  "  on #e9e9e9
-64:4 "version = \"0.1.0\""  #434343 on #e9e9e9
-64:21 "                                                     "  on #e9e9e9
+64:4 "name = \"pico2\""  #434343 on #e9e9e9
+64:18 "                                                        "  on #e9e9e9
 65:2 "  "  on #e9e9e9
-65:4 "license = \"MIT\""  #434343 on #e9e9e9
-65:19 "                                                       "  on #e9e9e9
+65:4 "version = \"0.1.0\""  #434343 on #e9e9e9
+65:21 "                                                     "  on #e9e9e9
 66:2 "  "  on #e9e9e9
-66:4 "rust-version=\"1.100.0\""  #434343 on #e9e9e9
-66:26 "                                                "  on #e9e9e9
-67:2 "                                                                        "  on #e9e9e9
-68:2 "  "  on #e9e9e9
-68:4 "[dependencies]"  #434343 on #e9e9e9
-68:18 "                                                        "  on #e9e9e9
+66:4 "license = \"MIT\""  #434343 on #e9e9e9
+66:19 "                                                       "  on #e9e9e9
+67:2 "  "  on #e9e9e9
+67:4 "rust-version=\"1.100.0\""  #434343 on #e9e9e9
+67:26 "                                                "  on #e9e9e9
+68:2 "                                                                        "  on #e9e9e9
 69:2 "  "  on #e9e9e9
-69:4 "cortex-m = \"0.7.10\""  #434343 on #e9e9e9
-69:23 "                                                   "  on #e9e9e9
+69:4 "[dependencies]"  #434343 on #e9e9e9
+69:18 "                                                        "  on #e9e9e9
 70:2 "  "  on #e9e9e9
-70:4 "cortex-m-rt = \"0.7.7\""  #434343 on #e9e9e9
-70:25 "                                                 "  on #e9e9e9
+70:4 "cortex-m = \"0.7.10\""  #434343 on #e9e9e9
+70:23 "                                                   "  on #e9e9e9
 71:2 "  "  on #e9e9e9
-71:4 "embedded-hal = \"1.0.0\""  #434343 on #e9e9e9
-71:26 "                                                "  on #e9e9e9
-72:2 "                                                                        "  on #e9e9e9
-73:2 "  "  on #e9e9e9
-73:4 "defmt = \"1.2.0\""  #434343 on #e9e9e9
-73:19 "                                                       "  on #e9e9e9
+71:4 "cortex-m-rt = \"0.7.7\""  #434343 on #e9e9e9
+71:25 "                                                 "  on #e9e9e9
+72:2 "  "  on #e9e9e9
+72:4 "embedded-hal = \"1.0.0\""  #434343 on #e9e9e9
+72:26 "                                                "  on #e9e9e9
+73:2 "                                                                        "  on #e9e9e9
 74:2 "  "  on #e9e9e9
-74:4 "defmt-rtt = \"1.3.1\""  #434343 on #e9e9e9
-74:23 "                                                   "  on #e9e9e9
+74:4 "defmt = \"1.2.0\""  #434343 on #e9e9e9
+74:19 "                                                       "  on #e9e9e9
 75:2 "  "  on #e9e9e9
-75:4 "panic-probe = { version = \"1.0.0\", features = [\"print-defmt\"] }"  #434343 on #e9e9e9
-75:67 "       "  on #e9e9e9
-76:2 "                                                                        "  on #e9e9e9
-77:2 "  "  on #e9e9e9
-77:4 "rp235x-hal = { version = \"0.4.0\", features = ["  #434343 on #e9e9e9
-77:50 "                        "  on #e9e9e9
+75:4 "defmt-rtt = \"1.3.1\""  #434343 on #e9e9e9
+75:23 "                                                   "  on #e9e9e9
+76:2 "  "  on #e9e9e9
+76:4 "panic-probe = { version = \"1.0.0\", features = [\"print-defmt\"] }"  #434343 on #e9e9e9
+76:67 "       "  on #e9e9e9
+77:2 "                                                                        "  on #e9e9e9
 78:2 "  "  on #e9e9e9
-78:4 "    \"rt\","  #434343 on #e9e9e9
-78:13 "                                                             "  on #e9e9e9
+78:4 "rp235x-hal = { version = \"0.4.0\", features = ["  #434343 on #e9e9e9
+78:50 "                        "  on #e9e9e9
 79:2 "  "  on #e9e9e9
-79:4 "    \"critical-section-impl\","  #434343 on #e9e9e9
-79:32 "                                          "  on #e9e9e9
+79:4 "    \"rt\","  #434343 on #e9e9e9
+79:13 "                                                             "  on #e9e9e9
 80:2 "  "  on #e9e9e9
-80:4 "    \"binary-info\","  #434343 on #e9e9e9
-80:22 "                                                    "  on #e9e9e9
+80:4 "    \"critical-section-impl\","  #434343 on #e9e9e9
+80:32 "                                          "  on #e9e9e9
 81:2 "  "  on #e9e9e9
-81:4 "    ] }"  #434343 on #e9e9e9
-81:11 "                                                               "  on #e9e9e9
+81:4 "    \"binary-info\","  #434343 on #e9e9e9
+81:22 "                                                    "  on #e9e9e9
 82:2 "  "  on #e9e9e9
-82:4 "embedded-io = \"0.7.1\""  #434343 on #e9e9e9
-82:25 "                                                 "  on #e9e9e9
+82:4 "    ] }"  #434343 on #e9e9e9
+82:11 "                                                               "  on #e9e9e9
 83:2 "  "  on #e9e9e9
-83:4 "tmc2209-uart=\"0.1.0\""  #434343 on #e9e9e9
-83:24 "                                                  "  on #e9e9e9
+83:4 "embedded-io = \"0.7.1\""  #434343 on #e9e9e9
+83:25 "                                                 "  on #e9e9e9
 84:2 "  "  on #e9e9e9
-84:4 "AS5600-Driver=\"0.1.1\""  #434343 on #e9e9e9
-84:25 "                                                 "  on #e9e9e9
+84:4 "tmc2209-uart=\"0.1.0\""  #434343 on #e9e9e9
+84:24 "                                                  "  on #e9e9e9
 85:2 "  "  on #e9e9e9
-85:4 "pio = \"0.3.0\""  #434343 on #e9e9e9
-85:17 "                                                         "  on #e9e9e9
-86:2 "                                                                        "  on #e9e9e9
+85:4 "AS5600-Driver=\"0.1.1\""  #434343 on #e9e9e9
+85:25 "                                                 "  on #e9e9e9
+86:2 "  "  on #e9e9e9
+86:4 "pio = \"0.3.0\""  #434343 on #e9e9e9
+86:17 "                                                         "  on #e9e9e9
 87:2 "                                                                        "  on #e9e9e9
-88:2 "  "  on #e9e9e9
-88:4 "[profile.dev]"  #434343 on #e9e9e9
-88:17 "                                                         "  on #e9e9e9
+88:2 "                                                                        "  on #e9e9e9
 89:2 "  "  on #e9e9e9
-89:4 "debug = true"  #434343 on #e9e9e9
-89:16 "                                                          "  on #e9e9e9
+89:4 "[profile.dev]"  #434343 on #e9e9e9
+89:17 "                                                         "  on #e9e9e9
 90:2 "  "  on #e9e9e9
-90:4 "debug-assertions = true"  #434343 on #e9e9e9
-90:27 "                                               "  on #e9e9e9
+90:4 "debug = true"  #434343 on #e9e9e9
+90:16 "                                                          "  on #e9e9e9
 91:2 "  "  on #e9e9e9
-91:4 "overflow-checks = true"  #434343 on #e9e9e9
-91:26 "                                                "  on #e9e9e9
+91:4 "debug-assertions = true"  #434343 on #e9e9e9
+91:27 "                                               "  on #e9e9e9
 92:2 "  "  on #e9e9e9
-92:4 "opt-level=0"  #434343 on #e9e9e9
-92:15 "                                                           "  on #e9e9e9
-93:2 "                                                                        "  on #e9e9e9
-94:2 "  "  on #e9e9e9
-94:4 "[profile.release]"  #434343 on #e9e9e9
-94:21 "                                                     "  on #e9e9e9
+92:4 "overflow-checks = true"  #434343 on #e9e9e9
+92:26 "                                                "  on #e9e9e9
+93:2 "  "  on #e9e9e9
+93:4 "opt-level=0"  #434343 on #e9e9e9
+93:15 "                                                           "  on #e9e9e9
+94:2 "                                                                        "  on #e9e9e9
 95:2 "  "  on #e9e9e9
-95:4 "debug = 2"  #434343 on #e9e9e9
-95:13 "                                                             "  on #e9e9e9
+95:4 "[profile.release]"  #434343 on #e9e9e9
+95:21 "                                                     "  on #e9e9e9
 96:2 "  "  on #e9e9e9
-96:4 "debug-assertions = false"  #434343 on #e9e9e9
-96:28 "                                              "  on #e9e9e9
+96:4 "debug = 2"  #434343 on #e9e9e9
+96:13 "                                                             "  on #e9e9e9
 97:2 "  "  on #e9e9e9
-97:4 "overflow-checks = false"  #434343 on #e9e9e9
-97:27 "                                               "  on #e9e9e9
+97:4 "debug-assertions = false"  #434343 on #e9e9e9
+97:28 "                                              "  on #e9e9e9
 98:2 "  "  on #e9e9e9
-98:4 "codegen-units=1"  #434343 on #e9e9e9
-98:19 "                                                       "  on #e9e9e9
+98:4 "overflow-checks = false"  #434343 on #e9e9e9
+98:27 "                                               "  on #e9e9e9
 99:2 "  "  on #e9e9e9
-99:4 "lto = 'fat'"  #434343 on #e9e9e9
-99:15 "                                                           "  on #e9e9e9
+99:4 "codegen-units=1"  #434343 on #e9e9e9
+99:19 "                                                       "  on #e9e9e9
 100:2 "  "  on #e9e9e9
-100:4 "opt-level=0"  #434343 on #e9e9e9
+100:4 "lto = 'fat'"  #434343 on #e9e9e9
 100:15 "                                                           "  on #e9e9e9
 101:2 "  "  on #e9e9e9
-101:4 "panic = \"abort\""  #434343 on #e9e9e9
-101:19 "                                                       "  on #e9e9e9
-102:2 "                                                                        "  on #e9e9e9
-103:2 "  "  on #e9e9e9
-103:4 "[profile.release.package.cortex-m]"  #434343 on #e9e9e9
-103:38 "                                    "  on #e9e9e9
+101:4 "opt-level=0"  #434343 on #e9e9e9
+101:15 "                                                           "  on #e9e9e9
+102:2 "  "  on #e9e9e9
+102:4 "panic = \"abort\""  #434343 on #e9e9e9
+102:19 "                                                       "  on #e9e9e9
+103:2 "                                                                        "  on #e9e9e9
 104:2 "  "  on #e9e9e9
-104:4 "opt-level = 3"  #434343 on #e9e9e9
-104:17 "                                                         "  on #e9e9e9
+104:4 "[profile.release.package.cortex-m]"  #434343 on #e9e9e9
+104:38 "                                    "  on #e9e9e9
 105:2 "  "  on #e9e9e9
-105:4 "[profile.release.package.cortex-m-rt]"  #434343 on #e9e9e9
-105:41 "                                 "  on #e9e9e9
+105:4 "opt-level = 3"  #434343 on #e9e9e9
+105:17 "                                                         "  on #e9e9e9
 106:2 "  "  on #e9e9e9
-106:4 "opt-level= 3"  #434343 on #e9e9e9
-106:16 "                                                          "  on #e9e9e9
+106:4 "[profile.release.package.cortex-m-rt]"  #434343 on #e9e9e9
+106:41 "                                 "  on #e9e9e9
 107:2 "  "  on #e9e9e9
-107:4 "[profile.release.package.embedded-hal]"  #434343 on #e9e9e9
-107:42 "                                "  on #e9e9e9
+107:4 "opt-level= 3"  #434343 on #e9e9e9
+107:16 "                                                          "  on #e9e9e9
 108:2 "  "  on #e9e9e9
-108:4 "opt-level= 3"  #434343 on #e9e9e9
-108:16 "                                                          "  on #e9e9e9
+108:4 "[profile.release.package.embedded-hal]"  #434343 on #e9e9e9
+108:42 "                                "  on #e9e9e9
 109:2 "  "  on #e9e9e9
-109:4 "[profile.release.package.defmt]"  #434343 on #e9e9e9
-109:35 "                                       "  on #e9e9e9
+109:4 "opt-level= 3"  #434343 on #e9e9e9
+109:16 "                                                          "  on #e9e9e9
 110:2 "  "  on #e9e9e9
-110:4 "opt-level= 3"  #434343 on #e9e9e9
-110:16 "                                                          "  on #e9e9e9
+110:4 "[profile.release.package.defmt]"  #434343 on #e9e9e9
+110:35 "                                       "  on #e9e9e9
 111:2 "  "  on #e9e9e9
-111:4 "[profile.release.package.defmt-rtt]"  #434343 on #e9e9e9
-111:39 "                                   "  on #e9e9e9
+111:4 "opt-level= 3"  #434343 on #e9e9e9
+111:16 "                                                          "  on #e9e9e9
 112:2 "  "  on #e9e9e9
-112:4 "opt-level= 3"  #434343 on #e9e9e9
-112:16 "                                                          "  on #e9e9e9
+112:4 "[profile.release.package.defmt-rtt]"  #434343 on #e9e9e9
+112:39 "                                   "  on #e9e9e9
 113:2 "  "  on #e9e9e9
-113:4 " [profile.release.package.panic-probe]"  #434343 on #e9e9e9
-113:42 "                                "  on #e9e9e9
+113:4 "opt-level= 3"  #434343 on #e9e9e9
+113:16 "                                                          "  on #e9e9e9
 114:2 "  "  on #e9e9e9
-114:4 " opt-level= 3"  #434343 on #e9e9e9
-114:17 "                                                         "  on #e9e9e9
+114:4 " [profile.release.package.panic-probe]"  #434343 on #e9e9e9
+114:42 "                                "  on #e9e9e9
 115:2 "  "  on #e9e9e9
-115:4 " [profile.release.package.rp235x-hal]"  #434343 on #e9e9e9
-115:41 "                                 "  on #e9e9e9
+115:4 " opt-level= 3"  #434343 on #e9e9e9
+115:17 "                                                         "  on #e9e9e9
 116:2 "  "  on #e9e9e9
-116:4 " opt-level= 3#"  #434343 on #e9e9e9
-116:18 "                                                        "  on #e9e9e9
+116:4 " [profile.release.package.rp235x-hal]"  #434343 on #e9e9e9
+116:41 "                                 "  on #e9e9e9
 117:2 "  "  on #e9e9e9
-117:4 " [profile.release.package.tmc2209-uart]"  #434343 on #e9e9e9
-117:43 "                               "  on #e9e9e9
+117:4 " opt-level= 3#"  #434343 on #e9e9e9
+117:18 "                                                        "  on #e9e9e9
 118:2 "  "  on #e9e9e9
-118:4 " opt-level= 1 #"  #434343 on #e9e9e9
-118:19 "                                                       "  on #e9e9e9
+118:4 " [profile.release.package.tmc2209-uart]"  #434343 on #e9e9e9
+118:43 "                               "  on #e9e9e9
 119:2 "  "  on #e9e9e9
-119:4 " [profile.release.package.embedded-io]"  #434343 on #e9e9e9
-119:42 "                                "  on #e9e9e9
+119:4 " opt-level= 1 #"  #434343 on #e9e9e9
+119:19 "                                                       "  on #e9e9e9
 120:2 "  "  on #e9e9e9
-120:4 " opt-level= 3"  #434343 on #e9e9e9
-120:17 "                                                         "  on #e9e9e9
+120:4 " [profile.release.package.embedded-io]"  #434343 on #e9e9e9
+120:42 "                                "  on #e9e9e9
 121:2 "  "  on #e9e9e9
-121:4 " [profile.release.package.AS5600-Driver]"  #434343 on #e9e9e9
-121:44 "                              "  on #e9e9e9
+121:4 " opt-level= 3"  #434343 on #e9e9e9
+121:17 "                                                         "  on #e9e9e9
 122:2 "  "  on #e9e9e9
-122:4 " opt-level=3"  #434343 on #e9e9e9
-122:16 "                                                          "  on #e9e9e9
-123:2 "                                                                        "  on #e9e9e9
+122:4 " [profile.release.package.AS5600-Driver]"  #434343 on #e9e9e9
+122:44 "                              "  on #e9e9e9
+123:2 "  "  on #e9e9e9
+123:4 " opt-level=3"  #434343 on #e9e9e9
+123:16 "                                                          "  on #e9e9e9
 124:2 "                                                                        "  on #e9e9e9
 125:2 "                                                                        "  on #e9e9e9
-126:2 "Here is the main.rs file:-"  #222222
-128:2 "                                                                        "  on #e9e9e9
-129:2 "  "  on #e9e9e9
-129:4 "#![no_std]"  #434343 on #e9e9e9
-129:14 "                                                            "  on #e9e9e9
+127:2 "Here is the main.rs file:-"  #222222
+129:2 "                                                                        "  on #e9e9e9
 130:2 "  "  on #e9e9e9
-130:4 "#![no_main]"  #434343 on #e9e9e9
-130:15 "                                                           "  on #e9e9e9
+130:4 "#![no_std]"  #434343 on #e9e9e9
+130:14 "                                                            "  on #e9e9e9
 131:2 "  "  on #e9e9e9
-131:4 "use panic_probe as _;"  #434343 on #e9e9e9
-131:25 "                                                 "  on #e9e9e9
-132:2 "                                                                        "  on #e9e9e9
-133:2 "  "  on #e9e9e9
-133:4 "use defmt::*;"  #434343 on #e9e9e9
-133:17 "                                                         "  on #e9e9e9
+131:4 "#![no_main]"  #434343 on #e9e9e9
+131:15 "                                                           "  on #e9e9e9
+132:2 "  "  on #e9e9e9
+132:4 "use panic_probe as _;"  #434343 on #e9e9e9
+132:25 "                                                 "  on #e9e9e9
+133:2 "                                                                        "  on #e9e9e9
 134:2 "  "  on #e9e9e9
-134:4 "use defmt_rtt as _;"  #434343 on #e9e9e9
-134:23 "                                                   "  on #e9e9e9
-135:2 "                                                                        "  on #e9e9e9
-136:2 "  "  on #e9e9e9
-136:4 "use rp235x_hal::{self as hal, Clock};"  #434343 on #e9e9e9
-136:41 "                                 "  on #e9e9e9
-137:2 "                                                                        "  on #e9e9e9
-138:2 "  "  on #e9e9e9
-138:4 "use hal::fugit::RateExtU32;"  #434343 on #e9e9e9
-138:31 "                                           "  on #e9e9e9
-139:2 "                                                                        "  on #e9e9e9
-140:2 "  "  on #e9e9e9
-140:4 "use hal::gpio::{self, FunctionI2C, FunctionPio0, Pin};"  #434343 on #e9e9e9
-140:58 "                "  on #e9e9e9
-141:2 "                                                                        "  on #e9e9e9
-142:2 "  "  on #e9e9e9
-142:4 "use hal::pio::PIOExt;"  #434343 on #e9e9e9
-142:25 "                                                 "  on #e9e9e9
-143:2 "                                                                        "  on #e9e9e9
-144:2 "  "  on #e9e9e9
-144:4 "use hal::uart::{DataBits, StopBits, UartConfig, ValidatedPinRx, Valida"  #434343 on #e9e9e9
-144:74 "tedPinTx};"  #434343
-145:2 "                                                                        "  on #e9e9e9
-146:2 "  "  on #e9e9e9
-146:4 "pub mod pid;"  #434343 on #e9e9e9
-146:16 "                                                          "  on #e9e9e9
-147:2 "                                                                        "  on #e9e9e9
-148:2 "  "  on #e9e9e9
-148:4 "use AS5600_Driver::AS5600Driver;"  #434343 on #e9e9e9
-148:36 "                                      "  on #e9e9e9
+134:4 "use defmt::*;"  #434343 on #e9e9e9
+134:17 "                                                         "  on #e9e9e9
+135:2 "  "  on #e9e9e9
+135:4 "use defmt_rtt as _;"  #434343 on #e9e9e9
+135:23 "                                                   "  on #e9e9e9
+136:2 "                                                                        "  on #e9e9e9
+137:2 "  "  on #e9e9e9
+137:4 "use rp235x_hal::{self as hal, Clock};"  #434343 on #e9e9e9
+137:41 "                                 "  on #e9e9e9
+138:2 "                                                                        "  on #e9e9e9
+139:2 "  "  on #e9e9e9
+139:4 "use hal::fugit::RateExtU32;"  #434343 on #e9e9e9
+139:31 "                                           "  on #e9e9e9
+140:2 "                                                                        "  on #e9e9e9
+141:2 "  "  on #e9e9e9
+141:4 "use hal::gpio::{self, FunctionI2C, FunctionPio0, Pin};"  #434343 on #e9e9e9
+141:58 "                "  on #e9e9e9
+142:2 "                                                                        "  on #e9e9e9
+143:2 "  "  on #e9e9e9
+143:4 "use hal::pio::PIOExt;"  #434343 on #e9e9e9
+143:25 "                                                 "  on #e9e9e9
+144:2 "                                                                        "  on #e9e9e9
+145:2 "  "  on #e9e9e9
+145:4 "use hal::uart::{DataBits, StopBits, UartConfig, ValidatedPinRx, Valida"  #434343 on #e9e9e9
+145:74 "tedPinTx};"  #434343
+146:2 "                                                                        "  on #e9e9e9
+147:2 "  "  on #e9e9e9
+147:4 "pub mod pid;"  #434343 on #e9e9e9
+147:16 "                                                          "  on #e9e9e9
+148:2 "                                                                        "  on #e9e9e9
 149:2 "  "  on #e9e9e9
-149:4 "use tmc2209_uart::Tmc2209;"  #434343 on #e9e9e9
-149:30 "                                            "  on #e9e9e9
-150:2 "                                                                        "  on #e9e9e9
-151:2 "  "  on #e9e9e9
-151:4 "///Tell the Boot ROM about our application"  #434343 on #e9e9e9
-151:46 "                            "  on #e9e9e9
+149:4 "use AS5600_Driver::AS5600Driver;"  #434343 on #e9e9e9
+149:36 "                                      "  on #e9e9e9
+150:2 "  "  on #e9e9e9
+150:4 "use tmc2209_uart::Tmc2209;"  #434343 on #e9e9e9
+150:30 "                                            "  on #e9e9e9
+151:2 "                                                                        "  on #e9e9e9
 152:2 "  "  on #e9e9e9
-152:4 "#[unsafe(link_section = \".start_block\")]"  #434343 on #e9e9e9
-152:44 "                              "  on #e9e9e9
+152:4 "///Tell the Boot ROM about our application"  #434343 on #e9e9e9
+152:46 "                            "  on #e9e9e9
 153:2 "  "  on #e9e9e9
-153:4 "#[used]"  #434343 on #e9e9e9
-153:11 "                                                               "  on #e9e9e9
+153:4 "#[unsafe(link_section = \".start_block\")]"  #434343 on #e9e9e9
+153:44 "                              "  on #e9e9e9
 154:2 "  "  on #e9e9e9
-154:4 "pub static IMAGE_DEF: hal::block::ImageDef = hal::block::ImageDef::sec"  #434343 on #e9e9e9
-154:74 "ure_exe();"  #434343
-155:2 "                                                                        "  on #e9e9e9
-156:2 "  "  on #e9e9e9
-156:4 "const XTAL_FREQ_HZ: u32 = 12_000_000u32;"  #434343 on #e9e9e9
-156:44 "                              "  on #e9e9e9
-157:2 "                                                                        "  on #e9e9e9
-158:2 "  "  on #e9e9e9
-158:4 "#[hal::entry]"  #434343 on #e9e9e9
-158:17 "                                                         "  on #e9e9e9
+154:4 "#[used]"  #434343 on #e9e9e9
+154:11 "                                                               "  on #e9e9e9
+155:2 "  "  on #e9e9e9
+155:4 "pub static IMAGE_DEF: hal::block::ImageDef = hal::block::ImageDef::sec"  #434343 on #e9e9e9
+155:74 "ure_exe();"  #434343
+156:2 "                                                                        "  on #e9e9e9
+157:2 "  "  on #e9e9e9
+157:4 "const XTAL_FREQ_HZ: u32 = 12_000_000u32;"  #434343 on #e9e9e9
+157:44 "                              "  on #e9e9e9
+158:2 "                                                                        "  on #e9e9e9
 159:2 "  "  on #e9e9e9
-159:4 "fn main() -> ! {"  #434343 on #e9e9e9
-159:20 "                                                      "  on #e9e9e9
+159:4 "#[hal::entry]"  #434343 on #e9e9e9
+159:17 "                                                         "  on #e9e9e9
 160:2 "  "  on #e9e9e9
-160:4 "    let mut pac = hal::pac::Peripherals::take().unwrap();"  #434343 on #e9e9e9
-160:61 "             "  on #e9e9e9
-161:2 "                                                                        "  on #e9e9e9
-162:2 "  "  on #e9e9e9
-162:4 "    let mut watchdog = hal::Watchdog::new(pac.WATCHDOG);"  #434343 on #e9e9e9
-162:60 "              "  on #e9e9e9
+160:4 "fn main() -> ! {"  #434343 on #e9e9e9
+160:20 "                                                      "  on #e9e9e9
+161:2 "  "  on #e9e9e9
+161:4 "    let mut pac = hal::pac::Peripherals::take().unwrap();"  #434343 on #e9e9e9
+161:61 "             "  on #e9e9e9
+162:2 "                                                                        "  on #e9e9e9
 163:2 "  "  on #e9e9e9
-163:4 "    let sio = hal::Sio::new(pac.SIO);"  #434343 on #e9e9e9
-163:41 "                                 "  on #e9e9e9
-164:2 "                                                                        "  on #e9e9e9
-165:2 "  "  on #e9e9e9
-165:4 "    // External high-speed crystal on the pico board is 12Mhz"  #434343 on #e9e9e9
-165:65 "         "  on #e9e9e9
-166:2 "                                                                        "  on #e9e9e9
-167:2 "  "  on #e9e9e9
-167:4 "    let clocks = hal::clocks::init_clocks_and_plls("  #434343 on #e9e9e9
-167:55 "                   "  on #e9e9e9
+163:4 "    let mut watchdog = hal::Watchdog::new(pac.WATCHDOG);"  #434343 on #e9e9e9
+163:60 "              "  on #e9e9e9
+164:2 "  "  on #e9e9e9
+164:4 "    let sio = hal::Sio::new(pac.SIO);"  #434343 on #e9e9e9
+164:41 "                                 "  on #e9e9e9
+165:2 "                                                                        "  on #e9e9e9
+166:2 "  "  on #e9e9e9
+166:4 "    // External high-speed crystal on the pico board is 12Mhz"  #434343 on #e9e9e9
+166:65 "         "  on #e9e9e9
+167:2 "                                                                        "  on #e9e9e9
 168:2 "  "  on #e9e9e9
-168:4 "        XTAL_FREQ_HZ,"  #434343 on #e9e9e9
-168:25 "                                                 "  on #e9e9e9
+168:4 "    let clocks = hal::clocks::init_clocks_and_plls("  #434343 on #e9e9e9
+168:55 "                   "  on #e9e9e9
 169:2 "  "  on #e9e9e9
-169:4 "        pac.XOSC,"  #434343 on #e9e9e9
-169:21 "                                                     "  on #e9e9e9
+169:4 "        XTAL_FREQ_HZ,"  #434343 on #e9e9e9
+169:25 "                                                 "  on #e9e9e9
 170:2 "  "  on #e9e9e9
-170:4 "        pac.CLOCKS,"  #434343 on #e9e9e9
-170:23 "                                                   "  on #e9e9e9
+170:4 "        pac.XOSC,"  #434343 on #e9e9e9
+170:21 "                                                     "  on #e9e9e9
 171:2 "  "  on #e9e9e9
-171:4 "        pac.PLL_SYS,"  #434343 on #e9e9e9
-171:24 "                                                  "  on #e9e9e9
+171:4 "        pac.CLOCKS,"  #434343 on #e9e9e9
+171:23 "                                                   "  on #e9e9e9
 172:2 "  "  on #e9e9e9
-172:4 "        pac.PLL_USB,"  #434343 on #e9e9e9
+172:4 "        pac.PLL_SYS,"  #434343 on #e9e9e9
 172:24 "                                                  "  on #e9e9e9
 173:2 "  "  on #e9e9e9
-173:4 "        &mut pac.RESETS,"  #434343 on #e9e9e9
-173:28 "                                              "  on #e9e9e9
+173:4 "        pac.PLL_USB,"  #434343 on #e9e9e9
+173:24 "                                                  "  on #e9e9e9
 174:2 "  "  on #e9e9e9
-174:4 "        &mut watchdog,"  #434343 on #e9e9e9
-174:26 "                                                "  on #e9e9e9
+174:4 "        &mut pac.RESETS,"  #434343 on #e9e9e9
+174:28 "                                              "  on #e9e9e9
 175:2 "  "  on #e9e9e9
-175:4 "    )"  #434343 on #e9e9e9
-175:9 "                                                                 "  on #e9e9e9
+175:4 "        &mut watchdog,"  #434343 on #e9e9e9
+175:26 "                                                "  on #e9e9e9
 176:2 "  "  on #e9e9e9
-176:4 "    .ok()"  #434343 on #e9e9e9
-176:13 "                                                             "  on #e9e9e9
+176:4 "    )"  #434343 on #e9e9e9
+176:9 "                                                                 "  on #e9e9e9
 177:2 "  "  on #e9e9e9
-177:4 "    .unwrap();"  #434343 on #e9e9e9
-177:18 "                                                        "  on #e9e9e9
-178:2 "                                                                        "  on #e9e9e9
-179:2 "  "  on #e9e9e9
-179:4 "    let delay = hal::Timer::new_timer0(pac.TIMER0, &mut pac.RESETS, &c"  #434343 on #e9e9e9
-179:74 "locks);"  #434343
+177:4 "    .ok()"  #434343 on #e9e9e9
+177:13 "                                                             "  on #e9e9e9
+178:2 "  "  on #e9e9e9
+178:4 "    .unwrap();"  #434343 on #e9e9e9
+178:18 "                                                        "  on #e9e9e9
+179:2 "                                                                        "  on #e9e9e9
 180:2 "  "  on #e9e9e9
-180:4 "    let fsys = clocks.system_clock.freq().to_Hz();"  #434343 on #e9e9e9
-180:54 "                    "  on #e9e9e9
-181:2 "                                                                        "  on #e9e9e9
-182:2 "  "  on #e9e9e9
-182:4 "    let pins = hal::gpio::Pins::new("  #434343 on #e9e9e9
-182:40 "                                  "  on #e9e9e9
+180:4 "    let delay = hal::Timer::new_timer0(pac.TIMER0, &mut pac.RESETS, &c"  #434343 on #e9e9e9
+180:74 "locks);"  #434343
+181:2 "  "  on #e9e9e9
+181:4 "    let fsys = clocks.system_clock.freq().to_Hz();"  #434343 on #e9e9e9
+181:54 "                    "  on #e9e9e9
+182:2 "                                                                        "  on #e9e9e9
 183:2 "  "  on #e9e9e9
-183:4 "        pac.IO_BANK0,"  #434343 on #e9e9e9
-183:25 "                                                 "  on #e9e9e9
+183:4 "    let pins = hal::gpio::Pins::new("  #434343 on #e9e9e9
+183:40 "                                  "  on #e9e9e9
 184:2 "  "  on #e9e9e9
-184:4 "        pac.PADS_BANK0,"  #434343 on #e9e9e9
-184:27 "                                               "  on #e9e9e9
+184:4 "        pac.IO_BANK0,"  #434343 on #e9e9e9
+184:25 "                                                 "  on #e9e9e9
 185:2 "  "  on #e9e9e9
-185:4 "        sio.gpio_bank0,"  #434343 on #e9e9e9
+185:4 "        pac.PADS_BANK0,"  #434343 on #e9e9e9
 185:27 "                                               "  on #e9e9e9
 186:2 "  "  on #e9e9e9
-186:4 "        &mut pac.RESETS,"  #434343 on #e9e9e9
-186:28 "                                              "  on #e9e9e9
+186:4 "        sio.gpio_bank0,"  #434343 on #e9e9e9
+186:27 "                                               "  on #e9e9e9
 187:2 "  "  on #e9e9e9
-187:4 "    );"  #434343 on #e9e9e9
-187:10 "                                                                "  on #e9e9e9
-188:2 "                                                                        "  on #e9e9e9
-189:2 "  "  on #e9e9e9
-189:4 "    info!(\"Program start\");"  #434343 on #e9e9e9
-189:31 "                                           "  on #e9e9e9
-190:2 "                                                                        "  on #e9e9e9
-191:2 "  "  on #e9e9e9
-191:4 "    let mut uart1_tx = pins"  #434343 on #e9e9e9
-191:31 "                                           "  on #e9e9e9
+187:4 "        &mut pac.RESETS,"  #434343 on #e9e9e9
+187:28 "                                              "  on #e9e9e9
+188:2 "  "  on #e9e9e9
+188:4 "    );"  #434343 on #e9e9e9
+188:10 "                                                                "  on #e9e9e9
+189:2 "                                                                        "  on #e9e9e9
+190:2 "  "  on #e9e9e9
+190:4 "    info!(\"Program start\");"  #434343 on #e9e9e9
+190:31 "                                           "  on #e9e9e9
+191:2 "                                                                        "  on #e9e9e9
 192:2 "  "  on #e9e9e9
-192:4 "        .gpio8"  #434343 on #e9e9e9
-192:18 "                                                        "  on #e9e9e9
+192:4 "    let mut uart1_tx = pins"  #434343 on #e9e9e9
+192:31 "                                           "  on #e9e9e9
 193:2 "  "  on #e9e9e9
-193:4 "        .reconfigure::<gpio::DynFunction, gpio::DynPullType>()"  #434343 on #e9e9e9
-193:66 "        "  on #e9e9e9
+193:4 "        .gpio8"  #434343 on #e9e9e9
+193:18 "                                                        "  on #e9e9e9
 194:2 "  "  on #e9e9e9
-194:4 "        .into_dyn_pin();"  #434343 on #e9e9e9
-194:28 "                                              "  on #e9e9e9
-195:2 "                                                                        "  on #e9e9e9
-196:2 "  "  on #e9e9e9
-196:4 "    if uart1_tx.try_set_function(gpio::DynFunction::Uart).is_err() {"  #434343 on #e9e9e9
-196:72 "  "  on #e9e9e9
+194:4 "        .reconfigure::<gpio::DynFunction, gpio::DynPullType>()"  #434343 on #e9e9e9
+194:66 "        "  on #e9e9e9
+195:2 "  "  on #e9e9e9
+195:4 "        .into_dyn_pin();"  #434343 on #e9e9e9
+195:28 "                                              "  on #e9e9e9
+196:2 "                                                                        "  on #e9e9e9
 197:2 "  "  on #e9e9e9
-197:4 "        defmt::panic!(\"Can't set pin as uart\")"  #434343 on #e9e9e9
-197:50 "                        "  on #e9e9e9
+197:4 "    if uart1_tx.try_set_function(gpio::DynFunction::Uart).is_err() {"  #434343 on #e9e9e9
+197:72 "  "  on #e9e9e9
 198:2 "  "  on #e9e9e9
-198:4 "    }"  #434343 on #e9e9e9
-198:9 "                                                                 "  on #e9e9e9
-199:2 "                                                                        "  on #e9e9e9
-200:2 "  "  on #e9e9e9
-200:4 "    let Ok(uart1_tx) = ValidatedPinTx::validate(uart1_tx, &pac.UART1) "  #434343 on #e9e9e9
-200:74 "else {"  #434343
+198:4 "        defmt::panic!(\"Can't set pin as uart\")"  #434343 on #e9e9e9
+198:50 "                        "  on #e9e9e9
+199:2 "  "  on #e9e9e9
+199:4 "    }"  #434343 on #e9e9e9
+199:9 "                                                                 "  on #e9e9e9
+200:2 "                                                                        "  on #e9e9e9
 201:2 "  "  on #e9e9e9
-201:4 "        defmt::panic!(\"Cant use pin for uart 1 tx\")"  #434343 on #e9e9e9
-201:55 "                   "  on #e9e9e9
+201:4 "    let Ok(uart1_tx) = ValidatedPinTx::validate(uart1_tx, &pac.UART1) "  #434343 on #e9e9e9
+201:74 "else {"  #434343
 202:2 "  "  on #e9e9e9
-202:4 "    };"  #434343 on #e9e9e9
-202:10 "                                                                "  on #e9e9e9
-203:2 "                                                                        "  on #e9e9e9
-204:2 "  "  on #e9e9e9
-204:4 "    let mut uart1_rx = pins"  #434343 on #e9e9e9
-204:31 "                                           "  on #e9e9e9
+202:4 "        defmt::panic!(\"Cant use pin for uart 1 tx\")"  #434343 on #e9e9e9
+202:55 "                   "  on #e9e9e9
+203:2 "  "  on #e9e9e9
+203:4 "    };"  #434343 on #e9e9e9
+203:10 "                                                                "  on #e9e9e9
+204:2 "                                                                        "  on #e9e9e9
 205:2 "  "  on #e9e9e9
-205:4 "        .gpio9"  #434343 on #e9e9e9
-205:18 "                                                        "  on #e9e9e9
+205:4 "    let mut uart1_rx = pins"  #434343 on #e9e9e9
+205:31 "                                           "  on #e9e9e9
 206:2 "  "  on #e9e9e9
-206:4 "        .reconfigure::<gpio::DynFunction, gpio::DynPullType>()"  #434343 on #e9e9e9
-206:66 "        "  on #e9e9e9
+206:4 "        .gpio9"  #434343 on #e9e9e9
+206:18 "                                                        "  on #e9e9e9
 207:2 "  "  on #e9e9e9
-207:4 "        .into_dyn_pin();"  #434343 on #e9e9e9
-207:28 "                                              "  on #e9e9e9
-208:2 "                                                                        "  on #e9e9e9
-209:2 "  "  on #e9e9e9
-209:4 "    if uart1_rx.try_set_function(gpio::DynFunction::Uart).is_err() {"  #434343 on #e9e9e9
-209:72 "  "  on #e9e9e9
+207:4 "        .reconfigure::<gpio::DynFunction, gpio::DynPullType>()"  #434343 on #e9e9e9
+207:66 "        "  on #e9e9e9
+208:2 "  "  on #e9e9e9
+208:4 "        .into_dyn_pin();"  #434343 on #e9e9e9
+208:28 "                                              "  on #e9e9e9
+209:2 "                                                                        "  on #e9e9e9
 210:2 "  "  on #e9e9e9
-210:4 "        defmt::panic!(\"Can't set pin as uart\")"  #434343 on #e9e9e9
-210:50 "                        "  on #e9e9e9
+210:4 "    if uart1_rx.try_set_function(gpio::DynFunction::Uart).is_err() {"  #434343 on #e9e9e9
+210:72 "  "  on #e9e9e9
 211:2 "  "  on #e9e9e9
-211:4 "    }"  #434343 on #e9e9e9
-211:9 "                                                                 "  on #e9e9e9
-212:2 "                                                                        "  on #e9e9e9
-213:2 "  "  on #e9e9e9
-213:4 "    let Ok(uart1_rx) = ValidatedPinRx::validate(uart1_rx, &pac.UART1) "  #434343 on #e9e9e9
-213:74 "else {"  #434343
+211:4 "        defmt::panic!(\"Can't set pin as uart\")"  #434343 on #e9e9e9
+211:50 "                        "  on #e9e9e9
+212:2 "  "  on #e9e9e9
+212:4 "    }"  #434343 on #e9e9e9
+212:9 "                                                                 "  on #e9e9e9
+213:2 "                                                                        "  on #e9e9e9
 214:2 "  "  on #e9e9e9
-214:4 "        defmt::panic!(\"Cant use pin for uart 1 rx\")"  #434343 on #e9e9e9
-214:55 "                   "  on #e9e9e9
+214:4 "    let Ok(uart1_rx) = ValidatedPinRx::validate(uart1_rx, &pac.UART1) "  #434343 on #e9e9e9
+214:74 "else {"  #434343
 215:2 "  "  on #e9e9e9
-215:4 "    };"  #434343 on #e9e9e9
-215:10 "                                                                "  on #e9e9e9
-216:2 "                                                                        "  on #e9e9e9
-217:2 "  "  on #e9e9e9
-217:4 "    let uart1_pins = (uart1_tx, uart1_rx);"  #434343 on #e9e9e9
-217:46 "                            "  on #e9e9e9
+215:4 "        defmt::panic!(\"Cant use pin for uart 1 rx\")"  #434343 on #e9e9e9
+215:55 "                   "  on #e9e9e9
+216:2 "  "  on #e9e9e9
+216:4 "    };"  #434343 on #e9e9e9
+216:10 "                                                                "  on #e9e9e9
+217:2 "                                                                        "  on #e9e9e9
 218:2 "  "  on #e9e9e9
-218:4 "    let uart1 = hal::uart::UartPeripheral::new(pac.UART1, uart1_pins, "  #434343 on #e9e9e9
-218:74 "&mut pac.RESETS)"  #434343
+218:4 "    let uart1_pins = (uart1_tx, uart1_rx);"  #434343 on #e9e9e9
+218:46 "                            "  on #e9e9e9
 219:2 "  "  on #e9e9e9
-219:4 "        .enable("  #434343 on #e9e9e9
-219:20 "                                                      "  on #e9e9e9
+219:4 "    let uart1 = hal::uart::UartPeripheral::new(pac.UART1, uart1_pins, "  #434343 on #e9e9e9
+219:74 "&mut pac.RESETS)"  #434343
 220:2 "  "  on #e9e9e9
-220:4 "            UartConfig::new(115200.Hz(), DataBits::Eight, None, StopBi"  #434343 on #e9e9e9
-220:74 "ts::One),"  #434343
+220:4 "        .enable("  #434343 on #e9e9e9
+220:20 "                                                      "  on #e9e9e9
 221:2 "  "  on #e9e9e9
-221:4 "            clocks.peripheral_clock.freq(),"  #434343 on #e9e9e9
-221:47 "                           "  on #e9e9e9
+221:4 "            UartConfig::new(115200.Hz(), DataBits::Eight, None, StopBi"  #434343 on #e9e9e9
+221:74 "ts::One),"  #434343
 222:2 "  "  on #e9e9e9
-222:4 "        )"  #434343 on #e9e9e9
-222:13 "                                                             "  on #e9e9e9
+222:4 "            clocks.peripheral_clock.freq(),"  #434343 on #e9e9e9
+222:47 "                           "  on #e9e9e9
 223:2 "  "  on #e9e9e9
-223:4 "        .unwrap();"  #434343 on #e9e9e9
-223:22 "                                                    "  on #e9e9e9
+223:4 "        )"  #434343 on #e9e9e9
+223:13 "                                                             "  on #e9e9e9
 224:2 "  "  on #e9e9e9
-224:4 "    let driver = Tmc2209::new(uart1, 0);"  #434343 on #e9e9e9
-224:44 "                              "  on #e9e9e9
-225:2 "                                                                        "  on #e9e9e9
-226:2 "  "  on #e9e9e9
-226:4 "    let sda_pin: Pin<gpio::bank0::Gpio6, FunctionI2C, _> = pins.gpio6."  #434343 on #e9e9e9
-226:74 "reconfigure();"  #434343
+224:4 "        .unwrap();"  #434343 on #e9e9e9
+224:22 "                                                    "  on #e9e9e9
+225:2 "  "  on #e9e9e9
+225:4 "    let driver = Tmc2209::new(uart1, 0);"  #434343 on #e9e9e9
+225:44 "                              "  on #e9e9e9
+226:2 "                                                                        "  on #e9e9e9
 227:2 "  "  on #e9e9e9
-227:4 "    let scl_pin: Pin<gpio::bank0::Gpio7, FunctionI2C, _> = pins.gpio7."  #434343 on #e9e9e9
+227:4 "    let sda_pin: Pin<gpio::bank0::Gpio6, FunctionI2C, _> = pins.gpio6."  #434343 on #e9e9e9
 227:74 "reconfigure();"  #434343
-228:2 "                                                                        "  on #e9e9e9
-229:2 "  "  on #e9e9e9
-229:4 "    let i2c = hal::I2C::i2c1("  #434343 on #e9e9e9
-229:33 "                                         "  on #e9e9e9
+228:2 "  "  on #e9e9e9
+228:4 "    let scl_pin: Pin<gpio::bank0::Gpio7, FunctionI2C, _> = pins.gpio7."  #434343 on #e9e9e9
+228:74 "reconfigure();"  #434343
+229:2 "                                                                        "  on #e9e9e9
 230:2 "  "  on #e9e9e9
-230:4 "        pac.I2C1,"  #434343 on #e9e9e9
-230:21 "                                                     "  on #e9e9e9
+230:4 "    let i2c = hal::I2C::i2c1("  #434343 on #e9e9e9
+230:33 "                                         "  on #e9e9e9
 231:2 "  "  on #e9e9e9
-231:4 "        sda_pin,"  #434343 on #e9e9e9
-231:20 "                                                      "  on #e9e9e9
+231:4 "        pac.I2C1,"  #434343 on #e9e9e9
+231:21 "                                                     "  on #e9e9e9
 232:2 "  "  on #e9e9e9
-232:4 "        scl_pin,"  #434343 on #e9e9e9
+232:4 "        sda_pin,"  #434343 on #e9e9e9
 232:20 "                                                      "  on #e9e9e9
 233:2 "  "  on #e9e9e9
-233:4 "        400.kHz(),"  #434343 on #e9e9e9
-233:22 "                                                    "  on #e9e9e9
+233:4 "        scl_pin,"  #434343 on #e9e9e9
+233:20 "                                                      "  on #e9e9e9
 234:2 "  "  on #e9e9e9
-234:4 "        &mut pac.RESETS,"  #434343 on #e9e9e9
-234:28 "                                              "  on #e9e9e9
+234:4 "        400.kHz(),"  #434343 on #e9e9e9
+234:22 "                                                    "  on #e9e9e9
 235:2 "  "  on #e9e9e9
-235:4 "        &clocks.system_clock,"  #434343 on #e9e9e9
-235:33 "                                         "  on #e9e9e9
+235:4 "        &mut pac.RESETS,"  #434343 on #e9e9e9
+235:28 "                                              "  on #e9e9e9
 236:2 "  "  on #e9e9e9
-236:4 "    );"  #434343 on #e9e9e9
-236:10 "                                                                "  on #e9e9e9
+236:4 "        &clocks.system_clock,"  #434343 on #e9e9e9
+236:33 "                                         "  on #e9e9e9
 237:2 "  "  on #e9e9e9
-237:4 "    let encoder = AS5600Driver::new(i2c);"  #434343 on #e9e9e9
-237:45 "                             "  on #e9e9e9
-238:2 "                                                                        "  on #e9e9e9
-239:2 "  "  on #e9e9e9
-239:4 "    let step_pin: gpio::Pin<_, FunctionPio0, _> = pins.gpio17.into_fun"  #434343 on #e9e9e9
-239:74 "ction();"  #434343
+237:4 "    );"  #434343 on #e9e9e9
+237:10 "                                                                "  on #e9e9e9
+238:2 "  "  on #e9e9e9
+238:4 "    let encoder = AS5600Driver::new(i2c);"  #434343 on #e9e9e9
+238:45 "                             "  on #e9e9e9
+239:2 "                                                                        "  on #e9e9e9
 240:2 "  "  on #e9e9e9
-240:4 "    let step_pin_id = step_pin.id().num;"  #434343 on #e9e9e9
-240:44 "                              "  on #e9e9e9
-241:2 "                                                                        "  on #e9e9e9
-242:2 "  "  on #e9e9e9
-242:4 "    let dir_pin: Pin<gpio::bank0::Gpio16, gpio::FunctionSio<gpio::SioO"  #434343 on #e9e9e9
-242:74 "utput>, gpio::PullDown> ="  #434343
+240:4 "    let step_pin: gpio::Pin<_, FunctionPio0, _> = pins.gpio17.into_fun"  #434343 on #e9e9e9
+240:74 "ction();"  #434343
+241:2 "  "  on #e9e9e9
+241:4 "    let step_pin_id = step_pin.id().num;"  #434343 on #e9e9e9
+241:44 "                              "  on #e9e9e9
+242:2 "                                                                        "  on #e9e9e9
 243:2 "  "  on #e9e9e9
-243:4 "        pins.gpio16.into_push_pull_output();"  #434343 on #e9e9e9
-243:48 "                          "  on #e9e9e9
-244:2 "                                                                        "  on #e9e9e9
-245:2 "  "  on #e9e9e9
-245:4 "    let program = pio::pio_asm!("  #434343 on #e9e9e9
-245:36 "                                      "  on #e9e9e9
+243:4 "    let dir_pin: Pin<gpio::bank0::Gpio16, gpio::FunctionSio<gpio::SioO"  #434343 on #e9e9e9
+243:74 "utput>, gpio::PullDown> ="  #434343
+244:2 "  "  on #e9e9e9
+244:4 "        pins.gpio16.into_push_pull_output();"  #434343 on #e9e9e9
+244:48 "                          "  on #e9e9e9
+245:2 "                                                                        "  on #e9e9e9
 246:2 "  "  on #e9e9e9
-246:4 "        \"set pindirs, 1\","  #434343 on #e9e9e9
-246:29 "                                             "  on #e9e9e9
+246:4 "    let program = pio::pio_asm!("  #434343 on #e9e9e9
+246:36 "                                      "  on #e9e9e9
 247:2 "  "  on #e9e9e9
-247:4 "        \".wrap_target\","  #434343 on #e9e9e9
-247:27 "                                               "  on #e9e9e9
+247:4 "        \"set pindirs, 1\","  #434343 on #e9e9e9
+247:29 "                                             "  on #e9e9e9
 248:2 "  "  on #e9e9e9
-248:4 "        \"set pins, 1 [31]\","  #434343 on #e9e9e9
-248:31 "                                           "  on #e9e9e9
+248:4 "        \".wrap_target\","  #434343 on #e9e9e9
+248:27 "                                               "  on #e9e9e9
 249:2 "  "  on #e9e9e9
-249:4 "        \"nop [31]\","  #434343 on #e9e9e9
-249:23 "                                                   "  on #e9e9e9
+249:4 "        \"set pins, 1 [31]\","  #434343 on #e9e9e9
+249:31 "                                           "  on #e9e9e9
 250:2 "  "  on #e9e9e9
-250:4 "        \"set pins, 0 [31]\","  #434343 on #e9e9e9
-250:31 "                                           "  on #e9e9e9
+250:4 "        \"nop [31]\","  #434343 on #e9e9e9
+250:23 "                                                   "  on #e9e9e9
 251:2 "  "  on #e9e9e9
-251:4 "        \"nop [31]\","  #434343 on #e9e9e9
-251:23 "                                                   "  on #e9e9e9
+251:4 "        \"set pins, 0 [31]\","  #434343 on #e9e9e9
+251:31 "                                           "  on #e9e9e9
 252:2 "  "  on #e9e9e9
-252:4 "        \".wrap\""  #434343 on #e9e9e9
-252:19 "                                                       "  on #e9e9e9
+252:4 "        \"nop [31]\","  #434343 on #e9e9e9
+252:23 "                                                   "  on #e9e9e9
 253:2 "  "  on #e9e9e9
-253:4 "    );"  #434343 on #e9e9e9
-253:10 "                                                                "  on #e9e9e9
-254:2 "                                                                        "  on #e9e9e9
-255:2 "  "  on #e9e9e9
-255:4 "    let (mut pio, sm0, _, _, _) = pac.PIO0.split(&mut pac.RESETS);"  #434343 on #e9e9e9
-255:70 "    "  on #e9e9e9
+253:4 "        \".wrap\""  #434343 on #e9e9e9
+253:19 "                                                       "  on #e9e9e9
+254:2 "  "  on #e9e9e9
+254:4 "    );"  #434343 on #e9e9e9
+254:10 "                                                                "  on #e9e9e9
+255:2 "                                                                        "  on #e9e9e9
 256:2 "  "  on #e9e9e9
-256:4 "    let installed = pio.install(&program.program).unwrap();"  #434343 on #e9e9e9
-256:63 "           "  on #e9e9e9
+256:4 "    let (mut pio, sm0, _, _, _) = pac.PIO0.split(&mut pac.RESETS);"  #434343 on #e9e9e9
+256:70 "    "  on #e9e9e9
 257:2 "  "  on #e9e9e9
-257:4 "    let (mut sm, _, _) = hal::pio::PIOBuilder::from_installed_program("  #434343 on #e9e9e9
-257:74 "installed)"  #434343
+257:4 "    let installed = pio.install(&program.program).unwrap();"  #434343 on #e9e9e9
+257:63 "           "  on #e9e9e9
 258:2 "  "  on #e9e9e9
-258:4 "        .set_pins(step_pin_id, 1)"  #434343 on #e9e9e9
-258:37 "                                     "  on #e9e9e9
+258:4 "    let (mut sm, _, _) = hal::pio::PIOBuilder::from_installed_program("  #434343 on #e9e9e9
+258:74 "installed)"  #434343
 259:2 "  "  on #e9e9e9
-259:4 "        .clock_divisor_fixed_point(0, 0)"  #434343 on #e9e9e9
-259:44 "                              "  on #e9e9e9
+259:4 "        .set_pins(step_pin_id, 1)"  #434343 on #e9e9e9
+259:37 "                                     "  on #e9e9e9
 260:2 "  "  on #e9e9e9
-260:4 "        .autopull(false)"  #434343 on #e9e9e9
-260:28 "                                              "  on #e9e9e9
+260:4 "        .clock_divisor_fixed_point(0, 0)"  #434343 on #e9e9e9
+260:44 "                              "  on #e9e9e9
 261:2 "  "  on #e9e9e9
-261:4 "        .autopush(false)"  #434343 on #e9e9e9
+261:4 "        .autopull(false)"  #434343 on #e9e9e9
 261:28 "                                              "  on #e9e9e9
 262:2 "  "  on #e9e9e9
-262:4 "        .build(sm0);"  #434343 on #e9e9e9
-262:24 "                                                  "  on #e9e9e9
+262:4 "        .autopush(false)"  #434343 on #e9e9e9
+262:28 "                                              "  on #e9e9e9
 263:2 "  "  on #e9e9e9
-263:4 "    sm.set_pindirs([(step_pin_id, hal::pio::PinDir::Output)]);"  #434343 on #e9e9e9
-263:66 "        "  on #e9e9e9
-264:2 "                                                                        "  on #e9e9e9
-265:2 "  "  on #e9e9e9
-265:4 "    let mut system = pid::State::new(driver, encoder, dir_pin, delay, "  #434343 on #e9e9e9
-265:74 "sm, fsys, 400)"  #434343
+263:4 "        .build(sm0);"  #434343 on #e9e9e9
+263:24 "                                                  "  on #e9e9e9
+264:2 "  "  on #e9e9e9
+264:4 "    sm.set_pindirs([(step_pin_id, hal::pio::PinDir::Output)]);"  #434343 on #e9e9e9
+264:66 "        "  on #e9e9e9
+265:2 "                                                                        "  on #e9e9e9
 266:2 "  "  on #e9e9e9
-266:4 "        .initial_setup()"  #434343 on #e9e9e9
-266:28 "                                              "  on #e9e9e9
+266:4 "    let mut system = pid::State::new(driver, encoder, dir_pin, delay, "  #434343 on #e9e9e9
+266:74 "sm, fsys, 400)"  #434343
 267:2 "  "  on #e9e9e9
-267:4 "        .initial_state();"  #434343 on #e9e9e9
-267:29 "                                             "  on #e9e9e9
+267:4 "        .initial_setup()"  #434343 on #e9e9e9
+267:28 "                                              "  on #e9e9e9
 268:2 "  "  on #e9e9e9
-268:4 "    loop {"  #434343 on #e9e9e9
-268:14 "                                                            "  on #e9e9e9
+268:4 "        .initial_state();"  #434343 on #e9e9e9
+268:29 "                                             "  on #e9e9e9
 269:2 "  "  on #e9e9e9
-269:4 "        system = system.position();"  #434343 on #e9e9e9
-269:39 "                                   "  on #e9e9e9
+269:4 "    loop {"  #434343 on #e9e9e9
+269:14 "                                                            "  on #e9e9e9
 270:2 "  "  on #e9e9e9
-270:4 "    }"  #434343 on #e9e9e9
-270:9 "                                                                 "  on #e9e9e9
+270:4 "        system = system.position();"  #434343 on #e9e9e9
+270:39 "                                   "  on #e9e9e9
 271:2 "  "  on #e9e9e9
-271:4 "}"  #434343 on #e9e9e9
-271:5 "                                                                     "  on #e9e9e9
-272:2 "                                                                        "  on #e9e9e9
-273:2 "  "  on #e9e9e9
-273:4 "/// Program metadata for `picotool info`"  #434343 on #e9e9e9
-273:44 "                              "  on #e9e9e9
+271:4 "    }"  #434343 on #e9e9e9
+271:9 "                                                                 "  on #e9e9e9
+272:2 "  "  on #e9e9e9
+272:4 "}"  #434343 on #e9e9e9
+272:5 "                                                                     "  on #e9e9e9
+273:2 "                                                                        "  on #e9e9e9
 274:2 "  "  on #e9e9e9
-274:4 "#[unsafe(link_section = \".bi_entries\")]"  #434343 on #e9e9e9
-274:43 "                               "  on #e9e9e9
+274:4 "/// Program metadata for `picotool info`"  #434343 on #e9e9e9
+274:44 "                              "  on #e9e9e9
 275:2 "  "  on #e9e9e9
-275:4 "#[used]"  #434343 on #e9e9e9
-275:11 "                                                               "  on #e9e9e9
+275:4 "#[unsafe(link_section = \".bi_entries\")]"  #434343 on #e9e9e9
+275:43 "                               "  on #e9e9e9
 276:2 "  "  on #e9e9e9
-276:4 "pub static PICOTOOL_ENTRIES: [rp235x_hal::binary_info::EntryAddr; 5] ="  #434343 on #e9e9e9
-276:74 " ["  #434343
+276:4 "#[used]"  #434343 on #e9e9e9
+276:11 "                                                               "  on #e9e9e9
 277:2 "  "  on #e9e9e9
-277:4 "    rp235x_hal::binary_info::rp_cargo_bin_name!(),"  #434343 on #e9e9e9
-277:54 "                    "  on #e9e9e9
+277:4 "pub static PICOTOOL_ENTRIES: [rp235x_hal::binary_info::EntryAddr; 5] ="  #434343 on #e9e9e9
+277:74 " ["  #434343
 278:2 "  "  on #e9e9e9
-278:4 "    rp235x_hal::binary_info::rp_cargo_version!(),"  #434343 on #e9e9e9
-278:53 "                     "  on #e9e9e9
+278:4 "    rp235x_hal::binary_info::rp_cargo_bin_name!(),"  #434343 on #e9e9e9
+278:54 "                    "  on #e9e9e9
 279:2 "  "  on #e9e9e9
-279:4 "    rp235x_hal::binary_info::rp_program_description!(c\"RP2350 Template"  #434343 on #e9e9e9
-279:74 "\"),"  #434343
+279:4 "    rp235x_hal::binary_info::rp_cargo_version!(),"  #434343 on #e9e9e9
+279:53 "                     "  on #e9e9e9
 280:2 "  "  on #e9e9e9
-280:4 "    rp235x_hal::binary_info::rp_cargo_homepage_url!(),"  #434343 on #e9e9e9
-280:58 "                "  on #e9e9e9
+280:4 "    rp235x_hal::binary_info::rp_program_description!(c\"RP2350 Template"  #434343 on #e9e9e9
+280:74 "\"),"  #434343
 281:2 "  "  on #e9e9e9
-281:4 "    rp235x_hal::binary_info::rp_program_build_attribute!(),"  #434343 on #e9e9e9
-281:63 "           "  on #e9e9e9
+281:4 "    rp235x_hal::binary_info::rp_cargo_homepage_url!(),"  #434343 on #e9e9e9
+281:58 "                "  on #e9e9e9
 282:2 "  "  on #e9e9e9
-282:4 "];"  #434343 on #e9e9e9
-282:6 "                                                                    "  on #e9e9e9
+282:4 "    rp235x_hal::binary_info::rp_program_build_attribute!(),"  #434343 on #e9e9e9
+282:63 "           "  on #e9e9e9
 283:2 "  "  on #e9e9e9
-283:4 "// End of file"  #434343 on #e9e9e9
-283:18 "                                                        "  on #e9e9e9
-284:2 "                                                                        "  on #e9e9e9
+283:4 "];"  #434343 on #e9e9e9
+283:6 "                                                                    "  on #e9e9e9
+284:2 "  "  on #e9e9e9
+284:4 "// End of file"  #434343 on #e9e9e9
+284:18 "                                                        "  on #e9e9e9
 285:2 "                                                                        "  on #e9e9e9
-287:2 "here is the pid.rs file:-"  #222222
-288:2 "                                                                        "  on #e9e9e9
-289:2 "  "  on #e9e9e9
-289:4 "use AS5600_Driver::{self, AS5600Interface};"  #434343 on #e9e9e9
-289:47 "                           "  on #e9e9e9
-290:2 "  "  on #e9e9e9
-290:4 "use defmt::{info, panic};"  #434343 on #e9e9e9
-290:29 "                                             "  on #e9e9e9
+286:2 "                                                                        "  on #e9e9e9
+288:2 "here is the pid.rs file:-"  #222222
+290:2 "                                                                        "  on #e9e9e9
 291:2 "  "  on #e9e9e9
-291:4 "use defmt_rtt as _;"  #434343 on #e9e9e9
-291:23 "                                                   "  on #e9e9e9
-292:2 "                                                                        "  on #e9e9e9
+291:4 "use AS5600_Driver::{self, AS5600Interface};"  #434343 on #e9e9e9
+291:47 "                           "  on #e9e9e9
+292:2 "  "  on #e9e9e9
+292:4 "use defmt::{info, panic};"  #434343 on #e9e9e9
+292:29 "                                             "  on #e9e9e9
 293:2 "  "  on #e9e9e9
-293:4 "use embedded_hal::{delay::DelayNs, digital::OutputPin};"  #434343 on #e9e9e9
-293:59 "               "  on #e9e9e9
+293:4 "use defmt_rtt as _;"  #434343 on #e9e9e9
+293:23 "                                                   "  on #e9e9e9
 294:2 "                                                                        "  on #e9e9e9
 295:2 "  "  on #e9e9e9
-295:4 "use panic_probe as _;"  #434343 on #e9e9e9
-295:25 "                                                 "  on #e9e9e9
-296:2 "  "  on #e9e9e9
-296:4 "use rp235x_hal::pio::{PIO0SM0, Running, StateMachine, Stopped};"  #434343 on #e9e9e9
-296:67 "       "  on #e9e9e9
+295:4 "use embedded_hal::{delay::DelayNs, digital::OutputPin};"  #434343 on #e9e9e9
+295:59 "               "  on #e9e9e9
+296:2 "                                                                        "  on #e9e9e9
 297:2 "  "  on #e9e9e9
-297:4 "use tmc2209_uart::{self, Gconf, MicrostepResolution};"  #434343 on #e9e9e9
-297:57 "                 "  on #e9e9e9
-298:2 "                                                                        "  on #e9e9e9
+297:4 "use panic_probe as _;"  #434343 on #e9e9e9
+297:25 "                                                 "  on #e9e9e9
+298:2 "  "  on #e9e9e9
+298:4 "use rp235x_hal::pio::{PIO0SM0, Running, StateMachine, Stopped};"  #434343 on #e9e9e9
+298:67 "       "  on #e9e9e9
 299:2 "  "  on #e9e9e9
-299:4 "enum SmState {"  #434343 on #e9e9e9
-299:18 "                                                        "  on #e9e9e9
-300:2 "  "  on #e9e9e9
-300:4 "    SmStopped(StateMachine<PIO0SM0, Stopped>),"  #434343 on #e9e9e9
-300:50 "                        "  on #e9e9e9
+299:4 "use tmc2209_uart::{self, Gconf, MicrostepResolution};"  #434343 on #e9e9e9
+299:57 "                 "  on #e9e9e9
+300:2 "                                                                        "  on #e9e9e9
 301:2 "  "  on #e9e9e9
-301:4 "    SmRunning(StateMachine<PIO0SM0, Running>),"  #434343 on #e9e9e9
-301:50 "                        "  on #e9e9e9
+301:4 "enum SmState {"  #434343 on #e9e9e9
+301:18 "                                                        "  on #e9e9e9
 302:2 "  "  on #e9e9e9
-302:4 "}"  #434343 on #e9e9e9
-302:5 "                                                                     "  on #e9e9e9
+302:4 "    SmStopped(StateMachine<PIO0SM0, Stopped>),"  #434343 on #e9e9e9
+302:50 "                        "  on #e9e9e9
 303:2 "  "  on #e9e9e9
-303:4 "impl SmState {"  #434343 on #e9e9e9
-303:18 "                                                        "  on #e9e9e9
+303:4 "    SmRunning(StateMachine<PIO0SM0, Running>),"  #434343 on #e9e9e9
+303:50 "                        "  on #e9e9e9
 304:2 "  "  on #e9e9e9
-304:4 "    #[inline]"  #434343 on #e9e9e9
-304:17 "                                                         "  on #e9e9e9
+304:4 "}"  #434343 on #e9e9e9
+304:5 "                                                                     "  on #e9e9e9
 305:2 "  "  on #e9e9e9
-305:4 "    fn start(self) -> Option<SmState> {"  #434343 on #e9e9e9
-305:43 "                               "  on #e9e9e9
+305:4 "impl SmState {"  #434343 on #e9e9e9
+305:18 "                                                        "  on #e9e9e9
 306:2 "  "  on #e9e9e9
-306:4 "        if let SmState::SmStopped(sm) = self {"  #434343 on #e9e9e9
-306:50 "                        "  on #e9e9e9
+306:4 "    #[inline]"  #434343 on #e9e9e9
+306:17 "                                                         "  on #e9e9e9
 307:2 "  "  on #e9e9e9
-307:4 "            Some(SmState::SmRunning(sm.start()))"  #434343 on #e9e9e9
-307:52 "                      "  on #e9e9e9
+307:4 "    fn start(self) -> Option<SmState> {"  #434343 on #e9e9e9
+307:43 "                               "  on #e9e9e9
 308:2 "  "  on #e9e9e9
-308:4 "        } else {"  #434343 on #e9e9e9
-308:20 "                                                      "  on #e9e9e9
+308:4 "        if let SmState::SmStopped(sm) = self {"  #434343 on #e9e9e9
+308:50 "                        "  on #e9e9e9
 309:2 "  "  on #e9e9e9
-309:4 "            Some(self)"  #434343 on #e9e9e9
-309:26 "                                                "  on #e9e9e9
+309:4 "            Some(SmState::SmRunning(sm.start()))"  #434343 on #e9e9e9
+309:52 "                      "  on #e9e9e9
 310:2 "  "  on #e9e9e9
-310:4 "        }"  #434343 on #e9e9e9
-310:13 "                                                             "  on #e9e9e9
+310:4 "        } else {"  #434343 on #e9e9e9
+310:20 "                                                      "  on #e9e9e9
 311:2 "  "  on #e9e9e9
-311:4 "    }"  #434343 on #e9e9e9
-311:9 "                                                                 "  on #e9e9e9
-312:2 "                                                                        "  on #e9e9e9
+311:4 "            Some(self)"  #434343 on #e9e9e9
+311:26 "                                                "  on #e9e9e9
+312:2 "  "  on #e9e9e9
+312:4 "        }"  #434343 on #e9e9e9
+312:13 "                                                             "  on #e9e9e9
 313:2 "  "  on #e9e9e9
-313:4 "    #[inline]"  #434343 on #e9e9e9
-313:17 "                                                         "  on #e9e9e9
-314:2 "  "  on #e9e9e9
-314:4 "    fn stop(self) -> Option<SmState> {"  #434343 on #e9e9e9
-314:42 "                                "  on #e9e9e9
+313:4 "    }"  #434343 on #e9e9e9
+313:9 "                                                                 "  on #e9e9e9
+314:2 "                                                                        "  on #e9e9e9
 315:2 "  "  on #e9e9e9
-315:4 "        if let SmState::SmRunning(sm) = self {"  #434343 on #e9e9e9
-315:50 "                        "  on #e9e9e9
+315:4 "    #[inline]"  #434343 on #e9e9e9
+315:17 "                                                         "  on #e9e9e9
 316:2 "  "  on #e9e9e9
-316:4 "            Some(SmState::SmStopped(sm.stop()))"  #434343 on #e9e9e9
-316:51 "                       "  on #e9e9e9
+316:4 "    fn stop(self) -> Option<SmState> {"  #434343 on #e9e9e9
+316:42 "                                "  on #e9e9e9
 317:2 "  "  on #e9e9e9
-317:4 "        } else {"  #434343 on #e9e9e9
-317:20 "                                                      "  on #e9e9e9
+317:4 "        if let SmState::SmRunning(sm) = self {"  #434343 on #e9e9e9
+317:50 "                        "  on #e9e9e9
 318:2 "  "  on #e9e9e9
-318:4 "            Some(self)"  #434343 on #e9e9e9
-318:26 "                                                "  on #e9e9e9
+318:4 "            Some(SmState::SmStopped(sm.stop()))"  #434343 on #e9e9e9
+318:51 "                       "  on #e9e9e9
 319:2 "  "  on #e9e9e9
-319:4 "        }"  #434343 on #e9e9e9
-319:13 "                                                             "  on #e9e9e9
+319:4 "        } else {"  #434343 on #e9e9e9
+319:20 "                                                      "  on #e9e9e9
 320:2 "  "  on #e9e9e9
-320:4 "    }"  #434343 on #e9e9e9
-320:9 "                                                                 "  on #e9e9e9
-321:2 "                                                                        "  on #e9e9e9
+320:4 "            Some(self)"  #434343 on #e9e9e9
+320:26 "                                                "  on #e9e9e9
+321:2 "  "  on #e9e9e9
+321:4 "        }"  #434343 on #e9e9e9
+321:13 "                                                             "  on #e9e9e9
 322:2 "  "  on #e9e9e9
-322:4 "    #[inline]"  #434343 on #e9e9e9
-322:17 "                                                         "  on #e9e9e9
-323:2 "  "  on #e9e9e9
-323:4 "    fn set_clock_divisor(&mut self, clk_div: f32) {"  #434343 on #e9e9e9
-323:55 "                   "  on #e9e9e9
+322:4 "    }"  #434343 on #e9e9e9
+322:9 "                                                                 "  on #e9e9e9
+323:2 "                                                                        "  on #e9e9e9
 324:2 "  "  on #e9e9e9
-324:4 "        if let SmState::SmRunning(sm) = self {"  #434343 on #e9e9e9
-324:50 "                        "  on #e9e9e9
+324:4 "    #[inline]"  #434343 on #e9e9e9
+324:17 "                                                         "  on #e9e9e9
 325:2 "  "  on #e9e9e9
-325:4 "            sm.set_clock_divisor(clk_div);"  #434343 on #e9e9e9
-325:46 "                            "  on #e9e9e9
+325:4 "    fn set_clock_divisor(&mut self, clk_div: f32) {"  #434343 on #e9e9e9
+325:55 "                   "  on #e9e9e9
 326:2 "  "  on #e9e9e9
-326:4 "        }"  #434343 on #e9e9e9
-326:13 "                                                             "  on #e9e9e9
+326:4 "        if let SmState::SmRunning(sm) = self {"  #434343 on #e9e9e9
+326:50 "                        "  on #e9e9e9
 327:2 "  "  on #e9e9e9
-327:4 "    }"  #434343 on #e9e9e9
-327:9 "                                                                 "  on #e9e9e9
+327:4 "            sm.set_clock_divisor(clk_div);"  #434343 on #e9e9e9
+327:46 "                            "  on #e9e9e9
 328:2 "  "  on #e9e9e9
-328:4 "}"  #434343 on #e9e9e9
-328:5 "                                                                     "  on #e9e9e9
-329:2 "                                                                        "  on #e9e9e9
+328:4 "        }"  #434343 on #e9e9e9
+328:13 "                                                             "  on #e9e9e9
+329:2 "  "  on #e9e9e9
+329:4 "    }"  #434343 on #e9e9e9
+329:9 "                                                                 "  on #e9e9e9
 330:2 "  "  on #e9e9e9
-330:4 "pub struct State<U, I, T: rp235x_hal::timer::TimerDevice> {"  #434343 on #e9e9e9
-330:63 "           "  on #e9e9e9
-331:2 "  "  on #e9e9e9
-331:4 "    driver: tmc2209_uart::Tmc2209<U>,"  #434343 on #e9e9e9
-331:41 "                                 "  on #e9e9e9
+330:4 "}"  #434343 on #e9e9e9
+330:5 "                                                                     "  on #e9e9e9
+331:2 "                                                                        "  on #e9e9e9
 332:2 "  "  on #e9e9e9
-332:4 "    encoder: AS5600_Driver::AS5600Driver<I>,"  #434343 on #e9e9e9
-332:48 "                          "  on #e9e9e9
+332:4 "pub struct State<U, I, T: rp235x_hal::timer::TimerDevice> {"  #434343 on #e9e9e9
+332:63 "           "  on #e9e9e9
 333:2 "  "  on #e9e9e9
-333:4 "    dir_pin: rp235x_hal::gpio::Pin<"  #434343 on #e9e9e9
-333:39 "                                   "  on #e9e9e9
+333:4 "    driver: tmc2209_uart::Tmc2209<U>,"  #434343 on #e9e9e9
+333:41 "                                 "  on #e9e9e9
 334:2 "  "  on #e9e9e9
-334:4 "        rp235x_hal::gpio::bank0::Gpio16,"  #434343 on #e9e9e9
-334:44 "                              "  on #e9e9e9
+334:4 "    encoder: AS5600_Driver::AS5600Driver<I>,"  #434343 on #e9e9e9
+334:48 "                          "  on #e9e9e9
 335:2 "  "  on #e9e9e9
-335:4 "        rp235x_hal::gpio::FunctionSio<rp235x_hal::gpio::SioOutput>,"  #434343 on #e9e9e9
-335:71 "   "  on #e9e9e9
+335:4 "    dir_pin: rp235x_hal::gpio::Pin<"  #434343 on #e9e9e9
+335:39 "                                   "  on #e9e9e9
 336:2 "  "  on #e9e9e9
-336:4 "        rp235x_hal::gpio::PullDown,"  #434343 on #e9e9e9
-336:39 "                                   "  on #e9e9e9
+336:4 "        rp235x_hal::gpio::bank0::Gpio16,"  #434343 on #e9e9e9
+336:44 "                              "  on #e9e9e9
 337:2 "  "  on #e9e9e9
-337:4 "    >,"  #434343 on #e9e9e9
-337:10 "                                                                "  on #e9e9e9
+337:4 "        rp235x_hal::gpio::FunctionSio<rp235x_hal::gpio::SioOutput>,"  #434343 on #e9e9e9
+337:71 "   "  on #e9e9e9
 338:2 "  "  on #e9e9e9
-338:4 "    time: rp235x_hal::Timer<T>,"  #434343 on #e9e9e9
-338:35 "                                       "  on #e9e9e9
+338:4 "        rp235x_hal::gpio::PullDown,"  #434343 on #e9e9e9
+338:39 "                                   "  on #e9e9e9
 339:2 "  "  on #e9e9e9
-339:4 "    sm: Option<SmState>,"  #434343 on #e9e9e9
-339:28 "                                              "  on #e9e9e9
+339:4 "    >,"  #434343 on #e9e9e9
+339:10 "                                                                "  on #e9e9e9
 340:2 "  "  on #e9e9e9
-340:4 "    fsys: u32,"  #434343 on #e9e9e9
-340:18 "                                                        "  on #e9e9e9
-341:2 "                                                                        "  on #e9e9e9
+340:4 "    time: rp235x_hal::Timer<T>,"  #434343 on #e9e9e9
+340:35 "                                       "  on #e9e9e9
+341:2 "  "  on #e9e9e9
+341:4 "    sm: Option<SmState>,"  #434343 on #e9e9e9
+341:28 "                                              "  on #e9e9e9
 342:2 "  "  on #e9e9e9
-342:4 "    set_point: f64,"  #434343 on #e9e9e9
-342:23 "                                                   "  on #e9e9e9
+342:4 "    fsys: u32,"  #434343 on #e9e9e9
+342:18 "                                                        "  on #e9e9e9
 343:2 "                                                                        "  on #e9e9e9
 344:2 "  "  on #e9e9e9
-344:4 "    pp: f64,"  #434343 on #e9e9e9
-344:16 "                                                          "  on #e9e9e9
-345:2 "  "  on #e9e9e9
-345:4 "    pi: f64,"  #434343 on #e9e9e9
-345:16 "                                                          "  on #e9e9e9
+344:4 "    set_point: f64,"  #434343 on #e9e9e9
+344:23 "                                                   "  on #e9e9e9
+345:2 "                                                                        "  on #e9e9e9
 346:2 "  "  on #e9e9e9
-346:4 "    pd: f64,"  #434343 on #e9e9e9
+346:4 "    pp: f64,"  #434343 on #e9e9e9
 346:16 "                                                          "  on #e9e9e9
-347:2 "                                                                        "  on #e9e9e9
+347:2 "  "  on #e9e9e9
+347:4 "    pi: f64,"  #434343 on #e9e9e9
+347:16 "                                                          "  on #e9e9e9
 348:2 "  "  on #e9e9e9
-348:4 "    curr_angle: f64,"  #434343 on #e9e9e9
-348:24 "                                                  "  on #e9e9e9
-349:2 "  "  on #e9e9e9
-349:4 "    prev_angle: f64,"  #434343 on #e9e9e9
-349:24 "                                                  "  on #e9e9e9
+348:4 "    pd: f64,"  #434343 on #e9e9e9
+348:16 "                                                          "  on #e9e9e9
+349:2 "                                                                        "  on #e9e9e9
 350:2 "  "  on #e9e9e9
-350:4 "    rotations: i32,"  #434343 on #e9e9e9
-350:23 "                                                   "  on #e9e9e9
-351:2 "                                                                        "  on #e9e9e9
+350:4 "    curr_angle: f64,"  #434343 on #e9e9e9
+350:24 "                                                  "  on #e9e9e9
+351:2 "  "  on #e9e9e9
+351:4 "    prev_angle: f64,"  #434343 on #e9e9e9
+351:24 "                                                  "  on #e9e9e9
 352:2 "  "  on #e9e9e9
-352:4 "    pcurr_err: f64,"  #434343 on #e9e9e9
+352:4 "    rotations: i32,"  #434343 on #e9e9e9
 352:23 "                                                   "  on #e9e9e9
-353:2 "  "  on #e9e9e9
-353:4 "    pprev_err: f64,"  #434343 on #e9e9e9
-353:23 "                                                   "  on #e9e9e9
-354:2 "                                                                        "  on #e9e9e9
+353:2 "                                                                        "  on #e9e9e9
+354:2 "  "  on #e9e9e9
+354:4 "    pcurr_err: f64,"  #434343 on #e9e9e9
+354:23 "                                                   "  on #e9e9e9
 355:2 "  "  on #e9e9e9
-355:4 "    curr_time_stamp: rp235x_hal::timer::Instant,"  #434343 on #e9e9e9
-355:52 "                      "  on #e9e9e9
-356:2 "  "  on #e9e9e9
-356:4 "    prev_time_stamp: rp235x_hal::timer::Instant,"  #434343 on #e9e9e9
-356:52 "                      "  on #e9e9e9
+355:4 "    pprev_err: f64,"  #434343 on #e9e9e9
+355:23 "                                                   "  on #e9e9e9
+356:2 "                                                                        "  on #e9e9e9
 357:2 "  "  on #e9e9e9
-357:4 "    time_diff: f64,"  #434343 on #e9e9e9
-357:23 "                                                   "  on #e9e9e9
-358:2 "                                                                        "  on #e9e9e9
+357:4 "    curr_time_stamp: rp235x_hal::timer::Instant,"  #434343 on #e9e9e9
+357:52 "                      "  on #e9e9e9
+358:2 "  "  on #e9e9e9
+358:4 "    prev_time_stamp: rp235x_hal::timer::Instant,"  #434343 on #e9e9e9
+358:52 "                      "  on #e9e9e9
 359:2 "  "  on #e9e9e9
-359:4 "    vel: f64,"  #434343 on #e9e9e9
-359:17 "                                                         "  on #e9e9e9
-360:2 "  "  on #e9e9e9
-360:4 "}"  #434343 on #e9e9e9
-360:5 "                                                                     "  on #e9e9e9
-361:2 "                                                                        "  on #e9e9e9
+359:4 "    time_diff: f64,"  #434343 on #e9e9e9
+359:23 "                                                   "  on #e9e9e9
+360:2 "                                                                        "  on #e9e9e9
+361:2 "  "  on #e9e9e9
+361:4 "    vel: f64,"  #434343 on #e9e9e9
+361:17 "                                                         "  on #e9e9e9
 362:2 "  "  on #e9e9e9
-362:4 "impl<U, E, I, T> State<U, I, T>"  #434343 on #e9e9e9
-362:35 "                                       "  on #e9e9e9
-363:2 "  "  on #e9e9e9
-363:4 "where"  #434343 on #e9e9e9
-363:9 "                                                                 "  on #e9e9e9
+362:4 "}"  #434343 on #e9e9e9
+362:5 "                                                                     "  on #e9e9e9
+363:2 "                                                                        "  on #e9e9e9
 364:2 "  "  on #e9e9e9
-364:4 "    U: embedded_io::Read<Error = E> + embedded_io::Write<Error = E>,"  #434343 on #e9e9e9
-364:72 "  "  on #e9e9e9
+364:4 "impl<U, E, I, T> State<U, I, T>"  #434343 on #e9e9e9
+364:35 "                                       "  on #e9e9e9
 365:2 "  "  on #e9e9e9
-365:4 "    I: embedded_hal::i2c::I2c,"  #434343 on #e9e9e9
-365:34 "                                        "  on #e9e9e9
+365:4 "where"  #434343 on #e9e9e9
+365:9 "                                                                 "  on #e9e9e9
 366:2 "  "  on #e9e9e9
-366:4 "    T: rp235x_hal::timer::TimerDevice,"  #434343 on #e9e9e9
-366:42 "                                "  on #e9e9e9
+366:4 "    U: embedded_io::Read<Error = E> + embedded_io::Write<Error = E>,"  #434343 on #e9e9e9
+366:72 "  "  on #e9e9e9
 367:2 "  "  on #e9e9e9
-367:4 "{"  #434343 on #e9e9e9
-367:5 "                                                                     "  on #e9e9e9
+367:4 "    I: embedded_hal::i2c::I2c,"  #434343 on #e9e9e9
+367:34 "                                        "  on #e9e9e9
 368:2 "  "  on #e9e9e9
-368:4 "    const PKP: f64 = 50.0;"  #434343 on #e9e9e9
-368:30 "                                            "  on #e9e9e9
+368:4 "    T: rp235x_hal::timer::TimerDevice,"  #434343 on #e9e9e9
+368:42 "                                "  on #e9e9e9
 369:2 "  "  on #e9e9e9
-369:4 "    const PKI: f64 = 0.5;"  #434343 on #e9e9e9
-369:29 "                                             "  on #e9e9e9
+369:4 "{"  #434343 on #e9e9e9
+369:5 "                                                                     "  on #e9e9e9
 370:2 "  "  on #e9e9e9
-370:4 "    const PKD: f64 = 0.5;"  #434343 on #e9e9e9
-370:29 "                                             "  on #e9e9e9
-371:2 "                                                                        "  on #e9e9e9
+370:4 "    const PKP: f64 = 50.0;"  #434343 on #e9e9e9
+370:30 "                                            "  on #e9e9e9
+371:2 "  "  on #e9e9e9
+371:4 "    const PKI: f64 = 0.5;"  #434343 on #e9e9e9
+371:29 "                                             "  on #e9e9e9
 372:2 "  "  on #e9e9e9
-372:4 "    pub fn new("  #434343 on #e9e9e9
-372:19 "                                                       "  on #e9e9e9
-373:2 "  "  on #e9e9e9
-373:4 "        driver: tmc2209_uart::Tmc2209<U>,"  #434343 on #e9e9e9
-373:45 "                             "  on #e9e9e9
+372:4 "    const PKD: f64 = 0.5;"  #434343 on #e9e9e9
+372:29 "                                             "  on #e9e9e9
+373:2 "                                                                        "  on #e9e9e9
 374:2 "  "  on #e9e9e9
-374:4 "        encoder: AS5600_Driver::AS5600Driver<I>,"  #434343 on #e9e9e9
-374:52 "                      "  on #e9e9e9
+374:4 "    pub fn new("  #434343 on #e9e9e9
+374:19 "                                                       "  on #e9e9e9
 375:2 "  "  on #e9e9e9
-375:4 "        dir_pin: rp235x_hal::gpio::Pin<"  #434343 on #e9e9e9
-375:43 "                               "  on #e9e9e9
+375:4 "        driver: tmc2209_uart::Tmc2209<U>,"  #434343 on #e9e9e9
+375:45 "                             "  on #e9e9e9
 376:2 "  "  on #e9e9e9
-376:4 "            rp235x_hal::gpio::bank0::Gpio16,"  #434343 on #e9e9e9
-376:48 "                          "  on #e9e9e9
+376:4 "        encoder: AS5600_Driver::AS5600Driver<I>,"  #434343 on #e9e9e9
+376:52 "                      "  on #e9e9e9
 377:2 "  "  on #e9e9e9
-377:4 "            rp235x_hal::gpio::FunctionSio<rp235x_hal::gpio::SioOutput>"  #434343 on #e9e9e9
-377:74 ","  #434343
+377:4 "        dir_pin: rp235x_hal::gpio::Pin<"  #434343 on #e9e9e9
+377:43 "                               "  on #e9e9e9
 378:2 "  "  on #e9e9e9
-378:4 "            rp235x_hal::gpio::PullDown,"  #434343 on #e9e9e9
-378:43 "                               "  on #e9e9e9
+378:4 "            rp235x_hal::gpio::bank0::Gpio16,"  #434343 on #e9e9e9
+378:48 "                          "  on #e9e9e9
 379:2 "  "  on #e9e9e9
-379:4 "        >,"  #434343 on #e9e9e9
-379:14 "                                                            "  on #e9e9e9
+379:4 "            rp235x_hal::gpio::FunctionSio<rp235x_hal::gpio::SioOutput>"  #434343 on #e9e9e9
+379:74 ","  #434343
 380:2 "  "  on #e9e9e9
-380:4 "        time: rp235x_hal::Timer<T>,"  #434343 on #e9e9e9
-380:39 "                                   "  on #e9e9e9
+380:4 "            rp235x_hal::gpio::PullDown,"  #434343 on #e9e9e9
+380:43 "                               "  on #e9e9e9
 381:2 "  "  on #e9e9e9
-381:4 "        sm0: StateMachine<PIO0SM0, Stopped>,"  #434343 on #e9e9e9
-381:48 "                          "  on #e9e9e9
+381:4 "        >,"  #434343 on #e9e9e9
+381:14 "                                                            "  on #e9e9e9
 382:2 "  "  on #e9e9e9
-382:4 "        fsys: u32,"  #434343 on #e9e9e9
-382:22 "                                                    "  on #e9e9e9
+382:4 "        time: rp235x_hal::Timer<T>,"  #434343 on #e9e9e9
+382:39 "                                   "  on #e9e9e9
 383:2 "  "  on #e9e9e9
-383:4 "        set_point: i32,"  #434343 on #e9e9e9
-383:27 "                                               "  on #e9e9e9
+383:4 "        sm0: StateMachine<PIO0SM0, Stopped>,"  #434343 on #e9e9e9
+383:48 "                          "  on #e9e9e9
 384:2 "  "  on #e9e9e9
-384:4 "    ) -> Self {"  #434343 on #e9e9e9
-384:19 "                                                       "  on #e9e9e9
+384:4 "        fsys: u32,"  #434343 on #e9e9e9
+384:22 "                                                    "  on #e9e9e9
 385:2 "  "  on #e9e9e9
-385:4 "        info!(\"new\");"  #434343 on #e9e9e9
-385:25 "                                                 "  on #e9e9e9
+385:4 "        set_point: i32,"  #434343 on #e9e9e9
+385:27 "                                               "  on #e9e9e9
 386:2 "  "  on #e9e9e9
-386:4 "        let t0 = time.get_counter();"  #434343 on #e9e9e9
-386:40 "                                  "  on #e9e9e9
+386:4 "    ) -> Self {"  #434343 on #e9e9e9
+386:19 "                                                       "  on #e9e9e9
 387:2 "  "  on #e9e9e9
-387:4 "        State {"  #434343 on #e9e9e9
-387:19 "                                                       "  on #e9e9e9
+387:4 "        info!(\"new\");"  #434343 on #e9e9e9
+387:25 "                                                 "  on #e9e9e9
 388:2 "  "  on #e9e9e9
-388:4 "            driver,"  #434343 on #e9e9e9
-388:23 "                                                   "  on #e9e9e9
+388:4 "        let t0 = time.get_counter();"  #434343 on #e9e9e9
+388:40 "                                  "  on #e9e9e9
 389:2 "  "  on #e9e9e9
-389:4 "            encoder,"  #434343 on #e9e9e9
-389:24 "                                                  "  on #e9e9e9
+389:4 "        State {"  #434343 on #e9e9e9
+389:19 "                                                       "  on #e9e9e9
 390:2 "  "  on #e9e9e9
-390:4 "            dir_pin,"  #434343 on #e9e9e9
-390:24 "                                                  "  on #e9e9e9
+390:4 "            driver,"  #434343 on #e9e9e9
+390:23 "                                                   "  on #e9e9e9
 391:2 "  "  on #e9e9e9
-391:4 "            time,"  #434343 on #e9e9e9
-391:21 "                                                     "  on #e9e9e9
+391:4 "            encoder,"  #434343 on #e9e9e9
+391:24 "                                                  "  on #e9e9e9
 392:2 "  "  on #e9e9e9
-392:4 "            sm: Some(SmState::SmStopped(sm0)),"  #434343 on #e9e9e9
-392:50 "                        "  on #e9e9e9
+392:4 "            dir_pin,"  #434343 on #e9e9e9
+392:24 "                                                  "  on #e9e9e9
 393:2 "  "  on #e9e9e9
-393:4 "            fsys,"  #434343 on #e9e9e9
+393:4 "            time,"  #434343 on #e9e9e9
 393:21 "                                                     "  on #e9e9e9
-394:2 "                                                                        "  on #e9e9e9
+394:2 "  "  on #e9e9e9
+394:4 "            sm: Some(SmState::SmStopped(sm0)),"  #434343 on #e9e9e9
+394:50 "                        "  on #e9e9e9
 395:2 "  "  on #e9e9e9
-395:4 "            set_point: set_point as f64 * 4096.0 / 360.0,"  #434343 on #e9e9e9
-395:61 "             "  on #e9e9e9
+395:4 "            fsys,"  #434343 on #e9e9e9
+395:21 "                                                     "  on #e9e9e9
 396:2 "                                                                        "  on #e9e9e9
 397:2 "  "  on #e9e9e9
-397:4 "            pp: 0.0,"  #434343 on #e9e9e9
-397:24 "                                                  "  on #e9e9e9
-398:2 "  "  on #e9e9e9
-398:4 "            pi: 0.0,"  #434343 on #e9e9e9
-398:24 "                                                  "  on #e9e9e9
+397:4 "            set_point: set_point as f64 * 4096.0 / 360.0,"  #434343 on #e9e9e9
+397:61 "             "  on #e9e9e9
+398:2 "                                                                        "  on #e9e9e9
 399:2 "  "  on #e9e9e9
-399:4 "            pd: 0.0,"  #434343 on #e9e9e9
+399:4 "            pp: 0.0,"  #434343 on #e9e9e9
 399:24 "                                                  "  on #e9e9e9
-400:2 "                                                                        "  on #e9e9e9
+400:2 "  "  on #e9e9e9
+400:4 "            pi: 0.0,"  #434343 on #e9e9e9
+400:24 "                                                  "  on #e9e9e9
 401:2 "  "  on #e9e9e9
-401:4 "            curr_angle: 0.0,"  #434343 on #e9e9e9
-401:32 "                                          "  on #e9e9e9
-402:2 "  "  on #e9e9e9
-402:4 "            prev_angle: 0.0,"  #434343 on #e9e9e9
-402:32 "                                          "  on #e9e9e9
+401:4 "            pd: 0.0,"  #434343 on #e9e9e9
+401:24 "                                                  "  on #e9e9e9
+402:2 "                                                                        "  on #e9e9e9
 403:2 "  "  on #e9e9e9
-403:4 "            rotations: 0,"  #434343 on #e9e9e9
-403:29 "                                             "  on #e9e9e9
-404:2 "                                                                        "  on #e9e9e9
+403:4 "            curr_angle: 0.0,"  #434343 on #e9e9e9
+403:32 "                                          "  on #e9e9e9
+404:2 "  "  on #e9e9e9
+404:4 "            prev_angle: 0.0,"  #434343 on #e9e9e9
+404:32 "                                          "  on #e9e9e9
 405:2 "  "  on #e9e9e9
-405:4 "            pcurr_err: 0.0,"  #434343 on #e9e9e9
-405:31 "                                           "  on #e9e9e9
-406:2 "  "  on #e9e9e9
-406:4 "            pprev_err: 0.0,"  #434343 on #e9e9e9
-406:31 "                                           "  on #e9e9e9
-407:2 "                                                                        "  on #e9e9e9
+405:4 "            rotations: 0,"  #434343 on #e9e9e9
+405:29 "                                             "  on #e9e9e9
+406:2 "                                                                        "  on #e9e9e9
+407:2 "  "  on #e9e9e9
+407:4 "            pcurr_err: 0.0,"  #434343 on #e9e9e9
+407:31 "                                           "  on #e9e9e9
 408:2 "  "  on #e9e9e9
-408:4 "            curr_time_stamp: t0,"  #434343 on #e9e9e9
-408:36 "                                      "  on #e9e9e9
-409:2 "  "  on #e9e9e9
-409:4 "            prev_time_stamp: t0,"  #434343 on #e9e9e9
-409:36 "                                      "  on #e9e9e9
+408:4 "            pprev_err: 0.0,"  #434343 on #e9e9e9
+408:31 "                                           "  on #e9e9e9
+409:2 "                                                                        "  on #e9e9e9
 410:2 "  "  on #e9e9e9
-410:4 "            time_diff: 0.0,"  #434343 on #e9e9e9
-410:31 "                                           "  on #e9e9e9
-411:2 "                                                                        "  on #e9e9e9
+410:4 "            curr_time_stamp: t0,"  #434343 on #e9e9e9
+410:36 "                                      "  on #e9e9e9
+411:2 "  "  on #e9e9e9
+411:4 "            prev_time_stamp: t0,"  #434343 on #e9e9e9
+411:36 "                                      "  on #e9e9e9
 412:2 "  "  on #e9e9e9
-412:4 "            vel: 0.0,"  #434343 on #e9e9e9
-412:25 "                                                 "  on #e9e9e9
-413:2 "  "  on #e9e9e9
-413:4 "        }"  #434343 on #e9e9e9
-413:13 "                                                             "  on #e9e9e9
+412:4 "            time_diff: 0.0,"  #434343 on #e9e9e9
+412:31 "                                           "  on #e9e9e9
+413:2 "                                                                        "  on #e9e9e9
 414:2 "  "  on #e9e9e9
-414:4 "    }"  #434343 on #e9e9e9
-414:9 "                                                                 "  on #e9e9e9
-415:2 "                                                                        "  on #e9e9e9
+414:4 "            vel: 0.0,"  #434343 on #e9e9e9
+414:25 "                                                 "  on #e9e9e9
+415:2 "  "  on #e9e9e9
+415:4 "        }"  #434343 on #e9e9e9
+415:13 "                                                             "  on #e9e9e9
 416:2 "  "  on #e9e9e9
-416:4 "    #[inline]"  #434343 on #e9e9e9
-416:17 "                                                         "  on #e9e9e9
-417:2 "  "  on #e9e9e9
-417:4 "    pub fn position(mut self) -> Self {"  #434343 on #e9e9e9
-417:43 "                               "  on #e9e9e9
+416:4 "    }"  #434343 on #e9e9e9
+416:9 "                                                                 "  on #e9e9e9
+417:2 "                                                                        "  on #e9e9e9
 418:2 "  "  on #e9e9e9
-418:4 "        self.curr_time_stamp = self.time.get_counter();"  #434343 on #e9e9e9
-418:59 "               "  on #e9e9e9
-419:2 "                                                                        "  on #e9e9e9
+418:4 "    #[inline]"  #434343 on #e9e9e9
+418:17 "                                                         "  on #e9e9e9
+419:2 "  "  on #e9e9e9
+419:4 "    pub fn position(mut self) -> Self {"  #434343 on #e9e9e9
+419:43 "                               "  on #e9e9e9
 420:2 "  "  on #e9e9e9
-420:4 "        self.time_diff ="  #434343 on #e9e9e9
-420:28 "                                              "  on #e9e9e9
-421:2 "  "  on #e9e9e9
-421:4 "            (self.curr_time_stamp - self.prev_time_stamp).to_micros() "  #434343 on #e9e9e9
-421:74 "as f64 / 1_000_000.0;"  #434343
-422:2 "                                                                        "  on #e9e9e9
+420:4 "        self.curr_time_stamp = self.time.get_counter();"  #434343 on #e9e9e9
+420:59 "               "  on #e9e9e9
+421:2 "                                                                        "  on #e9e9e9
+422:2 "  "  on #e9e9e9
+422:4 "        self.time_diff ="  #434343 on #e9e9e9
+422:28 "                                              "  on #e9e9e9
 423:2 "  "  on #e9e9e9
-423:4 "        self.curr_angle = self.encoder.read_angle().unwrap() as f64;"  #434343 on #e9e9e9
-423:72 "  "  on #e9e9e9
+423:4 "            (self.curr_time_stamp - self.prev_time_stamp).to_micros() "  #434343 on #e9e9e9
+423:74 "as f64 / 1_000_000.0;"  #434343
 424:2 "                                                                        "  on #e9e9e9
 425:2 "  "  on #e9e9e9
-425:4 "        if (self.curr_angle - self.prev_angle) > 3072.0 {"  #434343 on #e9e9e9
-425:61 "             "  on #e9e9e9
-426:2 "  "  on #e9e9e9
-426:4 "            self.rotations -= 1;"  #434343 on #e9e9e9
-426:36 "                                      "  on #e9e9e9
+425:4 "        self.curr_angle = self.encoder.read_angle().unwrap() as f64;"  #434343 on #e9e9e9
+425:72 "  "  on #e9e9e9
+426:2 "                                                                        "  on #e9e9e9
 427:2 "  "  on #e9e9e9
-427:4 "        } else if (self.curr_angle - self.prev_angle) < -3072.0 {"  #434343 on #e9e9e9
-427:69 "     "  on #e9e9e9
+427:4 "        if (self.curr_angle - self.prev_angle) > 3072.0 {"  #434343 on #e9e9e9
+427:61 "             "  on #e9e9e9
 428:2 "  "  on #e9e9e9
-428:4 "            self.rotations += 1;"  #434343 on #e9e9e9
+428:4 "            self.rotations -= 1;"  #434343 on #e9e9e9
 428:36 "                                      "  on #e9e9e9
 429:2 "  "  on #e9e9e9
-429:4 "        }"  #434343 on #e9e9e9
-429:13 "                                                             "  on #e9e9e9
+429:4 "        } else if (self.curr_angle - self.prev_angle) < -3072.0 {"  #434343 on #e9e9e9
+429:69 "     "  on #e9e9e9
 430:2 "  "  on #e9e9e9
-430:4 "        info!("  #434343 on #e9e9e9
-430:18 "                                                        "  on #e9e9e9
+430:4 "            self.rotations += 1;"  #434343 on #e9e9e9
+430:36 "                                      "  on #e9e9e9
 431:2 "  "  on #e9e9e9
-431:4 "            \"curr_angle:{}\","  #434343 on #e9e9e9
-431:32 "                                          "  on #e9e9e9
+431:4 "        }"  #434343 on #e9e9e9
+431:13 "                                                             "  on #e9e9e9
 432:2 "  "  on #e9e9e9
-432:4 "            ((self.curr_angle + (&self.rotations * 4096) as f64) * 360"  #434343 on #e9e9e9
-432:74 ".0 / 4096.0)"  #434343
+432:4 "        info!("  #434343 on #e9e9e9
+432:18 "                                                        "  on #e9e9e9
 433:2 "  "  on #e9e9e9
-433:4 "        );"  #434343 on #e9e9e9
-433:14 "                                                            "  on #e9e9e9
-434:2 "                                                                        "  on #e9e9e9
+433:4 "            \"curr_angle:{}\","  #434343 on #e9e9e9
+433:32 "                                          "  on #e9e9e9
+434:2 "  "  on #e9e9e9
+434:4 "            ((self.curr_angle + (&self.rotations * 4096) as f64) * 360"  #434343 on #e9e9e9
+434:74 ".0 / 4096.0)"  #434343
 435:2 "  "  on #e9e9e9
-435:4 "        self.pcurr_err = self.set_point - (self.curr_angle + (self.rot"  #434343 on #e9e9e9
-435:74 "ations * 4096) as f64);"  #434343
+435:4 "        );"  #434343 on #e9e9e9
+435:14 "                                                            "  on #e9e9e9
 436:2 "                                                                        "  on #e9e9e9
 437:2 "  "  on #e9e9e9
-437:4 "        self.pp = self.pcurr_err * Self::PKP;"  #434343 on #e9e9e9
-437:49 "                         "  on #e9e9e9
+437:4 "        self.pcurr_err = self.set_point - (self.curr_angle + (self.rot"  #434343 on #e9e9e9
+437:74 "ations * 4096) as f64);"  #434343
 438:2 "                                                                        "  on #e9e9e9
 439:2 "  "  on #e9e9e9
-439:4 "        if self.pcurr_err > 10.0 {"  #434343 on #e9e9e9
-439:38 "                                    "  on #e9e9e9
-440:2 "  "  on #e9e9e9
-440:4 "            self.pi += ((self.pcurr_err + self.pprev_err) / 2.0) * (se"  #434343 on #e9e9e9
-440:74 "lf.time_diff);"  #434343
+439:4 "        self.pp = self.pcurr_err * Self::PKP;"  #434343 on #e9e9e9
+439:49 "                         "  on #e9e9e9
+440:2 "                                                                        "  on #e9e9e9
 441:2 "  "  on #e9e9e9
-441:4 "        } else {"  #434343 on #e9e9e9
-441:20 "                                                      "  on #e9e9e9
+441:4 "        if self.pcurr_err > 10.0 {"  #434343 on #e9e9e9
+441:38 "                                    "  on #e9e9e9
 442:2 "  "  on #e9e9e9
-442:4 "            self.pi = 0.0;"  #434343 on #e9e9e9
-442:30 "                                            "  on #e9e9e9
+442:4 "            self.pi += ((self.pcurr_err + self.pprev_err) / 2.0) * (se"  #434343 on #e9e9e9
+442:74 "lf.time_diff);"  #434343
 443:2 "  "  on #e9e9e9
-443:4 "        }"  #434343 on #e9e9e9
-443:13 "                                                             "  on #e9e9e9
+443:4 "        } else {"  #434343 on #e9e9e9
+443:20 "                                                      "  on #e9e9e9
 444:2 "  "  on #e9e9e9
-444:4 "        self.pd = (self.pcurr_err - self.pprev_err) / self.time_diff;"  #434343 on #e9e9e9
-444:73 " "  on #e9e9e9
-445:2 "                                                                        "  on #e9e9e9
+444:4 "            self.pi = 0.0;"  #434343 on #e9e9e9
+444:30 "                                            "  on #e9e9e9
+445:2 "  "  on #e9e9e9
+445:4 "        }"  #434343 on #e9e9e9
+445:13 "                                                             "  on #e9e9e9
 446:2 "  "  on #e9e9e9
-446:4 "        self.vel = (self.pp + ((self.pi * Self::PKI) + (self.pd * Self"  #434343 on #e9e9e9
-446:74 "::PKD))).clamp(-500.0, 500.0);"  #434343
-447:2 "  "  on #e9e9e9
-447:4 "        if self.vel as i32 != 0 {"  #434343 on #e9e9e9
-447:37 "                                     "  on #e9e9e9
+446:4 "        self.pd = (self.pcurr_err - self.pprev_err) / self.time_diff;"  #434343 on #e9e9e9
+446:73 " "  on #e9e9e9
+447:2 "                                                                        "  on #e9e9e9
 448:2 "  "  on #e9e9e9
-448:4 "            self.sm = self.sm.unwrap().start();"  #434343 on #e9e9e9
-448:51 "                       "  on #e9e9e9
+448:4 "        self.vel = (self.pp + ((self.pi * Self::PKI) + (self.pd * Self"  #434343 on #e9e9e9
+448:74 "::PKD))).clamp(-500.0, 500.0);"  #434343
 449:2 "  "  on #e9e9e9
-449:4 "            if self.vel < 0.0 {"  #434343 on #e9e9e9
-449:35 "                                       "  on #e9e9e9
+449:4 "        if self.vel as i32 != 0 {"  #434343 on #e9e9e9
+449:37 "                                     "  on #e9e9e9
 450:2 "  "  on #e9e9e9
-450:4 "                self.dir_pin.set_high();"  #434343 on #e9e9e9
-450:44 "                              "  on #e9e9e9
+450:4 "            self.sm = self.sm.unwrap().start();"  #434343 on #e9e9e9
+450:51 "                       "  on #e9e9e9
 451:2 "  "  on #e9e9e9
-451:4 "            } else {"  #434343 on #e9e9e9
-451:24 "                                                  "  on #e9e9e9
+451:4 "            if self.vel < 0.0 {"  #434343 on #e9e9e9
+451:35 "                                       "  on #e9e9e9
 452:2 "  "  on #e9e9e9
-452:4 "                self.dir_pin.set_low();"  #434343 on #e9e9e9
-452:43 "                               "  on #e9e9e9
+452:4 "                self.dir_pin.set_high();"  #434343 on #e9e9e9
+452:44 "                              "  on #e9e9e9
 453:2 "  "  on #e9e9e9
-453:4 "            }"  #434343 on #e9e9e9
-453:17 "                                                         "  on #e9e9e9
+453:4 "            } else {"  #434343 on #e9e9e9
+453:24 "                                                  "  on #e9e9e9
 454:2 "  "  on #e9e9e9
-454:4 "            self.sm.as_mut().unwrap().set_clock_divisor("  #434343 on #e9e9e9
-454:60 "              "  on #e9e9e9
+454:4 "                self.dir_pin.set_low();"  #434343 on #e9e9e9
+454:43 "                               "  on #e9e9e9
 455:2 "  "  on #e9e9e9
-455:4 "                (((self.fsys as f32) / ((self.vel.abs()) * 32.0) as f3"  #434343 on #e9e9e9
-455:74 "2) as i32) as f32,"  #434343
+455:4 "            }"  #434343 on #e9e9e9
+455:17 "                                                         "  on #e9e9e9
 456:2 "  "  on #e9e9e9
-456:4 "            );"  #434343 on #e9e9e9
-456:18 "                                                        "  on #e9e9e9
+456:4 "            self.sm.as_mut().unwrap().set_clock_divisor("  #434343 on #e9e9e9
+456:60 "              "  on #e9e9e9
 457:2 "  "  on #e9e9e9
-457:4 "        } else {"  #434343 on #e9e9e9
-457:20 "                                                      "  on #e9e9e9
+457:4 "                (((self.fsys as f32) / ((self.vel.abs()) * 32.0) as f3"  #434343 on #e9e9e9
+457:74 "2) as i32) as f32,"  #434343
 458:2 "  "  on #e9e9e9
-458:4 "            self.sm = self.sm.unwrap().stop();"  #434343 on #e9e9e9
-458:50 "                        "  on #e9e9e9
+458:4 "            );"  #434343 on #e9e9e9
+458:18 "                                                        "  on #e9e9e9
 459:2 "  "  on #e9e9e9
-459:4 "        }"  #434343 on #e9e9e9
-459:13 "                                                             "  on #e9e9e9
-460:2 "                                                                        "  on #e9e9e9
+459:4 "        } else {"  #434343 on #e9e9e9
+459:20 "                                                      "  on #e9e9e9
+460:2 "  "  on #e9e9e9
+460:4 "            self.sm = self.sm.unwrap().stop();"  #434343 on #e9e9e9
+460:50 "                        "  on #e9e9e9
 461:2 "  "  on #e9e9e9
-461:4 "        self.time.delay_ms(10);"  #434343 on #e9e9e9
-461:35 "                                       "  on #e9e9e9
+461:4 "        }"  #434343 on #e9e9e9
+461:13 "                                                             "  on #e9e9e9
 462:2 "                                                                        "  on #e9e9e9
 463:2 "  "  on #e9e9e9
-463:4 "        self.prev_angle = self.curr_angle;"  #434343 on #e9e9e9
-463:46 "                            "  on #e9e9e9
-464:2 "  "  on #e9e9e9
-464:4 "        self.pprev_err = self.pcurr_err;"  #434343 on #e9e9e9
-464:44 "                              "  on #e9e9e9
+463:4 "        self.time.delay_ms(10);"  #434343 on #e9e9e9
+463:35 "                                       "  on #e9e9e9
+464:2 "                                                                        "  on #e9e9e9
 465:2 "  "  on #e9e9e9
-465:4 "        self"  #434343 on #e9e9e9
-465:16 "                                                          "  on #e9e9e9
+465:4 "        self.prev_angle = self.curr_angle;"  #434343 on #e9e9e9
+465:46 "                            "  on #e9e9e9
 466:2 "  "  on #e9e9e9
-466:4 "    }"  #434343 on #e9e9e9
-466:9 "                                                                 "  on #e9e9e9
-467:2 "                                                                        "  on #e9e9e9
+466:4 "        self.pprev_err = self.pcurr_err;"  #434343 on #e9e9e9
+466:44 "                              "  on #e9e9e9
+467:2 "  "  on #e9e9e9
+467:4 "        self"  #434343 on #e9e9e9
+467:16 "                                                          "  on #e9e9e9
 468:2 "  "  on #e9e9e9
-468:4 "    pub fn initial_state(mut self) -> Self {"  #434343 on #e9e9e9
-468:48 "                          "  on #e9e9e9
-469:2 "  "  on #e9e9e9
-469:4 "        info!(\"initial_state\");"  #434343 on #e9e9e9
-469:35 "                                       "  on #e9e9e9
+468:4 "    }"  #434343 on #e9e9e9
+468:9 "                                                                 "  on #e9e9e9
+469:2 "                                                                        "  on #e9e9e9
 470:2 "  "  on #e9e9e9
-470:4 "        self.curr_time_stamp = self.time.get_counter();"  #434343 on #e9e9e9
-470:59 "               "  on #e9e9e9
-471:2 "                                                                        "  on #e9e9e9
+470:4 "    pub fn initial_state(mut self) -> Self {"  #434343 on #e9e9e9
+470:48 "                          "  on #e9e9e9
+471:2 "  "  on #e9e9e9
+471:4 "        info!(\"initial_state\");"  #434343 on #e9e9e9
+471:35 "                                       "  on #e9e9e9
 472:2 "  "  on #e9e9e9
-472:4 "        self.curr_angle = self.encoder.read_angle().unwrap() as f64;"  #434343 on #e9e9e9
-472:72 "  "  on #e9e9e9
+472:4 "        self.curr_time_stamp = self.time.get_counter();"  #434343 on #e9e9e9
+472:59 "               "  on #e9e9e9
 473:2 "                                                                        "  on #e9e9e9
 474:2 "  "  on #e9e9e9
-474:4 "        self.pcurr_err = self.set_point - self.curr_angle;"  #434343 on #e9e9e9
-474:62 "            "  on #e9e9e9
+474:4 "        self.curr_angle = self.encoder.read_angle().unwrap() as f64;"  #434343 on #e9e9e9
+474:72 "  "  on #e9e9e9
 475:2 "                                                                        "  on #e9e9e9
 476:2 "  "  on #e9e9e9
-476:4 "        self.pp = self.pcurr_err * Self::PKP;"  #434343 on #e9e9e9
-476:49 "                         "  on #e9e9e9
+476:4 "        self.pcurr_err = self.set_point - self.curr_angle;"  #434343 on #e9e9e9
+476:62 "            "  on #e9e9e9
 477:2 "                                                                        "  on #e9e9e9
 478:2 "  "  on #e9e9e9
-478:4 "        self.vel = (self.pp as i32) as f64;"  #434343 on #e9e9e9
-478:47 "                           "  on #e9e9e9
+478:4 "        self.pp = self.pcurr_err * Self::PKP;"  #434343 on #e9e9e9
+478:49 "                         "  on #e9e9e9
 479:2 "                                                                        "  on #e9e9e9
 480:2 "  "  on #e9e9e9
-480:4 "        self.prev_angle = self.curr_angle;"  #434343 on #e9e9e9
-480:46 "                            "  on #e9e9e9
+480:4 "        self.vel = (self.pp as i32) as f64;"  #434343 on #e9e9e9
+480:47 "                           "  on #e9e9e9
 481:2 "                                                                        "  on #e9e9e9
 482:2 "  "  on #e9e9e9
-482:4 "        self.pprev_err = self.pcurr_err;"  #434343 on #e9e9e9
-482:44 "                              "  on #e9e9e9
+482:4 "        self.prev_angle = self.curr_angle;"  #434343 on #e9e9e9
+482:46 "                            "  on #e9e9e9
 483:2 "                                                                        "  on #e9e9e9
 484:2 "  "  on #e9e9e9
-484:4 "        self.vel = self.vel.clamp(-100.0, 100.0);"  #434343 on #e9e9e9
-484:53 "                     "  on #e9e9e9
+484:4 "        self.pprev_err = self.pcurr_err;"  #434343 on #e9e9e9
+484:44 "                              "  on #e9e9e9
 485:2 "                                                                        "  on #e9e9e9
 486:2 "  "  on #e9e9e9
-486:4 "        self.sm = self.sm.unwrap().start();"  #434343 on #e9e9e9
-486:47 "                           "  on #e9e9e9
+486:4 "        self.vel = self.vel.clamp(-100.0, 100.0);"  #434343 on #e9e9e9
+486:53 "                     "  on #e9e9e9
 487:2 "                                                                        "  on #e9e9e9
 488:2 "  "  on #e9e9e9
-488:4 "        if self.vel < 0.0 {"  #434343 on #e9e9e9
-488:31 "                                           "  on #e9e9e9
-489:2 "  "  on #e9e9e9
-489:4 "            self.dir_pin.set_high();"  #434343 on #e9e9e9
-489:40 "                                  "  on #e9e9e9
+488:4 "        self.sm = self.sm.unwrap().start();"  #434343 on #e9e9e9
+488:47 "                           "  on #e9e9e9
+489:2 "                                                                        "  on #e9e9e9
 490:2 "  "  on #e9e9e9
-490:4 "        } else if self.vel > 0.0 {"  #434343 on #e9e9e9
-490:38 "                                    "  on #e9e9e9
+490:4 "        if self.vel < 0.0 {"  #434343 on #e9e9e9
+490:31 "                                           "  on #e9e9e9
 491:2 "  "  on #e9e9e9
-491:4 "            self.dir_pin.set_low();"  #434343 on #e9e9e9
-491:39 "                                   "  on #e9e9e9
+491:4 "            self.dir_pin.set_high();"  #434343 on #e9e9e9
+491:40 "                                  "  on #e9e9e9
 492:2 "  "  on #e9e9e9
-492:4 "        }"  #434343 on #e9e9e9
-492:13 "                                                             "  on #e9e9e9
+492:4 "        } else if self.vel > 0.0 {"  #434343 on #e9e9e9
+492:38 "                                    "  on #e9e9e9
 493:2 "  "  on #e9e9e9
-493:4 "        self.sm.as_mut().unwrap().set_clock_divisor("  #434343 on #e9e9e9
-493:56 "                  "  on #e9e9e9
+493:4 "            self.dir_pin.set_low();"  #434343 on #e9e9e9
+493:39 "                                   "  on #e9e9e9
 494:2 "  "  on #e9e9e9
-494:4 "            (((self.fsys as f32) / (self.vel.abs() * 32.0) as f32) as "  #434343 on #e9e9e9
-494:74 "i32) as f32,"  #434343
+494:4 "        }"  #434343 on #e9e9e9
+494:13 "                                                             "  on #e9e9e9
 495:2 "  "  on #e9e9e9
-495:4 "        );"  #434343 on #e9e9e9
-495:14 "                                                            "  on #e9e9e9
-496:2 "                                                                        "  on #e9e9e9
+495:4 "        self.sm.as_mut().unwrap().set_clock_divisor("  #434343 on #e9e9e9
+495:56 "                  "  on #e9e9e9
+496:2 "  "  on #e9e9e9
+496:4 "            (((self.fsys as f32) / (self.vel.abs() * 32.0) as f32) as "  #434343 on #e9e9e9
+496:74 "i32) as f32,"  #434343
 497:2 "  "  on #e9e9e9
-497:4 "        self.time.delay_ms(100);"  #434343 on #e9e9e9
-497:36 "                                      "  on #e9e9e9
+497:4 "        );"  #434343 on #e9e9e9
+497:14 "                                                            "  on #e9e9e9
 498:2 "                                                                        "  on #e9e9e9
 499:2 "  "  on #e9e9e9
-499:4 "        self.prev_time_stamp = self.curr_time_stamp;"  #434343 on #e9e9e9
-499:56 "                  "  on #e9e9e9
-500:2 "  "  on #e9e9e9
-500:4 "        self"  #434343 on #e9e9e9
-500:16 "                                                          "  on #e9e9e9
+499:4 "        self.time.delay_ms(100);"  #434343 on #e9e9e9
+499:36 "                                      "  on #e9e9e9
+500:2 "                                                                        "  on #e9e9e9
 501:2 "  "  on #e9e9e9
-501:4 "    }"  #434343 on #e9e9e9
-501:9 "                                                                 "  on #e9e9e9
-502:2 "                                                                        "  on #e9e9e9
+501:4 "        self.prev_time_stamp = self.curr_time_stamp;"  #434343 on #e9e9e9
+501:56 "                  "  on #e9e9e9
+502:2 "  "  on #e9e9e9
+502:4 "        self"  #434343 on #e9e9e9
+502:16 "                                                          "  on #e9e9e9
 503:2 "  "  on #e9e9e9
-503:4 "    pub fn initial_setup(mut self) -> Self {"  #434343 on #e9e9e9
-503:48 "                          "  on #e9e9e9
-504:2 "  "  on #e9e9e9
-504:4 "        info!(\"starting initial setup\");"  #434343 on #e9e9e9
-504:44 "                              "  on #e9e9e9
-505:2 "                                                                        "  on #e9e9e9
+503:4 "    }"  #434343 on #e9e9e9
+503:9 "                                                                 "  on #e9e9e9
+504:2 "                                                                        "  on #e9e9e9
+505:2 "  "  on #e9e9e9
+505:4 "    pub fn initial_setup(mut self) -> Self {"  #434343 on #e9e9e9
+505:48 "                          "  on #e9e9e9
 506:2 "  "  on #e9e9e9
-506:4 "        let mut gconf = Gconf::new();"  #434343 on #e9e9e9
-506:41 "                                 "  on #e9e9e9
+506:4 "        info!(\"starting initial setup\");"  #434343 on #e9e9e9
+506:44 "                              "  on #e9e9e9
 507:2 "                                                                        "  on #e9e9e9
 508:2 "  "  on #e9e9e9
-508:4 "        gconf.set_pdn_disable(true);"  #434343 on #e9e9e9
-508:40 "                                  "  on #e9e9e9
+508:4 "        let mut gconf = Gconf::new();"  #434343 on #e9e9e9
+508:41 "                                 "  on #e9e9e9
 509:2 "                                                                        "  on #e9e9e9
 510:2 "  "  on #e9e9e9
-510:4 "        match self.driver.write_register::<Gconf>(&gconf) {"  #434343 on #e9e9e9
-510:63 "           "  on #e9e9e9
-511:2 "  "  on #e9e9e9
-511:4 "            Ok(_) => info!(\"uart mode enabled\"),"  #434343 on #e9e9e9
-511:52 "                      "  on #e9e9e9
+510:4 "        gconf.set_pdn_disable(true);"  #434343 on #e9e9e9
+510:40 "                                  "  on #e9e9e9
+511:2 "                                                                        "  on #e9e9e9
 512:2 "  "  on #e9e9e9
-512:4 "            Err(_) => {"  #434343 on #e9e9e9
-512:27 "                                               "  on #e9e9e9
+512:4 "        match self.driver.write_register::<Gconf>(&gconf) {"  #434343 on #e9e9e9
+512:63 "           "  on #e9e9e9
 513:2 "  "  on #e9e9e9
-513:4 "                info!(\"gconf write failed\");"  #434343 on #e9e9e9
-513:48 "                          "  on #e9e9e9
+513:4 "            Ok(_) => info!(\"uart mode enabled\"),"  #434343 on #e9e9e9
+513:52 "                      "  on #e9e9e9
 514:2 "  "  on #e9e9e9
-514:4 "                if self.driver.write_register::<Gconf>(&gconf).is_err("  #434343 on #e9e9e9
-514:74 ") {"  #434343
+514:4 "            Err(_) => {"  #434343 on #e9e9e9
+514:27 "                                               "  on #e9e9e9
 515:2 "  "  on #e9e9e9
-515:4 "                    panic!(\"gconf error \");"  #434343 on #e9e9e9
-515:47 "                           "  on #e9e9e9
+515:4 "                info!(\"gconf write failed\");"  #434343 on #e9e9e9
+515:48 "                          "  on #e9e9e9
 516:2 "  "  on #e9e9e9
-516:4 "                }"  #434343 on #e9e9e9
-516:21 "                                                     "  on #e9e9e9
+516:4 "                if self.driver.write_register::<Gconf>(&gconf).is_err("  #434343 on #e9e9e9
+516:74 ") {"  #434343
 517:2 "  "  on #e9e9e9
-517:4 "            }"  #434343 on #e9e9e9
-517:17 "                                                         "  on #e9e9e9
+517:4 "                    panic!(\"gconf error \");"  #434343 on #e9e9e9
+517:47 "                           "  on #e9e9e9
 518:2 "  "  on #e9e9e9
-518:4 "        };"  #434343 on #e9e9e9
-518:14 "                                                            "  on #e9e9e9
-519:2 "                                                                        "  on #e9e9e9
+518:4 "                }"  #434343 on #e9e9e9
+518:21 "                                                     "  on #e9e9e9
+519:2 "  "  on #e9e9e9
+519:4 "            }"  #434343 on #e9e9e9
+519:17 "                                                         "  on #e9e9e9
 520:2 "  "  on #e9e9e9
-520:4 "        if !self.driver.is_connected() {"  #434343 on #e9e9e9
-520:44 "                              "  on #e9e9e9
-521:2 "  "  on #e9e9e9
-521:4 "            panic!(\"driver is not connected\\ntmc2209 error NoResponse\""  #434343 on #e9e9e9
-521:74 ");"  #434343
+520:4 "        };"  #434343 on #e9e9e9
+520:14 "                                                            "  on #e9e9e9
+521:2 "                                                                        "  on #e9e9e9
 522:2 "  "  on #e9e9e9
-522:4 "        } else {"  #434343 on #e9e9e9
-522:20 "                                                      "  on #e9e9e9
+522:4 "        if !self.driver.is_connected() {"  #434343 on #e9e9e9
+522:44 "                              "  on #e9e9e9
 523:2 "  "  on #e9e9e9
-523:4 "            info!(\"driver is connected\");"  #434343 on #e9e9e9
-523:45 "                             "  on #e9e9e9
+523:4 "            panic!(\"driver is not connected\\ntmc2209 error NoResponse\""  #434343 on #e9e9e9
+523:74 ");"  #434343
 524:2 "  "  on #e9e9e9
-524:4 "        }"  #434343 on #e9e9e9
-524:13 "                                                             "  on #e9e9e9
-525:2 "                                                                        "  on #e9e9e9
+524:4 "        } else {"  #434343 on #e9e9e9
+524:20 "                                                      "  on #e9e9e9
+525:2 "  "  on #e9e9e9
+525:4 "            info!(\"driver is connected\");"  #434343 on #e9e9e9
+525:45 "                             "  on #e9e9e9
 526:2 "  "  on #e9e9e9
-526:4 "        match self.driver.set_microsteps(MicrostepResolution::M32) {"  #434343 on #e9e9e9
-526:72 "  "  on #e9e9e9
-527:2 "  "  on #e9e9e9
-527:4 "            Ok(_) => info!(\"microstep set to 32\"),"  #434343 on #e9e9e9
-527:54 "                    "  on #e9e9e9
+526:4 "        }"  #434343 on #e9e9e9
+526:13 "                                                             "  on #e9e9e9
+527:2 "                                                                        "  on #e9e9e9
 528:2 "  "  on #e9e9e9
-528:4 "            Err(_) => {"  #434343 on #e9e9e9
-528:27 "                                               "  on #e9e9e9
+528:4 "        match self.driver.set_microsteps(MicrostepResolution::M32) {"  #434343 on #e9e9e9
+528:72 "  "  on #e9e9e9
 529:2 "  "  on #e9e9e9
-529:4 "                info!(\"set microstep failed\");"  #434343 on #e9e9e9
-529:50 "                        "  on #e9e9e9
+529:4 "            Ok(_) => info!(\"microstep set to 32\"),"  #434343 on #e9e9e9
+529:54 "                    "  on #e9e9e9
 530:2 "  "  on #e9e9e9
-530:4 "                if self"  #434343 on #e9e9e9
+530:4 "            Err(_) => {"  #434343 on #e9e9e9
 530:27 "                                               "  on #e9e9e9
 531:2 "  "  on #e9e9e9
-531:4 "                    .driver"  #434343 on #e9e9e9
-531:31 "                                           "  on #e9e9e9
+531:4 "                info!(\"set microstep failed\");"  #434343 on #e9e9e9
+531:50 "                        "  on #e9e9e9
 532:2 "  "  on #e9e9e9
-532:4 "                    .set_microsteps(MicrostepResolution::M32)"  #434343 on #e9e9e9
-532:65 "         "  on #e9e9e9
+532:4 "                if self"  #434343 on #e9e9e9
+532:27 "                                               "  on #e9e9e9
 533:2 "  "  on #e9e9e9
-533:4 "                    .is_err()"  #434343 on #e9e9e9
-533:33 "                                         "  on #e9e9e9
+533:4 "                    .driver"  #434343 on #e9e9e9
+533:31 "                                           "  on #e9e9e9
 534:2 "  "  on #e9e9e9
-534:4 "                {"  #434343 on #e9e9e9
-534:21 "                                                     "  on #e9e9e9
+534:4 "                    .set_microsteps(MicrostepResolution::M32)"  #434343 on #e9e9e9
+534:65 "         "  on #e9e9e9
 535:2 "  "  on #e9e9e9
-535:4 "                    panic!(\"set microstep error\");"  #434343 on #e9e9e9
-535:54 "                    "  on #e9e9e9
+535:4 "                    .is_err()"  #434343 on #e9e9e9
+535:33 "                                         "  on #e9e9e9
 536:2 "  "  on #e9e9e9
-536:4 "                }"  #434343 on #e9e9e9
+536:4 "                {"  #434343 on #e9e9e9
 536:21 "                                                     "  on #e9e9e9
 537:2 "  "  on #e9e9e9
-537:4 "            }"  #434343 on #e9e9e9
-537:17 "                                                         "  on #e9e9e9
+537:4 "                    panic!(\"set microstep error\");"  #434343 on #e9e9e9
+537:54 "                    "  on #e9e9e9
 538:2 "  "  on #e9e9e9
-538:4 "        };"  #434343 on #e9e9e9
-538:14 "                                                            "  on #e9e9e9
-539:2 "                                                                        "  on #e9e9e9
+538:4 "                }"  #434343 on #e9e9e9
+538:21 "                                                     "  on #e9e9e9
+539:2 "  "  on #e9e9e9
+539:4 "            }"  #434343 on #e9e9e9
+539:17 "                                                         "  on #e9e9e9
 540:2 "  "  on #e9e9e9
-540:4 "        let raw = self.encoder.read_raw_angle().unwrap();"  #434343 on #e9e9e9
-540:61 "             "  on #e9e9e9
-541:2 "  "  on #e9e9e9
-541:4 "        info!(\"raw angle: {:?}\", raw);"  #434343 on #e9e9e9
-541:42 "                                "  on #e9e9e9
-542:2 "                                                                        "  on #e9e9e9
+540:4 "        };"  #434343 on #e9e9e9
+540:14 "                                                            "  on #e9e9e9
+541:2 "                                                                        "  on #e9e9e9
+542:2 "  "  on #e9e9e9
+542:4 "        let raw = self.encoder.read_raw_angle().unwrap();"  #434343 on #e9e9e9
+542:61 "             "  on #e9e9e9
 543:2 "  "  on #e9e9e9
-543:4 "        let filtered = self.encoder.read_angle().unwrap();"  #434343 on #e9e9e9
-543:62 "            "  on #e9e9e9
-544:2 "  "  on #e9e9e9
-544:4 "        info!(\"filtered angle: {:?}\", filtered);"  #434343 on #e9e9e9
-544:52 "                      "  on #e9e9e9
-545:2 "                                                                        "  on #e9e9e9
+543:4 "        info!(\"raw angle: {:?}\", raw);"  #434343 on #e9e9e9
+543:42 "                                "  on #e9e9e9
+544:2 "                                                                        "  on #e9e9e9
+545:2 "  "  on #e9e9e9
+545:4 "        let filtered = self.encoder.read_angle().unwrap();"  #434343 on #e9e9e9
+545:62 "            "  on #e9e9e9
 546:2 "  "  on #e9e9e9
-546:4 "        let status = self.encoder.get_magnet_status().unwrap();"  #434343 on #e9e9e9
-546:67 "       "  on #e9e9e9
+546:4 "        info!(\"filtered angle: {:?}\", filtered);"  #434343 on #e9e9e9
+546:52 "                      "  on #e9e9e9
 547:2 "                                                                        "  on #e9e9e9
 548:2 "  "  on #e9e9e9
-548:4 "        if status.detected {"  #434343 on #e9e9e9
-548:32 "                                          "  on #e9e9e9
-549:2 "  "  on #e9e9e9
-549:4 "            info!(\"status detected\")"  #434343 on #e9e9e9
-549:40 "                                  "  on #e9e9e9
+548:4 "        let status = self.encoder.get_magnet_status().unwrap();"  #434343 on #e9e9e9
+548:67 "       "  on #e9e9e9
+549:2 "                                                                        "  on #e9e9e9
 550:2 "  "  on #e9e9e9
-550:4 "        } else if status.too_weak {"  #434343 on #e9e9e9
-550:39 "                                   "  on #e9e9e9
+550:4 "        if status.detected {"  #434343 on #e9e9e9
+550:32 "                                          "  on #e9e9e9
 551:2 "  "  on #e9e9e9
-551:4 "            info!(\"status too weak\")"  #434343 on #e9e9e9
+551:4 "            info!(\"status detected\")"  #434343 on #e9e9e9
 551:40 "                                  "  on #e9e9e9
 552:2 "  "  on #e9e9e9
-552:4 "        } else if status.too_strong {"  #434343 on #e9e9e9
-552:41 "                                 "  on #e9e9e9
+552:4 "        } else if status.too_weak {"  #434343 on #e9e9e9
+552:39 "                                   "  on #e9e9e9
 553:2 "  "  on #e9e9e9
-553:4 "            info!(\"status too strong\")"  #434343 on #e9e9e9
-553:42 "                                "  on #e9e9e9
+553:4 "            info!(\"status too weak\")"  #434343 on #e9e9e9
+553:40 "                                  "  on #e9e9e9
 554:2 "  "  on #e9e9e9
-554:4 "        }"  #434343 on #e9e9e9
-554:13 "                                                             "  on #e9e9e9
+554:4 "        } else if status.too_strong {"  #434343 on #e9e9e9
+554:41 "                                 "  on #e9e9e9
 555:2 "  "  on #e9e9e9
-555:4 "        self"  #434343 on #e9e9e9
-555:16 "                                                          "  on #e9e9e9
+555:4 "            info!(\"status too strong\")"  #434343 on #e9e9e9
+555:42 "                                "  on #e9e9e9
 556:2 "  "  on #e9e9e9
-556:4 "    }"  #434343 on #e9e9e9
-556:9 "                                                                 "  on #e9e9e9
+556:4 "        }"  #434343 on #e9e9e9
+556:13 "                                                             "  on #e9e9e9
 557:2 "  "  on #e9e9e9
-557:4 "}"  #434343 on #e9e9e9
-557:5 "                                                                     "  on #e9e9e9
-558:2 "                                                                        "  on #e9e9e9
-559:2 "                                                                        "  on #e9e9e9
+557:4 "        self"  #434343 on #e9e9e9
+557:16 "                                                          "  on #e9e9e9
+558:2 "  "  on #e9e9e9
+558:4 "    }"  #434343 on #e9e9e9
+558:9 "                                                                 "  on #e9e9e9
+559:2 "  "  on #e9e9e9
+559:4 "}"  #434343 on #e9e9e9
+559:5 "                                                                     "  on #e9e9e9
 560:2 "                                                                        "  on #e9e9e9
-564:2 "[7]curoli"  #0088cc bold underline
-564:11 " "  #222222
-564:12 "December 3, 2026, 5:17pm"  #666666
-565:2 "2"  #666666
-566:2 "Hello, I don't know what the problem is, but just a comment on"  #222222
-567:2 "terminology: panicking and undefined are two different things."  #222222
-571:2 "[8]Joraspberry"  #0088cc bold underline
-571:16 " "  #222222
-571:17 "December 4, 2026, 8:52pm"  #666666
-572:2 "3"  #666666
-573:2 "Thanks for the quick reply, to clarify for any future readers the code"  #222222
-574:2 "shows undefined behaviour and then panicks. i.e the uart goes crazy and"  #222222
-575:2 "i get no replies nor do i know what exactly is hapenning and after that"  #222222
-576:2 "happens for a while it decides to panic"  #222222
-581:2 "[9]miro"  #0088cc bold underline
-581:9 " "  #222222
-581:10 "December 5, 2026, 12:47am"  #666666
-582:2 "4"  #666666
-583:2 "I'd advise trying to run a much simpler program with the same unsafe"  #222222
-584:2 "block that just sends \"hello world\" repeatedly over UART to narrow"  #222222
-585:2 "things down."  #222222
-589:2 "[10]miro"  #0088cc bold underline
-589:10 " "  #222222
-589:11 "December 5, 2026, 12:53am"  #666666
-590:2 "5"  #666666
-591:2 "                                                                        "  on #e9e9e9
-592:2 "  "  on #e9e9e9
-592:4 "Joraspberry:"  #646464 on #e9e9e9
-592:16 "                                                          "  on #e9e9e9
-593:2 "                                                                        "  on #e9e9e9
-594:2 "  "  on #e9e9e9
-594:4 "i.e the uart goes crazy"  #222222 on #e9e9e9
-594:27 "                                               "  on #e9e9e9
+561:2 "                                                                        "  on #e9e9e9
+566:2 "[7]curoli"  #0088cc bold underline
+566:11 " "  #222222
+566:12 "December 3, 2026, 5:17pm"  #666666
+567:2 "2"  #666666
+568:2 "Hello, I don't know what the problem is, but just a comment on"  #222222
+569:2 "terminology: panicking and undefined are two different things."  #222222
+574:2 "[8]Joraspberry"  #0088cc bold underline
+574:16 " "  #222222
+574:17 "December 4, 2026, 8:52pm"  #666666
+575:2 "3"  #666666
+576:2 "Thanks for the quick reply, to clarify for any future readers the code"  #222222
+577:2 "shows undefined behaviour and then panicks. i.e the uart goes crazy and"  #222222
+578:2 "i get no replies nor do i know what exactly is hapenning and after that"  #222222
+579:2 "happens for a while it decides to panic"  #222222
+584:2 "[9]miro"  #0088cc bold underline
+584:9 " "  #222222
+584:10 "December 5, 2026, 12:47am"  #666666
+585:2 "4"  #666666
+586:2 "I'd advise trying to run a much simpler program with the same unsafe"  #222222
+587:2 "block that just sends \"hello world\" repeatedly over UART to narrow"  #222222
+588:2 "things down."  #222222
+593:2 "[10]miro"  #0088cc bold underline
+593:10 " "  #222222
+593:11 "December 5, 2026, 12:53am"  #666666
+594:2 "5"  #666666
 595:2 "                                                                        "  on #e9e9e9
-596:2 "I don't know if UART going crazy is panicking,"  #222222
-597:2 "i'd expect it to just halt/spinlock without going crazy upon panicking"  #222222
-598:2 "and maybe print useful information if you're lucky (but"  #222222
-599:2 "microcontrollers usually don't do that to my knowledge)."  #222222
-601:2 "panicking refers specifically to rust's "  #222222
-601:42 "panic!()"  #222222 on #e9e9e9
-601:50 " macro and its compiler"  #222222
-602:2 "mechanism, other methods of stopping execution are usually not"  #222222
-603:2 "considered to be panics."  #222222
-608:2 "[11]RensTillmann"  #0088cc bold underline
-608:18 " "  #222222
-608:19 "December 5, 2026, 3:00am"  #666666
-609:2 "6"  #666666 on #e9e9e9
-609:3 "                                                                       "  on #e9e9e9
-610:2 "                                                                        "  on #e9e9e9
-611:2 "  "  on #e9e9e9
-611:4 "Joraspberry:"  #646464 on #e9e9e9
-611:16 "                                                          "  on #e9e9e9
-612:2 "  "  on #e9e9e9
-612:4 "in the below code if i change the"  #222222 on #e9e9e9
-612:37 "                                     "  on #e9e9e9
-613:2 "  "  on #e9e9e9
-613:4 "[profile.release.package.tmc2209-uart]"  #222222 on #e9e9e9
-613:42 "                                "  on #e9e9e9
-614:2 "  "  on #e9e9e9
-614:4 "opt-level= 1 to an opt-level of 2 or 3 the resulting binary after"  #222222 on #e9e9e9
-614:69 "     "  on #e9e9e9
-615:2 "  "  on #e9e9e9
-615:4 "being flashed using probe-rs runs and then fails to communicate over"  #222222 on #e9e9e9
-615:72 "  "  on #e9e9e9
+596:2 "  "  on #e9e9e9
+596:4 "Joraspberry:"  #646464 on #e9e9e9
+596:16 "                                                          "  on #e9e9e9
+597:2 "                                                                        "  on #e9e9e9
+598:2 "  "  on #e9e9e9
+598:4 "i.e the uart goes crazy"  #222222 on #e9e9e9
+598:27 "                                               "  on #e9e9e9
+599:2 "                                                                        "  on #e9e9e9
+601:2 "I don't know if UART going crazy is panicking,"  #222222
+602:2 "i'd expect it to just halt/spinlock without going crazy upon panicking"  #222222
+603:2 "and maybe print useful information if you're lucky (but"  #222222
+604:2 "microcontrollers usually don't do that to my knowledge)."  #222222
+606:2 "panicking refers specifically to rust's "  #222222
+606:42 "panic!()"  #222222 on #e9e9e9
+606:50 " macro and its compiler"  #222222
+607:2 "mechanism, other methods of stopping execution are usually not"  #222222
+608:2 "considered to be panics."  #222222
+613:2 "[11]RensTillmann"  #0088cc bold underline
+613:18 " "  #222222
+613:19 "December 5, 2026, 3:00am"  #666666
+614:2 "6"  #666666
+615:2 "                                                                        "  on #e9e9e9
 616:2 "  "  on #e9e9e9
-616:4 "uart i.e for some reason the uart functions just don't get called or"  #222222 on #e9e9e9
-616:72 "  "  on #e9e9e9
-617:2 "  "  on #e9e9e9
-617:4 "i don't know something weird happens and nothing works but if i"  #222222 on #e9e9e9
-617:67 "       "  on #e9e9e9
+616:4 "Joraspberry:"  #646464 on #e9e9e9
+616:16 "                                                          "  on #e9e9e9
+617:2 "                                                                        "  on #e9e9e9
 618:2 "  "  on #e9e9e9
-618:4 "change the opt-level specifically for that crate to 1 it works."  #222222 on #e9e9e9
-618:67 "       "  on #e9e9e9
-619:2 "                                                                        "  on #e9e9e9
-620:2 "                                                                        "  on #e9e9e9
-621:2 "After the TMC2209 finishes replying to a read, it takes about 50"  #222222
-622:2 "microseconds to let go of the wire. The problem is that "  #222222
-622:58 "tmc2209-uart"  #222222 on #e9e9e9
-622:70 "'s"  #222222
-623:2 "set_microsteps()"  #222222 on #e9e9e9
-623:18 " reads a register and immediately writes back with no"  #222222
-624:2 "pause."  #222222
-626:2 "With "  #222222
-626:7 "opt-level = 0/1"  #222222 on #e9e9e9
-626:22 ", the code runs slower and accidentally gives the"  #222222
-627:2 "TMC2209 enough time to let go of the wire. So this is a timing bug."  #222222
-628:2 "With "  #222222
-628:7 "opt-level = 2/3"  #222222 on #e9e9e9
-628:22 ", the Pico is fast enough that it starts"  #222222
-629:2 "transmitting while the TMC2209 is still holding the wire, which garbles"  #222222
-630:2 "the signal and causes a UART error/panic."  #222222
-631:2 "To fix it, replace "  #222222
-631:21 "set_microsteps()"  #222222 on #e9e9e9
-631:37 " with "  #222222
-631:43 "read_register"  #222222 on #e9e9e9
-631:56 ", a short pause"  #222222
-632:2 "like "  #222222
-632:7 "delay_us(100)"  #222222 on #e9e9e9
-632:20 ", and then "  #222222
-632:31 "write_register"  #222222 on #e9e9e9
-632:45 ". (Or wrap UartPeripheral in"  #222222
-633:2 "a small newtype implementing embedded_io::Read + embedded_io::Write"  #222222
-634:2 "that waits ~100 µs and drains any stale RX bytes before writing, which"  #222222
-635:2 "fixes all tmc2209-uart helper methods at once.)"  #222222
-637:2 "A few other bugs in your code worth fixing:"  #222222
-639:2 "1. "  #222222
-639:5 "gpio9"  #222222 on #e9e9e9
-639:10 " RX pin is "  #222222
-639:21 "PullDown"  #222222 on #e9e9e9
-639:29 " ("  #222222
-639:31 "main.rs"  #222222 on #e9e9e9
-639:38 "): UART treats a LOW signal as a"  #222222
-640:5 "start bit (or break). Because "  #222222
-640:35 "gpio9"  #222222 on #e9e9e9
-640:40 " defaults to "  #222222
-640:53 "PullDown"  #222222 on #e9e9e9
-640:61 ", anytime the"  #222222
-641:5 "line isn't actively driven HIGH (like during startup or bus handoff),"  #222222
-642:5 "the pin pulls toward LOW and can trigger false start bits or"  #222222
-643:5 "Framing"  #222222 on #e9e9e9
-643:12 "/"  #222222
-643:13 "Break"  #222222 on #e9e9e9
-643:18 " errors, which directly makes the UART issues worse. Set"  #222222
-644:5 "it to "  #222222
-644:11 "PullUp"  #222222 on #e9e9e9
-644:17 " like "  #222222
-644:23 "gpio_pull_up"  #222222 on #e9e9e9
-644:35 " in your C code."  #222222
-646:2 "2. Missing "  #222222
-646:13 "gconf.set_mstep_reg_select(true)"  #222222 on #e9e9e9
-646:45 " ("  #222222
-646:47 "pid.rs"  #222222 on #e9e9e9
-646:53 "): On the TMC2209,"  #222222
-647:5 "the "  #222222
-647:9 "MRES"  #222222 on #e9e9e9
-647:13 " microstep setting in "  #222222
-647:35 "CHOPCONF"  #222222 on #e9e9e9
-647:43 " is ignored unless"  #222222
-648:5 "GCONF.mstep_reg_select"  #222222 on #e9e9e9
-648:27 " is 1. Without it, "  #222222
-648:46 "set_microsteps(M32)"  #222222 on #e9e9e9
-648:65 " succeeds"  #222222
-649:5 "over UART and prints"  #222222
-650:5 "\"microstep set to 32\""  #222222 on #e9e9e9
-650:26 ", but silently does nothing. The motor will just"  #222222
-651:5 "use whatever the physical "  #222222
-651:31 "MS1"  #222222 on #e9e9e9
-651:34 "/"  #222222
-651:35 "MS2"  #222222 on #e9e9e9
-651:38 " pins are set to (default 8"  #222222
-652:5 "microsteps)."  #222222
-654:2 "3. "  #222222
-654:5 "prev_time_stamp"  #222222 on #e9e9e9
-654:20 " is never updated in "  #222222
-654:41 "position()"  #222222 on #e9e9e9
-654:51 " ("  #222222
-654:53 "pid.rs"  #222222 on #e9e9e9
-654:59 "):"  #222222
-655:5 "A PID controller needs "  #222222
-655:28 "dt"  #222222 on #e9e9e9
-655:30 " (time since the last iteration, around"  #222222
-656:5 "0.01s). Since "  #222222
-656:19 "prev_time_stamp"  #222222 on #e9e9e9
-656:34 " stays stuck at startup time, "  #222222
-656:64 "time_diff"  #222222 on #e9e9e9
-657:5 "keeps growing ("  #222222
-657:20 "1s"  #222222 on #e9e9e9
-657:22 ", "  #222222
-657:24 "10s"  #222222 on #e9e9e9
-657:27 ", "  #222222
-657:29 "100s"  #222222 on #e9e9e9
-657:33 "...):"  #222222
-659:3 "* The "  #222222
-659:9 "I"  #222222 on #e9e9e9
-659:10 " term ("  #222222
-659:17 "error * time_diff"  #222222 on #e9e9e9
-659:34 ") blows up, causing heavy"  #222222
-660:5 "overshoot/oscillation."  #222222
-661:3 "* The "  #222222
-661:9 "D"  #222222 on #e9e9e9
-661:10 " term ("  #222222
-661:17 "delta_error / time_diff"  #222222 on #e9e9e9
-661:40 ") shrinks toward zero, disabling"  #222222
-662:5 "damping."  #222222
-664:2 "4. PIO clock divider saturates at low speeds ("  #222222
-664:48 "pid.rs"  #222222 on #e9e9e9
-664:54 "): In "  #222222
-664:60 "rp235x-hal"  #222222 on #e9e9e9
-664:70 ","  #222222
-665:5 "set_clock_divisor(f32)"  #222222 on #e9e9e9
-665:27 " casts "  #222222
-665:34 "divisor as u16"  #222222 on #e9e9e9
-665:48 ", which caps out at "  #222222
-665:68 "65535"  #222222 on #e9e9e9
-665:73 "."  #222222
-666:5 "Since "  #222222
-666:11 "150_000_000 / (vel * 32) > 65535"  #222222 on #e9e9e9
-666:43 " for any "  #222222
-666:52 "vel < 71.5"  #222222 on #e9e9e9
-666:62 ", the motor"  #222222
-667:5 "can't slow down smoothly near the target. Every velocity from "  #222222
-667:67 "1"  #222222 on #e9e9e9
-667:68 " to "  #222222
-667:72 "71"  #222222 on #e9e9e9
-668:5 "runs at the exact same speed until it suddenly stops at "  #222222
-668:61 "0"  #222222 on #e9e9e9
-668:62 ", making the"  #222222
-669:5 "PID loop oscillate around the setpoint."  #222222
-674:2 "[12]miro"  #0088cc bold underline
-674:10 " "  #222222
-674:11 "December 5, 2026, 5:03pm"  #666666
-675:2 "7"  #666666 on #e9e9e9
-675:3 "                                                                       "  on #e9e9e9
-676:2 "                                                                        "  on #e9e9e9
-677:2 "  "  on #e9e9e9
-677:4 "RensTillmann:"  #646464 on #e9e9e9
-677:17 "                                                         "  on #e9e9e9
-678:2 "  "  on #e9e9e9
-678:4 "With opt-level = 0/1, the code runs slower and accidentally gives"  #222222 on #e9e9e9
-678:69 "     "  on #e9e9e9
-679:2 "  "  on #e9e9e9
-679:4 "the TMC2209 enough time to let go of the wire. So this is a timing"  #222222 on #e9e9e9
-679:70 "    "  on #e9e9e9
-680:2 "  "  on #e9e9e9
-680:4 "bug."  #222222 on #e9e9e9
-680:8 "                                                                  "  on #e9e9e9
-681:2 "                                                                        "  on #e9e9e9
+618:4 "in the below code if i change the"  #222222 on #e9e9e9
+618:37 "                                     "  on #e9e9e9
+619:2 "  "  on #e9e9e9
+619:4 "[profile.release.package.tmc2209-uart]"  #222222 on #e9e9e9
+619:42 "                                "  on #e9e9e9
+620:2 "  "  on #e9e9e9
+620:4 "opt-level= 1 to an opt-level of 2 or 3 the resulting binary after"  #222222 on #e9e9e9
+620:69 "     "  on #e9e9e9
+621:2 "  "  on #e9e9e9
+621:4 "being flashed using probe-rs runs and then fails to communicate over"  #222222 on #e9e9e9
+621:72 "  "  on #e9e9e9
+622:2 "  "  on #e9e9e9
+622:4 "uart i.e for some reason the uart functions just don't get called or"  #222222 on #e9e9e9
+622:72 "  "  on #e9e9e9
+623:2 "  "  on #e9e9e9
+623:4 "i don't know something weird happens and nothing works but if i"  #222222 on #e9e9e9
+623:67 "       "  on #e9e9e9
+624:2 "  "  on #e9e9e9
+624:4 "change the opt-level specifically for that crate to 1 it works."  #222222 on #e9e9e9
+624:67 "       "  on #e9e9e9
+625:2 "                                                                        "  on #e9e9e9
+627:2 "After the TMC2209 finishes replying to a read, it takes about 50"  #222222
+628:2 "microseconds to let go of the wire. The problem is that "  #222222
+628:58 "tmc2209-uart"  #222222 on #e9e9e9
+628:70 "'s"  #222222
+629:2 "set_microsteps()"  #222222 on #e9e9e9
+629:18 " reads a register and immediately writes back with no"  #222222
+630:2 "pause."  #222222
+632:2 "With "  #222222
+632:7 "opt-level = 0/1"  #222222 on #e9e9e9
+632:22 ", the code runs slower and accidentally gives the"  #222222
+633:2 "TMC2209 enough time to let go of the wire. So this is a timing bug."  #222222
+634:2 "With "  #222222
+634:7 "opt-level = 2/3"  #222222 on #e9e9e9
+634:22 ", the Pico is fast enough that it starts"  #222222
+635:2 "transmitting while the TMC2209 is still holding the wire, which garbles"  #222222
+636:2 "the signal and causes a UART error/panic."  #222222
+637:2 "To fix it, replace "  #222222
+637:21 "set_microsteps()"  #222222 on #e9e9e9
+637:37 " with "  #222222
+637:43 "read_register"  #222222 on #e9e9e9
+637:56 ", a short pause"  #222222
+638:2 "like "  #222222
+638:7 "delay_us(100)"  #222222 on #e9e9e9
+638:20 ", and then "  #222222
+638:31 "write_register"  #222222 on #e9e9e9
+638:45 ". (Or wrap UartPeripheral in"  #222222
+639:2 "a small newtype implementing embedded_io::Read + embedded_io::Write"  #222222
+640:2 "that waits ~100 µs and drains any stale RX bytes before writing, which"  #222222
+641:2 "fixes all tmc2209-uart helper methods at once.)"  #222222
+643:2 "A few other bugs in your code worth fixing:"  #222222
+645:2 "1. "  #222222
+645:5 "gpio9"  #222222 on #e9e9e9
+645:10 " RX pin is "  #222222
+645:21 "PullDown"  #222222 on #e9e9e9
+645:29 " ("  #222222
+645:31 "main.rs"  #222222 on #e9e9e9
+645:38 "): UART treats a LOW signal as a"  #222222
+646:5 "start bit (or break). Because "  #222222
+646:35 "gpio9"  #222222 on #e9e9e9
+646:40 " defaults to "  #222222
+646:53 "PullDown"  #222222 on #e9e9e9
+646:61 ", anytime the"  #222222
+647:5 "line isn't actively driven HIGH (like during startup or bus handoff),"  #222222
+648:5 "the pin pulls toward LOW and can trigger false start bits or"  #222222
+649:5 "Framing"  #222222 on #e9e9e9
+649:12 "/"  #222222
+649:13 "Break"  #222222 on #e9e9e9
+649:18 " errors, which directly makes the UART issues worse. Set"  #222222
+650:5 "it to "  #222222
+650:11 "PullUp"  #222222 on #e9e9e9
+650:17 " like "  #222222
+650:23 "gpio_pull_up"  #222222 on #e9e9e9
+650:35 " in your C code."  #222222
+652:2 "2. Missing "  #222222
+652:13 "gconf.set_mstep_reg_select(true)"  #222222 on #e9e9e9
+652:45 " ("  #222222
+652:47 "pid.rs"  #222222 on #e9e9e9
+652:53 "): On the TMC2209,"  #222222
+653:5 "the "  #222222
+653:9 "MRES"  #222222 on #e9e9e9
+653:13 " microstep setting in "  #222222
+653:35 "CHOPCONF"  #222222 on #e9e9e9
+653:43 " is ignored unless"  #222222
+654:5 "GCONF.mstep_reg_select"  #222222 on #e9e9e9
+654:27 " is 1. Without it, "  #222222
+654:46 "set_microsteps(M32)"  #222222 on #e9e9e9
+654:65 " succeeds"  #222222
+655:5 "over UART and prints"  #222222
+656:5 "\"microstep set to 32\""  #222222 on #e9e9e9
+656:26 ", but silently does nothing. The motor will just"  #222222
+657:5 "use whatever the physical "  #222222
+657:31 "MS1"  #222222 on #e9e9e9
+657:34 "/"  #222222
+657:35 "MS2"  #222222 on #e9e9e9
+657:38 " pins are set to (default 8"  #222222
+658:5 "microsteps)."  #222222
+660:2 "3. "  #222222
+660:5 "prev_time_stamp"  #222222 on #e9e9e9
+660:20 " is never updated in "  #222222
+660:41 "position()"  #222222 on #e9e9e9
+660:51 " ("  #222222
+660:53 "pid.rs"  #222222 on #e9e9e9
+660:59 "):"  #222222
+661:5 "A PID controller needs "  #222222
+661:28 "dt"  #222222 on #e9e9e9
+661:30 " (time since the last iteration, around"  #222222
+662:5 "0.01s). Since "  #222222
+662:19 "prev_time_stamp"  #222222 on #e9e9e9
+662:34 " stays stuck at startup time, "  #222222
+662:64 "time_diff"  #222222 on #e9e9e9
+663:5 "keeps growing ("  #222222
+663:20 "1s"  #222222 on #e9e9e9
+663:22 ", "  #222222
+663:24 "10s"  #222222 on #e9e9e9
+663:27 ", "  #222222
+663:29 "100s"  #222222 on #e9e9e9
+663:33 "...):"  #222222
+665:3 "* The "  #222222
+665:9 "I"  #222222 on #e9e9e9
+665:10 " term ("  #222222
+665:17 "error * time_diff"  #222222 on #e9e9e9
+665:34 ") blows up, causing heavy"  #222222
+666:5 "overshoot/oscillation."  #222222
+667:3 "* The "  #222222
+667:9 "D"  #222222 on #e9e9e9
+667:10 " term ("  #222222
+667:17 "delta_error / time_diff"  #222222 on #e9e9e9
+667:40 ") shrinks toward zero, disabling"  #222222
+668:5 "damping."  #222222
+670:2 "4. PIO clock divider saturates at low speeds ("  #222222
+670:48 "pid.rs"  #222222 on #e9e9e9
+670:54 "): In "  #222222
+670:60 "rp235x-hal"  #222222 on #e9e9e9
+670:70 ","  #222222
+671:5 "set_clock_divisor(f32)"  #222222 on #e9e9e9
+671:27 " casts "  #222222
+671:34 "divisor as u16"  #222222 on #e9e9e9
+671:48 ", which caps out at "  #222222
+671:68 "65535"  #222222 on #e9e9e9
+671:73 "."  #222222
+672:5 "Since "  #222222
+672:11 "150_000_000 / (vel * 32) > 65535"  #222222 on #e9e9e9
+672:43 " for any "  #222222
+672:52 "vel < 71.5"  #222222 on #e9e9e9
+672:62 ", the motor"  #222222
+673:5 "can't slow down smoothly near the target. Every velocity from "  #222222
+673:67 "1"  #222222 on #e9e9e9
+673:68 " to "  #222222
+673:72 "71"  #222222 on #e9e9e9
+674:5 "runs at the exact same speed until it suddenly stops at "  #222222
+674:61 "0"  #222222 on #e9e9e9
+674:62 ", making the"  #222222
+675:5 "PID loop oscillate around the setpoint."  #222222
+680:2 "[12]miro"  #0088cc bold underline
+680:10 " "  #222222
+680:11 "December 5, 2026, 5:03pm"  #666666
+681:2 "7"  #666666
 682:2 "                                                                        "  on #e9e9e9
-683:2 "Oh, timing bugs are certainly great at mimicking UB :ferris_melt:"  #222222
-688:2 "[13]Joraspberry"  #0088cc bold underline
-688:17 " "  #222222
-688:18 "December 5, 2026, 10:16pm"  #666666
-689:2 "8"  #666666
-690:2 "Thanks so much for the detailed feedback :):ferris_happy:"  #222222
-694:2 "[14]Joraspberry"  #0088cc bold underline
-694:17 " "  #222222
-694:18 "December 5, 2026, 10:17pm"  #666666
-695:2 "9"  #666666
-696:2 "I shall make the advised changes, test and then post the results"  #222222
-701:2 "[15]Joraspberry"  #0088cc bold underline
-701:17 " "  #222222
-701:18 "December 6, 2026, 3:45pm"  #666666
-702:2 "10"  #666666
-703:2 "[16]@RensTillmann"  #0088cc on #e9e9e9 underline
-703:19 " what about the tx state, is it fine as is."  #222222
-705:2 "thanks"  #222222
-709:2 "[17]Joraspberry"  #0088cc bold underline
+683:2 "  "  on #e9e9e9
+683:4 "RensTillmann:"  #646464 on #e9e9e9
+683:17 "                                                         "  on #e9e9e9
+684:2 "                                                                        "  on #e9e9e9
+685:2 "  "  on #e9e9e9
+685:4 "With opt-level = 0/1, the code runs slower and accidentally gives"  #222222 on #e9e9e9
+685:69 "     "  on #e9e9e9
+686:2 "  "  on #e9e9e9
+686:4 "the TMC2209 enough time to let go of the wire. So this is a timing"  #222222 on #e9e9e9
+686:70 "    "  on #e9e9e9
+687:2 "  "  on #e9e9e9
+687:4 "bug."  #222222 on #e9e9e9
+687:8 "                                                                  "  on #e9e9e9
+688:2 "                                                                        "  on #e9e9e9
+690:2 "Oh, timing bugs are certainly great at mimicking UB :ferris_melt:"  #222222
+695:2 "[13]Joraspberry"  #0088cc bold underline
+695:17 " "  #222222
+695:18 "December 5, 2026, 10:16pm"  #666666
+696:2 "8"  #666666
+697:2 "Thanks so much for the detailed feedback :):ferris_happy:"  #222222
+702:2 "[14]Joraspberry"  #0088cc bold underline
+702:17 " "  #222222
+702:18 "December 5, 2026, 10:17pm"  #666666
+703:2 "9"  #666666
+704:2 "I shall make the advised changes, test and then post the results"  #222222
+709:2 "[15]Joraspberry"  #0088cc bold underline
 709:17 " "  #222222
-709:18 "December 6, 2026, 3:46pm"  #666666
-710:2 "11"  #666666
-711:2 "is there a way to debug this or know that its a timing bug, with rust"  #222222
-712:2 "or embedded (i assume there isn/t really a way to know this but im not"  #222222
-713:2 "sure)."  #222222
-715:2 "thanks"  #222222
-720:2 "[18]Joraspberry"  #0088cc bold underline
-720:17 " "  #222222
-720:18 "December 6, 2026, 3:56pm"  #666666
-721:2 "12"  #666666
-722:2 "[19]@RensTillmann"  #0088cc on #e9e9e9 underline
-722:19 " I am new to motion control and have reached here over"  #222222
-723:2 "the past 1.5 years experimenting with both the raspberry pi c/c++ sdk"  #222222
-724:2 "and recently since the past 8 months in rust using the rp235x_hal, so i"  #222222
-725:2 "would be grateful to get your thoughts on using pio to send out the"  #222222
-726:2 "step pulses, like you mentioned it does have its limits and can't"  #222222
-727:2 "really reach every single frequency of step pulse, i was thinking of"  #222222
-728:2 "using DMA to create a 1010 bit pattern of the required frequency with"  #222222
-729:2 "maybe even smoother frequency changes and using the dma to send the"  #222222
-730:2 "buffer to pio which the pio can then use to send the pulses. would you"  #222222
-731:2 "know of any better/more efficient methods or am i just trying to use"  #222222
-732:2 "the wrong microcontroller for the wrong purpose. (I am doing this"  #222222
-733:2 "project for fun tho to see if it is even possible to get a decent"  #222222
-734:2 "motion control using the pico2 and tmc2209 along with a5600)."  #222222
-736:2 "Kindly Advise"  #222222
-740:2 "[20]farnz"  #0088cc bold underline
-740:11 " "  #222222
-740:12 "December 7, 2026, 10:03am"  #666666
-741:2 "13"  #666666
-742:2 "The normal way to debug this, and confirm a timing bug, is to probe the"  #222222
-743:2 "connecting lines between the TMC2209 and the Pico with a logic analyzer"  #222222
-744:2 "or a mixed-signal oscilloscope. You can then see that the Pico is"  #222222
-745:2 "sending exactly the waveform you expect (which implies that you're not"  #222222
-746:2 "seeing undefined behaviour - that's a term of art for \"my code as"  #222222
-747:2 "written does not comply with the language specification\"), and that the"  #222222
-748:2 "hardware isn't behaving as you expected."  #222222
-750:2 "You then spend time with datasheets for the TMC2209 (section 4 of the"  #222222
-751:2 "TMC2209 datasheet Rev 1.09 / 2023-FEB-16 is relevant), trying to work"  #222222
-752:2 "out why the waveforms you're sending aren't working as you expect. In"  #222222
-753:2 "this case, \"The transmitter becomes switched inactive four bit times"  #222222
-754:2 "after the last bit is sent.\" is your clue from the datasheet - and"  #222222
-755:2 "you'll almost certainly find that when optimized, the code doesn't wait"  #222222
-756:2 "at least 4 bit times after receiving the last bit from the TMC2209"  #222222
-757:2 "before sending the next command, but at opt-level 1, it does"  #222222
-758:2 "(coincidentally, rather than by design)."  #222222
-760:2 "Once you've worked out the bug, next steps tend to be to think bad"  #222222
-761:2 "thoughts about the person who didn't make the chip documentation"  #222222
-762:2 "completely clear on this point, and then put in delays as suggested by"  #222222
-763:2 "[21]@RensTillmann"  #0088cc on #e9e9e9 underline
-763:19 " to fix it. I'd go for the wrapper suggestion,"  #222222
-764:2 "personally, as this delay is required for all read to write"  #222222
-765:2 "turnarounds."  #222222
-768:2 "Related topics"  #222222 bold
-770:2 "Topic"  #919191
-770:52 "Replies"  #919191
-770:67 "Activity"  #919191
-772:2 "                                                                              "  on #ffffff
-773:2 "[22][Beginner] uart on the pico-2 with"  #0088cc on #ffffff underline
-773:40 "                                        "  on #ffffff
-774:2 "rp235x-hal"  #0088cc on #ffffff underline
-774:12 "                                          "  on #ffffff
-774:54 "42"  #919191 on #ffffff
-774:56 "        "  on #ffffff
-774:64 "August 19, 2026"  #919191 on #ffffff
-774:79 " "  on #ffffff
-775:2 "[23] embedded"  #0088cc on #ffffff underline
-775:15 "                                                                 "  on #ffffff
-776:2 "                                                                              "  on #ffffff
-777:2 "                                                                              "  on #ffffff
-778:2 "                                                                              "  on #ffffff
-779:2 "[24]Code review on embedded project : 🚗"  #0088cc on #ffffff underline
-779:42 "                                      "  on #ffffff
-780:2 "[25] embedded"  #0088cc on #ffffff underline
-780:15 "                                       "  on #ffffff
-780:54 "18"  #919191 on #ffffff
-780:56 "        "  on #ffffff
-780:64 "August 25, 2020"  #919191 on #ffffff
-780:79 " "  on #ffffff
-781:2 "                                                                              "  on #ffffff
+709:18 "December 6, 2026, 3:45pm"  #666666
+710:2 "10"  #666666
+711:2 "[16]@RensTillmann"  #0088cc on #e9e9e9 underline
+711:19 " what about the tx state, is it fine as is."  #222222
+713:2 "thanks"  #222222
+718:2 "[17]Joraspberry"  #0088cc bold underline
+718:17 " "  #222222
+718:18 "December 6, 2026, 3:46pm"  #666666
+719:2 "11"  #666666
+720:2 "is there a way to debug this or know that its a timing bug, with rust"  #222222
+721:2 "or embedded (i assume there isn/t really a way to know this but im not"  #222222
+722:2 "sure)."  #222222
+724:2 "thanks"  #222222
+729:2 "[18]Joraspberry"  #0088cc bold underline
+729:17 " "  #222222
+729:18 "December 6, 2026, 3:56pm"  #666666
+730:2 "12"  #666666
+731:2 "[19]@RensTillmann"  #0088cc on #e9e9e9 underline
+731:19 " I am new to motion control and have reached here over"  #222222
+732:2 "the past 1.5 years experimenting with both the raspberry pi c/c++ sdk"  #222222
+733:2 "and recently since the past 8 months in rust using the rp235x_hal, so i"  #222222
+734:2 "would be grateful to get your thoughts on using pio to send out the"  #222222
+735:2 "step pulses, like you mentioned it does have its limits and can't"  #222222
+736:2 "really reach every single frequency of step pulse, i was thinking of"  #222222
+737:2 "using DMA to create a 1010 bit pattern of the required frequency with"  #222222
+738:2 "maybe even smoother frequency changes and using the dma to send the"  #222222
+739:2 "buffer to pio which the pio can then use to send the pulses. would you"  #222222
+740:2 "know of any better/more efficient methods or am i just trying to use"  #222222
+741:2 "the wrong microcontroller for the wrong purpose. (I am doing this"  #222222
+742:2 "project for fun tho to see if it is even possible to get a decent"  #222222
+743:2 "motion control using the pico2 and tmc2209 along with a5600)."  #222222
+745:2 "Kindly Advise"  #222222
+750:2 "[20]farnz"  #0088cc bold underline
+750:11 " "  #222222
+750:12 "December 7, 2026, 10:03am"  #666666
+751:2 "13"  #666666
+752:2 "The normal way to debug this, and confirm a timing bug, is to probe the"  #222222
+753:2 "connecting lines between the TMC2209 and the Pico with a logic analyzer"  #222222
+754:2 "or a mixed-signal oscilloscope. You can then see that the Pico is"  #222222
+755:2 "sending exactly the waveform you expect (which implies that you're not"  #222222
+756:2 "seeing undefined behaviour - that's a term of art for \"my code as"  #222222
+757:2 "written does not comply with the language specification\"), and that the"  #222222
+758:2 "hardware isn't behaving as you expected."  #222222
+760:2 "You then spend time with datasheets for the TMC2209 (section 4 of the"  #222222
+761:2 "TMC2209 datasheet Rev 1.09 / 2023-FEB-16 is relevant), trying to work"  #222222
+762:2 "out why the waveforms you're sending aren't working as you expect. In"  #222222
+763:2 "this case, \"The transmitter becomes switched inactive four bit times"  #222222
+764:2 "after the last bit is sent.\" is your clue from the datasheet - and"  #222222
+765:2 "you'll almost certainly find that when optimized, the code doesn't wait"  #222222
+766:2 "at least 4 bit times after receiving the last bit from the TMC2209"  #222222
+767:2 "before sending the next command, but at opt-level 1, it does"  #222222
+768:2 "(coincidentally, rather than by design)."  #222222
+770:2 "Once you've worked out the bug, next steps tend to be to think bad"  #222222
+771:2 "thoughts about the person who didn't make the chip documentation"  #222222
+772:2 "completely clear on this point, and then put in delays as suggested by"  #222222
+773:2 "[21]@RensTillmann"  #0088cc on #e9e9e9 underline
+773:19 " to fix it. I'd go for the wrapper suggestion,"  #222222
+774:2 "personally, as this delay is required for all read to write"  #222222
+775:2 "turnarounds."  #222222
+778:2 "Related topics"  #222222 bold
+780:2 "Topic"  #919191
+780:52 "Replies"  #919191
+780:67 "Activity"  #919191
 782:2 "                                                                              "  on #ffffff
-783:2 "                                                                              "  on #ffffff
-784:2 "[26]Simplex version of uart communication"  #0088cc on #ffffff underline
-784:43 "                                     "  on #ffffff
-785:2 "works in C but not on rust"  #0088cc on #ffffff underline
-785:28 "                           "  on #ffffff
-785:55 "7"  #919191 on #ffffff
-785:56 "          "  on #ffffff
-785:66 "May 9, 2024"  #919191 on #ffffff
-785:77 "   "  on #ffffff
-786:2 "[27] uncategorized"  #0088cc on #ffffff underline
-786:20 "                                                            "  on #ffffff
+783:2 "[22][Beginner] uart on the pico-2 with"  #0088cc on #ffffff underline
+783:40 "                                        "  on #ffffff
+784:2 "rp235x-hal"  #0088cc on #ffffff underline
+784:12 "                                          "  on #ffffff
+784:54 "42"  #919191 on #ffffff
+784:56 "        "  on #ffffff
+784:64 "August 19, 2026"  #919191 on #ffffff
+784:79 " "  on #ffffff
+785:2 "[23] embedded"  #0088cc on #ffffff underline
+785:15 "                                                                 "  on #ffffff
+786:2 "                                                                              "  on #ffffff
 787:2 "                                                                              "  on #ffffff
-788:2 "                                                                              "  on #ffffff
-789:2 "                                                                              "  on #ffffff
-790:2 "[28]Help - Raspberry Pi Pico - Stepper"  #0088cc on #ffffff underline
-790:40 "                                        "  on #ffffff
-791:2 "motor A4988/DRV8825"  #0088cc on #ffffff underline
-791:21 "                                  "  on #ffffff
-791:55 "0"  #919191 on #ffffff
-791:56 "        "  on #ffffff
-791:64 "August 17, 2022"  #919191 on #ffffff
-791:79 " "  on #ffffff
-792:2 "[29] embedded"  #0088cc on #ffffff underline
-792:15 "                                                                 "  on #ffffff
-793:2 "                                                                              "  on #ffffff
-794:2 "                                                                              "  on #ffffff
+788:2 "[24]Code review on embedded project : 🚗"  #0088cc on #ffffff underline
+788:42 "            "  on #ffffff
+788:54 "18"  #919191 on #ffffff
+788:56 "        "  on #ffffff
+788:64 "August 25, 2020"  #919191 on #ffffff
+788:79 " "  on #ffffff
+789:2 "[25] embedded"  #0088cc on #ffffff underline
+789:15 "                                                                 "  on #ffffff
+790:2 "                                                                              "  on #ffffff
+791:2 "                                                                              "  on #ffffff
+792:2 "[26]Simplex version of uart communication"  #0088cc on #ffffff underline
+792:43 "                                     "  on #ffffff
+793:2 "works in C but not on rust"  #0088cc on #ffffff underline
+793:28 "                           "  on #ffffff
+793:55 "7"  #919191 on #ffffff
+793:56 "          "  on #ffffff
+793:66 "May 9, 2024"  #919191 on #ffffff
+793:77 "   "  on #ffffff
+794:2 "[27] uncategorized"  #0088cc on #ffffff underline
+794:20 "                                                            "  on #ffffff
 795:2 "                                                                              "  on #ffffff
-796:2 "[30][Beginner] Trait Dependency Cycle Error"  #0088cc on #ffffff underline
-796:45 "                                   "  on #ffffff
-797:2 "E0391"  #0088cc on #ffffff underline
-797:7 "                                                "  on #ffffff
-797:55 "9"  #919191 on #ffffff
-797:56 "         "  on #ffffff
-797:65 "June 14, 2026"  #919191 on #ffffff
-797:78 "  "  on #ffffff
-798:2 "[31] help"  #0088cc on #ffffff underline
-798:11 "                                                                     "  on #ffffff
-799:2 "                                                                              "  on #ffffff
+796:2 "                                                                              "  on #ffffff
+797:2 "[28]Help - Raspberry Pi Pico - Stepper"  #0088cc on #ffffff underline
+797:40 "                                        "  on #ffffff
+798:2 "motor A4988/DRV8825"  #0088cc on #ffffff underline
+798:21 "                                  "  on #ffffff
+798:55 "0"  #919191 on #ffffff
+798:56 "        "  on #ffffff
+798:64 "August 17, 2022"  #919191 on #ffffff
+798:79 " "  on #ffffff
+799:2 "[29] embedded"  #0088cc on #ffffff underline
+799:15 "                                                                 "  on #ffffff
 800:2 "                                                                              "  on #ffffff
-805:2 "[32]Home [33]Categories [34]Guidelines [35]Terms of Service"  #0088cc underline
-807:2 "Powered by "  #222222
-807:13 "[36]Discourse"  #0088cc underline
-807:26 ", best viewed with JavaScript enabled"  #222222
+801:2 "                                                                              "  on #ffffff
+802:2 "[30][Beginner] Trait Dependency Cycle Error"  #0088cc on #ffffff underline
+802:45 "                                   "  on #ffffff
+803:2 "E0391"  #0088cc on #ffffff underline
+803:7 "                                                "  on #ffffff
+803:55 "9"  #919191 on #ffffff
+803:56 "         "  on #ffffff
+803:65 "June 14, 2026"  #919191 on #ffffff
+803:78 "  "  on #ffffff
+804:2 "[31] help"  #0088cc on #ffffff underline
+804:11 "                                                                     "  on #ffffff
+805:2 "                                                                              "  on #ffffff
+809:2 "[32]Home [33]Categories [34]Guidelines [35]Terms of Service"  #0088cc underline
+811:2 "Powered by "  #222222
+811:13 "[36]Discourse"  #0088cc underline
+811:26 ", best viewed with JavaScript enabled"  #222222

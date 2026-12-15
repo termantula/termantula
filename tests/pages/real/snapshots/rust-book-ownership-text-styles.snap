@@ -396,1414 +396,1408 @@ input_file: tests/pages/real/rust-book-ownership.html
 91:6 "help explain why it works the way it does."  #000000 on #f1f6f9
 91:48 "                               "  on #f1f6f9
 91:79 "  "  on #ffffff
-92:1 "  "  on #ffffff
-92:3 "                                                                            "  on #f1f6f9
-92:79 "  "  on #ffffff
-93:1 "                                                                                "  on #ffffff
-94:1 "   "  on #ffffff
-94:4 "[3]Ownership Rules"  #000000 on #ffffff bold
-94:22 "                                                           "  on #ffffff
-95:1 "                                                                                "  on #ffffff
+92:1 "                                                                                "  on #ffffff
+93:1 "   "  on #ffffff
+93:4 "[3]Ownership Rules"  #000000 on #ffffff bold
+93:22 "                                                           "  on #ffffff
+94:1 "                                                                                "  on #ffffff
+95:1 "   "  on #ffffff
+95:4 "First, let’s take a look at the ownership rules. Keep these rules in mind"  #000000 on #ffffff
+95:77 "    "  on #ffffff
 96:1 "   "  on #ffffff
-96:4 "First, let’s take a look at the ownership rules. Keep these rules in mind"  #000000 on #ffffff
-96:77 "    "  on #ffffff
-97:1 "   "  on #ffffff
-97:4 "as we work through the examples that illustrate them:"  #000000 on #ffffff
-97:57 "                        "  on #ffffff
-98:1 "                                                                                "  on #ffffff
+96:4 "as we work through the examples that illustrate them:"  #000000 on #ffffff
+96:57 "                        "  on #ffffff
+97:1 "                                                                                "  on #ffffff
+98:1 "      "  on #ffffff
+98:7 "* Each value in Rust has an "  #000000 on #ffffff
+98:35 "owner"  #000000 on #ffffff italic
+98:40 "."  #000000 on #ffffff
+98:41 "                                        "  on #ffffff
 99:1 "      "  on #ffffff
-99:7 "* Each value in Rust has an "  #000000 on #ffffff
-99:35 "owner"  #000000 on #ffffff italic
-99:40 "."  #000000 on #ffffff
-99:41 "                                        "  on #ffffff
+99:7 "* There can only be one owner at a time."  #000000 on #ffffff
+99:47 "                                  "  on #ffffff
 100:1 "      "  on #ffffff
-100:7 "* There can only be one owner at a time."  #000000 on #ffffff
-100:47 "                                  "  on #ffffff
-101:1 "      "  on #ffffff
-101:7 "* When the owner goes out of scope, the value will be dropped."  #000000 on #ffffff
-101:69 "            "  on #ffffff
-102:1 "                                                                                "  on #ffffff
-103:1 "   "  on #ffffff
-103:4 "[4]Variable Scope"  #000000 on #ffffff bold
-103:21 "                                                            "  on #ffffff
-104:1 "                                                                                "  on #ffffff
+100:7 "* When the owner goes out of scope, the value will be dropped."  #000000 on #ffffff
+100:69 "            "  on #ffffff
+101:1 "                                                                                "  on #ffffff
+102:1 "   "  on #ffffff
+102:4 "[4]Variable Scope"  #000000 on #ffffff bold
+102:21 "                                                            "  on #ffffff
+103:1 "                                                                                "  on #ffffff
+104:1 "   "  on #ffffff
+104:4 "Now that we’re past basic Rust syntax, we won’t include all the fn main() {"  #000000 on #ffffff
+104:79 "  "  on #ffffff
 105:1 "   "  on #ffffff
-105:4 "Now that we’re past basic Rust syntax, we won’t include all the fn main() {"  #000000 on #ffffff
-105:79 "  "  on #ffffff
+105:4 "code in the examples, so if you’re following along, make sure to put the"  #000000 on #ffffff
+105:76 "     "  on #ffffff
 106:1 "   "  on #ffffff
-106:4 "code in the examples, so if you’re following along, make sure to put the"  #000000 on #ffffff
-106:76 "     "  on #ffffff
+106:4 "following examples inside a main function manually. As a result, our"  #000000 on #ffffff
+106:72 "         "  on #ffffff
 107:1 "   "  on #ffffff
-107:4 "following examples inside a main function manually. As a result, our"  #000000 on #ffffff
-107:72 "         "  on #ffffff
+107:4 "examples will be a bit more concise, letting us focus on the actual details"  #000000 on #ffffff
+107:79 "  "  on #ffffff
 108:1 "   "  on #ffffff
-108:4 "examples will be a bit more concise, letting us focus on the actual details"  #000000 on #ffffff
-108:79 "  "  on #ffffff
-109:1 "   "  on #ffffff
-109:4 "rather than boilerplate code."  #000000 on #ffffff
-109:33 "                                                "  on #ffffff
-110:1 "                                                                                "  on #ffffff
+108:4 "rather than boilerplate code."  #000000 on #ffffff
+108:33 "                                                "  on #ffffff
+109:1 "                                                                                "  on #ffffff
+110:1 "   "  on #ffffff
+110:4 "As a first example of ownership, we’ll look at the scope of some variables."  #000000 on #ffffff
+110:79 "  "  on #ffffff
 111:1 "   "  on #ffffff
-111:4 "As a first example of ownership, we’ll look at the scope of some variables."  #000000 on #ffffff
-111:79 "  "  on #ffffff
+111:4 "A "  #000000 on #ffffff
+111:6 "scope"  #000000 on #ffffff italic
+111:11 " is the range within a program for which an item is valid. Take the"  #000000 on #ffffff
+111:78 "   "  on #ffffff
 112:1 "   "  on #ffffff
-112:4 "A "  #000000 on #ffffff
-112:6 "scope"  #000000 on #ffffff italic
-112:11 " is the range within a program for which an item is valid. Take the"  #000000 on #ffffff
-112:78 "   "  on #ffffff
-113:1 "   "  on #ffffff
-113:4 "following variable:"  #000000 on #ffffff
-113:23 "                                                          "  on #ffffff
+112:4 "following variable:"  #000000 on #ffffff
+112:23 "                                                          "  on #ffffff
+113:1 "                                                                                "  on #ffffff
 114:1 "                                                                                "  on #ffffff
-115:1 "                                                                                "  on #ffffff
+115:1 "     "  on #ffffff
+115:6 "#![allow(unused)]"  #000000 on #ffffff
+115:23 "                                                          "  on #ffffff
 116:1 "     "  on #ffffff
-116:6 "#![allow(unused)]"  #000000 on #ffffff
-116:23 "                                                          "  on #ffffff
+116:6 "fn main() {"  #000000 on #ffffff
+116:17 "                                                                "  on #ffffff
 117:1 "     "  on #ffffff
-117:6 "fn main() {"  #000000 on #ffffff
-117:17 "                                                                "  on #ffffff
+117:6 "let s = \"hello\";"  #000000 on #ffffff
+117:22 "                                                           "  on #ffffff
 118:1 "     "  on #ffffff
-118:6 "let s = \"hello\";"  #000000 on #ffffff
-118:22 "                                                           "  on #ffffff
-119:1 "     "  on #ffffff
-119:6 "}"  #000000 on #ffffff
-119:7 "                                                                          "  on #ffffff
+118:6 "}"  #000000 on #ffffff
+118:7 "                                                                          "  on #ffffff
+119:1 "                                                                                "  on #ffffff
 120:1 "                                                                                "  on #ffffff
-121:1 "                                                                                "  on #ffffff
+121:1 "   "  on #ffffff
+121:4 "The variable s refers to a string literal, where the value of the string is"  #000000 on #ffffff
+121:79 "  "  on #ffffff
 122:1 "   "  on #ffffff
-122:4 "The variable s refers to a string literal, where the value of the string is"  #000000 on #ffffff
-122:79 "  "  on #ffffff
+122:4 "hardcoded into the text of our program. The variable is valid from the"  #000000 on #ffffff
+122:74 "       "  on #ffffff
 123:1 "   "  on #ffffff
-123:4 "hardcoded into the text of our program. The variable is valid from the"  #000000 on #ffffff
-123:74 "       "  on #ffffff
+123:4 "point at which it’s declared until the end of the current scope. Listing"  #000000 on #ffffff
+123:76 "     "  on #ffffff
 124:1 "   "  on #ffffff
-124:4 "point at which it’s declared until the end of the current scope. Listing"  #000000 on #ffffff
-124:76 "     "  on #ffffff
+124:4 "4-1 shows a program with comments annotating where the variable s would be"  #000000 on #ffffff
+124:78 "   "  on #ffffff
 125:1 "   "  on #ffffff
-125:4 "4-1 shows a program with comments annotating where the variable s would be"  #000000 on #ffffff
-125:78 "   "  on #ffffff
-126:1 "   "  on #ffffff
-126:4 "valid."  #000000 on #ffffff
-126:10 "                                                                       "  on #ffffff
+125:4 "valid."  #000000 on #ffffff
+125:10 "                                                                       "  on #ffffff
+126:1 "                                                                                "  on #ffffff
 127:1 "                                                                                "  on #ffffff
-128:1 "                                                                                "  on #ffffff
+128:1 "     "  on #ffffff
+128:6 "fn main() {"  #000000 on #ffffff
+128:17 "                                                                "  on #ffffff
 129:1 "     "  on #ffffff
-129:6 "fn main() {"  #000000 on #ffffff
-129:17 "                                                                "  on #ffffff
+129:6 "    {                      // s is not valid here, since it's not yet decla"  #000000 on #ffffff
+129:81 "red"  #000000
 130:1 "     "  on #ffffff
-130:6 "    {                      // s is not valid here, since it's not yet decla"  #000000 on #ffffff
-130:81 "red"  #000000
-131:1 "     "  on #ffffff
-131:6 "        let s = \"hello\";   // s is valid from this point forward"  #000000 on #ffffff
-131:70 "           "  on #ffffff
-132:1 "                                                                                "  on #ffffff
+130:6 "        let s = \"hello\";   // s is valid from this point forward"  #000000 on #ffffff
+130:70 "           "  on #ffffff
+131:1 "                                                                                "  on #ffffff
+132:1 "     "  on #ffffff
+132:6 "        // do stuff with s"  #000000 on #ffffff
+132:32 "                                                 "  on #ffffff
 133:1 "     "  on #ffffff
-133:6 "        // do stuff with s"  #000000 on #ffffff
-133:32 "                                                 "  on #ffffff
+133:6 "    }                      // this scope is now over, and s is no longer va"  #000000 on #ffffff
+133:81 "lid"  #000000
 134:1 "     "  on #ffffff
-134:6 "    }                      // this scope is now over, and s is no longer va"  #000000 on #ffffff
-134:81 "lid"  #000000
-135:1 "     "  on #ffffff
-135:6 "}"  #000000 on #ffffff
-135:7 "                                                                          "  on #ffffff
+134:6 "}"  #000000 on #ffffff
+134:7 "                                                                          "  on #ffffff
+135:1 "                                                                                "  on #ffffff
 136:1 "                                                                                "  on #ffffff
-137:1 "                                                                                "  on #ffffff
-138:1 "   "  on #ffffff
-138:4 "[5]Listing 4-1"  #20609f on #ffffff bold
-138:18 ": A variable and the scope in which it is valid"  #000000 on #ffffff bold
-138:65 "                "  on #ffffff
-139:1 "                                                                                "  on #ffffff
-140:1 "   "  on #ffffff
-140:4 "In other words, there are two important points in time here:"  #000000 on #ffffff
-140:64 "                 "  on #ffffff
-141:1 "                                                                                "  on #ffffff
+137:1 "   "  on #ffffff
+137:4 "[5]Listing 4-1"  #20609f on #ffffff bold
+137:18 ": A variable and the scope in which it is valid"  #000000 on #ffffff bold
+137:65 "                "  on #ffffff
+138:1 "                                                                                "  on #ffffff
+139:1 "   "  on #ffffff
+139:4 "In other words, there are two important points in time here:"  #000000 on #ffffff
+139:64 "                 "  on #ffffff
+140:1 "                                                                                "  on #ffffff
+141:1 "      "  on #ffffff
+141:7 "* When s comes "  #000000 on #ffffff
+141:22 "into"  #000000 on #ffffff italic
+141:26 " scope, it is valid."  #000000 on #ffffff
+141:46 "                                   "  on #ffffff
 142:1 "      "  on #ffffff
-142:7 "* When s comes "  #000000 on #ffffff
-142:22 "into"  #000000 on #ffffff italic
-142:26 " scope, it is valid."  #000000 on #ffffff
-142:46 "                                   "  on #ffffff
-143:1 "      "  on #ffffff
-143:7 "* It remains valid until it goes "  #000000 on #ffffff
-143:40 "out of"  #000000 on #ffffff italic
-143:46 " scope."  #000000 on #ffffff
-143:53 "                            "  on #ffffff
-144:1 "                                                                                "  on #ffffff
+142:7 "* It remains valid until it goes "  #000000 on #ffffff
+142:40 "out of"  #000000 on #ffffff italic
+142:46 " scope."  #000000 on #ffffff
+142:53 "                            "  on #ffffff
+143:1 "                                                                                "  on #ffffff
+144:1 "   "  on #ffffff
+144:4 "At this point, the relationship between scopes and when variables are valid"  #000000 on #ffffff
+144:79 "  "  on #ffffff
 145:1 "   "  on #ffffff
-145:4 "At this point, the relationship between scopes and when variables are valid"  #000000 on #ffffff
-145:79 "  "  on #ffffff
+145:4 "is similar to that in other programming languages. Now we’ll build on top"  #000000 on #ffffff
+145:77 "    "  on #ffffff
 146:1 "   "  on #ffffff
-146:4 "is similar to that in other programming languages. Now we’ll build on top"  #000000 on #ffffff
-146:77 "    "  on #ffffff
-147:1 "   "  on #ffffff
-147:4 "of this understanding by introducing the String type."  #000000 on #ffffff
-147:57 "                        "  on #ffffff
-148:1 "                                                                                "  on #ffffff
-149:1 "   "  on #ffffff
-149:4 "[6]The String Type"  #000000 on #ffffff bold
-149:22 "                                                           "  on #ffffff
-150:1 "                                                                                "  on #ffffff
+146:4 "of this understanding by introducing the String type."  #000000 on #ffffff
+146:57 "                        "  on #ffffff
+147:1 "                                                                                "  on #ffffff
+148:1 "   "  on #ffffff
+148:4 "[6]The String Type"  #000000 on #ffffff bold
+148:22 "                                                           "  on #ffffff
+149:1 "                                                                                "  on #ffffff
+150:1 "   "  on #ffffff
+150:4 "To illustrate the rules of ownership, we need a data type that is more"  #000000 on #ffffff
+150:74 "       "  on #ffffff
 151:1 "   "  on #ffffff
-151:4 "To illustrate the rules of ownership, we need a data type that is more"  #000000 on #ffffff
-151:74 "       "  on #ffffff
+151:4 "complex than those we covered in the "  #000000 on #ffffff
+151:41 "[7]“Data Types”"  #20609f on #ffffff
+151:56 " section of Chapter 3."  #000000 on #ffffff
+151:78 "   "  on #ffffff
 152:1 "   "  on #ffffff
-152:4 "complex than those we covered in the "  #000000 on #ffffff
-152:41 "[7]“Data Types”"  #20609f on #ffffff
-152:56 " section of Chapter 3."  #000000 on #ffffff
-152:78 "   "  on #ffffff
+152:4 "The types covered previously are of a known size, can be stored on the"  #000000 on #ffffff
+152:74 "       "  on #ffffff
 153:1 "   "  on #ffffff
-153:4 "The types covered previously are of a known size, can be stored on the"  #000000 on #ffffff
-153:74 "       "  on #ffffff
+153:4 "stack and popped off the stack when their scope is over, and can be quickly"  #000000 on #ffffff
+153:79 "  "  on #ffffff
 154:1 "   "  on #ffffff
-154:4 "stack and popped off the stack when their scope is over, and can be quickly"  #000000 on #ffffff
+154:4 "and trivially copied to make a new, independent instance if another part of"  #000000 on #ffffff
 154:79 "  "  on #ffffff
 155:1 "   "  on #ffffff
-155:4 "and trivially copied to make a new, independent instance if another part of"  #000000 on #ffffff
-155:79 "  "  on #ffffff
+155:4 "code needs to use the same value in a different scope. But we want to look"  #000000 on #ffffff
+155:78 "   "  on #ffffff
 156:1 "   "  on #ffffff
-156:4 "code needs to use the same value in a different scope. But we want to look"  #000000 on #ffffff
-156:78 "   "  on #ffffff
+156:4 "at data that is stored on the heap and explore how Rust knows when to clean"  #000000 on #ffffff
+156:79 "  "  on #ffffff
 157:1 "   "  on #ffffff
-157:4 "at data that is stored on the heap and explore how Rust knows when to clean"  #000000 on #ffffff
-157:79 "  "  on #ffffff
-158:1 "   "  on #ffffff
-158:4 "up that data, and the String type is a great example."  #000000 on #ffffff
-158:57 "                        "  on #ffffff
-159:1 "                                                                                "  on #ffffff
+157:4 "up that data, and the String type is a great example."  #000000 on #ffffff
+157:57 "                        "  on #ffffff
+158:1 "                                                                                "  on #ffffff
+159:1 "   "  on #ffffff
+159:4 "We’ll concentrate on the parts of String that relate to ownership. These"  #000000 on #ffffff
+159:76 "     "  on #ffffff
 160:1 "   "  on #ffffff
-160:4 "We’ll concentrate on the parts of String that relate to ownership. These"  #000000 on #ffffff
-160:76 "     "  on #ffffff
+160:4 "aspects also apply to other complex data types, whether they are provided"  #000000 on #ffffff
+160:77 "    "  on #ffffff
 161:1 "   "  on #ffffff
-161:4 "aspects also apply to other complex data types, whether they are provided"  #000000 on #ffffff
-161:77 "    "  on #ffffff
+161:4 "by the standard library or created by you. We’ll discuss non-ownership"  #000000 on #ffffff
+161:74 "       "  on #ffffff
 162:1 "   "  on #ffffff
-162:4 "by the standard library or created by you. We’ll discuss non-ownership"  #000000 on #ffffff
-162:74 "       "  on #ffffff
-163:1 "   "  on #ffffff
-163:4 "aspects of String in "  #000000 on #ffffff
-163:25 "[8]Chapter 8"  #20609f on #ffffff
-163:37 "."  #000000 on #ffffff
-163:38 "                                           "  on #ffffff
-164:1 "                                                                                "  on #ffffff
+162:4 "aspects of String in "  #000000 on #ffffff
+162:25 "[8]Chapter 8"  #20609f on #ffffff
+162:37 "."  #000000 on #ffffff
+162:38 "                                           "  on #ffffff
+163:1 "                                                                                "  on #ffffff
+164:1 "   "  on #ffffff
+164:4 "We’ve already seen string literals, where a string value is hardcoded into"  #000000 on #ffffff
+164:78 "   "  on #ffffff
 165:1 "   "  on #ffffff
-165:4 "We’ve already seen string literals, where a string value is hardcoded into"  #000000 on #ffffff
-165:78 "   "  on #ffffff
+165:4 "our program. String literals are convenient, but they aren’t suitable for"  #000000 on #ffffff
+165:77 "    "  on #ffffff
 166:1 "   "  on #ffffff
-166:4 "our program. String literals are convenient, but they aren’t suitable for"  #000000 on #ffffff
-166:77 "    "  on #ffffff
+166:4 "every situation in which we may want to use text. One reason is that"  #000000 on #ffffff
+166:72 "         "  on #ffffff
 167:1 "   "  on #ffffff
-167:4 "every situation in which we may want to use text. One reason is that"  #000000 on #ffffff
-167:72 "         "  on #ffffff
+167:4 "they’re immutable. Another is that not every string value can be known when"  #000000 on #ffffff
+167:79 "  "  on #ffffff
 168:1 "   "  on #ffffff
-168:4 "they’re immutable. Another is that not every string value can be known when"  #000000 on #ffffff
-168:79 "  "  on #ffffff
+168:4 "we write our code: For example, what if we want to take user input and"  #000000 on #ffffff
+168:74 "       "  on #ffffff
 169:1 "   "  on #ffffff
-169:4 "we write our code: For example, what if we want to take user input and"  #000000 on #ffffff
-169:74 "       "  on #ffffff
+169:4 "store it? It is for these situations that Rust has the String type. This"  #000000 on #ffffff
+169:76 "     "  on #ffffff
 170:1 "   "  on #ffffff
-170:4 "store it? It is for these situations that Rust has the String type. This"  #000000 on #ffffff
-170:76 "     "  on #ffffff
+170:4 "type manages data allocated on the heap and as such is able to store an"  #000000 on #ffffff
+170:75 "      "  on #ffffff
 171:1 "   "  on #ffffff
-171:4 "type manages data allocated on the heap and as such is able to store an"  #000000 on #ffffff
-171:75 "      "  on #ffffff
+171:4 "amount of text that is unknown to us at compile time. You can create a"  #000000 on #ffffff
+171:74 "       "  on #ffffff
 172:1 "   "  on #ffffff
-172:4 "amount of text that is unknown to us at compile time. You can create a"  #000000 on #ffffff
-172:74 "       "  on #ffffff
-173:1 "   "  on #ffffff
-173:4 "String from a string literal using the from function, like so:"  #000000 on #ffffff
-173:66 "               "  on #ffffff
+172:4 "String from a string literal using the from function, like so:"  #000000 on #ffffff
+172:66 "               "  on #ffffff
+173:1 "                                                                                "  on #ffffff
 174:1 "                                                                                "  on #ffffff
-175:1 "                                                                                "  on #ffffff
+175:1 "     "  on #ffffff
+175:6 "#![allow(unused)]"  #000000 on #ffffff
+175:23 "                                                          "  on #ffffff
 176:1 "     "  on #ffffff
-176:6 "#![allow(unused)]"  #000000 on #ffffff
-176:23 "                                                          "  on #ffffff
+176:6 "fn main() {"  #000000 on #ffffff
+176:17 "                                                                "  on #ffffff
 177:1 "     "  on #ffffff
-177:6 "fn main() {"  #000000 on #ffffff
-177:17 "                                                                "  on #ffffff
+177:6 "let s = String::from(\"hello\");"  #000000 on #ffffff
+177:36 "                                             "  on #ffffff
 178:1 "     "  on #ffffff
-178:6 "let s = String::from(\"hello\");"  #000000 on #ffffff
-178:36 "                                             "  on #ffffff
-179:1 "     "  on #ffffff
-179:6 "}"  #000000 on #ffffff
-179:7 "                                                                          "  on #ffffff
+178:6 "}"  #000000 on #ffffff
+178:7 "                                                                          "  on #ffffff
+179:1 "                                                                                "  on #ffffff
 180:1 "                                                                                "  on #ffffff
-181:1 "                                                                                "  on #ffffff
+181:1 "   "  on #ffffff
+181:4 "The double colon :: operator allows us to namespace this particular from"  #000000 on #ffffff
+181:76 "     "  on #ffffff
 182:1 "   "  on #ffffff
-182:4 "The double colon :: operator allows us to namespace this particular from"  #000000 on #ffffff
-182:76 "     "  on #ffffff
+182:4 "function under the String type rather than using some sort of name like"  #000000 on #ffffff
+182:75 "      "  on #ffffff
 183:1 "   "  on #ffffff
-183:4 "function under the String type rather than using some sort of name like"  #000000 on #ffffff
-183:75 "      "  on #ffffff
+183:4 "string_from. We’ll discuss this syntax more in the "  #000000 on #ffffff
+183:55 "[9]“Methods”"  #20609f on #ffffff
+183:67 " section of"  #000000 on #ffffff
+183:78 "   "  on #ffffff
 184:1 "   "  on #ffffff
-184:4 "string_from. We’ll discuss this syntax more in the "  #000000 on #ffffff
-184:55 "[9]“Methods”"  #20609f on #ffffff
-184:67 " section of"  #000000 on #ffffff
-184:78 "   "  on #ffffff
+184:4 "Chapter 5, and when we talk about namespacing with modules in "  #000000 on #ffffff
+184:66 "[10]“Paths"  #20609f on #ffffff
+184:76 "     "  on #ffffff
 185:1 "   "  on #ffffff
-185:4 "Chapter 5, and when we talk about namespacing with modules in "  #000000 on #ffffff
-185:66 "[10]“Paths"  #20609f on #ffffff
-185:76 "     "  on #ffffff
-186:1 "   "  on #ffffff
-186:4 "for Referring to an Item in the Module Tree”"  #20609f on #ffffff
-186:48 " in Chapter 7."  #000000 on #ffffff
-186:62 "                   "  on #ffffff
-187:1 "                                                                                "  on #ffffff
-188:1 "   "  on #ffffff
-188:4 "This kind of string "  #000000 on #ffffff
-188:24 "can"  #000000 on #ffffff italic
-188:27 " be mutated:"  #000000 on #ffffff
-188:39 "                                          "  on #ffffff
+185:4 "for Referring to an Item in the Module Tree”"  #20609f on #ffffff
+185:48 " in Chapter 7."  #000000 on #ffffff
+185:62 "                   "  on #ffffff
+186:1 "                                                                                "  on #ffffff
+187:1 "   "  on #ffffff
+187:4 "This kind of string "  #000000 on #ffffff
+187:24 "can"  #000000 on #ffffff italic
+187:27 " be mutated:"  #000000 on #ffffff
+187:39 "                                          "  on #ffffff
+188:1 "                                                                                "  on #ffffff
 189:1 "                                                                                "  on #ffffff
-190:1 "                                                                                "  on #ffffff
+190:1 "     "  on #ffffff
+190:6 "fn main() {"  #000000 on #ffffff
+190:17 "                                                                "  on #ffffff
 191:1 "     "  on #ffffff
-191:6 "fn main() {"  #000000 on #ffffff
-191:17 "                                                                "  on #ffffff
-192:1 "     "  on #ffffff
-192:6 "    let mut s = String::from(\"hello\");"  #000000 on #ffffff
-192:44 "                                     "  on #ffffff
-193:1 "                                                                                "  on #ffffff
-194:1 "     "  on #ffffff
-194:6 "    s.push_str(\", world!\"); // push_str() appends a literal to a String"  #000000 on #ffffff
-194:77 "    "  on #ffffff
-195:1 "                                                                                "  on #ffffff
+191:6 "    let mut s = String::from(\"hello\");"  #000000 on #ffffff
+191:44 "                                     "  on #ffffff
+192:1 "                                                                                "  on #ffffff
+193:1 "     "  on #ffffff
+193:6 "    s.push_str(\", world!\"); // push_str() appends a literal to a String"  #000000 on #ffffff
+193:77 "    "  on #ffffff
+194:1 "                                                                                "  on #ffffff
+195:1 "     "  on #ffffff
+195:6 "    println!(\"{s}\"); // this will print `hello, world!`"  #000000 on #ffffff
+195:61 "                    "  on #ffffff
 196:1 "     "  on #ffffff
-196:6 "    println!(\"{s}\"); // this will print `hello, world!`"  #000000 on #ffffff
-196:61 "                    "  on #ffffff
-197:1 "     "  on #ffffff
-197:6 "}"  #000000 on #ffffff
-197:7 "                                                                          "  on #ffffff
+196:6 "}"  #000000 on #ffffff
+196:7 "                                                                          "  on #ffffff
+197:1 "                                                                                "  on #ffffff
 198:1 "                                                                                "  on #ffffff
-199:1 "                                                                                "  on #ffffff
+199:1 "   "  on #ffffff
+199:4 "So, what’s the difference here? Why can String be mutated but literals"  #000000 on #ffffff
+199:74 "       "  on #ffffff
 200:1 "   "  on #ffffff
-200:4 "So, what’s the difference here? Why can String be mutated but literals"  #000000 on #ffffff
-200:74 "       "  on #ffffff
-201:1 "   "  on #ffffff
-201:4 "cannot? The difference is in how these two types deal with memory."  #000000 on #ffffff
-201:70 "           "  on #ffffff
-202:1 "                                                                                "  on #ffffff
-203:1 "   "  on #ffffff
-203:4 "[11]Memory and Allocation"  #000000 on #ffffff bold
-203:29 "                                                    "  on #ffffff
-204:1 "                                                                                "  on #ffffff
+200:4 "cannot? The difference is in how these two types deal with memory."  #000000 on #ffffff
+200:70 "           "  on #ffffff
+201:1 "                                                                                "  on #ffffff
+202:1 "   "  on #ffffff
+202:4 "[11]Memory and Allocation"  #000000 on #ffffff bold
+202:29 "                                                    "  on #ffffff
+203:1 "                                                                                "  on #ffffff
+204:1 "   "  on #ffffff
+204:4 "In the case of a string literal, we know the contents at compile time, so"  #000000 on #ffffff
+204:77 "    "  on #ffffff
 205:1 "   "  on #ffffff
-205:4 "In the case of a string literal, we know the contents at compile time, so"  #000000 on #ffffff
-205:77 "    "  on #ffffff
+205:4 "the text is hardcoded directly into the final executable. This is why"  #000000 on #ffffff
+205:73 "        "  on #ffffff
 206:1 "   "  on #ffffff
-206:4 "the text is hardcoded directly into the final executable. This is why"  #000000 on #ffffff
-206:73 "        "  on #ffffff
+206:4 "string literals are fast and efficient. But these properties only come from"  #000000 on #ffffff
+206:79 "  "  on #ffffff
 207:1 "   "  on #ffffff
-207:4 "string literals are fast and efficient. But these properties only come from"  #000000 on #ffffff
-207:79 "  "  on #ffffff
+207:4 "the string literal’s immutability. Unfortunately, we can’t put a blob of"  #000000 on #ffffff
+207:76 "     "  on #ffffff
 208:1 "   "  on #ffffff
-208:4 "the string literal’s immutability. Unfortunately, we can’t put a blob of"  #000000 on #ffffff
-208:76 "     "  on #ffffff
+208:4 "memory into the binary for each piece of text whose size is unknown at"  #000000 on #ffffff
+208:74 "       "  on #ffffff
 209:1 "   "  on #ffffff
-209:4 "memory into the binary for each piece of text whose size is unknown at"  #000000 on #ffffff
-209:74 "       "  on #ffffff
-210:1 "   "  on #ffffff
-210:4 "compile time and whose size might change while running the program."  #000000 on #ffffff
-210:71 "          "  on #ffffff
-211:1 "                                                                                "  on #ffffff
+209:4 "compile time and whose size might change while running the program."  #000000 on #ffffff
+209:71 "          "  on #ffffff
+210:1 "                                                                                "  on #ffffff
+211:1 "   "  on #ffffff
+211:4 "With the String type, in order to support a mutable, growable piece of"  #000000 on #ffffff
+211:74 "       "  on #ffffff
 212:1 "   "  on #ffffff
-212:4 "With the String type, in order to support a mutable, growable piece of"  #000000 on #ffffff
-212:74 "       "  on #ffffff
+212:4 "text, we need to allocate an amount of memory on the heap, unknown at"  #000000 on #ffffff
+212:73 "        "  on #ffffff
 213:1 "   "  on #ffffff
-213:4 "text, we need to allocate an amount of memory on the heap, unknown at"  #000000 on #ffffff
-213:73 "        "  on #ffffff
-214:1 "   "  on #ffffff
-214:4 "compile time, to hold the contents. This means:"  #000000 on #ffffff
-214:51 "                              "  on #ffffff
-215:1 "                                                                                "  on #ffffff
+213:4 "compile time, to hold the contents. This means:"  #000000 on #ffffff
+213:51 "                              "  on #ffffff
+214:1 "                                                                                "  on #ffffff
+215:1 "      "  on #ffffff
+215:7 "* The memory must be requested from the memory allocator at runtime."  #000000 on #ffffff
+215:75 "      "  on #ffffff
 216:1 "      "  on #ffffff
-216:7 "* The memory must be requested from the memory allocator at runtime."  #000000 on #ffffff
+216:7 "* We need a way of returning this memory to the allocator when we’re"  #000000 on #ffffff
 216:75 "      "  on #ffffff
-217:1 "      "  on #ffffff
-217:7 "* We need a way of returning this memory to the allocator when we’re"  #000000 on #ffffff
-217:75 "      "  on #ffffff
-218:1 "        "  on #ffffff
-218:9 "done with our String."  #000000 on #ffffff
-218:30 "                                                   "  on #ffffff
-219:1 "                                                                                "  on #ffffff
+217:1 "        "  on #ffffff
+217:9 "done with our String."  #000000 on #ffffff
+217:30 "                                                   "  on #ffffff
+218:1 "                                                                                "  on #ffffff
+219:1 "   "  on #ffffff
+219:4 "That first part is done by us: When we call String::from, its"  #000000 on #ffffff
+219:65 "                "  on #ffffff
 220:1 "   "  on #ffffff
-220:4 "That first part is done by us: When we call String::from, its"  #000000 on #ffffff
-220:65 "                "  on #ffffff
+220:4 "implementation requests the memory it needs. This is pretty much universal"  #000000 on #ffffff
+220:78 "   "  on #ffffff
 221:1 "   "  on #ffffff
-221:4 "implementation requests the memory it needs. This is pretty much universal"  #000000 on #ffffff
-221:78 "   "  on #ffffff
-222:1 "   "  on #ffffff
-222:4 "in programming languages."  #000000 on #ffffff
-222:29 "                                                    "  on #ffffff
-223:1 "                                                                                "  on #ffffff
+221:4 "in programming languages."  #000000 on #ffffff
+221:29 "                                                    "  on #ffffff
+222:1 "                                                                                "  on #ffffff
+223:1 "   "  on #ffffff
+223:4 "However, the second part is different. In languages with a "  #000000 on #ffffff
+223:63 "garbage"  #000000 on #ffffff italic
+223:70 "           "  on #ffffff
 224:1 "   "  on #ffffff
-224:4 "However, the second part is different. In languages with a "  #000000 on #ffffff
-224:63 "garbage"  #000000 on #ffffff italic
-224:70 "           "  on #ffffff
+224:4 "collector (GC)"  #000000 on #ffffff italic
+224:18 ", the GC keeps track of and cleans up memory that isn’t being"  #000000 on #ffffff
+224:79 "  "  on #ffffff
 225:1 "   "  on #ffffff
-225:4 "collector (GC)"  #000000 on #ffffff italic
-225:18 ", the GC keeps track of and cleans up memory that isn’t being"  #000000 on #ffffff
-225:79 "  "  on #ffffff
+225:4 "used anymore, and we don’t need to think about it. In most languages"  #000000 on #ffffff
+225:72 "         "  on #ffffff
 226:1 "   "  on #ffffff
-226:4 "used anymore, and we don’t need to think about it. In most languages"  #000000 on #ffffff
-226:72 "         "  on #ffffff
+226:4 "without a GC, it’s our responsibility to identify when memory is no longer"  #000000 on #ffffff
+226:78 "   "  on #ffffff
 227:1 "   "  on #ffffff
-227:4 "without a GC, it’s our responsibility to identify when memory is no longer"  #000000 on #ffffff
-227:78 "   "  on #ffffff
+227:4 "being used and to call code to explicitly free it, just as we did to"  #000000 on #ffffff
+227:72 "         "  on #ffffff
 228:1 "   "  on #ffffff
-228:4 "being used and to call code to explicitly free it, just as we did to"  #000000 on #ffffff
-228:72 "         "  on #ffffff
+228:4 "request it. Doing this correctly has historically been a difficult"  #000000 on #ffffff
+228:70 "           "  on #ffffff
 229:1 "   "  on #ffffff
-229:4 "request it. Doing this correctly has historically been a difficult"  #000000 on #ffffff
-229:70 "           "  on #ffffff
+229:4 "programming problem. If we forget, we’ll waste memory. If we do it too"  #000000 on #ffffff
+229:74 "       "  on #ffffff
 230:1 "   "  on #ffffff
-230:4 "programming problem. If we forget, we’ll waste memory. If we do it too"  #000000 on #ffffff
-230:74 "       "  on #ffffff
+230:4 "early, we’ll have an invalid variable. If we do it twice, that’s a bug too."  #000000 on #ffffff
+230:79 "  "  on #ffffff
 231:1 "   "  on #ffffff
-231:4 "early, we’ll have an invalid variable. If we do it twice, that’s a bug too."  #000000 on #ffffff
-231:79 "  "  on #ffffff
-232:1 "   "  on #ffffff
-232:4 "We need to pair exactly one allocate with exactly one free."  #000000 on #ffffff
-232:63 "                  "  on #ffffff
-233:1 "                                                                                "  on #ffffff
+231:4 "We need to pair exactly one allocate with exactly one free."  #000000 on #ffffff
+231:63 "                  "  on #ffffff
+232:1 "                                                                                "  on #ffffff
+233:1 "   "  on #ffffff
+233:4 "Rust takes a different path: The memory is automatically returned once the"  #000000 on #ffffff
+233:78 "   "  on #ffffff
 234:1 "   "  on #ffffff
-234:4 "Rust takes a different path: The memory is automatically returned once the"  #000000 on #ffffff
-234:78 "   "  on #ffffff
+234:4 "variable that owns it goes out of scope. Here’s a version of our scope"  #000000 on #ffffff
+234:74 "       "  on #ffffff
 235:1 "   "  on #ffffff
-235:4 "variable that owns it goes out of scope. Here’s a version of our scope"  #000000 on #ffffff
-235:74 "       "  on #ffffff
-236:1 "   "  on #ffffff
-236:4 "example from Listing 4-1 using a String instead of a string literal:"  #000000 on #ffffff
-236:72 "         "  on #ffffff
+235:4 "example from Listing 4-1 using a String instead of a string literal:"  #000000 on #ffffff
+235:72 "         "  on #ffffff
+236:1 "                                                                                "  on #ffffff
 237:1 "                                                                                "  on #ffffff
-238:1 "                                                                                "  on #ffffff
+238:1 "     "  on #ffffff
+238:6 "fn main() {"  #000000 on #ffffff
+238:17 "                                                                "  on #ffffff
 239:1 "     "  on #ffffff
-239:6 "fn main() {"  #000000 on #ffffff
-239:17 "                                                                "  on #ffffff
+239:6 "    {"  #000000 on #ffffff
+239:11 "                                                                      "  on #ffffff
 240:1 "     "  on #ffffff
-240:6 "    {"  #000000 on #ffffff
-240:11 "                                                                      "  on #ffffff
-241:1 "     "  on #ffffff
-241:6 "        let s = String::from(\"hello\"); // s is valid from this point forwar"  #000000 on #ffffff
-241:81 "d"  #000000
-242:1 "                                                                                "  on #ffffff
+240:6 "        let s = String::from(\"hello\"); // s is valid from this point forwar"  #000000 on #ffffff
+240:81 "d"  #000000
+241:1 "                                                                                "  on #ffffff
+242:1 "     "  on #ffffff
+242:6 "        // do stuff with s"  #000000 on #ffffff
+242:32 "                                                 "  on #ffffff
 243:1 "     "  on #ffffff
-243:6 "        // do stuff with s"  #000000 on #ffffff
-243:32 "                                                 "  on #ffffff
+243:6 "    }                                  // this scope is now over, and s is "  #000000 on #ffffff
+243:81 "no"  #000000
 244:1 "     "  on #ffffff
-244:6 "    }                                  // this scope is now over, and s is "  #000000 on #ffffff
-244:81 "no"  #000000
+244:6 "                                       // longer valid"  #000000 on #ffffff
+244:60 "                     "  on #ffffff
 245:1 "     "  on #ffffff
-245:6 "                                       // longer valid"  #000000 on #ffffff
-245:60 "                     "  on #ffffff
-246:1 "     "  on #ffffff
-246:6 "}"  #000000 on #ffffff
-246:7 "                                                                          "  on #ffffff
+245:6 "}"  #000000 on #ffffff
+245:7 "                                                                          "  on #ffffff
+246:1 "                                                                                "  on #ffffff
 247:1 "                                                                                "  on #ffffff
-248:1 "                                                                                "  on #ffffff
+248:1 "   "  on #ffffff
+248:4 "There is a natural point at which we can return the memory our String needs"  #000000 on #ffffff
+248:79 "  "  on #ffffff
 249:1 "   "  on #ffffff
-249:4 "There is a natural point at which we can return the memory our String needs"  #000000 on #ffffff
-249:79 "  "  on #ffffff
+249:4 "to the allocator: when s goes out of scope. When a variable goes out of"  #000000 on #ffffff
+249:75 "      "  on #ffffff
 250:1 "   "  on #ffffff
-250:4 "to the allocator: when s goes out of scope. When a variable goes out of"  #000000 on #ffffff
-250:75 "      "  on #ffffff
+250:4 "scope, Rust calls a special function for us. This function is called drop,"  #000000 on #ffffff
+250:78 "   "  on #ffffff
 251:1 "   "  on #ffffff
-251:4 "scope, Rust calls a special function for us. This function is called drop,"  #000000 on #ffffff
+251:4 "and it’s where the author of String can put the code to return the memory."  #000000 on #ffffff
 251:78 "   "  on #ffffff
 252:1 "   "  on #ffffff
-252:4 "and it’s where the author of String can put the code to return the memory."  #000000 on #ffffff
-252:78 "   "  on #ffffff
-253:1 "   "  on #ffffff
-253:4 "Rust calls drop automatically at the closing curly bracket."  #000000 on #ffffff
-253:63 "                  "  on #ffffff
+252:4 "Rust calls drop automatically at the closing curly bracket."  #000000 on #ffffff
+252:63 "                  "  on #ffffff
+253:1 "                                                                                "  on #ffffff
 254:1 "  "  on #ffffff
-254:3 "                                                                            "  on #f1f6f9
+254:3 "   "  on #f1f6f9
+254:6 "Note: In C++, this pattern of deallocating resources at the end of an"  #000000 on #f1f6f9
+254:75 "    "  on #f1f6f9
 254:79 "  "  on #ffffff
 255:1 "  "  on #ffffff
 255:3 "   "  on #f1f6f9
-255:6 "Note: In C++, this pattern of deallocating resources at the end of an"  #000000 on #f1f6f9
-255:75 "    "  on #f1f6f9
+255:6 "item’s lifetime is sometimes called "  #000000 on #f1f6f9
+255:42 "Resource Acquisition Is"  #000000 on #f1f6f9 italic
+255:65 "              "  on #f1f6f9
 255:79 "  "  on #ffffff
 256:1 "  "  on #ffffff
 256:3 "   "  on #f1f6f9
-256:6 "item’s lifetime is sometimes called "  #000000 on #f1f6f9
-256:42 "Resource Acquisition Is"  #000000 on #f1f6f9 italic
-256:65 "              "  on #f1f6f9
+256:6 "Initialization (RAII)"  #000000 on #f1f6f9 italic
+256:27 ". The drop function in Rust will be familiar to"  #000000 on #f1f6f9
+256:74 "     "  on #f1f6f9
 256:79 "  "  on #ffffff
 257:1 "  "  on #ffffff
 257:3 "   "  on #f1f6f9
-257:6 "Initialization (RAII)"  #000000 on #f1f6f9 italic
-257:27 ". The drop function in Rust will be familiar to"  #000000 on #f1f6f9
-257:74 "     "  on #f1f6f9
+257:6 "you if you’ve used RAII patterns."  #000000 on #f1f6f9
+257:39 "                                        "  on #f1f6f9
 257:79 "  "  on #ffffff
-258:1 "  "  on #ffffff
-258:3 "   "  on #f1f6f9
-258:6 "you if you’ve used RAII patterns."  #000000 on #f1f6f9
-258:39 "                                        "  on #f1f6f9
-258:79 "  "  on #ffffff
-259:1 "                                                                                "  on #ffffff
+258:1 "                                                                                "  on #ffffff
+259:1 "   "  on #ffffff
+259:4 "This pattern has a profound impact on the way Rust code is written. It may"  #000000 on #ffffff
+259:78 "   "  on #ffffff
 260:1 "   "  on #ffffff
-260:4 "This pattern has a profound impact on the way Rust code is written. It may"  #000000 on #ffffff
-260:78 "   "  on #ffffff
+260:4 "seem simple right now, but the behavior of code can be unexpected in more"  #000000 on #ffffff
+260:77 "    "  on #ffffff
 261:1 "   "  on #ffffff
-261:4 "seem simple right now, but the behavior of code can be unexpected in more"  #000000 on #ffffff
-261:77 "    "  on #ffffff
+261:4 "complicated situations when we want to have multiple variables use the data"  #000000 on #ffffff
+261:79 "  "  on #ffffff
 262:1 "   "  on #ffffff
-262:4 "complicated situations when we want to have multiple variables use the data"  #000000 on #ffffff
-262:79 "  "  on #ffffff
-263:1 "   "  on #ffffff
-263:4 "we’ve allocated on the heap. Let’s explore some of those situations now."  #000000 on #ffffff
-263:76 "     "  on #ffffff
-264:1 "                                                                                "  on #ffffff
-265:1 "   "  on #ffffff
-265:4 "[12]Variables and Data Interacting with Move"  #000000 on #ffffff bold
-265:48 "                                 "  on #ffffff
-266:1 "                                                                                "  on #ffffff
+262:4 "we’ve allocated on the heap. Let’s explore some of those situations now."  #000000 on #ffffff
+262:76 "     "  on #ffffff
+263:1 "                                                                                "  on #ffffff
+264:1 "   "  on #ffffff
+264:4 "[12]Variables and Data Interacting with Move"  #000000 on #ffffff bold
+264:48 "                                 "  on #ffffff
+265:1 "                                                                                "  on #ffffff
+266:1 "   "  on #ffffff
+266:4 "Multiple variables can interact with the same data in different ways in"  #000000 on #ffffff
+266:75 "      "  on #ffffff
 267:1 "   "  on #ffffff
-267:4 "Multiple variables can interact with the same data in different ways in"  #000000 on #ffffff
-267:75 "      "  on #ffffff
-268:1 "   "  on #ffffff
-268:4 "Rust. Listing 4-2 shows an example using an integer."  #000000 on #ffffff
-268:56 "                         "  on #ffffff
+267:4 "Rust. Listing 4-2 shows an example using an integer."  #000000 on #ffffff
+267:56 "                         "  on #ffffff
+268:1 "                                                                                "  on #ffffff
 269:1 "                                                                                "  on #ffffff
-270:1 "                                                                                "  on #ffffff
+270:1 "     "  on #ffffff
+270:6 "fn main() {"  #000000 on #ffffff
+270:17 "                                                                "  on #ffffff
 271:1 "     "  on #ffffff
-271:6 "fn main() {"  #000000 on #ffffff
-271:17 "                                                                "  on #ffffff
+271:6 "    let x = 5;"  #000000 on #ffffff
+271:20 "                                                             "  on #ffffff
 272:1 "     "  on #ffffff
-272:6 "    let x = 5;"  #000000 on #ffffff
+272:6 "    let y = x;"  #000000 on #ffffff
 272:20 "                                                             "  on #ffffff
 273:1 "     "  on #ffffff
-273:6 "    let y = x;"  #000000 on #ffffff
-273:20 "                                                             "  on #ffffff
-274:1 "     "  on #ffffff
-274:6 "}"  #000000 on #ffffff
-274:7 "                                                                          "  on #ffffff
+273:6 "}"  #000000 on #ffffff
+273:7 "                                                                          "  on #ffffff
+274:1 "                                                                                "  on #ffffff
 275:1 "                                                                                "  on #ffffff
-276:1 "                                                                                "  on #ffffff
-277:1 "   "  on #ffffff
-277:4 "[13]Listing 4-2"  #20609f on #ffffff bold
-277:19 ": Assigning the integer value of variable x to y"  #000000 on #ffffff bold
-277:67 "              "  on #ffffff
-278:1 "                                                                                "  on #ffffff
+276:1 "   "  on #ffffff
+276:4 "[13]Listing 4-2"  #20609f on #ffffff bold
+276:19 ": Assigning the integer value of variable x to y"  #000000 on #ffffff bold
+276:67 "              "  on #ffffff
+277:1 "                                                                                "  on #ffffff
+278:1 "   "  on #ffffff
+278:4 "We can probably guess what this is doing: “Bind the value 5 to x; then,"  #000000 on #ffffff
+278:75 "      "  on #ffffff
 279:1 "   "  on #ffffff
-279:4 "We can probably guess what this is doing: “Bind the value 5 to x; then,"  #000000 on #ffffff
-279:75 "      "  on #ffffff
+279:4 "make a copy of the value in x and bind it to y.” We now have two variables,"  #000000 on #ffffff
+279:79 "  "  on #ffffff
 280:1 "   "  on #ffffff
-280:4 "make a copy of the value in x and bind it to y.” We now have two variables,"  #000000 on #ffffff
-280:79 "  "  on #ffffff
+280:4 "x and y, and both equal 5. This is indeed what is happening, because"  #000000 on #ffffff
+280:72 "         "  on #ffffff
 281:1 "   "  on #ffffff
-281:4 "x and y, and both equal 5. This is indeed what is happening, because"  #000000 on #ffffff
-281:72 "         "  on #ffffff
+281:4 "integers are simple values with a known, fixed size, and these two 5 values"  #000000 on #ffffff
+281:79 "  "  on #ffffff
 282:1 "   "  on #ffffff
-282:4 "integers are simple values with a known, fixed size, and these two 5 values"  #000000 on #ffffff
-282:79 "  "  on #ffffff
-283:1 "   "  on #ffffff
-283:4 "are pushed onto the stack."  #000000 on #ffffff
-283:30 "                                                   "  on #ffffff
-284:1 "                                                                                "  on #ffffff
-285:1 "   "  on #ffffff
-285:4 "Now let’s look at the String version:"  #000000 on #ffffff
-285:41 "                                        "  on #ffffff
+282:4 "are pushed onto the stack."  #000000 on #ffffff
+282:30 "                                                   "  on #ffffff
+283:1 "                                                                                "  on #ffffff
+284:1 "   "  on #ffffff
+284:4 "Now let’s look at the String version:"  #000000 on #ffffff
+284:41 "                                        "  on #ffffff
+285:1 "                                                                                "  on #ffffff
 286:1 "                                                                                "  on #ffffff
-287:1 "                                                                                "  on #ffffff
+287:1 "     "  on #ffffff
+287:6 "fn main() {"  #000000 on #ffffff
+287:17 "                                                                "  on #ffffff
 288:1 "     "  on #ffffff
-288:6 "fn main() {"  #000000 on #ffffff
-288:17 "                                                                "  on #ffffff
+288:6 "    let s1 = String::from(\"hello\");"  #000000 on #ffffff
+288:41 "                                        "  on #ffffff
 289:1 "     "  on #ffffff
-289:6 "    let s1 = String::from(\"hello\");"  #000000 on #ffffff
-289:41 "                                        "  on #ffffff
+289:6 "    let s2 = s1;"  #000000 on #ffffff
+289:22 "                                                           "  on #ffffff
 290:1 "     "  on #ffffff
-290:6 "    let s2 = s1;"  #000000 on #ffffff
-290:22 "                                                           "  on #ffffff
-291:1 "     "  on #ffffff
-291:6 "}"  #000000 on #ffffff
-291:7 "                                                                          "  on #ffffff
+290:6 "}"  #000000 on #ffffff
+290:7 "                                                                          "  on #ffffff
+291:1 "                                                                                "  on #ffffff
 292:1 "                                                                                "  on #ffffff
-293:1 "                                                                                "  on #ffffff
+293:1 "   "  on #ffffff
+293:4 "This looks very similar, so we might assume that the way it works would be"  #000000 on #ffffff
+293:78 "   "  on #ffffff
 294:1 "   "  on #ffffff
-294:4 "This looks very similar, so we might assume that the way it works would be"  #000000 on #ffffff
-294:78 "   "  on #ffffff
+294:4 "the same: That is, the second line would make a copy of the value in s1 and"  #000000 on #ffffff
+294:79 "  "  on #ffffff
 295:1 "   "  on #ffffff
-295:4 "the same: That is, the second line would make a copy of the value in s1 and"  #000000 on #ffffff
-295:79 "  "  on #ffffff
-296:1 "   "  on #ffffff
-296:4 "bind it to s2. But this isn’t quite what happens."  #000000 on #ffffff
-296:53 "                            "  on #ffffff
-297:1 "                                                                                "  on #ffffff
+295:4 "bind it to s2. But this isn’t quite what happens."  #000000 on #ffffff
+295:53 "                            "  on #ffffff
+296:1 "                                                                                "  on #ffffff
+297:1 "   "  on #ffffff
+297:4 "Take a look at Figure 4-1 to see what is happening to String under the"  #000000 on #ffffff
+297:74 "       "  on #ffffff
 298:1 "   "  on #ffffff
-298:4 "Take a look at Figure 4-1 to see what is happening to String under the"  #000000 on #ffffff
-298:74 "       "  on #ffffff
+298:4 "covers. A String is made up of three parts, shown on the left: a pointer to"  #000000 on #ffffff
+298:79 "  "  on #ffffff
 299:1 "   "  on #ffffff
-299:4 "covers. A String is made up of three parts, shown on the left: a pointer to"  #000000 on #ffffff
+299:4 "the memory that holds the contents of the string, a length, and a capacity."  #000000 on #ffffff
 299:79 "  "  on #ffffff
 300:1 "   "  on #ffffff
-300:4 "the memory that holds the contents of the string, a length, and a capacity."  #000000 on #ffffff
-300:79 "  "  on #ffffff
+300:4 "This group of data is stored on the stack. On the right is the memory on"  #000000 on #ffffff
+300:76 "     "  on #ffffff
 301:1 "   "  on #ffffff
-301:4 "This group of data is stored on the stack. On the right is the memory on"  #000000 on #ffffff
-301:76 "     "  on #ffffff
-302:1 "   "  on #ffffff
-302:4 "the heap that holds the contents."  #000000 on #ffffff
-302:37 "                                            "  on #ffffff
-303:1 "                                                                                "  on #ffffff
+301:4 "the heap that holds the contents."  #000000 on #ffffff
+301:37 "                                            "  on #ffffff
+302:1 "                                                                                "  on #ffffff
+303:1 "   "  on #ffffff
+303:4 "Two tables: the first table contains the representation of s1 on the stack,"  #000000 on #ffffff
+303:79 "  "  on #ffffff
 304:1 "   "  on #ffffff
-304:4 "Two tables: the first table contains the representation of s1 on the stack,"  #000000 on #ffffff
-304:79 "  "  on #ffffff
+304:4 "consisting of its length (5), capacity (5), and a pointer to the first"  #000000 on #ffffff
+304:74 "       "  on #ffffff
 305:1 "   "  on #ffffff
-305:4 "consisting of its length (5), capacity (5), and a pointer to the first"  #000000 on #ffffff
-305:74 "       "  on #ffffff
+305:4 "value in the second table. The second table contains the representation of"  #000000 on #ffffff
+305:78 "   "  on #ffffff
 306:1 "   "  on #ffffff
-306:4 "value in the second table. The second table contains the representation of"  #000000 on #ffffff
-306:78 "   "  on #ffffff
-307:1 "   "  on #ffffff
-307:4 "the string data on the heap, byte by byte."  #000000 on #ffffff
-307:46 "                                   "  on #ffffff
-308:1 "                                                                                "  on #ffffff
+306:4 "the string data on the heap, byte by byte."  #000000 on #ffffff
+306:46 "                                   "  on #ffffff
+307:1 "                                                                                "  on #ffffff
+308:1 "   "  on #ffffff
+308:4 "Figure 4-1: The representation in memory of a "  #000000 on #ffffff bold
+308:50 "String"  #000000 on #ffffff
+308:56 " holding the value"  #000000 on #ffffff bold
+308:74 "       "  on #ffffff
 309:1 "   "  on #ffffff
-309:4 "Figure 4-1: The representation in memory of a "  #000000 on #ffffff bold
-309:50 "String"  #000000 on #ffffff
-309:56 " holding the value"  #000000 on #ffffff bold
-309:74 "       "  on #ffffff
-310:1 "   "  on #ffffff
-310:4 "\"hello\""  #000000 on #ffffff
-310:11 " bound to "  #000000 on #ffffff bold
-310:21 "s1"  #000000 on #ffffff
-310:23 "                                                          "  on #ffffff
-311:1 "                                                                                "  on #ffffff
+309:4 "\"hello\""  #000000 on #ffffff
+309:11 " bound to "  #000000 on #ffffff bold
+309:21 "s1"  #000000 on #ffffff
+309:23 "                                                          "  on #ffffff
+310:1 "                                                                                "  on #ffffff
+311:1 "   "  on #ffffff
+311:4 "The length is how much memory, in bytes, the contents of the String are"  #000000 on #ffffff
+311:75 "      "  on #ffffff
 312:1 "   "  on #ffffff
-312:4 "The length is how much memory, in bytes, the contents of the String are"  #000000 on #ffffff
-312:75 "      "  on #ffffff
+312:4 "currently using. The capacity is the total amount of memory, in bytes, that"  #000000 on #ffffff
+312:79 "  "  on #ffffff
 313:1 "   "  on #ffffff
-313:4 "currently using. The capacity is the total amount of memory, in bytes, that"  #000000 on #ffffff
-313:79 "  "  on #ffffff
+313:4 "the String has received from the allocator. The difference between length"  #000000 on #ffffff
+313:77 "    "  on #ffffff
 314:1 "   "  on #ffffff
-314:4 "the String has received from the allocator. The difference between length"  #000000 on #ffffff
-314:77 "    "  on #ffffff
+314:4 "and capacity matters, but not in this context, so for now, it’s fine to"  #000000 on #ffffff
+314:75 "      "  on #ffffff
 315:1 "   "  on #ffffff
-315:4 "and capacity matters, but not in this context, so for now, it’s fine to"  #000000 on #ffffff
-315:75 "      "  on #ffffff
-316:1 "   "  on #ffffff
-316:4 "ignore the capacity."  #000000 on #ffffff
-316:24 "                                                         "  on #ffffff
-317:1 "                                                                                "  on #ffffff
+315:4 "ignore the capacity."  #000000 on #ffffff
+315:24 "                                                         "  on #ffffff
+316:1 "                                                                                "  on #ffffff
+317:1 "   "  on #ffffff
+317:4 "When we assign s1 to s2, the String data is copied, meaning we copy the"  #000000 on #ffffff
+317:75 "      "  on #ffffff
 318:1 "   "  on #ffffff
-318:4 "When we assign s1 to s2, the String data is copied, meaning we copy the"  #000000 on #ffffff
-318:75 "      "  on #ffffff
+318:4 "pointer, the length, and the capacity that are on the stack. We do not copy"  #000000 on #ffffff
+318:79 "  "  on #ffffff
 319:1 "   "  on #ffffff
-319:4 "pointer, the length, and the capacity that are on the stack. We do not copy"  #000000 on #ffffff
-319:79 "  "  on #ffffff
+319:4 "the data on the heap that the pointer refers to. In other words, the data"  #000000 on #ffffff
+319:77 "    "  on #ffffff
 320:1 "   "  on #ffffff
-320:4 "the data on the heap that the pointer refers to. In other words, the data"  #000000 on #ffffff
-320:77 "    "  on #ffffff
-321:1 "   "  on #ffffff
-321:4 "representation in memory looks like Figure 4-2."  #000000 on #ffffff
-321:51 "                              "  on #ffffff
-322:1 "                                                                                "  on #ffffff
+320:4 "representation in memory looks like Figure 4-2."  #000000 on #ffffff
+320:51 "                              "  on #ffffff
+321:1 "                                                                                "  on #ffffff
+322:1 "   "  on #ffffff
+322:4 "Three tables: tables s1 and s2 representing those strings on the stack,"  #000000 on #ffffff
+322:75 "      "  on #ffffff
 323:1 "   "  on #ffffff
-323:4 "Three tables: tables s1 and s2 representing those strings on the stack,"  #000000 on #ffffff
-323:75 "      "  on #ffffff
-324:1 "   "  on #ffffff
-324:4 "respectively, and both pointing to the same string data on the heap."  #000000 on #ffffff
-324:72 "         "  on #ffffff
-325:1 "                                                                                "  on #ffffff
+323:4 "respectively, and both pointing to the same string data on the heap."  #000000 on #ffffff
+323:72 "         "  on #ffffff
+324:1 "                                                                                "  on #ffffff
+325:1 "   "  on #ffffff
+325:4 "Figure 4-2: The representation in memory of the variable "  #000000 on #ffffff bold
+325:61 "s2"  #000000 on #ffffff
+325:63 " that has a copy"  #000000 on #ffffff bold
+325:79 "  "  on #ffffff
 326:1 "   "  on #ffffff
-326:4 "Figure 4-2: The representation in memory of the variable "  #000000 on #ffffff bold
-326:61 "s2"  #000000 on #ffffff
-326:63 " that has a copy"  #000000 on #ffffff bold
-326:79 "  "  on #ffffff
-327:1 "   "  on #ffffff
-327:4 "of the pointer, length, and capacity of "  #000000 on #ffffff bold
-327:44 "s1"  #000000 on #ffffff
-327:46 "                                   "  on #ffffff
-328:1 "                                                                                "  on #ffffff
+326:4 "of the pointer, length, and capacity of "  #000000 on #ffffff bold
+326:44 "s1"  #000000 on #ffffff
+326:46 "                                   "  on #ffffff
+327:1 "                                                                                "  on #ffffff
+328:1 "   "  on #ffffff
+328:4 "The representation does "  #000000 on #ffffff
+328:28 "not"  #000000 on #ffffff italic
+328:31 " look like Figure 4-3, which is what memory"  #000000 on #ffffff
+328:74 "       "  on #ffffff
 329:1 "   "  on #ffffff
-329:4 "The representation does "  #000000 on #ffffff
-329:28 "not"  #000000 on #ffffff italic
-329:31 " look like Figure 4-3, which is what memory"  #000000 on #ffffff
-329:74 "       "  on #ffffff
+329:4 "would look like if Rust instead copied the heap data as well. If Rust did"  #000000 on #ffffff
+329:77 "    "  on #ffffff
 330:1 "   "  on #ffffff
-330:4 "would look like if Rust instead copied the heap data as well. If Rust did"  #000000 on #ffffff
-330:77 "    "  on #ffffff
+330:4 "this, the operation s2 = s1 could be very expensive in terms of runtime"  #000000 on #ffffff
+330:75 "      "  on #ffffff
 331:1 "   "  on #ffffff
-331:4 "this, the operation s2 = s1 could be very expensive in terms of runtime"  #000000 on #ffffff
-331:75 "      "  on #ffffff
-332:1 "   "  on #ffffff
-332:4 "performance if the data on the heap were large."  #000000 on #ffffff
-332:51 "                              "  on #ffffff
-333:1 "                                                                                "  on #ffffff
+331:4 "performance if the data on the heap were large."  #000000 on #ffffff
+331:51 "                              "  on #ffffff
+332:1 "                                                                                "  on #ffffff
+333:1 "   "  on #ffffff
+333:4 "Four tables: two tables representing the stack data for s1 and s2, and each"  #000000 on #ffffff
+333:79 "  "  on #ffffff
 334:1 "   "  on #ffffff
-334:4 "Four tables: two tables representing the stack data for s1 and s2, and each"  #000000 on #ffffff
-334:79 "  "  on #ffffff
-335:1 "   "  on #ffffff
-335:4 "points to its own copy of string data on the heap."  #000000 on #ffffff
-335:54 "                           "  on #ffffff
-336:1 "                                                                                "  on #ffffff
+334:4 "points to its own copy of string data on the heap."  #000000 on #ffffff
+334:54 "                           "  on #ffffff
+335:1 "                                                                                "  on #ffffff
+336:1 "   "  on #ffffff
+336:4 "Figure 4-3: Another possibility for what "  #000000 on #ffffff bold
+336:45 "s2 = s1"  #000000 on #ffffff
+336:52 " might do if Rust copied"  #000000 on #ffffff bold
+336:76 "     "  on #ffffff
 337:1 "   "  on #ffffff
-337:4 "Figure 4-3: Another possibility for what "  #000000 on #ffffff bold
-337:45 "s2 = s1"  #000000 on #ffffff
-337:52 " might do if Rust copied"  #000000 on #ffffff bold
-337:76 "     "  on #ffffff
-338:1 "   "  on #ffffff
-338:4 "the heap data as well"  #000000 on #ffffff bold
-338:25 "                                                        "  on #ffffff
-339:1 "                                                                                "  on #ffffff
+337:4 "the heap data as well"  #000000 on #ffffff bold
+337:25 "                                                        "  on #ffffff
+338:1 "                                                                                "  on #ffffff
+339:1 "   "  on #ffffff
+339:4 "Earlier, we said that when a variable goes out of scope, Rust automatically"  #000000 on #ffffff
+339:79 "  "  on #ffffff
 340:1 "   "  on #ffffff
-340:4 "Earlier, we said that when a variable goes out of scope, Rust automatically"  #000000 on #ffffff
-340:79 "  "  on #ffffff
+340:4 "calls the drop function and cleans up the heap memory for that variable."  #000000 on #ffffff
+340:76 "     "  on #ffffff
 341:1 "   "  on #ffffff
-341:4 "calls the drop function and cleans up the heap memory for that variable."  #000000 on #ffffff
-341:76 "     "  on #ffffff
+341:4 "But Figure 4-2 shows both data pointers pointing to the same location. This"  #000000 on #ffffff
+341:79 "  "  on #ffffff
 342:1 "   "  on #ffffff
-342:4 "But Figure 4-2 shows both data pointers pointing to the same location. This"  #000000 on #ffffff
-342:79 "  "  on #ffffff
+342:4 "is a problem: When s2 and s1 go out of scope, they will both try to free"  #000000 on #ffffff
+342:76 "     "  on #ffffff
 343:1 "   "  on #ffffff
-343:4 "is a problem: When s2 and s1 go out of scope, they will both try to free"  #000000 on #ffffff
-343:76 "     "  on #ffffff
+343:4 "the same memory. This is known as a "  #000000 on #ffffff
+343:40 "double free"  #000000 on #ffffff italic
+343:51 " error and is one of the"  #000000 on #ffffff
+343:75 "      "  on #ffffff
 344:1 "   "  on #ffffff
-344:4 "the same memory. This is known as a "  #000000 on #ffffff
-344:40 "double free"  #000000 on #ffffff italic
-344:51 " error and is one of the"  #000000 on #ffffff
-344:75 "      "  on #ffffff
+344:4 "memory safety bugs we mentioned previously. Freeing memory twice can lead"  #000000 on #ffffff
+344:77 "    "  on #ffffff
 345:1 "   "  on #ffffff
-345:4 "memory safety bugs we mentioned previously. Freeing memory twice can lead"  #000000 on #ffffff
-345:77 "    "  on #ffffff
+345:4 "to memory corruption, which can potentially lead to security"  #000000 on #ffffff
+345:64 "                 "  on #ffffff
 346:1 "   "  on #ffffff
-346:4 "to memory corruption, which can potentially lead to security"  #000000 on #ffffff
-346:64 "                 "  on #ffffff
-347:1 "   "  on #ffffff
-347:4 "vulnerabilities."  #000000 on #ffffff
-347:20 "                                                             "  on #ffffff
-348:1 "                                                                                "  on #ffffff
+346:4 "vulnerabilities."  #000000 on #ffffff
+346:20 "                                                             "  on #ffffff
+347:1 "                                                                                "  on #ffffff
+348:1 "   "  on #ffffff
+348:4 "To ensure memory safety, after the line let s2 = s1;, Rust considers s1 as"  #000000 on #ffffff
+348:78 "   "  on #ffffff
 349:1 "   "  on #ffffff
-349:4 "To ensure memory safety, after the line let s2 = s1;, Rust considers s1 as"  #000000 on #ffffff
-349:78 "   "  on #ffffff
+349:4 "no longer valid. Therefore, Rust doesn’t need to free anything when s1 goes"  #000000 on #ffffff
+349:79 "  "  on #ffffff
 350:1 "   "  on #ffffff
-350:4 "no longer valid. Therefore, Rust doesn’t need to free anything when s1 goes"  #000000 on #ffffff
-350:79 "  "  on #ffffff
+350:4 "out of scope. Check out what happens when you try to use s1 after s2 is"  #000000 on #ffffff
+350:75 "      "  on #ffffff
 351:1 "   "  on #ffffff
-351:4 "out of scope. Check out what happens when you try to use s1 after s2 is"  #000000 on #ffffff
-351:75 "      "  on #ffffff
-352:1 "   "  on #ffffff
-352:4 "created; it won’t work:"  #000000 on #ffffff
-352:27 "                                                      "  on #ffffff
+351:4 "created; it won’t work:"  #000000 on #ffffff
+351:27 "                                                      "  on #ffffff
+352:1 "                                                                                "  on #ffffff
 353:1 "                                                                                "  on #ffffff
-354:1 "                                                                                "  on #ffffff
+354:1 "     "  on #ffffff
+354:6 "fn main() {"  #000000 on #ffffff
+354:17 "                                                                "  on #ffffff
 355:1 "     "  on #ffffff
-355:6 "fn main() {"  #000000 on #ffffff
-355:17 "                                                                "  on #ffffff
+355:6 "    let s1 = String::from(\"hello\");"  #000000 on #ffffff
+355:41 "                                        "  on #ffffff
 356:1 "     "  on #ffffff
-356:6 "    let s1 = String::from(\"hello\");"  #000000 on #ffffff
-356:41 "                                        "  on #ffffff
-357:1 "     "  on #ffffff
-357:6 "    let s2 = s1;"  #000000 on #ffffff
-357:22 "                                                           "  on #ffffff
-358:1 "                                                                                "  on #ffffff
+356:6 "    let s2 = s1;"  #000000 on #ffffff
+356:22 "                                                           "  on #ffffff
+357:1 "                                                                                "  on #ffffff
+358:1 "     "  on #ffffff
+358:6 "    println!(\"{s1}, world!\");"  #000000 on #ffffff
+358:35 "                                              "  on #ffffff
 359:1 "     "  on #ffffff
-359:6 "    println!(\"{s1}, world!\");"  #000000 on #ffffff
-359:35 "                                              "  on #ffffff
-360:1 "     "  on #ffffff
-360:6 "}"  #000000 on #ffffff
-360:7 "                                                                          "  on #ffffff
+359:6 "}"  #000000 on #ffffff
+359:7 "                                                                          "  on #ffffff
+360:1 "                                                                                "  on #ffffff
 361:1 "                                                                                "  on #ffffff
-362:1 "                                                                                "  on #ffffff
+362:1 "   "  on #ffffff
+362:4 "You’ll get an error like this because Rust prevents you from using the"  #000000 on #ffffff
+362:74 "       "  on #ffffff
 363:1 "   "  on #ffffff
-363:4 "You’ll get an error like this because Rust prevents you from using the"  #000000 on #ffffff
-363:74 "       "  on #ffffff
-364:1 "   "  on #ffffff
-364:4 "invalidated reference:"  #000000 on #ffffff
-364:26 "                                                       "  on #ffffff
+363:4 "invalidated reference:"  #000000 on #ffffff
+363:26 "                                                       "  on #ffffff
+364:1 "                                                                                "  on #ffffff
 365:1 "                                                                                "  on #ffffff
-366:1 "                                                                                "  on #ffffff
+366:1 "     "  on #ffffff
+366:6 "$ cargo run"  #000000 on #ffffff
+366:17 "                                                                "  on #ffffff
 367:1 "     "  on #ffffff
-367:6 "$ cargo run"  #000000 on #ffffff
-367:17 "                                                                "  on #ffffff
+367:6 "   Compiling ownership v0.1.0 (file:///projects/ownership)"  #000000 on #ffffff
+367:64 "                 "  on #ffffff
 368:1 "     "  on #ffffff
-368:6 "   Compiling ownership v0.1.0 (file:///projects/ownership)"  #000000 on #ffffff
-368:64 "                 "  on #ffffff
+368:6 "error[E0382]: borrow of moved value: `s1`"  #000000 on #ffffff
+368:47 "                                  "  on #ffffff
 369:1 "     "  on #ffffff
-369:6 "error[E0382]: borrow of moved value: `s1`"  #000000 on #ffffff
-369:47 "                                  "  on #ffffff
+369:6 " --> src/main.rs:5:16"  #000000 on #ffffff
+369:27 "                                                      "  on #ffffff
 370:1 "     "  on #ffffff
-370:6 " --> src/main.rs:5:16"  #000000 on #ffffff
-370:27 "                                                      "  on #ffffff
+370:6 "  |"  #000000 on #ffffff
+370:9 "                                                                        "  on #ffffff
 371:1 "     "  on #ffffff
-371:6 "  |"  #000000 on #ffffff
-371:9 "                                                                        "  on #ffffff
+371:6 "2 |     let s1 = String::from(\"hello\");"  #000000 on #ffffff
+371:45 "                                    "  on #ffffff
 372:1 "     "  on #ffffff
-372:6 "2 |     let s1 = String::from(\"hello\");"  #000000 on #ffffff
-372:45 "                                    "  on #ffffff
+372:6 "  |         -- move occurs because `s1` has type `String`, which does not i"  #000000 on #ffffff
+372:81 "mplement the `Copy` trait"  #000000
 373:1 "     "  on #ffffff
-373:6 "  |         -- move occurs because `s1` has type `String`, which does not i"  #000000 on #ffffff
-373:81 "mplement the `Copy` trait"  #000000
+373:6 "3 |     let s2 = s1;"  #000000 on #ffffff
+373:26 "                                                       "  on #ffffff
 374:1 "     "  on #ffffff
-374:6 "3 |     let s2 = s1;"  #000000 on #ffffff
-374:26 "                                                       "  on #ffffff
+374:6 "  |              -- value moved here"  #000000 on #ffffff
+374:42 "                                       "  on #ffffff
 375:1 "     "  on #ffffff
-375:6 "  |              -- value moved here"  #000000 on #ffffff
-375:42 "                                       "  on #ffffff
+375:6 "4 |"  #000000 on #ffffff
+375:9 "                                                                        "  on #ffffff
 376:1 "     "  on #ffffff
-376:6 "4 |"  #000000 on #ffffff
-376:9 "                                                                        "  on #ffffff
+376:6 "5 |     println!(\"{s1}, world!\");"  #000000 on #ffffff
+376:39 "                                          "  on #ffffff
 377:1 "     "  on #ffffff
-377:6 "5 |     println!(\"{s1}, world!\");"  #000000 on #ffffff
-377:39 "                                          "  on #ffffff
+377:6 "  |                ^^ value borrowed here after move"  #000000 on #ffffff
+377:58 "                       "  on #ffffff
 378:1 "     "  on #ffffff
-378:6 "  |                ^^ value borrowed here after move"  #000000 on #ffffff
-378:58 "                       "  on #ffffff
+378:6 "  |"  #000000 on #ffffff
+378:9 "                                                                        "  on #ffffff
 379:1 "     "  on #ffffff
-379:6 "  |"  #000000 on #ffffff
-379:9 "                                                                        "  on #ffffff
+379:6 "help: consider cloning the value if the performance cost is acceptable"  #000000 on #ffffff
+379:76 "     "  on #ffffff
 380:1 "     "  on #ffffff
-380:6 "help: consider cloning the value if the performance cost is acceptable"  #000000 on #ffffff
-380:76 "     "  on #ffffff
+380:6 "  |"  #000000 on #ffffff
+380:9 "                                                                        "  on #ffffff
 381:1 "     "  on #ffffff
-381:6 "  |"  #000000 on #ffffff
-381:9 "                                                                        "  on #ffffff
+381:6 "3 |     let s2 = s1.clone();"  #000000 on #ffffff
+381:34 "                                               "  on #ffffff
 382:1 "     "  on #ffffff
-382:6 "3 |     let s2 = s1.clone();"  #000000 on #ffffff
-382:34 "                                               "  on #ffffff
-383:1 "     "  on #ffffff
-383:6 "  |                ++++++++"  #000000 on #ffffff
-383:33 "                                                "  on #ffffff
-384:1 "                                                                                "  on #ffffff
+382:6 "  |                ++++++++"  #000000 on #ffffff
+382:33 "                                                "  on #ffffff
+383:1 "                                                                                "  on #ffffff
+384:1 "     "  on #ffffff
+384:6 "For more information about this error, try `rustc --explain E0382`."  #000000 on #ffffff
+384:73 "        "  on #ffffff
 385:1 "     "  on #ffffff
-385:6 "For more information about this error, try `rustc --explain E0382`."  #000000 on #ffffff
-385:73 "        "  on #ffffff
-386:1 "     "  on #ffffff
-386:6 "error: could not compile `ownership` (bin \"ownership\") due to 1 previous er"  #000000 on #ffffff
-386:81 "ror"  #000000
+385:6 "error: could not compile `ownership` (bin \"ownership\") due to 1 previous er"  #000000 on #ffffff
+385:81 "ror"  #000000
+386:1 "                                                                                "  on #ffffff
 387:1 "                                                                                "  on #ffffff
-388:1 "                                                                                "  on #ffffff
+388:1 "   "  on #ffffff
+388:4 "If you’ve heard the terms "  #000000 on #ffffff
+388:30 "shallow copy"  #000000 on #ffffff italic
+388:42 " and "  #000000 on #ffffff
+388:47 "deep copy"  #000000 on #ffffff italic
+388:56 " while working with"  #000000 on #ffffff
+388:75 "      "  on #ffffff
 389:1 "   "  on #ffffff
-389:4 "If you’ve heard the terms "  #000000 on #ffffff
-389:30 "shallow copy"  #000000 on #ffffff italic
-389:42 " and "  #000000 on #ffffff
-389:47 "deep copy"  #000000 on #ffffff italic
-389:56 " while working with"  #000000 on #ffffff
-389:75 "      "  on #ffffff
+389:4 "other languages, the concept of copying the pointer, length, and capacity"  #000000 on #ffffff
+389:77 "    "  on #ffffff
 390:1 "   "  on #ffffff
-390:4 "other languages, the concept of copying the pointer, length, and capacity"  #000000 on #ffffff
-390:77 "    "  on #ffffff
+390:4 "without copying the data probably sounds like making a shallow copy. But"  #000000 on #ffffff
+390:76 "     "  on #ffffff
 391:1 "   "  on #ffffff
-391:4 "without copying the data probably sounds like making a shallow copy. But"  #000000 on #ffffff
-391:76 "     "  on #ffffff
+391:4 "because Rust also invalidates the first variable, instead of being called a"  #000000 on #ffffff
+391:79 "  "  on #ffffff
 392:1 "   "  on #ffffff
-392:4 "because Rust also invalidates the first variable, instead of being called a"  #000000 on #ffffff
-392:79 "  "  on #ffffff
+392:4 "shallow copy, it’s known as a "  #000000 on #ffffff
+392:34 "move"  #000000 on #ffffff italic
+392:38 ". In this example, we would say that s1"  #000000 on #ffffff
+392:77 "    "  on #ffffff
 393:1 "   "  on #ffffff
-393:4 "shallow copy, it’s known as a "  #000000 on #ffffff
-393:34 "move"  #000000 on #ffffff italic
-393:38 ". In this example, we would say that s1"  #000000 on #ffffff
-393:77 "    "  on #ffffff
-394:1 "   "  on #ffffff
-394:4 "was "  #000000 on #ffffff
-394:8 "moved"  #000000 on #ffffff italic
-394:13 " into s2. So, what actually happens is shown in Figure 4-4."  #000000 on #ffffff
-394:72 "         "  on #ffffff
-395:1 "                                                                                "  on #ffffff
+393:4 "was "  #000000 on #ffffff
+393:8 "moved"  #000000 on #ffffff italic
+393:13 " into s2. So, what actually happens is shown in Figure 4-4."  #000000 on #ffffff
+393:72 "         "  on #ffffff
+394:1 "                                                                                "  on #ffffff
+395:1 "   "  on #ffffff
+395:4 "Three tables: tables s1 and s2 representing those strings on the stack,"  #000000 on #ffffff
+395:75 "      "  on #ffffff
 396:1 "   "  on #ffffff
-396:4 "Three tables: tables s1 and s2 representing those strings on the stack,"  #000000 on #ffffff
-396:75 "      "  on #ffffff
+396:4 "respectively, and both pointing to the same string data on the heap. Table"  #000000 on #ffffff
+396:78 "   "  on #ffffff
 397:1 "   "  on #ffffff
-397:4 "respectively, and both pointing to the same string data on the heap. Table"  #000000 on #ffffff
-397:78 "   "  on #ffffff
+397:4 "s1 is grayed out because s1 is no longer valid; only s2 can be used to"  #000000 on #ffffff
+397:74 "       "  on #ffffff
 398:1 "   "  on #ffffff
-398:4 "s1 is grayed out because s1 is no longer valid; only s2 can be used to"  #000000 on #ffffff
-398:74 "       "  on #ffffff
-399:1 "   "  on #ffffff
-399:4 "access the heap data."  #000000 on #ffffff
-399:25 "                                                        "  on #ffffff
-400:1 "                                                                                "  on #ffffff
-401:1 "   "  on #ffffff
-401:4 "Figure 4-4: The representation in memory after "  #000000 on #ffffff bold
-401:51 "s1"  #000000 on #ffffff
-401:53 " has been invalidated"  #000000 on #ffffff bold
-401:74 "       "  on #ffffff
-402:1 "                                                                                "  on #ffffff
+398:4 "access the heap data."  #000000 on #ffffff
+398:25 "                                                        "  on #ffffff
+399:1 "                                                                                "  on #ffffff
+400:1 "   "  on #ffffff
+400:4 "Figure 4-4: The representation in memory after "  #000000 on #ffffff bold
+400:51 "s1"  #000000 on #ffffff
+400:53 " has been invalidated"  #000000 on #ffffff bold
+400:74 "       "  on #ffffff
+401:1 "                                                                                "  on #ffffff
+402:1 "   "  on #ffffff
+402:4 "That solves our problem! With only s2 valid, when it goes out of scope it"  #000000 on #ffffff
+402:77 "    "  on #ffffff
 403:1 "   "  on #ffffff
-403:4 "That solves our problem! With only s2 valid, when it goes out of scope it"  #000000 on #ffffff
-403:77 "    "  on #ffffff
-404:1 "   "  on #ffffff
-404:4 "alone will free the memory, and we’re done."  #000000 on #ffffff
-404:47 "                                  "  on #ffffff
-405:1 "                                                                                "  on #ffffff
+403:4 "alone will free the memory, and we’re done."  #000000 on #ffffff
+403:47 "                                  "  on #ffffff
+404:1 "                                                                                "  on #ffffff
+405:1 "   "  on #ffffff
+405:4 "In addition, there’s a design choice that’s implied by this: Rust will"  #000000 on #ffffff
+405:74 "       "  on #ffffff
 406:1 "   "  on #ffffff
-406:4 "In addition, there’s a design choice that’s implied by this: Rust will"  #000000 on #ffffff
-406:74 "       "  on #ffffff
+406:4 "never automatically create “deep” copies of your data. Therefore, any"  #000000 on #ffffff
+406:73 "        "  on #ffffff
 407:1 "   "  on #ffffff
-407:4 "never automatically create “deep” copies of your data. Therefore, any"  #000000 on #ffffff
-407:73 "        "  on #ffffff
+407:4 "automatic"  #000000 on #ffffff italic
+407:13 " copying can be assumed to be inexpensive in terms of runtime"  #000000 on #ffffff
+407:74 "       "  on #ffffff
 408:1 "   "  on #ffffff
-408:4 "automatic"  #000000 on #ffffff italic
-408:13 " copying can be assumed to be inexpensive in terms of runtime"  #000000 on #ffffff
-408:74 "       "  on #ffffff
-409:1 "   "  on #ffffff
-409:4 "performance."  #000000 on #ffffff
-409:16 "                                                                 "  on #ffffff
-410:1 "                                                                                "  on #ffffff
-411:1 "   "  on #ffffff
-411:4 "[14]Scope and Assignment"  #000000 on #ffffff bold
-411:28 "                                                     "  on #ffffff
-412:1 "                                                                                "  on #ffffff
+408:4 "performance."  #000000 on #ffffff
+408:16 "                                                                 "  on #ffffff
+409:1 "                                                                                "  on #ffffff
+410:1 "   "  on #ffffff
+410:4 "[14]Scope and Assignment"  #000000 on #ffffff bold
+410:28 "                                                     "  on #ffffff
+411:1 "                                                                                "  on #ffffff
+412:1 "   "  on #ffffff
+412:4 "The inverse of this is true for the relationship between scoping,"  #000000 on #ffffff
+412:69 "            "  on #ffffff
 413:1 "   "  on #ffffff
-413:4 "The inverse of this is true for the relationship between scoping,"  #000000 on #ffffff
-413:69 "            "  on #ffffff
+413:4 "ownership, and memory being freed via the drop function as well. When you"  #000000 on #ffffff
+413:77 "    "  on #ffffff
 414:1 "   "  on #ffffff
-414:4 "ownership, and memory being freed via the drop function as well. When you"  #000000 on #ffffff
-414:77 "    "  on #ffffff
+414:4 "assign a completely new value to an existing variable, Rust will call drop"  #000000 on #ffffff
+414:78 "   "  on #ffffff
 415:1 "   "  on #ffffff
-415:4 "assign a completely new value to an existing variable, Rust will call drop"  #000000 on #ffffff
-415:78 "   "  on #ffffff
+415:4 "and free the original value’s memory immediately. Consider this code, for"  #000000 on #ffffff
+415:77 "    "  on #ffffff
 416:1 "   "  on #ffffff
-416:4 "and free the original value’s memory immediately. Consider this code, for"  #000000 on #ffffff
-416:77 "    "  on #ffffff
-417:1 "   "  on #ffffff
-417:4 "example:"  #000000 on #ffffff
-417:12 "                                                                     "  on #ffffff
+416:4 "example:"  #000000 on #ffffff
+416:12 "                                                                     "  on #ffffff
+417:1 "                                                                                "  on #ffffff
 418:1 "                                                                                "  on #ffffff
-419:1 "                                                                                "  on #ffffff
+419:1 "     "  on #ffffff
+419:6 "fn main() {"  #000000 on #ffffff
+419:17 "                                                                "  on #ffffff
 420:1 "     "  on #ffffff
-420:6 "fn main() {"  #000000 on #ffffff
-420:17 "                                                                "  on #ffffff
+420:6 "    let mut s = String::from(\"hello\");"  #000000 on #ffffff
+420:44 "                                     "  on #ffffff
 421:1 "     "  on #ffffff
-421:6 "    let mut s = String::from(\"hello\");"  #000000 on #ffffff
-421:44 "                                     "  on #ffffff
-422:1 "     "  on #ffffff
-422:6 "    s = String::from(\"ahoy\");"  #000000 on #ffffff
-422:35 "                                              "  on #ffffff
-423:1 "                                                                                "  on #ffffff
+421:6 "    s = String::from(\"ahoy\");"  #000000 on #ffffff
+421:35 "                                              "  on #ffffff
+422:1 "                                                                                "  on #ffffff
+423:1 "     "  on #ffffff
+423:6 "    println!(\"{s}, world!\");"  #000000 on #ffffff
+423:34 "                                               "  on #ffffff
 424:1 "     "  on #ffffff
-424:6 "    println!(\"{s}, world!\");"  #000000 on #ffffff
-424:34 "                                               "  on #ffffff
-425:1 "     "  on #ffffff
-425:6 "}"  #000000 on #ffffff
-425:7 "                                                                          "  on #ffffff
+424:6 "}"  #000000 on #ffffff
+424:7 "                                                                          "  on #ffffff
+425:1 "                                                                                "  on #ffffff
 426:1 "                                                                                "  on #ffffff
-427:1 "                                                                                "  on #ffffff
+427:1 "   "  on #ffffff
+427:4 "We initially declare a variable s and bind it to a String with the value"  #000000 on #ffffff
+427:76 "     "  on #ffffff
 428:1 "   "  on #ffffff
-428:4 "We initially declare a variable s and bind it to a String with the value"  #000000 on #ffffff
-428:76 "     "  on #ffffff
+428:4 "\"hello\". Then, we immediately create a new String with the value \"ahoy\" and"  #000000 on #ffffff
+428:79 "  "  on #ffffff
 429:1 "   "  on #ffffff
-429:4 "\"hello\". Then, we immediately create a new String with the value \"ahoy\" and"  #000000 on #ffffff
-429:79 "  "  on #ffffff
+429:4 "assign it to s. At this point, nothing is referring to the original value"  #000000 on #ffffff
+429:77 "    "  on #ffffff
 430:1 "   "  on #ffffff
-430:4 "assign it to s. At this point, nothing is referring to the original value"  #000000 on #ffffff
-430:77 "    "  on #ffffff
-431:1 "   "  on #ffffff
-431:4 "on the heap at all. Figure 4-5 illustrates the stack and heap data now:"  #000000 on #ffffff
-431:75 "      "  on #ffffff
-432:1 "                                                                                "  on #ffffff
+430:4 "on the heap at all. Figure 4-5 illustrates the stack and heap data now:"  #000000 on #ffffff
+430:75 "      "  on #ffffff
+431:1 "                                                                                "  on #ffffff
+432:1 "   "  on #ffffff
+432:4 "One table representing the string value on the stack, pointing to the"  #000000 on #ffffff
+432:73 "        "  on #ffffff
 433:1 "   "  on #ffffff
-433:4 "One table representing the string value on the stack, pointing to the"  #000000 on #ffffff
-433:73 "        "  on #ffffff
+433:4 "second piece of string data (ahoy) on the heap, with the original string"  #000000 on #ffffff
+433:76 "     "  on #ffffff
 434:1 "   "  on #ffffff
-434:4 "second piece of string data (ahoy) on the heap, with the original string"  #000000 on #ffffff
-434:76 "     "  on #ffffff
-435:1 "   "  on #ffffff
-435:4 "data (hello) grayed out because it cannot be accessed anymore."  #000000 on #ffffff
-435:66 "               "  on #ffffff
-436:1 "                                                                                "  on #ffffff
+434:4 "data (hello) grayed out because it cannot be accessed anymore."  #000000 on #ffffff
+434:66 "               "  on #ffffff
+435:1 "                                                                                "  on #ffffff
+436:1 "   "  on #ffffff
+436:4 "Figure 4-5: The representation in memory after the initial value has been"  #000000 on #ffffff bold
+436:77 "    "  on #ffffff
 437:1 "   "  on #ffffff
-437:4 "Figure 4-5: The representation in memory after the initial value has been"  #000000 on #ffffff bold
-437:77 "    "  on #ffffff
-438:1 "   "  on #ffffff
-438:4 "replaced in its entirety"  #000000 on #ffffff bold
-438:28 "                                                     "  on #ffffff
-439:1 "                                                                                "  on #ffffff
+437:4 "replaced in its entirety"  #000000 on #ffffff bold
+437:28 "                                                     "  on #ffffff
+438:1 "                                                                                "  on #ffffff
+439:1 "   "  on #ffffff
+439:4 "The original string thus immediately goes out of scope. Rust will run the"  #000000 on #ffffff
+439:77 "    "  on #ffffff
 440:1 "   "  on #ffffff
-440:4 "The original string thus immediately goes out of scope. Rust will run the"  #000000 on #ffffff
-440:77 "    "  on #ffffff
+440:4 "drop function on it and its memory will be freed right away. When we print"  #000000 on #ffffff
+440:78 "   "  on #ffffff
 441:1 "   "  on #ffffff
-441:4 "drop function on it and its memory will be freed right away. When we print"  #000000 on #ffffff
-441:78 "   "  on #ffffff
-442:1 "   "  on #ffffff
-442:4 "the value at the end, it will be \"ahoy, world!\"."  #000000 on #ffffff
-442:52 "                             "  on #ffffff
-443:1 "                                                                                "  on #ffffff
-444:1 "   "  on #ffffff
-444:4 "[15]Variables and Data Interacting with Clone"  #000000 on #ffffff bold
-444:49 "                                "  on #ffffff
-445:1 "                                                                                "  on #ffffff
+441:4 "the value at the end, it will be \"ahoy, world!\"."  #000000 on #ffffff
+441:52 "                             "  on #ffffff
+442:1 "                                                                                "  on #ffffff
+443:1 "   "  on #ffffff
+443:4 "[15]Variables and Data Interacting with Clone"  #000000 on #ffffff bold
+443:49 "                                "  on #ffffff
+444:1 "                                                                                "  on #ffffff
+445:1 "   "  on #ffffff
+445:4 "If we "  #000000 on #ffffff
+445:10 "do"  #000000 on #ffffff italic
+445:12 " want to deeply copy the heap data of the String, not just the"  #000000 on #ffffff
+445:74 "       "  on #ffffff
 446:1 "   "  on #ffffff
-446:4 "If we "  #000000 on #ffffff
-446:10 "do"  #000000 on #ffffff italic
-446:12 " want to deeply copy the heap data of the String, not just the"  #000000 on #ffffff
-446:74 "       "  on #ffffff
+446:4 "stack data, we can use a common method called clone. We’ll discuss method"  #000000 on #ffffff
+446:77 "    "  on #ffffff
 447:1 "   "  on #ffffff
-447:4 "stack data, we can use a common method called clone. We’ll discuss method"  #000000 on #ffffff
-447:77 "    "  on #ffffff
+447:4 "syntax in Chapter 5, but because methods are a common feature in many"  #000000 on #ffffff
+447:73 "        "  on #ffffff
 448:1 "   "  on #ffffff
-448:4 "syntax in Chapter 5, but because methods are a common feature in many"  #000000 on #ffffff
-448:73 "        "  on #ffffff
-449:1 "   "  on #ffffff
-449:4 "programming languages, you’ve probably seen them before."  #000000 on #ffffff
-449:60 "                     "  on #ffffff
-450:1 "                                                                                "  on #ffffff
-451:1 "   "  on #ffffff
-451:4 "Here’s an example of the clone method in action:"  #000000 on #ffffff
-451:52 "                             "  on #ffffff
+448:4 "programming languages, you’ve probably seen them before."  #000000 on #ffffff
+448:60 "                     "  on #ffffff
+449:1 "                                                                                "  on #ffffff
+450:1 "   "  on #ffffff
+450:4 "Here’s an example of the clone method in action:"  #000000 on #ffffff
+450:52 "                             "  on #ffffff
+451:1 "                                                                                "  on #ffffff
 452:1 "                                                                                "  on #ffffff
-453:1 "                                                                                "  on #ffffff
+453:1 "     "  on #ffffff
+453:6 "fn main() {"  #000000 on #ffffff
+453:17 "                                                                "  on #ffffff
 454:1 "     "  on #ffffff
-454:6 "fn main() {"  #000000 on #ffffff
-454:17 "                                                                "  on #ffffff
+454:6 "    let s1 = String::from(\"hello\");"  #000000 on #ffffff
+454:41 "                                        "  on #ffffff
 455:1 "     "  on #ffffff
-455:6 "    let s1 = String::from(\"hello\");"  #000000 on #ffffff
-455:41 "                                        "  on #ffffff
-456:1 "     "  on #ffffff
-456:6 "    let s2 = s1.clone();"  #000000 on #ffffff
-456:30 "                                                   "  on #ffffff
-457:1 "                                                                                "  on #ffffff
+455:6 "    let s2 = s1.clone();"  #000000 on #ffffff
+455:30 "                                                   "  on #ffffff
+456:1 "                                                                                "  on #ffffff
+457:1 "     "  on #ffffff
+457:6 "    println!(\"s1 = {s1}, s2 = {s2}\");"  #000000 on #ffffff
+457:43 "                                      "  on #ffffff
 458:1 "     "  on #ffffff
-458:6 "    println!(\"s1 = {s1}, s2 = {s2}\");"  #000000 on #ffffff
-458:43 "                                      "  on #ffffff
-459:1 "     "  on #ffffff
-459:6 "}"  #000000 on #ffffff
-459:7 "                                                                          "  on #ffffff
+458:6 "}"  #000000 on #ffffff
+458:7 "                                                                          "  on #ffffff
+459:1 "                                                                                "  on #ffffff
 460:1 "                                                                                "  on #ffffff
-461:1 "                                                                                "  on #ffffff
+461:1 "   "  on #ffffff
+461:4 "This works just fine and explicitly produces the behavior shown in Figure"  #000000 on #ffffff
+461:77 "    "  on #ffffff
 462:1 "   "  on #ffffff
-462:4 "This works just fine and explicitly produces the behavior shown in Figure"  #000000 on #ffffff
-462:77 "    "  on #ffffff
-463:1 "   "  on #ffffff
-463:4 "4-3, where the heap data "  #000000 on #ffffff
-463:29 "does"  #000000 on #ffffff italic
-463:33 " get copied."  #000000 on #ffffff
-463:45 "                                    "  on #ffffff
-464:1 "                                                                                "  on #ffffff
+462:4 "4-3, where the heap data "  #000000 on #ffffff
+462:29 "does"  #000000 on #ffffff italic
+462:33 " get copied."  #000000 on #ffffff
+462:45 "                                    "  on #ffffff
+463:1 "                                                                                "  on #ffffff
+464:1 "   "  on #ffffff
+464:4 "When you see a call to clone, you know that some arbitrary code is being"  #000000 on #ffffff
+464:76 "     "  on #ffffff
 465:1 "   "  on #ffffff
-465:4 "When you see a call to clone, you know that some arbitrary code is being"  #000000 on #ffffff
-465:76 "     "  on #ffffff
+465:4 "executed and that code may be expensive. It’s a visual indicator that"  #000000 on #ffffff
+465:73 "        "  on #ffffff
 466:1 "   "  on #ffffff
-466:4 "executed and that code may be expensive. It’s a visual indicator that"  #000000 on #ffffff
-466:73 "        "  on #ffffff
-467:1 "   "  on #ffffff
-467:4 "something different is going on."  #000000 on #ffffff
-467:36 "                                             "  on #ffffff
-468:1 "                                                                                "  on #ffffff
-469:1 "   "  on #ffffff
-469:4 "[16]Stack-Only Data: Copy"  #000000 on #ffffff bold
-469:29 "                                                    "  on #ffffff
-470:1 "                                                                                "  on #ffffff
+466:4 "something different is going on."  #000000 on #ffffff
+466:36 "                                             "  on #ffffff
+467:1 "                                                                                "  on #ffffff
+468:1 "   "  on #ffffff
+468:4 "[16]Stack-Only Data: Copy"  #000000 on #ffffff bold
+468:29 "                                                    "  on #ffffff
+469:1 "                                                                                "  on #ffffff
+470:1 "   "  on #ffffff
+470:4 "There’s another wrinkle we haven’t talked about yet. This code using"  #000000 on #ffffff
+470:72 "         "  on #ffffff
 471:1 "   "  on #ffffff
-471:4 "There’s another wrinkle we haven’t talked about yet. This code using"  #000000 on #ffffff
-471:72 "         "  on #ffffff
-472:1 "   "  on #ffffff
-472:4 "integers—part of which was shown in Listing 4-2—works and is valid:"  #000000 on #ffffff
-472:71 "          "  on #ffffff
+471:4 "integers—part of which was shown in Listing 4-2—works and is valid:"  #000000 on #ffffff
+471:71 "          "  on #ffffff
+472:1 "                                                                                "  on #ffffff
 473:1 "                                                                                "  on #ffffff
-474:1 "                                                                                "  on #ffffff
+474:1 "     "  on #ffffff
+474:6 "fn main() {"  #000000 on #ffffff
+474:17 "                                                                "  on #ffffff
 475:1 "     "  on #ffffff
-475:6 "fn main() {"  #000000 on #ffffff
-475:17 "                                                                "  on #ffffff
+475:6 "    let x = 5;"  #000000 on #ffffff
+475:20 "                                                             "  on #ffffff
 476:1 "     "  on #ffffff
-476:6 "    let x = 5;"  #000000 on #ffffff
+476:6 "    let y = x;"  #000000 on #ffffff
 476:20 "                                                             "  on #ffffff
-477:1 "     "  on #ffffff
-477:6 "    let y = x;"  #000000 on #ffffff
-477:20 "                                                             "  on #ffffff
-478:1 "                                                                                "  on #ffffff
+477:1 "                                                                                "  on #ffffff
+478:1 "     "  on #ffffff
+478:6 "    println!(\"x = {x}, y = {y}\");"  #000000 on #ffffff
+478:39 "                                          "  on #ffffff
 479:1 "     "  on #ffffff
-479:6 "    println!(\"x = {x}, y = {y}\");"  #000000 on #ffffff
-479:39 "                                          "  on #ffffff
-480:1 "     "  on #ffffff
-480:6 "}"  #000000 on #ffffff
-480:7 "                                                                          "  on #ffffff
+479:6 "}"  #000000 on #ffffff
+479:7 "                                                                          "  on #ffffff
+480:1 "                                                                                "  on #ffffff
 481:1 "                                                                                "  on #ffffff
-482:1 "                                                                                "  on #ffffff
+482:1 "   "  on #ffffff
+482:4 "But this code seems to contradict what we just learned: We don’t have a"  #000000 on #ffffff
+482:75 "      "  on #ffffff
 483:1 "   "  on #ffffff
-483:4 "But this code seems to contradict what we just learned: We don’t have a"  #000000 on #ffffff
-483:75 "      "  on #ffffff
-484:1 "   "  on #ffffff
-484:4 "call to clone, but x is still valid and wasn’t moved into y."  #000000 on #ffffff
-484:64 "                 "  on #ffffff
-485:1 "                                                                                "  on #ffffff
+483:4 "call to clone, but x is still valid and wasn’t moved into y."  #000000 on #ffffff
+483:64 "                 "  on #ffffff
+484:1 "                                                                                "  on #ffffff
+485:1 "   "  on #ffffff
+485:4 "The reason is that types such as integers that have a known size at compile"  #000000 on #ffffff
+485:79 "  "  on #ffffff
 486:1 "   "  on #ffffff
-486:4 "The reason is that types such as integers that have a known size at compile"  #000000 on #ffffff
-486:79 "  "  on #ffffff
+486:4 "time are stored entirely on the stack, so copies of the actual values are"  #000000 on #ffffff
+486:77 "    "  on #ffffff
 487:1 "   "  on #ffffff
-487:4 "time are stored entirely on the stack, so copies of the actual values are"  #000000 on #ffffff
-487:77 "    "  on #ffffff
+487:4 "quick to make. That means there’s no reason we would want to prevent x from"  #000000 on #ffffff
+487:79 "  "  on #ffffff
 488:1 "   "  on #ffffff
-488:4 "quick to make. That means there’s no reason we would want to prevent x from"  #000000 on #ffffff
-488:79 "  "  on #ffffff
+488:4 "being valid after we create the variable y. In other words, there’s no"  #000000 on #ffffff
+488:74 "       "  on #ffffff
 489:1 "   "  on #ffffff
-489:4 "being valid after we create the variable y. In other words, there’s no"  #000000 on #ffffff
-489:74 "       "  on #ffffff
+489:4 "difference between deep and shallow copying here, so calling clone wouldn’t"  #000000 on #ffffff
+489:79 "  "  on #ffffff
 490:1 "   "  on #ffffff
-490:4 "difference between deep and shallow copying here, so calling clone wouldn’t"  #000000 on #ffffff
-490:79 "  "  on #ffffff
+490:4 "do anything different from the usual shallow copying, and we can leave it"  #000000 on #ffffff
+490:77 "    "  on #ffffff
 491:1 "   "  on #ffffff
-491:4 "do anything different from the usual shallow copying, and we can leave it"  #000000 on #ffffff
-491:77 "    "  on #ffffff
-492:1 "   "  on #ffffff
-492:4 "out."  #000000 on #ffffff
-492:8 "                                                                         "  on #ffffff
-493:1 "                                                                                "  on #ffffff
+491:4 "out."  #000000 on #ffffff
+491:8 "                                                                         "  on #ffffff
+492:1 "                                                                                "  on #ffffff
+493:1 "   "  on #ffffff
+493:4 "Rust has a special annotation called the Copy trait that we can place on"  #000000 on #ffffff
+493:76 "     "  on #ffffff
 494:1 "   "  on #ffffff
-494:4 "Rust has a special annotation called the Copy trait that we can place on"  #000000 on #ffffff
-494:76 "     "  on #ffffff
+494:4 "types that are stored on the stack, as integers are (we’ll talk more about"  #000000 on #ffffff
+494:78 "   "  on #ffffff
 495:1 "   "  on #ffffff
-495:4 "types that are stored on the stack, as integers are (we’ll talk more about"  #000000 on #ffffff
-495:78 "   "  on #ffffff
+495:4 "traits in "  #000000 on #ffffff
+495:14 "[17]Chapter 10"  #20609f on #ffffff
+495:28 "). If a type implements the Copy trait, variables"  #000000 on #ffffff
+495:77 "    "  on #ffffff
 496:1 "   "  on #ffffff
-496:4 "traits in "  #000000 on #ffffff
-496:14 "[17]Chapter 10"  #20609f on #ffffff
-496:28 "). If a type implements the Copy trait, variables"  #000000 on #ffffff
-496:77 "    "  on #ffffff
+496:4 "that use it do not move, but rather are trivially copied, making them still"  #000000 on #ffffff
+496:79 "  "  on #ffffff
 497:1 "   "  on #ffffff
-497:4 "that use it do not move, but rather are trivially copied, making them still"  #000000 on #ffffff
-497:79 "  "  on #ffffff
-498:1 "   "  on #ffffff
-498:4 "valid after assignment to another variable."  #000000 on #ffffff
-498:47 "                                  "  on #ffffff
-499:1 "                                                                                "  on #ffffff
+497:4 "valid after assignment to another variable."  #000000 on #ffffff
+497:47 "                                  "  on #ffffff
+498:1 "                                                                                "  on #ffffff
+499:1 "   "  on #ffffff
+499:4 "Rust won’t let us annotate a type with Copy if the type, or any of its"  #000000 on #ffffff
+499:74 "       "  on #ffffff
 500:1 "   "  on #ffffff
-500:4 "Rust won’t let us annotate a type with Copy if the type, or any of its"  #000000 on #ffffff
-500:74 "       "  on #ffffff
+500:4 "parts, has implemented the Drop trait. If the type needs something special"  #000000 on #ffffff
+500:78 "   "  on #ffffff
 501:1 "   "  on #ffffff
-501:4 "parts, has implemented the Drop trait. If the type needs something special"  #000000 on #ffffff
-501:78 "   "  on #ffffff
+501:4 "to happen when the value goes out of scope and we add the Copy annotation"  #000000 on #ffffff
+501:77 "    "  on #ffffff
 502:1 "   "  on #ffffff
-502:4 "to happen when the value goes out of scope and we add the Copy annotation"  #000000 on #ffffff
-502:77 "    "  on #ffffff
+502:4 "to that type, we’ll get a compile-time error. To learn about how to add the"  #000000 on #ffffff
+502:79 "  "  on #ffffff
 503:1 "   "  on #ffffff
-503:4 "to that type, we’ll get a compile-time error. To learn about how to add the"  #000000 on #ffffff
-503:79 "  "  on #ffffff
+503:4 "Copy annotation to your type to implement the trait, see "  #000000 on #ffffff
+503:61 "[18]“Derivable"  #20609f on #ffffff
+503:75 "      "  on #ffffff
 504:1 "   "  on #ffffff
-504:4 "Copy annotation to your type to implement the trait, see "  #000000 on #ffffff
-504:61 "[18]“Derivable"  #20609f on #ffffff
-504:75 "      "  on #ffffff
-505:1 "   "  on #ffffff
-505:4 "Traits”"  #20609f on #ffffff
-505:11 " in Appendix C."  #000000 on #ffffff
-505:26 "                                                       "  on #ffffff
-506:1 "                                                                                "  on #ffffff
+504:4 "Traits”"  #20609f on #ffffff
+504:11 " in Appendix C."  #000000 on #ffffff
+504:26 "                                                       "  on #ffffff
+505:1 "                                                                                "  on #ffffff
+506:1 "   "  on #ffffff
+506:4 "So, what types implement the Copy trait? You can check the documentation"  #000000 on #ffffff
+506:76 "     "  on #ffffff
 507:1 "   "  on #ffffff
-507:4 "So, what types implement the Copy trait? You can check the documentation"  #000000 on #ffffff
-507:76 "     "  on #ffffff
+507:4 "for the given type to be sure, but as a general rule, any group of simple"  #000000 on #ffffff
+507:77 "    "  on #ffffff
 508:1 "   "  on #ffffff
-508:4 "for the given type to be sure, but as a general rule, any group of simple"  #000000 on #ffffff
+508:4 "scalar values can implement Copy, and nothing that requires allocation or"  #000000 on #ffffff
 508:77 "    "  on #ffffff
 509:1 "   "  on #ffffff
-509:4 "scalar values can implement Copy, and nothing that requires allocation or"  #000000 on #ffffff
-509:77 "    "  on #ffffff
+509:4 "is some form of resource can implement Copy. Here are some of the types"  #000000 on #ffffff
+509:75 "      "  on #ffffff
 510:1 "   "  on #ffffff
-510:4 "is some form of resource can implement Copy. Here are some of the types"  #000000 on #ffffff
-510:75 "      "  on #ffffff
-511:1 "   "  on #ffffff
-511:4 "that implement Copy:"  #000000 on #ffffff
-511:24 "                                                         "  on #ffffff
-512:1 "                                                                                "  on #ffffff
+510:4 "that implement Copy:"  #000000 on #ffffff
+510:24 "                                                         "  on #ffffff
+511:1 "                                                                                "  on #ffffff
+512:1 "      "  on #ffffff
+512:7 "* All the integer types, such as u32."  #000000 on #ffffff
+512:44 "                                     "  on #ffffff
 513:1 "      "  on #ffffff
-513:7 "* All the integer types, such as u32."  #000000 on #ffffff
-513:44 "                                     "  on #ffffff
+513:7 "* The Boolean type, bool, with values true and false."  #000000 on #ffffff
+513:60 "                     "  on #ffffff
 514:1 "      "  on #ffffff
-514:7 "* The Boolean type, bool, with values true and false."  #000000 on #ffffff
-514:60 "                     "  on #ffffff
+514:7 "* All the floating-point types, such as f64."  #000000 on #ffffff
+514:51 "                              "  on #ffffff
 515:1 "      "  on #ffffff
-515:7 "* All the floating-point types, such as f64."  #000000 on #ffffff
-515:51 "                              "  on #ffffff
+515:7 "* The character type, char."  #000000 on #ffffff
+515:34 "                                               "  on #ffffff
 516:1 "      "  on #ffffff
-516:7 "* The character type, char."  #000000 on #ffffff
-516:34 "                                               "  on #ffffff
-517:1 "      "  on #ffffff
-517:7 "* Tuples, if they only contain types that also implement Copy. For"  #000000 on #ffffff
+516:7 "* Tuples, if they only contain types that also implement Copy. For"  #000000 on #ffffff
+516:73 "        "  on #ffffff
+517:1 "        "  on #ffffff
+517:9 "example, (i32, i32) implements Copy, but (i32, String) does not."  #000000 on #ffffff
 517:73 "        "  on #ffffff
-518:1 "        "  on #ffffff
-518:9 "example, (i32, i32) implements Copy, but (i32, String) does not."  #000000 on #ffffff
-518:73 "        "  on #ffffff
-519:1 "                                                                                "  on #ffffff
-520:1 "   "  on #ffffff
-520:4 "[19]Ownership and Functions"  #000000 on #ffffff bold
-520:31 "                                                  "  on #ffffff
-521:1 "                                                                                "  on #ffffff
+518:1 "                                                                                "  on #ffffff
+519:1 "   "  on #ffffff
+519:4 "[19]Ownership and Functions"  #000000 on #ffffff bold
+519:31 "                                                  "  on #ffffff
+520:1 "                                                                                "  on #ffffff
+521:1 "   "  on #ffffff
+521:4 "The mechanics of passing a value to a function are similar to those when"  #000000 on #ffffff
+521:76 "     "  on #ffffff
 522:1 "   "  on #ffffff
-522:4 "The mechanics of passing a value to a function are similar to those when"  #000000 on #ffffff
-522:76 "     "  on #ffffff
+522:4 "assigning a value to a variable. Passing a variable to a function will move"  #000000 on #ffffff
+522:79 "  "  on #ffffff
 523:1 "   "  on #ffffff
-523:4 "assigning a value to a variable. Passing a variable to a function will move"  #000000 on #ffffff
-523:79 "  "  on #ffffff
+523:4 "or copy, just as assignment does. Listing 4-3 has an example with some"  #000000 on #ffffff
+523:74 "       "  on #ffffff
 524:1 "   "  on #ffffff
-524:4 "or copy, just as assignment does. Listing 4-3 has an example with some"  #000000 on #ffffff
-524:74 "       "  on #ffffff
-525:1 "   "  on #ffffff
-525:4 "annotations showing where variables go into and out of scope."  #000000 on #ffffff
-525:65 "                "  on #ffffff
-526:1 "                                                                                "  on #ffffff
-527:1 "   "  on #ffffff
-527:4 "Filename: src/main.rs"  #000000 on #ffffff
-527:25 "                                                        "  on #ffffff
+524:4 "annotations showing where variables go into and out of scope."  #000000 on #ffffff
+524:65 "                "  on #ffffff
+525:1 "                                                                                "  on #ffffff
+526:1 "   "  on #ffffff
+526:4 "Filename: src/main.rs"  #000000 on #ffffff
+526:25 "                                                        "  on #ffffff
+527:1 "                                                                                "  on #ffffff
 528:1 "                                                                                "  on #ffffff
-529:1 "                                                                                "  on #ffffff
+529:1 "     "  on #ffffff
+529:6 "fn main() {"  #000000 on #ffffff
+529:17 "                                                                "  on #ffffff
 530:1 "     "  on #ffffff
-530:6 "fn main() {"  #000000 on #ffffff
-530:17 "                                                                "  on #ffffff
-531:1 "     "  on #ffffff
-531:6 "    let s = String::from(\"hello\");  // s comes into scope"  #000000 on #ffffff
-531:63 "                  "  on #ffffff
-532:1 "                                                                                "  on #ffffff
+530:6 "    let s = String::from(\"hello\");  // s comes into scope"  #000000 on #ffffff
+530:63 "                  "  on #ffffff
+531:1 "                                                                                "  on #ffffff
+532:1 "     "  on #ffffff
+532:6 "    takes_ownership(s);             // s's value moves into the function..."  #000000 on #ffffff
 533:1 "     "  on #ffffff
-533:6 "    takes_ownership(s);             // s's value moves into the function..."  #000000 on #ffffff
-534:1 "     "  on #ffffff
-534:6 "                                    // ... and so is no longer valid here"  #000000 on #ffffff
-534:79 "  "  on #ffffff
-535:1 "                                                                                "  on #ffffff
-536:1 "     "  on #ffffff
-536:6 "    let x = 5;                      // x comes into scope"  #000000 on #ffffff
-536:63 "                  "  on #ffffff
-537:1 "                                                                                "  on #ffffff
+533:6 "                                    // ... and so is no longer valid here"  #000000 on #ffffff
+533:79 "  "  on #ffffff
+534:1 "                                                                                "  on #ffffff
+535:1 "     "  on #ffffff
+535:6 "    let x = 5;                      // x comes into scope"  #000000 on #ffffff
+535:63 "                  "  on #ffffff
+536:1 "                                                                                "  on #ffffff
+537:1 "     "  on #ffffff
+537:6 "    makes_copy(x);                  // Because i32 implements the Copy trai"  #000000 on #ffffff
+537:81 "t,"  #000000
 538:1 "     "  on #ffffff
-538:6 "    makes_copy(x);                  // Because i32 implements the Copy trai"  #000000 on #ffffff
-538:81 "t,"  #000000
+538:6 "                                    // x does NOT move into the function,"  #000000 on #ffffff
+538:79 "  "  on #ffffff
 539:1 "     "  on #ffffff
-539:6 "                                    // x does NOT move into the function,"  #000000 on #ffffff
-539:79 "  "  on #ffffff
-540:1 "     "  on #ffffff
-540:6 "                                    // so it's okay to use x afterward."  #000000 on #ffffff
-540:77 "    "  on #ffffff
-541:1 "                                                                                "  on #ffffff
+539:6 "                                    // so it's okay to use x afterward."  #000000 on #ffffff
+539:77 "    "  on #ffffff
+540:1 "                                                                                "  on #ffffff
+541:1 "     "  on #ffffff
+541:6 "} // Here, x goes out of scope, then s. However, because s's value was move"  #000000 on #ffffff
+541:81 "d,"  #000000
 542:1 "     "  on #ffffff
-542:6 "} // Here, x goes out of scope, then s. However, because s's value was move"  #000000 on #ffffff
-542:81 "d,"  #000000
-543:1 "     "  on #ffffff
-543:6 "  // nothing special happens."  #000000 on #ffffff
-543:35 "                                              "  on #ffffff
-544:1 "                                                                                "  on #ffffff
+542:6 "  // nothing special happens."  #000000 on #ffffff
+542:35 "                                              "  on #ffffff
+543:1 "                                                                                "  on #ffffff
+544:1 "     "  on #ffffff
+544:6 "fn takes_ownership(some_string: String) { // some_string comes into scope"  #000000 on #ffffff
+544:79 "  "  on #ffffff
 545:1 "     "  on #ffffff
-545:6 "fn takes_ownership(some_string: String) { // some_string comes into scope"  #000000 on #ffffff
-545:79 "  "  on #ffffff
+545:6 "    println!(\"{some_string}\");"  #000000 on #ffffff
+545:36 "                                             "  on #ffffff
 546:1 "     "  on #ffffff
-546:6 "    println!(\"{some_string}\");"  #000000 on #ffffff
-546:36 "                                             "  on #ffffff
+546:6 "} // Here, some_string goes out of scope and `drop` is called. The backing"  #000000 on #ffffff
+546:80 " "  on #ffffff
 547:1 "     "  on #ffffff
-547:6 "} // Here, some_string goes out of scope and `drop` is called. The backing"  #000000 on #ffffff
-547:80 " "  on #ffffff
-548:1 "     "  on #ffffff
-548:6 "  // memory is freed."  #000000 on #ffffff
-548:27 "                                                      "  on #ffffff
-549:1 "                                                                                "  on #ffffff
+547:6 "  // memory is freed."  #000000 on #ffffff
+547:27 "                                                      "  on #ffffff
+548:1 "                                                                                "  on #ffffff
+549:1 "     "  on #ffffff
+549:6 "fn makes_copy(some_integer: i32) { // some_integer comes into scope"  #000000 on #ffffff
+549:73 "        "  on #ffffff
 550:1 "     "  on #ffffff
-550:6 "fn makes_copy(some_integer: i32) { // some_integer comes into scope"  #000000 on #ffffff
-550:73 "        "  on #ffffff
+550:6 "    println!(\"{some_integer}\");"  #000000 on #ffffff
+550:37 "                                            "  on #ffffff
 551:1 "     "  on #ffffff
-551:6 "    println!(\"{some_integer}\");"  #000000 on #ffffff
-551:37 "                                            "  on #ffffff
-552:1 "     "  on #ffffff
-552:6 "} // Here, some_integer goes out of scope. Nothing special happens."  #000000 on #ffffff
-552:73 "        "  on #ffffff
+551:6 "} // Here, some_integer goes out of scope. Nothing special happens."  #000000 on #ffffff
+551:73 "        "  on #ffffff
+552:1 "                                                                                "  on #ffffff
 553:1 "                                                                                "  on #ffffff
-554:1 "                                                                                "  on #ffffff
-555:1 "   "  on #ffffff
-555:4 "[20]Listing 4-3"  #20609f on #ffffff bold
-555:19 ": Functions with ownership and scope annotated"  #000000 on #ffffff bold
-555:65 "                "  on #ffffff
-556:1 "                                                                                "  on #ffffff
+554:1 "   "  on #ffffff
+554:4 "[20]Listing 4-3"  #20609f on #ffffff bold
+554:19 ": Functions with ownership and scope annotated"  #000000 on #ffffff bold
+554:65 "                "  on #ffffff
+555:1 "                                                                                "  on #ffffff
+556:1 "   "  on #ffffff
+556:4 "If we tried to use s after the call to takes_ownership, Rust would throw a"  #000000 on #ffffff
+556:78 "   "  on #ffffff
 557:1 "   "  on #ffffff
-557:4 "If we tried to use s after the call to takes_ownership, Rust would throw a"  #000000 on #ffffff
-557:78 "   "  on #ffffff
+557:4 "compile-time error. These static checks protect us from mistakes. Try"  #000000 on #ffffff
+557:73 "        "  on #ffffff
 558:1 "   "  on #ffffff
-558:4 "compile-time error. These static checks protect us from mistakes. Try"  #000000 on #ffffff
-558:73 "        "  on #ffffff
+558:4 "adding code to main that uses s and x to see where you can use them and"  #000000 on #ffffff
+558:75 "      "  on #ffffff
 559:1 "   "  on #ffffff
-559:4 "adding code to main that uses s and x to see where you can use them and"  #000000 on #ffffff
-559:75 "      "  on #ffffff
-560:1 "   "  on #ffffff
-560:4 "where the ownership rules prevent you from doing so."  #000000 on #ffffff
-560:56 "                         "  on #ffffff
-561:1 "                                                                                "  on #ffffff
-562:1 "   "  on #ffffff
-562:4 "[21]Return Values and Scope"  #000000 on #ffffff bold
-562:31 "                                                  "  on #ffffff
-563:1 "                                                                                "  on #ffffff
+559:4 "where the ownership rules prevent you from doing so."  #000000 on #ffffff
+559:56 "                         "  on #ffffff
+560:1 "                                                                                "  on #ffffff
+561:1 "   "  on #ffffff
+561:4 "[21]Return Values and Scope"  #000000 on #ffffff bold
+561:31 "                                                  "  on #ffffff
+562:1 "                                                                                "  on #ffffff
+563:1 "   "  on #ffffff
+563:4 "Returning values can also transfer ownership. Listing 4-4 shows an example"  #000000 on #ffffff
+563:78 "   "  on #ffffff
 564:1 "   "  on #ffffff
-564:4 "Returning values can also transfer ownership. Listing 4-4 shows an example"  #000000 on #ffffff
-564:78 "   "  on #ffffff
+564:4 "of a function that returns some value, with similar annotations as those in"  #000000 on #ffffff
+564:79 "  "  on #ffffff
 565:1 "   "  on #ffffff
-565:4 "of a function that returns some value, with similar annotations as those in"  #000000 on #ffffff
-565:79 "  "  on #ffffff
-566:1 "   "  on #ffffff
-566:4 "Listing 4-3."  #000000 on #ffffff
-566:16 "                                                                 "  on #ffffff
-567:1 "                                                                                "  on #ffffff
-568:1 "   "  on #ffffff
-568:4 "Filename: src/main.rs"  #000000 on #ffffff
-568:25 "                                                        "  on #ffffff
+565:4 "Listing 4-3."  #000000 on #ffffff
+565:16 "                                                                 "  on #ffffff
+566:1 "                                                                                "  on #ffffff
+567:1 "   "  on #ffffff
+567:4 "Filename: src/main.rs"  #000000 on #ffffff
+567:25 "                                                        "  on #ffffff
+568:1 "                                                                                "  on #ffffff
 569:1 "                                                                                "  on #ffffff
-570:1 "                                                                                "  on #ffffff
+570:1 "     "  on #ffffff
+570:6 "fn main() {"  #000000 on #ffffff
+570:17 "                                                                "  on #ffffff
 571:1 "     "  on #ffffff
-571:6 "fn main() {"  #000000 on #ffffff
-571:17 "                                                                "  on #ffffff
+571:6 "    let s1 = gives_ownership();        // gives_ownership moves its return"  #000000 on #ffffff
+571:80 " "  on #ffffff
 572:1 "     "  on #ffffff
-572:6 "    let s1 = gives_ownership();        // gives_ownership moves its return"  #000000 on #ffffff
-572:80 " "  on #ffffff
-573:1 "     "  on #ffffff
-573:6 "                                       // value into s1"  #000000 on #ffffff
-573:61 "                    "  on #ffffff
-574:1 "                                                                                "  on #ffffff
-575:1 "     "  on #ffffff
-575:6 "    let s2 = String::from(\"hello\");    // s2 comes into scope"  #000000 on #ffffff
-575:67 "              "  on #ffffff
-576:1 "                                                                                "  on #ffffff
+572:6 "                                       // value into s1"  #000000 on #ffffff
+572:61 "                    "  on #ffffff
+573:1 "                                                                                "  on #ffffff
+574:1 "     "  on #ffffff
+574:6 "    let s2 = String::from(\"hello\");    // s2 comes into scope"  #000000 on #ffffff
+574:67 "              "  on #ffffff
+575:1 "                                                                                "  on #ffffff
+576:1 "     "  on #ffffff
+576:6 "    let s3 = takes_and_gives_back(s2); // s2 is moved into"  #000000 on #ffffff
+576:64 "                 "  on #ffffff
 577:1 "     "  on #ffffff
-577:6 "    let s3 = takes_and_gives_back(s2); // s2 is moved into"  #000000 on #ffffff
-577:64 "                 "  on #ffffff
+577:6 "                                       // takes_and_gives_back, which also"  #000000 on #ffffff
+577:80 " "  on #ffffff
 578:1 "     "  on #ffffff
-578:6 "                                       // takes_and_gives_back, which also"  #000000 on #ffffff
-578:80 " "  on #ffffff
+578:6 "                                       // moves its return value into s3"  #000000 on #ffffff
+578:78 "   "  on #ffffff
 579:1 "     "  on #ffffff
-579:6 "                                       // moves its return value into s3"  #000000 on #ffffff
+579:6 "} // Here, s3 goes out of scope and is dropped. s2 was moved, so nothing"  #000000 on #ffffff
 579:78 "   "  on #ffffff
 580:1 "     "  on #ffffff
-580:6 "} // Here, s3 goes out of scope and is dropped. s2 was moved, so nothing"  #000000 on #ffffff
-580:78 "   "  on #ffffff
-581:1 "     "  on #ffffff
-581:6 "  // happens. s1 goes out of scope and is dropped."  #000000 on #ffffff
-581:56 "                         "  on #ffffff
-582:1 "                                                                                "  on #ffffff
+580:6 "  // happens. s1 goes out of scope and is dropped."  #000000 on #ffffff
+580:56 "                         "  on #ffffff
+581:1 "                                                                                "  on #ffffff
+582:1 "     "  on #ffffff
+582:6 "fn gives_ownership() -> String {       // gives_ownership will move its"  #000000 on #ffffff
+582:77 "    "  on #ffffff
 583:1 "     "  on #ffffff
-583:6 "fn gives_ownership() -> String {       // gives_ownership will move its"  #000000 on #ffffff
-583:77 "    "  on #ffffff
+583:6 "                                       // return value into the function"  #000000 on #ffffff
+583:78 "   "  on #ffffff
 584:1 "     "  on #ffffff
-584:6 "                                       // return value into the function"  #000000 on #ffffff
-584:78 "   "  on #ffffff
-585:1 "     "  on #ffffff
-585:6 "                                       // that calls it"  #000000 on #ffffff
-585:61 "                    "  on #ffffff
-586:1 "                                                                                "  on #ffffff
-587:1 "     "  on #ffffff
-587:6 "    let some_string = String::from(\"yours\"); // some_string comes into scop"  #000000 on #ffffff
-587:81 "e"  #000000
-588:1 "                                                                                "  on #ffffff
+584:6 "                                       // that calls it"  #000000 on #ffffff
+584:61 "                    "  on #ffffff
+585:1 "                                                                                "  on #ffffff
+586:1 "     "  on #ffffff
+586:6 "    let some_string = String::from(\"yours\"); // some_string comes into scop"  #000000 on #ffffff
+586:81 "e"  #000000
+587:1 "                                                                                "  on #ffffff
+588:1 "     "  on #ffffff
+588:6 "    some_string                        // some_string is returned and"  #000000 on #ffffff
+588:75 "      "  on #ffffff
 589:1 "     "  on #ffffff
-589:6 "    some_string                        // some_string is returned and"  #000000 on #ffffff
-589:75 "      "  on #ffffff
+589:6 "                                       // moves out to the calling"  #000000 on #ffffff
+589:72 "         "  on #ffffff
 590:1 "     "  on #ffffff
-590:6 "                                       // moves out to the calling"  #000000 on #ffffff
-590:72 "         "  on #ffffff
+590:6 "                                       // function"  #000000 on #ffffff
+590:56 "                         "  on #ffffff
 591:1 "     "  on #ffffff
-591:6 "                                       // function"  #000000 on #ffffff
-591:56 "                         "  on #ffffff
-592:1 "     "  on #ffffff
-592:6 "}"  #000000 on #ffffff
-592:7 "                                                                          "  on #ffffff
-593:1 "                                                                                "  on #ffffff
+591:6 "}"  #000000 on #ffffff
+591:7 "                                                                          "  on #ffffff
+592:1 "                                                                                "  on #ffffff
+593:1 "     "  on #ffffff
+593:6 "// This function takes a String and returns a String."  #000000 on #ffffff
+593:59 "                      "  on #ffffff
 594:1 "     "  on #ffffff
-594:6 "// This function takes a String and returns a String."  #000000 on #ffffff
+594:6 "fn takes_and_gives_back(a_string: String) -> String {"  #000000 on #ffffff
 594:59 "                      "  on #ffffff
 595:1 "     "  on #ffffff
-595:6 "fn takes_and_gives_back(a_string: String) -> String {"  #000000 on #ffffff
-595:59 "                      "  on #ffffff
+595:6 "    // a_string comes into"  #000000 on #ffffff
+595:32 "                                                 "  on #ffffff
 596:1 "     "  on #ffffff
-596:6 "    // a_string comes into"  #000000 on #ffffff
-596:32 "                                                 "  on #ffffff
-597:1 "     "  on #ffffff
-597:6 "    // scope"  #000000 on #ffffff
-597:18 "                                                               "  on #ffffff
-598:1 "                                                                                "  on #ffffff
+596:6 "    // scope"  #000000 on #ffffff
+596:18 "                                                               "  on #ffffff
+597:1 "                                                                                "  on #ffffff
+598:1 "     "  on #ffffff
+598:6 "    a_string  // a_string is returned and moves out to the calling function"  #000000 on #ffffff
 599:1 "     "  on #ffffff
-599:6 "    a_string  // a_string is returned and moves out to the calling function"  #000000 on #ffffff
-600:1 "     "  on #ffffff
-600:6 "}"  #000000 on #ffffff
-600:7 "                                                                          "  on #ffffff
+599:6 "}"  #000000 on #ffffff
+599:7 "                                                                          "  on #ffffff
+600:1 "                                                                                "  on #ffffff
 601:1 "                                                                                "  on #ffffff
-602:1 "                                                                                "  on #ffffff
-603:1 "   "  on #ffffff
-603:4 "[22]Listing 4-4"  #20609f on #ffffff bold
-603:19 ": Transferring ownership of return values"  #000000 on #ffffff bold
-603:60 "                     "  on #ffffff
-604:1 "                                                                                "  on #ffffff
+602:1 "   "  on #ffffff
+602:4 "[22]Listing 4-4"  #20609f on #ffffff bold
+602:19 ": Transferring ownership of return values"  #000000 on #ffffff bold
+602:60 "                     "  on #ffffff
+603:1 "                                                                                "  on #ffffff
+604:1 "   "  on #ffffff
+604:4 "The ownership of a variable follows the same pattern every time: Assigning"  #000000 on #ffffff
+604:78 "   "  on #ffffff
 605:1 "   "  on #ffffff
-605:4 "The ownership of a variable follows the same pattern every time: Assigning"  #000000 on #ffffff
-605:78 "   "  on #ffffff
+605:4 "a value to another variable moves it. When a variable that includes data on"  #000000 on #ffffff
+605:79 "  "  on #ffffff
 606:1 "   "  on #ffffff
-606:4 "a value to another variable moves it. When a variable that includes data on"  #000000 on #ffffff
-606:79 "  "  on #ffffff
+606:4 "the heap goes out of scope, the value will be cleaned up by drop unless"  #000000 on #ffffff
+606:75 "      "  on #ffffff
 607:1 "   "  on #ffffff
-607:4 "the heap goes out of scope, the value will be cleaned up by drop unless"  #000000 on #ffffff
-607:75 "      "  on #ffffff
-608:1 "   "  on #ffffff
-608:4 "ownership of the data has been moved to another variable."  #000000 on #ffffff
-608:61 "                    "  on #ffffff
-609:1 "                                                                                "  on #ffffff
+607:4 "ownership of the data has been moved to another variable."  #000000 on #ffffff
+607:61 "                    "  on #ffffff
+608:1 "                                                                                "  on #ffffff
+609:1 "   "  on #ffffff
+609:4 "While this works, taking ownership and then returning ownership with every"  #000000 on #ffffff
+609:78 "   "  on #ffffff
 610:1 "   "  on #ffffff
-610:4 "While this works, taking ownership and then returning ownership with every"  #000000 on #ffffff
-610:78 "   "  on #ffffff
+610:4 "function is a bit tedious. What if we want to let a function use a value"  #000000 on #ffffff
+610:76 "     "  on #ffffff
 611:1 "   "  on #ffffff
-611:4 "function is a bit tedious. What if we want to let a function use a value"  #000000 on #ffffff
-611:76 "     "  on #ffffff
+611:4 "but not take ownership? It’s quite annoying that anything we pass in also"  #000000 on #ffffff
+611:77 "    "  on #ffffff
 612:1 "   "  on #ffffff
-612:4 "but not take ownership? It’s quite annoying that anything we pass in also"  #000000 on #ffffff
-612:77 "    "  on #ffffff
+612:4 "needs to be passed back if we want to use it again, in addition to any data"  #000000 on #ffffff
+612:79 "  "  on #ffffff
 613:1 "   "  on #ffffff
-613:4 "needs to be passed back if we want to use it again, in addition to any data"  #000000 on #ffffff
-613:79 "  "  on #ffffff
+613:4 "resulting from the body of the function that we might want to return as"  #000000 on #ffffff
+613:75 "      "  on #ffffff
 614:1 "   "  on #ffffff
-614:4 "resulting from the body of the function that we might want to return as"  #000000 on #ffffff
-614:75 "      "  on #ffffff
-615:1 "   "  on #ffffff
-615:4 "well."  #000000 on #ffffff
-615:9 "                                                                        "  on #ffffff
-616:1 "                                                                                "  on #ffffff
+614:4 "well."  #000000 on #ffffff
+614:9 "                                                                        "  on #ffffff
+615:1 "                                                                                "  on #ffffff
+616:1 "   "  on #ffffff
+616:4 "Rust does let us return multiple values using a tuple, as shown in Listing"  #000000 on #ffffff
+616:78 "   "  on #ffffff
 617:1 "   "  on #ffffff
-617:4 "Rust does let us return multiple values using a tuple, as shown in Listing"  #000000 on #ffffff
-617:78 "   "  on #ffffff
-618:1 "   "  on #ffffff
-618:4 "4-5."  #000000 on #ffffff
-618:8 "                                                                         "  on #ffffff
-619:1 "                                                                                "  on #ffffff
-620:1 "   "  on #ffffff
-620:4 "Filename: src/main.rs"  #000000 on #ffffff
-620:25 "                                                        "  on #ffffff
+617:4 "4-5."  #000000 on #ffffff
+617:8 "                                                                         "  on #ffffff
+618:1 "                                                                                "  on #ffffff
+619:1 "   "  on #ffffff
+619:4 "Filename: src/main.rs"  #000000 on #ffffff
+619:25 "                                                        "  on #ffffff
+620:1 "                                                                                "  on #ffffff
 621:1 "                                                                                "  on #ffffff
-622:1 "                                                                                "  on #ffffff
+622:1 "     "  on #ffffff
+622:6 "fn main() {"  #000000 on #ffffff
+622:17 "                                                                "  on #ffffff
 623:1 "     "  on #ffffff
-623:6 "fn main() {"  #000000 on #ffffff
-623:17 "                                                                "  on #ffffff
-624:1 "     "  on #ffffff
-624:6 "    let s1 = String::from(\"hello\");"  #000000 on #ffffff
-624:41 "                                        "  on #ffffff
-625:1 "                                                                                "  on #ffffff
-626:1 "     "  on #ffffff
-626:6 "    let (s2, len) = calculate_length(s1);"  #000000 on #ffffff
-626:47 "                                  "  on #ffffff
-627:1 "                                                                                "  on #ffffff
+623:6 "    let s1 = String::from(\"hello\");"  #000000 on #ffffff
+623:41 "                                        "  on #ffffff
+624:1 "                                                                                "  on #ffffff
+625:1 "     "  on #ffffff
+625:6 "    let (s2, len) = calculate_length(s1);"  #000000 on #ffffff
+625:47 "                                  "  on #ffffff
+626:1 "                                                                                "  on #ffffff
+627:1 "     "  on #ffffff
+627:6 "    println!(\"The length of '{s2}' is {len}.\");"  #000000 on #ffffff
+627:53 "                            "  on #ffffff
 628:1 "     "  on #ffffff
-628:6 "    println!(\"The length of '{s2}' is {len}.\");"  #000000 on #ffffff
-628:53 "                            "  on #ffffff
-629:1 "     "  on #ffffff
-629:6 "}"  #000000 on #ffffff
-629:7 "                                                                          "  on #ffffff
-630:1 "                                                                                "  on #ffffff
+628:6 "}"  #000000 on #ffffff
+628:7 "                                                                          "  on #ffffff
+629:1 "                                                                                "  on #ffffff
+630:1 "     "  on #ffffff
+630:6 "fn calculate_length(s: String) -> (String, usize) {"  #000000 on #ffffff
+630:57 "                        "  on #ffffff
 631:1 "     "  on #ffffff
-631:6 "fn calculate_length(s: String) -> (String, usize) {"  #000000 on #ffffff
-631:57 "                        "  on #ffffff
-632:1 "     "  on #ffffff
-632:6 "    let length = s.len(); // len() returns the length of a String"  #000000 on #ffffff
-632:71 "          "  on #ffffff
-633:1 "                                                                                "  on #ffffff
+631:6 "    let length = s.len(); // len() returns the length of a String"  #000000 on #ffffff
+631:71 "          "  on #ffffff
+632:1 "                                                                                "  on #ffffff
+633:1 "     "  on #ffffff
+633:6 "    (s, length)"  #000000 on #ffffff
+633:21 "                                                            "  on #ffffff
 634:1 "     "  on #ffffff
-634:6 "    (s, length)"  #000000 on #ffffff
-634:21 "                                                            "  on #ffffff
-635:1 "     "  on #ffffff
-635:6 "}"  #000000 on #ffffff
-635:7 "                                                                          "  on #ffffff
+634:6 "}"  #000000 on #ffffff
+634:7 "                                                                          "  on #ffffff
+635:1 "                                                                                "  on #ffffff
 636:1 "                                                                                "  on #ffffff
-637:1 "                                                                                "  on #ffffff
-638:1 "   "  on #ffffff
-638:4 "[23]Listing 4-5"  #20609f on #ffffff bold
-638:19 ": Returning ownership of parameters"  #000000 on #ffffff bold
-638:54 "                           "  on #ffffff
-639:1 "                                                                                "  on #ffffff
+637:1 "   "  on #ffffff
+637:4 "[23]Listing 4-5"  #20609f on #ffffff bold
+637:19 ": Returning ownership of parameters"  #000000 on #ffffff bold
+637:54 "                           "  on #ffffff
+638:1 "                                                                                "  on #ffffff
+639:1 "   "  on #ffffff
+639:4 "But this is too much ceremony and a lot of work for a concept that should"  #000000 on #ffffff
+639:77 "    "  on #ffffff
 640:1 "   "  on #ffffff
-640:4 "But this is too much ceremony and a lot of work for a concept that should"  #000000 on #ffffff
-640:77 "    "  on #ffffff
+640:4 "be common. Luckily for us, Rust has a feature for using a value without"  #000000 on #ffffff
+640:75 "      "  on #ffffff
 641:1 "   "  on #ffffff
-641:4 "be common. Luckily for us, Rust has a feature for using a value without"  #000000 on #ffffff
-641:75 "      "  on #ffffff
-642:1 "   "  on #ffffff
-642:4 "transferring ownership: references."  #000000 on #ffffff
-642:39 "                                          "  on #ffffff
+641:4 "transferring ownership: references."  #000000 on #ffffff
+641:39 "                                          "  on #ffffff
+642:1 "                                                                                "  on #ffffff
 643:1 "                                                                                "  on #ffffff
 644:1 "                                                                                "  on #ffffff
 645:1 "                                                                                "  on #ffffff
-646:1 "                                                                                "  on #ffffff
-647:1 "                                                                                "  on #ffffff

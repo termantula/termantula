@@ -21,7 +21,9 @@ use taffy::{
 
 use super::grid;
 use super::table::Sizes;
-use super::{CELL_WIDTH, Flow, TextStyle, columns_for, resolve};
+use super::{
+    CELL_WIDTH, Flow, TextStyle, columns_for, resolve, snap_gap, snap_offset, snap_padding,
+};
 use crate::boxes::BoxId;
 
 /// How deeply flex and grid containers may nest before the ones inside
@@ -98,7 +100,9 @@ impl Flow<'_> {
                         self.flex_item(
                             item,
                             x + location.x,
-                            y + location.y,
+                            // In whole lines below the container's top,
+                            // so items side by side share their rows.
+                            y + snap_offset(location.y),
                             size,
                             width,
                             text,
@@ -106,7 +110,9 @@ impl Flow<'_> {
                         );
                     }
                 }
-                taffy.layout(root).map_or(0.0, |placed| placed.size.height)
+                taffy
+                    .layout(root)
+                    .map_or(0.0, |placed| snap_gap(placed.size.height))
             }
             Err(_) => self.block_children(id, x, width, y, text, link),
         };
@@ -391,15 +397,35 @@ fn container_style(style: &ComputedStyle, width: Option<f32>) -> taffy::Style {
 /// percentages of the container's width, even above and below.
 fn item_style(style: &ComputedStyle, width: Option<f32>) -> taffy::Style {
     let flex = &style.flex;
-    let [top, right, bottom, left] = style.margin.map(|margin| length_auto(margin, width));
-    let [padding_top, padding_right, padding_bottom, padding_left] =
-        style.padding.map(|padding| match padding {
-            // A padding can't be negative: a `calc()` that is comes to 0.
-            LengthPercentage::Calc { .. } | LengthPercentage::Clamp { .. } => {
-                taffy::LengthPercentage::length(padding.resolve(width.unwrap_or(0.0)).max(0.0))
-            }
-            _ => length(padding, width),
-        });
+    let [mut top, right, mut bottom, left] = style.margin.map(|margin| length_auto(margin, width));
+    let [
+        mut padding_top,
+        padding_right,
+        mut padding_bottom,
+        padding_left,
+    ] = style.padding.map(|padding| match padding {
+        // A padding can't be negative: a `calc()` that is comes to 0.
+        LengthPercentage::Calc { .. } | LengthPercentage::Clamp { .. } => {
+            taffy::LengthPercentage::length(padding.resolve(width.unwrap_or(0.0)).max(0.0))
+        }
+        _ => length(padding, width),
+    });
+    // Above and below, in whole lines, as in blocks (see `snap_gap`).
+    let pixels = |value: LengthPercentage| match (value, width) {
+        (LengthPercentage::Px(px), _) => Some(px),
+        (other, Some(width)) => Some(other.resolve(width)),
+        (_, None) => None,
+    };
+    if let (Some(above), Some(below)) = (pixels(style.padding[0]), pixels(style.padding[2])) {
+        let (above, below) = snap_padding(above.max(0.0), below.max(0.0));
+        padding_top = taffy::LengthPercentage::length(above);
+        padding_bottom = taffy::LengthPercentage::length(below);
+    }
+    for (side, margin) in [(&mut top, style.margin[0]), (&mut bottom, style.margin[2])] {
+        if let Some(px) = margin.non_auto().and_then(pixels) {
+            *side = taffy::LengthPercentageAuto::length(snap_gap(px));
+        }
+    }
     // A minimum width of 0 is how `auto` is parsed. For a flex item, `auto`
     // means it won't shrink narrower than its longest word; so does an
     // explicit 0 here, as text squeezed narrower would run into the next

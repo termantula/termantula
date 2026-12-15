@@ -22,20 +22,20 @@ input_file: tests/pages/real/rfc9309-robots.html
 10:26 "M. Koster"  #222222
 11:26 "G. Illyes"  #222222
 12:26 "Google LLC"  #222222 italic
-14:26 "H. Zeller"  #222222
-15:26 "Google LLC"  #222222 italic
-16:26 "L. Sassman"  #222222
-17:26 "Google LLC"  #222222 italic
-19:5 "RFC 9309"  #222222 bold underline
-20:5 "Robots Exclusion Protocol"  #222222 bold underline
-23:5 "[2]Abstract"  #222222 bold underline
-25:5 "This document specifies and extends the \"Robots Exclusion Protocol\""  #222222
-26:5 "method originally defined by Martijn Koster in 1994 for service owners"  #222222
-27:5 "to control how content served by their services may be accessed, if at"  #222222
-28:5 "all, by automatic clients known as crawlers. Specifically, it adds"  #222222
-29:5 "definition language for the protocol, instructions for handling errors,"  #222222
-30:5 "and instructions for caching."  #222222
-33:5 "[3]Status of This Memo"  #222222 bold underline
+13:26 "H. Zeller"  #222222
+14:26 "Google LLC"  #222222 italic
+15:26 "L. Sassman"  #222222
+16:26 "Google LLC"  #222222 italic
+18:5 "RFC 9309"  #222222 bold underline
+19:5 "Robots Exclusion Protocol"  #222222 bold underline
+22:5 "[2]Abstract"  #222222 bold underline
+24:5 "This document specifies and extends the \"Robots Exclusion Protocol\""  #222222
+25:5 "method originally defined by Martijn Koster in 1994 for service owners"  #222222
+26:5 "to control how content served by their services may be accessed, if at"  #222222
+27:5 "all, by automatic clients known as crawlers. Specifically, it adds"  #222222
+28:5 "definition language for the protocol, instructions for handling errors,"  #222222
+29:5 "and instructions for caching."  #222222
+32:5 "[3]Status of This Memo"  #222222 bold underline
 34:5 "This is an Internet Standards Track document."  #222222
 36:5 "This document is a product of the Internet Engineering Task Force"  #222222
 37:5 "(IETF). It represents the consensus of the IETF community. It has"  #222222
@@ -47,882 +47,872 @@ input_file: tests/pages/real/rfc9309-robots.html
 44:5 "[4]https://www.rfc-editor.org/info/rfc9309"  #2222ee
 44:47 "."  #222222
 47:5 "[5]Copyright Notice"  #222222 bold underline
-48:5 "Copyright (c) 2022 IETF Trust and the persons identified as the document"  #222222
-49:5 "authors. All rights reserved."  #222222
-51:5 "This document is subject to BCP 78 and the IETF Trust's Legal Provisions"  #222222
-52:5 "Relating to IETF Documents ("  #222222
-52:33 "[6]https://trustee.ietf.org/license-info"  #2222ee
-52:73 ") in"  #222222
-53:5 "effect on the date of publication of this document. Please review these"  #222222
-54:5 "documents carefully, as they describe your rights and restrictions with"  #222222
-55:5 "respect to this document. Code Components extracted from this document"  #222222
-56:5 "must include Revised BSD License text as described in Section 4.e of the"  #222222
-57:5 "Trust Legal Provisions and are provided without warranty as described in"  #222222
-58:5 "the Revised BSD License."  #222222
-61:5 "[9]1. [10]Introduction"  #222222 bold underline
-63:5 "This document applies to services that provide resources that clients"  #222222
-64:5 "can access through URIs as defined in ["  #222222
-64:44 "[11]RFC3986"  #2222ee
-64:55 "]. For example, in the"  #222222
-65:5 "context of HTTP, a browser is a client that displays the content of a"  #222222
-66:5 "web page."  #222222
-68:5 "Crawlers are automated clients. Search engines, for instance, have"  #222222
-69:5 "crawlers to recursively traverse links for indexing as defined in"  #222222
-70:5 "["  #222222
-70:6 "[12]RFC8288"  #2222ee
-70:17 "]."  #222222
-72:5 "It may be inconvenient for service owners if crawlers visit the entirety"  #222222
-73:5 "of their URI space. This document specifies the rules originally defined"  #222222
-74:5 "by the \"Robots Exclusion Protocol\" ["  #222222
-74:41 "[13]ROBOTSTXT"  #2222ee
-74:54 "] that crawlers are"  #222222
-75:5 "requested to honor when accessing URIs."  #222222
-77:5 "These rules are not a form of access authorization."  #222222
-79:5 "[14]1.1. [15]Requirements Language"  #222222 bold
-81:5 "The key words \""  #222222
-81:20 "MUST"  #222222 bold
-81:24 "\", \""  #222222
-81:28 "MUST NOT"  #222222 bold
-81:36 "\", \""  #222222
-81:40 "REQUIRED"  #222222 bold
-81:48 "\", \""  #222222
-81:52 "SHALL"  #222222 bold
-81:57 "\", \""  #222222
-81:61 "SHALL NOT"  #222222 bold
-81:70 "\","  #222222
-82:5 "\""  #222222
-82:6 "SHOULD"  #222222 bold
-82:12 "\", \""  #222222
-82:16 "SHOULD NOT"  #222222 bold
-82:26 "\", \""  #222222
-82:30 "RECOMMENDED"  #222222 bold
-82:41 "\", \""  #222222
-82:45 "NOT RECOMMENDED"  #222222 bold
-82:60 "\", \""  #222222
-82:64 "MAY"  #222222 bold
-82:67 "\", and"  #222222
-83:5 "\""  #222222
-83:6 "OPTIONAL"  #222222 bold
-83:14 "\" in this document are to be interpreted as described in BCP 14"  #222222
-84:5 "["  #222222
-84:6 "[16]RFC2119"  #2222ee
-84:17 "] ["  #222222
-84:20 "[17]RFC8174"  #2222ee
-84:31 "] when, and only when, they appear in all"  #222222
-85:5 "capitals, as shown here."  #222222
-87:5 "[18]2. [19]Specification"  #222222 bold underline
-89:5 "[20]2.1. [21]Protocol Definition"  #222222 bold
-91:5 "The protocol language consists of rule(s) and group(s) that the service"  #222222
-92:5 "makes available in a file named \"robots.txt\" as described in "  #222222
-92:66 "[22]Section"  #2222ee
-93:5 "2.3"  #2222ee
-93:8 ":"  #222222
-95:5 "Rule:"  #222222
-95:12 "A line with a key-value pair that defines how a crawler may"  #222222
-96:8 "access URIs. See "  #222222
-96:25 "[23]Section 2.2.2"  #2222ee
-96:42 "."  #222222
-98:5 "Group:"  #222222
-98:13 "One or more user-agent lines that are followed by one or more"  #222222
-99:8 "rules. The group is terminated by a user-agent line or end of file."  #222222
-100:8 "See "  #222222
-100:12 "[24]Section 2.2.1"  #2222ee
-100:29 ". The last group may have no rules, which means"  #222222
-101:8 "it implicitly allows everything."  #222222
-103:5 "[25]2.2. [26]Formal Syntax"  #222222 bold
-104:5 "Below is an Augmented Backus-Naur Form (ABNF) description, as described"  #222222
-105:5 "in ["  #222222
-105:9 "[27]RFC5234"  #2222ee
-105:20 "]."  #222222
-107:5 "                                                                        "  on #f9f9f9
-108:5 "  "  on #f9f9f9
-108:7 " robotstxt = *(group / emptyline)"  #222222 on #f9f9f9
-108:40 "                                     "  on #f9f9f9
-109:5 "  "  on #f9f9f9
-109:7 " group = startgroupline                ; We start with a user-agent"  #222222 on #f9f9f9
-109:74 "   "  on #f9f9f9
-110:5 "  "  on #f9f9f9
-110:7 "                                       ; line"  #222222 on #f9f9f9
-110:52 "                         "  on #f9f9f9
-111:5 "  "  on #f9f9f9
-111:7 "        *(startgroupline / emptyline)  ; ... and possibly more"  #222222 on #f9f9f9
-111:69 "        "  on #f9f9f9
-112:5 "  "  on #f9f9f9
-112:7 "                                       ; user-agent lines"  #222222 on #f9f9f9
-112:64 "             "  on #f9f9f9
+49:5 "Copyright (c) 2022 IETF Trust and the persons identified as the document"  #222222
+50:5 "authors. All rights reserved."  #222222
+52:5 "This document is subject to BCP 78 and the IETF Trust's Legal Provisions"  #222222
+53:5 "Relating to IETF Documents ("  #222222
+53:33 "[6]https://trustee.ietf.org/license-info"  #2222ee
+53:73 ") in"  #222222
+54:5 "effect on the date of publication of this document. Please review these"  #222222
+55:5 "documents carefully, as they describe your rights and restrictions with"  #222222
+56:5 "respect to this document. Code Components extracted from this document"  #222222
+57:5 "must include Revised BSD License text as described in Section 4.e of the"  #222222
+58:5 "Trust Legal Provisions and are provided without warranty as described in"  #222222
+59:5 "the Revised BSD License."  #222222
+62:5 "[9]1. [10]Introduction"  #222222 bold underline
+64:5 "This document applies to services that provide resources that clients"  #222222
+65:5 "can access through URIs as defined in ["  #222222
+65:44 "[11]RFC3986"  #2222ee
+65:55 "]. For example, in the"  #222222
+66:5 "context of HTTP, a browser is a client that displays the content of a"  #222222
+67:5 "web page."  #222222
+69:5 "Crawlers are automated clients. Search engines, for instance, have"  #222222
+70:5 "crawlers to recursively traverse links for indexing as defined in"  #222222
+71:5 "["  #222222
+71:6 "[12]RFC8288"  #2222ee
+71:17 "]."  #222222
+73:5 "It may be inconvenient for service owners if crawlers visit the entirety"  #222222
+74:5 "of their URI space. This document specifies the rules originally defined"  #222222
+75:5 "by the \"Robots Exclusion Protocol\" ["  #222222
+75:41 "[13]ROBOTSTXT"  #2222ee
+75:54 "] that crawlers are"  #222222
+76:5 "requested to honor when accessing URIs."  #222222
+78:5 "These rules are not a form of access authorization."  #222222
+81:5 "[14]1.1. [15]Requirements Language"  #222222 bold
+83:5 "The key words \""  #222222
+83:20 "MUST"  #222222 bold
+83:24 "\", \""  #222222
+83:28 "MUST NOT"  #222222 bold
+83:36 "\", \""  #222222
+83:40 "REQUIRED"  #222222 bold
+83:48 "\", \""  #222222
+83:52 "SHALL"  #222222 bold
+83:57 "\", \""  #222222
+83:61 "SHALL NOT"  #222222 bold
+83:70 "\","  #222222
+84:5 "\""  #222222
+84:6 "SHOULD"  #222222 bold
+84:12 "\", \""  #222222
+84:16 "SHOULD NOT"  #222222 bold
+84:26 "\", \""  #222222
+84:30 "RECOMMENDED"  #222222 bold
+84:41 "\", \""  #222222
+84:45 "NOT RECOMMENDED"  #222222 bold
+84:60 "\", \""  #222222
+84:64 "MAY"  #222222 bold
+84:67 "\", and"  #222222
+85:5 "\""  #222222
+85:6 "OPTIONAL"  #222222 bold
+85:14 "\" in this document are to be interpreted as described in BCP 14"  #222222
+86:5 "["  #222222
+86:6 "[16]RFC2119"  #2222ee
+86:17 "] ["  #222222
+86:20 "[17]RFC8174"  #2222ee
+86:31 "] when, and only when, they appear in all"  #222222
+87:5 "capitals, as shown here."  #222222
+90:5 "[18]2. [19]Specification"  #222222 bold underline
+92:5 "[20]2.1. [21]Protocol Definition"  #222222 bold
+94:5 "The protocol language consists of rule(s) and group(s) that the service"  #222222
+95:5 "makes available in a file named \"robots.txt\" as described in "  #222222
+95:66 "[22]Section"  #2222ee
+96:5 "2.3"  #2222ee
+96:8 ":"  #222222
+98:5 "Rule:"  #222222
+98:12 "A line with a key-value pair that defines how a crawler may"  #222222
+99:8 "access URIs. See "  #222222
+99:25 "[23]Section 2.2.2"  #2222ee
+99:42 "."  #222222
+101:5 "Group:"  #222222
+101:13 "One or more user-agent lines that are followed by one or more"  #222222
+102:8 "rules. The group is terminated by a user-agent line or end of file."  #222222
+103:8 "See "  #222222
+103:12 "[24]Section 2.2.1"  #2222ee
+103:29 ". The last group may have no rules, which means"  #222222
+104:8 "it implicitly allows everything."  #222222
+107:5 "[25]2.2. [26]Formal Syntax"  #222222 bold
+109:5 "Below is an Augmented Backus-Naur Form (ABNF) description, as described"  #222222
+110:5 "in ["  #222222
+110:9 "[27]RFC5234"  #2222ee
+110:20 "]."  #222222
+112:5 "                                                                        "  on #f9f9f9
 113:5 "  "  on #f9f9f9
-113:7 "        *(rule / emptyline)            ; followed by rules relevant"  #222222 on #f9f9f9
-113:74 "   "  on #f9f9f9
+113:7 " robotstxt = *(group / emptyline)"  #222222 on #f9f9f9
+113:40 "                                     "  on #f9f9f9
 114:5 "  "  on #f9f9f9
-114:7 "                                       ; for the preceding"  #222222 on #f9f9f9
-114:65 "            "  on #f9f9f9
+114:7 " group = startgroupline                ; We start with a user-agent"  #222222 on #f9f9f9
+114:74 "   "  on #f9f9f9
 115:5 "  "  on #f9f9f9
-115:7 "                                       ; user-agent lines"  #222222 on #f9f9f9
-115:64 "             "  on #f9f9f9
-116:5 "                                                                        "  on #f9f9f9
+115:7 "                                       ; line"  #222222 on #f9f9f9
+115:52 "                         "  on #f9f9f9
+116:5 "  "  on #f9f9f9
+116:7 "        *(startgroupline / emptyline)  ; ... and possibly more"  #222222 on #f9f9f9
+116:69 "        "  on #f9f9f9
 117:5 "  "  on #f9f9f9
-117:7 " startgroupline = *WS \"user-agent\" *WS \":\" *WS product-token EOL"  #222222 on #f9f9f9
-117:71 "      "  on #f9f9f9
-118:5 "                                                                        "  on #f9f9f9
+117:7 "                                       ; user-agent lines"  #222222 on #f9f9f9
+117:64 "             "  on #f9f9f9
+118:5 "  "  on #f9f9f9
+118:7 "        *(rule / emptyline)            ; followed by rules relevant"  #222222 on #f9f9f9
+118:74 "   "  on #f9f9f9
 119:5 "  "  on #f9f9f9
-119:7 " rule = *WS (\"allow\" / \"disallow\") *WS \":\""  #222222 on #f9f9f9
-119:49 "                            "  on #f9f9f9
+119:7 "                                       ; for the preceding"  #222222 on #f9f9f9
+119:65 "            "  on #f9f9f9
 120:5 "  "  on #f9f9f9
-120:7 "       *WS (path-pattern / empty-pattern) EOL"  #222222 on #f9f9f9
-120:52 "                         "  on #f9f9f9
+120:7 "                                       ; user-agent lines"  #222222 on #f9f9f9
+120:64 "             "  on #f9f9f9
 121:5 "                                                                        "  on #f9f9f9
 122:5 "  "  on #f9f9f9
-122:7 " ; parser implementors: define additional lines you need (for"  #222222 on #f9f9f9
-122:68 "         "  on #f9f9f9
-123:5 "  "  on #f9f9f9
-123:7 " ; example, Sitemaps)."  #222222 on #f9f9f9
-123:29 "                                                "  on #f9f9f9
-124:5 "                                                                        "  on #f9f9f9
+122:7 " startgroupline = *WS \"user-agent\" *WS \":\" *WS product-token EOL"  #222222 on #f9f9f9
+122:71 "      "  on #f9f9f9
+123:5 "                                                                        "  on #f9f9f9
+124:5 "  "  on #f9f9f9
+124:7 " rule = *WS (\"allow\" / \"disallow\") *WS \":\""  #222222 on #f9f9f9
+124:49 "                            "  on #f9f9f9
 125:5 "  "  on #f9f9f9
-125:7 " product-token = identifier / \"*\""  #222222 on #f9f9f9
-125:40 "                                     "  on #f9f9f9
-126:5 "  "  on #f9f9f9
-126:7 " path-pattern = \"/\" *UTF8-char-noctl ; valid URI path pattern"  #222222 on #f9f9f9
-126:68 "         "  on #f9f9f9
+125:7 "       *WS (path-pattern / empty-pattern) EOL"  #222222 on #f9f9f9
+125:52 "                         "  on #f9f9f9
+126:5 "                                                                        "  on #f9f9f9
 127:5 "  "  on #f9f9f9
-127:7 " empty-pattern = *WS"  #222222 on #f9f9f9
-127:27 "                                                  "  on #f9f9f9
-128:5 "                                                                        "  on #f9f9f9
-129:5 "  "  on #f9f9f9
-129:7 " identifier = 1*(%x2D / %x41-5A / %x5F / %x61-7A)"  #222222 on #f9f9f9
-129:56 "                     "  on #f9f9f9
+127:7 " ; parser implementors: define additional lines you need (for"  #222222 on #f9f9f9
+127:68 "         "  on #f9f9f9
+128:5 "  "  on #f9f9f9
+128:7 " ; example, Sitemaps)."  #222222 on #f9f9f9
+128:29 "                                                "  on #f9f9f9
+129:5 "                                                                        "  on #f9f9f9
 130:5 "  "  on #f9f9f9
-130:7 " comment = \"#\" *(UTF8-char-noctl / WS / \"#\")"  #222222 on #f9f9f9
-130:51 "                          "  on #f9f9f9
+130:7 " product-token = identifier / \"*\""  #222222 on #f9f9f9
+130:40 "                                     "  on #f9f9f9
 131:5 "  "  on #f9f9f9
-131:7 " emptyline = EOL"  #222222 on #f9f9f9
-131:23 "                                                      "  on #f9f9f9
+131:7 " path-pattern = \"/\" *UTF8-char-noctl ; valid URI path pattern"  #222222 on #f9f9f9
+131:68 "         "  on #f9f9f9
 132:5 "  "  on #f9f9f9
-132:7 " EOL = *WS [comment] NL ; end-of-line may have"  #222222 on #f9f9f9
-132:53 "                        "  on #f9f9f9
-133:5 "  "  on #f9f9f9
-133:7 "                        ; optional trailing comment"  #222222 on #f9f9f9
-133:58 "                   "  on #f9f9f9
+132:7 " empty-pattern = *WS"  #222222 on #f9f9f9
+132:27 "                                                  "  on #f9f9f9
+133:5 "                                                                        "  on #f9f9f9
 134:5 "  "  on #f9f9f9
-134:7 " NL = %x0D / %x0A / %x0D.0A"  #222222 on #f9f9f9
-134:34 "                                           "  on #f9f9f9
+134:7 " identifier = 1*(%x2D / %x41-5A / %x5F / %x61-7A)"  #222222 on #f9f9f9
+134:56 "                     "  on #f9f9f9
 135:5 "  "  on #f9f9f9
-135:7 " WS = %x20 / %x09"  #222222 on #f9f9f9
-135:24 "                                                     "  on #f9f9f9
-136:5 "                                                                        "  on #f9f9f9
+135:7 " comment = \"#\" *(UTF8-char-noctl / WS / \"#\")"  #222222 on #f9f9f9
+135:51 "                          "  on #f9f9f9
+136:5 "  "  on #f9f9f9
+136:7 " emptyline = EOL"  #222222 on #f9f9f9
+136:23 "                                                      "  on #f9f9f9
 137:5 "  "  on #f9f9f9
-137:7 " ; UTF8 derived from RFC 3629, but excluding control characters"  #222222 on #f9f9f9
-137:70 "       "  on #f9f9f9
-138:5 "                                                                        "  on #f9f9f9
+137:7 " EOL = *WS [comment] NL ; end-of-line may have"  #222222 on #f9f9f9
+137:53 "                        "  on #f9f9f9
+138:5 "  "  on #f9f9f9
+138:7 "                        ; optional trailing comment"  #222222 on #f9f9f9
+138:58 "                   "  on #f9f9f9
 139:5 "  "  on #f9f9f9
-139:7 " UTF8-char-noctl = UTF8-1-noctl / UTF8-2 / UTF8-3 / UTF8-4"  #222222 on #f9f9f9
-139:65 "            "  on #f9f9f9
+139:7 " NL = %x0D / %x0A / %x0D.0A"  #222222 on #f9f9f9
+139:34 "                                           "  on #f9f9f9
 140:5 "  "  on #f9f9f9
-140:7 " UTF8-1-noctl = %x21 / %x22 / %x24-7F ; excluding control, space, \"#\""  #222222 on #f9f9f9
-140:76 " "  on #f9f9f9
-141:5 "  "  on #f9f9f9
-141:7 " UTF8-2 = %xC2-DF UTF8-tail"  #222222 on #f9f9f9
-141:34 "                                           "  on #f9f9f9
+140:7 " WS = %x20 / %x09"  #222222 on #f9f9f9
+140:24 "                                                     "  on #f9f9f9
+141:5 "                                                                        "  on #f9f9f9
 142:5 "  "  on #f9f9f9
-142:7 " UTF8-3 = %xE0 %xA0-BF UTF8-tail / %xE1-EC 2UTF8-tail /"  #222222 on #f9f9f9
-142:62 "               "  on #f9f9f9
-143:5 "  "  on #f9f9f9
-143:7 "          %xED %x80-9F UTF8-tail / %xEE-EF 2UTF8-tail"  #222222 on #f9f9f9
-143:60 "                 "  on #f9f9f9
+142:7 " ; UTF8 derived from RFC 3629, but excluding control characters"  #222222 on #f9f9f9
+142:70 "       "  on #f9f9f9
+143:5 "                                                                        "  on #f9f9f9
 144:5 "  "  on #f9f9f9
-144:7 " UTF8-4 = %xF0 %x90-BF 2UTF8-tail / %xF1-F3 3UTF8-tail /"  #222222 on #f9f9f9
-144:63 "              "  on #f9f9f9
+144:7 " UTF8-char-noctl = UTF8-1-noctl / UTF8-2 / UTF8-3 / UTF8-4"  #222222 on #f9f9f9
+144:65 "            "  on #f9f9f9
 145:5 "  "  on #f9f9f9
-145:7 "          %xF4 %x80-8F 2UTF8-tail"  #222222 on #f9f9f9
-145:40 "                                     "  on #f9f9f9
-146:5 "                                                                        "  on #f9f9f9
+145:7 " UTF8-1-noctl = %x21 / %x22 / %x24-7F ; excluding control, space, \"#\""  #222222 on #f9f9f9
+145:76 " "  on #f9f9f9
+146:5 "  "  on #f9f9f9
+146:7 " UTF8-2 = %xC2-DF UTF8-tail"  #222222 on #f9f9f9
+146:34 "                                           "  on #f9f9f9
 147:5 "  "  on #f9f9f9
-147:7 " UTF8-tail = %x80-BF"  #222222 on #f9f9f9
-147:27 "                                                  "  on #f9f9f9
-148:5 "                                                                        "  on #f9f9f9
-149:5 "                                                                        "  on #f9f9f9
-150:5 "[28]2.2.1. [29]The User-Agent Line"  #222222 bold
-151:5 "Crawlers set their own name, which is called a product token, to find"  #222222
-152:5 "relevant groups. The product token "  #222222
-152:40 "MUST"  #222222 bold
-152:44 " contain only uppercase and"  #222222
-153:5 "lowercase letters (\"a-z\" and \"A-Z\"), underscores (\"_\"), and hyphens"  #222222
-154:5 "(\"-\"). The product token "  #222222
-154:30 "SHOULD"  #222222 bold
-154:36 " be a substring of the identification"  #222222
-155:5 "string that the crawler sends to the service. For example, in the case"  #222222
-156:5 "of HTTP ["  #222222
-156:14 "[30]RFC9110"  #2222ee
-156:25 "], the product token "  #222222
-156:46 "SHOULD"  #222222 bold
-156:52 " be a substring in the"  #222222
-157:5 "User-Agent header. The identification string "  #222222
-157:50 "SHOULD"  #222222 bold
-157:56 " describe the purpose"  #222222
-158:5 "of the crawler. Here's an example of a User-Agent HTTP request header"  #222222
-159:5 "with a link pointing to a page describing the purpose of the ExampleBot"  #222222
-160:5 "crawler, which appears as a substring in the User-Agent HTTP header and"  #222222
-161:5 "as a product token in the robots.txt user-agent line:"  #222222
-163:5 "                                                                        "  on #f9f9f9
-164:5 "   "  on #f9f9f9
-164:8 "+==========================================+========================+"  #222222 on #f9f9f9
-165:5 "   "  on #f9f9f9
-165:8 "| User-Agent HTTP header                   | robots.txt user-agent  |"  #222222 on #f9f9f9
-166:5 "   "  on #f9f9f9
-166:8 "|                                          | line                   |"  #222222 on #f9f9f9
-167:5 "   "  on #f9f9f9
-167:8 "+==========================================+========================+"  #222222 on #f9f9f9
-168:5 "   "  on #f9f9f9
-168:8 "| User-Agent: Mozilla/5.0 (compatible;     | user-agent: ExampleBot |"  #222222 on #f9f9f9
-169:5 "   "  on #f9f9f9
-169:8 "| ExampleBot/0.1;                          |                        |"  #222222 on #f9f9f9
+147:7 " UTF8-3 = %xE0 %xA0-BF UTF8-tail / %xE1-EC 2UTF8-tail /"  #222222 on #f9f9f9
+147:62 "               "  on #f9f9f9
+148:5 "  "  on #f9f9f9
+148:7 "          %xED %x80-9F UTF8-tail / %xEE-EF 2UTF8-tail"  #222222 on #f9f9f9
+148:60 "                 "  on #f9f9f9
+149:5 "  "  on #f9f9f9
+149:7 " UTF8-4 = %xF0 %x90-BF 2UTF8-tail / %xF1-F3 3UTF8-tail /"  #222222 on #f9f9f9
+149:63 "              "  on #f9f9f9
+150:5 "  "  on #f9f9f9
+150:7 "          %xF4 %x80-8F 2UTF8-tail"  #222222 on #f9f9f9
+150:40 "                                     "  on #f9f9f9
+151:5 "                                                                        "  on #f9f9f9
+152:5 "  "  on #f9f9f9
+152:7 " UTF8-tail = %x80-BF"  #222222 on #f9f9f9
+152:27 "                                                  "  on #f9f9f9
+153:5 "                                                                        "  on #f9f9f9
+155:5 "[28]2.2.1. [29]The User-Agent Line"  #222222 bold
+157:5 "Crawlers set their own name, which is called a product token, to find"  #222222
+158:5 "relevant groups. The product token "  #222222
+158:40 "MUST"  #222222 bold
+158:44 " contain only uppercase and"  #222222
+159:5 "lowercase letters (\"a-z\" and \"A-Z\"), underscores (\"_\"), and hyphens"  #222222
+160:5 "(\"-\"). The product token "  #222222
+160:30 "SHOULD"  #222222 bold
+160:36 " be a substring of the identification"  #222222
+161:5 "string that the crawler sends to the service. For example, in the case"  #222222
+162:5 "of HTTP ["  #222222
+162:14 "[30]RFC9110"  #2222ee
+162:25 "], the product token "  #222222
+162:46 "SHOULD"  #222222 bold
+162:52 " be a substring in the"  #222222
+163:5 "User-Agent header. The identification string "  #222222
+163:50 "SHOULD"  #222222 bold
+163:56 " describe the purpose"  #222222
+164:5 "of the crawler. Here's an example of a User-Agent HTTP request header"  #222222
+165:5 "with a link pointing to a page describing the purpose of the ExampleBot"  #222222
+166:5 "crawler, which appears as a substring in the User-Agent HTTP header and"  #222222
+167:5 "as a product token in the robots.txt user-agent line:"  #222222
+169:5 "                                                                        "  on #f9f9f9
 170:5 "   "  on #f9f9f9
-170:8 "| https://www.example.com/bot.html)        |                        |"  #222222 on #f9f9f9
+170:8 "+==========================================+========================+"  #222222 on #f9f9f9
 171:5 "   "  on #f9f9f9
-171:8 "+------------------------------------------+------------------------+"  #222222 on #f9f9f9
-172:5 "[31]Figure 1: [32]Example of a User-Agent HTTP header and robots.txt"  #222222 on #f9f9f9 italic
-172:73 "    "  on #f9f9f9
-173:5 "user-agent line for the ExampleBot product token"  #222222 italic
-175:5 "Note that the product token (ExampleBot) is a substring of the"  #222222
-176:5 "User-Agent HTTP header."  #222222
-178:5 "Crawlers "  #222222
-178:14 "MUST"  #222222 bold
-178:18 " use case-insensitive matching to find the group that"  #222222
-179:5 "matches the product token and then obey the rules of the group. If there"  #222222
-180:5 "is more than one group matching the user-agent, the matching groups'"  #222222
-181:5 "rules "  #222222
-181:11 "MUST"  #222222 bold
-181:15 " be combined into one group and parsed according to"  #222222
-182:5 "[33]Section 2.2.2"  #2222ee
-182:22 "."  #222222
-184:5 "                                                                        "  on #f9f9f9
-185:5 "   "  on #f9f9f9
-185:8 "+========================================+========================+"  #222222 on #f9f9f9
-185:75 "  "  on #f9f9f9
-186:5 "   "  on #f9f9f9
-186:8 "| Two groups that match the same product | Merged group           |"  #222222 on #f9f9f9
-186:75 "  "  on #f9f9f9
-187:5 "   "  on #f9f9f9
-187:8 "| token exactly                          |                        |"  #222222 on #f9f9f9
-187:75 "  "  on #f9f9f9
-188:5 "   "  on #f9f9f9
-188:8 "+========================================+========================+"  #222222 on #f9f9f9
-188:75 "  "  on #f9f9f9
-189:5 "   "  on #f9f9f9
-189:8 "| user-agent: ExampleBot                 | user-agent: ExampleBot |"  #222222 on #f9f9f9
-189:75 "  "  on #f9f9f9
-190:5 "   "  on #f9f9f9
-190:8 "| disallow: /foo                         | disallow: /foo         |"  #222222 on #f9f9f9
-190:75 "  "  on #f9f9f9
+171:8 "| User-Agent HTTP header                   | robots.txt user-agent  |"  #222222 on #f9f9f9
+172:5 "   "  on #f9f9f9
+172:8 "|                                          | line                   |"  #222222 on #f9f9f9
+173:5 "   "  on #f9f9f9
+173:8 "+==========================================+========================+"  #222222 on #f9f9f9
+174:5 "   "  on #f9f9f9
+174:8 "| User-Agent: Mozilla/5.0 (compatible;     | user-agent: ExampleBot |"  #222222 on #f9f9f9
+175:5 "   "  on #f9f9f9
+175:8 "| ExampleBot/0.1;                          |                        |"  #222222 on #f9f9f9
+176:5 "   "  on #f9f9f9
+176:8 "| https://www.example.com/bot.html)        |                        |"  #222222 on #f9f9f9
+177:5 "   "  on #f9f9f9
+177:8 "+------------------------------------------+------------------------+"  #222222 on #f9f9f9
+178:5 "[31]Figure 1: [32]Example of a User-Agent HTTP header and robots.txt"  #222222 italic
+179:5 "user-agent line for the ExampleBot product token"  #222222 italic
+181:5 "Note that the product token (ExampleBot) is a substring of the"  #222222
+182:5 "User-Agent HTTP header."  #222222
+184:5 "Crawlers "  #222222
+184:14 "MUST"  #222222 bold
+184:18 " use case-insensitive matching to find the group that"  #222222
+185:5 "matches the product token and then obey the rules of the group. If there"  #222222
+186:5 "is more than one group matching the user-agent, the matching groups'"  #222222
+187:5 "rules "  #222222
+187:11 "MUST"  #222222 bold
+187:15 " be combined into one group and parsed according to"  #222222
+188:5 "[33]Section 2.2.2"  #2222ee
+188:22 "."  #222222
+190:5 "                                                                        "  on #f9f9f9
 191:5 "   "  on #f9f9f9
-191:8 "| disallow: /bar                         | disallow: /bar         |"  #222222 on #f9f9f9
+191:8 "+========================================+========================+"  #222222 on #f9f9f9
 191:75 "  "  on #f9f9f9
 192:5 "   "  on #f9f9f9
-192:8 "|                                        | disallow: /baz         |"  #222222 on #f9f9f9
+192:8 "| Two groups that match the same product | Merged group           |"  #222222 on #f9f9f9
 192:75 "  "  on #f9f9f9
 193:5 "   "  on #f9f9f9
-193:8 "| user-agent: ExampleBot                 |                        |"  #222222 on #f9f9f9
+193:8 "| token exactly                          |                        |"  #222222 on #f9f9f9
 193:75 "  "  on #f9f9f9
 194:5 "   "  on #f9f9f9
-194:8 "| disallow: /baz                         |                        |"  #222222 on #f9f9f9
+194:8 "+========================================+========================+"  #222222 on #f9f9f9
 194:75 "  "  on #f9f9f9
 195:5 "   "  on #f9f9f9
-195:8 "+----------------------------------------+------------------------+"  #222222 on #f9f9f9
+195:8 "| user-agent: ExampleBot                 | user-agent: ExampleBot |"  #222222 on #f9f9f9
 195:75 "  "  on #f9f9f9
-196:5 "[34]Figure 2: [35]Example of how to merge two robots.txt groups that"  #222222 on #f9f9f9 italic
-196:73 "    "  on #f9f9f9
-197:5 "match the same product token"  #222222 italic
-199:5 "If no matching group exists, crawlers "  #222222
-199:43 "MUST"  #222222 bold
-199:47 " obey the group with a"  #222222
-200:5 "user-agent line with the \"*\" value, if present."  #222222
-202:5 "                                                                        "  on #f9f9f9
-203:5 "   "  on #f9f9f9
-203:8 "+==================================+======================+"  #222222 on #f9f9f9
-203:67 "          "  on #f9f9f9
-204:5 "   "  on #f9f9f9
-204:8 "| Two groups that don't explicitly | Applicable group for |"  #222222 on #f9f9f9
-204:67 "          "  on #f9f9f9
-205:5 "   "  on #f9f9f9
-205:8 "| match ExampleBot                 | ExampleBot           |"  #222222 on #f9f9f9
-205:67 "          "  on #f9f9f9
-206:5 "   "  on #f9f9f9
-206:8 "+==================================+======================+"  #222222 on #f9f9f9
-206:67 "          "  on #f9f9f9
-207:5 "   "  on #f9f9f9
-207:8 "| user-agent: *                    | user-agent: *        |"  #222222 on #f9f9f9
-207:67 "          "  on #f9f9f9
-208:5 "   "  on #f9f9f9
-208:8 "| disallow: /foo                   | disallow: /foo       |"  #222222 on #f9f9f9
-208:67 "          "  on #f9f9f9
+196:5 "   "  on #f9f9f9
+196:8 "| disallow: /foo                         | disallow: /foo         |"  #222222 on #f9f9f9
+196:75 "  "  on #f9f9f9
+197:5 "   "  on #f9f9f9
+197:8 "| disallow: /bar                         | disallow: /bar         |"  #222222 on #f9f9f9
+197:75 "  "  on #f9f9f9
+198:5 "   "  on #f9f9f9
+198:8 "|                                        | disallow: /baz         |"  #222222 on #f9f9f9
+198:75 "  "  on #f9f9f9
+199:5 "   "  on #f9f9f9
+199:8 "| user-agent: ExampleBot                 |                        |"  #222222 on #f9f9f9
+199:75 "  "  on #f9f9f9
+200:5 "   "  on #f9f9f9
+200:8 "| disallow: /baz                         |                        |"  #222222 on #f9f9f9
+200:75 "  "  on #f9f9f9
+201:5 "   "  on #f9f9f9
+201:8 "+----------------------------------------+------------------------+"  #222222 on #f9f9f9
+201:75 "  "  on #f9f9f9
+202:5 "[34]Figure 2: [35]Example of how to merge two robots.txt groups that"  #222222 italic
+203:5 "match the same product token"  #222222 italic
+205:5 "If no matching group exists, crawlers "  #222222
+205:43 "MUST"  #222222 bold
+205:47 " obey the group with a"  #222222
+206:5 "user-agent line with the \"*\" value, if present."  #222222
+208:5 "                                                                        "  on #f9f9f9
 209:5 "   "  on #f9f9f9
-209:8 "| disallow: /bar                   | disallow: /bar       |"  #222222 on #f9f9f9
+209:8 "+==================================+======================+"  #222222 on #f9f9f9
 209:67 "          "  on #f9f9f9
 210:5 "   "  on #f9f9f9
-210:8 "|                                  |                      |"  #222222 on #f9f9f9
+210:8 "| Two groups that don't explicitly | Applicable group for |"  #222222 on #f9f9f9
 210:67 "          "  on #f9f9f9
 211:5 "   "  on #f9f9f9
-211:8 "| user-agent: BazBot               |                      |"  #222222 on #f9f9f9
+211:8 "| match ExampleBot                 | ExampleBot           |"  #222222 on #f9f9f9
 211:67 "          "  on #f9f9f9
 212:5 "   "  on #f9f9f9
-212:8 "| disallow: /baz                   |                      |"  #222222 on #f9f9f9
+212:8 "+==================================+======================+"  #222222 on #f9f9f9
 212:67 "          "  on #f9f9f9
 213:5 "   "  on #f9f9f9
-213:8 "+----------------------------------+----------------------+"  #222222 on #f9f9f9
+213:8 "| user-agent: *                    | user-agent: *        |"  #222222 on #f9f9f9
 213:67 "          "  on #f9f9f9
-214:5 "[36]Figure 3: [37]Example of no matching groups other than the \"*\" for"  #222222 on #f9f9f9 italic
-214:75 "  "  on #f9f9f9
-215:5 "the ExampleBot product token"  #222222 italic
-217:5 "If no group matches the product token and there is no group with a"  #222222
-218:5 "user-agent line with the \"*\" value, or no groups are present at all, no"  #222222
-219:5 "rules apply."  #222222
-222:5 "[38]2.2.2. [39]The \"Allow\" and \"Disallow\" Lines"  #222222 bold
-223:5 "These lines indicate whether accessing a URI that matches the"  #222222
-224:5 "corresponding path is allowed or disallowed."  #222222
-226:5 "To evaluate if access to a URI is allowed, a crawler "  #222222
-226:58 "MUST"  #222222 bold
-226:62 " match the"  #222222
-227:5 "paths in \"allow\" and \"disallow\" rules against the URI. The matching"  #222222
-228:5 "SHOULD"  #222222 bold
-228:11 " be case sensitive. The matching "  #222222
-228:44 "MUST"  #222222 bold
-228:48 " start with the first octet"  #222222
-229:5 "of the path. The most specific match found "  #222222
-229:48 "MUST"  #222222 bold
-229:52 " be used. The most"  #222222
-230:5 "specific match is the match that has the most octets. Duplicate rules in"  #222222
-231:5 "a group "  #222222
-231:13 "MAY"  #222222 bold
-231:16 " be deduplicated. If an \"allow\" rule and a \"disallow\" rule"  #222222
-232:5 "are equivalent, then the \"allow\" rule "  #222222
-232:43 "SHOULD"  #222222 bold
-232:49 " be used. If no match is"  #222222
-233:5 "found amongst the rules in a group for a matching user-agent or there"  #222222
-234:5 "are no rules in the group, the URI is allowed. The /robots.txt URI is"  #222222
-235:5 "implicitly allowed."  #222222
-237:5 "Octets in the URI and robots.txt paths outside the range of the ASCII"  #222222
-238:5 "coded character set, and those in the reserved range defined by"  #222222
-239:5 "["  #222222
-239:6 "[40]RFC3986"  #2222ee
-239:17 "], "  #222222
-239:20 "MUST"  #222222 bold
-239:24 " be percent-encoded as defined by ["  #222222
-239:59 "[41]RFC3986"  #2222ee
-239:70 "] prior"  #222222
-240:5 "to comparison."  #222222
-242:5 "If a percent-encoded ASCII octet is encountered in the URI, it "  #222222
-242:68 "MUST"  #222222 bold
-242:72 " be"  #222222
-243:5 "unencoded prior to comparison, unless it is a reserved character in the"  #222222
-244:5 "URI as defined by ["  #222222
-244:24 "[42]RFC3986"  #2222ee
-244:35 "] or the character is outside the"  #222222
-245:5 "unreserved character range. The match evaluates positively if and only"  #222222
-246:5 "if the end of the path from the rule is reached before a difference in"  #222222
-247:5 "octets is encountered."  #222222
-249:5 "For example:"  #222222
-251:5 "                                                                        "  on #f9f9f9
-252:5 "   "  on #f9f9f9
-252:8 "+==================+=======================+=======================+"  #222222 on #f9f9f9
-252:76 " "  on #f9f9f9
-253:5 "   "  on #f9f9f9
-253:8 "| Path             | Encoded Path          | Path to Match         |"  #222222 on #f9f9f9
-253:76 " "  on #f9f9f9
-254:5 "   "  on #f9f9f9
-254:8 "+==================+=======================+=======================+"  #222222 on #f9f9f9
-254:76 " "  on #f9f9f9
-255:5 "   "  on #f9f9f9
-255:8 "| /foo/bar?baz=quz | /foo/bar?baz=quz      | /foo/bar?baz=quz      |"  #222222 on #f9f9f9
-255:76 " "  on #f9f9f9
-256:5 "   "  on #f9f9f9
-256:8 "+------------------+-----------------------+-----------------------+"  #222222 on #f9f9f9
-256:76 " "  on #f9f9f9
-257:5 "   "  on #f9f9f9
-257:8 "| /foo/bar?baz=    | /foo/bar?baz=         | /foo/bar?baz=         |"  #222222 on #f9f9f9
-257:76 " "  on #f9f9f9
-258:5 "   "  on #f9f9f9
-258:8 "| https://foo.bar  | https%3A%2F%2Ffoo.bar | https%3A%2F%2Ffoo.bar |"  #222222 on #f9f9f9
-258:76 " "  on #f9f9f9
+214:5 "   "  on #f9f9f9
+214:8 "| disallow: /foo                   | disallow: /foo       |"  #222222 on #f9f9f9
+214:67 "          "  on #f9f9f9
+215:5 "   "  on #f9f9f9
+215:8 "| disallow: /bar                   | disallow: /bar       |"  #222222 on #f9f9f9
+215:67 "          "  on #f9f9f9
+216:5 "   "  on #f9f9f9
+216:8 "|                                  |                      |"  #222222 on #f9f9f9
+216:67 "          "  on #f9f9f9
+217:5 "   "  on #f9f9f9
+217:8 "| user-agent: BazBot               |                      |"  #222222 on #f9f9f9
+217:67 "          "  on #f9f9f9
+218:5 "   "  on #f9f9f9
+218:8 "| disallow: /baz                   |                      |"  #222222 on #f9f9f9
+218:67 "          "  on #f9f9f9
+219:5 "   "  on #f9f9f9
+219:8 "+----------------------------------+----------------------+"  #222222 on #f9f9f9
+219:67 "          "  on #f9f9f9
+220:5 "[36]Figure 3: [37]Example of no matching groups other than the \"*\" for"  #222222 italic
+221:5 "the ExampleBot product token"  #222222 italic
+223:5 "If no group matches the product token and there is no group with a"  #222222
+224:5 "user-agent line with the \"*\" value, or no groups are present at all, no"  #222222
+225:5 "rules apply."  #222222
+228:5 "[38]2.2.2. [39]The \"Allow\" and \"Disallow\" Lines"  #222222 bold
+230:5 "These lines indicate whether accessing a URI that matches the"  #222222
+231:5 "corresponding path is allowed or disallowed."  #222222
+233:5 "To evaluate if access to a URI is allowed, a crawler "  #222222
+233:58 "MUST"  #222222 bold
+233:62 " match the"  #222222
+234:5 "paths in \"allow\" and \"disallow\" rules against the URI. The matching"  #222222
+235:5 "SHOULD"  #222222 bold
+235:11 " be case sensitive. The matching "  #222222
+235:44 "MUST"  #222222 bold
+235:48 " start with the first octet"  #222222
+236:5 "of the path. The most specific match found "  #222222
+236:48 "MUST"  #222222 bold
+236:52 " be used. The most"  #222222
+237:5 "specific match is the match that has the most octets. Duplicate rules in"  #222222
+238:5 "a group "  #222222
+238:13 "MAY"  #222222 bold
+238:16 " be deduplicated. If an \"allow\" rule and a \"disallow\" rule"  #222222
+239:5 "are equivalent, then the \"allow\" rule "  #222222
+239:43 "SHOULD"  #222222 bold
+239:49 " be used. If no match is"  #222222
+240:5 "found amongst the rules in a group for a matching user-agent or there"  #222222
+241:5 "are no rules in the group, the URI is allowed. The /robots.txt URI is"  #222222
+242:5 "implicitly allowed."  #222222
+244:5 "Octets in the URI and robots.txt paths outside the range of the ASCII"  #222222
+245:5 "coded character set, and those in the reserved range defined by"  #222222
+246:5 "["  #222222
+246:6 "[40]RFC3986"  #2222ee
+246:17 "], "  #222222
+246:20 "MUST"  #222222 bold
+246:24 " be percent-encoded as defined by ["  #222222
+246:59 "[41]RFC3986"  #2222ee
+246:70 "] prior"  #222222
+247:5 "to comparison."  #222222
+249:5 "If a percent-encoded ASCII octet is encountered in the URI, it "  #222222
+249:68 "MUST"  #222222 bold
+249:72 " be"  #222222
+250:5 "unencoded prior to comparison, unless it is a reserved character in the"  #222222
+251:5 "URI as defined by ["  #222222
+251:24 "[42]RFC3986"  #2222ee
+251:35 "] or the character is outside the"  #222222
+252:5 "unreserved character range. The match evaluates positively if and only"  #222222
+253:5 "if the end of the path from the rule is reached before a difference in"  #222222
+254:5 "octets is encountered."  #222222
+256:5 "For example:"  #222222
+258:5 "                                                                        "  on #f9f9f9
 259:5 "   "  on #f9f9f9
-259:8 "+------------------+-----------------------+-----------------------+"  #222222 on #f9f9f9
+259:8 "+==================+=======================+=======================+"  #222222 on #f9f9f9
 259:76 " "  on #f9f9f9
 260:5 "   "  on #f9f9f9
-260:8 "| /foo/bar/        | /foo/bar/%E3%83%84    | /foo/bar/%E3%83%84    |"  #222222 on #f9f9f9
+260:8 "| Path             | Encoded Path          | Path to Match         |"  #222222 on #f9f9f9
 260:76 " "  on #f9f9f9
 261:5 "   "  on #f9f9f9
-261:8 "| U+E38384         |                       |                       |"  #222222 on #f9f9f9
+261:8 "+==================+=======================+=======================+"  #222222 on #f9f9f9
 261:76 " "  on #f9f9f9
 262:5 "   "  on #f9f9f9
-262:8 "+------------------+-----------------------+-----------------------+"  #222222 on #f9f9f9
+262:8 "| /foo/bar?baz=quz | /foo/bar?baz=quz      | /foo/bar?baz=quz      |"  #222222 on #f9f9f9
 262:76 " "  on #f9f9f9
 263:5 "   "  on #f9f9f9
-263:8 "| /foo/            | /foo/bar/%E3%83%84    | /foo/bar/%E3%83%84    |"  #222222 on #f9f9f9
+263:8 "+------------------+-----------------------+-----------------------+"  #222222 on #f9f9f9
 263:76 " "  on #f9f9f9
 264:5 "   "  on #f9f9f9
-264:8 "| bar/%E3%83%84    |                       |                       |"  #222222 on #f9f9f9
+264:8 "| /foo/bar?baz=    | /foo/bar?baz=         | /foo/bar?baz=         |"  #222222 on #f9f9f9
 264:76 " "  on #f9f9f9
 265:5 "   "  on #f9f9f9
-265:8 "+------------------+-----------------------+-----------------------+"  #222222 on #f9f9f9
+265:8 "| https://foo.bar  | https%3A%2F%2Ffoo.bar | https%3A%2F%2Ffoo.bar |"  #222222 on #f9f9f9
 265:76 " "  on #f9f9f9
 266:5 "   "  on #f9f9f9
-266:8 "| /foo/            | /foo/bar/%62%61%7A    | /foo/bar/baz          |"  #222222 on #f9f9f9
+266:8 "+------------------+-----------------------+-----------------------+"  #222222 on #f9f9f9
 266:76 " "  on #f9f9f9
 267:5 "   "  on #f9f9f9
-267:8 "| bar/%62%61%7A    |                       |                       |"  #222222 on #f9f9f9
+267:8 "| /foo/bar/        | /foo/bar/%E3%83%84    | /foo/bar/%E3%83%84    |"  #222222 on #f9f9f9
 267:76 " "  on #f9f9f9
 268:5 "   "  on #f9f9f9
-268:8 "+------------------+-----------------------+-----------------------+"  #222222 on #f9f9f9
+268:8 "| U+E38384         |                       |                       |"  #222222 on #f9f9f9
 268:76 " "  on #f9f9f9
-269:5 "[43]Figure 4: [44]Examples of matching percent-encoded URI components"  #222222 on #f9f9f9 italic
-269:74 "   "  on #f9f9f9
-271:5 "The crawler "  #222222
-271:17 "SHOULD"  #222222 bold
-271:23 " ignore \"disallow\" and \"allow\" rules that are not in"  #222222
-272:5 "any group (for example, any rule that precedes the first user-agent"  #222222
-273:5 "line)."  #222222
-275:5 "Implementors "  #222222
-275:18 "MAY"  #222222 bold
-275:21 " bridge encoding mismatches if they detect that the"  #222222
-276:5 "robots.txt file is not UTF-8 encoded."  #222222
-279:5 "[45]2.2.3. [46]Special Characters"  #222222 bold
-280:5 "Crawlers "  #222222
-280:14 "MUST"  #222222 bold
-280:18 " support the following special characters:"  #222222
-282:5 "                                                                        "  on #f9f9f9
-283:5 "   "  on #f9f9f9
-283:8 "+===========+===================+==============================+"  #222222 on #f9f9f9
-283:72 "     "  on #f9f9f9
-284:5 "   "  on #f9f9f9
-284:8 "| Character | Description       | Example                      |"  #222222 on #f9f9f9
-284:72 "     "  on #f9f9f9
-285:5 "   "  on #f9f9f9
-285:8 "+===========+===================+==============================+"  #222222 on #f9f9f9
-285:72 "     "  on #f9f9f9
-286:5 "   "  on #f9f9f9
-286:8 "| #         | Designates a line | allow: / # comment in line   |"  #222222 on #f9f9f9
-286:72 "     "  on #f9f9f9
-287:5 "   "  on #f9f9f9
-287:8 "|           | comment.          |                              |"  #222222 on #f9f9f9
-287:72 "     "  on #f9f9f9
-288:5 "   "  on #f9f9f9
-288:8 "|           |                   | # comment on its own line    |"  #222222 on #f9f9f9
-288:72 "     "  on #f9f9f9
-289:5 "   "  on #f9f9f9
-289:8 "+-----------+-------------------+------------------------------+"  #222222 on #f9f9f9
-289:72 "     "  on #f9f9f9
-290:5 "   "  on #f9f9f9
-290:8 "| $         | Designates the    | allow: /this/path/exactly$   |"  #222222 on #f9f9f9
-290:72 "     "  on #f9f9f9
+269:5 "   "  on #f9f9f9
+269:8 "+------------------+-----------------------+-----------------------+"  #222222 on #f9f9f9
+269:76 " "  on #f9f9f9
+270:5 "   "  on #f9f9f9
+270:8 "| /foo/            | /foo/bar/%E3%83%84    | /foo/bar/%E3%83%84    |"  #222222 on #f9f9f9
+270:76 " "  on #f9f9f9
+271:5 "   "  on #f9f9f9
+271:8 "| bar/%E3%83%84    |                       |                       |"  #222222 on #f9f9f9
+271:76 " "  on #f9f9f9
+272:5 "   "  on #f9f9f9
+272:8 "+------------------+-----------------------+-----------------------+"  #222222 on #f9f9f9
+272:76 " "  on #f9f9f9
+273:5 "   "  on #f9f9f9
+273:8 "| /foo/            | /foo/bar/%62%61%7A    | /foo/bar/baz          |"  #222222 on #f9f9f9
+273:76 " "  on #f9f9f9
+274:5 "   "  on #f9f9f9
+274:8 "| bar/%62%61%7A    |                       |                       |"  #222222 on #f9f9f9
+274:76 " "  on #f9f9f9
+275:5 "   "  on #f9f9f9
+275:8 "+------------------+-----------------------+-----------------------+"  #222222 on #f9f9f9
+275:76 " "  on #f9f9f9
+276:5 "[43]Figure 4: [44]Examples of matching percent-encoded URI components"  #222222 italic
+278:5 "The crawler "  #222222
+278:17 "SHOULD"  #222222 bold
+278:23 " ignore \"disallow\" and \"allow\" rules that are not in"  #222222
+279:5 "any group (for example, any rule that precedes the first user-agent"  #222222
+280:5 "line)."  #222222
+282:5 "Implementors "  #222222
+282:18 "MAY"  #222222 bold
+282:21 " bridge encoding mismatches if they detect that the"  #222222
+283:5 "robots.txt file is not UTF-8 encoded."  #222222
+286:5 "[45]2.2.3. [46]Special Characters"  #222222 bold
+288:5 "Crawlers "  #222222
+288:14 "MUST"  #222222 bold
+288:18 " support the following special characters:"  #222222
+290:5 "                                                                        "  on #f9f9f9
 291:5 "   "  on #f9f9f9
-291:8 "|           | end of the match  |                              |"  #222222 on #f9f9f9
+291:8 "+===========+===================+==============================+"  #222222 on #f9f9f9
 291:72 "     "  on #f9f9f9
 292:5 "   "  on #f9f9f9
-292:8 "|           | pattern.          |                              |"  #222222 on #f9f9f9
+292:8 "| Character | Description       | Example                      |"  #222222 on #f9f9f9
 292:72 "     "  on #f9f9f9
 293:5 "   "  on #f9f9f9
-293:8 "+-----------+-------------------+------------------------------+"  #222222 on #f9f9f9
+293:8 "+===========+===================+==============================+"  #222222 on #f9f9f9
 293:72 "     "  on #f9f9f9
 294:5 "   "  on #f9f9f9
-294:8 "| *         | Designates 0 or   | allow: /this/*/exactly       |"  #222222 on #f9f9f9
+294:8 "| #         | Designates a line | allow: / # comment in line   |"  #222222 on #f9f9f9
 294:72 "     "  on #f9f9f9
 295:5 "   "  on #f9f9f9
-295:8 "|           | more instances of |                              |"  #222222 on #f9f9f9
+295:8 "|           | comment.          |                              |"  #222222 on #f9f9f9
 295:72 "     "  on #f9f9f9
 296:5 "   "  on #f9f9f9
-296:8 "|           | any character.    |                              |"  #222222 on #f9f9f9
+296:8 "|           |                   | # comment on its own line    |"  #222222 on #f9f9f9
 296:72 "     "  on #f9f9f9
 297:5 "   "  on #f9f9f9
 297:8 "+-----------+-------------------+------------------------------+"  #222222 on #f9f9f9
 297:72 "     "  on #f9f9f9
-298:5 "[47]Figure 5: [48]List of special characters in robots.txt files"  #222222 on #f9f9f9 italic
-298:69 "        "  on #f9f9f9
-300:5 "If crawlers match special characters verbatim in the URI, crawlers"  #222222
-301:5 "SHOULD"  #222222 bold
-301:11 " use \"%\" encoding. For example:"  #222222
-303:5 "                                                                        "  on #f9f9f9
+298:5 "   "  on #f9f9f9
+298:8 "| $         | Designates the    | allow: /this/path/exactly$   |"  #222222 on #f9f9f9
+298:72 "     "  on #f9f9f9
+299:5 "   "  on #f9f9f9
+299:8 "|           | end of the match  |                              |"  #222222 on #f9f9f9
+299:72 "     "  on #f9f9f9
+300:5 "   "  on #f9f9f9
+300:8 "|           | pattern.          |                              |"  #222222 on #f9f9f9
+300:72 "     "  on #f9f9f9
+301:5 "   "  on #f9f9f9
+301:8 "+-----------+-------------------+------------------------------+"  #222222 on #f9f9f9
+301:72 "     "  on #f9f9f9
+302:5 "   "  on #f9f9f9
+302:8 "| *         | Designates 0 or   | allow: /this/*/exactly       |"  #222222 on #f9f9f9
+302:72 "     "  on #f9f9f9
+303:5 "   "  on #f9f9f9
+303:8 "|           | more instances of |                              |"  #222222 on #f9f9f9
+303:72 "     "  on #f9f9f9
 304:5 "   "  on #f9f9f9
-304:8 "+============================+====================================+"  #222222 on #f9f9f9
-304:75 "  "  on #f9f9f9
+304:8 "|           | any character.    |                              |"  #222222 on #f9f9f9
+304:72 "     "  on #f9f9f9
 305:5 "   "  on #f9f9f9
-305:8 "| Percent-encoded Pattern    | URI                                |"  #222222 on #f9f9f9
-305:75 "  "  on #f9f9f9
-306:5 "   "  on #f9f9f9
-306:8 "+============================+====================================+"  #222222 on #f9f9f9
-306:75 "  "  on #f9f9f9
-307:5 "   "  on #f9f9f9
-307:8 "| /path/file-with-a-%2A.html | https://www.example.com/path/      |"  #222222 on #f9f9f9
-307:75 "  "  on #f9f9f9
-308:5 "   "  on #f9f9f9
-308:8 "|                            | file-with-a-*.html                 |"  #222222 on #f9f9f9
-308:75 "  "  on #f9f9f9
-309:5 "   "  on #f9f9f9
-309:8 "+----------------------------+------------------------------------+"  #222222 on #f9f9f9
-309:75 "  "  on #f9f9f9
-310:5 "   "  on #f9f9f9
-310:8 "| /path/foo-%24              | https://www.example.com/path/foo-$ |"  #222222 on #f9f9f9
-310:75 "  "  on #f9f9f9
-311:5 "   "  on #f9f9f9
-311:8 "+----------------------------+------------------------------------+"  #222222 on #f9f9f9
-311:75 "  "  on #f9f9f9
-312:5 "[49]Figure 6: [50]Example of percent-encoding"  #222222 on #f9f9f9 italic
-312:50 "                           "  on #f9f9f9
-314:5 "[51]2.2.4. [52]Other Records"  #222222 bold
-316:5 "Crawlers "  #222222
-316:14 "MAY"  #222222 bold
-316:17 " interpret other records that are not part of the robots.txt"  #222222
-317:5 "protocol -- for example, \"Sitemaps\" ["  #222222
-317:42 "[53]SITEMAPS"  #2222ee
-317:54 "]. Crawlers "  #222222
-317:66 "MAY"  #222222 bold
-317:69 " be"  #222222
-318:5 "lenient when interpreting other records. For example, crawlers may"  #222222
-319:5 "accept common misspellings of the record."  #222222
-321:5 "Parsing of other records "  #222222
-321:30 "MUST NOT"  #222222 bold
-321:38 " interfere with the parsing of"  #222222
-322:5 "explicitly defined records in "  #222222
-322:35 "[54]Section 2"  #2222ee
-322:48 ". For example, a \"Sitemaps\""  #222222
-323:5 "record "  #222222
-323:12 "MUST NOT"  #222222 bold
-323:20 " terminate a group."  #222222
-325:5 "[55]2.3. [56]Access Method"  #222222 bold
-327:5 "The rules "  #222222
-327:15 "MUST"  #222222 bold
-327:19 " be accessible in a file named \"/robots.txt\" (all"  #222222
-328:5 "lowercase) in the top-level path of the service. The file "  #222222
-328:63 "MUST"  #222222 bold
-328:67 " be UTF-8"  #222222
-329:5 "encoded (as defined in ["  #222222
-329:29 "[57]RFC3629"  #2222ee
-329:40 "]) and Internet Media Type"  #222222
-330:5 "\"text/plain\" (as defined in ["  #222222
-330:34 "[58]RFC2046"  #2222ee
-330:45 "])."  #222222
-332:5 "As per ["  #222222
-332:13 "[59]RFC3986"  #2222ee
-332:24 "], the URI of the robots.txt file is:"  #222222
-334:5 "\"scheme:[//authority]/robots.txt\""  #222222
-336:5 "For example, in the context of HTTP or FTP, the URI is:"  #222222
-337:5 "                                                                        "  on #f9f9f9
-338:5 "                                                                        "  on #f9f9f9
-339:5 "  "  on #f9f9f9
-339:7 "          https://www.example.com/robots.txt"  #222222 on #f9f9f9
-339:51 "                          "  on #f9f9f9
-340:5 "                                                                        "  on #f9f9f9
-341:5 "  "  on #f9f9f9
-341:7 "          ftp://ftp.example.com/robots.txt"  #222222 on #f9f9f9
-341:49 "                            "  on #f9f9f9
-342:5 "                                                                        "  on #f9f9f9
-343:5 "[60]2.3.1. [61]Access Results"  #222222 bold
-345:5 "[62]2.3.1.1. [63]Successful Access"  #222222 bold
-347:5 "If the crawler successfully downloads the robots.txt file, the crawler"  #222222
-348:5 "MUST"  #222222 bold
-348:9 " follow the parseable rules."  #222222
-350:5 "[64]2.3.1.2. [65]Redirects"  #222222 bold
-351:5 "It's possible that a server responds to a robots.txt fetch request with"  #222222
-352:5 "a redirect, such as HTTP 301 or HTTP 302 in the case of HTTP. The"  #222222
-353:5 "crawlers "  #222222
-353:14 "SHOULD"  #222222 bold
-353:20 " follow at least five consecutive redirects, even across"  #222222
-354:5 "authorities (for example, hosts in the case of HTTP)."  #222222
-356:5 "If a robots.txt file is reached within five consecutive redirects, the"  #222222
-357:5 "robots.txt file "  #222222
-357:21 "MUST"  #222222 bold
-357:25 " be fetched, parsed, and its rules followed in the"  #222222
-358:5 "context of the initial authority."  #222222
-360:5 "If there are more than five consecutive redirects, crawlers "  #222222
-360:65 "MAY"  #222222 bold
-360:68 " assume"  #222222
-361:5 "that the robots.txt file is unavailable."  #222222
-363:5 "[66]2.3.1.3. [67]\"Unavailable\" Status"  #222222 bold
-365:5 "\"Unavailable\" means the crawler tries to fetch the robots.txt file and"  #222222
-366:5 "the server responds with status codes indicating that the resource in"  #222222
-367:5 "question is unavailable. For example, in the context of HTTP, such"  #222222
-368:5 "status codes are in the 400-499 range."  #222222
-370:5 "If a server status code indicates that the robots.txt file is"  #222222
-371:5 "unavailable to the crawler, then the crawler "  #222222
-371:50 "MAY"  #222222 bold
-371:53 " access any resources on"  #222222
-372:5 "the server."  #222222
-374:5 "[68]2.3.1.4. [69]\"Unreachable\" Status"  #222222 bold
-375:5 "If the robots.txt file is unreachable due to server or network errors,"  #222222
-376:5 "this means the robots.txt file is undefined and the crawler "  #222222
-376:65 "MUST"  #222222 bold
-376:69 " assume"  #222222
-377:5 "complete disallow. For example, in the context of HTTP, server errors"  #222222
-378:5 "are identified by status codes in the 500-599 range."  #222222
-380:5 "If the robots.txt file is undefined for a reasonably long period of time"  #222222
-381:5 "(for example, 30 days), crawlers "  #222222
-381:38 "MAY"  #222222 bold
-381:41 " assume that the robots.txt file is"  #222222
-382:5 "unavailable as defined in "  #222222
-382:31 "[70]Section 2.3.1.3"  #2222ee
-382:50 " or continue to use a"  #222222
-383:5 "cached copy."  #222222
-385:5 "[71]2.3.1.5. [72]Parsing Errors"  #222222 bold
-387:5 "Crawlers "  #222222
-387:14 "MUST"  #222222 bold
-387:18 " try to parse each line of the robots.txt file. Crawlers"  #222222
-388:5 "MUST"  #222222 bold
-388:9 " use the parseable rules."  #222222
-390:5 "[73]2.4. [74]Caching"  #222222 bold
-392:5 "Crawlers "  #222222
-392:14 "MAY"  #222222 bold
-392:17 " cache the fetched robots.txt file's contents. Crawlers "  #222222
-392:73 "MAY"  #222222 bold
-393:5 "use standard cache control as defined in ["  #222222
-393:47 "[75]RFC9111"  #2222ee
-393:58 "]. Crawlers "  #222222
-393:70 "SHOULD"  #222222 bold
-394:5 "NOT"  #222222 bold
-394:8 " use the cached version for more than 24 hours, unless the robots.txt"  #222222
-395:5 "file is unreachable."  #222222
-397:5 "[76]2.5. [77]Limits"  #222222 bold
-398:5 "Crawlers "  #222222
-398:14 "SHOULD"  #222222 bold
-398:20 " impose a parsing limit to protect their systems; see"  #222222
-399:5 "[78]Section 3"  #2222ee
-399:18 ". The parsing limit "  #222222
-399:38 "MUST"  #222222 bold
-399:42 " be at least 500 kibibytes"  #222222
-400:5 "["  #222222
-400:6 "[79]KiB"  #2222ee
-400:13 "]."  #222222
-403:5 "[80]3. [81]Security Considerations"  #222222 bold underline
-405:5 "The Robots Exclusion Protocol is not a substitute for valid content"  #222222
-406:5 "security measures. Listing paths in the robots.txt file exposes them"  #222222
-407:5 "publicly and thus makes the paths discoverable. To control access to the"  #222222
-408:5 "URI paths in a robots.txt file, users of the protocol should employ a"  #222222
-409:5 "valid security measure relevant to the application layer on which the"  #222222
-410:5 "robots.txt file is served -- for example, in the case of HTTP, HTTP"  #222222
-411:5 "Authentication as defined in ["  #222222
-411:35 "[82]RFC9110"  #2222ee
-411:46 "]."  #222222
-413:5 "To protect against attacks against their system, implementors of"  #222222
-414:5 "robots.txt parsing and matching logic should take the following"  #222222
-415:5 "considerations into account:"  #222222
-417:5 "Memory management:"  #222222
-417:25 "[83]Section 2.5"  #2222ee
-417:40 " defines the lower limit of bytes"  #222222
-418:8 "that must be processed, which inherently also protects the parser"  #222222
-419:8 "from out-of-memory scenarios."  #222222
-421:5 "Invalid characters:"  #222222
-421:26 "[84]Section 2.2"  #2222ee
-421:41 " defines a set of characters that"  #222222
-422:8 "parsers and matchers can expect in robots.txt files. Out-of-bound"  #222222
-423:8 "characters should be rejected as invalid, which limits the available"  #222222
-424:8 "attack vectors that attempt to compromise the system."  #222222
-425:5 "Untrusted content:"  #222222
-425:25 "Implementors should treat the content of a"  #222222
-426:8 "robots.txt file as untrusted content, as defined by the specification"  #222222
-427:8 "of the application layer used. For example, in the context of HTTP,"  #222222
-428:8 "implementors should follow the Security Considerations section of"  #222222
-429:8 "["  #222222
-429:9 "[85]RFC9110"  #2222ee
-429:20 "]."  #222222
-432:5 "[86]4. [87]IANA Considerations"  #222222 bold underline
-434:5 "This document has no IANA actions."  #222222
-437:5 "[88]5. [89]Examples"  #222222 bold underline
-438:5 "[90]5.1. [91]Simple Example"  #222222 bold
-440:5 "The following example shows:"  #222222
-442:5 "*:"  #222222
-442:9 "A group that's relevant to all user agents that don't have an"  #222222
-443:8 "explicitly defined matching group. It allows access to the URLs with"  #222222
-444:8 "the /publications/ path prefix, and it restricts access to the URLs"  #222222
-445:8 "with the /example/ path prefix and to all URLs with a .gif suffix."  #222222
-446:8 "The \"*\" character designates any character, including the"  #222222
-447:8 "otherwise-required forward slash; see "  #222222
-447:46 "[92]Section 2.2"  #2222ee
-447:61 "."  #222222
-449:5 "foobot:"  #222222
-449:14 "A regular case. A single user agent followed by rules. The"  #222222
-450:8 "crawler only has access to two URL path prefixes on the site --"  #222222
-451:8 "/example/page.html and /example/allowed.gif. The rules of the group"  #222222
-452:8 "are missing the optional space character, which is acceptable as"  #222222
-453:8 "defined in "  #222222
-453:19 "[93]Section 2.2"  #2222ee
-453:34 "."  #222222
-454:5 "barbot and bazbot:"  #222222
-454:25 "A group that's relevant for more than one user"  #222222
-455:8 "agent. The crawlers are not allowed to access the URLs with the"  #222222
-456:8 "/example/page.html path prefix but otherwise have unrestricted access"  #222222
-457:8 "to the rest of the URLs on the site."  #222222
-459:5 "quxbot:"  #222222
-459:14 "An empty group at the end of the file. The crawler has"  #222222
-460:8 "unrestricted access to the URLs on the site."  #222222
-462:5 "                                                                        "  on #f9f9f9
-463:5 "  "  on #f9f9f9
-463:7 "            User-Agent: *"  #222222 on #f9f9f9
-463:32 "                                             "  on #f9f9f9
-464:5 "  "  on #f9f9f9
-464:7 "            Disallow: *.gif$"  #222222 on #f9f9f9
-464:35 "                                          "  on #f9f9f9
-465:5 "  "  on #f9f9f9
-465:7 "            Disallow: /example/"  #222222 on #f9f9f9
-465:38 "                                       "  on #f9f9f9
-466:5 "  "  on #f9f9f9
-466:7 "            Allow: /publications/"  #222222 on #f9f9f9
-466:40 "                                     "  on #f9f9f9
-467:5 "                                                                        "  on #f9f9f9
-468:5 "  "  on #f9f9f9
-468:7 "            User-Agent: foobot"  #222222 on #f9f9f9
-468:37 "                                        "  on #f9f9f9
-469:5 "  "  on #f9f9f9
-469:7 "            Disallow:/"  #222222 on #f9f9f9
-469:29 "                                                "  on #f9f9f9
-470:5 "  "  on #f9f9f9
-470:7 "            Allow:/example/page.html"  #222222 on #f9f9f9
-470:43 "                                  "  on #f9f9f9
-471:5 "  "  on #f9f9f9
-471:7 "            Allow:/example/allowed.gif"  #222222 on #f9f9f9
-471:45 "                                "  on #f9f9f9
-472:5 "                                                                        "  on #f9f9f9
-473:5 "  "  on #f9f9f9
-473:7 "            User-Agent: barbot"  #222222 on #f9f9f9
-473:37 "                                        "  on #f9f9f9
-474:5 "  "  on #f9f9f9
-474:7 "            User-Agent: bazbot"  #222222 on #f9f9f9
-474:37 "                                        "  on #f9f9f9
-475:5 "  "  on #f9f9f9
-475:7 "            Disallow: /example/page.html"  #222222 on #f9f9f9
-475:47 "                              "  on #f9f9f9
-476:5 "                                                                        "  on #f9f9f9
-477:5 "  "  on #f9f9f9
-477:7 "            User-Agent: quxbot"  #222222 on #f9f9f9
-477:37 "                                        "  on #f9f9f9
-478:5 "                                                                        "  on #f9f9f9
-479:5 "  "  on #f9f9f9
-479:7 "            EOF"  #222222 on #f9f9f9
-479:22 "                                                       "  on #f9f9f9
-480:5 "                                                                        "  on #f9f9f9
+305:8 "+-----------+-------------------+------------------------------+"  #222222 on #f9f9f9
+305:72 "     "  on #f9f9f9
+306:5 "[47]Figure 5: [48]List of special characters in robots.txt files"  #222222 italic
+308:5 "If crawlers match special characters verbatim in the URI, crawlers"  #222222
+309:5 "SHOULD"  #222222 bold
+309:11 " use \"%\" encoding. For example:"  #222222
+311:5 "                                                                        "  on #f9f9f9
+312:5 "   "  on #f9f9f9
+312:8 "+============================+====================================+"  #222222 on #f9f9f9
+312:75 "  "  on #f9f9f9
+313:5 "   "  on #f9f9f9
+313:8 "| Percent-encoded Pattern    | URI                                |"  #222222 on #f9f9f9
+313:75 "  "  on #f9f9f9
+314:5 "   "  on #f9f9f9
+314:8 "+============================+====================================+"  #222222 on #f9f9f9
+314:75 "  "  on #f9f9f9
+315:5 "   "  on #f9f9f9
+315:8 "| /path/file-with-a-%2A.html | https://www.example.com/path/      |"  #222222 on #f9f9f9
+315:75 "  "  on #f9f9f9
+316:5 "   "  on #f9f9f9
+316:8 "|                            | file-with-a-*.html                 |"  #222222 on #f9f9f9
+316:75 "  "  on #f9f9f9
+317:5 "   "  on #f9f9f9
+317:8 "+----------------------------+------------------------------------+"  #222222 on #f9f9f9
+317:75 "  "  on #f9f9f9
+318:5 "   "  on #f9f9f9
+318:8 "| /path/foo-%24              | https://www.example.com/path/foo-$ |"  #222222 on #f9f9f9
+318:75 "  "  on #f9f9f9
+319:5 "   "  on #f9f9f9
+319:8 "+----------------------------+------------------------------------+"  #222222 on #f9f9f9
+319:75 "  "  on #f9f9f9
+320:5 "[49]Figure 6: [50]Example of percent-encoding"  #222222 italic
+323:5 "[51]2.2.4. [52]Other Records"  #222222 bold
+325:5 "Crawlers "  #222222
+325:14 "MAY"  #222222 bold
+325:17 " interpret other records that are not part of the robots.txt"  #222222
+326:5 "protocol -- for example, \"Sitemaps\" ["  #222222
+326:42 "[53]SITEMAPS"  #2222ee
+326:54 "]. Crawlers "  #222222
+326:66 "MAY"  #222222 bold
+326:69 " be"  #222222
+327:5 "lenient when interpreting other records. For example, crawlers may"  #222222
+328:5 "accept common misspellings of the record."  #222222
+330:5 "Parsing of other records "  #222222
+330:30 "MUST NOT"  #222222 bold
+330:38 " interfere with the parsing of"  #222222
+331:5 "explicitly defined records in "  #222222
+331:35 "[54]Section 2"  #2222ee
+331:48 ". For example, a \"Sitemaps\""  #222222
+332:5 "record "  #222222
+332:12 "MUST NOT"  #222222 bold
+332:20 " terminate a group."  #222222
+335:5 "[55]2.3. [56]Access Method"  #222222 bold
+337:5 "The rules "  #222222
+337:15 "MUST"  #222222 bold
+337:19 " be accessible in a file named \"/robots.txt\" (all"  #222222
+338:5 "lowercase) in the top-level path of the service. The file "  #222222
+338:63 "MUST"  #222222 bold
+338:67 " be UTF-8"  #222222
+339:5 "encoded (as defined in ["  #222222
+339:29 "[57]RFC3629"  #2222ee
+339:40 "]) and Internet Media Type"  #222222
+340:5 "\"text/plain\" (as defined in ["  #222222
+340:34 "[58]RFC2046"  #2222ee
+340:45 "])."  #222222
+342:5 "As per ["  #222222
+342:13 "[59]RFC3986"  #2222ee
+342:24 "], the URI of the robots.txt file is:"  #222222
+344:5 "\"scheme:[//authority]/robots.txt\""  #222222
+346:5 "For example, in the context of HTTP or FTP, the URI is:"  #222222
+348:5 "                                                                        "  on #f9f9f9
+349:5 "  "  on #f9f9f9
+349:7 "          https://www.example.com/robots.txt"  #222222 on #f9f9f9
+349:51 "                          "  on #f9f9f9
+350:5 "                                                                        "  on #f9f9f9
+351:5 "  "  on #f9f9f9
+351:7 "          ftp://ftp.example.com/robots.txt"  #222222 on #f9f9f9
+351:49 "                            "  on #f9f9f9
+352:5 "                                                                        "  on #f9f9f9
+354:5 "[60]2.3.1. [61]Access Results"  #222222 bold
+356:5 "[62]2.3.1.1. [63]Successful Access"  #222222 bold
+358:5 "If the crawler successfully downloads the robots.txt file, the crawler"  #222222
+359:5 "MUST"  #222222 bold
+359:9 " follow the parseable rules."  #222222
+361:5 "[64]2.3.1.2. [65]Redirects"  #222222 bold
+363:5 "It's possible that a server responds to a robots.txt fetch request with"  #222222
+364:5 "a redirect, such as HTTP 301 or HTTP 302 in the case of HTTP. The"  #222222
+365:5 "crawlers "  #222222
+365:14 "SHOULD"  #222222 bold
+365:20 " follow at least five consecutive redirects, even across"  #222222
+366:5 "authorities (for example, hosts in the case of HTTP)."  #222222
+368:5 "If a robots.txt file is reached within five consecutive redirects, the"  #222222
+369:5 "robots.txt file "  #222222
+369:21 "MUST"  #222222 bold
+369:25 " be fetched, parsed, and its rules followed in the"  #222222
+370:5 "context of the initial authority."  #222222
+372:5 "If there are more than five consecutive redirects, crawlers "  #222222
+372:65 "MAY"  #222222 bold
+372:68 " assume"  #222222
+373:5 "that the robots.txt file is unavailable."  #222222
+375:5 "[66]2.3.1.3. [67]\"Unavailable\" Status"  #222222 bold
+377:5 "\"Unavailable\" means the crawler tries to fetch the robots.txt file and"  #222222
+378:5 "the server responds with status codes indicating that the resource in"  #222222
+379:5 "question is unavailable. For example, in the context of HTTP, such"  #222222
+380:5 "status codes are in the 400-499 range."  #222222
+382:5 "If a server status code indicates that the robots.txt file is"  #222222
+383:5 "unavailable to the crawler, then the crawler "  #222222
+383:50 "MAY"  #222222 bold
+383:53 " access any resources on"  #222222
+384:5 "the server."  #222222
+386:5 "[68]2.3.1.4. [69]\"Unreachable\" Status"  #222222 bold
+388:5 "If the robots.txt file is unreachable due to server or network errors,"  #222222
+389:5 "this means the robots.txt file is undefined and the crawler "  #222222
+389:65 "MUST"  #222222 bold
+389:69 " assume"  #222222
+390:5 "complete disallow. For example, in the context of HTTP, server errors"  #222222
+391:5 "are identified by status codes in the 500-599 range."  #222222
+393:5 "If the robots.txt file is undefined for a reasonably long period of time"  #222222
+394:5 "(for example, 30 days), crawlers "  #222222
+394:38 "MAY"  #222222 bold
+394:41 " assume that the robots.txt file is"  #222222
+395:5 "unavailable as defined in "  #222222
+395:31 "[70]Section 2.3.1.3"  #2222ee
+395:50 " or continue to use a"  #222222
+396:5 "cached copy."  #222222
+398:5 "[71]2.3.1.5. [72]Parsing Errors"  #222222 bold
+400:5 "Crawlers "  #222222
+400:14 "MUST"  #222222 bold
+400:18 " try to parse each line of the robots.txt file. Crawlers"  #222222
+401:5 "MUST"  #222222 bold
+401:9 " use the parseable rules."  #222222
+404:5 "[73]2.4. [74]Caching"  #222222 bold
+406:5 "Crawlers "  #222222
+406:14 "MAY"  #222222 bold
+406:17 " cache the fetched robots.txt file's contents. Crawlers "  #222222
+406:73 "MAY"  #222222 bold
+407:5 "use standard cache control as defined in ["  #222222
+407:47 "[75]RFC9111"  #2222ee
+407:58 "]. Crawlers "  #222222
+407:70 "SHOULD"  #222222 bold
+408:5 "NOT"  #222222 bold
+408:8 " use the cached version for more than 24 hours, unless the robots.txt"  #222222
+409:5 "file is unreachable."  #222222
+412:5 "[76]2.5. [77]Limits"  #222222 bold
+414:5 "Crawlers "  #222222
+414:14 "SHOULD"  #222222 bold
+414:20 " impose a parsing limit to protect their systems; see"  #222222
+415:5 "[78]Section 3"  #2222ee
+415:18 ". The parsing limit "  #222222
+415:38 "MUST"  #222222 bold
+415:42 " be at least 500 kibibytes"  #222222
+416:5 "["  #222222
+416:6 "[79]KiB"  #2222ee
+416:13 "]."  #222222
+419:5 "[80]3. [81]Security Considerations"  #222222 bold underline
+421:5 "The Robots Exclusion Protocol is not a substitute for valid content"  #222222
+422:5 "security measures. Listing paths in the robots.txt file exposes them"  #222222
+423:5 "publicly and thus makes the paths discoverable. To control access to the"  #222222
+424:5 "URI paths in a robots.txt file, users of the protocol should employ a"  #222222
+425:5 "valid security measure relevant to the application layer on which the"  #222222
+426:5 "robots.txt file is served -- for example, in the case of HTTP, HTTP"  #222222
+427:5 "Authentication as defined in ["  #222222
+427:35 "[82]RFC9110"  #2222ee
+427:46 "]."  #222222
+429:5 "To protect against attacks against their system, implementors of"  #222222
+430:5 "robots.txt parsing and matching logic should take the following"  #222222
+431:5 "considerations into account:"  #222222
+433:5 "Memory management:"  #222222
+433:25 "[83]Section 2.5"  #2222ee
+433:40 " defines the lower limit of bytes"  #222222
+434:8 "that must be processed, which inherently also protects the parser"  #222222
+435:8 "from out-of-memory scenarios."  #222222
+437:5 "Invalid characters:"  #222222
+437:26 "[84]Section 2.2"  #2222ee
+437:41 " defines a set of characters that"  #222222
+438:8 "parsers and matchers can expect in robots.txt files. Out-of-bound"  #222222
+439:8 "characters should be rejected as invalid, which limits the available"  #222222
+440:8 "attack vectors that attempt to compromise the system."  #222222
+442:5 "Untrusted content:"  #222222
+442:25 "Implementors should treat the content of a"  #222222
+443:8 "robots.txt file as untrusted content, as defined by the specification"  #222222
+444:8 "of the application layer used. For example, in the context of HTTP,"  #222222
+445:8 "implementors should follow the Security Considerations section of"  #222222
+446:8 "["  #222222
+446:9 "[85]RFC9110"  #2222ee
+446:20 "]."  #222222
+449:5 "[86]4. [87]IANA Considerations"  #222222 bold underline
+451:5 "This document has no IANA actions."  #222222
+454:5 "[88]5. [89]Examples"  #222222 bold underline
+456:5 "[90]5.1. [91]Simple Example"  #222222 bold
+458:5 "The following example shows:"  #222222
+460:5 "*:"  #222222
+460:9 "A group that's relevant to all user agents that don't have an"  #222222
+461:8 "explicitly defined matching group. It allows access to the URLs with"  #222222
+462:8 "the /publications/ path prefix, and it restricts access to the URLs"  #222222
+463:8 "with the /example/ path prefix and to all URLs with a .gif suffix."  #222222
+464:8 "The \"*\" character designates any character, including the"  #222222
+465:8 "otherwise-required forward slash; see "  #222222
+465:46 "[92]Section 2.2"  #2222ee
+465:61 "."  #222222
+467:5 "foobot:"  #222222
+467:14 "A regular case. A single user agent followed by rules. The"  #222222
+468:8 "crawler only has access to two URL path prefixes on the site --"  #222222
+469:8 "/example/page.html and /example/allowed.gif. The rules of the group"  #222222
+470:8 "are missing the optional space character, which is acceptable as"  #222222
+471:8 "defined in "  #222222
+471:19 "[93]Section 2.2"  #2222ee
+471:34 "."  #222222
+473:5 "barbot and bazbot:"  #222222
+473:25 "A group that's relevant for more than one user"  #222222
+474:8 "agent. The crawlers are not allowed to access the URLs with the"  #222222
+475:8 "/example/page.html path prefix but otherwise have unrestricted access"  #222222
+476:8 "to the rest of the URLs on the site."  #222222
+478:5 "quxbot:"  #222222
+478:14 "An empty group at the end of the file. The crawler has"  #222222
+479:8 "unrestricted access to the URLs on the site."  #222222
 481:5 "                                                                        "  on #f9f9f9
-482:5 "[94]5.2. [95]Longest Match"  #222222 bold
-483:5 "The following example shows that in the case of two rules, the longest"  #222222
-484:5 "one is used for matching. In the following case,"  #222222
-485:5 "/example/page/disallowed.gif "  #222222
-485:34 "MUST"  #222222 bold
-485:38 " be used for the URI"  #222222
-486:5 "example.com/example/page/disallow.gif."  #222222
-488:5 "                                                                        "  on #f9f9f9
+482:5 "  "  on #f9f9f9
+482:7 "            User-Agent: *"  #222222 on #f9f9f9
+482:32 "                                             "  on #f9f9f9
+483:5 "  "  on #f9f9f9
+483:7 "            Disallow: *.gif$"  #222222 on #f9f9f9
+483:35 "                                          "  on #f9f9f9
+484:5 "  "  on #f9f9f9
+484:7 "            Disallow: /example/"  #222222 on #f9f9f9
+484:38 "                                       "  on #f9f9f9
+485:5 "  "  on #f9f9f9
+485:7 "            Allow: /publications/"  #222222 on #f9f9f9
+485:40 "                                     "  on #f9f9f9
+486:5 "                                                                        "  on #f9f9f9
+487:5 "  "  on #f9f9f9
+487:7 "            User-Agent: foobot"  #222222 on #f9f9f9
+487:37 "                                        "  on #f9f9f9
+488:5 "  "  on #f9f9f9
+488:7 "            Disallow:/"  #222222 on #f9f9f9
+488:29 "                                                "  on #f9f9f9
 489:5 "  "  on #f9f9f9
-489:7 "            User-Agent: foobot"  #222222 on #f9f9f9
-489:37 "                                        "  on #f9f9f9
+489:7 "            Allow:/example/page.html"  #222222 on #f9f9f9
+489:43 "                                  "  on #f9f9f9
 490:5 "  "  on #f9f9f9
-490:7 "            Allow: /example/page/"  #222222 on #f9f9f9
-490:40 "                                     "  on #f9f9f9
-491:5 "  "  on #f9f9f9
-491:7 "            Disallow: /example/page/disallowed.gif"  #222222 on #f9f9f9
-491:57 "                    "  on #f9f9f9
-492:5 "                                                                        "  on #f9f9f9
-493:5 "                                                                        "  on #f9f9f9
-494:5 "[96]6. [97]References"  #222222 bold underline
-496:5 "[98]6.1. [99]Normative References"  #222222 bold
-498:10 "[RFC2046]"  #222222 bold
-498:21 "Freed, N. and N. Borenstein, \"Multipurpose Internet Mail"  #222222
-499:21 "Extensions (MIME) Part Two: Media Types\", RFC 2046, DOI"  #222222
-500:21 "10.17487/RFC2046, November 1996,"  #222222
-501:21 "<"  #222222
-501:22 "[100]https://www.rfc-editor.org/info/rfc2046"  #2222ee
-501:66 ">."  #222222
-503:10 "[RFC2119]"  #222222 bold
-503:21 "Bradner, S., \"Key words for use in RFCs to Indicate"  #222222
-504:21 "Requirement Levels\", BCP 14, RFC 2119, DOI"  #222222
-505:21 "10.17487/RFC2119, March 1997,"  #222222
-506:21 "<"  #222222
-506:22 "[101]https://www.rfc-editor.org/info/rfc2119"  #2222ee
-506:66 ">."  #222222
-507:10 "[RFC3629]"  #222222 bold
-507:21 "Yergeau, F., \"UTF-8, a transformation format of ISO"  #222222
-508:21 "10646\", STD 63, RFC 3629, DOI 10.17487/RFC3629, November"  #222222
-509:21 "2003, <"  #222222
-509:28 "[102]https://www.rfc-editor.org/info/rfc3629"  #2222ee
-509:72 ">."  #222222
-511:10 "[RFC3986]"  #222222 bold
-511:21 "Berners-Lee, T., Fielding, R., and L. Masinter, \"Uniform"  #222222
-512:21 "Resource Identifier (URI): Generic Syntax\", STD 66, RFC"  #222222
-513:21 "3986, DOI 10.17487/RFC3986, January 2005,"  #222222
-514:21 "<"  #222222
-514:22 "[103]https://www.rfc-editor.org/info/rfc3986"  #2222ee
-514:66 ">."  #222222
-516:10 "[RFC5234]"  #222222 bold
-516:21 "Crocker, D., Ed. and P. Overell, \"Augmented BNF for"  #222222
-517:21 "Syntax Specifications: ABNF\", STD 68, RFC 5234, DOI"  #222222
-518:21 "10.17487/RFC5234, January 2008,"  #222222
-519:21 "<"  #222222
-519:22 "[104]https://www.rfc-editor.org/info/rfc5234"  #2222ee
-519:66 ">."  #222222
-521:10 "[RFC8174]"  #222222 bold
-521:21 "Leiba, B., \"Ambiguity of Uppercase vs Lowercase in RFC"  #222222
-522:21 "2119 Key Words\", BCP 14, RFC 8174, DOI 10.17487/RFC8174,"  #222222
-523:21 "May 2017,"  #222222
-524:21 "<"  #222222
-524:22 "[105]https://www.rfc-editor.org/info/rfc8174"  #2222ee
-524:66 ">."  #222222
-526:10 "[RFC8288]"  #222222 bold
-526:21 "Nottingham, M., \"Web Linking\", RFC 8288, DOI"  #222222
-527:21 "10.17487/RFC8288, October 2017,"  #222222
-528:21 "<"  #222222
-528:22 "[106]https://www.rfc-editor.org/info/rfc8288"  #2222ee
-528:66 ">."  #222222
-529:10 "[RFC9110]"  #222222 bold
-529:21 "Fielding, R., Ed., Nottingham, M., Ed., and J. Reschke,"  #222222
-530:21 "Ed., \"HTTP Semantics\", STD 97, RFC 9110, DOI"  #222222
-531:21 "10.17487/RFC9110, June 2022,"  #222222
-532:21 "<"  #222222
-532:22 "[107]https://www.rfc-editor.org/info/rfc9110"  #2222ee
-532:66 ">."  #222222
-534:10 "[RFC9111]"  #222222 bold
-534:21 "Fielding, R., Ed., Nottingham, M., Ed., and J. Reschke,"  #222222
-535:21 "Ed., \"HTTP Caching\", STD 98, RFC 9111, DOI"  #222222
-536:21 "10.17487/RFC9111, June 2022,"  #222222
-537:21 "<"  #222222
-537:22 "[108]https://www.rfc-editor.org/info/rfc9111"  #2222ee
-537:66 ">."  #222222
-540:5 "[109]6.2. [110]Informative References"  #222222 bold
-542:14 "[KiB]"  #222222 bold
-542:21 "\"Kibibyte\", Simple English Wikipedia, the free"  #222222
-543:21 "encyclopedia, 17 September 2020,"  #222222
-544:21 "<"  #222222
-544:22 "[111]https://simple.wikipedia.org/wiki/Kibibyte"  #2222ee
-544:69 ">."  #222222
-545:8 "[ROBOTSTXT]"  #222222 bold
-545:21 "\"The Web Robots Pages (including /robots.txt)\", 2007,"  #222222
-546:21 "<"  #222222
-546:22 "[112]https://www.robotstxt.org/"  #2222ee
-546:53 ">."  #222222
-548:9 "[SITEMAPS]"  #222222 bold
-548:21 "\"What are Sitemaps? (Sitemap protocol)\", April 2020,"  #222222
+490:7 "            Allow:/example/allowed.gif"  #222222 on #f9f9f9
+490:45 "                                "  on #f9f9f9
+491:5 "                                                                        "  on #f9f9f9
+492:5 "  "  on #f9f9f9
+492:7 "            User-Agent: barbot"  #222222 on #f9f9f9
+492:37 "                                        "  on #f9f9f9
+493:5 "  "  on #f9f9f9
+493:7 "            User-Agent: bazbot"  #222222 on #f9f9f9
+493:37 "                                        "  on #f9f9f9
+494:5 "  "  on #f9f9f9
+494:7 "            Disallow: /example/page.html"  #222222 on #f9f9f9
+494:47 "                              "  on #f9f9f9
+495:5 "                                                                        "  on #f9f9f9
+496:5 "  "  on #f9f9f9
+496:7 "            User-Agent: quxbot"  #222222 on #f9f9f9
+496:37 "                                        "  on #f9f9f9
+497:5 "                                                                        "  on #f9f9f9
+498:5 "  "  on #f9f9f9
+498:7 "            EOF"  #222222 on #f9f9f9
+498:22 "                                                       "  on #f9f9f9
+499:5 "                                                                        "  on #f9f9f9
+501:5 "[94]5.2. [95]Longest Match"  #222222 bold
+503:5 "The following example shows that in the case of two rules, the longest"  #222222
+504:5 "one is used for matching. In the following case,"  #222222
+505:5 "/example/page/disallowed.gif "  #222222
+505:34 "MUST"  #222222 bold
+505:38 " be used for the URI"  #222222
+506:5 "example.com/example/page/disallow.gif."  #222222
+508:5 "                                                                        "  on #f9f9f9
+509:5 "  "  on #f9f9f9
+509:7 "            User-Agent: foobot"  #222222 on #f9f9f9
+509:37 "                                        "  on #f9f9f9
+510:5 "  "  on #f9f9f9
+510:7 "            Allow: /example/page/"  #222222 on #f9f9f9
+510:40 "                                     "  on #f9f9f9
+511:5 "  "  on #f9f9f9
+511:7 "            Disallow: /example/page/disallowed.gif"  #222222 on #f9f9f9
+511:57 "                    "  on #f9f9f9
+512:5 "                                                                        "  on #f9f9f9
+514:5 "[96]6. [97]References"  #222222 bold underline
+516:5 "[98]6.1. [99]Normative References"  #222222 bold
+518:10 "[RFC2046]"  #222222 bold
+518:21 "Freed, N. and N. Borenstein, \"Multipurpose Internet Mail"  #222222
+519:21 "Extensions (MIME) Part Two: Media Types\", RFC 2046, DOI"  #222222
+520:21 "10.17487/RFC2046, November 1996,"  #222222
+521:21 "<"  #222222
+521:22 "[100]https://www.rfc-editor.org/info/rfc2046"  #2222ee
+521:66 ">."  #222222
+523:10 "[RFC2119]"  #222222 bold
+523:21 "Bradner, S., \"Key words for use in RFCs to Indicate"  #222222
+524:21 "Requirement Levels\", BCP 14, RFC 2119, DOI"  #222222
+525:21 "10.17487/RFC2119, March 1997,"  #222222
+526:21 "<"  #222222
+526:22 "[101]https://www.rfc-editor.org/info/rfc2119"  #2222ee
+526:66 ">."  #222222
+528:10 "[RFC3629]"  #222222 bold
+528:21 "Yergeau, F., \"UTF-8, a transformation format of ISO"  #222222
+529:21 "10646\", STD 63, RFC 3629, DOI 10.17487/RFC3629, November"  #222222
+530:21 "2003, <"  #222222
+530:28 "[102]https://www.rfc-editor.org/info/rfc3629"  #2222ee
+530:72 ">."  #222222
+532:10 "[RFC3986]"  #222222 bold
+532:21 "Berners-Lee, T., Fielding, R., and L. Masinter, \"Uniform"  #222222
+533:21 "Resource Identifier (URI): Generic Syntax\", STD 66, RFC"  #222222
+534:21 "3986, DOI 10.17487/RFC3986, January 2005,"  #222222
+535:21 "<"  #222222
+535:22 "[103]https://www.rfc-editor.org/info/rfc3986"  #2222ee
+535:66 ">."  #222222
+537:10 "[RFC5234]"  #222222 bold
+537:21 "Crocker, D., Ed. and P. Overell, \"Augmented BNF for"  #222222
+538:21 "Syntax Specifications: ABNF\", STD 68, RFC 5234, DOI"  #222222
+539:21 "10.17487/RFC5234, January 2008,"  #222222
+540:21 "<"  #222222
+540:22 "[104]https://www.rfc-editor.org/info/rfc5234"  #2222ee
+540:66 ">."  #222222
+542:10 "[RFC8174]"  #222222 bold
+542:21 "Leiba, B., \"Ambiguity of Uppercase vs Lowercase in RFC"  #222222
+543:21 "2119 Key Words\", BCP 14, RFC 8174, DOI 10.17487/RFC8174,"  #222222
+544:21 "May 2017,"  #222222
+545:21 "<"  #222222
+545:22 "[105]https://www.rfc-editor.org/info/rfc8174"  #2222ee
+545:66 ">."  #222222
+547:10 "[RFC8288]"  #222222 bold
+547:21 "Nottingham, M., \"Web Linking\", RFC 8288, DOI"  #222222
+548:21 "10.17487/RFC8288, October 2017,"  #222222
 549:21 "<"  #222222
-549:22 "[113]https://www.sitemaps.org/index.html"  #2222ee
-549:62 ">."  #222222
-552:5 "[114]Authors' Addresses"  #222222 bold underline
-554:5 "Martijn Koster"  #222222 bold
-555:5 "Stalworthy Manor Farm"  #222222
-556:5 "Suton Lane"  #222222
-557:5 "Wymondham, Norfolk"  #222222
-558:5 "NR18 9JG"  #222222
-559:5 "United Kingdom"  #222222
-560:5 "Email: "  #222222
-560:12 "[115]m.koster@greenhills.co.uk"  #2222ee
-562:5 "Gary Illyes"  #222222 bold
-563:5 "Google LLC"  #222222
-564:5 "Brandschenkestrasse 110"  #222222
-565:5 "CH-8002 Zürich"  #222222
-566:5 "Switzerland"  #222222
-567:5 "Email: "  #222222
-567:12 "[116]garyillyes@google.com"  #2222ee
-569:5 "Henner Zeller"  #222222 bold
-570:5 "Google LLC"  #222222
-571:5 "1600 Amphitheatre Pkwy"  #222222
-572:5 "Mountain View, CA 94043"  #222222
-573:5 "United States of America"  #222222
-574:5 "Email: "  #222222
-574:12 "[117]henner@google.com"  #2222ee
-576:5 "Lizzi Sassman"  #222222 bold
-577:5 "Google LLC"  #222222
-578:5 "Brandschenkestrasse 110"  #222222
-579:5 "CH-8002 Zürich"  #222222
-580:5 "Switzerland"  #222222
-581:5 "Email: "  #222222
-581:12 "[118]lizzi@google.com"  #2222ee
+549:22 "[106]https://www.rfc-editor.org/info/rfc8288"  #2222ee
+549:66 ">."  #222222
+551:10 "[RFC9110]"  #222222 bold
+551:21 "Fielding, R., Ed., Nottingham, M., Ed., and J. Reschke,"  #222222
+552:21 "Ed., \"HTTP Semantics\", STD 97, RFC 9110, DOI"  #222222
+553:21 "10.17487/RFC9110, June 2022,"  #222222
+554:21 "<"  #222222
+554:22 "[107]https://www.rfc-editor.org/info/rfc9110"  #2222ee
+554:66 ">."  #222222
+556:10 "[RFC9111]"  #222222 bold
+556:21 "Fielding, R., Ed., Nottingham, M., Ed., and J. Reschke,"  #222222
+557:21 "Ed., \"HTTP Caching\", STD 98, RFC 9111, DOI"  #222222
+558:21 "10.17487/RFC9111, June 2022,"  #222222
+559:21 "<"  #222222
+559:22 "[108]https://www.rfc-editor.org/info/rfc9111"  #2222ee
+559:66 ">."  #222222
+562:5 "[109]6.2. [110]Informative References"  #222222 bold
+564:14 "[KiB]"  #222222 bold
+564:21 "\"Kibibyte\", Simple English Wikipedia, the free"  #222222
+565:21 "encyclopedia, 17 September 2020,"  #222222
+566:21 "<"  #222222
+566:22 "[111]https://simple.wikipedia.org/wiki/Kibibyte"  #2222ee
+566:69 ">."  #222222
+568:8 "[ROBOTSTXT]"  #222222 bold
+568:21 "\"The Web Robots Pages (including /robots.txt)\", 2007,"  #222222
+569:21 "<"  #222222
+569:22 "[112]https://www.robotstxt.org/"  #2222ee
+569:53 ">."  #222222
+571:9 "[SITEMAPS]"  #222222 bold
+571:21 "\"What are Sitemaps? (Sitemap protocol)\", April 2020,"  #222222
+572:21 "<"  #222222
+572:22 "[113]https://www.sitemaps.org/index.html"  #2222ee
+572:62 ">."  #222222
+575:5 "[114]Authors' Addresses"  #222222 bold underline
+577:5 "Martijn Koster"  #222222 bold
+578:5 "Stalworthy Manor Farm"  #222222
+579:5 "Suton Lane"  #222222
+580:5 "Wymondham, Norfolk"  #222222
+581:5 "NR18 9JG"  #222222
+582:5 "United Kingdom"  #222222
+583:5 "Email: "  #222222
+583:12 "[115]m.koster@greenhills.co.uk"  #2222ee
+585:5 "Gary Illyes"  #222222 bold
+586:5 "Google LLC"  #222222
+587:5 "Brandschenkestrasse 110"  #222222
+588:5 "CH-8002 Zürich"  #222222
+589:5 "Switzerland"  #222222
+590:5 "Email: "  #222222
+590:12 "[116]garyillyes@google.com"  #2222ee
+592:5 "Henner Zeller"  #222222 bold
+593:5 "Google LLC"  #222222
+594:5 "1600 Amphitheatre Pkwy"  #222222
+595:5 "Mountain View, CA 94043"  #222222
+596:5 "United States of America"  #222222
+597:5 "Email: "  #222222
+597:12 "[117]henner@google.com"  #2222ee
+599:5 "Lizzi Sassman"  #222222 bold
+600:5 "Google LLC"  #222222
+601:5 "Brandschenkestrasse 110"  #222222
+602:5 "CH-8002 Zürich"  #222222
+603:5 "Switzerland"  #222222
+604:5 "Email: "  #222222
+604:12 "[118]lizzi@google.com"  #2222ee

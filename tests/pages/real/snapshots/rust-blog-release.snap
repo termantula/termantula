@@ -4,10 +4,10 @@ expression: text
 input_file: tests/pages/real/rust-blog-release.html
 ---
                                 [1] Rust Blog
-
            [2]Rust        [3]Install        [4]Learn        [5]Tools
 
                        [6]Governance        [7]Community
+
 
 
 
@@ -25,6 +25,7 @@ input_file: tests/pages/real/rust-blog-release.html
   software.
 
 
+
   If you have a previous version of Rust installed via rustup, you can get
   1.100.0 with:
 
@@ -32,6 +33,7 @@ input_file: tests/pages/real/rust-blog-release.html
 
 
      $ rustup update stable
+
 
 
 
@@ -45,6 +47,7 @@ input_file: tests/pages/real/rust-blog-release.html
   updating locally to use the beta channel (rustup default beta) or the
   nightly channel (rustup default nightly). Please [10]report any bugs you
   might come across!
+
 
 
   [11] What's in 1.100.0 stable
@@ -73,6 +76,7 @@ input_file: tests/pages/real/rust-blog-release.html
   finally stable! This also completes the [22]project goal for this work.
 
 
+
   The never type, spelled ! in code, is the canonical uninhabited type. It
   represents the type of diverging computations – computations which never
   resolve to any value – where any code that follows is unreachable.
@@ -85,6 +89,7 @@ input_file: tests/pages/real/rust-blog-release.html
   never-to-any coercion, allowing to turn ! into any other type (this is what
   distinguishes it from any other uninhabited types). This can be used, for
   example, to not return a value from one of the branches of a match or an if:
+
 
 
 
@@ -108,6 +113,7 @@ input_file: tests/pages/real/rust-blog-release.html
 
 
 
+
      fn infallible_unwrap<T>(res: Result<T, !>) -> T {
          // ^^ writing `Result<_, !>` was not allowed before
          let Ok(v) = res;
@@ -122,6 +128,7 @@ input_file: tests/pages/real/rust-blog-release.html
   !. This was the plan ever since the introduction of Infallible and is one of
   the reasons why the never type stabilization was so hard (waffle gave a
   [25]talk about some of the troubles of the stabilization).
+
 
 
   Unfortunately, to allow changing Infallible, we had to introduce a breaking
@@ -141,6 +148,7 @@ input_file: tests/pages/real/rust-blog-release.html
   might have already been released for it.
 
 
+
   [27] Allocator API
 
 
@@ -158,6 +166,7 @@ input_file: tests/pages/real/rust-blog-release.html
   being stabilized soon!
 
 
+
   [31] DropGuard: run a closure on every exit path
 
 
@@ -173,6 +182,7 @@ input_file: tests/pages/real/rust-blog-release.html
   dropped.
 
 
+
   DropGuard takes two arguments: a variable and a closure. It implements Deref
   and DerefMut so you can keep working with the variable as normal. But when
   dropped it runs the closure and consumes the variable.
@@ -184,6 +194,7 @@ input_file: tests/pages/real/rust-blog-release.html
   possible to quickly implement all-or-nothing transaction-like APIs with a
   rollback. Here is an example implementing a parser which uses a guard to
   roll back mutations in case of failure:
+
 
 
 
@@ -218,6 +229,7 @@ input_file: tests/pages/real/rust-blog-release.html
   to do this.
 
 
+
   This question is answered in Rust 1.100 with a single function:
   [36]std::mem::conjure_zst.
 
@@ -227,6 +239,7 @@ input_file: tests/pages/real/rust-blog-release.html
   other incantations, this is the dedicated way to create a value of a
   zero-sized type when you know that doing so is safe to do. If an inhabited
   type has no size, we know exactly what value it must be: nothing.
+
 
 
   Of course, APIs often rely on the inability to construct such types for
@@ -249,6 +262,7 @@ input_file: tests/pages/real/rust-blog-release.html
   in a package when only some may use it.
 
 
+
   Cargo now reports unused dependencies to users, e.g.
 
 
@@ -265,6 +279,7 @@ input_file: tests/pages/real/rust-blog-release.html
 
 
 
+
   A limitation of this warning is that it will only appear when building every
   build target that may use an entry in a dependencies table. For example,
   running cargo check --bin foo won't show warnings for unused [dependencies]
@@ -277,6 +292,7 @@ input_file: tests/pages/real/rust-blog-release.html
   This warning is being introduced as part of a new linting system for Cargo,
   controlled by the [lints.cargo] table in Cargo.toml, completing this
   [39]project goal. See also the [40]other lints that have been introduced.
+
 
 
   [41] Reducing Cargo cache collisions
@@ -300,6 +316,7 @@ input_file: tests/pages/real/rust-blog-release.html
   directory.
 
 
+
   This work began with the [42]build directory layout project goal in 2025,
   and its stabilization is a milestone toward a new [43]project goal,
   unblocking future improvements such as cache garbage collection,
@@ -313,6 +330,7 @@ input_file: tests/pages/real/rust-blog-release.html
   processes and tests that had workarounds for missing or incomplete features.
   In some cases, the workaround is no longer needed. See [45]cargo#17287 for
   possible solutions and to add any new use cases.
+
 
 
   [46] Cargo min-publish-age a.k.a. dependency cooldowns
@@ -330,6 +348,7 @@ input_file: tests/pages/real/rust-blog-release.html
 
 
 
+
      [registry]
      global-min-publish-age = "3 days"
 
@@ -338,6 +357,7 @@ input_file: tests/pages/real/rust-blog-release.html
 
   When selecting versions, Cargo now skips any version published more recently
   than that, and tells you what it held back:
+
 
 
 
@@ -355,6 +375,7 @@ input_file: tests/pages/real/rust-blog-release.html
 
 
 
+
      $ CARGO_RESOLVER_INCOMPATIBLE_PUBLISH_AGE=allow cargo update clap --precise 4.6.9
          Updating crates.io index
          Updating clap 4.6.7 -> clap 4.6.9 (published 2 days ago, minimum age 3 days)
@@ -366,12 +387,14 @@ input_file: tests/pages/real/rust-blog-release.html
   a later cargo update re-resolves it.
 
 
+
   A few things to keep in mind:
 
 
 
   * This depends on the registry recording when each version was published.
     Versions without a pubtime field in the index are never held back.
+
 
 
   * cargo install ignores the minimum publish age, for both the installed
@@ -383,6 +406,7 @@ input_file: tests/pages/real/rust-blog-release.html
   * Cooldowns reduce the risk from some supply chain attacks but are not a
     complete defense on their own. Please keep reviewing dependency updates
     as you otherwise would.
+
 
 
   Further work to protect the ecosystem is planned under the [48]crates.io
@@ -489,6 +513,7 @@ input_file: tests/pages/real/rust-blog-release.html
   * [96]os::windows::process::CommandExt::show_window
 
 
+
   [97] Other changes
 
 
@@ -503,9 +528,11 @@ input_file: tests/pages/real/rust-blog-release.html
 
 
 
+
  1. it has deliberately been chosen not to be a method to avoid name
     collisions with the DerefMut-enabled method resolution on the inner type.
     [103]↩
+
 
 
 
@@ -533,6 +560,7 @@ input_file: tests/pages/real/rust-blog-release.html
                             Disclosures                [116]Main Blog
 
                             [110]All Policies          [117]"Inside Rust" Blog
+
 
 
 

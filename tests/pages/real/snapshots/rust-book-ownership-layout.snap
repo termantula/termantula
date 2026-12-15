@@ -3,11 +3,11 @@ source: tests/pages.rs
 expression: layout
 input_file: tests/pages/real/rust-book-ownership.html
 ---
-block <html> at 0,0 size 640x10338
-  block <body> at 0,0 size 640x10338
-    block <div#mdbook-body-container> at 0,0 size 640x10338
-      block <div#mdbook-page-wrapper> at 0,0 size 640x10338
-        block <div> at 0,0 size 640x10338
+block <html> at 0,0 size 640x10320
+  block <body> at 0,0 size 640x10320
+    block <div#mdbook-body-container> at 0,0 size 640x10320
+      block <div#mdbook-page-wrapper> at 0,0 size 640x10320
+        block <div> at 0,0 size 640x10320
           block <div#mdbook-menu-bar-hover-placeholder> at 0,0 size 640x0
           block <div#mdbook-menu-bar> at 0,0 size 640x16
             block <div> at 5,0 size 16x16
@@ -15,8 +15,8 @@ block <html> at 0,0 size 640x10338
             block <h1> at 26,0 size 584x16
               line at y 0: "                         The Rust Programming Language"
             block <div> at 625,0 size 0x16
-          block <div#mdbook-content> at 15,32 size 610x10306
-            block <main> at 20,32 size 600x10240
+          block <div#mdbook-content> at 15,32 size 610x10288
+            block <main> at 20,32 size 600x10224
               block <h2#what-is-ownership> at 20,32 size 600x16
                 line at y 32: "   [1]What Is Ownership?"
               block <p> at 20,64 size 600x144
@@ -39,634 +39,634 @@ block <html> at 0,0 size 640x10338
                 line at y 320: "   understanding the features that make Rust unique. In this chapter, you’ll"
                 line at y 336: "   learn ownership by working through some examples that focus on a very"
                 line at y 352: "   common data structure: strings."
-              block <section> at 20,388 size 600x1072
-                block <h3#the-stack-and-the-heap> at 40,388 size 560x16
-                  line at y 388: "     [2]The Stack and the Heap"
-                block <p> at 40,420 size 560x96
-                  line at y 420: "     Many programming languages don’t require you to think about the stack"
-                  line at y 436: "     and the heap very often. But in a systems programming language like"
-                  line at y 452: "     Rust, whether a value is on the stack or the heap affects how the"
-                  line at y 468: "     language behaves and why you have to make certain decisions. Parts of"
-                  line at y 484: "     ownership will be described in relation to the stack and the heap"
-                  line at y 500: "     later in this chapter, so here is a brief explanation in preparation."
-                block <p> at 40,532 size 560x192
-                  line at y 532: "     Both the stack and the heap are parts of memory available to your code"
-                  line at y 548: "     to use at runtime, but they are structured in different ways. The"
-                  line at y 564: "     stack stores values in the order it gets them and removes the values"
-                  line at y 580: "     in the opposite order. This is referred to as last in, first out"
-                  line at y 596: "     (LIFO). Think of a stack of plates: When you add more plates, you put"
-                  line at y 612: "     them on top of the pile, and when you need a plate, you take one off"
-                  line at y 628: "     the top. Adding or removing plates from the middle or bottom wouldn’t"
-                  line at y 644: "     work as well! Adding data is called pushing onto the stack, and"
-                  line at y 660: "     removing data is called popping off the stack. All data stored on the"
-                  line at y 676: "     stack must have a known, fixed size. Data with an unknown size at"
-                  line at y 692: "     compile time or a size that might change must be stored on the heap"
-                  line at y 708: "     instead."
-                block <p> at 40,740 size 560x208
-                  line at y 740: "     The heap is less organized: When you put data on the heap, you request"
-                  line at y 756: "     a certain amount of space. The memory allocator finds an empty spot in"
-                  line at y 772: "     the heap that is big enough, marks it as being in use, and returns a"
-                  line at y 788: "     pointer, which is the address of that location. This process is called"
-                  line at y 804: "     allocating on the heap and is sometimes abbreviated as just allocating"
-                  line at y 820: "     (pushing values onto the stack is not considered allocating). Because"
-                  line at y 836: "     the pointer to the heap is a known, fixed size, you can store the"
-                  line at y 852: "     pointer on the stack, but when you want the actual data, you must"
-                  line at y 868: "     follow the pointer. Think of being seated at a restaurant. When you"
-                  line at y 884: "     enter, you state the number of people in your group, and the host"
-                  line at y 900: "     finds an empty table that fits everyone and leads you there. If"
-                  line at y 916: "     someone in your group comes late, they can ask where you’ve been"
-                  line at y 932: "     seated to find you."
-                block <p> at 40,964 size 560x96
-                  line at y 964: "     Pushing to the stack is faster than allocating on the heap because the"
-                  line at y 980: "     allocator never has to search for a place to store new data; that"
-                  line at y 996: "     location is always at the top of the stack. Comparatively, allocating"
-                  line at y 1012: "     space on the heap requires more work because the allocator must first"
-                  line at y 1028: "     find a big enough space to hold the data and then perform bookkeeping"
-                  line at y 1044: "     to prepare for the next allocation."
-                block <p> at 40,1076 size 560x176
-                  line at y 1076: "     Accessing data in the heap is generally slower than accessing data on"
-                  line at y 1092: "     the stack because you have to follow a pointer to get there."
-                  line at y 1108: "     Contemporary processors are faster if they jump around less in memory."
-                  line at y 1124: "     Continuing the analogy, consider a server at a restaurant taking"
-                  line at y 1140: "     orders from many tables. It’s most efficient to get all the orders at"
-                  line at y 1156: "     one table before moving on to the next table. Taking an order from"
-                  line at y 1172: "     table A, then an order from table B, then one from A again, and then"
-                  line at y 1188: "     one from B again would be a much slower process. By the same token, a"
-                  line at y 1204: "     processor can usually do its job better if it works on data that’s"
-                  line at y 1220: "     close to other data (as it is on the stack) rather than farther away"
-                  line at y 1236: "     (as it can be on the heap)."
-                block <p> at 40,1268 size 560x64
-                  line at y 1268: "     When your code calls a function, the values passed into the function"
-                  line at y 1284: "     (including, potentially, pointers to data on the heap) and the"
-                  line at y 1300: "     function’s local variables get pushed onto the stack. When the"
-                  line at y 1316: "     function is over, those values get popped off the stack."
-                block <p> at 40,1348 size 560x112
-                  line at y 1348: "     Keeping track of what parts of code are using what data on the heap,"
-                  line at y 1364: "     minimizing the amount of duplicate data on the heap, and cleaning up"
-                  line at y 1380: "     unused data on the heap so that you don’t run out of space are all"
-                  line at y 1396: "     problems that ownership addresses. Once you understand ownership, you"
-                  line at y 1412: "     won’t need to think about the stack and the heap very often. But"
-                  line at y 1428: "     knowing that the main purpose of ownership is to manage heap data can"
-                  line at y 1444: "     help explain why it works the way it does."
-              block <h3#ownership-rules> at 20,1480 size 600x16
-                line at y 1480: "   [3]Ownership Rules"
-              block <p> at 20,1512 size 600x32
-                line at y 1512: "   First, let’s take a look at the ownership rules. Keep these rules in mind"
-                line at y 1528: "   as we work through the examples that illustrate them:"
-              block <ul> at 20,1560 size 600x48
-                block <li> marker "* " at 60,1560 size 560x16
-                  line at y 1560: "      * Each value in Rust has an owner."
-                block <li> marker "* " at 60,1576 size 560x16
-                  line at y 1576: "      * There can only be one owner at a time."
-                block <li> marker "* " at 60,1592 size 560x16
-                  line at y 1592: "      * When the owner goes out of scope, the value will be dropped."
-              block <h3#variable-scope> at 20,1624 size 600x16
-                line at y 1624: "   [4]Variable Scope"
-              block <p> at 20,1656 size 600x80
-                line at y 1656: "   Now that we’re past basic Rust syntax, we won’t include all the fn main() {"
-                line at y 1672: "   code in the examples, so if you’re following along, make sure to put the"
-                line at y 1688: "   following examples inside a main function manually. As a result, our"
-                line at y 1704: "   examples will be a bit more concise, letting us focus on the actual details"
-                line at y 1720: "   rather than boilerplate code."
-              block <p> at 20,1752 size 600x48
-                line at y 1752: "   As a first example of ownership, we’ll look at the scope of some variables."
-                line at y 1768: "   A scope is the range within a program for which an item is valid. Take the"
-                line at y 1784: "   following variable:"
-              block <pre> at 20,1816 size 600x96
-                block <code> at 20,1816 size 600x96
-                  line at y 1832: "     #![allow(unused)]"
-                  line at y 1848: "     fn main() {"
-                  line at y 1864: "     let s = \"hello\";"
-                  line at y 1880: "     }"
-              block <p> at 20,1928 size 600x80
-                line at y 1928: "   The variable s refers to a string literal, where the value of the string is"
-                line at y 1944: "   hardcoded into the text of our program. The variable is valid from the"
-                line at y 1960: "   point at which it’s declared until the end of the current scope. Listing"
-                line at y 1976: "   4-1 shows a program with comments annotating where the variable s would be"
-                line at y 1992: "   valid."
-              block <figure#listing-4-1> at 20,2024 size 600x176
-                block <pre> at 20,2024 size 600x144
-                  block <code> at 20,2024 size 600x144
-                    line at y 2040: "     fn main() {"
-                    line at y 2056: "         {                      // s is not valid here, since it's not yet declared"
-                    line at y 2072: "             let s = \"hello\";   // s is valid from this point forward"
-                    line at y 2088: ""
-                    line at y 2104: "             // do stuff with s"
-                    line at y 2120: "         }                      // this scope is now over, and s is no longer valid"
-                    line at y 2136: "     }"
-                block <figcaption> at 20,2184 size 600x16
-                  line at y 2184: "   [5]Listing 4-1: A variable and the scope in which it is valid"
-              block <p> at 20,2216 size 600x16
-                line at y 2216: "   In other words, there are two important points in time here:"
-              block <ul> at 20,2248 size 600x32
-                block <li> marker "* " at 60,2248 size 560x16
-                  line at y 2248: "      * When s comes into scope, it is valid."
-                block <li> marker "* " at 60,2264 size 560x16
-                  line at y 2264: "      * It remains valid until it goes out of scope."
-              block <p> at 20,2296 size 600x48
-                line at y 2296: "   At this point, the relationship between scopes and when variables are valid"
-                line at y 2312: "   is similar to that in other programming languages. Now we’ll build on top"
-                line at y 2328: "   of this understanding by introducing the String type."
-              block <h3#the-string-type> at 20,2360 size 600x16
-                line at y 2360: "   [6]The String Type"
-              block <p> at 20,2392 size 600x128
-                line at y 2392: "   To illustrate the rules of ownership, we need a data type that is more"
-                line at y 2408: "   complex than those we covered in the [7]“Data Types” section of Chapter 3."
-                line at y 2424: "   The types covered previously are of a known size, can be stored on the"
-                line at y 2440: "   stack and popped off the stack when their scope is over, and can be quickly"
-                line at y 2456: "   and trivially copied to make a new, independent instance if another part of"
-                line at y 2472: "   code needs to use the same value in a different scope. But we want to look"
-                line at y 2488: "   at data that is stored on the heap and explore how Rust knows when to clean"
-                line at y 2504: "   up that data, and the String type is a great example."
-              block <p> at 20,2536 size 600x64
-                line at y 2536: "   We’ll concentrate on the parts of String that relate to ownership. These"
-                line at y 2552: "   aspects also apply to other complex data types, whether they are provided"
-                line at y 2568: "   by the standard library or created by you. We’ll discuss non-ownership"
-                line at y 2584: "   aspects of String in [8]Chapter 8."
-              block <p> at 20,2616 size 600x144
-                line at y 2616: "   We’ve already seen string literals, where a string value is hardcoded into"
-                line at y 2632: "   our program. String literals are convenient, but they aren’t suitable for"
-                line at y 2648: "   every situation in which we may want to use text. One reason is that"
-                line at y 2664: "   they’re immutable. Another is that not every string value can be known when"
-                line at y 2680: "   we write our code: For example, what if we want to take user input and"
-                line at y 2696: "   store it? It is for these situations that Rust has the String type. This"
-                line at y 2712: "   type manages data allocated on the heap and as such is able to store an"
-                line at y 2728: "   amount of text that is unknown to us at compile time. You can create a"
-                line at y 2744: "   String from a string literal using the from function, like so:"
-              block <pre> at 20,2776 size 600x96
-                block <code> at 20,2776 size 600x96
-                  line at y 2792: "     #![allow(unused)]"
-                  line at y 2808: "     fn main() {"
-                  line at y 2824: "     let s = String::from(\"hello\");"
-                  line at y 2840: "     }"
-              block <p> at 20,2888 size 600x80
-                line at y 2888: "   The double colon :: operator allows us to namespace this particular from"
-                line at y 2904: "   function under the String type rather than using some sort of name like"
-                line at y 2920: "   string_from. We’ll discuss this syntax more in the [9]“Methods” section of"
-                line at y 2936: "   Chapter 5, and when we talk about namespacing with modules in [10]“Paths"
-                line at y 2952: "   for Referring to an Item in the Module Tree” in Chapter 7."
-              block <p> at 20,2984 size 600x16
-                line at y 2984: "   This kind of string can be mutated:"
-              block <pre> at 20,3016 size 600x144
-                block <code> at 20,3016 size 600x144
-                  line at y 3032: "     fn main() {"
-                  line at y 3048: "         let mut s = String::from(\"hello\");"
-                  line at y 3064: ""
-                  line at y 3080: "         s.push_str(\", world!\"); // push_str() appends a literal to a String"
-                  line at y 3096: ""
-                  line at y 3112: "         println!(\"{s}\"); // this will print `hello, world!`"
-                  line at y 3128: "     }"
-              block <p> at 20,3176 size 600x32
-                line at y 3176: "   So, what’s the difference here? Why can String be mutated but literals"
-                line at y 3192: "   cannot? The difference is in how these two types deal with memory."
-              block <h3#memory-and-allocation> at 20,3224 size 600x16
-                line at y 3224: "   [11]Memory and Allocation"
-              block <p> at 20,3256 size 600x96
-                line at y 3256: "   In the case of a string literal, we know the contents at compile time, so"
-                line at y 3272: "   the text is hardcoded directly into the final executable. This is why"
-                line at y 3288: "   string literals are fast and efficient. But these properties only come from"
-                line at y 3304: "   the string literal’s immutability. Unfortunately, we can’t put a blob of"
-                line at y 3320: "   memory into the binary for each piece of text whose size is unknown at"
-                line at y 3336: "   compile time and whose size might change while running the program."
-              block <p> at 20,3368 size 600x48
-                line at y 3368: "   With the String type, in order to support a mutable, growable piece of"
-                line at y 3384: "   text, we need to allocate an amount of memory on the heap, unknown at"
-                line at y 3400: "   compile time, to hold the contents. This means:"
-              block <ul> at 20,3432 size 600x48
-                block <li> marker "* " at 60,3432 size 560x16
-                  line at y 3432: "      * The memory must be requested from the memory allocator at runtime."
-                block <li> marker "* " at 60,3448 size 560x32
-                  line at y 3448: "      * We need a way of returning this memory to the allocator when we’re"
-                  line at y 3464: "        done with our String."
-              block <p> at 20,3496 size 600x48
-                line at y 3496: "   That first part is done by us: When we call String::from, its"
-                line at y 3512: "   implementation requests the memory it needs. This is pretty much universal"
-                line at y 3528: "   in programming languages."
-              block <p> at 20,3560 size 600x144
-                line at y 3560: "   However, the second part is different. In languages with a garbage"
-                line at y 3576: "   collector (GC), the GC keeps track of and cleans up memory that isn’t being"
-                line at y 3592: "   used anymore, and we don’t need to think about it. In most languages"
-                line at y 3608: "   without a GC, it’s our responsibility to identify when memory is no longer"
-                line at y 3624: "   being used and to call code to explicitly free it, just as we did to"
-                line at y 3640: "   request it. Doing this correctly has historically been a difficult"
-                line at y 3656: "   programming problem. If we forget, we’ll waste memory. If we do it too"
-                line at y 3672: "   early, we’ll have an invalid variable. If we do it twice, that’s a bug too."
-                line at y 3688: "   We need to pair exactly one allocate with exactly one free."
-              block <p> at 20,3720 size 600x48
-                line at y 3720: "   Rust takes a different path: The memory is automatically returned once the"
-                line at y 3736: "   variable that owns it goes out of scope. Here’s a version of our scope"
-                line at y 3752: "   example from Listing 4-1 using a String instead of a string literal:"
-              block <pre> at 20,3784 size 600x160
-                block <code> at 20,3784 size 600x160
-                  line at y 3800: "     fn main() {"
-                  line at y 3816: "         {"
-                  line at y 3832: "             let s = String::from(\"hello\"); // s is valid from this point forward"
-                  line at y 3848: ""
-                  line at y 3864: "             // do stuff with s"
-                  line at y 3880: "         }                                  // this scope is now over, and s is no"
-                  line at y 3896: "                                            // longer valid"
-                  line at y 3912: "     }"
-              block <p> at 20,3960 size 600x80
-                line at y 3960: "   There is a natural point at which we can return the memory our String needs"
-                line at y 3976: "   to the allocator: when s goes out of scope. When a variable goes out of"
-                line at y 3992: "   scope, Rust calls a special function for us. This function is called drop,"
-                line at y 4008: "   and it’s where the author of String can put the code to return the memory."
-                line at y 4024: "   Rust calls drop automatically at the closing curly bracket."
-              block <section> at 20,4060 size 600x64
-                block <p> at 40,4060 size 560x64
-                  line at y 4060: "     Note: In C++, this pattern of deallocating resources at the end of an"
-                  line at y 4076: "     item’s lifetime is sometimes called Resource Acquisition Is"
-                  line at y 4092: "     Initialization (RAII). The drop function in Rust will be familiar to"
-                  line at y 4108: "     you if you’ve used RAII patterns."
-              block <p> at 20,4144 size 600x64
-                line at y 4144: "   This pattern has a profound impact on the way Rust code is written. It may"
-                line at y 4160: "   seem simple right now, but the behavior of code can be unexpected in more"
-                line at y 4176: "   complicated situations when we want to have multiple variables use the data"
-                line at y 4192: "   we’ve allocated on the heap. Let’s explore some of those situations now."
-              block <p> at 20,4224 size 600x0
-              block <h4#variables-and-data-interacting-with-move> at 20,4224 size 600x16
-                line at y 4224: "   [12]Variables and Data Interacting with Move"
-              block <p> at 20,4256 size 600x32
-                line at y 4256: "   Multiple variables can interact with the same data in different ways in"
-                line at y 4272: "   Rust. Listing 4-2 shows an example using an integer."
-              block <figure#listing-4-2> at 20,4304 size 600x128
-                block <pre> at 20,4304 size 600x96
-                  block <code> at 20,4304 size 600x96
-                    line at y 4320: "     fn main() {"
-                    line at y 4336: "         let x = 5;"
-                    line at y 4352: "         let y = x;"
-                    line at y 4368: "     }"
-                block <figcaption> at 20,4416 size 600x16
-                  line at y 4416: "   [13]Listing 4-2: Assigning the integer value of variable x to y"
-              block <p> at 20,4448 size 600x80
-                line at y 4448: "   We can probably guess what this is doing: “Bind the value 5 to x; then,"
-                line at y 4464: "   make a copy of the value in x and bind it to y.” We now have two variables,"
-                line at y 4480: "   x and y, and both equal 5. This is indeed what is happening, because"
-                line at y 4496: "   integers are simple values with a known, fixed size, and these two 5 values"
-                line at y 4512: "   are pushed onto the stack."
-              block <p> at 20,4544 size 600x16
-                line at y 4544: "   Now let’s look at the String version:"
-              block <pre> at 20,4576 size 600x96
-                block <code> at 20,4576 size 600x96
-                  line at y 4592: "     fn main() {"
-                  line at y 4608: "         let s1 = String::from(\"hello\");"
-                  line at y 4624: "         let s2 = s1;"
-                  line at y 4640: "     }"
-              block <p> at 20,4688 size 600x48
-                line at y 4688: "   This looks very similar, so we might assume that the way it works would be"
-                line at y 4704: "   the same: That is, the second line would make a copy of the value in s1 and"
-                line at y 4720: "   bind it to s2. But this isn’t quite what happens."
-              block <p> at 20,4752 size 600x80
-                line at y 4752: "   Take a look at Figure 4-1 to see what is happening to String under the"
-                line at y 4768: "   covers. A String is made up of three parts, shown on the left: a pointer to"
-                line at y 4784: "   the memory that holds the contents of the string, a length, and a capacity."
-                line at y 4800: "   This group of data is stored on the stack. On the right is the memory on"
-                line at y 4816: "   the heap that holds the contents."
-              block <p> at 20,4848 size 600x64
-                line at y 4848: "   Two tables: the first table contains the representation of s1 on the stack,"
-                line at y 4864: "   consisting of its length (5), capacity (5), and a pointer to the first"
-                line at y 4880: "   value in the second table. The second table contains the representation of"
-                line at y 4896: "   the string data on the heap, byte by byte."
-              block <p> at 20,4928 size 600x32
-                line at y 4928: "   Figure 4-1: The representation in memory of a String holding the value"
-                line at y 4944: "   \"hello\" bound to s1"
-              block <p> at 20,4976 size 600x80
-                line at y 4976: "   The length is how much memory, in bytes, the contents of the String are"
-                line at y 4992: "   currently using. The capacity is the total amount of memory, in bytes, that"
-                line at y 5008: "   the String has received from the allocator. The difference between length"
-                line at y 5024: "   and capacity matters, but not in this context, so for now, it’s fine to"
-                line at y 5040: "   ignore the capacity."
-              block <p> at 20,5072 size 600x64
-                line at y 5072: "   When we assign s1 to s2, the String data is copied, meaning we copy the"
-                line at y 5088: "   pointer, the length, and the capacity that are on the stack. We do not copy"
-                line at y 5104: "   the data on the heap that the pointer refers to. In other words, the data"
-                line at y 5120: "   representation in memory looks like Figure 4-2."
-              block <p> at 20,5152 size 600x32
-                line at y 5152: "   Three tables: tables s1 and s2 representing those strings on the stack,"
-                line at y 5168: "   respectively, and both pointing to the same string data on the heap."
-              block <p> at 20,5200 size 600x32
-                line at y 5200: "   Figure 4-2: The representation in memory of the variable s2 that has a copy"
-                line at y 5216: "   of the pointer, length, and capacity of s1"
-              block <p> at 20,5248 size 600x64
-                line at y 5248: "   The representation does not look like Figure 4-3, which is what memory"
-                line at y 5264: "   would look like if Rust instead copied the heap data as well. If Rust did"
-                line at y 5280: "   this, the operation s2 = s1 could be very expensive in terms of runtime"
-                line at y 5296: "   performance if the data on the heap were large."
-              block <p> at 20,5328 size 600x32
-                line at y 5328: "   Four tables: two tables representing the stack data for s1 and s2, and each"
-                line at y 5344: "   points to its own copy of string data on the heap."
-              block <p> at 20,5376 size 600x32
-                line at y 5376: "   Figure 4-3: Another possibility for what s2 = s1 might do if Rust copied"
-                line at y 5392: "   the heap data as well"
-              block <p> at 20,5424 size 600x128
-                line at y 5424: "   Earlier, we said that when a variable goes out of scope, Rust automatically"
-                line at y 5440: "   calls the drop function and cleans up the heap memory for that variable."
-                line at y 5456: "   But Figure 4-2 shows both data pointers pointing to the same location. This"
-                line at y 5472: "   is a problem: When s2 and s1 go out of scope, they will both try to free"
-                line at y 5488: "   the same memory. This is known as a double free error and is one of the"
-                line at y 5504: "   memory safety bugs we mentioned previously. Freeing memory twice can lead"
-                line at y 5520: "   to memory corruption, which can potentially lead to security"
-                line at y 5536: "   vulnerabilities."
-              block <p> at 20,5568 size 600x64
-                line at y 5568: "   To ensure memory safety, after the line let s2 = s1;, Rust considers s1 as"
-                line at y 5584: "   no longer valid. Therefore, Rust doesn’t need to free anything when s1 goes"
-                line at y 5600: "   out of scope. Check out what happens when you try to use s1 after s2 is"
-                line at y 5616: "   created; it won’t work:"
-              block <pre> at 20,5648 size 600x128
-                block <code> at 20,5648 size 600x128
-                  line at y 5664: "     fn main() {"
-                  line at y 5680: "         let s1 = String::from(\"hello\");"
-                  line at y 5696: "         let s2 = s1;"
-                  line at y 5712: ""
-                  line at y 5728: "         println!(\"{s1}, world!\");"
-                  line at y 5744: "     }"
-              block <p> at 20,5792 size 600x32
-                line at y 5792: "   You’ll get an error like this because Rust prevents you from using the"
-                line at y 5808: "   invalidated reference:"
-              block <pre> at 20,5840 size 600x352
-                block <code> at 20,5840 size 600x352
-                  line at y 5856: "     $ cargo run"
-                  line at y 5872: "        Compiling ownership v0.1.0 (file:///projects/ownership)"
-                  line at y 5888: "     error[E0382]: borrow of moved value: `s1`"
-                  line at y 5904: "      --> src/main.rs:5:16"
-                  line at y 5920: "       |"
-                  line at y 5936: "     2 |     let s1 = String::from(\"hello\");"
-                  line at y 5952: "       |         -- move occurs because `s1` has type `String`, which does not implement the `Copy` trait"
-                  line at y 5968: "     3 |     let s2 = s1;"
-                  line at y 5984: "       |              -- value moved here"
-                  line at y 6000: "     4 |"
-                  line at y 6016: "     5 |     println!(\"{s1}, world!\");"
-                  line at y 6032: "       |                ^^ value borrowed here after move"
-                  line at y 6048: "       |"
-                  line at y 6064: "     help: consider cloning the value if the performance cost is acceptable"
-                  line at y 6080: "       |"
-                  line at y 6096: "     3 |     let s2 = s1.clone();"
-                  line at y 6112: "       |                ++++++++"
-                  line at y 6128: ""
-                  line at y 6144: "     For more information about this error, try `rustc --explain E0382`."
-                  line at y 6160: "     error: could not compile `ownership` (bin \"ownership\") due to 1 previous error"
-              block <p> at 20,6208 size 600x96
-                line at y 6208: "   If you’ve heard the terms shallow copy and deep copy while working with"
-                line at y 6224: "   other languages, the concept of copying the pointer, length, and capacity"
-                line at y 6240: "   without copying the data probably sounds like making a shallow copy. But"
-                line at y 6256: "   because Rust also invalidates the first variable, instead of being called a"
-                line at y 6272: "   shallow copy, it’s known as a move. In this example, we would say that s1"
-                line at y 6288: "   was moved into s2. So, what actually happens is shown in Figure 4-4."
-              block <p> at 20,6320 size 600x64
-                line at y 6320: "   Three tables: tables s1 and s2 representing those strings on the stack,"
-                line at y 6336: "   respectively, and both pointing to the same string data on the heap. Table"
-                line at y 6352: "   s1 is grayed out because s1 is no longer valid; only s2 can be used to"
-                line at y 6368: "   access the heap data."
-              block <p> at 20,6400 size 600x16
-                line at y 6400: "   Figure 4-4: The representation in memory after s1 has been invalidated"
-              block <p> at 20,6432 size 600x32
-                line at y 6432: "   That solves our problem! With only s2 valid, when it goes out of scope it"
-                line at y 6448: "   alone will free the memory, and we’re done."
-              block <p> at 20,6480 size 600x64
-                line at y 6480: "   In addition, there’s a design choice that’s implied by this: Rust will"
-                line at y 6496: "   never automatically create “deep” copies of your data. Therefore, any"
-                line at y 6512: "   automatic copying can be assumed to be inexpensive in terms of runtime"
-                line at y 6528: "   performance."
-              block <h4#scope-and-assignment> at 20,6560 size 600x16
-                line at y 6560: "   [14]Scope and Assignment"
-              block <p> at 20,6592 size 600x80
-                line at y 6592: "   The inverse of this is true for the relationship between scoping,"
-                line at y 6608: "   ownership, and memory being freed via the drop function as well. When you"
-                line at y 6624: "   assign a completely new value to an existing variable, Rust will call drop"
-                line at y 6640: "   and free the original value’s memory immediately. Consider this code, for"
-                line at y 6656: "   example:"
-              block <pre> at 20,6688 size 600x128
-                block <code> at 20,6688 size 600x128
-                  line at y 6704: "     fn main() {"
-                  line at y 6720: "         let mut s = String::from(\"hello\");"
-                  line at y 6736: "         s = String::from(\"ahoy\");"
-                  line at y 6752: ""
-                  line at y 6768: "         println!(\"{s}, world!\");"
-                  line at y 6784: "     }"
-              block <p> at 20,6832 size 600x64
-                line at y 6832: "   We initially declare a variable s and bind it to a String with the value"
-                line at y 6848: "   \"hello\". Then, we immediately create a new String with the value \"ahoy\" and"
-                line at y 6864: "   assign it to s. At this point, nothing is referring to the original value"
-                line at y 6880: "   on the heap at all. Figure 4-5 illustrates the stack and heap data now:"
-              block <p> at 20,6912 size 600x48
-                line at y 6912: "   One table representing the string value on the stack, pointing to the"
-                line at y 6928: "   second piece of string data (ahoy) on the heap, with the original string"
-                line at y 6944: "   data (hello) grayed out because it cannot be accessed anymore."
-              block <p> at 20,6976 size 600x32
-                line at y 6976: "   Figure 4-5: The representation in memory after the initial value has been"
-                line at y 6992: "   replaced in its entirety"
-              block <p> at 20,7024 size 600x48
-                line at y 7024: "   The original string thus immediately goes out of scope. Rust will run the"
-                line at y 7040: "   drop function on it and its memory will be freed right away. When we print"
-                line at y 7056: "   the value at the end, it will be \"ahoy, world!\"."
-              block <p> at 20,7088 size 600x0
-              block <h4#variables-and-data-interacting-with-clone> at 20,7088 size 600x16
-                line at y 7088: "   [15]Variables and Data Interacting with Clone"
-              block <p> at 20,7120 size 600x64
-                line at y 7120: "   If we do want to deeply copy the heap data of the String, not just the"
-                line at y 7136: "   stack data, we can use a common method called clone. We’ll discuss method"
-                line at y 7152: "   syntax in Chapter 5, but because methods are a common feature in many"
-                line at y 7168: "   programming languages, you’ve probably seen them before."
-              block <p> at 20,7200 size 600x16
-                line at y 7200: "   Here’s an example of the clone method in action:"
-              block <pre> at 20,7232 size 600x128
-                block <code> at 20,7232 size 600x128
-                  line at y 7248: "     fn main() {"
-                  line at y 7264: "         let s1 = String::from(\"hello\");"
-                  line at y 7280: "         let s2 = s1.clone();"
-                  line at y 7296: ""
-                  line at y 7312: "         println!(\"s1 = {s1}, s2 = {s2}\");"
-                  line at y 7328: "     }"
-              block <p> at 20,7376 size 600x32
-                line at y 7376: "   This works just fine and explicitly produces the behavior shown in Figure"
-                line at y 7392: "   4-3, where the heap data does get copied."
-              block <p> at 20,7424 size 600x48
-                line at y 7424: "   When you see a call to clone, you know that some arbitrary code is being"
-                line at y 7440: "   executed and that code may be expensive. It’s a visual indicator that"
-                line at y 7456: "   something different is going on."
-              block <h4#stack-only-data-copy> at 20,7488 size 600x16
-                line at y 7488: "   [16]Stack-Only Data: Copy"
-              block <p> at 20,7520 size 600x32
-                line at y 7520: "   There’s another wrinkle we haven’t talked about yet. This code using"
-                line at y 7536: "   integers—part of which was shown in Listing 4-2—works and is valid:"
-              block <pre> at 20,7568 size 600x128
-                block <code> at 20,7568 size 600x128
-                  line at y 7584: "     fn main() {"
-                  line at y 7600: "         let x = 5;"
-                  line at y 7616: "         let y = x;"
-                  line at y 7632: ""
-                  line at y 7648: "         println!(\"x = {x}, y = {y}\");"
-                  line at y 7664: "     }"
-              block <p> at 20,7712 size 600x32
-                line at y 7712: "   But this code seems to contradict what we just learned: We don’t have a"
-                line at y 7728: "   call to clone, but x is still valid and wasn’t moved into y."
-              block <p> at 20,7760 size 600x112
-                line at y 7760: "   The reason is that types such as integers that have a known size at compile"
-                line at y 7776: "   time are stored entirely on the stack, so copies of the actual values are"
-                line at y 7792: "   quick to make. That means there’s no reason we would want to prevent x from"
-                line at y 7808: "   being valid after we create the variable y. In other words, there’s no"
-                line at y 7824: "   difference between deep and shallow copying here, so calling clone wouldn’t"
-                line at y 7840: "   do anything different from the usual shallow copying, and we can leave it"
-                line at y 7856: "   out."
-              block <p> at 20,7888 size 600x80
-                line at y 7888: "   Rust has a special annotation called the Copy trait that we can place on"
-                line at y 7904: "   types that are stored on the stack, as integers are (we’ll talk more about"
-                line at y 7920: "   traits in [17]Chapter 10). If a type implements the Copy trait, variables"
-                line at y 7936: "   that use it do not move, but rather are trivially copied, making them still"
-                line at y 7952: "   valid after assignment to another variable."
-              block <p> at 20,7984 size 600x96
-                line at y 7984: "   Rust won’t let us annotate a type with Copy if the type, or any of its"
-                line at y 8000: "   parts, has implemented the Drop trait. If the type needs something special"
-                line at y 8016: "   to happen when the value goes out of scope and we add the Copy annotation"
-                line at y 8032: "   to that type, we’ll get a compile-time error. To learn about how to add the"
-                line at y 8048: "   Copy annotation to your type to implement the trait, see [18]“Derivable"
-                line at y 8064: "   Traits” in Appendix C."
-              block <p> at 20,8096 size 600x80
-                line at y 8096: "   So, what types implement the Copy trait? You can check the documentation"
-                line at y 8112: "   for the given type to be sure, but as a general rule, any group of simple"
-                line at y 8128: "   scalar values can implement Copy, and nothing that requires allocation or"
-                line at y 8144: "   is some form of resource can implement Copy. Here are some of the types"
-                line at y 8160: "   that implement Copy:"
-              block <ul> at 20,8192 size 600x96
+              block <section> at 20,384 size 600x1072
+                block <h3#the-stack-and-the-heap> at 40,384 size 560x16
+                  line at y 384: "     [2]The Stack and the Heap"
+                block <p> at 40,416 size 560x96
+                  line at y 416: "     Many programming languages don’t require you to think about the stack"
+                  line at y 432: "     and the heap very often. But in a systems programming language like"
+                  line at y 448: "     Rust, whether a value is on the stack or the heap affects how the"
+                  line at y 464: "     language behaves and why you have to make certain decisions. Parts of"
+                  line at y 480: "     ownership will be described in relation to the stack and the heap"
+                  line at y 496: "     later in this chapter, so here is a brief explanation in preparation."
+                block <p> at 40,528 size 560x192
+                  line at y 528: "     Both the stack and the heap are parts of memory available to your code"
+                  line at y 544: "     to use at runtime, but they are structured in different ways. The"
+                  line at y 560: "     stack stores values in the order it gets them and removes the values"
+                  line at y 576: "     in the opposite order. This is referred to as last in, first out"
+                  line at y 592: "     (LIFO). Think of a stack of plates: When you add more plates, you put"
+                  line at y 608: "     them on top of the pile, and when you need a plate, you take one off"
+                  line at y 624: "     the top. Adding or removing plates from the middle or bottom wouldn’t"
+                  line at y 640: "     work as well! Adding data is called pushing onto the stack, and"
+                  line at y 656: "     removing data is called popping off the stack. All data stored on the"
+                  line at y 672: "     stack must have a known, fixed size. Data with an unknown size at"
+                  line at y 688: "     compile time or a size that might change must be stored on the heap"
+                  line at y 704: "     instead."
+                block <p> at 40,736 size 560x208
+                  line at y 736: "     The heap is less organized: When you put data on the heap, you request"
+                  line at y 752: "     a certain amount of space. The memory allocator finds an empty spot in"
+                  line at y 768: "     the heap that is big enough, marks it as being in use, and returns a"
+                  line at y 784: "     pointer, which is the address of that location. This process is called"
+                  line at y 800: "     allocating on the heap and is sometimes abbreviated as just allocating"
+                  line at y 816: "     (pushing values onto the stack is not considered allocating). Because"
+                  line at y 832: "     the pointer to the heap is a known, fixed size, you can store the"
+                  line at y 848: "     pointer on the stack, but when you want the actual data, you must"
+                  line at y 864: "     follow the pointer. Think of being seated at a restaurant. When you"
+                  line at y 880: "     enter, you state the number of people in your group, and the host"
+                  line at y 896: "     finds an empty table that fits everyone and leads you there. If"
+                  line at y 912: "     someone in your group comes late, they can ask where you’ve been"
+                  line at y 928: "     seated to find you."
+                block <p> at 40,960 size 560x96
+                  line at y 960: "     Pushing to the stack is faster than allocating on the heap because the"
+                  line at y 976: "     allocator never has to search for a place to store new data; that"
+                  line at y 992: "     location is always at the top of the stack. Comparatively, allocating"
+                  line at y 1008: "     space on the heap requires more work because the allocator must first"
+                  line at y 1024: "     find a big enough space to hold the data and then perform bookkeeping"
+                  line at y 1040: "     to prepare for the next allocation."
+                block <p> at 40,1072 size 560x176
+                  line at y 1072: "     Accessing data in the heap is generally slower than accessing data on"
+                  line at y 1088: "     the stack because you have to follow a pointer to get there."
+                  line at y 1104: "     Contemporary processors are faster if they jump around less in memory."
+                  line at y 1120: "     Continuing the analogy, consider a server at a restaurant taking"
+                  line at y 1136: "     orders from many tables. It’s most efficient to get all the orders at"
+                  line at y 1152: "     one table before moving on to the next table. Taking an order from"
+                  line at y 1168: "     table A, then an order from table B, then one from A again, and then"
+                  line at y 1184: "     one from B again would be a much slower process. By the same token, a"
+                  line at y 1200: "     processor can usually do its job better if it works on data that’s"
+                  line at y 1216: "     close to other data (as it is on the stack) rather than farther away"
+                  line at y 1232: "     (as it can be on the heap)."
+                block <p> at 40,1264 size 560x64
+                  line at y 1264: "     When your code calls a function, the values passed into the function"
+                  line at y 1280: "     (including, potentially, pointers to data on the heap) and the"
+                  line at y 1296: "     function’s local variables get pushed onto the stack. When the"
+                  line at y 1312: "     function is over, those values get popped off the stack."
+                block <p> at 40,1344 size 560x112
+                  line at y 1344: "     Keeping track of what parts of code are using what data on the heap,"
+                  line at y 1360: "     minimizing the amount of duplicate data on the heap, and cleaning up"
+                  line at y 1376: "     unused data on the heap so that you don’t run out of space are all"
+                  line at y 1392: "     problems that ownership addresses. Once you understand ownership, you"
+                  line at y 1408: "     won’t need to think about the stack and the heap very often. But"
+                  line at y 1424: "     knowing that the main purpose of ownership is to manage heap data can"
+                  line at y 1440: "     help explain why it works the way it does."
+              block <h3#ownership-rules> at 20,1472 size 600x16
+                line at y 1472: "   [3]Ownership Rules"
+              block <p> at 20,1504 size 600x32
+                line at y 1504: "   First, let’s take a look at the ownership rules. Keep these rules in mind"
+                line at y 1520: "   as we work through the examples that illustrate them:"
+              block <ul> at 20,1552 size 600x48
+                block <li> marker "* " at 60,1552 size 560x16
+                  line at y 1552: "      * Each value in Rust has an owner."
+                block <li> marker "* " at 60,1568 size 560x16
+                  line at y 1568: "      * There can only be one owner at a time."
+                block <li> marker "* " at 60,1584 size 560x16
+                  line at y 1584: "      * When the owner goes out of scope, the value will be dropped."
+              block <h3#variable-scope> at 20,1616 size 600x16
+                line at y 1616: "   [4]Variable Scope"
+              block <p> at 20,1648 size 600x80
+                line at y 1648: "   Now that we’re past basic Rust syntax, we won’t include all the fn main() {"
+                line at y 1664: "   code in the examples, so if you’re following along, make sure to put the"
+                line at y 1680: "   following examples inside a main function manually. As a result, our"
+                line at y 1696: "   examples will be a bit more concise, letting us focus on the actual details"
+                line at y 1712: "   rather than boilerplate code."
+              block <p> at 20,1744 size 600x48
+                line at y 1744: "   As a first example of ownership, we’ll look at the scope of some variables."
+                line at y 1760: "   A scope is the range within a program for which an item is valid. Take the"
+                line at y 1776: "   following variable:"
+              block <pre> at 20,1808 size 600x96
+                block <code> at 20,1808 size 600x96
+                  line at y 1824: "     #![allow(unused)]"
+                  line at y 1840: "     fn main() {"
+                  line at y 1856: "     let s = \"hello\";"
+                  line at y 1872: "     }"
+              block <p> at 20,1920 size 600x80
+                line at y 1920: "   The variable s refers to a string literal, where the value of the string is"
+                line at y 1936: "   hardcoded into the text of our program. The variable is valid from the"
+                line at y 1952: "   point at which it’s declared until the end of the current scope. Listing"
+                line at y 1968: "   4-1 shows a program with comments annotating where the variable s would be"
+                line at y 1984: "   valid."
+              block <figure#listing-4-1> at 20,2016 size 600x176
+                block <pre> at 20,2016 size 600x144
+                  block <code> at 20,2016 size 600x144
+                    line at y 2032: "     fn main() {"
+                    line at y 2048: "         {                      // s is not valid here, since it's not yet declared"
+                    line at y 2064: "             let s = \"hello\";   // s is valid from this point forward"
+                    line at y 2080: ""
+                    line at y 2096: "             // do stuff with s"
+                    line at y 2112: "         }                      // this scope is now over, and s is no longer valid"
+                    line at y 2128: "     }"
+                block <figcaption> at 20,2176 size 600x16
+                  line at y 2176: "   [5]Listing 4-1: A variable and the scope in which it is valid"
+              block <p> at 20,2208 size 600x16
+                line at y 2208: "   In other words, there are two important points in time here:"
+              block <ul> at 20,2240 size 600x32
+                block <li> marker "* " at 60,2240 size 560x16
+                  line at y 2240: "      * When s comes into scope, it is valid."
+                block <li> marker "* " at 60,2256 size 560x16
+                  line at y 2256: "      * It remains valid until it goes out of scope."
+              block <p> at 20,2288 size 600x48
+                line at y 2288: "   At this point, the relationship between scopes and when variables are valid"
+                line at y 2304: "   is similar to that in other programming languages. Now we’ll build on top"
+                line at y 2320: "   of this understanding by introducing the String type."
+              block <h3#the-string-type> at 20,2352 size 600x16
+                line at y 2352: "   [6]The String Type"
+              block <p> at 20,2384 size 600x128
+                line at y 2384: "   To illustrate the rules of ownership, we need a data type that is more"
+                line at y 2400: "   complex than those we covered in the [7]“Data Types” section of Chapter 3."
+                line at y 2416: "   The types covered previously are of a known size, can be stored on the"
+                line at y 2432: "   stack and popped off the stack when their scope is over, and can be quickly"
+                line at y 2448: "   and trivially copied to make a new, independent instance if another part of"
+                line at y 2464: "   code needs to use the same value in a different scope. But we want to look"
+                line at y 2480: "   at data that is stored on the heap and explore how Rust knows when to clean"
+                line at y 2496: "   up that data, and the String type is a great example."
+              block <p> at 20,2528 size 600x64
+                line at y 2528: "   We’ll concentrate on the parts of String that relate to ownership. These"
+                line at y 2544: "   aspects also apply to other complex data types, whether they are provided"
+                line at y 2560: "   by the standard library or created by you. We’ll discuss non-ownership"
+                line at y 2576: "   aspects of String in [8]Chapter 8."
+              block <p> at 20,2608 size 600x144
+                line at y 2608: "   We’ve already seen string literals, where a string value is hardcoded into"
+                line at y 2624: "   our program. String literals are convenient, but they aren’t suitable for"
+                line at y 2640: "   every situation in which we may want to use text. One reason is that"
+                line at y 2656: "   they’re immutable. Another is that not every string value can be known when"
+                line at y 2672: "   we write our code: For example, what if we want to take user input and"
+                line at y 2688: "   store it? It is for these situations that Rust has the String type. This"
+                line at y 2704: "   type manages data allocated on the heap and as such is able to store an"
+                line at y 2720: "   amount of text that is unknown to us at compile time. You can create a"
+                line at y 2736: "   String from a string literal using the from function, like so:"
+              block <pre> at 20,2768 size 600x96
+                block <code> at 20,2768 size 600x96
+                  line at y 2784: "     #![allow(unused)]"
+                  line at y 2800: "     fn main() {"
+                  line at y 2816: "     let s = String::from(\"hello\");"
+                  line at y 2832: "     }"
+              block <p> at 20,2880 size 600x80
+                line at y 2880: "   The double colon :: operator allows us to namespace this particular from"
+                line at y 2896: "   function under the String type rather than using some sort of name like"
+                line at y 2912: "   string_from. We’ll discuss this syntax more in the [9]“Methods” section of"
+                line at y 2928: "   Chapter 5, and when we talk about namespacing with modules in [10]“Paths"
+                line at y 2944: "   for Referring to an Item in the Module Tree” in Chapter 7."
+              block <p> at 20,2976 size 600x16
+                line at y 2976: "   This kind of string can be mutated:"
+              block <pre> at 20,3008 size 600x144
+                block <code> at 20,3008 size 600x144
+                  line at y 3024: "     fn main() {"
+                  line at y 3040: "         let mut s = String::from(\"hello\");"
+                  line at y 3056: ""
+                  line at y 3072: "         s.push_str(\", world!\"); // push_str() appends a literal to a String"
+                  line at y 3088: ""
+                  line at y 3104: "         println!(\"{s}\"); // this will print `hello, world!`"
+                  line at y 3120: "     }"
+              block <p> at 20,3168 size 600x32
+                line at y 3168: "   So, what’s the difference here? Why can String be mutated but literals"
+                line at y 3184: "   cannot? The difference is in how these two types deal with memory."
+              block <h3#memory-and-allocation> at 20,3216 size 600x16
+                line at y 3216: "   [11]Memory and Allocation"
+              block <p> at 20,3248 size 600x96
+                line at y 3248: "   In the case of a string literal, we know the contents at compile time, so"
+                line at y 3264: "   the text is hardcoded directly into the final executable. This is why"
+                line at y 3280: "   string literals are fast and efficient. But these properties only come from"
+                line at y 3296: "   the string literal’s immutability. Unfortunately, we can’t put a blob of"
+                line at y 3312: "   memory into the binary for each piece of text whose size is unknown at"
+                line at y 3328: "   compile time and whose size might change while running the program."
+              block <p> at 20,3360 size 600x48
+                line at y 3360: "   With the String type, in order to support a mutable, growable piece of"
+                line at y 3376: "   text, we need to allocate an amount of memory on the heap, unknown at"
+                line at y 3392: "   compile time, to hold the contents. This means:"
+              block <ul> at 20,3424 size 600x48
+                block <li> marker "* " at 60,3424 size 560x16
+                  line at y 3424: "      * The memory must be requested from the memory allocator at runtime."
+                block <li> marker "* " at 60,3440 size 560x32
+                  line at y 3440: "      * We need a way of returning this memory to the allocator when we’re"
+                  line at y 3456: "        done with our String."
+              block <p> at 20,3488 size 600x48
+                line at y 3488: "   That first part is done by us: When we call String::from, its"
+                line at y 3504: "   implementation requests the memory it needs. This is pretty much universal"
+                line at y 3520: "   in programming languages."
+              block <p> at 20,3552 size 600x144
+                line at y 3552: "   However, the second part is different. In languages with a garbage"
+                line at y 3568: "   collector (GC), the GC keeps track of and cleans up memory that isn’t being"
+                line at y 3584: "   used anymore, and we don’t need to think about it. In most languages"
+                line at y 3600: "   without a GC, it’s our responsibility to identify when memory is no longer"
+                line at y 3616: "   being used and to call code to explicitly free it, just as we did to"
+                line at y 3632: "   request it. Doing this correctly has historically been a difficult"
+                line at y 3648: "   programming problem. If we forget, we’ll waste memory. If we do it too"
+                line at y 3664: "   early, we’ll have an invalid variable. If we do it twice, that’s a bug too."
+                line at y 3680: "   We need to pair exactly one allocate with exactly one free."
+              block <p> at 20,3712 size 600x48
+                line at y 3712: "   Rust takes a different path: The memory is automatically returned once the"
+                line at y 3728: "   variable that owns it goes out of scope. Here’s a version of our scope"
+                line at y 3744: "   example from Listing 4-1 using a String instead of a string literal:"
+              block <pre> at 20,3776 size 600x160
+                block <code> at 20,3776 size 600x160
+                  line at y 3792: "     fn main() {"
+                  line at y 3808: "         {"
+                  line at y 3824: "             let s = String::from(\"hello\"); // s is valid from this point forward"
+                  line at y 3840: ""
+                  line at y 3856: "             // do stuff with s"
+                  line at y 3872: "         }                                  // this scope is now over, and s is no"
+                  line at y 3888: "                                            // longer valid"
+                  line at y 3904: "     }"
+              block <p> at 20,3952 size 600x80
+                line at y 3952: "   There is a natural point at which we can return the memory our String needs"
+                line at y 3968: "   to the allocator: when s goes out of scope. When a variable goes out of"
+                line at y 3984: "   scope, Rust calls a special function for us. This function is called drop,"
+                line at y 4000: "   and it’s where the author of String can put the code to return the memory."
+                line at y 4016: "   Rust calls drop automatically at the closing curly bracket."
+              block <section> at 20,4048 size 600x64
+                block <p> at 40,4048 size 560x64
+                  line at y 4048: "     Note: In C++, this pattern of deallocating resources at the end of an"
+                  line at y 4064: "     item’s lifetime is sometimes called Resource Acquisition Is"
+                  line at y 4080: "     Initialization (RAII). The drop function in Rust will be familiar to"
+                  line at y 4096: "     you if you’ve used RAII patterns."
+              block <p> at 20,4128 size 600x64
+                line at y 4128: "   This pattern has a profound impact on the way Rust code is written. It may"
+                line at y 4144: "   seem simple right now, but the behavior of code can be unexpected in more"
+                line at y 4160: "   complicated situations when we want to have multiple variables use the data"
+                line at y 4176: "   we’ve allocated on the heap. Let’s explore some of those situations now."
+              block <p> at 20,4208 size 600x0
+              block <h4#variables-and-data-interacting-with-move> at 20,4208 size 600x16
+                line at y 4208: "   [12]Variables and Data Interacting with Move"
+              block <p> at 20,4240 size 600x32
+                line at y 4240: "   Multiple variables can interact with the same data in different ways in"
+                line at y 4256: "   Rust. Listing 4-2 shows an example using an integer."
+              block <figure#listing-4-2> at 20,4288 size 600x128
+                block <pre> at 20,4288 size 600x96
+                  block <code> at 20,4288 size 600x96
+                    line at y 4304: "     fn main() {"
+                    line at y 4320: "         let x = 5;"
+                    line at y 4336: "         let y = x;"
+                    line at y 4352: "     }"
+                block <figcaption> at 20,4400 size 600x16
+                  line at y 4400: "   [13]Listing 4-2: Assigning the integer value of variable x to y"
+              block <p> at 20,4432 size 600x80
+                line at y 4432: "   We can probably guess what this is doing: “Bind the value 5 to x; then,"
+                line at y 4448: "   make a copy of the value in x and bind it to y.” We now have two variables,"
+                line at y 4464: "   x and y, and both equal 5. This is indeed what is happening, because"
+                line at y 4480: "   integers are simple values with a known, fixed size, and these two 5 values"
+                line at y 4496: "   are pushed onto the stack."
+              block <p> at 20,4528 size 600x16
+                line at y 4528: "   Now let’s look at the String version:"
+              block <pre> at 20,4560 size 600x96
+                block <code> at 20,4560 size 600x96
+                  line at y 4576: "     fn main() {"
+                  line at y 4592: "         let s1 = String::from(\"hello\");"
+                  line at y 4608: "         let s2 = s1;"
+                  line at y 4624: "     }"
+              block <p> at 20,4672 size 600x48
+                line at y 4672: "   This looks very similar, so we might assume that the way it works would be"
+                line at y 4688: "   the same: That is, the second line would make a copy of the value in s1 and"
+                line at y 4704: "   bind it to s2. But this isn’t quite what happens."
+              block <p> at 20,4736 size 600x80
+                line at y 4736: "   Take a look at Figure 4-1 to see what is happening to String under the"
+                line at y 4752: "   covers. A String is made up of three parts, shown on the left: a pointer to"
+                line at y 4768: "   the memory that holds the contents of the string, a length, and a capacity."
+                line at y 4784: "   This group of data is stored on the stack. On the right is the memory on"
+                line at y 4800: "   the heap that holds the contents."
+              block <p> at 20,4832 size 600x64
+                line at y 4832: "   Two tables: the first table contains the representation of s1 on the stack,"
+                line at y 4848: "   consisting of its length (5), capacity (5), and a pointer to the first"
+                line at y 4864: "   value in the second table. The second table contains the representation of"
+                line at y 4880: "   the string data on the heap, byte by byte."
+              block <p> at 20,4912 size 600x32
+                line at y 4912: "   Figure 4-1: The representation in memory of a String holding the value"
+                line at y 4928: "   \"hello\" bound to s1"
+              block <p> at 20,4960 size 600x80
+                line at y 4960: "   The length is how much memory, in bytes, the contents of the String are"
+                line at y 4976: "   currently using. The capacity is the total amount of memory, in bytes, that"
+                line at y 4992: "   the String has received from the allocator. The difference between length"
+                line at y 5008: "   and capacity matters, but not in this context, so for now, it’s fine to"
+                line at y 5024: "   ignore the capacity."
+              block <p> at 20,5056 size 600x64
+                line at y 5056: "   When we assign s1 to s2, the String data is copied, meaning we copy the"
+                line at y 5072: "   pointer, the length, and the capacity that are on the stack. We do not copy"
+                line at y 5088: "   the data on the heap that the pointer refers to. In other words, the data"
+                line at y 5104: "   representation in memory looks like Figure 4-2."
+              block <p> at 20,5136 size 600x32
+                line at y 5136: "   Three tables: tables s1 and s2 representing those strings on the stack,"
+                line at y 5152: "   respectively, and both pointing to the same string data on the heap."
+              block <p> at 20,5184 size 600x32
+                line at y 5184: "   Figure 4-2: The representation in memory of the variable s2 that has a copy"
+                line at y 5200: "   of the pointer, length, and capacity of s1"
+              block <p> at 20,5232 size 600x64
+                line at y 5232: "   The representation does not look like Figure 4-3, which is what memory"
+                line at y 5248: "   would look like if Rust instead copied the heap data as well. If Rust did"
+                line at y 5264: "   this, the operation s2 = s1 could be very expensive in terms of runtime"
+                line at y 5280: "   performance if the data on the heap were large."
+              block <p> at 20,5312 size 600x32
+                line at y 5312: "   Four tables: two tables representing the stack data for s1 and s2, and each"
+                line at y 5328: "   points to its own copy of string data on the heap."
+              block <p> at 20,5360 size 600x32
+                line at y 5360: "   Figure 4-3: Another possibility for what s2 = s1 might do if Rust copied"
+                line at y 5376: "   the heap data as well"
+              block <p> at 20,5408 size 600x128
+                line at y 5408: "   Earlier, we said that when a variable goes out of scope, Rust automatically"
+                line at y 5424: "   calls the drop function and cleans up the heap memory for that variable."
+                line at y 5440: "   But Figure 4-2 shows both data pointers pointing to the same location. This"
+                line at y 5456: "   is a problem: When s2 and s1 go out of scope, they will both try to free"
+                line at y 5472: "   the same memory. This is known as a double free error and is one of the"
+                line at y 5488: "   memory safety bugs we mentioned previously. Freeing memory twice can lead"
+                line at y 5504: "   to memory corruption, which can potentially lead to security"
+                line at y 5520: "   vulnerabilities."
+              block <p> at 20,5552 size 600x64
+                line at y 5552: "   To ensure memory safety, after the line let s2 = s1;, Rust considers s1 as"
+                line at y 5568: "   no longer valid. Therefore, Rust doesn’t need to free anything when s1 goes"
+                line at y 5584: "   out of scope. Check out what happens when you try to use s1 after s2 is"
+                line at y 5600: "   created; it won’t work:"
+              block <pre> at 20,5632 size 600x128
+                block <code> at 20,5632 size 600x128
+                  line at y 5648: "     fn main() {"
+                  line at y 5664: "         let s1 = String::from(\"hello\");"
+                  line at y 5680: "         let s2 = s1;"
+                  line at y 5696: ""
+                  line at y 5712: "         println!(\"{s1}, world!\");"
+                  line at y 5728: "     }"
+              block <p> at 20,5776 size 600x32
+                line at y 5776: "   You’ll get an error like this because Rust prevents you from using the"
+                line at y 5792: "   invalidated reference:"
+              block <pre> at 20,5824 size 600x352
+                block <code> at 20,5824 size 600x352
+                  line at y 5840: "     $ cargo run"
+                  line at y 5856: "        Compiling ownership v0.1.0 (file:///projects/ownership)"
+                  line at y 5872: "     error[E0382]: borrow of moved value: `s1`"
+                  line at y 5888: "      --> src/main.rs:5:16"
+                  line at y 5904: "       |"
+                  line at y 5920: "     2 |     let s1 = String::from(\"hello\");"
+                  line at y 5936: "       |         -- move occurs because `s1` has type `String`, which does not implement the `Copy` trait"
+                  line at y 5952: "     3 |     let s2 = s1;"
+                  line at y 5968: "       |              -- value moved here"
+                  line at y 5984: "     4 |"
+                  line at y 6000: "     5 |     println!(\"{s1}, world!\");"
+                  line at y 6016: "       |                ^^ value borrowed here after move"
+                  line at y 6032: "       |"
+                  line at y 6048: "     help: consider cloning the value if the performance cost is acceptable"
+                  line at y 6064: "       |"
+                  line at y 6080: "     3 |     let s2 = s1.clone();"
+                  line at y 6096: "       |                ++++++++"
+                  line at y 6112: ""
+                  line at y 6128: "     For more information about this error, try `rustc --explain E0382`."
+                  line at y 6144: "     error: could not compile `ownership` (bin \"ownership\") due to 1 previous error"
+              block <p> at 20,6192 size 600x96
+                line at y 6192: "   If you’ve heard the terms shallow copy and deep copy while working with"
+                line at y 6208: "   other languages, the concept of copying the pointer, length, and capacity"
+                line at y 6224: "   without copying the data probably sounds like making a shallow copy. But"
+                line at y 6240: "   because Rust also invalidates the first variable, instead of being called a"
+                line at y 6256: "   shallow copy, it’s known as a move. In this example, we would say that s1"
+                line at y 6272: "   was moved into s2. So, what actually happens is shown in Figure 4-4."
+              block <p> at 20,6304 size 600x64
+                line at y 6304: "   Three tables: tables s1 and s2 representing those strings on the stack,"
+                line at y 6320: "   respectively, and both pointing to the same string data on the heap. Table"
+                line at y 6336: "   s1 is grayed out because s1 is no longer valid; only s2 can be used to"
+                line at y 6352: "   access the heap data."
+              block <p> at 20,6384 size 600x16
+                line at y 6384: "   Figure 4-4: The representation in memory after s1 has been invalidated"
+              block <p> at 20,6416 size 600x32
+                line at y 6416: "   That solves our problem! With only s2 valid, when it goes out of scope it"
+                line at y 6432: "   alone will free the memory, and we’re done."
+              block <p> at 20,6464 size 600x64
+                line at y 6464: "   In addition, there’s a design choice that’s implied by this: Rust will"
+                line at y 6480: "   never automatically create “deep” copies of your data. Therefore, any"
+                line at y 6496: "   automatic copying can be assumed to be inexpensive in terms of runtime"
+                line at y 6512: "   performance."
+              block <h4#scope-and-assignment> at 20,6544 size 600x16
+                line at y 6544: "   [14]Scope and Assignment"
+              block <p> at 20,6576 size 600x80
+                line at y 6576: "   The inverse of this is true for the relationship between scoping,"
+                line at y 6592: "   ownership, and memory being freed via the drop function as well. When you"
+                line at y 6608: "   assign a completely new value to an existing variable, Rust will call drop"
+                line at y 6624: "   and free the original value’s memory immediately. Consider this code, for"
+                line at y 6640: "   example:"
+              block <pre> at 20,6672 size 600x128
+                block <code> at 20,6672 size 600x128
+                  line at y 6688: "     fn main() {"
+                  line at y 6704: "         let mut s = String::from(\"hello\");"
+                  line at y 6720: "         s = String::from(\"ahoy\");"
+                  line at y 6736: ""
+                  line at y 6752: "         println!(\"{s}, world!\");"
+                  line at y 6768: "     }"
+              block <p> at 20,6816 size 600x64
+                line at y 6816: "   We initially declare a variable s and bind it to a String with the value"
+                line at y 6832: "   \"hello\". Then, we immediately create a new String with the value \"ahoy\" and"
+                line at y 6848: "   assign it to s. At this point, nothing is referring to the original value"
+                line at y 6864: "   on the heap at all. Figure 4-5 illustrates the stack and heap data now:"
+              block <p> at 20,6896 size 600x48
+                line at y 6896: "   One table representing the string value on the stack, pointing to the"
+                line at y 6912: "   second piece of string data (ahoy) on the heap, with the original string"
+                line at y 6928: "   data (hello) grayed out because it cannot be accessed anymore."
+              block <p> at 20,6960 size 600x32
+                line at y 6960: "   Figure 4-5: The representation in memory after the initial value has been"
+                line at y 6976: "   replaced in its entirety"
+              block <p> at 20,7008 size 600x48
+                line at y 7008: "   The original string thus immediately goes out of scope. Rust will run the"
+                line at y 7024: "   drop function on it and its memory will be freed right away. When we print"
+                line at y 7040: "   the value at the end, it will be \"ahoy, world!\"."
+              block <p> at 20,7072 size 600x0
+              block <h4#variables-and-data-interacting-with-clone> at 20,7072 size 600x16
+                line at y 7072: "   [15]Variables and Data Interacting with Clone"
+              block <p> at 20,7104 size 600x64
+                line at y 7104: "   If we do want to deeply copy the heap data of the String, not just the"
+                line at y 7120: "   stack data, we can use a common method called clone. We’ll discuss method"
+                line at y 7136: "   syntax in Chapter 5, but because methods are a common feature in many"
+                line at y 7152: "   programming languages, you’ve probably seen them before."
+              block <p> at 20,7184 size 600x16
+                line at y 7184: "   Here’s an example of the clone method in action:"
+              block <pre> at 20,7216 size 600x128
+                block <code> at 20,7216 size 600x128
+                  line at y 7232: "     fn main() {"
+                  line at y 7248: "         let s1 = String::from(\"hello\");"
+                  line at y 7264: "         let s2 = s1.clone();"
+                  line at y 7280: ""
+                  line at y 7296: "         println!(\"s1 = {s1}, s2 = {s2}\");"
+                  line at y 7312: "     }"
+              block <p> at 20,7360 size 600x32
+                line at y 7360: "   This works just fine and explicitly produces the behavior shown in Figure"
+                line at y 7376: "   4-3, where the heap data does get copied."
+              block <p> at 20,7408 size 600x48
+                line at y 7408: "   When you see a call to clone, you know that some arbitrary code is being"
+                line at y 7424: "   executed and that code may be expensive. It’s a visual indicator that"
+                line at y 7440: "   something different is going on."
+              block <h4#stack-only-data-copy> at 20,7472 size 600x16
+                line at y 7472: "   [16]Stack-Only Data: Copy"
+              block <p> at 20,7504 size 600x32
+                line at y 7504: "   There’s another wrinkle we haven’t talked about yet. This code using"
+                line at y 7520: "   integers—part of which was shown in Listing 4-2—works and is valid:"
+              block <pre> at 20,7552 size 600x128
+                block <code> at 20,7552 size 600x128
+                  line at y 7568: "     fn main() {"
+                  line at y 7584: "         let x = 5;"
+                  line at y 7600: "         let y = x;"
+                  line at y 7616: ""
+                  line at y 7632: "         println!(\"x = {x}, y = {y}\");"
+                  line at y 7648: "     }"
+              block <p> at 20,7696 size 600x32
+                line at y 7696: "   But this code seems to contradict what we just learned: We don’t have a"
+                line at y 7712: "   call to clone, but x is still valid and wasn’t moved into y."
+              block <p> at 20,7744 size 600x112
+                line at y 7744: "   The reason is that types such as integers that have a known size at compile"
+                line at y 7760: "   time are stored entirely on the stack, so copies of the actual values are"
+                line at y 7776: "   quick to make. That means there’s no reason we would want to prevent x from"
+                line at y 7792: "   being valid after we create the variable y. In other words, there’s no"
+                line at y 7808: "   difference between deep and shallow copying here, so calling clone wouldn’t"
+                line at y 7824: "   do anything different from the usual shallow copying, and we can leave it"
+                line at y 7840: "   out."
+              block <p> at 20,7872 size 600x80
+                line at y 7872: "   Rust has a special annotation called the Copy trait that we can place on"
+                line at y 7888: "   types that are stored on the stack, as integers are (we’ll talk more about"
+                line at y 7904: "   traits in [17]Chapter 10). If a type implements the Copy trait, variables"
+                line at y 7920: "   that use it do not move, but rather are trivially copied, making them still"
+                line at y 7936: "   valid after assignment to another variable."
+              block <p> at 20,7968 size 600x96
+                line at y 7968: "   Rust won’t let us annotate a type with Copy if the type, or any of its"
+                line at y 7984: "   parts, has implemented the Drop trait. If the type needs something special"
+                line at y 8000: "   to happen when the value goes out of scope and we add the Copy annotation"
+                line at y 8016: "   to that type, we’ll get a compile-time error. To learn about how to add the"
+                line at y 8032: "   Copy annotation to your type to implement the trait, see [18]“Derivable"
+                line at y 8048: "   Traits” in Appendix C."
+              block <p> at 20,8080 size 600x80
+                line at y 8080: "   So, what types implement the Copy trait? You can check the documentation"
+                line at y 8096: "   for the given type to be sure, but as a general rule, any group of simple"
+                line at y 8112: "   scalar values can implement Copy, and nothing that requires allocation or"
+                line at y 8128: "   is some form of resource can implement Copy. Here are some of the types"
+                line at y 8144: "   that implement Copy:"
+              block <ul> at 20,8176 size 600x96
+                block <li> marker "* " at 60,8176 size 560x16
+                  line at y 8176: "      * All the integer types, such as u32."
                 block <li> marker "* " at 60,8192 size 560x16
-                  line at y 8192: "      * All the integer types, such as u32."
+                  line at y 8192: "      * The Boolean type, bool, with values true and false."
                 block <li> marker "* " at 60,8208 size 560x16
-                  line at y 8208: "      * The Boolean type, bool, with values true and false."
+                  line at y 8208: "      * All the floating-point types, such as f64."
                 block <li> marker "* " at 60,8224 size 560x16
-                  line at y 8224: "      * All the floating-point types, such as f64."
-                block <li> marker "* " at 60,8240 size 560x16
-                  line at y 8240: "      * The character type, char."
-                block <li> marker "* " at 60,8256 size 560x32
-                  line at y 8256: "      * Tuples, if they only contain types that also implement Copy. For"
-                  line at y 8272: "        example, (i32, i32) implements Copy, but (i32, String) does not."
-              block <h3#ownership-and-functions> at 20,8304 size 600x16
-                line at y 8304: "   [19]Ownership and Functions"
-              block <p> at 20,8336 size 600x64
-                line at y 8336: "   The mechanics of passing a value to a function are similar to those when"
-                line at y 8352: "   assigning a value to a variable. Passing a variable to a function will move"
-                line at y 8368: "   or copy, just as assignment does. Listing 4-3 has an example with some"
-                line at y 8384: "   annotations showing where variables go into and out of scope."
-              block <figure#listing-4-3> at 20,8416 size 600x464
-                anonymous block at 20,8416 size 600x16
-                  line at y 8416: "   Filename: src/main.rs"
-                block <pre> at 20,8448 size 600x400
-                  block <code> at 20,8448 size 600x400
-                    line at y 8464: "     fn main() {"
-                    line at y 8480: "         let s = String::from(\"hello\");  // s comes into scope"
-                    line at y 8496: ""
-                    line at y 8512: "         takes_ownership(s);             // s's value moves into the function..."
-                    line at y 8528: "                                         // ... and so is no longer valid here"
-                    line at y 8544: ""
-                    line at y 8560: "         let x = 5;                      // x comes into scope"
-                    line at y 8576: ""
-                    line at y 8592: "         makes_copy(x);                  // Because i32 implements the Copy trait,"
-                    line at y 8608: "                                         // x does NOT move into the function,"
-                    line at y 8624: "                                         // so it's okay to use x afterward."
-                    line at y 8640: ""
-                    line at y 8656: "     } // Here, x goes out of scope, then s. However, because s's value was moved,"
-                    line at y 8672: "       // nothing special happens."
-                    line at y 8688: ""
-                    line at y 8704: "     fn takes_ownership(some_string: String) { // some_string comes into scope"
-                    line at y 8720: "         println!(\"{some_string}\");"
-                    line at y 8736: "     } // Here, some_string goes out of scope and `drop` is called. The backing"
-                    line at y 8752: "       // memory is freed."
-                    line at y 8768: ""
-                    line at y 8784: "     fn makes_copy(some_integer: i32) { // some_integer comes into scope"
-                    line at y 8800: "         println!(\"{some_integer}\");"
-                    line at y 8816: "     } // Here, some_integer goes out of scope. Nothing special happens."
-                block <figcaption> at 20,8864 size 600x16
-                  line at y 8864: "   [20]Listing 4-3: Functions with ownership and scope annotated"
-              block <p> at 20,8896 size 600x64
-                line at y 8896: "   If we tried to use s after the call to takes_ownership, Rust would throw a"
-                line at y 8912: "   compile-time error. These static checks protect us from mistakes. Try"
-                line at y 8928: "   adding code to main that uses s and x to see where you can use them and"
-                line at y 8944: "   where the ownership rules prevent you from doing so."
-              block <h3#return-values-and-scope> at 20,8976 size 600x16
-                line at y 8976: "   [21]Return Values and Scope"
-              block <p> at 20,9008 size 600x48
-                line at y 9008: "   Returning values can also transfer ownership. Listing 4-4 shows an example"
-                line at y 9024: "   of a function that returns some value, with similar annotations as those in"
-                line at y 9040: "   Listing 4-3."
-              block <figure#listing-4-4> at 20,9072 size 600x576
-                anonymous block at 20,9072 size 600x16
-                  line at y 9072: "   Filename: src/main.rs"
-                block <pre> at 20,9104 size 600x512
-                  block <code> at 20,9104 size 600x512
-                    line at y 9120: "     fn main() {"
-                    line at y 9136: "         let s1 = gives_ownership();        // gives_ownership moves its return"
-                    line at y 9152: "                                            // value into s1"
-                    line at y 9168: ""
-                    line at y 9184: "         let s2 = String::from(\"hello\");    // s2 comes into scope"
-                    line at y 9200: ""
-                    line at y 9216: "         let s3 = takes_and_gives_back(s2); // s2 is moved into"
-                    line at y 9232: "                                            // takes_and_gives_back, which also"
-                    line at y 9248: "                                            // moves its return value into s3"
-                    line at y 9264: "     } // Here, s3 goes out of scope and is dropped. s2 was moved, so nothing"
-                    line at y 9280: "       // happens. s1 goes out of scope and is dropped."
-                    line at y 9296: ""
-                    line at y 9312: "     fn gives_ownership() -> String {       // gives_ownership will move its"
-                    line at y 9328: "                                            // return value into the function"
-                    line at y 9344: "                                            // that calls it"
-                    line at y 9360: ""
-                    line at y 9376: "         let some_string = String::from(\"yours\"); // some_string comes into scope"
-                    line at y 9392: ""
-                    line at y 9408: "         some_string                        // some_string is returned and"
-                    line at y 9424: "                                            // moves out to the calling"
-                    line at y 9440: "                                            // function"
-                    line at y 9456: "     }"
-                    line at y 9472: ""
-                    line at y 9488: "     // This function takes a String and returns a String."
-                    line at y 9504: "     fn takes_and_gives_back(a_string: String) -> String {"
-                    line at y 9520: "         // a_string comes into"
-                    line at y 9536: "         // scope"
-                    line at y 9552: ""
-                    line at y 9568: "         a_string  // a_string is returned and moves out to the calling function"
-                    line at y 9584: "     }"
-                block <figcaption> at 20,9632 size 600x16
-                  line at y 9632: "   [22]Listing 4-4: Transferring ownership of return values"
-              block <p> at 20,9664 size 600x64
-                line at y 9664: "   The ownership of a variable follows the same pattern every time: Assigning"
-                line at y 9680: "   a value to another variable moves it. When a variable that includes data on"
-                line at y 9696: "   the heap goes out of scope, the value will be cleaned up by drop unless"
-                line at y 9712: "   ownership of the data has been moved to another variable."
-              block <p> at 20,9744 size 600x96
-                line at y 9744: "   While this works, taking ownership and then returning ownership with every"
-                line at y 9760: "   function is a bit tedious. What if we want to let a function use a value"
-                line at y 9776: "   but not take ownership? It’s quite annoying that anything we pass in also"
-                line at y 9792: "   needs to be passed back if we want to use it again, in addition to any data"
-                line at y 9808: "   resulting from the body of the function that we might want to return as"
-                line at y 9824: "   well."
-              block <p> at 20,9856 size 600x32
-                line at y 9856: "   Rust does let us return multiple values using a tuple, as shown in Listing"
-                line at y 9872: "   4-5."
-              block <figure#listing-4-5> at 20,9904 size 600x304
-                anonymous block at 20,9904 size 600x16
-                  line at y 9904: "   Filename: src/main.rs"
-                block <pre> at 20,9936 size 600x240
-                  block <code> at 20,9936 size 600x240
-                    line at y 9952: "     fn main() {"
-                    line at y 9968: "         let s1 = String::from(\"hello\");"
-                    line at y 9984: ""
-                    line at y 10000: "         let (s2, len) = calculate_length(s1);"
-                    line at y 10016: ""
-                    line at y 10032: "         println!(\"The length of '{s2}' is {len}.\");"
-                    line at y 10048: "     }"
-                    line at y 10064: ""
-                    line at y 10080: "     fn calculate_length(s: String) -> (String, usize) {"
-                    line at y 10096: "         let length = s.len(); // len() returns the length of a String"
-                    line at y 10112: ""
-                    line at y 10128: "         (s, length)"
-                    line at y 10144: "     }"
-                block <figcaption> at 20,10192 size 600x16
-                  line at y 10192: "   [23]Listing 4-5: Returning ownership of parameters"
-              block <p> at 20,10224 size 600x48
-                line at y 10224: "   But this is too much ceremony and a lot of work for a concept that should"
-                line at y 10240: "   be common. Luckily for us, Rust has a feature for using a value without"
-                line at y 10256: "   transferring ownership: references."
-            block <nav> at 20,10288 size 600x0
-              anonymous block at 20,10288 size 600x0
-                float <a> at 20,10288 size 90x0
-                float <a> at 530,10288 size 90x0
-              block <div> at 20,10288 size 600x0
+                  line at y 8224: "      * The character type, char."
+                block <li> marker "* " at 60,8240 size 560x32
+                  line at y 8240: "      * Tuples, if they only contain types that also implement Copy. For"
+                  line at y 8256: "        example, (i32, i32) implements Copy, but (i32, String) does not."
+              block <h3#ownership-and-functions> at 20,8288 size 600x16
+                line at y 8288: "   [19]Ownership and Functions"
+              block <p> at 20,8320 size 600x64
+                line at y 8320: "   The mechanics of passing a value to a function are similar to those when"
+                line at y 8336: "   assigning a value to a variable. Passing a variable to a function will move"
+                line at y 8352: "   or copy, just as assignment does. Listing 4-3 has an example with some"
+                line at y 8368: "   annotations showing where variables go into and out of scope."
+              block <figure#listing-4-3> at 20,8400 size 600x464
+                anonymous block at 20,8400 size 600x16
+                  line at y 8400: "   Filename: src/main.rs"
+                block <pre> at 20,8432 size 600x400
+                  block <code> at 20,8432 size 600x400
+                    line at y 8448: "     fn main() {"
+                    line at y 8464: "         let s = String::from(\"hello\");  // s comes into scope"
+                    line at y 8480: ""
+                    line at y 8496: "         takes_ownership(s);             // s's value moves into the function..."
+                    line at y 8512: "                                         // ... and so is no longer valid here"
+                    line at y 8528: ""
+                    line at y 8544: "         let x = 5;                      // x comes into scope"
+                    line at y 8560: ""
+                    line at y 8576: "         makes_copy(x);                  // Because i32 implements the Copy trait,"
+                    line at y 8592: "                                         // x does NOT move into the function,"
+                    line at y 8608: "                                         // so it's okay to use x afterward."
+                    line at y 8624: ""
+                    line at y 8640: "     } // Here, x goes out of scope, then s. However, because s's value was moved,"
+                    line at y 8656: "       // nothing special happens."
+                    line at y 8672: ""
+                    line at y 8688: "     fn takes_ownership(some_string: String) { // some_string comes into scope"
+                    line at y 8704: "         println!(\"{some_string}\");"
+                    line at y 8720: "     } // Here, some_string goes out of scope and `drop` is called. The backing"
+                    line at y 8736: "       // memory is freed."
+                    line at y 8752: ""
+                    line at y 8768: "     fn makes_copy(some_integer: i32) { // some_integer comes into scope"
+                    line at y 8784: "         println!(\"{some_integer}\");"
+                    line at y 8800: "     } // Here, some_integer goes out of scope. Nothing special happens."
+                block <figcaption> at 20,8848 size 600x16
+                  line at y 8848: "   [20]Listing 4-3: Functions with ownership and scope annotated"
+              block <p> at 20,8880 size 600x64
+                line at y 8880: "   If we tried to use s after the call to takes_ownership, Rust would throw a"
+                line at y 8896: "   compile-time error. These static checks protect us from mistakes. Try"
+                line at y 8912: "   adding code to main that uses s and x to see where you can use them and"
+                line at y 8928: "   where the ownership rules prevent you from doing so."
+              block <h3#return-values-and-scope> at 20,8960 size 600x16
+                line at y 8960: "   [21]Return Values and Scope"
+              block <p> at 20,8992 size 600x48
+                line at y 8992: "   Returning values can also transfer ownership. Listing 4-4 shows an example"
+                line at y 9008: "   of a function that returns some value, with similar annotations as those in"
+                line at y 9024: "   Listing 4-3."
+              block <figure#listing-4-4> at 20,9056 size 600x576
+                anonymous block at 20,9056 size 600x16
+                  line at y 9056: "   Filename: src/main.rs"
+                block <pre> at 20,9088 size 600x512
+                  block <code> at 20,9088 size 600x512
+                    line at y 9104: "     fn main() {"
+                    line at y 9120: "         let s1 = gives_ownership();        // gives_ownership moves its return"
+                    line at y 9136: "                                            // value into s1"
+                    line at y 9152: ""
+                    line at y 9168: "         let s2 = String::from(\"hello\");    // s2 comes into scope"
+                    line at y 9184: ""
+                    line at y 9200: "         let s3 = takes_and_gives_back(s2); // s2 is moved into"
+                    line at y 9216: "                                            // takes_and_gives_back, which also"
+                    line at y 9232: "                                            // moves its return value into s3"
+                    line at y 9248: "     } // Here, s3 goes out of scope and is dropped. s2 was moved, so nothing"
+                    line at y 9264: "       // happens. s1 goes out of scope and is dropped."
+                    line at y 9280: ""
+                    line at y 9296: "     fn gives_ownership() -> String {       // gives_ownership will move its"
+                    line at y 9312: "                                            // return value into the function"
+                    line at y 9328: "                                            // that calls it"
+                    line at y 9344: ""
+                    line at y 9360: "         let some_string = String::from(\"yours\"); // some_string comes into scope"
+                    line at y 9376: ""
+                    line at y 9392: "         some_string                        // some_string is returned and"
+                    line at y 9408: "                                            // moves out to the calling"
+                    line at y 9424: "                                            // function"
+                    line at y 9440: "     }"
+                    line at y 9456: ""
+                    line at y 9472: "     // This function takes a String and returns a String."
+                    line at y 9488: "     fn takes_and_gives_back(a_string: String) -> String {"
+                    line at y 9504: "         // a_string comes into"
+                    line at y 9520: "         // scope"
+                    line at y 9536: ""
+                    line at y 9552: "         a_string  // a_string is returned and moves out to the calling function"
+                    line at y 9568: "     }"
+                block <figcaption> at 20,9616 size 600x16
+                  line at y 9616: "   [22]Listing 4-4: Transferring ownership of return values"
+              block <p> at 20,9648 size 600x64
+                line at y 9648: "   The ownership of a variable follows the same pattern every time: Assigning"
+                line at y 9664: "   a value to another variable moves it. When a variable that includes data on"
+                line at y 9680: "   the heap goes out of scope, the value will be cleaned up by drop unless"
+                line at y 9696: "   ownership of the data has been moved to another variable."
+              block <p> at 20,9728 size 600x96
+                line at y 9728: "   While this works, taking ownership and then returning ownership with every"
+                line at y 9744: "   function is a bit tedious. What if we want to let a function use a value"
+                line at y 9760: "   but not take ownership? It’s quite annoying that anything we pass in also"
+                line at y 9776: "   needs to be passed back if we want to use it again, in addition to any data"
+                line at y 9792: "   resulting from the body of the function that we might want to return as"
+                line at y 9808: "   well."
+              block <p> at 20,9840 size 600x32
+                line at y 9840: "   Rust does let us return multiple values using a tuple, as shown in Listing"
+                line at y 9856: "   4-5."
+              block <figure#listing-4-5> at 20,9888 size 600x304
+                anonymous block at 20,9888 size 600x16
+                  line at y 9888: "   Filename: src/main.rs"
+                block <pre> at 20,9920 size 600x240
+                  block <code> at 20,9920 size 600x240
+                    line at y 9936: "     fn main() {"
+                    line at y 9952: "         let s1 = String::from(\"hello\");"
+                    line at y 9968: ""
+                    line at y 9984: "         let (s2, len) = calculate_length(s1);"
+                    line at y 10000: ""
+                    line at y 10016: "         println!(\"The length of '{s2}' is {len}.\");"
+                    line at y 10032: "     }"
+                    line at y 10048: ""
+                    line at y 10064: "     fn calculate_length(s: String) -> (String, usize) {"
+                    line at y 10080: "         let length = s.len(); // len() returns the length of a String"
+                    line at y 10096: ""
+                    line at y 10112: "         (s, length)"
+                    line at y 10128: "     }"
+                block <figcaption> at 20,10176 size 600x16
+                  line at y 10176: "   [23]Listing 4-5: Returning ownership of parameters"
+              block <p> at 20,10208 size 600x48
+                line at y 10208: "   But this is too much ceremony and a lot of work for a concept that should"
+                line at y 10224: "   be common. Luckily for us, Rust has a feature for using a value without"
+                line at y 10240: "   transferring ownership: references."
+            block <nav> at 20,10272 size 600x0
+              anonymous block at 20,10272 size 600x0
+                float <a> at 20,10272 size 90x0
+                float <a> at 530,10272 size 90x0
+              block <div> at 20,10272 size 600x0
       block <nav#mdbook-sidebar> at 0,0 size 0x0
-        block <mdbook-sidebar-scrollbox> at 0,0 size 20x20
+        block <mdbook-sidebar-scrollbox> at 0,0 size 20x16
