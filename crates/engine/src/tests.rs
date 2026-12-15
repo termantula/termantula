@@ -1,4 +1,5 @@
 use super::*;
+use crate::fetching::PARALLEL_FETCHES;
 
 /// The page painted `columns` wide, as rows of text.
 fn lines(page: &Page, columns: usize) -> Vec<String> {
