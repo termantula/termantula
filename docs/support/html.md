@@ -31,7 +31,10 @@ the number, and a number wider than its line runs past the end. In a flex or
 grid link or button (`display: flex`), whose children are items side by side or
 in a column, the number and a button's `[` go before the text of the first item
 that holds text, past any icon before it, and the `]` after the text of the
-last: rustdoc's toolbar, an icon above each label, reads `[19]Search [Summary]`.
+last, down through the blocks in it that hold text, with the spaces at those
+edges dropped: rustdoc's toolbar, an icon above each label, reads `[19]Search
+[Summary]`, and MDN's compatibility table, a button holding an icon above a
+version in each cell, `[12]`.
 
 A link with content of which nothing is shown gets no number, and can't be
 selected: browsers show nothing there. Examples are a heading's permalink

@@ -58,10 +58,11 @@ The saved pages have no scripts, so this was checked live, with
 `--dump --js off`, `--dump --js on` and `--dump-console` (December 2026):
 
 - **MDN, scripts on:** its components now load (modules), and the
-  compatibility table is shown, but each cell is a button too narrow for
-  its brackets, which wrap onto lines of their own. "Try it" is empty: its
-  editor (CodeMirror) needs `getSelection` and ranges. An ad box sits
-  beside the contents.
+  compatibility table is shown, but its browser names, which browsers
+  write upwards (`writing-mode`), run into each other, and a six-character
+  version (`[17.2]`) into the next cell. "Try it" is empty: its editor
+  (CodeMirror) needs `getSelection` and ranges. An ad box sits beside the
+  contents.
 - Script errors: Wikipedia none, or one when its fundraising banner is
   fetched from another site that refuses it (as in browsers); the Rust
   Book, docs.rs, Python docs and Discourse none.

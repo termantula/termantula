@@ -754,3 +754,42 @@ fn marks_go_beside_text_in_flex_links_and_buttons() {
         .collect();
     assert_eq!(shown, ["[1]Plain", "[2]»After", "[Go]"]);
 }
+
+#[test]
+fn a_buttons_brackets_pass_over_an_icon_above_its_text() {
+    // MDN's compatibility table: each cell a button holding a column of an
+    // icon (with text only for screen readers) above the version.
+    let page = render(
+        r#"<style>
+             button { display: grid; width: 48px }
+             .col { display: flex; flex-direction: column; align-items: center }
+             abbr { display: inline-block; width: 16px; height: 16px }
+             abbr span { display: none }
+           </style>
+           <button><div class=col><div><abbr><span>Full support</span></abbr></div><div>12</div></div></button>"#,
+        40,
+    );
+    let shown: Vec<&str> = page
+        .lines
+        .iter()
+        .map(|l| l.trim())
+        .filter(|l| !l.is_empty())
+        .collect();
+    assert_eq!(shown, ["[12]"]);
+}
+
+#[test]
+fn a_buttons_brackets_hug_text_with_spaces_around_it() {
+    let page = render(
+        "<style>button { display: grid; width: 48px }</style>\
+         <button><div><div> </div><div>\n  <span> 12 </span>\n</div></div></button>",
+        40,
+    );
+    let shown: Vec<&str> = page
+        .lines
+        .iter()
+        .map(|l| l.trim())
+        .filter(|l| !l.is_empty())
+        .collect();
+    assert_eq!(shown, ["[12]"]);
+}

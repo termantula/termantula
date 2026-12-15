@@ -963,31 +963,66 @@ impl Builder<'_> {
         // as that goes in one anonymous item with what is beside it.
         if self.holds_inline_content(first) {
             let first = self.innermost(first, true);
-            let mut held = std::mem::take(&mut self.boxes[first.0].children);
-            while held
-                .first()
-                .is_some_and(|&child| self.is_collapsible_space(child))
-            {
-                held.remove(0);
-            }
-            held.splice(0..0, before.iter().copied());
-            self.boxes[first.0].children = held;
+            self.trim_edge(first, true);
+            self.boxes[first.0]
+                .children
+                .splice(0..0, before.iter().copied());
         } else if let Some(at) = children.iter().position(|&child| child == first) {
             children.splice(at..at, before.iter().copied());
         }
         if self.holds_inline_content(last) {
             let last = self.innermost(last, false);
-            let mut held = std::mem::take(&mut self.boxes[last.0].children);
-            while held
-                .last()
-                .is_some_and(|&child| self.is_collapsible_space(child))
-            {
-                held.pop();
-            }
-            held.extend(after.iter().copied());
-            self.boxes[last.0].children = held;
+            self.trim_edge(last, false);
+            self.boxes[last.0].children.extend(after.iter().copied());
         } else if let Some(at) = children.iter().position(|&child| child == last) {
             children.splice(at + 1..at + 1, after.iter().copied());
+        }
+    }
+
+    /// Takes away the spaces at the start (`first`) or end of what box `id`
+    /// holds, where they collapse (`white-space: normal`), down through its
+    /// inline boxes, so that a mark put there is beside its text, as the
+    /// spaces would have gone at the start or end of a line.
+    fn trim_edge(&mut self, id: BoxId, first: bool) {
+        let mut parent = id;
+        loop {
+            let children = &self.boxes[parent.0].children;
+            let edge = if first {
+                children.first()
+            } else {
+                children.last()
+            };
+            let Some(&edge) = edge else {
+                return;
+            };
+            let edge_box = &mut self.boxes[edge.0];
+            let collapses = matches!(
+                edge_box.style.white_space,
+                WhiteSpace::Normal | WhiteSpace::Nowrap
+            );
+            match &mut edge_box.kind {
+                BoxKind::Text(text) if collapses => {
+                    let space = |ch: char| matches!(ch, ' ' | '\t' | '\n' | '\r' | '\u{c}');
+                    let trimmed = if first {
+                        text.trim_start_matches(space)
+                    } else {
+                        text.trim_end_matches(space)
+                    };
+                    if !trimmed.is_empty() {
+                        *text = trimmed.to_string();
+                        return;
+                    }
+                    // Only spaces: it goes, and the next is looked at.
+                    let children = &mut self.boxes[parent.0].children;
+                    if first {
+                        children.remove(0);
+                    } else {
+                        children.pop();
+                    }
+                }
+                BoxKind::Inline => parent = edge,
+                _ => return,
+            }
         }
     }
 
@@ -1015,9 +1050,10 @@ impl Builder<'_> {
         )
     }
 
-    /// The box whose line is `item`'s first (`first`) or last line: it, or
-    /// the block that starts or ends it, and so on, down to one holding
-    /// inline content.
+    /// The box whose line is `item`'s first (`first`) or last line of text:
+    /// it, or the first or last of its blocks that shows text, and so on,
+    /// down to one holding inline content. Blocks without text, such as an
+    /// icon above a label, are passed over.
     fn innermost(&self, item: BoxId, first: bool) -> BoxId {
         let mut target = item;
         loop {
@@ -1027,9 +1063,21 @@ impl Builder<'_> {
             } else {
                 children.last()
             };
-            match edge {
-                Some(&child) if self.boxes[child.0].kind.is_block_level() => target = child,
-                _ => return target,
+            if !edge.is_some_and(|&child| self.boxes[child.0].kind.is_block_level()) {
+                return target;
+            }
+            let shows_text = |child: &&BoxId| {
+                self.boxes[child.0].kind.is_block_level()
+                    && (self.text_among(&[**child]).0 || self.has_generated_text(**child))
+            };
+            let next = if first {
+                children.iter().find(shows_text)
+            } else {
+                children.iter().rev().find(shows_text)
+            };
+            match next {
+                Some(&child) => target = child,
+                None => return target,
             }
         }
     }
