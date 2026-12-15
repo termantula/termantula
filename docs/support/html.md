@@ -178,6 +178,11 @@ Text fields show `[value     ]` at their `size`/`cols` or CSS width (default
 20), underlined; an empty field shows its placeholder in italics; passwords show
 `*`. Checkboxes show `[x]`/`[ ]`, radios `(*)`/`( )`, selects `[chosen option
 ▾]`, buttons `[label]`, file inputs `[Choose file]`. Hidden inputs show nothing.
+A `<button>` in which nothing is shown (an icon drawn with CSS, or an SVG when
+images aren't shown) shows its name for screen readers in the viewer
+(`aria-labelledby`, even hidden or in a shadow tree, then `aria-label`, then
+`title`), as `[Toggle sidebar]`, or `[]` if it has none. A dump leaves it out,
+as there is nothing to show and its scripts don't run there.
 A textarea shows on one line. In the viewer, Tab and link hints select controls
 as well as links (disabled ones are skipped), and Enter uses them: a text field
 or textarea is edited in a prompt on the bottom row (a textarea's text as one

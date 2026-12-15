@@ -3,7 +3,6 @@
 //! and painting together still show pages as they should.
 
 use dom::Document;
-use layout::layout_page;
 use style::{StyleSource, Stylesheet, Viewport, compute_styles, style_sources};
 use termantula_paint::{DisplayList, Grid, paint};
 use url::Url;
@@ -20,6 +19,12 @@ struct Painted {
 /// https://example.com/dir/page, styled by the built-in stylesheet and its
 /// `<style>` elements.
 fn render(html: &str, width: usize) -> Painted {
+    render_with(html, width, &layout::Images::default())
+}
+
+/// As [`render`], with images as `images` says: shown, as in the viewer,
+/// or not, as in a dump.
+fn render_with(html: &str, width: usize, images: &layout::Images) -> Painted {
     let base = Url::parse("https://example.com/dir/page").expect("valid URL");
     let document = Document::parse(html);
     let sheets: Vec<Stylesheet> = style_sources(&document)
@@ -30,7 +35,12 @@ fn render(html: &str, width: usize) -> Painted {
         })
         .collect();
     let styles = compute_styles(&document, &sheets, &Viewport::default());
-    let layout = layout_page(&document, &styles, width as f32 * layout::CELL_WIDTH);
+    let layout = layout::layout_page_with_images(
+        &document,
+        &styles,
+        width as f32 * layout::CELL_WIDTH,
+        images,
+    );
     let list = paint(&layout, &document, &base);
     let grid = Grid::new(&list);
     let lines = grid.lines();
@@ -138,15 +148,45 @@ fn icon_links_are_numbered_where_their_icon_is_drawn() {
 }
 
 #[test]
-fn buttons_with_hidden_content_stay_buttons() {
-    // Only links lose a number: a button keeps its brackets, and the
-    // link after it its number.
-    assert_eq!(
-        text(
-            r#"<p><button><span style="display: none">Menu</span></button> <a href="/">Go</a></p>"#
-        ),
-        "[] [1]Go"
+fn buttons_that_show_nothing_are_left_out_of_dumps() {
+    // An icon-only button: a dump draws no icons, and its scripts don't
+    // run, so there is nothing to show or use.
+    let page = render(
+        r#"<p>Menu <button><span style="display: none">Open</span></button>
+           <button aria-label="Search"><svg width="16" height="16"></svg></button>
+           <button></button> <button>Go</button> <a href="/">Home</a></p>"#,
+        40,
     );
+    assert_eq!(page.lines, ["Menu [Go] [1]Home"]);
+    // The "Go" button and the link: nothing to select in the others.
+    assert_eq!(page.list.links.len(), 2);
+}
+
+#[test]
+fn buttons_that_show_nothing_show_their_name_in_the_viewer() {
+    let images = layout::Images {
+        shown: true,
+        ..Default::default()
+    };
+    let page = render_with(
+        r#"<p><button aria-label="Open menu"></button>
+           <button aria-labelledby="l"><span id="l" hidden>Toggle sidebar</span></button>
+           <button title="Search the site"><span style="display: block"></span></button>
+           <button></button></p>
+           <p><x-button><template shadowrootmode="open"><button aria-labelledby="label">
+             <span id="label" hidden><slot></slot></span></button></template>Sidebar</x-button></p>"#,
+        60,
+        &images,
+    );
+    assert_eq!(
+        page.lines,
+        [
+            "[Open menu] [Toggle sidebar] [Search the site] []",
+            "",
+            "[Sidebar]"
+        ]
+    );
+    assert_eq!(page.list.links.len(), 5);
 }
 
 #[test]

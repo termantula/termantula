@@ -3,809 +3,794 @@ source: tests/pages.rs
 expression: text_styles
 input_file: tests/pages/real/mdn-details.html
 ---
-1:1 "                                                                        "  on #ffffff
-1:73 "["  #000000 on #ffffff
-1:74 "    "  on #ffffff
-1:78 "[]"  #000000 on #ffffff
-1:80 "    "  on #ffffff
-2:1 "                                                                                "  on #f7f7f8
-3:1 "  "  on #f7f7f8
-3:3 "["  #000000 on #f7f7f8
-3:4 "  "  on #f7f7f8
-3:6 "[3]Elements"  #000000 on #f7f7f8
-3:17 "   "  on #51565d
-3:20 "[4]<details>"  #000000 on #f7f7f8
-3:32 "                  "  on #f7f7f8
-3:50 "["  #000000 on #f7f7f8
-3:51 "   "  on #000000
-3:54 " "  on #f7f7f8
-3:55 "]"  #000000 on #f7f7f8
-3:56 "    "  on #f7f7f8
-3:60 "["  #000000 on #f7f7f8
-3:61 "   "  on #000000
-3:64 " "  on #f7f7f8
-3:65 "English (US)]"  #000000 on #f7f7f8
-3:78 "   "  on #f7f7f8
-4:1 "  "  on #f7f7f8
-4:3 "]"  #000000 on #f7f7f8
-4:4 "                                                                             "  on #f7f7f8
-5:1 "                                                                                "  on #f7f7f8
-6:1 "<details>"  #000000 on #edeef0 underline
-6:10 " HTML details disclosure element"  #000000 underline
+1:1 "  "  on #f7f7f8
+1:3 "[3]Elements"  #000000 on #f7f7f8
+1:14 "   "  on #51565d
+1:17 "[4]<details>"  #000000 on #f7f7f8
+1:29 "                               "  on #f7f7f8
+1:60 "["  #000000 on #f7f7f8
+1:61 "   "  on #000000
+1:64 " "  on #f7f7f8
+1:65 "English (US)]"  #000000 on #f7f7f8
+1:78 "   "  on #f7f7f8
+3:1 "<details>"  #000000 on #edeef0 underline
+3:10 " HTML details disclosure element"  #000000 underline
+4:1 "                                                                                "  on #e5fcec
+5:1 "                 "  on #e5fcec
+5:18 "                  "  on #0f7a34
+5:36 "                                        "  on #e5fcec
+5:76 "   "  on #000000
+5:79 "  "  on #e5fcec
+6:1 "        "  on #e5fcec
+6:9 "Baseline"  #000000 on #e5fcec
+6:17 " "  on #e5fcec
+6:18 " "  on #0f7a34
+6:19 "Widely available"  #ffffff on #0f7a34
+6:35 " "  on #0f7a34
+6:36 " "  on #e5fcec
+6:37 "*"  #000000 on #e5fcec
+6:38 "    "  on #0000000f
+6:42 "   "  on #006e32
+6:45 "   "  on #0000000f
+6:48 "   "  on #006e32
+6:51 "     "  on #0000000f
+6:56 "   "  on #006e32
+6:59 "      "  on #0000000f
+6:65 "   "  on #006e32
+6:68 "  "  on #0000000f
+6:70 "           "  on #e5fcec
+7:1 "                 "  on #e5fcec
+7:18 "                  "  on #0f7a34
+7:36 "  "  on #e5fcec
+7:38 "                                "  on #0000000f
+7:70 "           "  on #e5fcec
 8:1 "                                                                                "  on #e5fcec
-9:1 "                 "  on #e5fcec
-9:18 "                  "  on #0f7a34
-9:36 "  "  on #e5fcec
-9:38 "                                "  on #0000000f
-9:70 "      "  on #e5fcec
-9:76 "   "  on #000000
-9:79 "  "  on #e5fcec
-10:1 "        "  on #e5fcec
-10:9 "Baseline"  #000000 on #e5fcec
-10:17 " "  on #e5fcec
-10:18 " "  on #0f7a34
-10:19 "Widely available"  #ffffff on #0f7a34
-10:35 " "  on #0f7a34
-10:36 " "  on #e5fcec
-10:37 "*"  #000000 on #e5fcec
-10:38 "    "  on #0000000f
-10:42 "   "  on #006e32
-10:45 "   "  on #0000000f
-10:48 "   "  on #006e32
-10:51 "     "  on #0000000f
-10:56 "   "  on #006e32
-10:59 "      "  on #0000000f
-10:65 "   "  on #006e32
-10:68 "  "  on #0000000f
-10:70 "           "  on #e5fcec
-11:1 "                                                                                "  on #e5fcec
-12:1 "                                                                                "  on #e5fcec
-13:1 "The "  #000000
-13:5 "<details>"  #000000 on #edeef0 bold
-13:14 " "  #000000
-13:15 "[5]HTML"  #044c9f underline
-13:22 " element creates a disclosure widget in which information"  #000000
-14:1 "is visible only when the widget is toggled into an open state. A summary or"  #000000
-15:1 "label must be provided using the "  #000000
-15:34 "[6]"  #044c9f underline
-15:37 "<summary>"  #044c9f on #edeef0 underline
-15:46 " element."  #000000
-17:1 "A disclosure widget is typically presented onscreen using a small triangle that"  #000000
-18:1 "rotates (or twists) to indicate open/closed state, with a label next to the"  #000000
-19:1 "triangle. The contents of the "  #000000
-19:31 "<summary>"  #000000 on #edeef0
-19:40 " element are used as the label for the"  #000000
-20:1 "disclosure widget. The contents of the "  #000000
-20:40 "<details>"  #000000 on #edeef0
-20:49 " provide the "  #000000
-20:62 "[7]accessible"  #044c9f underline
-21:1 "description"  #044c9f underline
-21:12 " for the "  #000000
-21:21 "<summary>"  #000000 on #edeef0
-21:30 "."  #000000
-24:1 "In this article"  #000000 underline
-26:1 "[8]Try it"  #000000
-27:1 "[9]Attributes"  #000000
-28:1 "[10]Usage notes"  #000000
-29:1 "[11]Examples"  #000000
-30:1 "[12]Technical summary"  #000000
-31:1 "[13]Specifications"  #000000
-32:1 "[14]Browser compatibility"  #000000
-33:1 "[15]See also"  #000000
-35:1 "[16]Try it"  #000000 underline
-37:1 "[17]Attributes"  #000000 underline
-39:1 "This element includes the "  #000000
-39:27 "[18]global attributes"  #044c9f underline
-39:48 "."  #000000
-41:1 "[19]"  #000000
-41:5 "open"  #000000 on #edeef0
-42:3 "This Boolean attribute indicates whether the details — that is, the contents"  #000000
-43:3 "of the "  #000000
-43:10 "<details>"  #000000 on #edeef0
-43:19 " element — are currently visible. The details are shown when"  #000000
-44:3 "this attribute exists, or hidden when this attribute is absent. By default"  #000000
-45:3 "this attribute is absent which means the details are not visible."  #000000
-47:3 "Note:"  #000000 on #ecf4fe bold
-47:8 " You have to remove this attribute entirely to make the details hidden."  #000000 on #ecf4fe
-47:79 "  "  on #ecf4fe
-48:3 "open=\"false\""  #000000 on #edeef0
-48:15 " makes the details visible because this attribute is Boolean."  #000000 on #ecf4fe
-48:76 "     "  on #ecf4fe
-49:3 "                                                                              "  on #ecf4fe
-50:1 "[20]"  #000000
-50:5 "name"  #000000 on #edeef0
-52:3 "This attribute enables multiple "  #000000
-52:35 "<details>"  #000000 on #edeef0
-52:44 " elements to be connected, with only"  #000000
-53:3 "one open at a time. This allows developers to easily create UI features such"  #000000
-54:3 "as accordions without scripting."  #000000
-56:3 "The "  #000000
-56:7 "name"  #000000 on #edeef0
-56:11 " attribute specifies a group name — give multiple "  #000000
-56:61 "<details>"  #000000 on #edeef0
-56:70 " elements"  #000000
-57:3 "the same "  #000000
-57:12 "name"  #000000 on #edeef0
-57:16 " value to group them. Only one of the grouped "  #000000
-57:62 "<details>"  #000000 on #edeef0
-57:71 " elements"  #000000
-58:3 "can be open at a time — opening one will cause another to close. If multiple"  #000000
-59:3 "grouped "  #000000
-59:11 "<details>"  #000000 on #edeef0
-59:20 " elements are given the "  #000000
-59:44 "open"  #000000 on #edeef0
-59:48 " attribute, only the first one in"  #000000
-60:3 "the source order will be rendered open."  #000000
-61:3 "                                                                              "  on #ecf4fe
-62:3 "Note:"  #000000 on #ecf4fe bold
-62:8 " "  #000000 on #ecf4fe
-62:9 "<details>"  #000000 on #edeef0
-62:18 " elements don't have to be adjacent to one another in the"  #000000 on #ecf4fe
-62:75 "      "  on #ecf4fe
-63:3 "source to be part of the same group."  #000000 on #ecf4fe
-63:39 "                                          "  on #ecf4fe
-65:1 "[21]Usage notes"  #000000 underline
-67:1 "A "  #000000
-67:3 "<details>"  #000000 on #edeef0
-67:12 " widget can be in one of two states. The default "  #000000
-67:61 "closed"  #000000 italic
-67:67 " state"  #000000
-68:1 "displays only the triangle and the label inside "  #000000
-68:49 "<summary>"  #000000 on #edeef0
-68:58 " (or a "  #000000
-68:65 "[22]user"  #044c9f underline
-69:1 "agent"  #044c9f underline
-69:6 "-defined default string if no "  #000000
-69:36 "<summary>"  #000000 on #edeef0
-69:45 ")."  #000000
-71:1 "When the user clicks on the widget or focuses it then presses the space bar, it"  #000000
-72:1 "\"twists\" open, revealing its contents. The common use of a triangle which"  #000000
-73:1 "rotates or twists around to represent opening or closing the widget is why these"  #000000
-74:1 "are sometimes called \"twisty\"."  #000000
-76:1 "You can programmatically open and close the widget by setting/removing its"  #000000
-77:1 "[23]"  #044c9f
-77:5 "open"  #044c9f on #edeef0
-77:9 " attribute."  #000000
-79:1 "[24]Styling the "  #000000
-79:17 "<details>"  #000000 on #edeef0
-79:26 " element"  #000000
+9:1 "The "  #000000
+9:5 "<details>"  #000000 on #edeef0 bold
+9:14 " "  #000000
+9:15 "[5]HTML"  #044c9f underline
+9:22 " element creates a disclosure widget in which information"  #000000
+10:1 "is visible only when the widget is toggled into an open state. A summary or"  #000000
+11:1 "label must be provided using the "  #000000
+11:34 "[6]"  #044c9f underline
+11:37 "<summary>"  #044c9f on #edeef0 underline
+11:46 " element."  #000000
+13:1 "A disclosure widget is typically presented onscreen using a small triangle that"  #000000
+14:1 "rotates (or twists) to indicate open/closed state, with a label next to the"  #000000
+15:1 "triangle. The contents of the "  #000000
+15:31 "<summary>"  #000000 on #edeef0
+15:40 " element are used as the label for the"  #000000
+16:1 "disclosure widget. The contents of the "  #000000
+16:40 "<details>"  #000000 on #edeef0
+16:49 " provide the "  #000000
+16:62 "[7]accessible"  #044c9f underline
+17:1 "description"  #044c9f underline
+17:12 " for the "  #000000
+17:21 "<summary>"  #000000 on #edeef0
+17:30 "."  #000000
+20:1 "In this article"  #000000 underline
+22:1 "[8]Try it"  #000000
+23:1 "[9]Attributes"  #000000
+24:1 "[10]Usage notes"  #000000
+25:1 "[11]Examples"  #000000
+26:1 "[12]Technical summary"  #000000
+27:1 "[13]Specifications"  #000000
+28:1 "[14]Browser compatibility"  #000000
+29:1 "[15]See also"  #000000
+31:1 "[16]Try it"  #000000 underline
+33:1 "[17]Attributes"  #000000 underline
+35:1 "This element includes the "  #000000
+35:27 "[18]global attributes"  #044c9f underline
+35:48 "."  #000000
+37:1 "[19]"  #000000
+37:5 "open"  #000000 on #edeef0
+38:3 "This Boolean attribute indicates whether the details — that is, the contents"  #000000
+39:3 "of the "  #000000
+39:10 "<details>"  #000000 on #edeef0
+39:19 " element — are currently visible. The details are shown when"  #000000
+40:3 "this attribute exists, or hidden when this attribute is absent. By default"  #000000
+41:3 "this attribute is absent which means the details are not visible."  #000000
+43:3 "Note:"  #000000 on #ecf4fe bold
+43:8 " You have to remove this attribute entirely to make the details hidden."  #000000 on #ecf4fe
+43:79 "  "  on #ecf4fe
+44:3 "open=\"false\""  #000000 on #edeef0
+44:15 " makes the details visible because this attribute is Boolean."  #000000 on #ecf4fe
+44:76 "     "  on #ecf4fe
+45:3 "                                                                              "  on #ecf4fe
+46:1 "[20]"  #000000
+46:5 "name"  #000000 on #edeef0
+48:3 "This attribute enables multiple "  #000000
+48:35 "<details>"  #000000 on #edeef0
+48:44 " elements to be connected, with only"  #000000
+49:3 "one open at a time. This allows developers to easily create UI features such"  #000000
+50:3 "as accordions without scripting."  #000000
+52:3 "The "  #000000
+52:7 "name"  #000000 on #edeef0
+52:11 " attribute specifies a group name — give multiple "  #000000
+52:61 "<details>"  #000000 on #edeef0
+52:70 " elements"  #000000
+53:3 "the same "  #000000
+53:12 "name"  #000000 on #edeef0
+53:16 " value to group them. Only one of the grouped "  #000000
+53:62 "<details>"  #000000 on #edeef0
+53:71 " elements"  #000000
+54:3 "can be open at a time — opening one will cause another to close. If multiple"  #000000
+55:3 "grouped "  #000000
+55:11 "<details>"  #000000 on #edeef0
+55:20 " elements are given the "  #000000
+55:44 "open"  #000000 on #edeef0
+55:48 " attribute, only the first one in"  #000000
+56:3 "the source order will be rendered open."  #000000
+57:3 "                                                                              "  on #ecf4fe
+58:3 "Note:"  #000000 on #ecf4fe bold
+58:8 " "  #000000 on #ecf4fe
+58:9 "<details>"  #000000 on #edeef0
+58:18 " elements don't have to be adjacent to one another in the"  #000000 on #ecf4fe
+58:75 "      "  on #ecf4fe
+59:3 "source to be part of the same group."  #000000 on #ecf4fe
+59:39 "                                          "  on #ecf4fe
+61:1 "[21]Usage notes"  #000000 underline
+63:1 "A "  #000000
+63:3 "<details>"  #000000 on #edeef0
+63:12 " widget can be in one of two states. The default "  #000000
+63:61 "closed"  #000000 italic
+63:67 " state"  #000000
+64:1 "displays only the triangle and the label inside "  #000000
+64:49 "<summary>"  #000000 on #edeef0
+64:58 " (or a "  #000000
+64:65 "[22]user"  #044c9f underline
+65:1 "agent"  #044c9f underline
+65:6 "-defined default string if no "  #000000
+65:36 "<summary>"  #000000 on #edeef0
+65:45 ")."  #000000
+67:1 "When the user clicks on the widget or focuses it then presses the space bar, it"  #000000
+68:1 "\"twists\" open, revealing its contents. The common use of a triangle which"  #000000
+69:1 "rotates or twists around to represent opening or closing the widget is why these"  #000000
+70:1 "are sometimes called \"twisty\"."  #000000
+72:1 "You can programmatically open and close the widget by setting/removing its"  #000000
+73:1 "[23]"  #044c9f
+73:5 "open"  #044c9f on #edeef0
+73:9 " attribute."  #000000
+75:1 "[24]Styling the "  #000000
+75:17 "<details>"  #000000 on #edeef0
+75:26 " element"  #000000
+77:1 "The "  #000000
+77:5 "<details>"  #000000 on #edeef0
+77:14 " element can be thought of as a container of two elements: the"  #000000
+78:1 "<summary>"  #000000 on #edeef0
+78:10 " element, which is visible both when expanded and collapsed; and the"  #000000
+79:1 "[25]"  #044c9f underline
+79:5 "::details-content"  #044c9f on #edeef0 underline
+79:22 " pseudo-element, whose contents are hidden when collapsed."  #000000
 81:1 "The "  #000000
-81:5 "<details>"  #000000 on #edeef0
-81:14 " element can be thought of as a container of two elements: the"  #000000
-82:1 "<summary>"  #000000 on #edeef0
-82:10 " element, which is visible both when expanded and collapsed; and the"  #000000
-83:1 "[25]"  #044c9f underline
-83:5 "::details-content"  #044c9f on #edeef0 underline
-83:22 " pseudo-element, whose contents are hidden when collapsed."  #000000
-85:1 "The "  #000000
-85:5 "<summary>"  #000000 on #edeef0
-85:14 " element is automatically given a "  #000000
-85:48 "[26]"  #044c9f underline
-85:52 "display"  #044c9f on #edeef0 underline
-85:59 " value of "  #000000
-85:69 "list-item"  #000000 on #edeef0
-85:78 "."  #000000
-86:1 "You can style the marker just like a list marker, using "  #000000
-86:57 "[27]"  #044c9f underline
-86:61 "list-style-type"  #044c9f on #edeef0 underline
-86:76 ","  #000000
-87:1 "[28]"  #044c9f underline
-87:5 "list-style-position"  #044c9f on #edeef0 underline
-87:24 ", "  #000000
-87:26 "[29]"  #044c9f underline
-87:30 "::marker"  #044c9f on #edeef0 underline
-87:38 ", etc. See also "  #000000
-87:54 "[30]Changing the summary's"  #044c9f underline
-88:1 "icon"  #044c9f underline
-88:5 "."  #000000
-90:1 "The "  #000000
-90:5 "[31]"  #044c9f underline
-90:9 "::details-content"  #044c9f on #edeef0 underline
-90:26 " pseudo-element enables you to animate the transition"  #000000
-91:1 "between open and closed. See the "  #000000
-91:34 "[32]"  #044c9f underline
-91:38 "::details-content"  #044c9f on #edeef0 underline
-91:55 " reference page"  #044c9f underline
-91:70 " for an"  #000000
-92:1 "example."  #000000
-94:1 "[33]Events"  #000000
-96:1 "In addition to the usual events supported by HTML elements, the "  #000000
-96:65 "<details>"  #000000 on #edeef0
-97:1 "element supports the "  #000000
-97:22 "[34]"  #044c9f underline
-97:26 "toggle"  #044c9f on #edeef0 underline
-97:32 " event, which is dispatched to the "  #000000
-97:67 "<details>"  #000000 on #edeef0
-98:1 "element whenever its state changes between open and closed. It is sent "  #000000
-98:72 "after"  #000000 italic
-98:77 " the"  #000000
-99:1 "state is changed, although if the state changes multiple times before the"  #000000
-100:1 "browser can dispatch the event, the events are coalesced so that only one is"  #000000
-101:1 "sent."  #000000
-103:1 "You can use an event listener for the "  #000000
-103:39 "toggle"  #000000 on #edeef0
-103:45 " event to detect when the widget"  #000000
-104:1 "changes state:"  #000000
-106:3 "js"  #000000
-107:1 "                                                                                "  on #edeef0
-108:1 "                                                                                "  on #edeef0
+81:5 "<summary>"  #000000 on #edeef0
+81:14 " element is automatically given a "  #000000
+81:48 "[26]"  #044c9f underline
+81:52 "display"  #044c9f on #edeef0 underline
+81:59 " value of "  #000000
+81:69 "list-item"  #000000 on #edeef0
+81:78 "."  #000000
+82:1 "You can style the marker just like a list marker, using "  #000000
+82:57 "[27]"  #044c9f underline
+82:61 "list-style-type"  #044c9f on #edeef0 underline
+82:76 ","  #000000
+83:1 "[28]"  #044c9f underline
+83:5 "list-style-position"  #044c9f on #edeef0 underline
+83:24 ", "  #000000
+83:26 "[29]"  #044c9f underline
+83:30 "::marker"  #044c9f on #edeef0 underline
+83:38 ", etc. See also "  #000000
+83:54 "[30]Changing the summary's"  #044c9f underline
+84:1 "icon"  #044c9f underline
+84:5 "."  #000000
+86:1 "The "  #000000
+86:5 "[31]"  #044c9f underline
+86:9 "::details-content"  #044c9f on #edeef0 underline
+86:26 " pseudo-element enables you to animate the transition"  #000000
+87:1 "between open and closed. See the "  #000000
+87:34 "[32]"  #044c9f underline
+87:38 "::details-content"  #044c9f on #edeef0 underline
+87:55 " reference page"  #044c9f underline
+87:70 " for an"  #000000
+88:1 "example."  #000000
+90:1 "[33]Events"  #000000
+92:1 "In addition to the usual events supported by HTML elements, the "  #000000
+92:65 "<details>"  #000000 on #edeef0
+93:1 "element supports the "  #000000
+93:22 "[34]"  #044c9f underline
+93:26 "toggle"  #044c9f on #edeef0 underline
+93:32 " event, which is dispatched to the "  #000000
+93:67 "<details>"  #000000 on #edeef0
+94:1 "element whenever its state changes between open and closed. It is sent "  #000000
+94:72 "after"  #000000 italic
+94:77 " the"  #000000
+95:1 "state is changed, although if the state changes multiple times before the"  #000000
+96:1 "browser can dispatch the event, the events are coalesced so that only one is"  #000000
+97:1 "sent."  #000000
+99:1 "You can use an event listener for the "  #000000
+99:39 "toggle"  #000000 on #edeef0
+99:45 " event to detect when the widget"  #000000
+100:1 "changes state:"  #000000
+102:3 "js"  #000000
+103:1 "                                                                                "  on #edeef0
+104:1 "                                                                                "  on #edeef0
+105:1 "  "  on #edeef0
+105:3 "details.addEventListener(\"toggle\", (event) => {"  #000000 on #edeef0
+105:50 "                               "  on #edeef0
+106:1 "  "  on #edeef0
+106:3 "  if (details.open) {"  #000000 on #edeef0
+106:24 "                                                         "  on #edeef0
+107:1 "  "  on #edeef0
+107:3 "    /* the element was toggled open */"  #000000 on #edeef0
+107:41 "                                        "  on #edeef0
+108:1 "  "  on #edeef0
+108:3 "  } else {"  #000000 on #edeef0
+108:13 "                                                                    "  on #edeef0
 109:1 "  "  on #edeef0
-109:3 "details.addEventListener(\"toggle\", (event) => {"  #000000 on #edeef0
-109:50 "                               "  on #edeef0
+109:3 "    /* the element was toggled closed */"  #000000 on #edeef0
+109:43 "                                      "  on #edeef0
 110:1 "  "  on #edeef0
-110:3 "  if (details.open) {"  #000000 on #edeef0
-110:24 "                                                         "  on #edeef0
+110:3 "  }"  #000000 on #edeef0
+110:6 "                                                                           "  on #edeef0
 111:1 "  "  on #edeef0
-111:3 "    /* the element was toggled open */"  #000000 on #edeef0
-111:41 "                                        "  on #edeef0
-112:1 "  "  on #edeef0
-112:3 "  } else {"  #000000 on #edeef0
-112:13 "                                                                    "  on #edeef0
-113:1 "  "  on #edeef0
-113:3 "    /* the element was toggled closed */"  #000000 on #edeef0
-113:43 "                                      "  on #edeef0
-114:1 "  "  on #edeef0
-114:3 "  }"  #000000 on #edeef0
-114:6 "                                                                           "  on #edeef0
-115:1 "  "  on #edeef0
-115:3 "});"  #000000 on #edeef0
-115:6 "                                                                           "  on #edeef0
-116:1 "                                                                                "  on #edeef0
-118:1 "[35]Examples"  #000000 underline
-120:1 "[36]A basic disclosure example"  #000000
-122:1 "This example shows a basic "  #000000
-122:28 "<details>"  #000000 on #edeef0
-122:37 " element with a "  #000000
-122:53 "<summary>"  #000000 on #edeef0
-122:62 "."  #000000
-124:3 "html"  #000000
-125:1 "                                                                                "  on #edeef0
-126:1 "                                                                                "  on #edeef0
+111:3 "});"  #000000 on #edeef0
+111:6 "                                                                           "  on #edeef0
+112:1 "                                                                                "  on #edeef0
+114:1 "[35]Examples"  #000000 underline
+116:1 "[36]A basic disclosure example"  #000000
+118:1 "This example shows a basic "  #000000
+118:28 "<details>"  #000000 on #edeef0
+118:37 " element with a "  #000000
+118:53 "<summary>"  #000000 on #edeef0
+118:62 "."  #000000
+120:3 "html"  #000000
+121:1 "                                                                                "  on #edeef0
+122:1 "                                                                                "  on #edeef0
+123:1 "  "  on #edeef0
+123:3 "<details>"  #000000 on #edeef0
+123:12 "                                                                     "  on #edeef0
+124:1 "  "  on #edeef0
+124:3 "  <summary>System Requirements</summary>"  #000000 on #edeef0
+124:43 "                                      "  on #edeef0
+125:1 "  "  on #edeef0
+125:3 "  <p>"  #000000 on #edeef0
+125:8 "                                                                         "  on #edeef0
+126:1 "  "  on #edeef0
+126:3 "    Requires a computer running an operating system. The computer must have"  #000000 on #edeef0
+126:78 "   "  on #edeef0
 127:1 "  "  on #edeef0
-127:3 "<details>"  #000000 on #edeef0
-127:12 "                                                                     "  on #edeef0
+127:3 "some"  #000000 on #edeef0
+127:7 "                                                                          "  on #edeef0
 128:1 "  "  on #edeef0
-128:3 "  <summary>System Requirements</summary>"  #000000 on #edeef0
-128:43 "                                      "  on #edeef0
+128:3 "    memory and ideally some kind of long-term storage. An input device as"  #000000 on #edeef0
+128:76 "     "  on #edeef0
 129:1 "  "  on #edeef0
-129:3 "  <p>"  #000000 on #edeef0
-129:8 "                                                                         "  on #edeef0
+129:3 "well"  #000000 on #edeef0
+129:7 "                                                                          "  on #edeef0
 130:1 "  "  on #edeef0
-130:3 "    Requires a computer running an operating system. The computer must have"  #000000 on #edeef0
-130:78 "   "  on #edeef0
+130:3 "    as some form of output device is recommended."  #000000 on #edeef0
+130:52 "                             "  on #edeef0
 131:1 "  "  on #edeef0
-131:3 "some"  #000000 on #edeef0
-131:7 "                                                                          "  on #edeef0
+131:3 "  </p>"  #000000 on #edeef0
+131:9 "                                                                        "  on #edeef0
 132:1 "  "  on #edeef0
-132:3 "    memory and ideally some kind of long-term storage. An input device as"  #000000 on #edeef0
-132:76 "     "  on #edeef0
-133:1 "  "  on #edeef0
-133:3 "well"  #000000 on #edeef0
-133:7 "                                                                          "  on #edeef0
-134:1 "  "  on #edeef0
-134:3 "    as some form of output device is recommended."  #000000 on #edeef0
-134:52 "                             "  on #edeef0
-135:1 "  "  on #edeef0
-135:3 "  </p>"  #000000 on #edeef0
-135:9 "                                                                        "  on #edeef0
-136:1 "  "  on #edeef0
-136:3 "</details>"  #000000 on #edeef0
-136:13 "                                                                    "  on #edeef0
-137:1 "                                                                                "  on #edeef0
-139:1 "Result"  #000000
-143:1 "[37]Creating an open disclosure box"  #000000
-145:1 "To start the "  #000000
-145:14 "<details>"  #000000 on #edeef0
-145:23 " box in its open state, add the Boolean "  #000000
-145:63 "open"  #000000 on #edeef0
-145:67 " attribute:"  #000000
-147:3 "html"  #000000
-148:1 "                                                                                "  on #edeef0
-149:1 "                                                                                "  on #edeef0
+132:3 "</details>"  #000000 on #edeef0
+132:13 "                                                                    "  on #edeef0
+133:1 "                                                                                "  on #edeef0
+135:1 "Result"  #000000
+139:1 "[37]Creating an open disclosure box"  #000000
+141:1 "To start the "  #000000
+141:14 "<details>"  #000000 on #edeef0
+141:23 " box in its open state, add the Boolean "  #000000
+141:63 "open"  #000000 on #edeef0
+141:67 " attribute:"  #000000
+143:3 "html"  #000000
+144:1 "                                                                                "  on #edeef0
+145:1 "                                                                                "  on #edeef0
+146:1 "  "  on #edeef0
+146:3 "<details open>"  #000000 on #edeef0
+146:17 "                                                                "  on #edeef0
+147:1 "  "  on #edeef0
+147:3 "  <summary>System Requirements</summary>"  #000000 on #edeef0
+147:43 "                                      "  on #edeef0
+148:1 "  "  on #edeef0
+148:3 "  <p>"  #000000 on #edeef0
+148:8 "                                                                         "  on #edeef0
+149:1 "  "  on #edeef0
+149:3 "    Requires a computer running an operating system. The computer must have"  #000000 on #edeef0
+149:78 "   "  on #edeef0
 150:1 "  "  on #edeef0
-150:3 "<details open>"  #000000 on #edeef0
-150:17 "                                                                "  on #edeef0
+150:3 "some"  #000000 on #edeef0
+150:7 "                                                                          "  on #edeef0
 151:1 "  "  on #edeef0
-151:3 "  <summary>System Requirements</summary>"  #000000 on #edeef0
-151:43 "                                      "  on #edeef0
+151:3 "    memory and ideally some kind of long-term storage. An input device as"  #000000 on #edeef0
+151:76 "     "  on #edeef0
 152:1 "  "  on #edeef0
-152:3 "  <p>"  #000000 on #edeef0
-152:8 "                                                                         "  on #edeef0
+152:3 "well"  #000000 on #edeef0
+152:7 "                                                                          "  on #edeef0
 153:1 "  "  on #edeef0
-153:3 "    Requires a computer running an operating system. The computer must have"  #000000 on #edeef0
-153:78 "   "  on #edeef0
+153:3 "    as some form of output device is recommended."  #000000 on #edeef0
+153:52 "                             "  on #edeef0
 154:1 "  "  on #edeef0
-154:3 "some"  #000000 on #edeef0
-154:7 "                                                                          "  on #edeef0
+154:3 "  </p>"  #000000 on #edeef0
+154:9 "                                                                        "  on #edeef0
 155:1 "  "  on #edeef0
-155:3 "    memory and ideally some kind of long-term storage. An input device as"  #000000 on #edeef0
-155:76 "     "  on #edeef0
-156:1 "  "  on #edeef0
-156:3 "well"  #000000 on #edeef0
-156:7 "                                                                          "  on #edeef0
-157:1 "  "  on #edeef0
-157:3 "    as some form of output device is recommended."  #000000 on #edeef0
-157:52 "                             "  on #edeef0
-158:1 "  "  on #edeef0
-158:3 "  </p>"  #000000 on #edeef0
-158:9 "                                                                        "  on #edeef0
-159:1 "  "  on #edeef0
-159:3 "</details>"  #000000 on #edeef0
-159:13 "                                                                    "  on #edeef0
-160:1 "                                                                                "  on #edeef0
-162:1 "Result"  #000000
-166:1 "[38]Multiple named disclosure boxes"  #000000
-168:1 "We include several "  #000000
-168:20 "<details>"  #000000 on #edeef0
-168:29 " boxes, all with the same name so only one can be"  #000000
-169:1 "open at a time:"  #000000
-171:3 "html"  #000000
-172:1 "                                                                                "  on #edeef0
-173:1 "                                                                                "  on #edeef0
+155:3 "</details>"  #000000 on #edeef0
+155:13 "                                                                    "  on #edeef0
+156:1 "                                                                                "  on #edeef0
+158:1 "Result"  #000000
+162:1 "[38]Multiple named disclosure boxes"  #000000
+164:1 "We include several "  #000000
+164:20 "<details>"  #000000 on #edeef0
+164:29 " boxes, all with the same name so only one can be"  #000000
+165:1 "open at a time:"  #000000
+167:3 "html"  #000000
+168:1 "                                                                                "  on #edeef0
+169:1 "                                                                                "  on #edeef0
+170:1 "  "  on #edeef0
+170:3 "<details name=\"requirements\">"  #000000 on #edeef0
+170:32 "                                                 "  on #edeef0
+171:1 "  "  on #edeef0
+171:3 "  <summary>Graduation Requirements</summary>"  #000000 on #edeef0
+171:47 "                                  "  on #edeef0
+172:1 "  "  on #edeef0
+172:3 "  <p>"  #000000 on #edeef0
+172:8 "                                                                         "  on #edeef0
+173:1 "  "  on #edeef0
+173:3 "    Requires 40 credits, including a passing grade in health, geography,"  #000000 on #edeef0
+173:75 "      "  on #edeef0
 174:1 "  "  on #edeef0
-174:3 "<details name=\"requirements\">"  #000000 on #edeef0
-174:32 "                                                 "  on #edeef0
+174:3 "    history, economics, and wood shop."  #000000 on #edeef0
+174:41 "                                        "  on #edeef0
 175:1 "  "  on #edeef0
-175:3 "  <summary>Graduation Requirements</summary>"  #000000 on #edeef0
-175:47 "                                  "  on #edeef0
+175:3 "  </p>"  #000000 on #edeef0
+175:9 "                                                                        "  on #edeef0
 176:1 "  "  on #edeef0
-176:3 "  <p>"  #000000 on #edeef0
-176:8 "                                                                         "  on #edeef0
+176:3 "</details>"  #000000 on #edeef0
+176:13 "                                                                    "  on #edeef0
 177:1 "  "  on #edeef0
-177:3 "    Requires 40 credits, including a passing grade in health, geography,"  #000000 on #edeef0
-177:75 "      "  on #edeef0
+177:3 "<details name=\"requirements\">"  #000000 on #edeef0
+177:32 "                                                 "  on #edeef0
 178:1 "  "  on #edeef0
-178:3 "    history, economics, and wood shop."  #000000 on #edeef0
-178:41 "                                        "  on #edeef0
+178:3 "  <summary>System Requirements</summary>"  #000000 on #edeef0
+178:43 "                                      "  on #edeef0
 179:1 "  "  on #edeef0
-179:3 "  </p>"  #000000 on #edeef0
-179:9 "                                                                        "  on #edeef0
+179:3 "  <p>"  #000000 on #edeef0
+179:8 "                                                                         "  on #edeef0
 180:1 "  "  on #edeef0
-180:3 "</details>"  #000000 on #edeef0
-180:13 "                                                                    "  on #edeef0
+180:3 "    Requires a computer running an operating system. The computer must have"  #000000 on #edeef0
+180:78 "   "  on #edeef0
 181:1 "  "  on #edeef0
-181:3 "<details name=\"requirements\">"  #000000 on #edeef0
-181:32 "                                                 "  on #edeef0
+181:3 "some"  #000000 on #edeef0
+181:7 "                                                                          "  on #edeef0
 182:1 "  "  on #edeef0
-182:3 "  <summary>System Requirements</summary>"  #000000 on #edeef0
-182:43 "                                      "  on #edeef0
+182:3 "    memory and ideally some kind of long-term storage. An input device as"  #000000 on #edeef0
+182:76 "     "  on #edeef0
 183:1 "  "  on #edeef0
-183:3 "  <p>"  #000000 on #edeef0
-183:8 "                                                                         "  on #edeef0
+183:3 "well"  #000000 on #edeef0
+183:7 "                                                                          "  on #edeef0
 184:1 "  "  on #edeef0
-184:3 "    Requires a computer running an operating system. The computer must have"  #000000 on #edeef0
-184:78 "   "  on #edeef0
+184:3 "    as some form of output device is recommended."  #000000 on #edeef0
+184:52 "                             "  on #edeef0
 185:1 "  "  on #edeef0
-185:3 "some"  #000000 on #edeef0
-185:7 "                                                                          "  on #edeef0
+185:3 "  </p>"  #000000 on #edeef0
+185:9 "                                                                        "  on #edeef0
 186:1 "  "  on #edeef0
-186:3 "    memory and ideally some kind of long-term storage. An input device as"  #000000 on #edeef0
-186:76 "     "  on #edeef0
+186:3 "</details>"  #000000 on #edeef0
+186:13 "                                                                    "  on #edeef0
 187:1 "  "  on #edeef0
-187:3 "well"  #000000 on #edeef0
-187:7 "                                                                          "  on #edeef0
+187:3 "<details name=\"requirements\">"  #000000 on #edeef0
+187:32 "                                                 "  on #edeef0
 188:1 "  "  on #edeef0
-188:3 "    as some form of output device is recommended."  #000000 on #edeef0
-188:52 "                             "  on #edeef0
+188:3 "  <summary>Job Requirements</summary>"  #000000 on #edeef0
+188:40 "                                         "  on #edeef0
 189:1 "  "  on #edeef0
-189:3 "  </p>"  #000000 on #edeef0
-189:9 "                                                                        "  on #edeef0
+189:3 "  <p>"  #000000 on #edeef0
+189:8 "                                                                         "  on #edeef0
 190:1 "  "  on #edeef0
-190:3 "</details>"  #000000 on #edeef0
-190:13 "                                                                    "  on #edeef0
+190:3 "    Requires knowledge of HTML, CSS, JavaScript, accessibility, web"  #000000 on #edeef0
+190:70 "           "  on #edeef0
 191:1 "  "  on #edeef0
-191:3 "<details name=\"requirements\">"  #000000 on #edeef0
-191:32 "                                                 "  on #edeef0
+191:3 "performance,"  #000000 on #edeef0
+191:15 "                                                                  "  on #edeef0
 192:1 "  "  on #edeef0
-192:3 "  <summary>Job Requirements</summary>"  #000000 on #edeef0
-192:40 "                                         "  on #edeef0
+192:3 "    privacy, security, and internationalization, as well as a dislike of"  #000000 on #edeef0
+192:75 "      "  on #edeef0
 193:1 "  "  on #edeef0
-193:3 "  <p>"  #000000 on #edeef0
-193:8 "                                                                         "  on #edeef0
+193:3 "    broccoli."  #000000 on #edeef0
+193:16 "                                                                 "  on #edeef0
 194:1 "  "  on #edeef0
-194:3 "    Requires knowledge of HTML, CSS, JavaScript, accessibility, web"  #000000 on #edeef0
-194:70 "           "  on #edeef0
+194:3 "  </p>"  #000000 on #edeef0
+194:9 "                                                                        "  on #edeef0
 195:1 "  "  on #edeef0
-195:3 "performance,"  #000000 on #edeef0
-195:15 "                                                                  "  on #edeef0
-196:1 "  "  on #edeef0
-196:3 "    privacy, security, and internationalization, as well as a dislike of"  #000000 on #edeef0
-196:75 "      "  on #edeef0
-197:1 "  "  on #edeef0
-197:3 "    broccoli."  #000000 on #edeef0
-197:16 "                                                                 "  on #edeef0
-198:1 "  "  on #edeef0
-198:3 "  </p>"  #000000 on #edeef0
-198:9 "                                                                        "  on #edeef0
-199:1 "  "  on #edeef0
-199:3 "</details>"  #000000 on #edeef0
-199:13 "                                                                    "  on #edeef0
-200:1 "                                                                                "  on #edeef0
-202:1 "Result"  #000000
-206:1 "Try opening all the disclosure widgets. When you open one, all the others"  #000000
-207:1 "automatically close."  #000000
-209:1 "[39]Customizing the appearance"  #000000
-211:1 "This example uses CSS to customize the appearance of the disclosure box."  #000000
-213:1 "HTML"  #000000
-215:3 "html"  #000000
-216:1 "                                                                                "  on #edeef0
-217:1 "                                                                                "  on #edeef0
+195:3 "</details>"  #000000 on #edeef0
+195:13 "                                                                    "  on #edeef0
+196:1 "                                                                                "  on #edeef0
+198:1 "Result"  #000000
+202:1 "Try opening all the disclosure widgets. When you open one, all the others"  #000000
+203:1 "automatically close."  #000000
+205:1 "[39]Customizing the appearance"  #000000
+207:1 "This example uses CSS to customize the appearance of the disclosure box."  #000000
+209:1 "HTML"  #000000
+211:3 "html"  #000000
+212:1 "                                                                                "  on #edeef0
+213:1 "                                                                                "  on #edeef0
+214:1 "  "  on #edeef0
+214:3 "<details>"  #000000 on #edeef0
+214:12 "                                                                     "  on #edeef0
+215:1 "  "  on #edeef0
+215:3 "  <summary>System Requirements</summary>"  #000000 on #edeef0
+215:43 "                                      "  on #edeef0
+216:1 "  "  on #edeef0
+216:3 "  <p>"  #000000 on #edeef0
+216:8 "                                                                         "  on #edeef0
+217:1 "  "  on #edeef0
+217:3 "    Requires a computer running an operating system. The computer must have"  #000000 on #edeef0
+217:78 "   "  on #edeef0
 218:1 "  "  on #edeef0
-218:3 "<details>"  #000000 on #edeef0
-218:12 "                                                                     "  on #edeef0
+218:3 "some"  #000000 on #edeef0
+218:7 "                                                                          "  on #edeef0
 219:1 "  "  on #edeef0
-219:3 "  <summary>System Requirements</summary>"  #000000 on #edeef0
-219:43 "                                      "  on #edeef0
+219:3 "    memory and ideally some kind of long-term storage. An input device as"  #000000 on #edeef0
+219:76 "     "  on #edeef0
 220:1 "  "  on #edeef0
-220:3 "  <p>"  #000000 on #edeef0
-220:8 "                                                                         "  on #edeef0
+220:3 "well"  #000000 on #edeef0
+220:7 "                                                                          "  on #edeef0
 221:1 "  "  on #edeef0
-221:3 "    Requires a computer running an operating system. The computer must have"  #000000 on #edeef0
-221:78 "   "  on #edeef0
+221:3 "    as some form of output device is recommended."  #000000 on #edeef0
+221:52 "                             "  on #edeef0
 222:1 "  "  on #edeef0
-222:3 "some"  #000000 on #edeef0
-222:7 "                                                                          "  on #edeef0
+222:3 "  </p>"  #000000 on #edeef0
+222:9 "                                                                        "  on #edeef0
 223:1 "  "  on #edeef0
-223:3 "    memory and ideally some kind of long-term storage. An input device as"  #000000 on #edeef0
-223:76 "     "  on #edeef0
-224:1 "  "  on #edeef0
-224:3 "well"  #000000 on #edeef0
-224:7 "                                                                          "  on #edeef0
-225:1 "  "  on #edeef0
-225:3 "    as some form of output device is recommended."  #000000 on #edeef0
-225:52 "                             "  on #edeef0
-226:1 "  "  on #edeef0
-226:3 "  </p>"  #000000 on #edeef0
-226:9 "                                                                        "  on #edeef0
-227:1 "  "  on #edeef0
-227:3 "</details>"  #000000 on #edeef0
-227:13 "                                                                    "  on #edeef0
-228:1 "                                                                                "  on #edeef0
-230:1 "CSS"  #000000
-232:3 "css"  #000000
-233:1 "                                                                                "  on #edeef0
-234:1 "                                                                                "  on #edeef0
+223:3 "</details>"  #000000 on #edeef0
+223:13 "                                                                    "  on #edeef0
+224:1 "                                                                                "  on #edeef0
+226:1 "CSS"  #000000
+228:3 "css"  #000000
+229:1 "                                                                                "  on #edeef0
+230:1 "                                                                                "  on #edeef0
+231:1 "  "  on #edeef0
+231:3 "details {"  #000000 on #edeef0
+231:12 "                                                                     "  on #edeef0
+232:1 "  "  on #edeef0
+232:3 "  font:"  #000000 on #edeef0
+232:10 "                                                                       "  on #edeef0
+233:1 "  "  on #edeef0
+233:3 "    16px \"Open Sans\","  #000000 on #edeef0
+233:24 "                                                         "  on #edeef0
+234:1 "  "  on #edeef0
+234:3 "    \"Calibri\","  #000000 on #edeef0
+234:17 "                                                                "  on #edeef0
 235:1 "  "  on #edeef0
-235:3 "details {"  #000000 on #edeef0
-235:12 "                                                                     "  on #edeef0
+235:3 "    sans-serif;"  #000000 on #edeef0
+235:18 "                                                               "  on #edeef0
 236:1 "  "  on #edeef0
-236:3 "  font:"  #000000 on #edeef0
-236:10 "                                                                       "  on #edeef0
+236:3 "  width: 620px;"  #000000 on #edeef0
+236:18 "                                                               "  on #edeef0
 237:1 "  "  on #edeef0
-237:3 "    16px \"Open Sans\","  #000000 on #edeef0
-237:24 "                                                         "  on #edeef0
-238:1 "  "  on #edeef0
-238:3 "    \"Calibri\","  #000000 on #edeef0
-238:17 "                                                                "  on #edeef0
+237:3 "}"  #000000 on #edeef0
+237:4 "                                                                             "  on #edeef0
+238:1 "                                                                                "  on #edeef0
 239:1 "  "  on #edeef0
-239:3 "    sans-serif;"  #000000 on #edeef0
-239:18 "                                                               "  on #edeef0
+239:3 "details > summary {"  #000000 on #edeef0
+239:22 "                                                           "  on #edeef0
 240:1 "  "  on #edeef0
-240:3 "  width: 620px;"  #000000 on #edeef0
-240:18 "                                                               "  on #edeef0
+240:3 "  padding: 2px 6px;"  #000000 on #edeef0
+240:22 "                                                           "  on #edeef0
 241:1 "  "  on #edeef0
-241:3 "}"  #000000 on #edeef0
-241:4 "                                                                             "  on #edeef0
-242:1 "                                                                                "  on #edeef0
+241:3 "  width: 15em;"  #000000 on #edeef0
+241:17 "                                                                "  on #edeef0
+242:1 "  "  on #edeef0
+242:3 "  background-color: #dddddd;"  #000000 on #edeef0
+242:31 "                                                  "  on #edeef0
 243:1 "  "  on #edeef0
-243:3 "details > summary {"  #000000 on #edeef0
-243:22 "                                                           "  on #edeef0
+243:3 "  border: none;"  #000000 on #edeef0
+243:18 "                                                               "  on #edeef0
 244:1 "  "  on #edeef0
-244:3 "  padding: 2px 6px;"  #000000 on #edeef0
-244:22 "                                                           "  on #edeef0
+244:3 "  box-shadow: 3px 3px 4px black;"  #000000 on #edeef0
+244:35 "                                              "  on #edeef0
 245:1 "  "  on #edeef0
-245:3 "  width: 15em;"  #000000 on #edeef0
-245:17 "                                                                "  on #edeef0
+245:3 "  cursor: pointer;"  #000000 on #edeef0
+245:21 "                                                            "  on #edeef0
 246:1 "  "  on #edeef0
-246:3 "  background-color: #dddddd;"  #000000 on #edeef0
-246:31 "                                                  "  on #edeef0
-247:1 "  "  on #edeef0
-247:3 "  border: none;"  #000000 on #edeef0
-247:18 "                                                               "  on #edeef0
+246:3 "}"  #000000 on #edeef0
+246:4 "                                                                             "  on #edeef0
+247:1 "                                                                                "  on #edeef0
 248:1 "  "  on #edeef0
-248:3 "  box-shadow: 3px 3px 4px black;"  #000000 on #edeef0
-248:35 "                                              "  on #edeef0
+248:3 "details > p {"  #000000 on #edeef0
+248:16 "                                                                 "  on #edeef0
 249:1 "  "  on #edeef0
-249:3 "  cursor: pointer;"  #000000 on #edeef0
-249:21 "                                                            "  on #edeef0
+249:3 "  border-radius: 0 0 10px 10px;"  #000000 on #edeef0
+249:34 "                                               "  on #edeef0
 250:1 "  "  on #edeef0
-250:3 "}"  #000000 on #edeef0
-250:4 "                                                                             "  on #edeef0
-251:1 "                                                                                "  on #edeef0
+250:3 "  background-color: #dddddd;"  #000000 on #edeef0
+250:31 "                                                  "  on #edeef0
+251:1 "  "  on #edeef0
+251:3 "  padding: 2px 6px;"  #000000 on #edeef0
+251:22 "                                                           "  on #edeef0
 252:1 "  "  on #edeef0
-252:3 "details > p {"  #000000 on #edeef0
-252:16 "                                                                 "  on #edeef0
+252:3 "  margin: 0;"  #000000 on #edeef0
+252:15 "                                                                  "  on #edeef0
 253:1 "  "  on #edeef0
-253:3 "  border-radius: 0 0 10px 10px;"  #000000 on #edeef0
-253:34 "                                               "  on #edeef0
+253:3 "  box-shadow: 3px 3px 4px black;"  #000000 on #edeef0
+253:35 "                                              "  on #edeef0
 254:1 "  "  on #edeef0
-254:3 "  background-color: #dddddd;"  #000000 on #edeef0
-254:31 "                                                  "  on #edeef0
-255:1 "  "  on #edeef0
-255:3 "  padding: 2px 6px;"  #000000 on #edeef0
-255:22 "                                                           "  on #edeef0
+254:3 "}"  #000000 on #edeef0
+254:4 "                                                                             "  on #edeef0
+255:1 "                                                                                "  on #edeef0
 256:1 "  "  on #edeef0
-256:3 "  margin: 0;"  #000000 on #edeef0
-256:15 "                                                                  "  on #edeef0
+256:3 "details:open > summary {"  #000000 on #edeef0
+256:27 "                                                      "  on #edeef0
 257:1 "  "  on #edeef0
-257:3 "  box-shadow: 3px 3px 4px black;"  #000000 on #edeef0
-257:35 "                                              "  on #edeef0
+257:3 "  background-color: #ccccff;"  #000000 on #edeef0
+257:31 "                                                  "  on #edeef0
 258:1 "  "  on #edeef0
 258:3 "}"  #000000 on #edeef0
 258:4 "                                                                             "  on #edeef0
 259:1 "                                                                                "  on #edeef0
-260:1 "  "  on #edeef0
-260:3 "details:open > summary {"  #000000 on #edeef0
-260:27 "                                                      "  on #edeef0
-261:1 "  "  on #edeef0
-261:3 "  background-color: #ccccff;"  #000000 on #edeef0
-261:31 "                                                  "  on #edeef0
-262:1 "  "  on #edeef0
-262:3 "}"  #000000 on #edeef0
-262:4 "                                                                             "  on #edeef0
-263:1 "                                                                                "  on #edeef0
-265:1 "This CSS creates a look similar to a tabbed interface, where clicking the tab"  #000000
-266:1 "opens it to reveal its contents."  #000000
-267:1 "                                                                                "  on #ecf4fe
-268:1 "Note:"  #000000 on #ecf4fe bold
-268:6 " In browsers that don't support the "  #000000 on #ecf4fe
-268:42 "[40]"  #044c9f on #ecf4fe underline
-268:46 ":open"  #044c9f on #edeef0 underline
-268:51 " pseudo-class, you can use the"  #000000 on #ecf4fe
-269:1 "attribute selector "  #000000 on #ecf4fe
-269:20 "details[open]"  #000000 on #edeef0
-269:33 " to style the "  #000000 on #ecf4fe
-269:47 "<details>"  #000000 on #edeef0
-269:56 " element when it is in"  #000000 on #ecf4fe
-269:78 "   "  on #ecf4fe
-270:1 "the open state."  #000000 on #ecf4fe
-270:16 "                                                                 "  on #ecf4fe
-272:1 "Result"  #000000
-276:1 "See the "  #000000
-276:9 "[41]"  #044c9f underline
-276:13 "<summary>"  #044c9f on #edeef0 underline
-276:22 " page for an "  #000000
-276:35 "[42]example of customizing the disclosure"  #044c9f underline
-277:1 "widget"  #044c9f underline
-277:7 "."  #000000
-279:1 "[43]Technical summary"  #000000 underline
-281:1 "────────────────────────────────────────────────────────────────────────────────"  #c3c7cb
-282:1 "                                                                                "  on #f7f7f8
-283:1 "  "  on #f7f7f8
-283:3 "[44]Content"  #044c9f on #f7f7f8 bold underline
-283:14 "           "  on #f7f7f8
-283:25 "[45]Flow content"  #044c9f on #f7f7f8 underline
-283:41 ", sectioning root, interactive content,"  #000000 on #f7f7f8
-283:80 " "  on #f7f7f8
-284:1 "  "  on #f7f7f8
-284:3 "categories"  #044c9f on #f7f7f8 bold underline
-284:13 "            "  on #f7f7f8
-284:25 "palpable content."  #000000 on #f7f7f8
-284:42 "                                       "  on #f7f7f8
-285:1 "                                                                                "  on #f7f7f8
+261:1 "This CSS creates a look similar to a tabbed interface, where clicking the tab"  #000000
+262:1 "opens it to reveal its contents."  #000000
+263:1 "                                                                                "  on #ecf4fe
+264:1 "Note:"  #000000 on #ecf4fe bold
+264:6 " In browsers that don't support the "  #000000 on #ecf4fe
+264:42 "[40]"  #044c9f on #ecf4fe underline
+264:46 ":open"  #044c9f on #edeef0 underline
+264:51 " pseudo-class, you can use the"  #000000 on #ecf4fe
+265:1 "attribute selector "  #000000 on #ecf4fe
+265:20 "details[open]"  #000000 on #edeef0
+265:33 " to style the "  #000000 on #ecf4fe
+265:47 "<details>"  #000000 on #edeef0
+265:56 " element when it is in"  #000000 on #ecf4fe
+265:78 "   "  on #ecf4fe
+266:1 "the open state."  #000000 on #ecf4fe
+266:16 "                                                                 "  on #ecf4fe
+268:1 "Result"  #000000
+272:1 "See the "  #000000
+272:9 "[41]"  #044c9f underline
+272:13 "<summary>"  #044c9f on #edeef0 underline
+272:22 " page for an "  #000000
+272:35 "[42]example of customizing the disclosure"  #044c9f underline
+273:1 "widget"  #044c9f underline
+273:7 "."  #000000
+275:1 "[43]Technical summary"  #000000 underline
+277:1 "────────────────────────────────────────────────────────────────────────────────"  #c3c7cb
+278:1 "                                                                                "  on #f7f7f8
+279:1 "  "  on #f7f7f8
+279:3 "[44]Content"  #044c9f on #f7f7f8 bold underline
+279:14 "           "  on #f7f7f8
+279:25 "[45]Flow content"  #044c9f on #f7f7f8 underline
+279:41 ", sectioning root, interactive content,"  #000000 on #f7f7f8
+279:80 " "  on #f7f7f8
+280:1 "  "  on #f7f7f8
+280:3 "categories"  #044c9f on #f7f7f8 bold underline
+280:13 "            "  on #f7f7f8
+280:25 "palpable content."  #000000 on #f7f7f8
+280:42 "                                       "  on #f7f7f8
+281:1 "                                                                                "  on #f7f7f8
+282:1 "────────────────────────────────────────────────────────────────────────────────"  #c3c7cb
+283:1 "                                                                                "  on #ffffff
+284:1 "  "  on #ffffff
+284:3 "Permitted content"  #000000 on #ffffff bold
+284:20 "     "  on #ffffff
+284:25 "One "  #000000 on #ffffff
+284:29 "[46]"  #044c9f on #ffffff underline
+284:33 "<summary>"  #044c9f on #edeef0 underline
+284:42 " element followed by "  #000000 on #ffffff
+284:63 "[47]flow content"  #044c9f on #ffffff underline
+284:79 "."  #000000 on #ffffff
+284:80 " "  on #ffffff
+285:1 "                                                                                "  on #ffffff
 286:1 "────────────────────────────────────────────────────────────────────────────────"  #c3c7cb
-287:1 "                                                                                "  on #ffffff
-288:1 "  "  on #ffffff
-288:3 "Permitted content"  #000000 on #ffffff bold
-288:20 "     "  on #ffffff
-288:25 "One "  #000000 on #ffffff
-288:29 "[46]"  #044c9f on #ffffff underline
-288:33 "<summary>"  #044c9f on #edeef0 underline
-288:42 " element followed by "  #000000 on #ffffff
-288:63 "[47]flow content"  #044c9f on #ffffff underline
-288:79 "."  #000000 on #ffffff
-288:80 " "  on #ffffff
-289:1 "                                                                                "  on #ffffff
+287:1 "                                                                                "  on #f7f7f8
+288:1 "  "  on #f7f7f8
+288:3 "Tag omission"  #000000 on #f7f7f8 bold
+288:15 "          "  on #f7f7f8
+288:25 "None, both the starting and ending tag are mandatory."  #000000 on #f7f7f8
+288:78 "   "  on #f7f7f8
+289:1 "                                                                                "  on #f7f7f8
 290:1 "────────────────────────────────────────────────────────────────────────────────"  #c3c7cb
-291:1 "                                                                                "  on #f7f7f8
-292:1 "  "  on #f7f7f8
-292:3 "Tag omission"  #000000 on #f7f7f8 bold
-292:15 "          "  on #f7f7f8
-292:25 "None, both the starting and ending tag are mandatory."  #000000 on #f7f7f8
-292:78 "   "  on #f7f7f8
-293:1 "                                                                                "  on #f7f7f8
+291:1 "                                                                                "  on #ffffff
+292:1 "  "  on #ffffff
+292:3 "Permitted parents"  #000000 on #ffffff bold
+292:20 "     "  on #ffffff
+292:25 "Any element that accepts "  #000000 on #ffffff
+292:50 "[48]flow content"  #044c9f on #ffffff underline
+292:66 "."  #000000 on #ffffff
+292:67 "              "  on #ffffff
+293:1 "                                                                                "  on #ffffff
 294:1 "────────────────────────────────────────────────────────────────────────────────"  #c3c7cb
-295:1 "                                                                                "  on #ffffff
-296:1 "  "  on #ffffff
-296:3 "Permitted parents"  #000000 on #ffffff bold
-296:20 "     "  on #ffffff
-296:25 "Any element that accepts "  #000000 on #ffffff
-296:50 "[48]flow content"  #044c9f on #ffffff underline
-296:66 "."  #000000 on #ffffff
-296:67 "              "  on #ffffff
-297:1 "                                                                                "  on #ffffff
+295:1 "                                                                                "  on #f7f7f8
+296:1 "  "  on #f7f7f8
+296:3 "Implicit ARIA role"  #000000 on #f7f7f8 bold
+296:21 "    "  on #f7f7f8
+296:25 "[49]"  #044c9f on #f7f7f8 underline
+296:29 "group"  #044c9f on #edeef0 underline
+296:34 "                                               "  on #f7f7f8
+297:1 "                                                                                "  on #f7f7f8
 298:1 "────────────────────────────────────────────────────────────────────────────────"  #c3c7cb
-299:1 "                                                                                "  on #f7f7f8
-300:1 "  "  on #f7f7f8
-300:3 "Implicit ARIA role"  #000000 on #f7f7f8 bold
-300:21 "    "  on #f7f7f8
-300:25 "[49]"  #044c9f on #f7f7f8 underline
-300:29 "group"  #044c9f on #edeef0 underline
-300:34 "                                               "  on #f7f7f8
-301:1 "                                                                                "  on #f7f7f8
-302:1 "────────────────────────────────────────────────────────────────────────────────"  #c3c7cb
-303:1 "                                                                                "  on #ffffff
-304:1 "  "  on #ffffff
-304:3 "Permitted ARIA"  #000000 on #ffffff bold
-304:17 "        "  on #ffffff
-304:25 "No "  #000000 on #ffffff
-304:28 "role"  #000000 on #edeef0
-304:32 " permitted"  #000000 on #ffffff
-304:42 "                                       "  on #ffffff
-305:1 "  "  on #ffffff
-305:3 "roles"  #000000 on #ffffff bold
-305:8 "                                                                         "  on #ffffff
-306:1 "                                                                                "  on #ffffff
+299:1 "                                                                                "  on #ffffff
+300:1 "  "  on #ffffff
+300:3 "Permitted ARIA"  #000000 on #ffffff bold
+300:17 "        "  on #ffffff
+300:25 "No "  #000000 on #ffffff
+300:28 "role"  #000000 on #edeef0
+300:32 " permitted"  #000000 on #ffffff
+300:42 "                                       "  on #ffffff
+301:1 "  "  on #ffffff
+301:3 "roles"  #000000 on #ffffff bold
+301:8 "                                                                         "  on #ffffff
+302:1 "                                                                                "  on #ffffff
+303:1 "────────────────────────────────────────────────────────────────────────────────"  #c3c7cb
+304:1 "                                                                                "  on #f7f7f8
+305:1 "  "  on #f7f7f8
+305:3 "DOM interface"  #000000 on #f7f7f8 bold
+305:16 "         "  on #f7f7f8
+305:25 "[50]"  #044c9f on #f7f7f8 underline
+305:29 "HTMLDetailsElement"  #044c9f on #edeef0 underline
+305:47 "                                  "  on #f7f7f8
+306:1 "                                                                                "  on #f7f7f8
 307:1 "────────────────────────────────────────────────────────────────────────────────"  #c3c7cb
-308:1 "                                                                                "  on #f7f7f8
-309:1 "  "  on #f7f7f8
-309:3 "DOM interface"  #000000 on #f7f7f8 bold
-309:16 "         "  on #f7f7f8
-309:25 "[50]"  #044c9f on #f7f7f8 underline
-309:29 "HTMLDetailsElement"  #044c9f on #edeef0 underline
-309:47 "                                  "  on #f7f7f8
-310:1 "                                                                                "  on #f7f7f8
-311:1 "────────────────────────────────────────────────────────────────────────────────"  #c3c7cb
-313:1 "[51]Specifications"  #000000 underline
-314:1 "┌──────────────────────────────────────────────────────────────────────────────┐"  #c3c7cb
-315:1 "│"  #c3c7cb on #ffffff
-315:2 "                                                                              "  on #ffffff
-315:80 "│"  #c3c7cb on #ffffff
-316:1 "│"  #c3c7cb on #ffffff
-316:2 "  "  on #ffffff
-316:4 "Specification"  #000000 on #ffffff bold
-316:17 "                                                               "  on #ffffff
-316:80 "│"  #c3c7cb on #ffffff
-317:1 "│"  #c3c7cb on #ffffff
-317:2 "                                                                              "  on #ffffff
-317:80 "│"  #c3c7cb on #ffffff
-318:1 "├──────────────────────────────────────────────────────────────────────────────┤"  #c3c7cb
-319:1 "│"  #c3c7cb on #f7f7f8
-319:2 "                                                                              "  on #f7f7f8
-319:80 "│"  #c3c7cb on #f7f7f8
-320:1 "│"  #c3c7cb on #f7f7f8
-320:2 "  "  on #f7f7f8
-320:4 "[52]HTML"  #044c9f on #f7f7f8 underline
-320:12 "                                                                    "  on #f7f7f8
-320:80 "│"  #c3c7cb on #f7f7f8
-321:1 "│"  #c3c7cb on #f7f7f8
-321:2 "  "  on #f7f7f8
-321:4 "# the-details-element"  #044c9f on #f7f7f8 underline
-321:25 "                                                       "  on #f7f7f8
-321:80 "│"  #c3c7cb on #f7f7f8
-322:1 "│"  #c3c7cb on #f7f7f8
-322:2 "                                                                              "  on #f7f7f8
-322:80 "│"  #c3c7cb on #f7f7f8
-323:1 "└──────────────────────────────────────────────────────────────────────────────┘"  #c3c7cb
-325:1 "[53]Browser compatibility"  #000000 underline
-327:1 "[54]See also"  #000000 underline
-329:4 "* "  #000000
-329:6 "[55]"  #044c9f underline
-329:10 "<summary>"  #044c9f on #edeef0 underline
-330:4 "* "  #000000
-330:6 "[56]"  #044c9f underline
-330:10 "::details-content"  #044c9f on #edeef0 underline
-333:1 "                                                                                "  on #f7f7f8
-334:1 "  "  on #f7f7f8
-334:3 "Help improve MDN"  #000000 on #f7f7f8 underline
-334:19 "                                                              "  on #f7f7f8
+309:1 "[51]Specifications"  #000000 underline
+310:1 "┌──────────────────────────────────────────────────────────────────────────────┐"  #c3c7cb
+311:1 "│"  #c3c7cb on #ffffff
+311:2 "                                                                              "  on #ffffff
+311:80 "│"  #c3c7cb on #ffffff
+312:1 "│"  #c3c7cb on #ffffff
+312:2 "  "  on #ffffff
+312:4 "Specification"  #000000 on #ffffff bold
+312:17 "                                                               "  on #ffffff
+312:80 "│"  #c3c7cb on #ffffff
+313:1 "│"  #c3c7cb on #ffffff
+313:2 "                                                                              "  on #ffffff
+313:80 "│"  #c3c7cb on #ffffff
+314:1 "├──────────────────────────────────────────────────────────────────────────────┤"  #c3c7cb
+315:1 "│"  #c3c7cb on #f7f7f8
+315:2 "                                                                              "  on #f7f7f8
+315:80 "│"  #c3c7cb on #f7f7f8
+316:1 "│"  #c3c7cb on #f7f7f8
+316:2 "  "  on #f7f7f8
+316:4 "[52]HTML"  #044c9f on #f7f7f8 underline
+316:12 "                                                                    "  on #f7f7f8
+316:80 "│"  #c3c7cb on #f7f7f8
+317:1 "│"  #c3c7cb on #f7f7f8
+317:2 "  "  on #f7f7f8
+317:4 "# the-details-element"  #044c9f on #f7f7f8 underline
+317:25 "                                                       "  on #f7f7f8
+317:80 "│"  #c3c7cb on #f7f7f8
+318:1 "│"  #c3c7cb on #f7f7f8
+318:2 "                                                                              "  on #f7f7f8
+318:80 "│"  #c3c7cb on #f7f7f8
+319:1 "└──────────────────────────────────────────────────────────────────────────────┘"  #c3c7cb
+321:1 "[53]Browser compatibility"  #000000 underline
+323:1 "[54]See also"  #000000 underline
+325:4 "* "  #000000
+325:6 "[55]"  #044c9f underline
+325:10 "<summary>"  #044c9f on #edeef0 underline
+326:4 "* "  #000000
+326:6 "[56]"  #044c9f underline
+326:10 "::details-content"  #044c9f on #edeef0 underline
+329:1 "                                                                                "  on #f7f7f8
+330:1 "  "  on #f7f7f8
+330:3 "Help improve MDN"  #000000 on #f7f7f8 underline
+330:19 "                                                              "  on #f7f7f8
+331:1 "                                                                                "  on #f7f7f8
+332:1 "  "  on #f7f7f8
+332:3 "Was this page helpful to you?"  #000000 on #f7f7f8
+332:32 "                                                 "  on #f7f7f8
+333:1 "   "  on #f7f7f8
+333:4 "["  #065b29 on #f7f7f8
+333:5 "                                                                            "  on #f7f7f8
+334:1 "   "  on #f7f7f8
+334:4 "Yes ]"  #065b29 on #f7f7f8
+334:9 "                                                                        "  on #f7f7f8
 335:1 "                                                                                "  on #f7f7f8
-336:1 "  "  on #f7f7f8
-336:3 "Was this page helpful to you?"  #000000 on #f7f7f8
-336:32 "                                                 "  on #f7f7f8
+336:1 "   "  on #f7f7f8
+336:4 "["  #d31232 on #f7f7f8
+336:5 "                                                                            "  on #f7f7f8
 337:1 "   "  on #f7f7f8
-337:4 "["  #065b29 on #f7f7f8
-337:5 "                                                                            "  on #f7f7f8
-338:1 "   "  on #f7f7f8
-338:4 "Yes ]"  #065b29 on #f7f7f8
-338:9 "                                                                        "  on #f7f7f8
-339:1 "                                                                                "  on #f7f7f8
-340:1 "   "  on #f7f7f8
-340:4 "["  #d31232 on #f7f7f8
-340:5 "                                                                            "  on #f7f7f8
-341:1 "   "  on #f7f7f8
-341:4 "No ]"  #d31232 on #f7f7f8
-341:8 "                                                                         "  on #f7f7f8
-342:1 "                                                                                "  on #f7f7f8
+337:4 "No ]"  #d31232 on #f7f7f8
+337:8 "                                                                         "  on #f7f7f8
+338:1 "                                                                                "  on #f7f7f8
+339:1 "  "  on #f7f7f8
+339:3 "[57]Learn how to contribute"  #044c9f on #f7f7f8 underline
+339:30 "                                                   "  on #f7f7f8
+340:1 "                                                                                "  on #f7f7f8
+341:1 "                                                                                "  on #f7f7f8
+342:1 "  "  on #f7f7f8
+342:3 "This page was last modified on Nov 12, 2026 by "  #000000 on #f7f7f8
+342:50 "[58]MDN contributors"  #044c9f on #f7f7f8 underline
+342:70 "."  #000000 on #f7f7f8
+342:71 "          "  on #f7f7f8
 343:1 "  "  on #f7f7f8
-343:3 "[57]Learn how to contribute"  #044c9f on #f7f7f8 underline
-343:30 "                                                   "  on #f7f7f8
+343:3 "[59]View this page on GitHub"  #044c9f on #f7f7f8 underline
+343:31 " • "  #000000 on #f7f7f8
+343:34 "[60]Report a problem with this content"  #044c9f on #f7f7f8 underline
+343:72 "         "  on #f7f7f8
 344:1 "                                                                                "  on #f7f7f8
-345:1 "                                                                                "  on #f7f7f8
-346:1 "  "  on #f7f7f8
-346:3 "This page was last modified on Nov 12, 2026 by "  #000000 on #f7f7f8
-346:50 "[58]MDN contributors"  #044c9f on #f7f7f8 underline
-346:70 "."  #000000 on #f7f7f8
-346:71 "          "  on #f7f7f8
-347:1 "  "  on #f7f7f8
-347:3 "[59]View this page on GitHub"  #044c9f on #f7f7f8 underline
-347:31 " • "  #000000 on #f7f7f8
-347:34 "[60]Report a problem with this content"  #044c9f on #f7f7f8 underline
-347:72 "         "  on #f7f7f8
-348:1 "                                                                                "  on #f7f7f8
+349:1 "                                                                                "  on #f7f7f8
+350:1 "                                                                                "  on #f7f7f8
+351:1 "Your blueprint for a better internet."  #51565d on #f7f7f8
+351:38 "                                           "  on #f7f7f8
+352:1 "                                                                                "  on #f7f7f8
 353:1 "                                                                                "  on #f7f7f8
-354:1 "Your blueprint for a better internet."  #51565d on #f7f7f8
-354:38 "                                           "  on #f7f7f8
+354:1 "[61]"  #51565d on #f7f7f8 underline
+354:5 "  "  on #f7f7f8
+354:7 "[62]"  #51565d on #f7f7f8 underline
+354:11 " "  on #f7f7f8
+354:12 "[63]"  #51565d on #f7f7f8 underline
+354:16 "  "  on #f7f7f8
+354:18 "[64]"  #51565d on #f7f7f8 underline
+354:22 " "  on #f7f7f8
+354:23 "[65]"  #51565d on #f7f7f8 underline
+354:27 "                                                      "  on #f7f7f8
 355:1 "                                                                                "  on #f7f7f8
 356:1 "                                                                                "  on #f7f7f8
-357:1 "[61]"  #51565d on #f7f7f8 underline
-357:5 "  "  on #f7f7f8
-357:7 "[62]"  #51565d on #f7f7f8 underline
-357:11 " "  on #f7f7f8
-357:12 "[63]"  #51565d on #f7f7f8 underline
-357:16 "  "  on #f7f7f8
-357:18 "[64]"  #51565d on #f7f7f8 underline
-357:22 " "  on #f7f7f8
-357:23 "[65]"  #51565d on #f7f7f8 underline
-357:27 "                                                      "  on #f7f7f8
-358:1 "                                                                                "  on #f7f7f8
+357:1 "MDN"  #51565d on #f7f7f8
+357:4 "                                      "  on #f7f7f8
+357:42 "Contribute"  #51565d on #f7f7f8
+357:52 "                             "  on #f7f7f8
+358:1 "[66] About"  #51565d on #f7f7f8 underline
+358:11 "                               "  on #f7f7f8
+358:42 "[72] MDN Community"  #51565d on #f7f7f8 underline
+358:60 "                     "  on #f7f7f8
 359:1 "                                                                                "  on #f7f7f8
-360:1 "MDN"  #51565d on #f7f7f8
-360:4 "                                      "  on #f7f7f8
-360:42 "Contribute"  #51565d on #f7f7f8
-360:52 "                             "  on #f7f7f8
+360:1 "[67] Blog"  #51565d on #f7f7f8 underline
+360:10 "                                "  on #f7f7f8
+360:42 "[73] Community resources"  #51565d on #f7f7f8 underline
+360:66 "               "  on #f7f7f8
 361:1 "                                                                                "  on #f7f7f8
-362:1 "[66] About"  #51565d on #f7f7f8 underline
-362:11 "                               "  on #f7f7f8
-362:42 "[72] MDN Community"  #51565d on #f7f7f8 underline
-362:60 "                     "  on #f7f7f8
+362:1 "[68] Mozilla careers"  #51565d on #f7f7f8 underline
+362:21 "                     "  on #f7f7f8
+362:42 "[74] Writing guidelines"  #51565d on #f7f7f8 underline
+362:65 "                "  on #f7f7f8
 363:1 "                                                                                "  on #f7f7f8
-364:1 "[67] Blog"  #51565d on #f7f7f8 underline
-364:10 "                                "  on #f7f7f8
-364:42 "[73] Community resources"  #51565d on #f7f7f8 underline
-364:66 "               "  on #f7f7f8
-365:1 "                                                                                "  on #f7f7f8
-366:1 "[68] Mozilla careers"  #51565d on #f7f7f8 underline
-366:21 "                     "  on #f7f7f8
-366:42 "[74] Writing guidelines"  #51565d on #f7f7f8 underline
-366:65 "                "  on #f7f7f8
-367:1 "[69] Advertise with us"  #51565d on #f7f7f8 underline
-367:23 "                   "  on #f7f7f8
-367:42 "[75] MDN Discord"  #51565d on #f7f7f8 underline
-367:58 "                       "  on #f7f7f8
+364:1 "[69] Advertise with us"  #51565d on #f7f7f8 underline
+364:23 "                   "  on #f7f7f8
+364:42 "[75] MDN Discord"  #51565d on #f7f7f8 underline
+364:58 "                       "  on #f7f7f8
+365:1 "[70] MDN Plus"  #51565d on #f7f7f8 underline
+365:14 "                            "  on #f7f7f8
+365:42 "[76] MDN on GitHub"  #51565d on #f7f7f8 underline
+365:60 "                     "  on #f7f7f8
+366:1 "                                                                                "  on #f7f7f8
+367:1 "[71] Product help"  #51565d on #f7f7f8 underline
+367:18 "                                                               "  on #f7f7f8
 368:1 "                                                                                "  on #f7f7f8
-369:1 "[70] MDN Plus"  #51565d on #f7f7f8 underline
-369:14 "                            "  on #f7f7f8
-369:42 "[76] MDN on GitHub"  #51565d on #f7f7f8 underline
-369:60 "                     "  on #f7f7f8
-370:1 "                                                                                "  on #f7f7f8
-371:1 "[71] Product help"  #51565d on #f7f7f8 underline
-371:18 "                                                               "  on #f7f7f8
-372:1 "                                                                                "  on #f7f7f8
+369:1 "                                                                                "  on #f7f7f8
+370:1 "Developers"  #51565d on #f7f7f8
+370:11 "                                                                      "  on #f7f7f8
+371:1 "                                                                                "  on #f7f7f8
+372:1 "[77] Web technologies"  #51565d on #f7f7f8 underline
+372:22 "                                                           "  on #f7f7f8
 373:1 "                                                                                "  on #f7f7f8
-374:1 "Developers"  #51565d on #f7f7f8
-374:11 "                                                                      "  on #f7f7f8
-375:1 "                                                                                "  on #f7f7f8
-376:1 "[77] Web technologies"  #51565d on #f7f7f8 underline
-376:22 "                                                           "  on #f7f7f8
-377:1 "[78] Learn web development"  #51565d on #f7f7f8 underline
-377:27 "                                                      "  on #f7f7f8
+374:1 "[78] Learn web development"  #51565d on #f7f7f8 underline
+374:27 "                                                      "  on #f7f7f8
+375:1 "[79] Guides"  #51565d on #f7f7f8 underline
+375:12 "                                                                     "  on #f7f7f8
+376:1 "                                                                                "  on #f7f7f8
+377:1 "[80] Tutorials"  #51565d on #f7f7f8 underline
+377:15 "                                                                  "  on #f7f7f8
 378:1 "                                                                                "  on #f7f7f8
-379:1 "[79] Guides"  #51565d on #f7f7f8 underline
-379:12 "                                                                     "  on #f7f7f8
+379:1 "[81] Glossary"  #51565d on #f7f7f8 underline
+379:14 "                                                                   "  on #f7f7f8
 380:1 "                                                                                "  on #f7f7f8
-381:1 "[80] Tutorials"  #51565d on #f7f7f8 underline
-381:15 "                                                                  "  on #f7f7f8
-382:1 "                                                                                "  on #f7f7f8
-383:1 "[81] Glossary"  #51565d on #f7f7f8 underline
-383:14 "                                                                   "  on #f7f7f8
-384:1 "[82] Hacks blog"  #51565d on #f7f7f8 underline
-384:16 "                                                                 "  on #f7f7f8
-385:1 "   "  on #f7f7f8
-385:4 "[83]Website Privacy Notice"  #51565d on #f7f7f8 underline
-385:30 "  "  on #f7f7f8
-385:32 "[84]Telemetry Settings"  #51565d on #f7f7f8 underline
-385:54 "  "  on #f7f7f8
-385:56 "[85]Legal"  #51565d on #f7f7f8 underline
-385:65 "                "  on #f7f7f8
-386:1 "   "  on #f7f7f8
-386:4 "[86]Community Participation Guidelines"  #51565d on #f7f7f8 underline
-386:42 "                                       "  on #f7f7f8
-387:1 "                                                                                "  on #f7f7f8
-388:1 "Portions of this content are ©1998–2026 by individual mozilla.org contributors."  #51565d on #f7f7f8
-388:80 " "  on #f7f7f8
-389:1 "Content available under "  #51565d on #f7f7f8
-389:25 "[87]a Creative Commons license"  #51565d on #f7f7f8 underline
-389:55 "."  #51565d on #f7f7f8
-389:56 "                         "  on #f7f7f8
-390:1 "                                                                                "  on #f7f7f8
+381:1 "[82] Hacks blog"  #51565d on #f7f7f8 underline
+381:16 "                                                                 "  on #f7f7f8
+382:1 "   "  on #f7f7f8
+382:4 "[83]Website Privacy Notice"  #51565d on #f7f7f8 underline
+382:30 "  "  on #f7f7f8
+382:32 "[84]Telemetry Settings"  #51565d on #f7f7f8 underline
+382:54 "  "  on #f7f7f8
+382:56 "[85]Legal"  #51565d on #f7f7f8 underline
+382:65 "                "  on #f7f7f8
+383:1 "   "  on #f7f7f8
+383:4 "[86]Community Participation Guidelines"  #51565d on #f7f7f8 underline
+383:42 "                                       "  on #f7f7f8
+384:1 "                                                                                "  on #f7f7f8
+385:1 "Portions of this content are ©1998–2026 by individual mozilla.org contributors."  #51565d on #f7f7f8
+385:80 " "  on #f7f7f8
+386:1 "Content available under "  #51565d on #f7f7f8
+386:25 "[87]a Creative Commons license"  #51565d on #f7f7f8 underline
+386:55 "."  #51565d on #f7f7f8
+386:56 "                         "  on #f7f7f8

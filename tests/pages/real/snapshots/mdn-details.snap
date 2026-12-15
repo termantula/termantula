@@ -3,13 +3,9 @@ source: tests/pages.rs
 expression: text
 input_file: tests/pages/real/mdn-details.html
 ---
-                                                                        [    []
-
-  [  [3]Elements   [4]<details>                  [    ]    [    English (US)]
-  ]
+  [3]Elements   [4]<details>                               [    English (US)]
 
 <details> HTML details disclosure element
-
 
 
         Baseline  Widely available  *
@@ -356,6 +352,7 @@ widget.
 
 
 
+
 Your blueprint for a better internet.
 
 
@@ -363,14 +360,13 @@ Your blueprint for a better internet.
 
 
 MDN                                      Contribute
-
 [66] About                               [72] MDN Community
 
 [67] Blog                                [73] Community resources
 
 [68] Mozilla careers                     [74] Writing guidelines
-[69] Advertise with us                   [75] MDN Discord
 
+[69] Advertise with us                   [75] MDN Discord
 [70] MDN Plus                            [76] MDN on GitHub
 
 [71] Product help
@@ -379,13 +375,14 @@ MDN                                      Contribute
 Developers
 
 [77] Web technologies
-[78] Learn web development
 
+[78] Learn web development
 [79] Guides
 
 [80] Tutorials
 
 [81] Glossary
+
 [82] Hacks blog
    [83]Website Privacy Notice  [84]Telemetry Settings  [85]Legal
    [86]Community Participation Guidelines

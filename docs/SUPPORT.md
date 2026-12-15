@@ -43,7 +43,7 @@ Longer notes: [support/html.md](support/html.md#html-elements).
 | `svg` | partial | Drawn as an image in the viewer, as an SVG `<img>` is; `--dump` leaves it out. |
 | `head`, `title`, `script`, `style`, `template`, `link`, `meta`, `area`, `param`, `datalist`, `noembed`, `noframes`, `rp` | ignored | `display: none` in the built-in stylesheet. As in other browsers, a page's CSS can show them. |
 | `source`, `track` | ignored | Not part of the visible page. |
-| `input`, `textarea`, `select`, `button` | partial | Shown as `[text   ]`, `[x]`, `(*)`, `[option ▾]`, `[button]`; usable from Tab and link hints; text is edited in a bottom-row prompt; forms send GET and POST. |
+| `input`, `textarea`, `select`, `button` | partial | Shown as `[text   ]`, `[x]`, `(*)`, `[option ▾]`, `[button]` (icon-only: named in the viewer, not in dumps); used with Tab and link hints; text edited in a bottom-row prompt; forms send GET and POST. |
 | `form`, `label`, `fieldset`, `legend`, `optgroup`, `option` | partial | Laid out as blocks or inline text; `option`/`optgroup` only in a `select`. A label whose control is hidden can be selected in its place. |
 | `iframe` | ignored | |
 | Any element with the `hidden` attribute | supported | `[hidden] { display: none }`. |

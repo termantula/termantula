@@ -17,6 +17,111 @@ const DEFAULT_SIZE: usize = 20;
 const NBSP: char = '\u{a0}';
 
 impl Builder<'_> {
+    /// For `<button>` element `id`, whose box is `button_box`, with its
+    /// `children` (between its brackets): if nothing in it is shown (an
+    /// icon drawn with CSS, or an image when images aren't shown), shows
+    /// its name in their place where images are shown (the viewer), as an
+    /// image shows its `alt` text. Where they aren't (a dump), returns
+    /// false: the button is left out, as there is nothing to show, and
+    /// its scripts don't run. Returns true to keep the button.
+    pub(super) fn keep_button(
+        &mut self,
+        button_box: BoxId,
+        id: NodeId,
+        element: &Element,
+        children: &mut Vec<BoxId>,
+    ) -> bool {
+        let inside = 1..children.len().saturating_sub(1);
+        if children.len() < 2 || self.shows_something(&children[inside.clone()]) {
+            return true;
+        }
+        if self.images.shown {
+            if let Some(name) = self.accessible_name(id, element) {
+                let text = self.text_in(button_box, &name);
+                children.splice(inside, [text]);
+            }
+            return true;
+        }
+        // Take back the control it was noted as, if nothing noted after it
+        // (a link inside it) is in the way.
+        let noted_last = self.boxes[button_box.0].link.is_some_and(|index| {
+            index + 1 == self.links.len()
+                && matches!(self.links.last(), Some(Target::Control(control)) if *control == id)
+        });
+        if self.boxes[button_box.0].link.is_some() && !noted_last {
+            return true;
+        }
+        if noted_last {
+            self.links.pop();
+            self.boxes[button_box.0].link = None;
+        }
+        false
+    }
+
+    /// The name of element `id` for screen readers, if it has one apart
+    /// from its content: the text of the elements its `aria-labelledby`
+    /// names (even if hidden), else its `aria-label`, else its `title`.
+    /// See https://www.w3.org/TR/accname-1.2/#computation-steps
+    fn accessible_name(&self, id: NodeId, element: &Element) -> Option<String> {
+        let mut name = String::new();
+        for label in element
+            .attribute("aria-labelledby")
+            .unwrap_or("")
+            .split_ascii_whitespace()
+        {
+            if let Some(label) = self.element_with_id(id, label) {
+                name.push(' ');
+                name.push_str(&self.flat_text(label));
+            }
+        }
+        let name = collapse_spaces(&name);
+        if !name.is_empty() {
+            return Some(name);
+        }
+        ["aria-label", "title"]
+            .iter()
+            .map(|attribute| collapse_spaces(element.attribute(attribute).unwrap_or("")))
+            .find(|name| !name.is_empty())
+    }
+
+    /// The element with `id` attribute `wanted`: inside element `within`
+    /// first (as in a shadow tree, where the label of an icon button
+    /// often is), then anywhere in the document.
+    fn element_with_id(&self, within: NodeId, wanted: &str) -> Option<NodeId> {
+        let document = self.document;
+        let has_id = |node: NodeId| {
+            document
+                .node(node)
+                .as_element()
+                .is_some_and(|element| element.attribute("id") == Some(wanted))
+        };
+        let mut stack = vec![within];
+        while let Some(node) = stack.pop() {
+            if has_id(node) {
+                return Some(node);
+            }
+            stack.extend(document.flat_children(node).iter().rev());
+        }
+        (0..document.len())
+            .filter_map(|index| document.node_id(index))
+            .find(|&node| has_id(node) && document.is_inclusive_ancestor(document.root(), node))
+    }
+
+    /// The text in node `id` and all it shows, shadow trees and slots
+    /// included, hidden or not.
+    fn flat_text(&self, id: NodeId) -> String {
+        let document = self.document;
+        let mut text = String::new();
+        let mut stack = vec![id];
+        while let Some(node) = stack.pop() {
+            if let Some(part) = document.node(node).as_text() {
+                text.push_str(part);
+            }
+            stack.extend(document.flat_children(node).iter().rev());
+        }
+        text
+    }
+
     /// The boxes for form control `id`, a `control`, other than a
     /// `<button>` (whose content is shown as for any element).
     pub(super) fn control_boxes(
@@ -213,6 +318,11 @@ fn no_breaks(text: &str) -> String {
         .filter(|ch| !ch.is_control() || matches!(ch, '\n' | '\t'))
         .map(|ch| if ch.is_whitespace() { NBSP } else { ch })
         .collect()
+}
+
+/// `text` with its runs of spaces made single spaces, and trimmed.
+fn collapse_spaces(text: &str) -> String {
+    text.split_whitespace().collect::<Vec<_>>().join(" ")
 }
 
 #[cfg(test)]

@@ -401,9 +401,12 @@ impl Builder<'_> {
             Start::Done(boxes) => boxes,
             Start::Contents => self.children_boxes(id, element),
             Start::Fill { new, is_list } => {
-                self.fill(new, id, element);
+                let kept = self.fill(new, id, element);
                 if is_list {
                     self.lists.pop();
+                }
+                if !kept {
+                    return Vec::new();
                 }
                 self.set_apart_if_hidden(new, id)
             }
@@ -718,8 +721,10 @@ impl Builder<'_> {
         false
     }
 
-    /// Fills in the children of box `new`, made for `element`.
-    fn fill(&mut self, new: BoxId, id: NodeId, element: &Element) {
+    /// Fills in the children of box `new`, made for `element`. Returns
+    /// false if the box is to be left out: a button that shows nothing,
+    /// when images aren't shown (see [`Builder::keep_button`]).
+    fn fill(&mut self, new: BoxId, id: NodeId, element: &Element) -> bool {
         let mut children = self.link_number(new, id, element);
         let numbered = !children.is_empty();
         let button = element.name() == "button" && element.is_html();
@@ -732,12 +737,16 @@ impl Builder<'_> {
         children.extend(self.pseudo_box(new, element, false));
         if button {
             children.push(self.text_in(new, "]"));
+            if !self.keep_button(new, id, element, &mut children) {
+                return false;
+            }
         }
         if numbered {
             self.drop_hidden_link(new, id, &mut children);
             self.number_into_block(&mut children);
         }
         self.finish(new, children);
+        true
     }
 
     /// Takes back the number of link box `new`, made for element `id`,
