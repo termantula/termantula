@@ -399,44 +399,71 @@ pub(super) fn parse_clip_path(input: &mut Parser) -> Result<bool, Error> {
     Ok(empty)
 }
 
-/// Parses `transform`, into whether it moves the element by 100% of its
-/// own size or more, with `translate()`, `translateX()`, `translateY()`
-/// or `translate3d()`. Other transforms aren't applied.
+/// How far `transform` moves an element, as far as we read it: with
+/// `translate()`, `translateX()`, `translateY()` or `translate3d()`. Other
+/// transforms aren't applied.
+#[derive(Debug, Clone, Copy, PartialEq, Default)]
+pub struct Translation {
+    /// Whether it moves the element by 100% of its own size or more.
+    pub by_its_size: bool,
+    /// The most pixels it moves the element across, either way.
+    pub x_px: f32,
+    /// The most pixels it moves the element down or up.
+    pub y_px: f32,
+}
+
+/// Parses `transform`, into how far it moves the element.
 /// See https://www.w3.org/TR/css-transforms-1/#transform-property
-pub(super) fn parse_transform(input: &mut Parser) -> Result<bool, Error> {
-    let mut away = false;
+pub(super) fn parse_transform(input: &mut Parser) -> Result<Translation, Error> {
+    let mut translation = Translation::default();
     while !input.is_exhausted() {
         let token = input.next()?.clone();
         let Token::Function(name) = token else {
             // `none`, or what isn't a transform: ignored.
             continue;
         };
-        let translate = matches!(
-            name.to_ascii_lowercase().as_str(),
-            "translate" | "translatex" | "translatey" | "translate3d"
-        );
-        away |= input.parse_nested_block(|input| {
-            let mut away = false;
+        // The axis of each of its arguments, in order: `false` across,
+        // `true` down.
+        let axes: &[bool] = match name.to_ascii_lowercase().as_str() {
+            "translate" | "translate3d" => &[false, true],
+            "translatex" => &[false],
+            "translatey" => &[true],
+            _ => &[],
+        };
+        input.parse_nested_block(|input| {
+            let mut index = 0;
             while !input.is_exhausted() {
+                let down = axes.get(index).copied();
                 match input.try_parse(parse_length_percentage) {
-                    Ok(
-                        LengthPercentage::Percent(percent) | LengthPercentage::Calc { percent, .. },
-                    ) => {
-                        away |= translate && percent.abs() >= 100.0;
+                    Ok(length) => {
+                        index += 1;
+                        let Some(down) = down else { continue };
+                        let (px, percent) = match length {
+                            LengthPercentage::Px(px) => (px, 0.0),
+                            LengthPercentage::Percent(percent) => (0.0, percent),
+                            LengthPercentage::Calc { px, percent } => (px, percent),
+                            LengthPercentage::Clamp { value, .. } => (0.0, value.percent),
+                        };
+                        translation.by_its_size |= percent.abs() >= 100.0;
+                        // Lengths and a percentage together: unknown.
+                        if percent == 0.0 {
+                            let most = if down {
+                                &mut translation.y_px
+                            } else {
+                                &mut translation.x_px
+                            };
+                            *most = most.max(px.abs());
+                        }
                     }
-                    Ok(LengthPercentage::Clamp { value, .. }) => {
-                        away |= translate && value.percent.abs() >= 100.0;
-                    }
-                    Ok(LengthPercentage::Px(_)) => {}
                     Err(_) => {
                         input.next()?;
                     }
                 }
             }
-            Ok::<bool, Error>(away)
+            Ok::<(), Error>(())
         })?;
     }
-    Ok(away)
+    Ok(translation)
 }
 
 pub(super) fn parse_position(input: &mut Parser) -> Result<Position, Error> {

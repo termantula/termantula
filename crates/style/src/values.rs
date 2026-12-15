@@ -84,9 +84,8 @@ pub enum Value {
     Clip(bool),
     /// `clip-path`: whether its shape is empty, hiding the element.
     ClipPath(bool),
-    /// `transform`: whether it moves the element by its own width or
-    /// height, or more.
-    Transform(bool),
+    /// `transform`: how far it moves the element.
+    Transform(Translation),
     /// `fill`, for SVG shapes.
     Fill(Paint),
     /// `stroke`, for SVG shapes.

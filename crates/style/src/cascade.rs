@@ -18,8 +18,8 @@ use crate::{
     BorderStyle, BoxSizing, CaptionSide, Clear, Color, ContentPart, CssWideKeyword, Declaration,
     Display, Float, FontStyle, FontWeight, LayerPath, LengthPercentage, LengthPercentageAuto,
     ListStyleType, MEDIUM_BORDER, Overflow, Paint, Position, Property, Rgba, Rule, Specificity,
-    Stylesheet, TRANSPARENT, TextAlign, TextDecorationLine, Value, VerticalAlign, Viewport,
-    Visibility, WhiteSpace, parse_declarations,
+    Stylesheet, TRANSPARENT, TextAlign, TextDecorationLine, Translation, Value, VerticalAlign,
+    Viewport, Visibility, WhiteSpace, parse_declarations,
 };
 
 /// The built-in stylesheet every page starts with.
@@ -134,6 +134,8 @@ pub struct ComputedStyle {
     /// moved out of its place by a `transform` of its whole width or
     /// height: an off-screen menu, waiting to slide in. Not inherited.
     pub translated_away: bool,
+    /// How far `transform` moves the element. Not inherited.
+    pub translation: Translation,
     /// `fill`, for SVG shapes, if a stylesheet sets it (otherwise their
     /// own attributes say). Inherited.
     pub fill: Option<Paint>,
@@ -227,6 +229,11 @@ impl ComputedStyle {
         clip_empty: false,
         clip_path_empty: false,
         translated_away: false,
+        translation: Translation {
+            by_its_size: false,
+            x_px: 0.0,
+            y_px: 0.0,
+        },
         fill: None,
         stroke: None,
         vertical_align: VerticalAlign::Baseline,
@@ -1268,7 +1275,14 @@ fn compute(
     let out_of_flow = style.position.is_out_of_flow();
     // A `transform` matters here only on a positioned box: one in the flow
     // moved by its size is still on the page, just elsewhere.
-    style.translated_away &= out_of_flow;
+    // Moved by its whole size: a percentage of 100 or more, or as many
+    // pixels as its width or height (mdBook's sidebar).
+    let moved = style.translation;
+    let at_least = |px: f32, size: LengthPercentageAuto| matches!(size, LengthPercentageAuto::Px(size) if px > 0.0 && px >= size);
+    style.translated_away = out_of_flow
+        && (moved.by_its_size
+            || at_least(moved.x_px, style.width)
+            || at_least(moved.y_px, style.height));
     if (out_of_flow
         && (tiny(style.width)
             || (tiny(style.height) && style.overflow.iter().any(|o| *o != Overflow::Visible))
@@ -1339,7 +1353,7 @@ fn apply(style: &mut ComputedStyle, value: &Value, parent: &ComputedStyle) {
         Value::Opacity(opacity) => style.opacity = *opacity,
         Value::Clip(empty) => style.clip_empty = *empty,
         Value::ClipPath(empty) => style.clip_path_empty = *empty,
-        Value::Transform(away) => style.translated_away = *away,
+        Value::Transform(translation) => style.translation = *translation,
         Value::Fill(paint) => style.fill = Some(*paint),
         Value::Stroke(paint) => style.stroke = Some(*paint),
         Value::Inset(side, value) => style.inset[side.index()] = *value,
@@ -1443,7 +1457,7 @@ fn apply_keyword(
         Property::Opacity => style.opacity = from.opacity,
         Property::Clip => style.clip_empty = from.clip_empty,
         Property::ClipPath => style.clip_path_empty = from.clip_path_empty,
-        Property::Transform => style.translated_away = from.translated_away,
+        Property::Transform => style.translation = from.translation,
         Property::Fill => style.fill = from.fill,
         Property::Stroke => style.stroke = from.stroke,
         Property::Inset(side) => style.inset[side.index()] = from.inset[side.index()],

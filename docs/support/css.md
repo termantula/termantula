@@ -266,9 +266,10 @@ not applied: the whole element is drawn.
 
 Not applied, with one exception: an absolutely positioned or fixed element moved
 by its whole width or height or more (`translateX(100%)`, `translate(-100%, 0)`,
-`translate3d(0, -100%, 0)`) is left out. Sites hide menus that slide in this
-way. Browsers would draw it elsewhere, which only hides it if it starts at the
-edge of the screen.
+`translate3d(0, -100%, 0)`), or by as many pixels as its set width or height
+(`width: 300px; transform: translateX(-306px)`), is left out. Sites hide menus
+that slide in this way. Browsers would draw it elsewhere, which only hides it if
+it starts at the edge of the screen.
 
 ### `position`
 

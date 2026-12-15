@@ -160,7 +160,7 @@ Longer notes: [support/css.md](support/css.md#properties).
 | `visibility` | partial | `hidden` and `collapse` leave the element out, unlike browsers, which keep its room (sites hide menus with it). |
 | `opacity` | partial | `0` leaves the element out, as `visibility: hidden` does; anything above 0 is drawn as usual. |
 | `clip`, `clip-path` (and `-webkit-clip-path`) | partial | Only used to leave out "visually hidden" elements (clipped to nothing); any other clip is not applied. |
-| `transform` (and `-webkit-transform`) | partial | Not applied, except that a positioned element moved off by its whole size is left out (slide-in menus). |
+| `transform` (and `-webkit-transform`) | partial | Not applied, except that a positioned element moved off by its whole size (as a percentage, or in pixels) is left out (slide-in menus). |
 | `fill`, `stroke` | partial | Inherited, and used only in inline SVGs (see `svg`): `none`, colours and `currentColor`. Gradients and patterns (`url(#…)`) and `context-fill` are not supported, so make the declaration invalid. |
 | `position` | partial | `relative`, `absolute` and `fixed` approximated (`fixed` as `absolute` in the page); `sticky` as `relative`; `z-index` ignored; visually hidden elements left out. |
 | `top`, `right`, `bottom`, `left`, `inset` | partial | Lengths, percentages and `auto`, for `position` above. |

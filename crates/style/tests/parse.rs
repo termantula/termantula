@@ -429,28 +429,35 @@ fn parses_whether_clip_and_clip_path_hide_everything() {
 }
 
 #[test]
-fn parses_whether_a_transform_moves_an_element_away() {
-    let transform = |css: &str| value(&format!("transform: {css}"));
-    assert_eq!(transform("translateX(100%)"), Some(Value::Transform(true)));
-    assert_eq!(
-        transform("translate(-100%, 0)"),
-        Some(Value::Transform(true))
-    );
+fn parses_how_far_a_transform_moves_an_element() {
+    let transform = |css: &str| match value(&format!("transform: {css}")) {
+        Some(Value::Transform(moved)) => Some((moved.by_its_size, moved.x_px, moved.y_px)),
+        _ => None,
+    };
+    assert_eq!(transform("translateX(100%)"), Some((true, 0.0, 0.0)));
+    assert_eq!(transform("translate(-100%, 0)"), Some((true, 0.0, 0.0)));
     assert_eq!(
         transform("rotate(45deg) translate3d(0, -120%, 0)"),
-        Some(Value::Transform(true))
+        Some((true, 0.0, 0.0))
+    );
+    assert_eq!(transform("translate(-50%, -50%)"), Some((false, 0.0, 0.0)));
+    assert_eq!(transform("translateX(0)"), Some((false, 0.0, 0.0)));
+    assert_eq!(transform("scale(100%)"), Some((false, 0.0, 0.0)));
+    assert_eq!(transform("none"), Some((false, 0.0, 0.0)));
+    // Lengths, on their axis.
+    assert_eq!(
+        transform("translate(-20px, 30px)"),
+        Some((false, 20.0, 30.0))
     );
     assert_eq!(
-        transform("translate(-50%, -50%)"),
-        Some(Value::Transform(false))
+        transform("translateX(calc(0px - 300px - 6px))"),
+        Some((false, 306.0, 0.0))
     );
-    assert_eq!(transform("translateX(0)"), Some(Value::Transform(false)));
-    assert_eq!(transform("scale(100%)"), Some(Value::Transform(false)));
-    assert_eq!(transform("none"), Some(Value::Transform(false)));
-    assert_eq!(
+    assert_eq!(transform("translateY(-2em)"), Some((false, 0.0, 32.0)));
+    assert!(matches!(
         value("-webkit-transform: translateY(-100%)"),
-        Some(Value::Transform(true))
-    );
+        Some(Value::Transform(moved)) if moved.by_its_size
+    ));
 }
 
 #[test]

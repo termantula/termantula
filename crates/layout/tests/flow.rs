@@ -796,6 +796,24 @@ fn links_clipped_away_are_left_out() {
 }
 
 #[test]
+fn a_menu_moved_off_by_its_width_in_pixels_is_left_out() {
+    // mdBook's sidebar, until its button slides it in: moved by its width
+    // (and a little more), in a `calc()` of lengths. A box moved by less
+    // than its width stays.
+    let html = "<style>:root { --width: 300px }\
+                .sidebar { position: fixed; left: 0; top: 0; width: var(--width);\
+                  transform: translateX(calc(0px - var(--width) - 6px)) }\
+                .near { position: absolute; top: 0; width: 100px; transform: translateX(-50px) }\
+                </style><nav class=sidebar>Contents</nav><p>Text</p><div class=near>Near</div>";
+    let shown: Vec<String> = lines(html).into_iter().map(|(_, line)| line).collect();
+    assert!(
+        !shown.iter().any(|line| line.contains("Contents")),
+        "{shown:?}"
+    );
+    assert!(shown.iter().any(|line| line.contains("Near")), "{shown:?}");
+}
+
+#[test]
 fn a_menu_moved_off_the_screen_is_left_out() {
     // go.dev's navigation drawer, until its button slides it in. A box in
     // the flow, or one moved by less than its size, stays.
