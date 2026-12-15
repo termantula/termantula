@@ -19,6 +19,7 @@ Only save pages whose licence allows redistribution.
 | File | Source | Licence |
 | --- | --- | --- |
 | `docs-rs-serde.html` | https://docs.rs/serde/latest/serde/ | MIT OR Apache-2.0 (serde's documentation, rendered by rustdoc on docs.rs) |
+| `github-ripgrep-readme.html` | https://github.com/BurntSushi/ripgrep (README.md at commit 3e85c6c, 2026-11-24) | MIT OR Unlicense (ripgrep's README, by Andrew Gallant; [licence](sources/ripgrep-LICENSE-MIT)). Rendered by GitHub's API from [sources/ripgrep-README.md](sources/ripgrep-README.md), a copy with relative links made absolute, and styled with [github-markdown-css](https://github.com/sindresorhus/github-markdown-css) 5.9.0 (MIT, © Sindre Sorhus) in place of GitHub's own stylesheet, which isn't ours to copy. The page around the README is left out. |
 | `mdn-details.html` | https://developer.mozilla.org/en-US/docs/Web/HTML/Reference/Elements/details | [CC BY-SA 2.5](https://creativecommons.org/licenses/by-sa/2.5/) or later (prose) and CC0 (code samples), by [Mozilla Contributors](https://developer.mozilla.org/en-US/docs/Web/HTML/Reference/Elements/details/contributors.txt); see [MDN's licensing](https://developer.mozilla.org/en-US/docs/MDN/Writing_guidelines/Attrib_copyright_license). |
 | `python-json.html` | https://docs.python.org/3/library/json.html | [Python Software Foundation License Version 2](https://docs.python.org/3/license.html) (examples also Zero-Clause BSD); © 2001 Python Software Foundation. |
 | `rfc9309-robots.html` | https://www.rfc-editor.org/rfc/rfc9309.html | Reproduced in full under BCP 78 and the [IETF Trust's Legal Provisions](https://trustee.ietf.org/license-info); © 2022 IETF Trust and the persons identified as the document authors. |
@@ -39,6 +40,7 @@ milestone 6; fix one, add or update its snapshot, and strike it here.
 
 | Page | Main content | Problems |
 | --- | --- | --- |
+| `github-ripgrep-readme` | good: tables, lists, code | Each heading's hidden permalink anchor (an icon with `visibility: hidden`, floated left with a negative margin) gets a link number, cut off at the left edge (`1]`), which pushes the next line's text sideways. |
 | `mdn-details` | good: headings, definition lists, code | Icon-only buttons drawn as empty `[]`; the breadcrumb squashed into a box; "Try it", "Result" and the compatibility table are empty (MDN draws them with scripts). Code lines wrap, as MDN's `pre-wrap` asks. |
 | `python-json` | good: signatures, parameter lists, doctests | An empty `*` item opens the breadcrumb; no gap between consecutive admonitions ("Note", "Warning"). |
 | `rfc9309-robots` | good: ABNF and examples exact | "Stream:" puts its value on the next line while other fields sit beside their labels; no gap between some headings and their paragraph. |
@@ -61,6 +63,7 @@ The saved pages have no scripts, so this was checked live, with
   (since removed) and `IntersectionObserver` (MDN). None uses
   `ResizeObserver`.
 
-GitHub is not in the corpus yet: this environment can't fetch it, and its
-page layout and scripts are GitHub's own, so a README page needs a licence
-decision first.
+GitHub's own page layout and scripts are GitHub's, so the corpus has the
+README only; stripping GitHub's navigation in extraction is checked by
+hand on the live site. GitHub issues are left out: their comments have no
+licence that allows copying them.

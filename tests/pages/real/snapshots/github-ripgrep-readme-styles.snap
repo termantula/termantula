@@ -1,0 +1,650 @@
+---
+source: tests/pages.rs
+expression: styles
+input_file: tests/pages/real/github-ripgrep-readme.html
+---
+html  display: block
+  head  display: none
+    meta  display: none
+    title  display: none
+    style  display: none
+    style  display: none
+  body  display: block
+    div#file  display: block
+      article  display: block; color: #1f2328; background-color: #ffffff; margin: 0px auto 0px auto; padding: 15px 15px 15px 15px; max-width: 980px; min-width: 200px; box-sizing: border-box; ::after clear: both; ::before content: ""; ::after content: ""
+        div  display: block; color: #1f2328
+          h2  display: block; color: #1f2328; font-weight: 600; text-decoration-line: underline; margin: 0px 0px 16px 0px; padding: 0px 0px 4.8px 0px; border-bottom: 1px solid #d1d9e0b3
+          a#user-content-ripgrep-rg  display: block; color: #0969da; margin: 0px 0px 0px -20px; padding: 0px 4px 0px 0px; float: left
+            svg  display: inline-block; color: #0969da
+              path  display: inline; color: #0969da
+        p  display: block; color: #1f2328; margin: 0px 0px 16px 0px
+          code  display: inline; white-space: break-spaces; color: #1f2328; background-color: #818b981f; padding: 3.2px 6.4px 3.2px 6.4px
+          a  display: inline; color: #0969da
+        p  display: block; color: #1f2328; margin: 0px 0px 16px 0px
+          a  display: inline; color: #0969da
+            img  display: inline; color: #0969da; max-width: 100%
+          a  display: inline; color: #0969da
+            img  display: inline; color: #0969da; max-width: 100%
+          a  display: inline; color: #0969da
+            img  display: inline; color: #0969da; max-width: 100%
+        p  display: block; color: #1f2328; margin: 0px 0px 16px 0px
+          a  display: inline; color: #0969da
+        div  display: block; color: #1f2328
+          h3  display: block; color: #1f2328; font-weight: 600; margin: 24px 0px 16px 0px
+          a#user-content-changelog  display: block; color: #0969da; margin: 0px 0px 0px -20px; padding: 0px 4px 0px 0px; float: left
+            svg  display: inline-block; color: #0969da
+              path  display: inline; color: #0969da
+        p  display: block; color: #1f2328; margin: 0px 0px 16px 0px
+          a  display: inline; color: #0969da
+        div  display: block; color: #1f2328
+          h3  display: block; color: #1f2328; font-weight: 600; margin: 24px 0px 16px 0px
+          a#user-content-documentation-quick-links  display: block; color: #0969da; margin: 0px 0px 0px -20px; padding: 0px 4px 0px 0px; float: left
+            svg  display: inline-block; color: #0969da
+              path  display: inline; color: #0969da
+        ul  display: block; color: #1f2328; margin: 0px 0px 16px 0px; padding: 0px 0px 0px 32px
+          li  display: list-item; color: #1f2328
+            a  display: inline; color: #0969da
+          li  display: list-item; color: #1f2328; margin: 4px 0px 0px 0px
+            a  display: inline; color: #0969da
+          li  display: list-item; color: #1f2328; margin: 4px 0px 0px 0px
+            a  display: inline; color: #0969da
+          li  display: list-item; color: #1f2328; margin: 4px 0px 0px 0px
+            a  display: inline; color: #0969da
+          li  display: list-item; color: #1f2328; margin: 4px 0px 0px 0px
+            a  display: inline; color: #0969da
+          li  display: list-item; color: #1f2328; margin: 4px 0px 0px 0px
+            a  display: inline; color: #0969da
+          li  display: list-item; color: #1f2328; margin: 4px 0px 0px 0px
+            a  display: inline; color: #0969da
+          li  display: list-item; color: #1f2328; margin: 4px 0px 0px 0px
+            a  display: inline; color: #0969da
+        div  display: block; color: #1f2328
+          h3  display: block; color: #1f2328; font-weight: 600; margin: 24px 0px 16px 0px
+          a#user-content-screenshot-of-search-results  display: block; color: #0969da; margin: 0px 0px 0px -20px; padding: 0px 4px 0px 0px; float: left
+            svg  display: inline-block; color: #0969da
+              path  display: inline; color: #0969da
+        p  display: block; color: #1f2328; margin: 0px 0px 16px 0px
+          a  display: inline; color: #0969da
+            img  display: inline; color: #0969da; max-width: 100%
+        div  display: block; color: #1f2328
+          h3  display: block; color: #1f2328; font-weight: 600; margin: 24px 0px 16px 0px
+          a#user-content-quick-examples-comparing-tools  display: block; color: #0969da; margin: 0px 0px 0px -20px; padding: 0px 4px 0px 0px; float: left
+            svg  display: inline-block; color: #0969da
+              path  display: inline; color: #0969da
+        p  display: block; color: #1f2328; margin: 0px 0px 16px 0px
+          a  display: inline; color: #0969da
+          code  display: inline; white-space: break-spaces; color: #1f2328; background-color: #818b981f; padding: 3.2px 6.4px 3.2px 6.4px
+          code  display: inline; white-space: break-spaces; color: #1f2328; background-color: #818b981f; padding: 3.2px 6.4px 3.2px 6.4px
+        p  display: block; color: #1f2328; margin: 0px 0px 16px 0px
+          a  display: inline; color: #0969da
+        markdown-accessiblity-table  display: inline; color: #1f2328
+          table  display: block; color: #1f2328; margin: 0px 0px 16px 0px; max-width: 100%; overflow: auto auto
+            thead  display: table-header-group; color: #1f2328; vertical-align: middle
+              tr  display: table-row; color: #1f2328; background-color: #ffffff; vertical-align: middle; border-top: 1px solid #d1d9e0b3
+                th  display: table-cell; color: #1f2328; font-weight: 600; padding: 6px 13px 6px 13px; text-align: center; vertical-align: middle; border-top: 1px solid #d1d9e0; border-right: 1px solid #d1d9e0; border-bottom: 1px solid #d1d9e0; border-left: 1px solid #d1d9e0
+                th  display: table-cell; color: #1f2328; font-weight: 600; padding: 6px 13px 6px 13px; text-align: center; vertical-align: middle; border-top: 1px solid #d1d9e0; border-right: 1px solid #d1d9e0; border-bottom: 1px solid #d1d9e0; border-left: 1px solid #d1d9e0
+                th  display: table-cell; color: #1f2328; font-weight: 600; padding: 6px 13px 6px 13px; text-align: center; vertical-align: middle; border-top: 1px solid #d1d9e0; border-right: 1px solid #d1d9e0; border-bottom: 1px solid #d1d9e0; border-left: 1px solid #d1d9e0
+                th  display: table-cell; color: #1f2328; font-weight: 600; padding: 6px 13px 6px 13px; text-align: center; vertical-align: middle; border-top: 1px solid #d1d9e0; border-right: 1px solid #d1d9e0; border-bottom: 1px solid #d1d9e0; border-left: 1px solid #d1d9e0
+            tbody  display: table-row-group; color: #1f2328; vertical-align: middle
+              tr  display: table-row; color: #1f2328; background-color: #ffffff; vertical-align: middle; border-top: 1px solid #d1d9e0b3
+                td  display: table-cell; color: #1f2328; padding: 6px 13px 6px 13px; vertical-align: middle; border-top: 1px solid #d1d9e0; border-right: 1px solid #d1d9e0; border-bottom: 1px solid #d1d9e0; border-left: 1px solid #d1d9e0
+                td  display: table-cell; color: #1f2328; padding: 6px 13px 6px 13px; vertical-align: middle; border-top: 1px solid #d1d9e0; border-right: 1px solid #d1d9e0; border-bottom: 1px solid #d1d9e0; border-left: 1px solid #d1d9e0
+                  code  display: inline; white-space: break-spaces; color: #1f2328; background-color: #818b981f; padding: 3.2px 6.4px 3.2px 6.4px
+                td  display: table-cell; color: #1f2328; padding: 6px 13px 6px 13px; vertical-align: middle; border-top: 1px solid #d1d9e0; border-right: 1px solid #d1d9e0; border-bottom: 1px solid #d1d9e0; border-left: 1px solid #d1d9e0
+                td  display: table-cell; color: #1f2328; padding: 6px 13px 6px 13px; vertical-align: middle; border-top: 1px solid #d1d9e0; border-right: 1px solid #d1d9e0; border-bottom: 1px solid #d1d9e0; border-left: 1px solid #d1d9e0
+                  strong  display: inline; color: #1f2328; font-weight: 600
+              tr  display: table-row; color: #1f2328; background-color: #f6f8fa; vertical-align: middle; border-top: 1px solid #d1d9e0b3
+                td  display: table-cell; color: #1f2328; padding: 6px 13px 6px 13px; vertical-align: middle; border-top: 1px solid #d1d9e0; border-right: 1px solid #d1d9e0; border-bottom: 1px solid #d1d9e0; border-left: 1px solid #d1d9e0
+                  a  display: inline; color: #0969da
+                td  display: table-cell; color: #1f2328; padding: 6px 13px 6px 13px; vertical-align: middle; border-top: 1px solid #d1d9e0; border-right: 1px solid #d1d9e0; border-bottom: 1px solid #d1d9e0; border-left: 1px solid #d1d9e0
+                  code  display: inline; white-space: break-spaces; color: #1f2328; background-color: #818b981f; padding: 3.2px 6.4px 3.2px 6.4px
+                td  display: table-cell; color: #1f2328; padding: 6px 13px 6px 13px; vertical-align: middle; border-top: 1px solid #d1d9e0; border-right: 1px solid #d1d9e0; border-bottom: 1px solid #d1d9e0; border-left: 1px solid #d1d9e0
+                td  display: table-cell; color: #1f2328; padding: 6px 13px 6px 13px; vertical-align: middle; border-top: 1px solid #d1d9e0; border-right: 1px solid #d1d9e0; border-bottom: 1px solid #d1d9e0; border-left: 1px solid #d1d9e0
+              tr  display: table-row; color: #1f2328; background-color: #ffffff; vertical-align: middle; border-top: 1px solid #d1d9e0b3
+                td  display: table-cell; color: #1f2328; padding: 6px 13px 6px 13px; vertical-align: middle; border-top: 1px solid #d1d9e0; border-right: 1px solid #d1d9e0; border-bottom: 1px solid #d1d9e0; border-left: 1px solid #d1d9e0
+                  a  display: inline; color: #0969da
+                td  display: table-cell; color: #1f2328; padding: 6px 13px 6px 13px; vertical-align: middle; border-top: 1px solid #d1d9e0; border-right: 1px solid #d1d9e0; border-bottom: 1px solid #d1d9e0; border-left: 1px solid #d1d9e0
+                  code  display: inline; white-space: break-spaces; color: #1f2328; background-color: #818b981f; padding: 3.2px 6.4px 3.2px 6.4px
+                td  display: table-cell; color: #1f2328; padding: 6px 13px 6px 13px; vertical-align: middle; border-top: 1px solid #d1d9e0; border-right: 1px solid #d1d9e0; border-bottom: 1px solid #d1d9e0; border-left: 1px solid #d1d9e0
+                td  display: table-cell; color: #1f2328; padding: 6px 13px 6px 13px; vertical-align: middle; border-top: 1px solid #d1d9e0; border-right: 1px solid #d1d9e0; border-bottom: 1px solid #d1d9e0; border-left: 1px solid #d1d9e0
+              tr  display: table-row; color: #1f2328; background-color: #f6f8fa; vertical-align: middle; border-top: 1px solid #d1d9e0b3
+                td  display: table-cell; color: #1f2328; padding: 6px 13px 6px 13px; vertical-align: middle; border-top: 1px solid #d1d9e0; border-right: 1px solid #d1d9e0; border-bottom: 1px solid #d1d9e0; border-left: 1px solid #d1d9e0
+                  a  display: inline; color: #0969da
+                td  display: table-cell; color: #1f2328; padding: 6px 13px 6px 13px; vertical-align: middle; border-top: 1px solid #d1d9e0; border-right: 1px solid #d1d9e0; border-bottom: 1px solid #d1d9e0; border-left: 1px solid #d1d9e0
+                  code  display: inline; white-space: break-spaces; color: #1f2328; background-color: #818b981f; padding: 3.2px 6.4px 3.2px 6.4px
+                td  display: table-cell; color: #1f2328; padding: 6px 13px 6px 13px; vertical-align: middle; border-top: 1px solid #d1d9e0; border-right: 1px solid #d1d9e0; border-bottom: 1px solid #d1d9e0; border-left: 1px solid #d1d9e0
+                td  display: table-cell; color: #1f2328; padding: 6px 13px 6px 13px; vertical-align: middle; border-top: 1px solid #d1d9e0; border-right: 1px solid #d1d9e0; border-bottom: 1px solid #d1d9e0; border-left: 1px solid #d1d9e0
+              tr  display: table-row; color: #1f2328; background-color: #ffffff; vertical-align: middle; border-top: 1px solid #d1d9e0b3
+                td  display: table-cell; color: #1f2328; padding: 6px 13px 6px 13px; vertical-align: middle; border-top: 1px solid #d1d9e0; border-right: 1px solid #d1d9e0; border-bottom: 1px solid #d1d9e0; border-left: 1px solid #d1d9e0
+                  a  display: inline; color: #0969da
+                td  display: table-cell; color: #1f2328; padding: 6px 13px 6px 13px; vertical-align: middle; border-top: 1px solid #d1d9e0; border-right: 1px solid #d1d9e0; border-bottom: 1px solid #d1d9e0; border-left: 1px solid #d1d9e0
+                  code  display: inline; white-space: break-spaces; color: #1f2328; background-color: #818b981f; padding: 3.2px 6.4px 3.2px 6.4px
+                td  display: table-cell; color: #1f2328; padding: 6px 13px 6px 13px; vertical-align: middle; border-top: 1px solid #d1d9e0; border-right: 1px solid #d1d9e0; border-bottom: 1px solid #d1d9e0; border-left: 1px solid #d1d9e0
+                td  display: table-cell; color: #1f2328; padding: 6px 13px 6px 13px; vertical-align: middle; border-top: 1px solid #d1d9e0; border-right: 1px solid #d1d9e0; border-bottom: 1px solid #d1d9e0; border-left: 1px solid #d1d9e0
+              tr  display: table-row; color: #1f2328; background-color: #f6f8fa; vertical-align: middle; border-top: 1px solid #d1d9e0b3
+                td  display: table-cell; color: #1f2328; padding: 6px 13px 6px 13px; vertical-align: middle; border-top: 1px solid #d1d9e0; border-right: 1px solid #d1d9e0; border-bottom: 1px solid #d1d9e0; border-left: 1px solid #d1d9e0
+                  a  display: inline; color: #0969da
+                td  display: table-cell; color: #1f2328; padding: 6px 13px 6px 13px; vertical-align: middle; border-top: 1px solid #d1d9e0; border-right: 1px solid #d1d9e0; border-bottom: 1px solid #d1d9e0; border-left: 1px solid #d1d9e0
+                  code  display: inline; white-space: break-spaces; color: #1f2328; background-color: #818b981f; padding: 3.2px 6.4px 3.2px 6.4px
+                td  display: table-cell; color: #1f2328; padding: 6px 13px 6px 13px; vertical-align: middle; border-top: 1px solid #d1d9e0; border-right: 1px solid #d1d9e0; border-bottom: 1px solid #d1d9e0; border-left: 1px solid #d1d9e0
+                td  display: table-cell; color: #1f2328; padding: 6px 13px 6px 13px; vertical-align: middle; border-top: 1px solid #d1d9e0; border-right: 1px solid #d1d9e0; border-bottom: 1px solid #d1d9e0; border-left: 1px solid #d1d9e0
+              tr  display: table-row; color: #1f2328; background-color: #ffffff; vertical-align: middle; border-top: 1px solid #d1d9e0b3
+                td  display: table-cell; color: #1f2328; padding: 6px 13px 6px 13px; vertical-align: middle; border-top: 1px solid #d1d9e0; border-right: 1px solid #d1d9e0; border-bottom: 1px solid #d1d9e0; border-left: 1px solid #d1d9e0
+                  a  display: inline; color: #0969da
+                td  display: table-cell; color: #1f2328; padding: 6px 13px 6px 13px; vertical-align: middle; border-top: 1px solid #d1d9e0; border-right: 1px solid #d1d9e0; border-bottom: 1px solid #d1d9e0; border-left: 1px solid #d1d9e0
+                  code  display: inline; white-space: break-spaces; color: #1f2328; background-color: #818b981f; padding: 3.2px 6.4px 3.2px 6.4px
+                td  display: table-cell; color: #1f2328; padding: 6px 13px 6px 13px; vertical-align: middle; border-top: 1px solid #d1d9e0; border-right: 1px solid #d1d9e0; border-bottom: 1px solid #d1d9e0; border-left: 1px solid #d1d9e0
+                td  display: table-cell; color: #1f2328; padding: 6px 13px 6px 13px; vertical-align: middle; border-top: 1px solid #d1d9e0; border-right: 1px solid #d1d9e0; border-bottom: 1px solid #d1d9e0; border-left: 1px solid #d1d9e0
+              tr  display: table-row; color: #1f2328; background-color: #f6f8fa; vertical-align: middle; border-top: 1px solid #d1d9e0b3
+                td  display: table-cell; color: #1f2328; padding: 6px 13px 6px 13px; vertical-align: middle; border-top: 1px solid #d1d9e0; border-right: 1px solid #d1d9e0; border-bottom: 1px solid #d1d9e0; border-left: 1px solid #d1d9e0
+                  a  display: inline; color: #0969da
+                td  display: table-cell; color: #1f2328; padding: 6px 13px 6px 13px; vertical-align: middle; border-top: 1px solid #d1d9e0; border-right: 1px solid #d1d9e0; border-bottom: 1px solid #d1d9e0; border-left: 1px solid #d1d9e0
+                  code  display: inline; white-space: break-spaces; color: #1f2328; background-color: #818b981f; padding: 3.2px 6.4px 3.2px 6.4px
+                td  display: table-cell; color: #1f2328; padding: 6px 13px 6px 13px; vertical-align: middle; border-top: 1px solid #d1d9e0; border-right: 1px solid #d1d9e0; border-bottom: 1px solid #d1d9e0; border-left: 1px solid #d1d9e0
+                td  display: table-cell; color: #1f2328; padding: 6px 13px 6px 13px; vertical-align: middle; border-top: 1px solid #d1d9e0; border-right: 1px solid #d1d9e0; border-bottom: 1px solid #d1d9e0; border-left: 1px solid #d1d9e0
+        p  display: block; color: #1f2328; margin: 0px 0px 16px 0px
+        markdown-accessiblity-table  display: inline; color: #1f2328
+          table  display: block; color: #1f2328; margin: 0px 0px 16px 0px; max-width: 100%; overflow: auto auto
+            thead  display: table-header-group; color: #1f2328; vertical-align: middle
+              tr  display: table-row; color: #1f2328; background-color: #ffffff; vertical-align: middle; border-top: 1px solid #d1d9e0b3
+                th  display: table-cell; color: #1f2328; font-weight: 600; padding: 6px 13px 6px 13px; text-align: center; vertical-align: middle; border-top: 1px solid #d1d9e0; border-right: 1px solid #d1d9e0; border-bottom: 1px solid #d1d9e0; border-left: 1px solid #d1d9e0
+                th  display: table-cell; color: #1f2328; font-weight: 600; padding: 6px 13px 6px 13px; text-align: center; vertical-align: middle; border-top: 1px solid #d1d9e0; border-right: 1px solid #d1d9e0; border-bottom: 1px solid #d1d9e0; border-left: 1px solid #d1d9e0
+                th  display: table-cell; color: #1f2328; font-weight: 600; padding: 6px 13px 6px 13px; text-align: center; vertical-align: middle; border-top: 1px solid #d1d9e0; border-right: 1px solid #d1d9e0; border-bottom: 1px solid #d1d9e0; border-left: 1px solid #d1d9e0
+                th  display: table-cell; color: #1f2328; font-weight: 600; padding: 6px 13px 6px 13px; text-align: center; vertical-align: middle; border-top: 1px solid #d1d9e0; border-right: 1px solid #d1d9e0; border-bottom: 1px solid #d1d9e0; border-left: 1px solid #d1d9e0
+            tbody  display: table-row-group; color: #1f2328; vertical-align: middle
+              tr  display: table-row; color: #1f2328; background-color: #ffffff; vertical-align: middle; border-top: 1px solid #d1d9e0b3
+                td  display: table-cell; color: #1f2328; padding: 6px 13px 6px 13px; vertical-align: middle; border-top: 1px solid #d1d9e0; border-right: 1px solid #d1d9e0; border-bottom: 1px solid #d1d9e0; border-left: 1px solid #d1d9e0
+                td  display: table-cell; color: #1f2328; padding: 6px 13px 6px 13px; vertical-align: middle; border-top: 1px solid #d1d9e0; border-right: 1px solid #d1d9e0; border-bottom: 1px solid #d1d9e0; border-left: 1px solid #d1d9e0
+                  code  display: inline; white-space: break-spaces; color: #1f2328; background-color: #818b981f; padding: 3.2px 6.4px 3.2px 6.4px
+                td  display: table-cell; color: #1f2328; padding: 6px 13px 6px 13px; vertical-align: middle; border-top: 1px solid #d1d9e0; border-right: 1px solid #d1d9e0; border-bottom: 1px solid #d1d9e0; border-left: 1px solid #d1d9e0
+                td  display: table-cell; color: #1f2328; padding: 6px 13px 6px 13px; vertical-align: middle; border-top: 1px solid #d1d9e0; border-right: 1px solid #d1d9e0; border-bottom: 1px solid #d1d9e0; border-left: 1px solid #d1d9e0
+                  strong  display: inline; color: #1f2328; font-weight: 600
+              tr  display: table-row; color: #1f2328; background-color: #f6f8fa; vertical-align: middle; border-top: 1px solid #d1d9e0b3
+                td  display: table-cell; color: #1f2328; padding: 6px 13px 6px 13px; vertical-align: middle; border-top: 1px solid #d1d9e0; border-right: 1px solid #d1d9e0; border-bottom: 1px solid #d1d9e0; border-left: 1px solid #d1d9e0
+                  a  display: inline; color: #0969da
+                td  display: table-cell; color: #1f2328; padding: 6px 13px 6px 13px; vertical-align: middle; border-top: 1px solid #d1d9e0; border-right: 1px solid #d1d9e0; border-bottom: 1px solid #d1d9e0; border-left: 1px solid #d1d9e0
+                  code  display: inline; white-space: break-spaces; color: #1f2328; background-color: #818b981f; padding: 3.2px 6.4px 3.2px 6.4px
+                td  display: table-cell; color: #1f2328; padding: 6px 13px 6px 13px; vertical-align: middle; border-top: 1px solid #d1d9e0; border-right: 1px solid #d1d9e0; border-bottom: 1px solid #d1d9e0; border-left: 1px solid #d1d9e0
+                td  display: table-cell; color: #1f2328; padding: 6px 13px 6px 13px; vertical-align: middle; border-top: 1px solid #d1d9e0; border-right: 1px solid #d1d9e0; border-bottom: 1px solid #d1d9e0; border-left: 1px solid #d1d9e0
+              tr  display: table-row; color: #1f2328; background-color: #ffffff; vertical-align: middle; border-top: 1px solid #d1d9e0b3
+                td  display: table-cell; color: #1f2328; padding: 6px 13px 6px 13px; vertical-align: middle; border-top: 1px solid #d1d9e0; border-right: 1px solid #d1d9e0; border-bottom: 1px solid #d1d9e0; border-left: 1px solid #d1d9e0
+                  a  display: inline; color: #0969da
+                td  display: table-cell; color: #1f2328; padding: 6px 13px 6px 13px; vertical-align: middle; border-top: 1px solid #d1d9e0; border-right: 1px solid #d1d9e0; border-bottom: 1px solid #d1d9e0; border-left: 1px solid #d1d9e0
+                  code  display: inline; white-space: break-spaces; color: #1f2328; background-color: #818b981f; padding: 3.2px 6.4px 3.2px 6.4px
+                td  display: table-cell; color: #1f2328; padding: 6px 13px 6px 13px; vertical-align: middle; border-top: 1px solid #d1d9e0; border-right: 1px solid #d1d9e0; border-bottom: 1px solid #d1d9e0; border-left: 1px solid #d1d9e0
+                td  display: table-cell; color: #1f2328; padding: 6px 13px 6px 13px; vertical-align: middle; border-top: 1px solid #d1d9e0; border-right: 1px solid #d1d9e0; border-bottom: 1px solid #d1d9e0; border-left: 1px solid #d1d9e0
+        p  display: block; color: #1f2328; margin: 0px 0px 16px 0px
+          a  display: inline; color: #0969da
+            code  display: inline; white-space: break-spaces; color: #0969da; background-color: #818b981f; padding: 3.2px 6.4px 3.2px 6.4px
+        markdown-accessiblity-table  display: inline; color: #1f2328
+          table  display: block; color: #1f2328; margin: 0px 0px 16px 0px; max-width: 100%; overflow: auto auto
+            thead  display: table-header-group; color: #1f2328; vertical-align: middle
+              tr  display: table-row; color: #1f2328; background-color: #ffffff; vertical-align: middle; border-top: 1px solid #d1d9e0b3
+                th  display: table-cell; color: #1f2328; font-weight: 600; padding: 6px 13px 6px 13px; text-align: center; vertical-align: middle; border-top: 1px solid #d1d9e0; border-right: 1px solid #d1d9e0; border-bottom: 1px solid #d1d9e0; border-left: 1px solid #d1d9e0
+                th  display: table-cell; color: #1f2328; font-weight: 600; padding: 6px 13px 6px 13px; text-align: center; vertical-align: middle; border-top: 1px solid #d1d9e0; border-right: 1px solid #d1d9e0; border-bottom: 1px solid #d1d9e0; border-left: 1px solid #d1d9e0
+                th  display: table-cell; color: #1f2328; font-weight: 600; padding: 6px 13px 6px 13px; text-align: center; vertical-align: middle; border-top: 1px solid #d1d9e0; border-right: 1px solid #d1d9e0; border-bottom: 1px solid #d1d9e0; border-left: 1px solid #d1d9e0
+                th  display: table-cell; color: #1f2328; font-weight: 600; padding: 6px 13px 6px 13px; text-align: center; vertical-align: middle; border-top: 1px solid #d1d9e0; border-right: 1px solid #d1d9e0; border-bottom: 1px solid #d1d9e0; border-left: 1px solid #d1d9e0
+            tbody  display: table-row-group; color: #1f2328; vertical-align: middle
+              tr  display: table-row; color: #1f2328; background-color: #ffffff; vertical-align: middle; border-top: 1px solid #d1d9e0b3
+                td  display: table-cell; color: #1f2328; padding: 6px 13px 6px 13px; vertical-align: middle; border-top: 1px solid #d1d9e0; border-right: 1px solid #d1d9e0; border-bottom: 1px solid #d1d9e0; border-left: 1px solid #d1d9e0
+                td  display: table-cell; color: #1f2328; padding: 6px 13px 6px 13px; vertical-align: middle; border-top: 1px solid #d1d9e0; border-right: 1px solid #d1d9e0; border-bottom: 1px solid #d1d9e0; border-left: 1px solid #d1d9e0
+                  code  display: inline; white-space: break-spaces; color: #1f2328; background-color: #818b981f; padding: 3.2px 6.4px 3.2px 6.4px
+                td  display: table-cell; color: #1f2328; padding: 6px 13px 6px 13px; vertical-align: middle; border-top: 1px solid #d1d9e0; border-right: 1px solid #d1d9e0; border-bottom: 1px solid #d1d9e0; border-left: 1px solid #d1d9e0
+                td  display: table-cell; color: #1f2328; padding: 6px 13px 6px 13px; vertical-align: middle; border-top: 1px solid #d1d9e0; border-right: 1px solid #d1d9e0; border-bottom: 1px solid #d1d9e0; border-left: 1px solid #d1d9e0
+                  strong  display: inline; color: #1f2328; font-weight: 600
+              tr  display: table-row; color: #1f2328; background-color: #f6f8fa; vertical-align: middle; border-top: 1px solid #d1d9e0b3
+                td  display: table-cell; color: #1f2328; padding: 6px 13px 6px 13px; vertical-align: middle; border-top: 1px solid #d1d9e0; border-right: 1px solid #d1d9e0; border-bottom: 1px solid #d1d9e0; border-left: 1px solid #d1d9e0
+                  a  display: inline; color: #0969da
+                td  display: table-cell; color: #1f2328; padding: 6px 13px 6px 13px; vertical-align: middle; border-top: 1px solid #d1d9e0; border-right: 1px solid #d1d9e0; border-bottom: 1px solid #d1d9e0; border-left: 1px solid #d1d9e0
+                  code  display: inline; white-space: break-spaces; color: #1f2328; background-color: #818b981f; padding: 3.2px 6.4px 3.2px 6.4px
+                td  display: table-cell; color: #1f2328; padding: 6px 13px 6px 13px; vertical-align: middle; border-top: 1px solid #d1d9e0; border-right: 1px solid #d1d9e0; border-bottom: 1px solid #d1d9e0; border-left: 1px solid #d1d9e0
+                td  display: table-cell; color: #1f2328; padding: 6px 13px 6px 13px; vertical-align: middle; border-top: 1px solid #d1d9e0; border-right: 1px solid #d1d9e0; border-bottom: 1px solid #d1d9e0; border-left: 1px solid #d1d9e0
+              tr  display: table-row; color: #1f2328; background-color: #ffffff; vertical-align: middle; border-top: 1px solid #d1d9e0b3
+                td  display: table-cell; color: #1f2328; padding: 6px 13px 6px 13px; vertical-align: middle; border-top: 1px solid #d1d9e0; border-right: 1px solid #d1d9e0; border-bottom: 1px solid #d1d9e0; border-left: 1px solid #d1d9e0
+                  a  display: inline; color: #0969da
+                td  display: table-cell; color: #1f2328; padding: 6px 13px 6px 13px; vertical-align: middle; border-top: 1px solid #d1d9e0; border-right: 1px solid #d1d9e0; border-bottom: 1px solid #d1d9e0; border-left: 1px solid #d1d9e0
+                  code  display: inline; white-space: break-spaces; color: #1f2328; background-color: #818b981f; padding: 3.2px 6.4px 3.2px 6.4px
+                td  display: table-cell; color: #1f2328; padding: 6px 13px 6px 13px; vertical-align: middle; border-top: 1px solid #d1d9e0; border-right: 1px solid #d1d9e0; border-bottom: 1px solid #d1d9e0; border-left: 1px solid #d1d9e0
+                td  display: table-cell; color: #1f2328; padding: 6px 13px 6px 13px; vertical-align: middle; border-top: 1px solid #d1d9e0; border-right: 1px solid #d1d9e0; border-bottom: 1px solid #d1d9e0; border-left: 1px solid #d1d9e0
+        p  display: block; color: #1f2328; margin: 0px 0px 16px 0px
+          code  display: inline; white-space: break-spaces; color: #1f2328; background-color: #818b981f; padding: 3.2px 6.4px 3.2px 6.4px
+          code  display: inline; white-space: break-spaces; color: #1f2328; background-color: #818b981f; padding: 3.2px 6.4px 3.2px 6.4px
+          code  display: inline; white-space: break-spaces; color: #1f2328; background-color: #818b981f; padding: 3.2px 6.4px 3.2px 6.4px
+          code  display: inline; white-space: break-spaces; color: #1f2328; background-color: #818b981f; padding: 3.2px 6.4px 3.2px 6.4px
+        p  display: block; color: #1f2328; margin: 0px 0px 16px 0px
+        markdown-accessiblity-table  display: inline; color: #1f2328
+          table  display: block; color: #1f2328; margin: 0px 0px 16px 0px; max-width: 100%; overflow: auto auto
+            thead  display: table-header-group; color: #1f2328; vertical-align: middle
+              tr  display: table-row; color: #1f2328; background-color: #ffffff; vertical-align: middle; border-top: 1px solid #d1d9e0b3
+                th  display: table-cell; color: #1f2328; font-weight: 600; padding: 6px 13px 6px 13px; text-align: center; vertical-align: middle; border-top: 1px solid #d1d9e0; border-right: 1px solid #d1d9e0; border-bottom: 1px solid #d1d9e0; border-left: 1px solid #d1d9e0
+                th  display: table-cell; color: #1f2328; font-weight: 600; padding: 6px 13px 6px 13px; text-align: center; vertical-align: middle; border-top: 1px solid #d1d9e0; border-right: 1px solid #d1d9e0; border-bottom: 1px solid #d1d9e0; border-left: 1px solid #d1d9e0
+                th  display: table-cell; color: #1f2328; font-weight: 600; padding: 6px 13px 6px 13px; text-align: center; vertical-align: middle; border-top: 1px solid #d1d9e0; border-right: 1px solid #d1d9e0; border-bottom: 1px solid #d1d9e0; border-left: 1px solid #d1d9e0
+                th  display: table-cell; color: #1f2328; font-weight: 600; padding: 6px 13px 6px 13px; text-align: center; vertical-align: middle; border-top: 1px solid #d1d9e0; border-right: 1px solid #d1d9e0; border-bottom: 1px solid #d1d9e0; border-left: 1px solid #d1d9e0
+            tbody  display: table-row-group; color: #1f2328; vertical-align: middle
+              tr  display: table-row; color: #1f2328; background-color: #ffffff; vertical-align: middle; border-top: 1px solid #d1d9e0b3
+                td  display: table-cell; color: #1f2328; padding: 6px 13px 6px 13px; vertical-align: middle; border-top: 1px solid #d1d9e0; border-right: 1px solid #d1d9e0; border-bottom: 1px solid #d1d9e0; border-left: 1px solid #d1d9e0
+                td  display: table-cell; color: #1f2328; padding: 6px 13px 6px 13px; vertical-align: middle; border-top: 1px solid #d1d9e0; border-right: 1px solid #d1d9e0; border-bottom: 1px solid #d1d9e0; border-left: 1px solid #d1d9e0
+                  code  display: inline; white-space: break-spaces; color: #1f2328; background-color: #818b981f; padding: 3.2px 6.4px 3.2px 6.4px
+                td  display: table-cell; color: #1f2328; padding: 6px 13px 6px 13px; vertical-align: middle; border-top: 1px solid #d1d9e0; border-right: 1px solid #d1d9e0; border-bottom: 1px solid #d1d9e0; border-left: 1px solid #d1d9e0
+                td  display: table-cell; color: #1f2328; padding: 6px 13px 6px 13px; vertical-align: middle; border-top: 1px solid #d1d9e0; border-right: 1px solid #d1d9e0; border-bottom: 1px solid #d1d9e0; border-left: 1px solid #d1d9e0
+                  strong  display: inline; color: #1f2328; font-weight: 600
+              tr  display: table-row; color: #1f2328; background-color: #f6f8fa; vertical-align: middle; border-top: 1px solid #d1d9e0b3
+                td  display: table-cell; color: #1f2328; padding: 6px 13px 6px 13px; vertical-align: middle; border-top: 1px solid #d1d9e0; border-right: 1px solid #d1d9e0; border-bottom: 1px solid #d1d9e0; border-left: 1px solid #d1d9e0
+                  a  display: inline; color: #0969da
+                td  display: table-cell; color: #1f2328; padding: 6px 13px 6px 13px; vertical-align: middle; border-top: 1px solid #d1d9e0; border-right: 1px solid #d1d9e0; border-bottom: 1px solid #d1d9e0; border-left: 1px solid #d1d9e0
+                  code  display: inline; white-space: break-spaces; color: #1f2328; background-color: #818b981f; padding: 3.2px 6.4px 3.2px 6.4px
+                td  display: table-cell; color: #1f2328; padding: 6px 13px 6px 13px; vertical-align: middle; border-top: 1px solid #d1d9e0; border-right: 1px solid #d1d9e0; border-bottom: 1px solid #d1d9e0; border-left: 1px solid #d1d9e0
+                td  display: table-cell; color: #1f2328; padding: 6px 13px 6px 13px; vertical-align: middle; border-top: 1px solid #d1d9e0; border-right: 1px solid #d1d9e0; border-bottom: 1px solid #d1d9e0; border-left: 1px solid #d1d9e0
+              tr  display: table-row; color: #1f2328; background-color: #ffffff; vertical-align: middle; border-top: 1px solid #d1d9e0b3
+                td  display: table-cell; color: #1f2328; padding: 6px 13px 6px 13px; vertical-align: middle; border-top: 1px solid #d1d9e0; border-right: 1px solid #d1d9e0; border-bottom: 1px solid #d1d9e0; border-left: 1px solid #d1d9e0
+                  a  display: inline; color: #0969da
+                td  display: table-cell; color: #1f2328; padding: 6px 13px 6px 13px; vertical-align: middle; border-top: 1px solid #d1d9e0; border-right: 1px solid #d1d9e0; border-bottom: 1px solid #d1d9e0; border-left: 1px solid #d1d9e0
+                  code  display: inline; white-space: break-spaces; color: #1f2328; background-color: #818b981f; padding: 3.2px 6.4px 3.2px 6.4px
+                td  display: table-cell; color: #1f2328; padding: 6px 13px 6px 13px; vertical-align: middle; border-top: 1px solid #d1d9e0; border-right: 1px solid #d1d9e0; border-bottom: 1px solid #d1d9e0; border-left: 1px solid #d1d9e0
+                td  display: table-cell; color: #1f2328; padding: 6px 13px 6px 13px; vertical-align: middle; border-top: 1px solid #d1d9e0; border-right: 1px solid #d1d9e0; border-bottom: 1px solid #d1d9e0; border-left: 1px solid #d1d9e0
+        p  display: block; color: #1f2328; margin: 0px 0px 16px 0px
+        markdown-accessiblity-table  display: inline; color: #1f2328
+          table  display: block; color: #1f2328; margin: 0px 0px 16px 0px; max-width: 100%; overflow: auto auto
+            thead  display: table-header-group; color: #1f2328; vertical-align: middle
+              tr  display: table-row; color: #1f2328; background-color: #ffffff; vertical-align: middle; border-top: 1px solid #d1d9e0b3
+                th  display: table-cell; color: #1f2328; font-weight: 600; padding: 6px 13px 6px 13px; text-align: center; vertical-align: middle; border-top: 1px solid #d1d9e0; border-right: 1px solid #d1d9e0; border-bottom: 1px solid #d1d9e0; border-left: 1px solid #d1d9e0
+                th  display: table-cell; color: #1f2328; font-weight: 600; padding: 6px 13px 6px 13px; text-align: center; vertical-align: middle; border-top: 1px solid #d1d9e0; border-right: 1px solid #d1d9e0; border-bottom: 1px solid #d1d9e0; border-left: 1px solid #d1d9e0
+                th  display: table-cell; color: #1f2328; font-weight: 600; padding: 6px 13px 6px 13px; text-align: center; vertical-align: middle; border-top: 1px solid #d1d9e0; border-right: 1px solid #d1d9e0; border-bottom: 1px solid #d1d9e0; border-left: 1px solid #d1d9e0
+                th  display: table-cell; color: #1f2328; font-weight: 600; padding: 6px 13px 6px 13px; text-align: center; vertical-align: middle; border-top: 1px solid #d1d9e0; border-right: 1px solid #d1d9e0; border-bottom: 1px solid #d1d9e0; border-left: 1px solid #d1d9e0
+            tbody  display: table-row-group; color: #1f2328; vertical-align: middle
+              tr  display: table-row; color: #1f2328; background-color: #ffffff; vertical-align: middle; border-top: 1px solid #d1d9e0b3
+                td  display: table-cell; color: #1f2328; padding: 6px 13px 6px 13px; vertical-align: middle; border-top: 1px solid #d1d9e0; border-right: 1px solid #d1d9e0; border-bottom: 1px solid #d1d9e0; border-left: 1px solid #d1d9e0
+                td  display: table-cell; color: #1f2328; padding: 6px 13px 6px 13px; vertical-align: middle; border-top: 1px solid #d1d9e0; border-right: 1px solid #d1d9e0; border-bottom: 1px solid #d1d9e0; border-left: 1px solid #d1d9e0
+                  code  display: inline; white-space: break-spaces; color: #1f2328; background-color: #818b981f; padding: 3.2px 6.4px 3.2px 6.4px
+                td  display: table-cell; color: #1f2328; padding: 6px 13px 6px 13px; vertical-align: middle; border-top: 1px solid #d1d9e0; border-right: 1px solid #d1d9e0; border-bottom: 1px solid #d1d9e0; border-left: 1px solid #d1d9e0
+                td  display: table-cell; color: #1f2328; padding: 6px 13px 6px 13px; vertical-align: middle; border-top: 1px solid #d1d9e0; border-right: 1px solid #d1d9e0; border-bottom: 1px solid #d1d9e0; border-left: 1px solid #d1d9e0
+                  strong  display: inline; color: #1f2328; font-weight: 600
+              tr  display: table-row; color: #1f2328; background-color: #f6f8fa; vertical-align: middle; border-top: 1px solid #d1d9e0b3
+                td  display: table-cell; color: #1f2328; padding: 6px 13px 6px 13px; vertical-align: middle; border-top: 1px solid #d1d9e0; border-right: 1px solid #d1d9e0; border-bottom: 1px solid #d1d9e0; border-left: 1px solid #d1d9e0
+                  a  display: inline; color: #0969da
+                td  display: table-cell; color: #1f2328; padding: 6px 13px 6px 13px; vertical-align: middle; border-top: 1px solid #d1d9e0; border-right: 1px solid #d1d9e0; border-bottom: 1px solid #d1d9e0; border-left: 1px solid #d1d9e0
+                  code  display: inline; white-space: break-spaces; color: #1f2328; background-color: #818b981f; padding: 3.2px 6.4px 3.2px 6.4px
+                td  display: table-cell; color: #1f2328; padding: 6px 13px 6px 13px; vertical-align: middle; border-top: 1px solid #d1d9e0; border-right: 1px solid #d1d9e0; border-bottom: 1px solid #d1d9e0; border-left: 1px solid #d1d9e0
+                td  display: table-cell; color: #1f2328; padding: 6px 13px 6px 13px; vertical-align: middle; border-top: 1px solid #d1d9e0; border-right: 1px solid #d1d9e0; border-bottom: 1px solid #d1d9e0; border-left: 1px solid #d1d9e0
+              tr  display: table-row; color: #1f2328; background-color: #ffffff; vertical-align: middle; border-top: 1px solid #d1d9e0b3
+                td  display: table-cell; color: #1f2328; padding: 6px 13px 6px 13px; vertical-align: middle; border-top: 1px solid #d1d9e0; border-right: 1px solid #d1d9e0; border-bottom: 1px solid #d1d9e0; border-left: 1px solid #d1d9e0
+                  a  display: inline; color: #0969da
+                td  display: table-cell; color: #1f2328; padding: 6px 13px 6px 13px; vertical-align: middle; border-top: 1px solid #d1d9e0; border-right: 1px solid #d1d9e0; border-bottom: 1px solid #d1d9e0; border-left: 1px solid #d1d9e0
+                  code  display: inline; white-space: break-spaces; color: #1f2328; background-color: #818b981f; padding: 3.2px 6.4px 3.2px 6.4px
+                td  display: table-cell; color: #1f2328; padding: 6px 13px 6px 13px; vertical-align: middle; border-top: 1px solid #d1d9e0; border-right: 1px solid #d1d9e0; border-bottom: 1px solid #d1d9e0; border-left: 1px solid #d1d9e0
+                td  display: table-cell; color: #1f2328; padding: 6px 13px 6px 13px; vertical-align: middle; border-top: 1px solid #d1d9e0; border-right: 1px solid #d1d9e0; border-bottom: 1px solid #d1d9e0; border-left: 1px solid #d1d9e0
+              tr  display: table-row; color: #1f2328; background-color: #f6f8fa; vertical-align: middle; border-top: 1px solid #d1d9e0b3
+                td  display: table-cell; color: #1f2328; padding: 6px 13px 6px 13px; vertical-align: middle; border-top: 1px solid #d1d9e0; border-right: 1px solid #d1d9e0; border-bottom: 1px solid #d1d9e0; border-left: 1px solid #d1d9e0
+                  a  display: inline; color: #0969da
+                td  display: table-cell; color: #1f2328; padding: 6px 13px 6px 13px; vertical-align: middle; border-top: 1px solid #d1d9e0; border-right: 1px solid #d1d9e0; border-bottom: 1px solid #d1d9e0; border-left: 1px solid #d1d9e0
+                  code  display: inline; white-space: break-spaces; color: #1f2328; background-color: #818b981f; padding: 3.2px 6.4px 3.2px 6.4px
+                td  display: table-cell; color: #1f2328; padding: 6px 13px 6px 13px; vertical-align: middle; border-top: 1px solid #d1d9e0; border-right: 1px solid #d1d9e0; border-bottom: 1px solid #d1d9e0; border-left: 1px solid #d1d9e0
+                td  display: table-cell; color: #1f2328; padding: 6px 13px 6px 13px; vertical-align: middle; border-top: 1px solid #d1d9e0; border-right: 1px solid #d1d9e0; border-bottom: 1px solid #d1d9e0; border-left: 1px solid #d1d9e0
+        p  display: block; color: #1f2328; margin: 0px 0px 16px 0px
+        markdown-accessiblity-table  display: inline; color: #1f2328
+          table  display: block; color: #1f2328; margin: 0px 0px 16px 0px; max-width: 100%; overflow: auto auto
+            thead  display: table-header-group; color: #1f2328; vertical-align: middle
+              tr  display: table-row; color: #1f2328; background-color: #ffffff; vertical-align: middle; border-top: 1px solid #d1d9e0b3
+                th  display: table-cell; color: #1f2328; font-weight: 600; padding: 6px 13px 6px 13px; text-align: center; vertical-align: middle; border-top: 1px solid #d1d9e0; border-right: 1px solid #d1d9e0; border-bottom: 1px solid #d1d9e0; border-left: 1px solid #d1d9e0
+                th  display: table-cell; color: #1f2328; font-weight: 600; padding: 6px 13px 6px 13px; text-align: center; vertical-align: middle; border-top: 1px solid #d1d9e0; border-right: 1px solid #d1d9e0; border-bottom: 1px solid #d1d9e0; border-left: 1px solid #d1d9e0
+                th  display: table-cell; color: #1f2328; font-weight: 600; padding: 6px 13px 6px 13px; text-align: center; vertical-align: middle; border-top: 1px solid #d1d9e0; border-right: 1px solid #d1d9e0; border-bottom: 1px solid #d1d9e0; border-left: 1px solid #d1d9e0
+                th  display: table-cell; color: #1f2328; font-weight: 600; padding: 6px 13px 6px 13px; text-align: center; vertical-align: middle; border-top: 1px solid #d1d9e0; border-right: 1px solid #d1d9e0; border-bottom: 1px solid #d1d9e0; border-left: 1px solid #d1d9e0
+            tbody  display: table-row-group; color: #1f2328; vertical-align: middle
+              tr  display: table-row; color: #1f2328; background-color: #ffffff; vertical-align: middle; border-top: 1px solid #d1d9e0b3
+                td  display: table-cell; color: #1f2328; padding: 6px 13px 6px 13px; vertical-align: middle; border-top: 1px solid #d1d9e0; border-right: 1px solid #d1d9e0; border-bottom: 1px solid #d1d9e0; border-left: 1px solid #d1d9e0
+                td  display: table-cell; color: #1f2328; padding: 6px 13px 6px 13px; vertical-align: middle; border-top: 1px solid #d1d9e0; border-right: 1px solid #d1d9e0; border-bottom: 1px solid #d1d9e0; border-left: 1px solid #d1d9e0
+                  code  display: inline; white-space: break-spaces; color: #1f2328; background-color: #818b981f; padding: 3.2px 6.4px 3.2px 6.4px
+                td  display: table-cell; color: #1f2328; padding: 6px 13px 6px 13px; vertical-align: middle; border-top: 1px solid #d1d9e0; border-right: 1px solid #d1d9e0; border-bottom: 1px solid #d1d9e0; border-left: 1px solid #d1d9e0
+                td  display: table-cell; color: #1f2328; padding: 6px 13px 6px 13px; vertical-align: middle; border-top: 1px solid #d1d9e0; border-right: 1px solid #d1d9e0; border-bottom: 1px solid #d1d9e0; border-left: 1px solid #d1d9e0
+                  strong  display: inline; color: #1f2328; font-weight: 600
+              tr  display: table-row; color: #1f2328; background-color: #f6f8fa; vertical-align: middle; border-top: 1px solid #d1d9e0b3
+                td  display: table-cell; color: #1f2328; padding: 6px 13px 6px 13px; vertical-align: middle; border-top: 1px solid #d1d9e0; border-right: 1px solid #d1d9e0; border-bottom: 1px solid #d1d9e0; border-left: 1px solid #d1d9e0
+                  a  display: inline; color: #0969da
+                td  display: table-cell; color: #1f2328; padding: 6px 13px 6px 13px; vertical-align: middle; border-top: 1px solid #d1d9e0; border-right: 1px solid #d1d9e0; border-bottom: 1px solid #d1d9e0; border-left: 1px solid #d1d9e0
+                  code  display: inline; white-space: break-spaces; color: #1f2328; background-color: #818b981f; padding: 3.2px 6.4px 3.2px 6.4px
+                td  display: table-cell; color: #1f2328; padding: 6px 13px 6px 13px; vertical-align: middle; border-top: 1px solid #d1d9e0; border-right: 1px solid #d1d9e0; border-bottom: 1px solid #d1d9e0; border-left: 1px solid #d1d9e0
+                td  display: table-cell; color: #1f2328; padding: 6px 13px 6px 13px; vertical-align: middle; border-top: 1px solid #d1d9e0; border-right: 1px solid #d1d9e0; border-bottom: 1px solid #d1d9e0; border-left: 1px solid #d1d9e0
+              tr  display: table-row; color: #1f2328; background-color: #ffffff; vertical-align: middle; border-top: 1px solid #d1d9e0b3
+                td  display: table-cell; color: #1f2328; padding: 6px 13px 6px 13px; vertical-align: middle; border-top: 1px solid #d1d9e0; border-right: 1px solid #d1d9e0; border-bottom: 1px solid #d1d9e0; border-left: 1px solid #d1d9e0
+                  a  display: inline; color: #0969da
+                td  display: table-cell; color: #1f2328; padding: 6px 13px 6px 13px; vertical-align: middle; border-top: 1px solid #d1d9e0; border-right: 1px solid #d1d9e0; border-bottom: 1px solid #d1d9e0; border-left: 1px solid #d1d9e0
+                  code  display: inline; white-space: break-spaces; color: #1f2328; background-color: #818b981f; padding: 3.2px 6.4px 3.2px 6.4px
+                td  display: table-cell; color: #1f2328; padding: 6px 13px 6px 13px; vertical-align: middle; border-top: 1px solid #d1d9e0; border-right: 1px solid #d1d9e0; border-bottom: 1px solid #d1d9e0; border-left: 1px solid #d1d9e0
+                td  display: table-cell; color: #1f2328; padding: 6px 13px 6px 13px; vertical-align: middle; border-top: 1px solid #d1d9e0; border-right: 1px solid #d1d9e0; border-bottom: 1px solid #d1d9e0; border-left: 1px solid #d1d9e0
+        div  display: block; color: #1f2328
+          h3  display: block; color: #1f2328; font-weight: 600; margin: 24px 0px 16px 0px
+          a#user-content-why-should-i-use-ripgrep  display: block; color: #0969da; margin: 0px 0px 0px -20px; padding: 0px 4px 0px 0px; float: left
+            svg  display: inline-block; color: #0969da
+              path  display: inline; color: #0969da
+        ul  display: block; color: #1f2328; margin: 0px 0px 16px 0px; padding: 0px 0px 0px 32px
+          li  display: list-item; color: #1f2328
+            a  display: inline; color: #0969da
+          li  display: list-item; color: #1f2328; margin: 4px 0px 0px 0px
+            a  display: inline; color: #0969da
+            a  display: inline; color: #0969da
+            code  display: inline; white-space: break-spaces; color: #1f2328; background-color: #818b981f; padding: 3.2px 6.4px 3.2px 6.4px
+            code  display: inline; white-space: break-spaces; color: #1f2328; background-color: #818b981f; padding: 3.2px 6.4px 3.2px 6.4px
+            code  display: inline; white-space: break-spaces; color: #1f2328; background-color: #818b981f; padding: 3.2px 6.4px 3.2px 6.4px
+            code  display: inline; white-space: break-spaces; color: #1f2328; background-color: #818b981f; padding: 3.2px 6.4px 3.2px 6.4px
+          li  display: list-item; color: #1f2328; margin: 4px 0px 0px 0px
+            a  display: inline; color: #0969da
+            code  display: inline; white-space: break-spaces; color: #1f2328; background-color: #818b981f; padding: 3.2px 6.4px 3.2px 6.4px
+            code  display: inline; white-space: break-spaces; color: #1f2328; background-color: #818b981f; padding: 3.2px 6.4px 3.2px 6.4px
+          li  display: list-item; color: #1f2328; margin: 4px 0px 0px 0px
+            code  display: inline; white-space: break-spaces; color: #1f2328; background-color: #818b981f; padding: 3.2px 6.4px 3.2px 6.4px
+          li  display: list-item; color: #1f2328; margin: 4px 0px 0px 0px
+            code  display: inline; white-space: break-spaces; color: #1f2328; background-color: #818b981f; padding: 3.2px 6.4px 3.2px 6.4px
+            code  display: inline; white-space: break-spaces; color: #1f2328; background-color: #818b981f; padding: 3.2px 6.4px 3.2px 6.4px
+            code  display: inline; white-space: break-spaces; color: #1f2328; background-color: #818b981f; padding: 3.2px 6.4px 3.2px 6.4px
+          li  display: list-item; color: #1f2328; margin: 4px 0px 0px 0px
+            a  display: inline; color: #0969da
+          li  display: list-item; color: #1f2328; margin: 4px 0px 0px 0px
+            a  display: inline; color: #0969da
+            code  display: inline; white-space: break-spaces; color: #1f2328; background-color: #818b981f; padding: 3.2px 6.4px 3.2px 6.4px
+          li  display: list-item; color: #1f2328; margin: 4px 0px 0px 0px
+            code  display: inline; white-space: break-spaces; color: #1f2328; background-color: #818b981f; padding: 3.2px 6.4px 3.2px 6.4px
+          li  display: list-item; color: #1f2328; margin: 4px 0px 0px 0px
+            a  display: inline; color: #0969da
+          li  display: list-item; color: #1f2328; margin: 4px 0px 0px 0px
+            a  display: inline; color: #0969da
+        p  display: block; color: #1f2328; margin: 0px 0px 16px 0px
+        div  display: block; color: #1f2328
+          h3  display: block; color: #1f2328; font-weight: 600; margin: 24px 0px 16px 0px
+          a#user-content-why-shouldnt-i-use-ripgrep  display: block; color: #0969da; margin: 0px 0px 0px -20px; padding: 0px 4px 0px 0px; float: left
+            svg  display: inline-block; color: #0969da
+              path  display: inline; color: #0969da
+        p  display: block; color: #1f2328; margin: 0px 0px 16px 0px
+        p  display: block; color: #1f2328; margin: 0px 0px 16px 0px
+        ul  display: block; color: #1f2328; margin: 0px 0px 16px 0px; padding: 0px 0px 0px 32px
+          li  display: list-item; color: #1f2328
+          li  display: list-item; color: #1f2328; margin: 4px 0px 0px 0px
+          li  display: list-item; color: #1f2328; margin: 4px 0px 0px 0px
+          li  display: list-item; color: #1f2328; margin: 4px 0px 0px 0px
+        div  display: block; color: #1f2328
+          h3  display: block; color: #1f2328; font-weight: 600; margin: 24px 0px 16px 0px
+          a#user-content-is-it-really-faster-than-everything-else  display: block; color: #0969da; margin: 0px 0px 0px -20px; padding: 0px 4px 0px 0px; float: left
+            svg  display: inline-block; color: #0969da
+              path  display: inline; color: #0969da
+        p  display: block; color: #1f2328; margin: 0px 0px 16px 0px
+          a  display: inline; color: #0969da
+        p  display: block; color: #1f2328; margin: 0px 0px 16px 0px
+        ul  display: block; color: #1f2328; margin: 0px 0px 16px 0px; padding: 0px 0px 0px 32px
+          li  display: list-item; color: #1f2328
+            a  display: inline; color: #0969da
+            code  display: inline; white-space: break-spaces; color: #1f2328; background-color: #818b981f; padding: 3.2px 6.4px 3.2px 6.4px
+          li  display: list-item; color: #1f2328; margin: 4px 0px 0px 0px
+          li  display: list-item; color: #1f2328; margin: 4px 0px 0px 0px
+          li  display: list-item; color: #1f2328; margin: 4px 0px 0px 0px
+            code  display: inline; white-space: break-spaces; color: #1f2328; background-color: #818b981f; padding: 3.2px 6.4px 3.2px 6.4px
+            a  display: inline; color: #0969da
+              code  display: inline; white-space: break-spaces; color: #0969da; background-color: #818b981f; padding: 3.2px 6.4px 3.2px 6.4px
+          li  display: list-item; color: #1f2328; margin: 4px 0px 0px 0px
+            a  display: inline; color: #0969da
+              code  display: inline; white-space: break-spaces; color: #0969da; background-color: #818b981f; padding: 3.2px 6.4px 3.2px 6.4px
+            a  display: inline; color: #0969da
+              code  display: inline; white-space: break-spaces; color: #0969da; background-color: #818b981f; padding: 3.2px 6.4px 3.2px 6.4px
+        div  display: block; color: #1f2328
+          h3  display: block; color: #1f2328; font-weight: 600; margin: 24px 0px 16px 0px
+          a#user-content-feature-comparison  display: block; color: #0969da; margin: 0px 0px 0px -20px; padding: 0px 4px 0px 0px; float: left
+            svg  display: inline-block; color: #0969da
+              path  display: inline; color: #0969da
+        p  display: block; color: #1f2328; margin: 0px 0px 16px 0px
+          a  display: inline; color: #0969da
+          a  display: inline; color: #0969da
+        p  display: block; color: #1f2328; margin: 0px 0px 16px 0px
+        div  display: block; color: #1f2328
+          h3  display: block; color: #1f2328; font-weight: 600; margin: 24px 0px 16px 0px
+          a#user-content-playground  display: block; color: #0969da; margin: 0px 0px 0px -20px; padding: 0px 4px 0px 0px; float: left
+            svg  display: inline-block; color: #0969da
+              path  display: inline; color: #0969da
+        p  display: block; color: #1f2328; margin: 0px 0px 16px 0px
+          a  display: inline; color: #0969da
+          a  display: inline; color: #0969da
+        p  display: block; color: #1f2328; margin: 0px 0px 16px 0px
+          a  display: inline; color: #0969da
+        div  display: block; color: #1f2328
+          h3  display: block; color: #1f2328; font-weight: 600; margin: 24px 0px 16px 0px
+          a#user-content-installation  display: block; color: #0969da; margin: 0px 0px 0px -20px; padding: 0px 4px 0px 0px; float: left
+            svg  display: inline-block; color: #0969da
+              path  display: inline; color: #0969da
+        p  display: block; color: #1f2328; margin: 0px 0px 16px 0px
+          code  display: inline; white-space: break-spaces; color: #1f2328; background-color: #818b981f; padding: 3.2px 6.4px 3.2px 6.4px
+        p  display: block; color: #1f2328; margin: 0px 0px 16px 0px
+          strong  display: inline; color: #1f2328; font-weight: 600
+            a  display: inline; color: #0969da; font-weight: 600
+        p  display: block; color: #1f2328; margin: 0px 0px 16px 0px
+          strong  display: inline; color: #1f2328; font-weight: 600
+          strong  display: inline; color: #1f2328; font-weight: 600
+        div  display: block; color: #1f2328
+          pre  display: block; white-space: pre; color: #1f2328; background-color: #f6f8fa; margin: 0px 0px 16px 0px; padding: 16px 16px 16px 16px; overflow: auto auto
+            code  display: inline; white-space: pre; color: #1f2328
+        p  display: block; color: #1f2328; margin: 0px 0px 16px 0px
+          strong  display: inline; color: #1f2328; font-weight: 600
+          a  display: inline; color: #0969da
+        div  display: block; color: #1f2328
+          pre  display: block; white-space: pre; color: #1f2328; background-color: #f6f8fa; margin: 0px 0px 16px 0px; padding: 16px 16px 16px 16px; overflow: auto auto
+            code  display: inline; white-space: pre; color: #1f2328
+        p  display: block; color: #1f2328; margin: 0px 0px 16px 0px
+          strong  display: inline; color: #1f2328; font-weight: 600
+          a  display: inline; color: #0969da
+        div  display: block; color: #1f2328
+          pre  display: block; white-space: pre; color: #1f2328; background-color: #f6f8fa; margin: 0px 0px 16px 0px; padding: 16px 16px 16px 16px; overflow: auto auto
+            code  display: inline; white-space: pre; color: #1f2328
+        p  display: block; color: #1f2328; margin: 0px 0px 16px 0px
+          strong  display: inline; color: #1f2328; font-weight: 600
+          a  display: inline; color: #0969da
+        div  display: block; color: #1f2328
+          pre  display: block; white-space: pre; color: #1f2328; background-color: #f6f8fa; margin: 0px 0px 16px 0px; padding: 16px 16px 16px 16px; overflow: auto auto
+            code  display: inline; white-space: pre; color: #1f2328
+        p  display: block; color: #1f2328; margin: 0px 0px 16px 0px
+          strong  display: inline; color: #1f2328; font-weight: 600
+          a  display: inline; color: #0969da
+        div  display: block; color: #1f2328
+          pre  display: block; white-space: pre; color: #1f2328; background-color: #f6f8fa; margin: 0px 0px 16px 0px; padding: 16px 16px 16px 16px; overflow: auto auto
+            code  display: inline; white-space: pre; color: #1f2328
+        p  display: block; color: #1f2328; margin: 0px 0px 16px 0px
+          strong  display: inline; color: #1f2328; font-weight: 600
+        div  display: block; color: #1f2328
+          pre  display: block; white-space: pre; color: #1f2328; background-color: #f6f8fa; margin: 0px 0px 16px 0px; padding: 16px 16px 16px 16px; overflow: auto auto
+            code  display: inline; white-space: pre; color: #1f2328
+        p  display: block; color: #1f2328; margin: 0px 0px 16px 0px
+          strong  display: inline; color: #1f2328; font-weight: 600
+          a  display: inline; color: #0969da
+        div  display: block; color: #1f2328
+          pre  display: block; white-space: pre; color: #1f2328; background-color: #f6f8fa; margin: 0px 0px 16px 0px; padding: 16px 16px 16px 16px; overflow: auto auto
+            code  display: inline; white-space: pre; color: #1f2328
+        p  display: block; color: #1f2328; margin: 0px 0px 16px 0px
+          strong  display: inline; color: #1f2328; font-weight: 600
+        div  display: block; color: #1f2328
+          pre  display: block; white-space: pre; color: #1f2328; background-color: #f6f8fa; margin: 0px 0px 16px 0px; padding: 16px 16px 16px 16px; overflow: auto auto
+            code  display: inline; white-space: pre; color: #1f2328
+        p  display: block; color: #1f2328; margin: 0px 0px 16px 0px
+          strong  display: inline; color: #1f2328; font-weight: 600
+          strong  display: inline; color: #1f2328; font-weight: 600
+          strong  display: inline; color: #1f2328; font-weight: 600
+        div  display: block; color: #1f2328
+          pre  display: block; white-space: pre; color: #1f2328; background-color: #f6f8fa; margin: 0px 0px 16px 0px; padding: 16px 16px 16px 16px; overflow: auto auto
+            code  display: inline; white-space: pre; color: #1f2328
+        p  display: block; color: #1f2328; margin: 0px 0px 16px 0px
+          strong  display: inline; color: #1f2328; font-weight: 600
+          a  display: inline; color: #0969da
+        div  display: block; color: #1f2328
+          pre  display: block; white-space: pre; color: #1f2328; background-color: #f6f8fa; margin: 0px 0px 16px 0px; padding: 16px 16px 16px 16px; overflow: auto auto
+            code  display: inline; white-space: pre; color: #1f2328
+        p  display: block; color: #1f2328; margin: 0px 0px 16px 0px
+          strong  display: inline; color: #1f2328; font-weight: 600
+          a  display: inline; color: #0969da
+        div  display: block; color: #1f2328
+          pre  display: block; white-space: pre; color: #1f2328; background-color: #f6f8fa; margin: 0px 0px 16px 0px; padding: 16px 16px 16px 16px; overflow: auto auto
+            code  display: inline; white-space: pre; color: #1f2328
+        p  display: block; color: #1f2328; margin: 0px 0px 16px 0px
+          strong  display: inline; color: #1f2328; font-weight: 600
+          a  display: inline; color: #0969da
+        div  display: block; color: #1f2328
+          pre  display: block; white-space: pre; color: #1f2328; background-color: #f6f8fa; margin: 0px 0px 16px 0px; padding: 16px 16px 16px 16px; overflow: auto auto
+            code  display: inline; white-space: pre; color: #1f2328
+        p  display: block; color: #1f2328; margin: 0px 0px 16px 0px
+          strong  display: inline; color: #1f2328; font-weight: 600
+          a  display: inline; color: #0969da
+        div  display: block; color: #1f2328
+          pre  display: block; white-space: pre; color: #1f2328; background-color: #f6f8fa; margin: 0px 0px 16px 0px; padding: 16px 16px 16px 16px; overflow: auto auto
+            code  display: inline; white-space: pre; color: #1f2328
+        p  display: block; color: #1f2328; margin: 0px 0px 16px 0px
+          strong  display: inline; color: #1f2328; font-weight: 600
+        div  display: block; color: #1f2328
+          pre  display: block; white-space: pre; color: #1f2328; background-color: #f6f8fa; margin: 0px 0px 16px 0px; padding: 16px 16px 16px 16px; overflow: auto auto
+            code  display: inline; white-space: pre; color: #1f2328
+        p  display: block; color: #1f2328; margin: 0px 0px 16px 0px
+          strong  display: inline; color: #1f2328; font-weight: 600
+        div  display: block; color: #1f2328
+          pre  display: block; white-space: pre; color: #1f2328; background-color: #f6f8fa; margin: 0px 0px 16px 0px; padding: 16px 16px 16px 16px; overflow: auto auto
+            code  display: inline; white-space: pre; color: #1f2328
+        p  display: block; color: #1f2328; margin: 0px 0px 16px 0px
+          strong  display: inline; color: #1f2328; font-weight: 600
+          strong  display: inline; color: #1f2328; font-weight: 600
+          code  display: inline; white-space: break-spaces; color: #1f2328; background-color: #818b981f; padding: 3.2px 6.4px 3.2px 6.4px
+          a  display: inline; color: #0969da
+        div  display: block; color: #1f2328
+          pre  display: block; white-space: pre; color: #1f2328; background-color: #f6f8fa; margin: 0px 0px 16px 0px; padding: 16px 16px 16px 16px; overflow: auto auto
+            code  display: inline; white-space: pre; color: #1f2328
+        p  display: block; color: #1f2328; margin: 0px 0px 16px 0px
+          a  display: inline; color: #0969da
+          code  display: inline; white-space: break-spaces; color: #1f2328; background-color: #818b981f; padding: 3.2px 6.4px 3.2px 6.4px
+        div  display: block; color: #1f2328
+          pre  display: block; white-space: pre; color: #1f2328; background-color: #f6f8fa; margin: 0px 0px 16px 0px; padding: 16px 16px 16px 16px; overflow: auto auto
+            code  display: inline; white-space: pre; color: #1f2328
+        p  display: block; color: #1f2328; margin: 0px 0px 16px 0px
+          strong  display: inline; color: #1f2328; font-weight: 600
+          a  display: inline; color: #0969da
+        div  display: block; color: #1f2328
+          pre  display: block; white-space: pre; color: #1f2328; background-color: #f6f8fa; margin: 0px 0px 16px 0px; padding: 16px 16px 16px 16px; overflow: auto auto
+            code  display: inline; white-space: pre; color: #1f2328
+        p  display: block; color: #1f2328; margin: 0px 0px 16px 0px
+        p  display: block; color: #1f2328; margin: 0px 0px 16px 0px
+          strong  display: inline; color: #1f2328; font-weight: 600
+          a  display: inline; color: #0969da
+        div  display: block; color: #1f2328
+          pre  display: block; white-space: pre; color: #1f2328; background-color: #f6f8fa; margin: 0px 0px 16px 0px; padding: 16px 16px 16px 16px; overflow: auto auto
+            code  display: inline; white-space: pre; color: #1f2328
+        p  display: block; color: #1f2328; margin: 0px 0px 16px 0px
+          strong  display: inline; color: #1f2328; font-weight: 600
+          a  display: inline; color: #0969da
+        div  display: block; color: #1f2328
+          pre  display: block; white-space: pre; color: #1f2328; background-color: #f6f8fa; margin: 0px 0px 16px 0px; padding: 16px 16px 16px 16px; overflow: auto auto
+            code  display: inline; white-space: pre; color: #1f2328
+        p  display: block; color: #1f2328; margin: 0px 0px 16px 0px
+          strong  display: inline; color: #1f2328; font-weight: 600
+          a  display: inline; color: #0969da
+        div  display: block; color: #1f2328
+          pre  display: block; white-space: pre; color: #1f2328; background-color: #f6f8fa; margin: 0px 0px 16px 0px; padding: 16px 16px 16px 16px; overflow: auto auto
+            code  display: inline; white-space: pre; color: #1f2328
+        p  display: block; color: #1f2328; margin: 0px 0px 16px 0px
+          strong  display: inline; color: #1f2328; font-weight: 600
+          a  display: inline; color: #0969da
+        div  display: block; color: #1f2328
+          pre  display: block; white-space: pre; color: #1f2328; background-color: #f6f8fa; margin: 0px 0px 16px 0px; padding: 16px 16px 16px 16px; overflow: auto auto
+            code  display: inline; white-space: pre; color: #1f2328
+        p  display: block; color: #1f2328; margin: 0px 0px 16px 0px
+          strong  display: inline; color: #1f2328; font-weight: 600
+          a  display: inline; color: #0969da
+        div  display: block; color: #1f2328
+          pre  display: block; white-space: pre; color: #1f2328; background-color: #f6f8fa; margin: 0px 0px 16px 0px; padding: 16px 16px 16px 16px; overflow: auto auto
+            code  display: inline; white-space: pre; color: #1f2328
+        p  display: block; color: #1f2328; margin: 0px 0px 16px 0px
+          strong  display: inline; color: #1f2328; font-weight: 600
+        div  display: block; color: #1f2328
+          pre  display: block; white-space: pre; color: #1f2328; background-color: #f6f8fa; margin: 0px 0px 16px 0px; padding: 16px 16px 16px 16px; overflow: auto auto
+            code  display: inline; white-space: pre; color: #1f2328
+        p  display: block; color: #1f2328; margin: 0px 0px 16px 0px
+          strong  display: inline; color: #1f2328; font-weight: 600
+          a  display: inline; color: #0969da
+        div  display: block; color: #1f2328
+          pre  display: block; white-space: pre; color: #1f2328; background-color: #f6f8fa; margin: 0px 0px 16px 0px; padding: 16px 16px 16px 16px; overflow: auto auto
+            code  display: inline; white-space: pre; color: #1f2328
+        p  display: block; color: #1f2328; margin: 0px 0px 16px 0px
+          strong  display: inline; color: #1f2328; font-weight: 600
+          code  display: inline; white-space: break-spaces; color: #1f2328; background-color: #818b981f; padding: 3.2px 6.4px 3.2px 6.4px
+        ul  display: block; color: #1f2328; margin: 0px 0px 16px 0px; padding: 0px 0px 0px 32px
+          li  display: list-item; color: #1f2328
+            strong  display: inline; color: #1f2328; font-weight: 600
+          li  display: list-item; color: #1f2328; margin: 4px 0px 0px 0px
+            code  display: inline; white-space: break-spaces; color: #1f2328; background-color: #818b981f; padding: 3.2px 6.4px 3.2px 6.4px
+        div  display: block; color: #1f2328
+          pre  display: block; white-space: pre; color: #1f2328; background-color: #f6f8fa; margin: 0px 0px 16px 0px; padding: 16px 16px 16px 16px; overflow: auto auto
+            code  display: inline; white-space: pre; color: #1f2328
+        p  display: block; color: #1f2328; margin: 0px 0px 16px 0px
+          a  display: inline; color: #0969da
+            code  display: inline; white-space: break-spaces; color: #0969da; background-color: #818b981f; padding: 3.2px 6.4px 3.2px 6.4px
+        div  display: block; color: #1f2328
+          pre  display: block; white-space: pre; color: #1f2328; background-color: #f6f8fa; margin: 0px 0px 16px 0px; padding: 16px 16px 16px 16px; overflow: auto auto
+            code  display: inline; white-space: pre; color: #1f2328
+        div  display: block; color: #1f2328
+          h3  display: block; color: #1f2328; font-weight: 600; margin: 24px 0px 16px 0px
+          a#user-content-building  display: block; color: #0969da; margin: 0px 0px 0px -20px; padding: 0px 4px 0px 0px; float: left
+            svg  display: inline-block; color: #0969da
+              path  display: inline; color: #0969da
+        p  display: block; color: #1f2328; margin: 0px 0px 16px 0px
+          a  display: inline; color: #0969da
+        p  display: block; color: #1f2328; margin: 0px 0px 16px 0px
+        div  display: block; color: #1f2328
+          pre  display: block; white-space: pre; color: #1f2328; background-color: #f6f8fa; margin: 0px 0px 16px 0px; padding: 16px 16px 16px 16px; overflow: auto auto
+            code  display: inline; white-space: pre; color: #1f2328
+        p  display: block; color: #1f2328; margin: 0px 0px 16px 0px
+          strong  display: inline; color: #1f2328; font-weight: 600
+          code  display: inline; white-space: break-spaces; color: #1f2328; background-color: #818b981f; padding: 3.2px 6.4px 3.2px 6.4px
+          a  display: inline; color: #0969da
+            code  display: inline; white-space: break-spaces; color: #0969da; background-color: #818b981f; padding: 3.2px 6.4px 3.2px 6.4px
+        p  display: block; color: #1f2328; margin: 0px 0px 16px 0px
+          code  display: inline; white-space: break-spaces; color: #1f2328; background-color: #818b981f; padding: 3.2px 6.4px 3.2px 6.4px
+        div  display: block; color: #1f2328
+          pre  display: block; white-space: pre; color: #1f2328; background-color: #f6f8fa; margin: 0px 0px 16px 0px; padding: 16px 16px 16px 16px; overflow: auto auto
+            code  display: inline; white-space: pre; color: #1f2328
+        p  display: block; color: #1f2328; margin: 0px 0px 16px 0px
+          code  display: inline; white-space: break-spaces; color: #1f2328; background-color: #818b981f; padding: 3.2px 6.4px 3.2px 6.4px
+          code  display: inline; white-space: break-spaces; color: #1f2328; background-color: #818b981f; padding: 3.2px 6.4px 3.2px 6.4px
+        p  display: block; color: #1f2328; margin: 0px 0px 16px 0px
+        div  display: block; color: #1f2328
+          pre  display: block; white-space: pre; color: #1f2328; background-color: #f6f8fa; margin: 0px 0px 16px 0px; padding: 16px 16px 16px 16px; overflow: auto auto
+            code  display: inline; white-space: pre; color: #1f2328
+        p  display: block; color: #1f2328; margin: 0px 0px 16px 0px
+          code  display: inline; white-space: break-spaces; color: #1f2328; background-color: #818b981f; padding: 3.2px 6.4px 3.2px 6.4px
+          code  display: inline; white-space: break-spaces; color: #1f2328; background-color: #818b981f; padding: 3.2px 6.4px 3.2px 6.4px
+        div  display: block; color: #1f2328
+          h3  display: block; color: #1f2328; font-weight: 600; margin: 24px 0px 16px 0px
+          a#user-content-running-tests  display: block; color: #0969da; margin: 0px 0px 0px -20px; padding: 0px 4px 0px 0px; float: left
+            svg  display: inline-block; color: #0969da
+              path  display: inline; color: #0969da
+        p  display: block; color: #1f2328; margin: 0px 0px 16px 0px
+        div  display: block; color: #1f2328
+          pre  display: block; white-space: pre; color: #1f2328; background-color: #f6f8fa; margin: 0px 0px 16px 0px; padding: 16px 16px 16px 16px; overflow: auto auto
+            code  display: inline; white-space: pre; color: #1f2328
+        p  display: block; color: #1f2328; margin: 0px 0px 16px 0px
+        div  display: block; color: #1f2328
+          h3  display: block; color: #1f2328; font-weight: 600; margin: 24px 0px 16px 0px
+          a#user-content-related-tools  display: block; color: #0969da; margin: 0px 0px 0px -20px; padding: 0px 4px 0px 0px; float: left
+            svg  display: inline-block; color: #0969da
+              path  display: inline; color: #0969da
+        ul  display: block; color: #1f2328; margin: 0px 0px 16px 0px; padding: 0px 0px 0px 32px
+          li  display: list-item; color: #1f2328
+            a  display: inline; color: #0969da
+            code  display: inline; white-space: break-spaces; color: #1f2328; background-color: #818b981f; padding: 3.2px 6.4px 3.2px 6.4px
+            code  display: inline; white-space: break-spaces; color: #1f2328; background-color: #818b981f; padding: 3.2px 6.4px 3.2px 6.4px
+            a  display: inline; color: #0969da
+        div  display: block; color: #1f2328
+          h3  display: block; color: #1f2328; font-weight: 600; margin: 24px 0px 16px 0px
+          a#user-content-vulnerability-reporting  display: block; color: #0969da; margin: 0px 0px 0px -20px; padding: 0px 4px 0px 0px; float: left
+            svg  display: inline-block; color: #0969da
+              path  display: inline; color: #0969da
+        p  display: block; color: #1f2328; margin: 0px 0px 16px 0px
+          a  display: inline; color: #0969da
+        div  display: block; color: #1f2328
+          h3  display: block; color: #1f2328; font-weight: 600; margin: 24px 0px 16px 0px
+          a#user-content-translations  display: block; color: #0969da; margin: 0px 0px 0px -20px; padding: 0px 4px 0px 0px; float: left
+            svg  display: inline-block; color: #0969da
+              path  display: inline; color: #0969da
+        p  display: block; color: #1f2328; margin: 0px 0px 16px 0px
+        ul  display: block; color: #1f2328; padding: 0px 0px 0px 32px
+          li  display: list-item; color: #1f2328
+            a  display: inline; color: #0969da
+          li  display: list-item; color: #1f2328; margin: 4px 0px 0px 0px
+            a  display: inline; color: #0969da

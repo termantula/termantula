@@ -93,7 +93,8 @@ The pages we judge ourselves by, each with a saved copy in
 | Books and guides | the Rust Book (mdBook) | yes |
 | Blogs | the Rust blog | yes |
 | Reference docs | MDN | yes |
-| Code hosting | a GitHub README, a GitHub issue | not yet (see the corpus README) |
+| Code hosting | a GitHub README (content only) | yes |
+| | a GitHub issue | no: comments can't be copied (see the corpus README) |
 | Forums | a Discourse thread (users.rust-lang.org) | yes |
 | Standards | an IETF RFC | yes |
 | Other doc generators | Sphinx (Python docs) | yes |
