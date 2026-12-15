@@ -1,0 +1,524 @@
+---
+source: tests/pages.rs
+expression: styles
+input_file: tests/pages/real/urlo-release-ub.html
+---
+html  display: block; color: #222222; background-color: #ffffff; height: 100%
+  head  display: none; color: #222222
+    meta  display: none; color: #222222
+    title  display: none; color: #222222
+    meta  display: none; color: #222222
+    meta  display: none; color: #222222
+    link  display: none; color: #222222
+    link  display: none; color: #222222
+    meta  display: none; color: #222222
+    meta  display: none; color: #222222
+    meta  display: none; color: #222222
+    link  display: none; color: #222222
+    meta  display: none; color: #222222
+    link  display: none; color: #222222
+    style  display: none; color: #222222
+    style  display: none; color: #222222
+    style  display: none; color: #222222
+    style  display: none; color: #222222
+    style  display: none; color: #222222
+    style  display: none; color: #222222
+    style  display: none; color: #222222
+    style  display: none; color: #222222
+    style  display: none; color: #222222
+    style  display: none; color: #222222
+    style  display: none; color: #222222
+    style  display: none; color: #222222
+    style  display: none; color: #222222
+    style  display: none; color: #222222
+    style  display: none; color: #222222
+    style  display: none; color: #222222
+    style  display: none; color: #222222
+    style  display: none; color: #222222
+    style  display: none; color: #222222
+    style  display: none; color: #222222
+    style  display: none; color: #222222
+    style  display: none; color: #222222
+    style  display: none; color: #222222
+    style  display: none; color: #222222
+    style  display: none; color: #222222
+    style  display: none; color: #222222
+    style  display: none; color: #222222
+    style  display: none; color: #222222
+    style  display: none; color: #222222
+    link  display: none; color: #222222
+    link  display: none; color: #222222
+    link  display: none; color: #222222
+    style  display: none; color: #222222
+    style  display: none; color: #222222
+    style  display: none; color: #222222
+    style  display: none; color: #222222
+    style  display: none; color: #222222
+    style  display: none; color: #222222
+    link  display: none; color: #222222
+    meta  display: none; color: #222222
+    meta  display: none; color: #222222
+    meta  display: none; color: #222222
+    meta  display: none; color: #222222
+    meta  display: none; color: #222222
+    meta  display: none; color: #222222
+    meta  display: none; color: #222222
+    meta  display: none; color: #222222
+    meta  display: none; color: #222222
+    meta  display: none; color: #222222
+    meta  display: none; color: #222222
+    meta  display: none; color: #222222
+    meta  display: none; color: #222222
+    meta  display: none; color: #222222
+    meta  display: none; color: #222222
+    meta  display: none; color: #222222
+    meta  display: none; color: #222222
+    meta  display: none; color: #222222
+    link  display: none; color: #222222
+    script  display: none; color: #222222
+  body  display: block; color: #222222; box-sizing: border-box
+    header  display: block; color: #222222; background-color: #ffffff; padding: 10px 10px 10px 10px; width: 100%; box-sizing: border-box; inset: 0px auto auto auto; border-bottom: 1px solid #afafaf
+      a  display: inline; color: #0088cc; text-decoration-line: underline
+    div#main-outlet  display: block; color: #222222; margin: 0px auto 0px auto; padding: 10px 10px 10px 10px; max-width: 1110px
+      div#topic-title  display: block; color: #222222; margin: 0px 0px 16px 0px
+        h1  display: block; color: #222222; font-weight: 700; text-decoration-line: underline; margin: 0px 0px 4px 0px; width: 100%
+          a  display: inline; color: #0088cc; font-weight: 700; text-decoration-line: underline
+        div  display: block; color: #222222; flex-wrap: wrap; align-items: center; row-gap: 8px; column-gap: 8px
+          span  display: inline; color: #222222
+            a  display: inline; color: #0088cc; text-decoration-line: underline
+              span  display: inline; color: #0088cc; background-color: #f7941d
+              span  display: inline; color: #0088cc
+                span  display: inline; color: #0088cc
+            meta  display: none; color: #222222
+          span  display: inline; color: #222222
+            meta  display: none; color: #222222
+            link  display: none; color: #222222
+            meta  display: none; color: #222222
+      div  display: block; color: #222222
+        meta  display: none; color: #222222
+        link  display: none; color: #222222
+        meta  display: none; color: #222222
+        meta  display: none; color: #222222
+        div  display: block; color: #222222
+          meta  display: none; color: #222222
+          meta  display: none; color: #222222
+          meta  display: none; color: #222222
+          meta  display: none; color: #222222
+          div#post_1  display: block; color: #222222; margin: 16px 0px 32px 0px; padding: 24px 0px 0px 0px; width: calc(100% - 47px); box-sizing: border-box; position: relative; border-top: 1px solid #e9e9e9
+            div  display: block; color: #222222; margin: 0px 0px 16px 0px
+              span  display: inline-block; color: #222222; margin: 0px 0px 4px 0px
+                a  display: inline; color: #0088cc; font-weight: 700; text-decoration-line: underline
+                  span  display: inline; color: #0088cc; font-weight: 700
+                meta  display: none; color: #222222
+              span  display: inline-block; color: #666666
+                time  display: inline; color: #666666
+                meta  display: none; color: #666666
+                span  display: block; color: #666666; margin: 0px 8px 0px 0px; float: left
+            div  display: block; color: #222222; max-width: 100%; overflow: auto auto
+              p  display: block; color: #222222; margin: 16px 0px 16px 0px
+              p  display: block; color: #222222; margin: 16px 0px 16px 0px
+              p  display: block; color: #222222; margin: 16px 0px 16px 0px
+              p  display: block; color: #222222; margin: 16px 0px 16px 0px
+              p  display: block; color: #222222; margin: 16px 0px 16px 0px
+              p  display: block; color: #222222; margin: 16px 0px 16px 0px
+                a  display: inline; color: #0088cc; text-decoration-line: underline
+              p  display: block; color: #222222; margin: 16px 0px 16px 0px
+              p  display: block; color: #222222; margin: 16px 0px 16px 0px
+                a  display: inline; color: #0088cc; text-decoration-line: underline
+              p  display: block; color: #222222; margin: 16px 0px 16px 0px
+              p  display: block; color: #222222; margin: 16px 0px 16px 0px
+                br  display: inline; color: #222222
+              p  display: block; color: #222222; margin: 16px 0px 16px 0px
+              p  display: block; color: #222222; margin: 16px 0px 16px 0px
+              p  display: block; color: #222222; margin: 16px 0px 16px 0px
+              p  display: block; color: #222222; margin: 16px 0px 16px 0px
+                img  display: inline; color: #222222; width: 16px; max-width: 100%
+              p  display: block; color: #222222; margin: 16px 0px 16px 0px
+              p  display: block; color: #222222; margin: 16px 0px 16px 0px
+              pre  display: block; white-space: pre; color: #222222; background-color: #e9e9e9; margin: 16px 0px 16px 0px
+                code  display: block; white-space: pre; color: #434343; background-color: #e9e9e9; padding: 12px 12px 12px 12px; overflow: auto auto
+              p  display: block; color: #222222; margin: 16px 0px 16px 0px
+              pre  display: block; white-space: pre; color: #222222; background-color: #e9e9e9; margin: 16px 0px 16px 0px
+                code  display: block; white-space: pre; color: #434343; background-color: #e9e9e9; padding: 12px 12px 12px 12px; overflow: auto auto
+              p  display: block; color: #222222; margin: 16px 0px 16px 0px
+              pre  display: block; white-space: pre; color: #222222; background-color: #e9e9e9; margin: 16px 0px 16px 0px
+                code  display: block; white-space: pre; color: #434343; background-color: #e9e9e9; padding: 12px 12px 12px 12px; overflow: auto auto
+          div#post_2  display: block; color: #222222; margin: 16px 0px 32px 0px; padding: 24px 0px 0px 0px; width: calc(100% - 47px); box-sizing: border-box; position: relative; border-top: 1px solid #e9e9e9
+            div  display: block; color: #222222; margin: 0px 0px 16px 0px
+              span  display: inline-block; color: #222222; margin: 0px 0px 4px 0px
+                a  display: inline; color: #0088cc; font-weight: 700; text-decoration-line: underline
+                  span  display: inline; color: #0088cc; font-weight: 700
+                meta  display: none; color: #222222
+              span  display: inline-block; color: #666666
+                time  display: inline; color: #666666
+                meta  display: none; color: #666666
+                span  display: block; color: #666666; margin: 0px 8px 0px 0px; float: left
+            div  display: block; color: #222222; max-width: 100%; overflow: auto auto
+              p  display: block; color: #222222; margin: 16px 0px 16px 0px
+            meta  display: none; color: #222222
+            meta  display: none; color: #222222
+          div#post_3  display: block; color: #222222; margin: 16px 0px 32px 0px; padding: 24px 0px 0px 0px; width: calc(100% - 47px); box-sizing: border-box; position: relative; border-top: 1px solid #e9e9e9
+            div  display: block; color: #222222; margin: 0px 0px 16px 0px
+              span  display: inline-block; color: #222222; margin: 0px 0px 4px 0px
+                a  display: inline; color: #0088cc; font-weight: 700; text-decoration-line: underline
+                  span  display: inline; color: #0088cc; font-weight: 700
+                meta  display: none; color: #222222
+              span  display: inline-block; color: #666666
+                time  display: inline; color: #666666
+                meta  display: none; color: #666666
+                span  display: block; color: #666666; margin: 0px 8px 0px 0px; float: left
+            div  display: block; color: #222222; max-width: 100%; overflow: auto auto
+              p  display: block; color: #222222; margin: 16px 0px 16px 0px
+            meta  display: none; color: #222222
+            meta  display: none; color: #222222
+          div#post_4  display: block; color: #222222; margin: 16px 0px 32px 0px; padding: 24px 0px 0px 0px; width: calc(100% - 47px); box-sizing: border-box; position: relative; border-top: 1px solid #e9e9e9
+            div  display: block; color: #222222; margin: 0px 0px 16px 0px
+              span  display: inline-block; color: #222222; margin: 0px 0px 4px 0px
+                a  display: inline; color: #0088cc; font-weight: 700; text-decoration-line: underline
+                  span  display: inline; color: #0088cc; font-weight: 700
+                meta  display: none; color: #222222
+              span  display: inline-block; color: #666666
+                time  display: inline; color: #666666
+                meta  display: none; color: #666666
+                span  display: block; color: #666666; margin: 0px 8px 0px 0px; float: left
+            div  display: block; color: #222222; max-width: 100%; overflow: auto auto
+              p  display: block; color: #222222; margin: 16px 0px 16px 0px
+            meta  display: none; color: #222222
+            meta  display: none; color: #222222
+          div#post_5  display: block; color: #222222; margin: 16px 0px 32px 0px; padding: 24px 0px 0px 0px; width: calc(100% - 47px); box-sizing: border-box; position: relative; border-top: 1px solid #e9e9e9
+            div  display: block; color: #222222; margin: 0px 0px 16px 0px
+              span  display: inline-block; color: #222222; margin: 0px 0px 4px 0px
+                a  display: inline; color: #0088cc; font-weight: 700; text-decoration-line: underline
+                  span  display: inline; color: #0088cc; font-weight: 700
+                meta  display: none; color: #222222
+              span  display: inline-block; color: #666666
+                time  display: inline; color: #666666
+                meta  display: none; color: #666666
+                span  display: block; color: #666666; margin: 0px 8px 0px 0px; float: left
+            div  display: block; color: #222222; max-width: 100%; overflow: auto auto
+              aside  display: block; color: #222222; margin: 16px 0px 16px 0px
+                div  display: flex; color: #646464; background-color: #e9e9e9; padding: 12.8px 12.8px 0px 12.8px; align-items: start; row-gap: 8px; column-gap: 8px
+                  div  display: none; color: #bdbdbd; margin: 0px 0px 0px auto; align-items: center; order: 2
+                  img  display: inline; color: #646464; width: 24px; max-width: 100%; vertical-align: middle
+                blockquote  display: block; color: #222222; background-color: #e9e9e9; margin: 0px 0px 16px 0px; padding: 12px 12px 12px 12px
+                  p  display: block; color: #222222
+              p  display: block; color: #222222; margin: 16px 0px 16px 0px
+                br  display: inline; color: #222222
+                br  display: inline; color: #222222
+              p  display: block; color: #222222; margin: 16px 0px 16px 0px
+                code  display: inline; white-space: pre-wrap; color: #222222; background-color: #e9e9e9; padding: 2px 4px 2px 4px
+            meta  display: none; color: #222222
+            meta  display: none; color: #222222
+          div#post_6  display: block; color: #222222; margin: 16px 0px 32px 0px; padding: 24px 0px 0px 0px; width: calc(100% - 47px); box-sizing: border-box; position: relative; border-top: 1px solid #e9e9e9
+            div  display: block; color: #222222; margin: 0px 0px 16px 0px
+              span  display: inline-block; color: #222222; margin: 0px 0px 4px 0px
+                a  display: inline; color: #0088cc; font-weight: 700; text-decoration-line: underline
+                  span  display: inline; color: #0088cc; font-weight: 700
+                meta  display: none; color: #222222
+              span  display: inline-block; color: #666666
+                time  display: inline; color: #666666
+                meta  display: none; color: #666666
+                span  display: block; color: #666666; margin: 0px 8px 0px 0px; float: left
+            div  display: block; color: #222222; max-width: 100%; overflow: auto auto
+              aside  display: block; color: #222222; margin: 16px 0px 16px 0px
+                div  display: flex; color: #646464; background-color: #e9e9e9; padding: 12.8px 12.8px 0px 12.8px; align-items: start; row-gap: 8px; column-gap: 8px
+                  div  display: none; color: #bdbdbd; margin: 0px 0px 0px auto; align-items: center; order: 2
+                  img  display: inline; color: #646464; width: 24px; max-width: 100%; vertical-align: middle
+                blockquote  display: block; color: #222222; background-color: #e9e9e9; margin: 0px 0px 16px 0px; padding: 12px 12px 12px 12px
+                  p  display: block; color: #222222
+                    br  display: inline; color: #222222
+              p  display: block; color: #222222; margin: 16px 0px 16px 0px
+                code  display: inline; white-space: pre-wrap; color: #222222; background-color: #e9e9e9; padding: 2px 4px 2px 4px
+                code  display: inline; white-space: pre-wrap; color: #222222; background-color: #e9e9e9; padding: 2px 4px 2px 4px
+              p  display: block; color: #222222; margin: 16px 0px 16px 0px
+                code  display: inline; white-space: pre-wrap; color: #222222; background-color: #e9e9e9; padding: 2px 4px 2px 4px
+                br  display: inline; color: #222222
+                code  display: inline; white-space: pre-wrap; color: #222222; background-color: #e9e9e9; padding: 2px 4px 2px 4px
+                br  display: inline; color: #222222
+                code  display: inline; white-space: pre-wrap; color: #222222; background-color: #e9e9e9; padding: 2px 4px 2px 4px
+                code  display: inline; white-space: pre-wrap; color: #222222; background-color: #e9e9e9; padding: 2px 4px 2px 4px
+                code  display: inline; white-space: pre-wrap; color: #222222; background-color: #e9e9e9; padding: 2px 4px 2px 4px
+                code  display: inline; white-space: pre-wrap; color: #222222; background-color: #e9e9e9; padding: 2px 4px 2px 4px
+              p  display: block; color: #222222; margin: 16px 0px 16px 0px
+              ol  display: block; color: #222222; margin: 16px 0px 16px 20px; list-style-type: decimal
+                li  display: list-item; color: #222222; list-style-type: decimal
+                  p  display: block; color: #222222; margin: 16px 0px 16px 0px; list-style-type: decimal
+                    code  display: inline; white-space: pre-wrap; color: #222222; background-color: #e9e9e9; padding: 2px 4px 2px 4px; list-style-type: decimal
+                    code  display: inline; white-space: pre-wrap; color: #222222; background-color: #e9e9e9; padding: 2px 4px 2px 4px; list-style-type: decimal
+                    code  display: inline; white-space: pre-wrap; color: #222222; background-color: #e9e9e9; padding: 2px 4px 2px 4px; list-style-type: decimal
+                    code  display: inline; white-space: pre-wrap; color: #222222; background-color: #e9e9e9; padding: 2px 4px 2px 4px; list-style-type: decimal
+                    code  display: inline; white-space: pre-wrap; color: #222222; background-color: #e9e9e9; padding: 2px 4px 2px 4px; list-style-type: decimal
+                    code  display: inline; white-space: pre-wrap; color: #222222; background-color: #e9e9e9; padding: 2px 4px 2px 4px; list-style-type: decimal
+                    code  display: inline; white-space: pre-wrap; color: #222222; background-color: #e9e9e9; padding: 2px 4px 2px 4px; list-style-type: decimal
+                    code  display: inline; white-space: pre-wrap; color: #222222; background-color: #e9e9e9; padding: 2px 4px 2px 4px; list-style-type: decimal
+                    code  display: inline; white-space: pre-wrap; color: #222222; background-color: #e9e9e9; padding: 2px 4px 2px 4px; list-style-type: decimal
+                li  display: list-item; color: #222222; list-style-type: decimal
+                  p  display: block; color: #222222; margin: 16px 0px 16px 0px; list-style-type: decimal
+                    code  display: inline; white-space: pre-wrap; color: #222222; background-color: #e9e9e9; padding: 2px 4px 2px 4px; list-style-type: decimal
+                    code  display: inline; white-space: pre-wrap; color: #222222; background-color: #e9e9e9; padding: 2px 4px 2px 4px; list-style-type: decimal
+                    code  display: inline; white-space: pre-wrap; color: #222222; background-color: #e9e9e9; padding: 2px 4px 2px 4px; list-style-type: decimal
+                    code  display: inline; white-space: pre-wrap; color: #222222; background-color: #e9e9e9; padding: 2px 4px 2px 4px; list-style-type: decimal
+                    code  display: inline; white-space: pre-wrap; color: #222222; background-color: #e9e9e9; padding: 2px 4px 2px 4px; list-style-type: decimal
+                    code  display: inline; white-space: pre-wrap; color: #222222; background-color: #e9e9e9; padding: 2px 4px 2px 4px; list-style-type: decimal
+                    br  display: inline; color: #222222; list-style-type: decimal
+                    code  display: inline; white-space: pre-wrap; color: #222222; background-color: #e9e9e9; padding: 2px 4px 2px 4px; list-style-type: decimal
+                    code  display: inline; white-space: pre-wrap; color: #222222; background-color: #e9e9e9; padding: 2px 4px 2px 4px; list-style-type: decimal
+                    code  display: inline; white-space: pre-wrap; color: #222222; background-color: #e9e9e9; padding: 2px 4px 2px 4px; list-style-type: decimal
+                li  display: list-item; color: #222222; list-style-type: decimal
+                  p  display: block; color: #222222; margin: 16px 0px 16px 0px; list-style-type: decimal
+                    code  display: inline; white-space: pre-wrap; color: #222222; background-color: #e9e9e9; padding: 2px 4px 2px 4px; list-style-type: decimal
+                    code  display: inline; white-space: pre-wrap; color: #222222; background-color: #e9e9e9; padding: 2px 4px 2px 4px; list-style-type: decimal
+                    code  display: inline; white-space: pre-wrap; color: #222222; background-color: #e9e9e9; padding: 2px 4px 2px 4px; list-style-type: decimal
+                    br  display: inline; color: #222222; list-style-type: decimal
+                    code  display: inline; white-space: pre-wrap; color: #222222; background-color: #e9e9e9; padding: 2px 4px 2px 4px; list-style-type: decimal
+                    code  display: inline; white-space: pre-wrap; color: #222222; background-color: #e9e9e9; padding: 2px 4px 2px 4px; list-style-type: decimal
+                    code  display: inline; white-space: pre-wrap; color: #222222; background-color: #e9e9e9; padding: 2px 4px 2px 4px; list-style-type: decimal
+                    code  display: inline; white-space: pre-wrap; color: #222222; background-color: #e9e9e9; padding: 2px 4px 2px 4px; list-style-type: decimal
+                    code  display: inline; white-space: pre-wrap; color: #222222; background-color: #e9e9e9; padding: 2px 4px 2px 4px; list-style-type: decimal
+                    code  display: inline; white-space: pre-wrap; color: #222222; background-color: #e9e9e9; padding: 2px 4px 2px 4px; list-style-type: decimal
+              ul  display: block; color: #222222; margin: 16px 0px 16px 20px
+                li  display: list-item; color: #222222
+                  code  display: inline; white-space: pre-wrap; color: #222222; background-color: #e9e9e9; padding: 2px 4px 2px 4px
+                  code  display: inline; white-space: pre-wrap; color: #222222; background-color: #e9e9e9; padding: 2px 4px 2px 4px
+                li  display: list-item; color: #222222
+                  code  display: inline; white-space: pre-wrap; color: #222222; background-color: #e9e9e9; padding: 2px 4px 2px 4px
+                  code  display: inline; white-space: pre-wrap; color: #222222; background-color: #e9e9e9; padding: 2px 4px 2px 4px
+              ol  display: block; color: #222222; margin: 16px 0px 16px 20px; list-style-type: decimal
+                li  display: list-item; color: #222222; list-style-type: decimal
+                  code  display: inline; white-space: pre-wrap; color: #222222; background-color: #e9e9e9; padding: 2px 4px 2px 4px; list-style-type: decimal
+                  code  display: inline; white-space: pre-wrap; color: #222222; background-color: #e9e9e9; padding: 2px 4px 2px 4px; list-style-type: decimal
+                  code  display: inline; white-space: pre-wrap; color: #222222; background-color: #e9e9e9; padding: 2px 4px 2px 4px; list-style-type: decimal
+                  code  display: inline; white-space: pre-wrap; color: #222222; background-color: #e9e9e9; padding: 2px 4px 2px 4px; list-style-type: decimal
+                  code  display: inline; white-space: pre-wrap; color: #222222; background-color: #e9e9e9; padding: 2px 4px 2px 4px; list-style-type: decimal
+                  code  display: inline; white-space: pre-wrap; color: #222222; background-color: #e9e9e9; padding: 2px 4px 2px 4px; list-style-type: decimal
+                  code  display: inline; white-space: pre-wrap; color: #222222; background-color: #e9e9e9; padding: 2px 4px 2px 4px; list-style-type: decimal
+                  code  display: inline; white-space: pre-wrap; color: #222222; background-color: #e9e9e9; padding: 2px 4px 2px 4px; list-style-type: decimal
+                  code  display: inline; white-space: pre-wrap; color: #222222; background-color: #e9e9e9; padding: 2px 4px 2px 4px; list-style-type: decimal
+                  code  display: inline; white-space: pre-wrap; color: #222222; background-color: #e9e9e9; padding: 2px 4px 2px 4px; list-style-type: decimal
+            meta  display: none; color: #222222
+            meta  display: none; color: #222222
+          div#post_7  display: block; color: #222222; margin: 16px 0px 32px 0px; padding: 24px 0px 0px 0px; width: calc(100% - 47px); box-sizing: border-box; position: relative; border-top: 1px solid #e9e9e9
+            div  display: block; color: #222222; margin: 0px 0px 16px 0px
+              span  display: inline-block; color: #222222; margin: 0px 0px 4px 0px
+                a  display: inline; color: #0088cc; font-weight: 700; text-decoration-line: underline
+                  span  display: inline; color: #0088cc; font-weight: 700
+                meta  display: none; color: #222222
+              span  display: inline-block; color: #666666
+                time  display: inline; color: #666666
+                meta  display: none; color: #666666
+                span  display: block; color: #666666; margin: 0px 8px 0px 0px; float: left
+            div  display: block; color: #222222; max-width: 100%; overflow: auto auto
+              aside  display: block; color: #222222; margin: 16px 0px 16px 0px
+                div  display: flex; color: #646464; background-color: #e9e9e9; padding: 12.8px 12.8px 0px 12.8px; align-items: start; row-gap: 8px; column-gap: 8px
+                  div  display: none; color: #bdbdbd; margin: 0px 0px 0px auto; align-items: center; order: 2
+                  img  display: inline; color: #646464; width: 24px; max-width: 100%; vertical-align: middle
+                blockquote  display: block; color: #222222; background-color: #e9e9e9; margin: 0px 0px 16px 0px; padding: 12px 12px 12px 12px
+                  p  display: block; color: #222222
+                    code  display: inline; white-space: pre-wrap; color: #222222; background-color: #e9e9e9; padding: 2px 4px 2px 4px
+              p  display: block; color: #222222; margin: 16px 0px 16px 0px
+                img  display: inline; color: #222222; width: 16px; max-width: 100%
+            meta  display: none; color: #222222
+            meta  display: none; color: #222222
+          div#post_8  display: block; color: #222222; margin: 16px 0px 32px 0px; padding: 24px 0px 0px 0px; width: calc(100% - 47px); box-sizing: border-box; position: relative; border-top: 1px solid #e9e9e9
+            div  display: block; color: #222222; margin: 0px 0px 16px 0px
+              span  display: inline-block; color: #222222; margin: 0px 0px 4px 0px
+                a  display: inline; color: #0088cc; font-weight: 700; text-decoration-line: underline
+                  span  display: inline; color: #0088cc; font-weight: 700
+                meta  display: none; color: #222222
+              span  display: inline-block; color: #666666
+                time  display: inline; color: #666666
+                meta  display: none; color: #666666
+                span  display: block; color: #666666; margin: 0px 8px 0px 0px; float: left
+            div  display: block; color: #222222; max-width: 100%; overflow: auto auto
+              p  display: block; color: #222222; margin: 16px 0px 16px 0px
+                img  display: inline; color: #222222; width: 16px; max-width: 100%
+            meta  display: none; color: #222222
+            meta  display: none; color: #222222
+          div#post_9  display: block; color: #222222; margin: 16px 0px 32px 0px; padding: 24px 0px 0px 0px; width: calc(100% - 47px); box-sizing: border-box; position: relative; border-top: 1px solid #e9e9e9
+            div  display: block; color: #222222; margin: 0px 0px 16px 0px
+              span  display: inline-block; color: #222222; margin: 0px 0px 4px 0px
+                a  display: inline; color: #0088cc; font-weight: 700; text-decoration-line: underline
+                  span  display: inline; color: #0088cc; font-weight: 700
+                meta  display: none; color: #222222
+              span  display: inline-block; color: #666666
+                time  display: inline; color: #666666
+                meta  display: none; color: #666666
+                span  display: block; color: #666666; margin: 0px 8px 0px 0px; float: left
+            div  display: block; color: #222222; max-width: 100%; overflow: auto auto
+              p  display: block; color: #222222; margin: 16px 0px 16px 0px
+            meta  display: none; color: #222222
+            meta  display: none; color: #222222
+          div#post_10  display: block; color: #222222; margin: 16px 0px 32px 0px; padding: 24px 0px 0px 0px; width: calc(100% - 47px); box-sizing: border-box; position: relative; border-top: 1px solid #e9e9e9
+            div  display: block; color: #222222; margin: 0px 0px 16px 0px
+              span  display: inline-block; color: #222222; margin: 0px 0px 4px 0px
+                a  display: inline; color: #0088cc; font-weight: 700; text-decoration-line: underline
+                  span  display: inline; color: #0088cc; font-weight: 700
+                meta  display: none; color: #222222
+              span  display: inline-block; color: #666666
+                time  display: inline; color: #666666
+                meta  display: none; color: #666666
+                span  display: block; color: #666666; margin: 0px 8px 0px 0px; float: left
+            div  display: block; color: #222222; max-width: 100%; overflow: auto auto
+              p  display: block; color: #222222; margin: 16px 0px 16px 0px
+                a  display: inline-block; color: #0088cc; background-color: #e9e9e9; text-decoration-line: underline; padding: 3.2px 5.44px 3.2px 5.44px
+              p  display: block; color: #222222; margin: 16px 0px 16px 0px
+            meta  display: none; color: #222222
+            meta  display: none; color: #222222
+          div#post_11  display: block; color: #222222; margin: 16px 0px 32px 0px; padding: 24px 0px 0px 0px; width: calc(100% - 47px); box-sizing: border-box; position: relative; border-top: 1px solid #e9e9e9
+            div  display: block; color: #222222; margin: 0px 0px 16px 0px
+              span  display: inline-block; color: #222222; margin: 0px 0px 4px 0px
+                a  display: inline; color: #0088cc; font-weight: 700; text-decoration-line: underline
+                  span  display: inline; color: #0088cc; font-weight: 700
+                meta  display: none; color: #222222
+              span  display: inline-block; color: #666666
+                time  display: inline; color: #666666
+                meta  display: none; color: #666666
+                span  display: block; color: #666666; margin: 0px 8px 0px 0px; float: left
+            div  display: block; color: #222222; max-width: 100%; overflow: auto auto
+              p  display: block; color: #222222; margin: 16px 0px 16px 0px
+              p  display: block; color: #222222; margin: 16px 0px 16px 0px
+            meta  display: none; color: #222222
+            meta  display: none; color: #222222
+          div#post_12  display: block; color: #222222; margin: 16px 0px 32px 0px; padding: 24px 0px 0px 0px; width: calc(100% - 47px); box-sizing: border-box; position: relative; border-top: 1px solid #e9e9e9
+            div  display: block; color: #222222; margin: 0px 0px 16px 0px
+              span  display: inline-block; color: #222222; margin: 0px 0px 4px 0px
+                a  display: inline; color: #0088cc; font-weight: 700; text-decoration-line: underline
+                  span  display: inline; color: #0088cc; font-weight: 700
+                meta  display: none; color: #222222
+              span  display: inline-block; color: #666666
+                time  display: inline; color: #666666
+                meta  display: none; color: #666666
+                span  display: block; color: #666666; margin: 0px 8px 0px 0px; float: left
+            div  display: block; color: #222222; max-width: 100%; overflow: auto auto
+              p  display: block; color: #222222; margin: 16px 0px 16px 0px
+                a  display: inline-block; color: #0088cc; background-color: #e9e9e9; text-decoration-line: underline; padding: 3.2px 5.44px 3.2px 5.44px
+              p  display: block; color: #222222; margin: 16px 0px 16px 0px
+            meta  display: none; color: #222222
+            meta  display: none; color: #222222
+          div#post_13  display: block; color: #222222; margin: 16px 0px 32px 0px; padding: 24px 0px 0px 0px; width: calc(100% - 47px); box-sizing: border-box; position: relative; border-top: 1px solid #e9e9e9
+            div  display: block; color: #222222; margin: 0px 0px 16px 0px
+              span  display: inline-block; color: #222222; margin: 0px 0px 4px 0px
+                a  display: inline; color: #0088cc; font-weight: 700; text-decoration-line: underline
+                  span  display: inline; color: #0088cc; font-weight: 700
+                meta  display: none; color: #222222
+              span  display: inline-block; color: #666666
+                time  display: inline; color: #666666
+                meta  display: none; color: #666666
+                span  display: block; color: #666666; margin: 0px 8px 0px 0px; float: left
+            div  display: block; color: #222222; max-width: 100%; overflow: auto auto
+              p  display: block; color: #222222; margin: 16px 0px 16px 0px
+              p  display: block; color: #222222; margin: 16px 0px 16px 0px
+              p  display: block; color: #222222; margin: 16px 0px 16px 0px
+                a  display: inline-block; color: #0088cc; background-color: #e9e9e9; text-decoration-line: underline; padding: 3.2px 5.44px 3.2px 5.44px
+            meta  display: none; color: #222222
+            meta  display: none; color: #222222
+      div#related-topics  display: block; color: #222222
+        h3#related-topics-title  display: block; color: #222222; font-weight: 700; margin: 0px 0px 8px 0px
+        div  display: block; color: #222222
+          meta  display: none; color: #222222
+          table  display: table; color: #222222; width: 100%; overflow: hidden hidden
+            thead  display: table-header-group; color: #222222; vertical-align: middle
+              tr  display: table-row; color: #222222; vertical-align: middle
+                th  display: table-cell; color: #919191; padding: 0px 0px 8px 0px; width: 60.000004%; vertical-align: middle
+                th  display: none; color: #919191; padding: 0px 0px 8px 0px; vertical-align: middle
+                th  display: table-cell; color: #919191; padding: 0px 0px 8px 0px; width: 20%; text-align: center; vertical-align: middle
+                th  display: none; color: #919191; padding: 0px 0px 8px 0px; width: 68.8px; text-align: center; vertical-align: middle
+                th  display: table-cell; color: #919191; padding: 0px 0px 8px 0px; width: 20%; text-align: center; vertical-align: middle
+            tbody  display: table-row-group; color: #222222; vertical-align: middle; border-top: 3px solid #e9e9e9
+              tr#topic-list-item-140742  display: table-row; color: #222222; background-color: #ffffff; vertical-align: middle; border-bottom: 1px solid #e9e9e9
+                td  display: table-cell; color: #919191; padding: 12px 16px 12px 0px; width: 60.000004%; vertical-align: middle
+                  meta  display: none; color: #919191
+                  span  display: inline; color: #919191
+                    a  display: inline; color: #0088cc; text-decoration-line: underline
+                  div  display: flex; color: #919191; margin: 4px 0px 0px 0px; flex-wrap: wrap; align-items: center; column-gap: 8px
+                    a  display: inline; color: #0088cc; text-decoration-line: underline
+                      span  display: inline; color: #0088cc; background-color: #523bb0
+                      span  display: inline; color: #0088cc
+                        span  display: inline; color: #0088cc
+                    div  display: inline-flex; color: #919191; list-style-type: none; flex-wrap: wrap
+                td  display: table-cell; color: #919191; padding: 12px 0px 12px 0px; width: 20%; text-align: center; vertical-align: middle
+                  span  display: inline; color: #919191; width: 68.8px; text-align: center
+                td  display: none; color: #919191; padding: 12px 0px 12px 0px; width: 68.8px; text-align: center; vertical-align: middle
+                  span  display: none; color: #919191; width: 68.8px; text-align: center
+                td  display: table-cell; color: #919191; padding: 12px 0px 12px 0px; width: 20%; text-align: center; vertical-align: middle
+              tr#topic-list-item-47410  display: table-row; color: #222222; background-color: #ffffff; vertical-align: middle; border-bottom: 1px solid #e9e9e9
+                td  display: table-cell; color: #919191; padding: 12px 16px 12px 0px; width: 60.000004%; vertical-align: middle
+                  meta  display: none; color: #919191
+                  span  display: inline; color: #919191
+                    a  display: inline; color: #0088cc; text-decoration-line: underline
+                  div  display: flex; color: #919191; margin: 4px 0px 0px 0px; flex-wrap: wrap; align-items: center; column-gap: 8px
+                    a  display: inline; color: #0088cc; text-decoration-line: underline
+                      span  display: inline; color: #0088cc; background-color: #523bb0
+                      span  display: inline; color: #0088cc
+                        span  display: inline; color: #0088cc
+                    div  display: inline-flex; color: #919191; list-style-type: none; flex-wrap: wrap
+                td  display: table-cell; color: #919191; padding: 12px 0px 12px 0px; width: 20%; text-align: center; vertical-align: middle
+                  span  display: inline; color: #919191; width: 68.8px; text-align: center
+                td  display: none; color: #919191; padding: 12px 0px 12px 0px; width: 68.8px; text-align: center; vertical-align: middle
+                  span  display: none; color: #919191; width: 68.8px; text-align: center
+                td  display: table-cell; color: #919191; padding: 12px 0px 12px 0px; width: 20%; text-align: center; vertical-align: middle
+              tr#topic-list-item-111046  display: table-row; color: #222222; background-color: #ffffff; vertical-align: middle; border-bottom: 1px solid #e9e9e9
+                td  display: table-cell; color: #919191; padding: 12px 16px 12px 0px; width: 60.000004%; vertical-align: middle
+                  meta  display: none; color: #919191
+                  span  display: inline; color: #919191
+                    a  display: inline; color: #0088cc; text-decoration-line: underline
+                  div  display: flex; color: #919191; margin: 4px 0px 0px 0px; flex-wrap: wrap; align-items: center; column-gap: 8px
+                    a  display: inline; color: #0088cc; text-decoration-line: underline
+                      span  display: inline; color: #0088cc; background-color: #7a654f
+                      span  display: inline; color: #0088cc
+                        span  display: inline; color: #0088cc
+                    div  display: inline-flex; color: #919191; list-style-type: none; flex-wrap: wrap
+                td  display: table-cell; color: #919191; padding: 12px 0px 12px 0px; width: 20%; text-align: center; vertical-align: middle
+                  span  display: inline; color: #919191; width: 68.8px; text-align: center
+                td  display: none; color: #919191; padding: 12px 0px 12px 0px; width: 68.8px; text-align: center; vertical-align: middle
+                  span  display: none; color: #919191; width: 68.8px; text-align: center
+                td  display: table-cell; color: #919191; padding: 12px 0px 12px 0px; width: 20%; text-align: center; vertical-align: middle
+              tr#topic-list-item-80015  display: table-row; color: #222222; background-color: #ffffff; vertical-align: middle; border-bottom: 1px solid #e9e9e9
+                td  display: table-cell; color: #919191; padding: 12px 16px 12px 0px; width: 60.000004%; vertical-align: middle
+                  meta  display: none; color: #919191
+                  span  display: inline; color: #919191
+                    a  display: inline; color: #0088cc; text-decoration-line: underline
+                  div  display: flex; color: #919191; margin: 4px 0px 0px 0px; flex-wrap: wrap; align-items: center; column-gap: 8px
+                    a  display: inline; color: #0088cc; text-decoration-line: underline
+                      span  display: inline; color: #0088cc; background-color: #523bb0
+                      span  display: inline; color: #0088cc
+                        span  display: inline; color: #0088cc
+                    div  display: inline-flex; color: #919191; list-style-type: none; flex-wrap: wrap
+                td  display: table-cell; color: #919191; padding: 12px 0px 12px 0px; width: 20%; text-align: center; vertical-align: middle
+                  span  display: inline; color: #919191; width: 68.8px; text-align: center
+                td  display: none; color: #919191; padding: 12px 0px 12px 0px; width: 68.8px; text-align: center; vertical-align: middle
+                  span  display: none; color: #919191; width: 68.8px; text-align: center
+                td  display: table-cell; color: #919191; padding: 12px 0px 12px 0px; width: 20%; text-align: center; vertical-align: middle
+              tr#topic-list-item-140636  display: table-row; color: #222222; background-color: #ffffff; vertical-align: middle; border-bottom: 1px solid #e9e9e9
+                td  display: table-cell; color: #919191; padding: 12px 16px 12px 0px; width: 60.000004%; vertical-align: middle
+                  meta  display: none; color: #919191
+                  span  display: inline; color: #919191
+                    a  display: inline; color: #0088cc; text-decoration-line: underline
+                  div  display: flex; color: #919191; margin: 4px 0px 0px 0px; flex-wrap: wrap; align-items: center; column-gap: 8px
+                    a  display: inline; color: #0088cc; text-decoration-line: underline
+                      span  display: inline; color: #0088cc; background-color: #f7941d
+                      span  display: inline; color: #0088cc
+                        span  display: inline; color: #0088cc
+                    div  display: inline-flex; color: #919191; list-style-type: none; flex-wrap: wrap
+                td  display: table-cell; color: #919191; padding: 12px 0px 12px 0px; width: 20%; text-align: center; vertical-align: middle
+                  span  display: inline; color: #919191; width: 68.8px; text-align: center
+                td  display: none; color: #919191; padding: 12px 0px 12px 0px; width: 68.8px; text-align: center; vertical-align: middle
+                  span  display: none; color: #919191; width: 68.8px; text-align: center
+                td  display: table-cell; color: #919191; padding: 12px 0px 12px 0px; width: 20%; text-align: center; vertical-align: middle
+    footer  display: block; color: #222222; margin: 32px auto 0px auto; padding: 0px 10.72px 0px 10.72px; max-width: 1110px; ::after clear: both; ::before content: " "; ::after content: " "
+      nav  display: block; color: #222222; margin: 16px 0px 16px 0px
+        ul  display: block; color: #222222; list-style-type: none
+          li  display: inline-block; color: #222222; list-style-type: none
+            span  display: inline; color: #222222; list-style-type: none
+              a  display: inline-block; color: #0088cc; text-decoration-line: underline; padding: 8px 16px 8px 0px; list-style-type: none
+          li  display: inline-block; color: #222222; list-style-type: none
+            span  display: inline; color: #222222; list-style-type: none
+              a  display: inline-block; color: #0088cc; text-decoration-line: underline; padding: 8px 16px 8px 0px; list-style-type: none
+          li  display: inline-block; color: #222222; list-style-type: none
+            span  display: inline; color: #222222; list-style-type: none
+              a  display: inline-block; color: #0088cc; text-decoration-line: underline; padding: 8px 16px 8px 0px; list-style-type: none
+          li  display: inline-block; color: #222222; list-style-type: none
+            span  display: inline; color: #222222; list-style-type: none
+              a  display: inline-block; color: #0088cc; text-decoration-line: underline; padding: 8px 16px 8px 0px; list-style-type: none
+      p  display: block; color: #222222; margin: 16px 0px 16px 0px
+        a  display: inline; color: #0088cc; text-decoration-line: underline

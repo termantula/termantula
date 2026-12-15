@@ -1,0 +1,851 @@
+---
+source: tests/pages.rs
+expression: text
+input_file: tests/pages/real/urlo-release-ub.html
+---
+ [1]The Rust Programming Language Forum
+
+ [2]Help! Undefined behaviour in release but not in debug builds
+ [3] help
+
+
+
+ [4]Joraspberry December 2, 2026, 8:35pm
+ 1
+ TLDR:-
+
+ Cargo build : my program runs
+
+ Cargo build --release : my program panics on running
+
+ Code runs on a microcontroller, but this doesn't really matter its
+ about the code.
+
+ I have included my main.rs, pid.rs and Cargo.toml file.
+
+ Please help me out with this i don't know if this is because of the
+ 'unsafe' block in main.rs as required by rp235x_hal crate and as shown
+ in their documentation and rp235x_hal template. the rp235x_hal crate
+ can be found here:- [5]https://crates.io/crates/rp235x-hal
+
+ This problem also concerns another crate called the tmc2209-uart crate
+ which can be found here:-
+
+ [6]https://crates.io/crates/tmc2209-uart
+
+ my Cargo.toml:-
+
+ in the below code if i change the
+ [profile.release.package.tmc2209-uart]
+ opt-level= 1 to an opt-level of 2 or 3 the resulting binary after being
+ flashed using probe-rs runs and then fails to communicate over uart i.e
+ for some reason the uart functions just don't get called or i don't
+ know something weird happens and nothing works but if i change the
+ opt-level specifically for that crate to 1 it works.
+
+ also if i keep the tmc2209-uart crate at opt-level 3 but change the
+ rp235x-hal crate to opt-level=1 then the resulting binary also works
+ anything in-between and it doesn't work.
+
+ I have never had any issues using the official rp235x-hal project
+ template for any of my previous projects but for some reason the
+ combination of the two crates leads to this behaviour.
+
+ I dont know if it is somehting wrong with the way i used the
+ tmc2209-uart crate for this project.
+
+ Also i am only a beginner so if you spot something about my coding
+ style that can be improved please point it out as i really do want to
+ improve and get better :slight_smile:
+
+ I previously asked this question and the best reply i got was it was
+ either the 'unsafe' or a bug in the rust compiler.
+
+ The below Cargo.toml file is the one that works.
+
+   [package]
+   edition = "2024"
+   name = "pico2"
+   version = "0.1.0"
+   license = "MIT"
+   rust-version="1.100.0"
+
+   [dependencies]
+   cortex-m = "0.7.10"
+   cortex-m-rt = "0.7.7"
+   embedded-hal = "1.0.0"
+
+   defmt = "1.2.0"
+   defmt-rtt = "1.3.1"
+   panic-probe = { version = "1.0.0", features = ["print-defmt"] }
+
+   rp235x-hal = { version = "0.4.0", features = [
+       "rt",
+       "critical-section-impl",
+       "binary-info",
+       ] }
+   embedded-io = "0.7.1"
+   tmc2209-uart="0.1.0"
+   AS5600-Driver="0.1.1"
+   pio = "0.3.0"
+
+
+   [profile.dev]
+   debug = true
+   debug-assertions = true
+   overflow-checks = true
+   opt-level=0
+
+   [profile.release]
+   debug = 2
+   debug-assertions = false
+   overflow-checks = false
+   codegen-units=1
+   lto = 'fat'
+   opt-level=0
+   panic = "abort"
+
+   [profile.release.package.cortex-m]
+   opt-level = 3
+   [profile.release.package.cortex-m-rt]
+   opt-level= 3
+   [profile.release.package.embedded-hal]
+   opt-level= 3
+   [profile.release.package.defmt]
+   opt-level= 3
+   [profile.release.package.defmt-rtt]
+   opt-level= 3
+    [profile.release.package.panic-probe]
+    opt-level= 3
+    [profile.release.package.rp235x-hal]
+    opt-level= 3#
+    [profile.release.package.tmc2209-uart]
+    opt-level= 1 #
+    [profile.release.package.embedded-io]
+    opt-level= 3
+    [profile.release.package.AS5600-Driver]
+    opt-level=3
+
+
+
+ Here is the main.rs file:-
+
+
+   #![no_std]
+   #![no_main]
+   use panic_probe as _;
+
+   use defmt::*;
+   use defmt_rtt as _;
+
+   use rp235x_hal::{self as hal, Clock};
+
+   use hal::fugit::RateExtU32;
+
+   use hal::gpio::{self, FunctionI2C, FunctionPio0, Pin};
+
+   use hal::pio::PIOExt;
+
+   use hal::uart::{DataBits, StopBits, UartConfig, ValidatedPinRx, ValidatedPinTx};
+
+   pub mod pid;
+
+   use AS5600_Driver::AS5600Driver;
+   use tmc2209_uart::Tmc2209;
+
+   ///Tell the Boot ROM about our application
+   #[unsafe(link_section = ".start_block")]
+   #[used]
+   pub static IMAGE_DEF: hal::block::ImageDef = hal::block::ImageDef::secure_exe();
+
+   const XTAL_FREQ_HZ: u32 = 12_000_000u32;
+
+   #[hal::entry]
+   fn main() -> ! {
+       let mut pac = hal::pac::Peripherals::take().unwrap();
+
+       let mut watchdog = hal::Watchdog::new(pac.WATCHDOG);
+       let sio = hal::Sio::new(pac.SIO);
+
+       // External high-speed crystal on the pico board is 12Mhz
+
+       let clocks = hal::clocks::init_clocks_and_plls(
+           XTAL_FREQ_HZ,
+           pac.XOSC,
+           pac.CLOCKS,
+           pac.PLL_SYS,
+           pac.PLL_USB,
+           &mut pac.RESETS,
+           &mut watchdog,
+       )
+       .ok()
+       .unwrap();
+
+       let delay = hal::Timer::new_timer0(pac.TIMER0, &mut pac.RESETS, &clocks);
+       let fsys = clocks.system_clock.freq().to_Hz();
+
+       let pins = hal::gpio::Pins::new(
+           pac.IO_BANK0,
+           pac.PADS_BANK0,
+           sio.gpio_bank0,
+           &mut pac.RESETS,
+       );
+
+       info!("Program start");
+
+       let mut uart1_tx = pins
+           .gpio8
+           .reconfigure::<gpio::DynFunction, gpio::DynPullType>()
+           .into_dyn_pin();
+
+       if uart1_tx.try_set_function(gpio::DynFunction::Uart).is_err() {
+           defmt::panic!("Can't set pin as uart")
+       }
+
+       let Ok(uart1_tx) = ValidatedPinTx::validate(uart1_tx, &pac.UART1) else {
+           defmt::panic!("Cant use pin for uart 1 tx")
+       };
+
+       let mut uart1_rx = pins
+           .gpio9
+           .reconfigure::<gpio::DynFunction, gpio::DynPullType>()
+           .into_dyn_pin();
+
+       if uart1_rx.try_set_function(gpio::DynFunction::Uart).is_err() {
+           defmt::panic!("Can't set pin as uart")
+       }
+
+       let Ok(uart1_rx) = ValidatedPinRx::validate(uart1_rx, &pac.UART1) else {
+           defmt::panic!("Cant use pin for uart 1 rx")
+       };
+
+       let uart1_pins = (uart1_tx, uart1_rx);
+       let uart1 = hal::uart::UartPeripheral::new(pac.UART1, uart1_pins, &mut pac.RESETS)
+           .enable(
+               UartConfig::new(115200.Hz(), DataBits::Eight, None, StopBits::One),
+               clocks.peripheral_clock.freq(),
+           )
+           .unwrap();
+       let driver = Tmc2209::new(uart1, 0);
+
+       let sda_pin: Pin<gpio::bank0::Gpio6, FunctionI2C, _> = pins.gpio6.reconfigure();
+       let scl_pin: Pin<gpio::bank0::Gpio7, FunctionI2C, _> = pins.gpio7.reconfigure();
+
+       let i2c = hal::I2C::i2c1(
+           pac.I2C1,
+           sda_pin,
+           scl_pin,
+           400.kHz(),
+           &mut pac.RESETS,
+           &clocks.system_clock,
+       );
+       let encoder = AS5600Driver::new(i2c);
+
+       let step_pin: gpio::Pin<_, FunctionPio0, _> = pins.gpio17.into_function();
+       let step_pin_id = step_pin.id().num;
+
+       let dir_pin: Pin<gpio::bank0::Gpio16, gpio::FunctionSio<gpio::SioOutput>, gpio::PullDown> =
+           pins.gpio16.into_push_pull_output();
+
+       let program = pio::pio_asm!(
+           "set pindirs, 1",
+           ".wrap_target",
+           "set pins, 1 [31]",
+           "nop [31]",
+           "set pins, 0 [31]",
+           "nop [31]",
+           ".wrap"
+       );
+
+       let (mut pio, sm0, _, _, _) = pac.PIO0.split(&mut pac.RESETS);
+       let installed = pio.install(&program.program).unwrap();
+       let (mut sm, _, _) = hal::pio::PIOBuilder::from_installed_program(installed)
+           .set_pins(step_pin_id, 1)
+           .clock_divisor_fixed_point(0, 0)
+           .autopull(false)
+           .autopush(false)
+           .build(sm0);
+       sm.set_pindirs([(step_pin_id, hal::pio::PinDir::Output)]);
+
+       let mut system = pid::State::new(driver, encoder, dir_pin, delay, sm, fsys, 400)
+           .initial_setup()
+           .initial_state();
+       loop {
+           system = system.position();
+       }
+   }
+
+   /// Program metadata for `picotool info`
+   #[unsafe(link_section = ".bi_entries")]
+   #[used]
+   pub static PICOTOOL_ENTRIES: [rp235x_hal::binary_info::EntryAddr; 5] = [
+       rp235x_hal::binary_info::rp_cargo_bin_name!(),
+       rp235x_hal::binary_info::rp_cargo_version!(),
+       rp235x_hal::binary_info::rp_program_description!(c"RP2350 Template"),
+       rp235x_hal::binary_info::rp_cargo_homepage_url!(),
+       rp235x_hal::binary_info::rp_program_build_attribute!(),
+   ];
+   // End of file
+
+
+
+ here is the pid.rs file:-
+
+   use AS5600_Driver::{self, AS5600Interface};
+   use defmt::{info, panic};
+   use defmt_rtt as _;
+
+   use embedded_hal::{delay::DelayNs, digital::OutputPin};
+
+   use panic_probe as _;
+   use rp235x_hal::pio::{PIO0SM0, Running, StateMachine, Stopped};
+   use tmc2209_uart::{self, Gconf, MicrostepResolution};
+
+   enum SmState {
+       SmStopped(StateMachine<PIO0SM0, Stopped>),
+       SmRunning(StateMachine<PIO0SM0, Running>),
+   }
+   impl SmState {
+       #[inline]
+       fn start(self) -> Option<SmState> {
+           if let SmState::SmStopped(sm) = self {
+               Some(SmState::SmRunning(sm.start()))
+           } else {
+               Some(self)
+           }
+       }
+
+       #[inline]
+       fn stop(self) -> Option<SmState> {
+           if let SmState::SmRunning(sm) = self {
+               Some(SmState::SmStopped(sm.stop()))
+           } else {
+               Some(self)
+           }
+       }
+
+       #[inline]
+       fn set_clock_divisor(&mut self, clk_div: f32) {
+           if let SmState::SmRunning(sm) = self {
+               sm.set_clock_divisor(clk_div);
+           }
+       }
+   }
+
+   pub struct State<U, I, T: rp235x_hal::timer::TimerDevice> {
+       driver: tmc2209_uart::Tmc2209<U>,
+       encoder: AS5600_Driver::AS5600Driver<I>,
+       dir_pin: rp235x_hal::gpio::Pin<
+           rp235x_hal::gpio::bank0::Gpio16,
+           rp235x_hal::gpio::FunctionSio<rp235x_hal::gpio::SioOutput>,
+           rp235x_hal::gpio::PullDown,
+       >,
+       time: rp235x_hal::Timer<T>,
+       sm: Option<SmState>,
+       fsys: u32,
+
+       set_point: f64,
+
+       pp: f64,
+       pi: f64,
+       pd: f64,
+
+       curr_angle: f64,
+       prev_angle: f64,
+       rotations: i32,
+
+       pcurr_err: f64,
+       pprev_err: f64,
+
+       curr_time_stamp: rp235x_hal::timer::Instant,
+       prev_time_stamp: rp235x_hal::timer::Instant,
+       time_diff: f64,
+
+       vel: f64,
+   }
+
+   impl<U, E, I, T> State<U, I, T>
+   where
+       U: embedded_io::Read<Error = E> + embedded_io::Write<Error = E>,
+       I: embedded_hal::i2c::I2c,
+       T: rp235x_hal::timer::TimerDevice,
+   {
+       const PKP: f64 = 50.0;
+       const PKI: f64 = 0.5;
+       const PKD: f64 = 0.5;
+
+       pub fn new(
+           driver: tmc2209_uart::Tmc2209<U>,
+           encoder: AS5600_Driver::AS5600Driver<I>,
+           dir_pin: rp235x_hal::gpio::Pin<
+               rp235x_hal::gpio::bank0::Gpio16,
+               rp235x_hal::gpio::FunctionSio<rp235x_hal::gpio::SioOutput>,
+               rp235x_hal::gpio::PullDown,
+           >,
+           time: rp235x_hal::Timer<T>,
+           sm0: StateMachine<PIO0SM0, Stopped>,
+           fsys: u32,
+           set_point: i32,
+       ) -> Self {
+           info!("new");
+           let t0 = time.get_counter();
+           State {
+               driver,
+               encoder,
+               dir_pin,
+               time,
+               sm: Some(SmState::SmStopped(sm0)),
+               fsys,
+
+               set_point: set_point as f64 * 4096.0 / 360.0,
+
+               pp: 0.0,
+               pi: 0.0,
+               pd: 0.0,
+
+               curr_angle: 0.0,
+               prev_angle: 0.0,
+               rotations: 0,
+
+               pcurr_err: 0.0,
+               pprev_err: 0.0,
+
+               curr_time_stamp: t0,
+               prev_time_stamp: t0,
+               time_diff: 0.0,
+
+               vel: 0.0,
+           }
+       }
+
+       #[inline]
+       pub fn position(mut self) -> Self {
+           self.curr_time_stamp = self.time.get_counter();
+
+           self.time_diff =
+               (self.curr_time_stamp - self.prev_time_stamp).to_micros() as f64 / 1_000_000.0;
+
+           self.curr_angle = self.encoder.read_angle().unwrap() as f64;
+
+           if (self.curr_angle - self.prev_angle) > 3072.0 {
+               self.rotations -= 1;
+           } else if (self.curr_angle - self.prev_angle) < -3072.0 {
+               self.rotations += 1;
+           }
+           info!(
+               "curr_angle:{}",
+               ((self.curr_angle + (&self.rotations * 4096) as f64) * 360.0 / 4096.0)
+           );
+
+           self.pcurr_err = self.set_point - (self.curr_angle + (self.rotations * 4096) as f64);
+
+           self.pp = self.pcurr_err * Self::PKP;
+
+           if self.pcurr_err > 10.0 {
+               self.pi += ((self.pcurr_err + self.pprev_err) / 2.0) * (self.time_diff);
+           } else {
+               self.pi = 0.0;
+           }
+           self.pd = (self.pcurr_err - self.pprev_err) / self.time_diff;
+
+           self.vel = (self.pp + ((self.pi * Self::PKI) + (self.pd * Self::PKD))).clamp(-500.0, 500.0);
+           if self.vel as i32 != 0 {
+               self.sm = self.sm.unwrap().start();
+               if self.vel < 0.0 {
+                   self.dir_pin.set_high();
+               } else {
+                   self.dir_pin.set_low();
+               }
+               self.sm.as_mut().unwrap().set_clock_divisor(
+                   (((self.fsys as f32) / ((self.vel.abs()) * 32.0) as f32) as i32) as f32,
+               );
+           } else {
+               self.sm = self.sm.unwrap().stop();
+           }
+
+           self.time.delay_ms(10);
+
+           self.prev_angle = self.curr_angle;
+           self.pprev_err = self.pcurr_err;
+           self
+       }
+
+       pub fn initial_state(mut self) -> Self {
+           info!("initial_state");
+           self.curr_time_stamp = self.time.get_counter();
+
+           self.curr_angle = self.encoder.read_angle().unwrap() as f64;
+
+           self.pcurr_err = self.set_point - self.curr_angle;
+
+           self.pp = self.pcurr_err * Self::PKP;
+
+           self.vel = (self.pp as i32) as f64;
+
+           self.prev_angle = self.curr_angle;
+
+           self.pprev_err = self.pcurr_err;
+
+           self.vel = self.vel.clamp(-100.0, 100.0);
+
+           self.sm = self.sm.unwrap().start();
+
+           if self.vel < 0.0 {
+               self.dir_pin.set_high();
+           } else if self.vel > 0.0 {
+               self.dir_pin.set_low();
+           }
+           self.sm.as_mut().unwrap().set_clock_divisor(
+               (((self.fsys as f32) / (self.vel.abs() * 32.0) as f32) as i32) as f32,
+           );
+
+           self.time.delay_ms(100);
+
+           self.prev_time_stamp = self.curr_time_stamp;
+           self
+       }
+
+       pub fn initial_setup(mut self) -> Self {
+           info!("starting initial setup");
+
+           let mut gconf = Gconf::new();
+
+           gconf.set_pdn_disable(true);
+
+           match self.driver.write_register::<Gconf>(&gconf) {
+               Ok(_) => info!("uart mode enabled"),
+               Err(_) => {
+                   info!("gconf write failed");
+                   if self.driver.write_register::<Gconf>(&gconf).is_err() {
+                       panic!("gconf error ");
+                   }
+               }
+           };
+
+           if !self.driver.is_connected() {
+               panic!("driver is not connected\ntmc2209 error NoResponse");
+           } else {
+               info!("driver is connected");
+           }
+
+           match self.driver.set_microsteps(MicrostepResolution::M32) {
+               Ok(_) => info!("microstep set to 32"),
+               Err(_) => {
+                   info!("set microstep failed");
+                   if self
+                       .driver
+                       .set_microsteps(MicrostepResolution::M32)
+                       .is_err()
+                   {
+                       panic!("set microstep error");
+                   }
+               }
+           };
+
+           let raw = self.encoder.read_raw_angle().unwrap();
+           info!("raw angle: {:?}", raw);
+
+           let filtered = self.encoder.read_angle().unwrap();
+           info!("filtered angle: {:?}", filtered);
+
+           let status = self.encoder.get_magnet_status().unwrap();
+
+           if status.detected {
+               info!("status detected")
+           } else if status.too_weak {
+               info!("status too weak")
+           } else if status.too_strong {
+               info!("status too strong")
+           }
+           self
+       }
+   }
+
+
+
+
+
+
+ [7]curoli December 3, 2026, 5:17pm
+ 2
+ Hello, I don't know what the problem is, but just a comment on
+ terminology: panicking and undefined are two different things.
+
+
+
+ [8]Joraspberry December 4, 2026, 8:52pm
+ 3
+ Thanks for the quick reply, to clarify for any future readers the code
+ shows undefined behaviour and then panicks. i.e the uart goes crazy and
+ i get no replies nor do i know what exactly is hapenning and after that
+ happens for a while it decides to panic
+
+
+
+
+ [9]miro December 5, 2026, 12:47am
+ 4
+ I'd advise trying to run a much simpler program with the same unsafe
+ block that just sends "hello world" repeatedly over UART to narrow
+ things down.
+
+
+
+ [10]miro December 5, 2026, 12:53am
+ 5
+
+   Joraspberry:
+
+   i.e the uart goes crazy
+
+ I don't know if UART going crazy is panicking,
+ i'd expect it to just halt/spinlock without going crazy upon panicking
+ and maybe print useful information if you're lucky (but
+ microcontrollers usually don't do that to my knowledge).
+
+ panicking refers specifically to rust's panic!() macro and its compiler
+ mechanism, other methods of stopping execution are usually not
+ considered to be panics.
+
+
+
+
+ [11]RensTillmann December 5, 2026, 3:00am
+ 6
+
+   Joraspberry:
+   in the below code if i change the
+   [profile.release.package.tmc2209-uart]
+   opt-level= 1 to an opt-level of 2 or 3 the resulting binary after
+   being flashed using probe-rs runs and then fails to communicate over
+   uart i.e for some reason the uart functions just don't get called or
+   i don't know something weird happens and nothing works but if i
+   change the opt-level specifically for that crate to 1 it works.
+
+
+ After the TMC2209 finishes replying to a read, it takes about 50
+ microseconds to let go of the wire. The problem is that tmc2209-uart's
+ set_microsteps() reads a register and immediately writes back with no
+ pause.
+
+ With opt-level = 0/1, the code runs slower and accidentally gives the
+ TMC2209 enough time to let go of the wire. So this is a timing bug.
+ With opt-level = 2/3, the Pico is fast enough that it starts
+ transmitting while the TMC2209 is still holding the wire, which garbles
+ the signal and causes a UART error/panic.
+ To fix it, replace set_microsteps() with read_register, a short pause
+ like delay_us(100), and then write_register. (Or wrap UartPeripheral in
+ a small newtype implementing embedded_io::Read + embedded_io::Write
+ that waits ~100 µs and drains any stale RX bytes before writing, which
+ fixes all tmc2209-uart helper methods at once.)
+
+ A few other bugs in your code worth fixing:
+
+ 1. gpio9 RX pin is PullDown (main.rs): UART treats a LOW signal as a
+    start bit (or break). Because gpio9 defaults to PullDown, anytime the
+    line isn't actively driven HIGH (like during startup or bus handoff),
+    the pin pulls toward LOW and can trigger false start bits or
+    Framing/Break errors, which directly makes the UART issues worse. Set
+    it to PullUp like gpio_pull_up in your C code.
+
+ 2. Missing gconf.set_mstep_reg_select(true) (pid.rs): On the TMC2209,
+    the MRES microstep setting in CHOPCONF is ignored unless
+    GCONF.mstep_reg_select is 1. Without it, set_microsteps(M32) succeeds
+    over UART and prints
+    "microstep set to 32", but silently does nothing. The motor will just
+    use whatever the physical MS1/MS2 pins are set to (default 8
+    microsteps).
+
+ 3. prev_time_stamp is never updated in position() (pid.rs):
+    A PID controller needs dt (time since the last iteration, around
+    0.01s). Since prev_time_stamp stays stuck at startup time, time_diff
+    keeps growing (1s, 10s, 100s...):
+
+  * The I term (error * time_diff) blows up, causing heavy
+    overshoot/oscillation.
+  * The D term (delta_error / time_diff) shrinks toward zero, disabling
+    damping.
+
+ 4. PIO clock divider saturates at low speeds (pid.rs): In rp235x-hal,
+    set_clock_divisor(f32) casts divisor as u16, which caps out at 65535.
+    Since 150_000_000 / (vel * 32) > 65535 for any vel < 71.5, the motor
+    can't slow down smoothly near the target. Every velocity from 1 to 71
+    runs at the exact same speed until it suddenly stops at 0, making the
+    PID loop oscillate around the setpoint.
+
+
+
+
+ [12]miro December 5, 2026, 5:03pm
+ 7
+
+   RensTillmann:
+   With opt-level = 0/1, the code runs slower and accidentally gives
+   the TMC2209 enough time to let go of the wire. So this is a timing
+   bug.
+
+
+ Oh, timing bugs are certainly great at mimicking UB :ferris_melt:
+
+
+
+
+ [13]Joraspberry December 5, 2026, 10:16pm
+ 8
+ Thanks so much for the detailed feedback :):ferris_happy:
+
+
+
+ [14]Joraspberry December 5, 2026, 10:17pm
+ 9
+ I shall make the advised changes, test and then post the results
+
+
+
+
+ [15]Joraspberry December 6, 2026, 3:45pm
+ 10
+ [16]@RensTillmann what about the tx state, is it fine as is.
+
+ thanks
+
+
+
+ [17]Joraspberry December 6, 2026, 3:46pm
+ 11
+ is there a way to debug this or know that its a timing bug, with rust
+ or embedded (i assume there isn/t really a way to know this but im not
+ sure).
+
+ thanks
+
+
+
+
+ [18]Joraspberry December 6, 2026, 3:56pm
+ 12
+ [19]@RensTillmann I am new to motion control and have reached here over
+ the past 1.5 years experimenting with both the raspberry pi c/c++ sdk
+ and recently since the past 8 months in rust using the rp235x_hal, so i
+ would be grateful to get your thoughts on using pio to send out the
+ step pulses, like you mentioned it does have its limits and can't
+ really reach every single frequency of step pulse, i was thinking of
+ using DMA to create a 1010 bit pattern of the required frequency with
+ maybe even smoother frequency changes and using the dma to send the
+ buffer to pio which the pio can then use to send the pulses. would you
+ know of any better/more efficient methods or am i just trying to use
+ the wrong microcontroller for the wrong purpose. (I am doing this
+ project for fun tho to see if it is even possible to get a decent
+ motion control using the pico2 and tmc2209 along with a5600).
+
+ Kindly Advise
+
+
+
+ [20]farnz December 7, 2026, 10:03am
+ 13
+ The normal way to debug this, and confirm a timing bug, is to probe the
+ connecting lines between the TMC2209 and the Pico with a logic analyzer
+ or a mixed-signal oscilloscope. You can then see that the Pico is
+ sending exactly the waveform you expect (which implies that you're not
+ seeing undefined behaviour - that's a term of art for "my code as
+ written does not comply with the language specification"), and that the
+ hardware isn't behaving as you expected.
+
+ You then spend time with datasheets for the TMC2209 (section 4 of the
+ TMC2209 datasheet Rev 1.09 / 2023-FEB-16 is relevant), trying to work
+ out why the waveforms you're sending aren't working as you expect. In
+ this case, "The transmitter becomes switched inactive four bit times
+ after the last bit is sent." is your clue from the datasheet - and
+ you'll almost certainly find that when optimized, the code doesn't wait
+ at least 4 bit times after receiving the last bit from the TMC2209
+ before sending the next command, but at opt-level 1, it does
+ (coincidentally, rather than by design).
+
+ Once you've worked out the bug, next steps tend to be to think bad
+ thoughts about the person who didn't make the chip documentation
+ completely clear on this point, and then put in delays as suggested by
+ [21]@RensTillmann to fix it. I'd go for the wrapper suggestion,
+ personally, as this delay is required for all read to write
+ turnarounds.
+
+
+ Related topics
+
+ Topic                                             Replies        Activity
+
+
+ [22][Beginner] uart on the pico-2 with
+ rp235x-hal                                          42        August 19, 2026
+ [23] embedded
+
+
+
+ [24]Code review on embedded project : 🚗
+ [25] embedded                                       18        August 25, 2020
+
+
+
+ [26]Simplex version of uart communication
+ works in C but not on rust                           7          May 9, 2024
+ [27] uncategorized
+
+
+
+ [28]Help - Raspberry Pi Pico - Stepper
+ motor A4988/DRV8825                                  0        August 17, 2022
+ [29] embedded
+
+
+
+ [30][Beginner] Trait Dependency Cycle Error
+ E0391                                                9         June 14, 2026
+ [31] help
+
+
+
+
+
+
+ [32]Home [33]Categories [34]Guidelines [35]Terms of Service
+
+ Powered by [36]Discourse, best viewed with JavaScript enabled
+
+References
+
+   1. https://users.rust-lang.org/
+   2. https://users.rust-lang.org/t/help-undefined-behaviour-in-release-but-not-in-debug-builds/144137
+   3. https://users.rust-lang.org/c/help/5
+   4. https://users.rust-lang.org/u/Joraspberry
+   5. https://crates.io/crates/rp235x-hal
+   6. https://crates.io/crates/tmc2209-uart
+   7. https://users.rust-lang.org/u/curoli
+   8. https://users.rust-lang.org/u/Joraspberry
+   9. https://users.rust-lang.org/u/miro
+  10. https://users.rust-lang.org/u/miro
+  11. https://users.rust-lang.org/u/RensTillmann
+  12. https://users.rust-lang.org/u/miro
+  13. https://users.rust-lang.org/u/Joraspberry
+  14. https://users.rust-lang.org/u/Joraspberry
+  15. https://users.rust-lang.org/u/Joraspberry
+  16. https://users.rust-lang.org/u/renstillmann
+  17. https://users.rust-lang.org/u/Joraspberry
+  18. https://users.rust-lang.org/u/Joraspberry
+  19. https://users.rust-lang.org/u/renstillmann
+  20. https://users.rust-lang.org/u/farnz
+  21. https://users.rust-lang.org/u/renstillmann
+  22. https://users.rust-lang.org/t/beginner-uart-on-the-pico-2-with-rp235x-hal/140742
+  23. https://users.rust-lang.org/c/embedded/10
+  24. https://users.rust-lang.org/t/code-review-on-embedded-project/47410
+  25. https://users.rust-lang.org/c/embedded/10
+  26. https://users.rust-lang.org/t/simplex-version-of-uart-communication-works-in-c-but-not-on-rust/111046
+  27. https://users.rust-lang.org/c/uncategorized/1
+  28. https://users.rust-lang.org/t/help-raspberry-pi-pico-stepper-motor-a4988-drv8825/80015
+  29. https://users.rust-lang.org/c/embedded/10
+  30. https://users.rust-lang.org/t/beginner-trait-dependency-cycle-error-e0391/140636
+  31. https://users.rust-lang.org/c/help/5
+  32. https://users.rust-lang.org/
+  33. https://users.rust-lang.org/categories
+  34. https://users.rust-lang.org/guidelines
+  35. https://users.rust-lang.org/tos
+  36. https://www.discourse.org/

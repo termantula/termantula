@@ -1,0 +1,895 @@
+---
+source: tests/pages.rs
+expression: layout
+input_file: tests/pages/real/urlo-release-ub.html
+---
+block <html> at 0,0 size 640x12922
+  block <body> at 0,0 size 640x12922
+    block <header> at 0,0 size 640x36
+      line at y 10: " [1]The Rust Programming Language Forum"
+    block <div#main-outlet> at 0,36 size 640x12790
+      block <div#topic-title> at 10,46 size 620x36
+        block <h1> at 10,46 size 620x16
+          line at y 46: " [2]Help! Undefined behaviour in release but not in debug builds"
+        block <div> at 10,66 size 620x16
+          line at y 66: " [3] help"
+      block <div> at 10,98 size 620x12158.40
+        block <div> at 10,98 size 620x12158.40
+          block <div#post_1> at 10,98 size 573x8864
+            block <div> at 10,122 size 573x16
+              line at y 122: " [4]Joraspberry December 2, 2026, 8:35pm"
+              float <span> at 10,138 size 8x16
+                line at y 138: " 1"
+            block <div> at 10,154 size 573x8808
+              block <p> at 10,154 size 573x16
+                line at y 154: " TLDR:-"
+              block <p> at 10,186 size 573x16
+                line at y 186: " Cargo build : my program runs"
+              block <p> at 10,218 size 573x16
+                line at y 218: " Cargo build --release : my program panics on running"
+              block <p> at 10,250 size 573x32
+                line at y 250: " Code runs on a microcontroller, but this doesn't really matter its"
+                line at y 266: " about the code."
+              block <p> at 10,298 size 573x16
+                line at y 298: " I have included my main.rs, pid.rs and Cargo.toml file."
+              block <p> at 10,330 size 573x64
+                line at y 330: " Please help me out with this i don't know if this is because of the"
+                line at y 346: " 'unsafe' block in main.rs as required by rp235x_hal crate and as shown"
+                line at y 362: " in their documentation and rp235x_hal template. the rp235x_hal crate"
+                line at y 378: " can be found here:- [5]https://crates.io/crates/rp235x-hal"
+              block <p> at 10,410 size 573x32
+                line at y 410: " This problem also concerns another crate called the tmc2209-uart crate"
+                line at y 426: " which can be found here:-"
+              block <p> at 10,458 size 573x16
+                line at y 458: " [6]https://crates.io/crates/tmc2209-uart"
+              block <p> at 10,490 size 573x16
+                line at y 490: " my Cargo.toml:-"
+              block <p> at 10,522 size 573x112
+                line at y 522: " in the below code if i change the"
+                line at y 538: " [profile.release.package.tmc2209-uart]"
+                line at y 554: " opt-level= 1 to an opt-level of 2 or 3 the resulting binary after being"
+                line at y 570: " flashed using probe-rs runs and then fails to communicate over uart i.e"
+                line at y 586: " for some reason the uart functions just don't get called or i don't"
+                line at y 602: " know something weird happens and nothing works but if i change the"
+                line at y 618: " opt-level specifically for that crate to 1 it works."
+              block <p> at 10,650 size 573x48
+                line at y 650: " also if i keep the tmc2209-uart crate at opt-level 3 but change the"
+                line at y 666: " rp235x-hal crate to opt-level=1 then the resulting binary also works"
+                line at y 682: " anything in-between and it doesn't work."
+              block <p> at 10,714 size 573x48
+                line at y 714: " I have never had any issues using the official rp235x-hal project"
+                line at y 730: " template for any of my previous projects but for some reason the"
+                line at y 746: " combination of the two crates leads to this behaviour."
+              block <p> at 10,778 size 573x32
+                line at y 778: " I dont know if it is somehting wrong with the way i used the"
+                line at y 794: " tmc2209-uart crate for this project."
+              block <p> at 10,826 size 573x48
+                line at y 826: " Also i am only a beginner so if you spot something about my coding"
+                line at y 842: " style that can be improved please point it out as i really do want to"
+                line at y 858: " improve and get better :slight_smile:"
+              block <p> at 10,890 size 573x32
+                line at y 890: " I previously asked this question and the best reply i got was it was"
+                line at y 906: " either the 'unsafe' or a bug in the rust compiler."
+              block <p> at 10,938 size 573x16
+                line at y 938: " The below Cargo.toml file is the one that works."
+              block <pre> at 10,970 size 573x1032
+                block <code> at 10,970 size 573x1032
+                  line at y 982: "   [package]"
+                  line at y 998: "   edition = \"2024\""
+                  line at y 1014: "   name = \"pico2\""
+                  line at y 1030: "   version = \"0.1.0\""
+                  line at y 1046: "   license = \"MIT\""
+                  line at y 1062: "   rust-version=\"1.100.0\""
+                  line at y 1078: ""
+                  line at y 1094: "   [dependencies]"
+                  line at y 1110: "   cortex-m = \"0.7.10\""
+                  line at y 1126: "   cortex-m-rt = \"0.7.7\""
+                  line at y 1142: "   embedded-hal = \"1.0.0\""
+                  line at y 1158: ""
+                  line at y 1174: "   defmt = \"1.2.0\""
+                  line at y 1190: "   defmt-rtt = \"1.3.1\""
+                  line at y 1206: "   panic-probe = { version = \"1.0.0\", features = [\"print-defmt\"] }"
+                  line at y 1222: ""
+                  line at y 1238: "   rp235x-hal = { version = \"0.4.0\", features = ["
+                  line at y 1254: "       \"rt\","
+                  line at y 1270: "       \"critical-section-impl\","
+                  line at y 1286: "       \"binary-info\","
+                  line at y 1302: "       ] }"
+                  line at y 1318: "   embedded-io = \"0.7.1\""
+                  line at y 1334: "   tmc2209-uart=\"0.1.0\""
+                  line at y 1350: "   AS5600-Driver=\"0.1.1\""
+                  line at y 1366: "   pio = \"0.3.0\""
+                  line at y 1382: ""
+                  line at y 1398: ""
+                  line at y 1414: "   [profile.dev]"
+                  line at y 1430: "   debug = true"
+                  line at y 1446: "   debug-assertions = true"
+                  line at y 1462: "   overflow-checks = true"
+                  line at y 1478: "   opt-level=0"
+                  line at y 1494: ""
+                  line at y 1510: "   [profile.release]"
+                  line at y 1526: "   debug = 2"
+                  line at y 1542: "   debug-assertions = false"
+                  line at y 1558: "   overflow-checks = false"
+                  line at y 1574: "   codegen-units=1"
+                  line at y 1590: "   lto = 'fat'"
+                  line at y 1606: "   opt-level=0"
+                  line at y 1622: "   panic = \"abort\""
+                  line at y 1638: ""
+                  line at y 1654: "   [profile.release.package.cortex-m]"
+                  line at y 1670: "   opt-level = 3"
+                  line at y 1686: "   [profile.release.package.cortex-m-rt]"
+                  line at y 1702: "   opt-level= 3"
+                  line at y 1718: "   [profile.release.package.embedded-hal]"
+                  line at y 1734: "   opt-level= 3"
+                  line at y 1750: "   [profile.release.package.defmt]"
+                  line at y 1766: "   opt-level= 3"
+                  line at y 1782: "   [profile.release.package.defmt-rtt]"
+                  line at y 1798: "   opt-level= 3"
+                  line at y 1814: "    [profile.release.package.panic-probe]"
+                  line at y 1830: "    opt-level= 3"
+                  line at y 1846: "    [profile.release.package.rp235x-hal]"
+                  line at y 1862: "    opt-level= 3#"
+                  line at y 1878: "    [profile.release.package.tmc2209-uart]"
+                  line at y 1894: "    opt-level= 1 #"
+                  line at y 1910: "    [profile.release.package.embedded-io]"
+                  line at y 1926: "    opt-level= 3"
+                  line at y 1942: "    [profile.release.package.AS5600-Driver]"
+                  line at y 1958: "    opt-level=3"
+                  line at y 1974: ""
+              block <p> at 10,2018 size 573x16
+                line at y 2018: " Here is the main.rs file:-"
+              block <pre> at 10,2050 size 573x2520
+                block <code> at 10,2050 size 573x2520
+                  line at y 2062: "   #![no_std]"
+                  line at y 2078: "   #![no_main]"
+                  line at y 2094: "   use panic_probe as _;"
+                  line at y 2110: ""
+                  line at y 2126: "   use defmt::*;"
+                  line at y 2142: "   use defmt_rtt as _;"
+                  line at y 2158: ""
+                  line at y 2174: "   use rp235x_hal::{self as hal, Clock};"
+                  line at y 2190: ""
+                  line at y 2206: "   use hal::fugit::RateExtU32;"
+                  line at y 2222: ""
+                  line at y 2238: "   use hal::gpio::{self, FunctionI2C, FunctionPio0, Pin};"
+                  line at y 2254: ""
+                  line at y 2270: "   use hal::pio::PIOExt;"
+                  line at y 2286: ""
+                  line at y 2302: "   use hal::uart::{DataBits, StopBits, UartConfig, ValidatedPinRx, ValidatedPinTx};"
+                  line at y 2318: ""
+                  line at y 2334: "   pub mod pid;"
+                  line at y 2350: ""
+                  line at y 2366: "   use AS5600_Driver::AS5600Driver;"
+                  line at y 2382: "   use tmc2209_uart::Tmc2209;"
+                  line at y 2398: ""
+                  line at y 2414: "   ///Tell the Boot ROM about our application"
+                  line at y 2430: "   #[unsafe(link_section = \".start_block\")]"
+                  line at y 2446: "   #[used]"
+                  line at y 2462: "   pub static IMAGE_DEF: hal::block::ImageDef = hal::block::ImageDef::secure_exe();"
+                  line at y 2478: ""
+                  line at y 2494: "   const XTAL_FREQ_HZ: u32 = 12_000_000u32;"
+                  line at y 2510: ""
+                  line at y 2526: "   #[hal::entry]"
+                  line at y 2542: "   fn main() -> ! {"
+                  line at y 2558: "       let mut pac = hal::pac::Peripherals::take().unwrap();"
+                  line at y 2574: ""
+                  line at y 2590: "       let mut watchdog = hal::Watchdog::new(pac.WATCHDOG);"
+                  line at y 2606: "       let sio = hal::Sio::new(pac.SIO);"
+                  line at y 2622: ""
+                  line at y 2638: "       // External high-speed crystal on the pico board is 12Mhz"
+                  line at y 2654: ""
+                  line at y 2670: "       let clocks = hal::clocks::init_clocks_and_plls("
+                  line at y 2686: "           XTAL_FREQ_HZ,"
+                  line at y 2702: "           pac.XOSC,"
+                  line at y 2718: "           pac.CLOCKS,"
+                  line at y 2734: "           pac.PLL_SYS,"
+                  line at y 2750: "           pac.PLL_USB,"
+                  line at y 2766: "           &mut pac.RESETS,"
+                  line at y 2782: "           &mut watchdog,"
+                  line at y 2798: "       )"
+                  line at y 2814: "       .ok()"
+                  line at y 2830: "       .unwrap();"
+                  line at y 2846: ""
+                  line at y 2862: "       let delay = hal::Timer::new_timer0(pac.TIMER0, &mut pac.RESETS, &clocks);"
+                  line at y 2878: "       let fsys = clocks.system_clock.freq().to_Hz();"
+                  line at y 2894: ""
+                  line at y 2910: "       let pins = hal::gpio::Pins::new("
+                  line at y 2926: "           pac.IO_BANK0,"
+                  line at y 2942: "           pac.PADS_BANK0,"
+                  line at y 2958: "           sio.gpio_bank0,"
+                  line at y 2974: "           &mut pac.RESETS,"
+                  line at y 2990: "       );"
+                  line at y 3006: ""
+                  line at y 3022: "       info!(\"Program start\");"
+                  line at y 3038: ""
+                  line at y 3054: "       let mut uart1_tx = pins"
+                  line at y 3070: "           .gpio8"
+                  line at y 3086: "           .reconfigure::<gpio::DynFunction, gpio::DynPullType>()"
+                  line at y 3102: "           .into_dyn_pin();"
+                  line at y 3118: ""
+                  line at y 3134: "       if uart1_tx.try_set_function(gpio::DynFunction::Uart).is_err() {"
+                  line at y 3150: "           defmt::panic!(\"Can't set pin as uart\")"
+                  line at y 3166: "       }"
+                  line at y 3182: ""
+                  line at y 3198: "       let Ok(uart1_tx) = ValidatedPinTx::validate(uart1_tx, &pac.UART1) else {"
+                  line at y 3214: "           defmt::panic!(\"Cant use pin for uart 1 tx\")"
+                  line at y 3230: "       };"
+                  line at y 3246: ""
+                  line at y 3262: "       let mut uart1_rx = pins"
+                  line at y 3278: "           .gpio9"
+                  line at y 3294: "           .reconfigure::<gpio::DynFunction, gpio::DynPullType>()"
+                  line at y 3310: "           .into_dyn_pin();"
+                  line at y 3326: ""
+                  line at y 3342: "       if uart1_rx.try_set_function(gpio::DynFunction::Uart).is_err() {"
+                  line at y 3358: "           defmt::panic!(\"Can't set pin as uart\")"
+                  line at y 3374: "       }"
+                  line at y 3390: ""
+                  line at y 3406: "       let Ok(uart1_rx) = ValidatedPinRx::validate(uart1_rx, &pac.UART1) else {"
+                  line at y 3422: "           defmt::panic!(\"Cant use pin for uart 1 rx\")"
+                  line at y 3438: "       };"
+                  line at y 3454: ""
+                  line at y 3470: "       let uart1_pins = (uart1_tx, uart1_rx);"
+                  line at y 3486: "       let uart1 = hal::uart::UartPeripheral::new(pac.UART1, uart1_pins, &mut pac.RESETS)"
+                  line at y 3502: "           .enable("
+                  line at y 3518: "               UartConfig::new(115200.Hz(), DataBits::Eight, None, StopBits::One),"
+                  line at y 3534: "               clocks.peripheral_clock.freq(),"
+                  line at y 3550: "           )"
+                  line at y 3566: "           .unwrap();"
+                  line at y 3582: "       let driver = Tmc2209::new(uart1, 0);"
+                  line at y 3598: ""
+                  line at y 3614: "       let sda_pin: Pin<gpio::bank0::Gpio6, FunctionI2C, _> = pins.gpio6.reconfigure();"
+                  line at y 3630: "       let scl_pin: Pin<gpio::bank0::Gpio7, FunctionI2C, _> = pins.gpio7.reconfigure();"
+                  line at y 3646: ""
+                  line at y 3662: "       let i2c = hal::I2C::i2c1("
+                  line at y 3678: "           pac.I2C1,"
+                  line at y 3694: "           sda_pin,"
+                  line at y 3710: "           scl_pin,"
+                  line at y 3726: "           400.kHz(),"
+                  line at y 3742: "           &mut pac.RESETS,"
+                  line at y 3758: "           &clocks.system_clock,"
+                  line at y 3774: "       );"
+                  line at y 3790: "       let encoder = AS5600Driver::new(i2c);"
+                  line at y 3806: ""
+                  line at y 3822: "       let step_pin: gpio::Pin<_, FunctionPio0, _> = pins.gpio17.into_function();"
+                  line at y 3838: "       let step_pin_id = step_pin.id().num;"
+                  line at y 3854: ""
+                  line at y 3870: "       let dir_pin: Pin<gpio::bank0::Gpio16, gpio::FunctionSio<gpio::SioOutput>, gpio::PullDown> ="
+                  line at y 3886: "           pins.gpio16.into_push_pull_output();"
+                  line at y 3902: ""
+                  line at y 3918: "       let program = pio::pio_asm!("
+                  line at y 3934: "           \"set pindirs, 1\","
+                  line at y 3950: "           \".wrap_target\","
+                  line at y 3966: "           \"set pins, 1 [31]\","
+                  line at y 3982: "           \"nop [31]\","
+                  line at y 3998: "           \"set pins, 0 [31]\","
+                  line at y 4014: "           \"nop [31]\","
+                  line at y 4030: "           \".wrap\""
+                  line at y 4046: "       );"
+                  line at y 4062: ""
+                  line at y 4078: "       let (mut pio, sm0, _, _, _) = pac.PIO0.split(&mut pac.RESETS);"
+                  line at y 4094: "       let installed = pio.install(&program.program).unwrap();"
+                  line at y 4110: "       let (mut sm, _, _) = hal::pio::PIOBuilder::from_installed_program(installed)"
+                  line at y 4126: "           .set_pins(step_pin_id, 1)"
+                  line at y 4142: "           .clock_divisor_fixed_point(0, 0)"
+                  line at y 4158: "           .autopull(false)"
+                  line at y 4174: "           .autopush(false)"
+                  line at y 4190: "           .build(sm0);"
+                  line at y 4206: "       sm.set_pindirs([(step_pin_id, hal::pio::PinDir::Output)]);"
+                  line at y 4222: ""
+                  line at y 4238: "       let mut system = pid::State::new(driver, encoder, dir_pin, delay, sm, fsys, 400)"
+                  line at y 4254: "           .initial_setup()"
+                  line at y 4270: "           .initial_state();"
+                  line at y 4286: "       loop {"
+                  line at y 4302: "           system = system.position();"
+                  line at y 4318: "       }"
+                  line at y 4334: "   }"
+                  line at y 4350: ""
+                  line at y 4366: "   /// Program metadata for `picotool info`"
+                  line at y 4382: "   #[unsafe(link_section = \".bi_entries\")]"
+                  line at y 4398: "   #[used]"
+                  line at y 4414: "   pub static PICOTOOL_ENTRIES: [rp235x_hal::binary_info::EntryAddr; 5] = ["
+                  line at y 4430: "       rp235x_hal::binary_info::rp_cargo_bin_name!(),"
+                  line at y 4446: "       rp235x_hal::binary_info::rp_cargo_version!(),"
+                  line at y 4462: "       rp235x_hal::binary_info::rp_program_description!(c\"RP2350 Template\"),"
+                  line at y 4478: "       rp235x_hal::binary_info::rp_cargo_homepage_url!(),"
+                  line at y 4494: "       rp235x_hal::binary_info::rp_program_build_attribute!(),"
+                  line at y 4510: "   ];"
+                  line at y 4526: "   // End of file"
+                  line at y 4542: ""
+              block <p> at 10,4586 size 573x16
+                line at y 4586: " here is the pid.rs file:-"
+              block <pre> at 10,4618 size 573x4344
+                block <code> at 10,4618 size 573x4344
+                  line at y 4630: "   use AS5600_Driver::{self, AS5600Interface};"
+                  line at y 4646: "   use defmt::{info, panic};"
+                  line at y 4662: "   use defmt_rtt as _;"
+                  line at y 4678: ""
+                  line at y 4694: "   use embedded_hal::{delay::DelayNs, digital::OutputPin};"
+                  line at y 4710: ""
+                  line at y 4726: "   use panic_probe as _;"
+                  line at y 4742: "   use rp235x_hal::pio::{PIO0SM0, Running, StateMachine, Stopped};"
+                  line at y 4758: "   use tmc2209_uart::{self, Gconf, MicrostepResolution};"
+                  line at y 4774: ""
+                  line at y 4790: "   enum SmState {"
+                  line at y 4806: "       SmStopped(StateMachine<PIO0SM0, Stopped>),"
+                  line at y 4822: "       SmRunning(StateMachine<PIO0SM0, Running>),"
+                  line at y 4838: "   }"
+                  line at y 4854: "   impl SmState {"
+                  line at y 4870: "       #[inline]"
+                  line at y 4886: "       fn start(self) -> Option<SmState> {"
+                  line at y 4902: "           if let SmState::SmStopped(sm) = self {"
+                  line at y 4918: "               Some(SmState::SmRunning(sm.start()))"
+                  line at y 4934: "           } else {"
+                  line at y 4950: "               Some(self)"
+                  line at y 4966: "           }"
+                  line at y 4982: "       }"
+                  line at y 4998: ""
+                  line at y 5014: "       #[inline]"
+                  line at y 5030: "       fn stop(self) -> Option<SmState> {"
+                  line at y 5046: "           if let SmState::SmRunning(sm) = self {"
+                  line at y 5062: "               Some(SmState::SmStopped(sm.stop()))"
+                  line at y 5078: "           } else {"
+                  line at y 5094: "               Some(self)"
+                  line at y 5110: "           }"
+                  line at y 5126: "       }"
+                  line at y 5142: ""
+                  line at y 5158: "       #[inline]"
+                  line at y 5174: "       fn set_clock_divisor(&mut self, clk_div: f32) {"
+                  line at y 5190: "           if let SmState::SmRunning(sm) = self {"
+                  line at y 5206: "               sm.set_clock_divisor(clk_div);"
+                  line at y 5222: "           }"
+                  line at y 5238: "       }"
+                  line at y 5254: "   }"
+                  line at y 5270: ""
+                  line at y 5286: "   pub struct State<U, I, T: rp235x_hal::timer::TimerDevice> {"
+                  line at y 5302: "       driver: tmc2209_uart::Tmc2209<U>,"
+                  line at y 5318: "       encoder: AS5600_Driver::AS5600Driver<I>,"
+                  line at y 5334: "       dir_pin: rp235x_hal::gpio::Pin<"
+                  line at y 5350: "           rp235x_hal::gpio::bank0::Gpio16,"
+                  line at y 5366: "           rp235x_hal::gpio::FunctionSio<rp235x_hal::gpio::SioOutput>,"
+                  line at y 5382: "           rp235x_hal::gpio::PullDown,"
+                  line at y 5398: "       >,"
+                  line at y 5414: "       time: rp235x_hal::Timer<T>,"
+                  line at y 5430: "       sm: Option<SmState>,"
+                  line at y 5446: "       fsys: u32,"
+                  line at y 5462: ""
+                  line at y 5478: "       set_point: f64,"
+                  line at y 5494: ""
+                  line at y 5510: "       pp: f64,"
+                  line at y 5526: "       pi: f64,"
+                  line at y 5542: "       pd: f64,"
+                  line at y 5558: ""
+                  line at y 5574: "       curr_angle: f64,"
+                  line at y 5590: "       prev_angle: f64,"
+                  line at y 5606: "       rotations: i32,"
+                  line at y 5622: ""
+                  line at y 5638: "       pcurr_err: f64,"
+                  line at y 5654: "       pprev_err: f64,"
+                  line at y 5670: ""
+                  line at y 5686: "       curr_time_stamp: rp235x_hal::timer::Instant,"
+                  line at y 5702: "       prev_time_stamp: rp235x_hal::timer::Instant,"
+                  line at y 5718: "       time_diff: f64,"
+                  line at y 5734: ""
+                  line at y 5750: "       vel: f64,"
+                  line at y 5766: "   }"
+                  line at y 5782: ""
+                  line at y 5798: "   impl<U, E, I, T> State<U, I, T>"
+                  line at y 5814: "   where"
+                  line at y 5830: "       U: embedded_io::Read<Error = E> + embedded_io::Write<Error = E>,"
+                  line at y 5846: "       I: embedded_hal::i2c::I2c,"
+                  line at y 5862: "       T: rp235x_hal::timer::TimerDevice,"
+                  line at y 5878: "   {"
+                  line at y 5894: "       const PKP: f64 = 50.0;"
+                  line at y 5910: "       const PKI: f64 = 0.5;"
+                  line at y 5926: "       const PKD: f64 = 0.5;"
+                  line at y 5942: ""
+                  line at y 5958: "       pub fn new("
+                  line at y 5974: "           driver: tmc2209_uart::Tmc2209<U>,"
+                  line at y 5990: "           encoder: AS5600_Driver::AS5600Driver<I>,"
+                  line at y 6006: "           dir_pin: rp235x_hal::gpio::Pin<"
+                  line at y 6022: "               rp235x_hal::gpio::bank0::Gpio16,"
+                  line at y 6038: "               rp235x_hal::gpio::FunctionSio<rp235x_hal::gpio::SioOutput>,"
+                  line at y 6054: "               rp235x_hal::gpio::PullDown,"
+                  line at y 6070: "           >,"
+                  line at y 6086: "           time: rp235x_hal::Timer<T>,"
+                  line at y 6102: "           sm0: StateMachine<PIO0SM0, Stopped>,"
+                  line at y 6118: "           fsys: u32,"
+                  line at y 6134: "           set_point: i32,"
+                  line at y 6150: "       ) -> Self {"
+                  line at y 6166: "           info!(\"new\");"
+                  line at y 6182: "           let t0 = time.get_counter();"
+                  line at y 6198: "           State {"
+                  line at y 6214: "               driver,"
+                  line at y 6230: "               encoder,"
+                  line at y 6246: "               dir_pin,"
+                  line at y 6262: "               time,"
+                  line at y 6278: "               sm: Some(SmState::SmStopped(sm0)),"
+                  line at y 6294: "               fsys,"
+                  line at y 6310: ""
+                  line at y 6326: "               set_point: set_point as f64 * 4096.0 / 360.0,"
+                  line at y 6342: ""
+                  line at y 6358: "               pp: 0.0,"
+                  line at y 6374: "               pi: 0.0,"
+                  line at y 6390: "               pd: 0.0,"
+                  line at y 6406: ""
+                  line at y 6422: "               curr_angle: 0.0,"
+                  line at y 6438: "               prev_angle: 0.0,"
+                  line at y 6454: "               rotations: 0,"
+                  line at y 6470: ""
+                  line at y 6486: "               pcurr_err: 0.0,"
+                  line at y 6502: "               pprev_err: 0.0,"
+                  line at y 6518: ""
+                  line at y 6534: "               curr_time_stamp: t0,"
+                  line at y 6550: "               prev_time_stamp: t0,"
+                  line at y 6566: "               time_diff: 0.0,"
+                  line at y 6582: ""
+                  line at y 6598: "               vel: 0.0,"
+                  line at y 6614: "           }"
+                  line at y 6630: "       }"
+                  line at y 6646: ""
+                  line at y 6662: "       #[inline]"
+                  line at y 6678: "       pub fn position(mut self) -> Self {"
+                  line at y 6694: "           self.curr_time_stamp = self.time.get_counter();"
+                  line at y 6710: ""
+                  line at y 6726: "           self.time_diff ="
+                  line at y 6742: "               (self.curr_time_stamp - self.prev_time_stamp).to_micros() as f64 / 1_000_000.0;"
+                  line at y 6758: ""
+                  line at y 6774: "           self.curr_angle = self.encoder.read_angle().unwrap() as f64;"
+                  line at y 6790: ""
+                  line at y 6806: "           if (self.curr_angle - self.prev_angle) > 3072.0 {"
+                  line at y 6822: "               self.rotations -= 1;"
+                  line at y 6838: "           } else if (self.curr_angle - self.prev_angle) < -3072.0 {"
+                  line at y 6854: "               self.rotations += 1;"
+                  line at y 6870: "           }"
+                  line at y 6886: "           info!("
+                  line at y 6902: "               \"curr_angle:{}\","
+                  line at y 6918: "               ((self.curr_angle + (&self.rotations * 4096) as f64) * 360.0 / 4096.0)"
+                  line at y 6934: "           );"
+                  line at y 6950: ""
+                  line at y 6966: "           self.pcurr_err = self.set_point - (self.curr_angle + (self.rotations * 4096) as f64);"
+                  line at y 6982: ""
+                  line at y 6998: "           self.pp = self.pcurr_err * Self::PKP;"
+                  line at y 7014: ""
+                  line at y 7030: "           if self.pcurr_err > 10.0 {"
+                  line at y 7046: "               self.pi += ((self.pcurr_err + self.pprev_err) / 2.0) * (self.time_diff);"
+                  line at y 7062: "           } else {"
+                  line at y 7078: "               self.pi = 0.0;"
+                  line at y 7094: "           }"
+                  line at y 7110: "           self.pd = (self.pcurr_err - self.pprev_err) / self.time_diff;"
+                  line at y 7126: ""
+                  line at y 7142: "           self.vel = (self.pp + ((self.pi * Self::PKI) + (self.pd * Self::PKD))).clamp(-500.0, 500.0);"
+                  line at y 7158: "           if self.vel as i32 != 0 {"
+                  line at y 7174: "               self.sm = self.sm.unwrap().start();"
+                  line at y 7190: "               if self.vel < 0.0 {"
+                  line at y 7206: "                   self.dir_pin.set_high();"
+                  line at y 7222: "               } else {"
+                  line at y 7238: "                   self.dir_pin.set_low();"
+                  line at y 7254: "               }"
+                  line at y 7270: "               self.sm.as_mut().unwrap().set_clock_divisor("
+                  line at y 7286: "                   (((self.fsys as f32) / ((self.vel.abs()) * 32.0) as f32) as i32) as f32,"
+                  line at y 7302: "               );"
+                  line at y 7318: "           } else {"
+                  line at y 7334: "               self.sm = self.sm.unwrap().stop();"
+                  line at y 7350: "           }"
+                  line at y 7366: ""
+                  line at y 7382: "           self.time.delay_ms(10);"
+                  line at y 7398: ""
+                  line at y 7414: "           self.prev_angle = self.curr_angle;"
+                  line at y 7430: "           self.pprev_err = self.pcurr_err;"
+                  line at y 7446: "           self"
+                  line at y 7462: "       }"
+                  line at y 7478: ""
+                  line at y 7494: "       pub fn initial_state(mut self) -> Self {"
+                  line at y 7510: "           info!(\"initial_state\");"
+                  line at y 7526: "           self.curr_time_stamp = self.time.get_counter();"
+                  line at y 7542: ""
+                  line at y 7558: "           self.curr_angle = self.encoder.read_angle().unwrap() as f64;"
+                  line at y 7574: ""
+                  line at y 7590: "           self.pcurr_err = self.set_point - self.curr_angle;"
+                  line at y 7606: ""
+                  line at y 7622: "           self.pp = self.pcurr_err * Self::PKP;"
+                  line at y 7638: ""
+                  line at y 7654: "           self.vel = (self.pp as i32) as f64;"
+                  line at y 7670: ""
+                  line at y 7686: "           self.prev_angle = self.curr_angle;"
+                  line at y 7702: ""
+                  line at y 7718: "           self.pprev_err = self.pcurr_err;"
+                  line at y 7734: ""
+                  line at y 7750: "           self.vel = self.vel.clamp(-100.0, 100.0);"
+                  line at y 7766: ""
+                  line at y 7782: "           self.sm = self.sm.unwrap().start();"
+                  line at y 7798: ""
+                  line at y 7814: "           if self.vel < 0.0 {"
+                  line at y 7830: "               self.dir_pin.set_high();"
+                  line at y 7846: "           } else if self.vel > 0.0 {"
+                  line at y 7862: "               self.dir_pin.set_low();"
+                  line at y 7878: "           }"
+                  line at y 7894: "           self.sm.as_mut().unwrap().set_clock_divisor("
+                  line at y 7910: "               (((self.fsys as f32) / (self.vel.abs() * 32.0) as f32) as i32) as f32,"
+                  line at y 7926: "           );"
+                  line at y 7942: ""
+                  line at y 7958: "           self.time.delay_ms(100);"
+                  line at y 7974: ""
+                  line at y 7990: "           self.prev_time_stamp = self.curr_time_stamp;"
+                  line at y 8006: "           self"
+                  line at y 8022: "       }"
+                  line at y 8038: ""
+                  line at y 8054: "       pub fn initial_setup(mut self) -> Self {"
+                  line at y 8070: "           info!(\"starting initial setup\");"
+                  line at y 8086: ""
+                  line at y 8102: "           let mut gconf = Gconf::new();"
+                  line at y 8118: ""
+                  line at y 8134: "           gconf.set_pdn_disable(true);"
+                  line at y 8150: ""
+                  line at y 8166: "           match self.driver.write_register::<Gconf>(&gconf) {"
+                  line at y 8182: "               Ok(_) => info!(\"uart mode enabled\"),"
+                  line at y 8198: "               Err(_) => {"
+                  line at y 8214: "                   info!(\"gconf write failed\");"
+                  line at y 8230: "                   if self.driver.write_register::<Gconf>(&gconf).is_err() {"
+                  line at y 8246: "                       panic!(\"gconf error \");"
+                  line at y 8262: "                   }"
+                  line at y 8278: "               }"
+                  line at y 8294: "           };"
+                  line at y 8310: ""
+                  line at y 8326: "           if !self.driver.is_connected() {"
+                  line at y 8342: "               panic!(\"driver is not connected\\ntmc2209 error NoResponse\");"
+                  line at y 8358: "           } else {"
+                  line at y 8374: "               info!(\"driver is connected\");"
+                  line at y 8390: "           }"
+                  line at y 8406: ""
+                  line at y 8422: "           match self.driver.set_microsteps(MicrostepResolution::M32) {"
+                  line at y 8438: "               Ok(_) => info!(\"microstep set to 32\"),"
+                  line at y 8454: "               Err(_) => {"
+                  line at y 8470: "                   info!(\"set microstep failed\");"
+                  line at y 8486: "                   if self"
+                  line at y 8502: "                       .driver"
+                  line at y 8518: "                       .set_microsteps(MicrostepResolution::M32)"
+                  line at y 8534: "                       .is_err()"
+                  line at y 8550: "                   {"
+                  line at y 8566: "                       panic!(\"set microstep error\");"
+                  line at y 8582: "                   }"
+                  line at y 8598: "               }"
+                  line at y 8614: "           };"
+                  line at y 8630: ""
+                  line at y 8646: "           let raw = self.encoder.read_raw_angle().unwrap();"
+                  line at y 8662: "           info!(\"raw angle: {:?}\", raw);"
+                  line at y 8678: ""
+                  line at y 8694: "           let filtered = self.encoder.read_angle().unwrap();"
+                  line at y 8710: "           info!(\"filtered angle: {:?}\", filtered);"
+                  line at y 8726: ""
+                  line at y 8742: "           let status = self.encoder.get_magnet_status().unwrap();"
+                  line at y 8758: ""
+                  line at y 8774: "           if status.detected {"
+                  line at y 8790: "               info!(\"status detected\")"
+                  line at y 8806: "           } else if status.too_weak {"
+                  line at y 8822: "               info!(\"status too weak\")"
+                  line at y 8838: "           } else if status.too_strong {"
+                  line at y 8854: "               info!(\"status too strong\")"
+                  line at y 8870: "           }"
+                  line at y 8886: "           self"
+                  line at y 8902: "       }"
+                  line at y 8918: "   }"
+                  line at y 8934: ""
+          block <div#post_2> at 10,8994 size 573x88
+            block <div> at 10,9018 size 573x16
+              line at y 9018: " [7]curoli December 3, 2026, 5:17pm"
+              float <span> at 10,9034 size 8x16
+                line at y 9034: " 2"
+            block <div> at 10,9050 size 573x32
+              block <p> at 10,9050 size 573x32
+                line at y 9050: " Hello, I don't know what the problem is, but just a comment on"
+                line at y 9066: " terminology: panicking and undefined are two different things."
+          block <div#post_3> at 10,9114 size 573x120
+            block <div> at 10,9138 size 573x16
+              line at y 9138: " [8]Joraspberry December 4, 2026, 8:52pm"
+              float <span> at 10,9154 size 8x16
+                line at y 9154: " 3"
+            block <div> at 10,9170 size 573x64
+              block <p> at 10,9170 size 573x64
+                line at y 9170: " Thanks for the quick reply, to clarify for any future readers the code"
+                line at y 9186: " shows undefined behaviour and then panicks. i.e the uart goes crazy and"
+                line at y 9202: " i get no replies nor do i know what exactly is hapenning and after that"
+                line at y 9218: " happens for a while it decides to panic"
+          block <div#post_4> at 10,9266 size 573x104
+            block <div> at 10,9290 size 573x16
+              line at y 9290: " [9]miro December 5, 2026, 12:47am"
+              float <span> at 10,9306 size 8x16
+                line at y 9306: " 4"
+            block <div> at 10,9322 size 573x48
+              block <p> at 10,9322 size 573x48
+                line at y 9322: " I'd advise trying to run a much simpler program with the same unsafe"
+                line at y 9338: " block that just sends \"hello world\" repeatedly over UART to narrow"
+                line at y 9354: " things down."
+          block <div#post_5> at 10,9402 size 573x268.80
+            block <div> at 10,9426 size 573x16
+              line at y 9426: " [10]miro December 5, 2026, 12:53am"
+              float <span> at 10,9442 size 8x16
+                line at y 9442: " 5"
+            block <div> at 10,9458 size 573x212.80
+              block <aside> at 10,9458 size 573x68.80
+                block <div> at 10,9458 size 573x28.80
+                  anonymous block at 22.80,9470.80 size 96x16
+                    line at y 9470.80: "   Joraspberry:"
+                block <blockquote> at 10,9486.80 size 573x40
+                  block <p> at 22,9498.80 size 549x16
+                    line at y 9498.80: "   i.e the uart goes crazy"
+              block <p> at 10,9542.80 size 573x64
+                line at y 9542.80: " I don't know if UART going crazy is panicking,"
+                line at y 9558.80: " i'd expect it to just halt/spinlock without going crazy upon panicking"
+                line at y 9574.80: " and maybe print useful information if you're lucky (but"
+                line at y 9590.80: " microcontrollers usually don't do that to my knowledge)."
+              block <p> at 10,9622.80 size 573x48
+                line at y 9622.80: " panicking refers specifically to rust's panic!() macro and its compiler"
+                line at y 9638.80: " mechanism, other methods of stopping execution are usually not"
+                line at y 9654.80: " considered to be panics."
+          block <div#post_6> at 10,9702.80 size 573x1020.80
+            block <div> at 10,9726.80 size 573x16
+              line at y 9726.80: " [11]RensTillmann December 5, 2026, 3:00am"
+              float <span> at 10,9742.80 size 8x16
+                line at y 9742.80: " 6"
+            block <div> at 10,9758.80 size 573x964.80
+              block <aside> at 10,9758.80 size 573x164.80
+                block <div> at 10,9758.80 size 573x28.80
+                  anonymous block at 22.80,9771.60 size 96x16
+                    line at y 9771.60: "   Joraspberry:"
+                block <blockquote> at 10,9787.60 size 573x136
+                  block <p> at 22,9799.60 size 549x112
+                    line at y 9799.60: "   in the below code if i change the"
+                    line at y 9815.60: "   [profile.release.package.tmc2209-uart]"
+                    line at y 9831.60: "   opt-level= 1 to an opt-level of 2 or 3 the resulting binary after"
+                    line at y 9847.60: "   being flashed using probe-rs runs and then fails to communicate over"
+                    line at y 9863.60: "   uart i.e for some reason the uart functions just don't get called or"
+                    line at y 9879.60: "   i don't know something weird happens and nothing works but if i"
+                    line at y 9895.60: "   change the opt-level specifically for that crate to 1 it works."
+              block <p> at 10,9939.60 size 573x64
+                line at y 9939.60: " After the TMC2209 finishes replying to a read, it takes about 50"
+                line at y 9955.60: " microseconds to let go of the wire. The problem is that tmc2209-uart's"
+                line at y 9971.60: " set_microsteps() reads a register and immediately writes back with no"
+                line at y 9987.60: " pause."
+              block <p> at 10,10019.60 size 573x160
+                line at y 10019.60: " With opt-level = 0/1, the code runs slower and accidentally gives the"
+                line at y 10035.60: " TMC2209 enough time to let go of the wire. So this is a timing bug."
+                line at y 10051.60: " With opt-level = 2/3, the Pico is fast enough that it starts"
+                line at y 10067.60: " transmitting while the TMC2209 is still holding the wire, which garbles"
+                line at y 10083.60: " the signal and causes a UART error/panic."
+                line at y 10099.60: " To fix it, replace set_microsteps() with read_register, a short pause"
+                line at y 10115.60: " like delay_us(100), and then write_register. (Or wrap UartPeripheral in"
+                line at y 10131.60: " a small newtype implementing embedded_io::Read + embedded_io::Write"
+                line at y 10147.60: " that waits ~100 µs and drains any stale RX bytes before writing, which"
+                line at y 10163.60: " fixes all tmc2209-uart helper methods at once.)"
+              block <p> at 10,10195.60 size 573x16
+                line at y 10195.60: " A few other bugs in your code worth fixing:"
+              block <ol> at 30,10227.60 size 553x304
+                block <li> marker "1. " at 30,10227.60 size 553x96
+                  block <p> at 30,10227.60 size 553x96
+                    line at y 10227.60: " 1. gpio9 RX pin is PullDown (main.rs): UART treats a LOW signal as a"
+                    line at y 10243.60: "    start bit (or break). Because gpio9 defaults to PullDown, anytime the"
+                    line at y 10259.60: "    line isn't actively driven HIGH (like during startup or bus handoff),"
+                    line at y 10275.60: "    the pin pulls toward LOW and can trigger false start bits or"
+                    line at y 10291.60: "    Framing/Break errors, which directly makes the UART issues worse. Set"
+                    line at y 10307.60: "    it to PullUp like gpio_pull_up in your C code."
+                block <li> marker "2. " at 30,10339.60 size 553x112
+                  block <p> at 30,10339.60 size 553x112
+                    line at y 10339.60: " 2. Missing gconf.set_mstep_reg_select(true) (pid.rs): On the TMC2209,"
+                    line at y 10355.60: "    the MRES microstep setting in CHOPCONF is ignored unless"
+                    line at y 10371.60: "    GCONF.mstep_reg_select is 1. Without it, set_microsteps(M32) succeeds"
+                    line at y 10387.60: "    over UART and prints"
+                    line at y 10403.60: "    \"microstep set to 32\", but silently does nothing. The motor will just"
+                    line at y 10419.60: "    use whatever the physical MS1/MS2 pins are set to (default 8"
+                    line at y 10435.60: "    microsteps)."
+                block <li> marker "3. " at 30,10467.60 size 553x64
+                  block <p> at 30,10467.60 size 553x64
+                    line at y 10467.60: " 3. prev_time_stamp is never updated in position() (pid.rs):"
+                    line at y 10483.60: "    A PID controller needs dt (time since the last iteration, around"
+                    line at y 10499.60: "    0.01s). Since prev_time_stamp stays stuck at startup time, time_diff"
+                    line at y 10515.60: "    keeps growing (1s, 10s, 100s...):"
+              block <ul> at 30,10547.60 size 553x64
+                block <li> marker "* " at 30,10547.60 size 553x32
+                  line at y 10547.60: "  * The I term (error * time_diff) blows up, causing heavy"
+                  line at y 10563.60: "    overshoot/oscillation."
+                block <li> marker "* " at 30,10579.60 size 553x32
+                  line at y 10579.60: "  * The D term (delta_error / time_diff) shrinks toward zero, disabling"
+                  line at y 10595.60: "    damping."
+              block <ol> at 30,10627.60 size 553x96
+                block <li> marker "4. " at 30,10627.60 size 553x96
+                  line at y 10627.60: " 4. PIO clock divider saturates at low speeds (pid.rs): In rp235x-hal,"
+                  line at y 10643.60: "    set_clock_divisor(f32) casts divisor as u16, which caps out at 65535."
+                  line at y 10659.60: "    Since 150_000_000 / (vel * 32) > 65535 for any vel < 71.5, the motor"
+                  line at y 10675.60: "    can't slow down smoothly near the target. Every velocity from 1 to 71"
+                  line at y 10691.60: "    runs at the exact same speed until it suddenly stops at 0, making the"
+                  line at y 10707.60: "    PID loop oscillate around the setpoint."
+          block <div#post_7> at 10,10755.60 size 573x188.80
+            block <div> at 10,10779.60 size 573x16
+              line at y 10779.60: " [12]miro December 5, 2026, 5:03pm"
+              float <span> at 10,10795.60 size 8x16
+                line at y 10795.60: " 7"
+            block <div> at 10,10811.60 size 573x132.80
+              block <aside> at 10,10811.60 size 573x100.80
+                block <div> at 10,10811.60 size 573x28.80
+                  anonymous block at 22.80,10824.40 size 104x16
+                    line at y 10824.40: "   RensTillmann:"
+                block <blockquote> at 10,10840.40 size 573x72
+                  block <p> at 22,10852.40 size 549x48
+                    line at y 10852.40: "   With opt-level = 0/1, the code runs slower and accidentally gives"
+                    line at y 10868.40: "   the TMC2209 enough time to let go of the wire. So this is a timing"
+                    line at y 10884.40: "   bug."
+              block <p> at 10,10928.40 size 573x16
+                line at y 10928.40: " Oh, timing bugs are certainly great at mimicking UB :ferris_melt:"
+          block <div#post_8> at 10,10976.40 size 573x72
+            block <div> at 10,11000.40 size 573x16
+              line at y 11000.40: " [13]Joraspberry December 5, 2026, 10:16pm"
+              float <span> at 10,11016.40 size 8x16
+                line at y 11016.40: " 8"
+            block <div> at 10,11032.40 size 573x16
+              block <p> at 10,11032.40 size 573x16
+                line at y 11032.40: " Thanks so much for the detailed feedback :):ferris_happy:"
+          block <div#post_9> at 10,11080.40 size 573x72
+            block <div> at 10,11104.40 size 573x16
+              line at y 11104.40: " [14]Joraspberry December 5, 2026, 10:17pm"
+              float <span> at 10,11120.40 size 8x16
+                line at y 11120.40: " 9"
+            block <div> at 10,11136.40 size 573x16
+              block <p> at 10,11136.40 size 573x16
+                line at y 11136.40: " I shall make the advised changes, test and then post the results"
+          block <div#post_10> at 10,11184.40 size 573x104
+            block <div> at 10,11208.40 size 573x16
+              line at y 11208.40: " [15]Joraspberry December 6, 2026, 3:45pm"
+              float <span> at 10,11224.40 size 16x16
+                line at y 11224.40: " 10"
+            block <div> at 10,11240.40 size 573x48
+              block <p> at 10,11240.40 size 573x16
+                line at y 11240.40: " [16]@RensTillmann what about the tx state, is it fine as is."
+              block <p> at 10,11272.40 size 573x16
+                line at y 11272.40: " thanks"
+          block <div#post_11> at 10,11320.40 size 573x136
+            block <div> at 10,11344.40 size 573x16
+              line at y 11344.40: " [17]Joraspberry December 6, 2026, 3:46pm"
+              float <span> at 10,11360.40 size 16x16
+                line at y 11360.40: " 11"
+            block <div> at 10,11376.40 size 573x80
+              block <p> at 10,11376.40 size 573x48
+                line at y 11376.40: " is there a way to debug this or know that its a timing bug, with rust"
+                line at y 11392.40: " or embedded (i assume there isn/t really a way to know this but im not"
+                line at y 11408.40: " sure)."
+              block <p> at 10,11440.40 size 573x16
+                line at y 11440.40: " thanks"
+          block <div#post_12> at 10,11488.40 size 573x296
+            block <div> at 10,11512.40 size 573x16
+              line at y 11512.40: " [18]Joraspberry December 6, 2026, 3:56pm"
+              float <span> at 10,11528.40 size 16x16
+                line at y 11528.40: " 12"
+            block <div> at 10,11544.40 size 573x240
+              block <p> at 10,11544.40 size 573x208
+                line at y 11544.40: " [19]@RensTillmann I am new to motion control and have reached here over"
+                line at y 11560.40: " the past 1.5 years experimenting with both the raspberry pi c/c++ sdk"
+                line at y 11576.40: " and recently since the past 8 months in rust using the rp235x_hal, so i"
+                line at y 11592.40: " would be grateful to get your thoughts on using pio to send out the"
+                line at y 11608.40: " step pulses, like you mentioned it does have its limits and can't"
+                line at y 11624.40: " really reach every single frequency of step pulse, i was thinking of"
+                line at y 11640.40: " using DMA to create a 1010 bit pattern of the required frequency with"
+                line at y 11656.40: " maybe even smoother frequency changes and using the dma to send the"
+                line at y 11672.40: " buffer to pio which the pio can then use to send the pulses. would you"
+                line at y 11688.40: " know of any better/more efficient methods or am i just trying to use"
+                line at y 11704.40: " the wrong microcontroller for the wrong purpose. (I am doing this"
+                line at y 11720.40: " project for fun tho to see if it is even possible to get a decent"
+                line at y 11736.40: " motion control using the pico2 and tmc2209 along with a5600)."
+              block <p> at 10,11768.40 size 573x16
+                line at y 11768.40: " Kindly Advise"
+          block <div#post_13> at 10,11816.40 size 573x440
+            block <div> at 10,11840.40 size 573x16
+              line at y 11840.40: " [20]farnz December 7, 2026, 10:03am"
+              float <span> at 10,11856.40 size 16x16
+                line at y 11856.40: " 13"
+            block <div> at 10,11872.40 size 573x384
+              block <p> at 10,11872.40 size 573x112
+                line at y 11872.40: " The normal way to debug this, and confirm a timing bug, is to probe the"
+                line at y 11888.40: " connecting lines between the TMC2209 and the Pico with a logic analyzer"
+                line at y 11904.40: " or a mixed-signal oscilloscope. You can then see that the Pico is"
+                line at y 11920.40: " sending exactly the waveform you expect (which implies that you're not"
+                line at y 11936.40: " seeing undefined behaviour - that's a term of art for \"my code as"
+                line at y 11952.40: " written does not comply with the language specification\"), and that the"
+                line at y 11968.40: " hardware isn't behaving as you expected."
+              block <p> at 10,12000.40 size 573x144
+                line at y 12000.40: " You then spend time with datasheets for the TMC2209 (section 4 of the"
+                line at y 12016.40: " TMC2209 datasheet Rev 1.09 / 2023-FEB-16 is relevant), trying to work"
+                line at y 12032.40: " out why the waveforms you're sending aren't working as you expect. In"
+                line at y 12048.40: " this case, \"The transmitter becomes switched inactive four bit times"
+                line at y 12064.40: " after the last bit is sent.\" is your clue from the datasheet - and"
+                line at y 12080.40: " you'll almost certainly find that when optimized, the code doesn't wait"
+                line at y 12096.40: " at least 4 bit times after receiving the last bit from the TMC2209"
+                line at y 12112.40: " before sending the next command, but at opt-level 1, it does"
+                line at y 12128.40: " (coincidentally, rather than by design)."
+              block <p> at 10,12160.40 size 573x96
+                line at y 12160.40: " Once you've worked out the bug, next steps tend to be to think bad"
+                line at y 12176.40: " thoughts about the person who didn't make the chip documentation"
+                line at y 12192.40: " completely clear on this point, and then put in delays as suggested by"
+                line at y 12208.40: " [21]@RensTillmann to fix it. I'd go for the wrapper suggestion,"
+                line at y 12224.40: " personally, as this delay is required for all read to write"
+                line at y 12240.40: " turnarounds."
+      block <div#related-topics> at 10,12288.40 size 620x527.60
+        block <h3#related-topics-title> at 10,12288.40 size 620x16
+          line at y 12288.40: " Related topics"
+        block <div> at 10,12312.40 size 620x503.60
+          block <table> at 10,12312.40 size 620x503.60
+            block <thead> at 10,12320 size 620x32
+              block <tr> at 10,12320 size 620x32
+                block <th> at 10,12320 size 360x32
+                  line at y 12320: " Topic"
+                block <th> at 378,12320 size 120x32
+                  line at y 12320: "                                                   Replies"
+                block <th> at 506,12320 size 120x32
+                  line at y 12320: "                                                                  Activity"
+            block <tbody> at 10,12352 size 620x464
+              block <tr#topic-list-item-140742> at 10,12352 size 620x96
+                block <td> at 10,12352 size 360x96
+                  anonymous block at 10,12368 size 344x32
+                    line at y 12368: " [22][Beginner] uart on the pico-2 with"
+                    line at y 12384: " rp235x-hal"
+                  block <div> at 10,12404 size 344x16
+                    block <a> link 23 "/c/embedded/10" at 10,12404 size 104x16
+                      line at y 12404: " [23] embedded"
+                    block <div> at 122,12412 size 0x0
+                block <td> at 378,12352 size 120x96
+                  line at y 12384: "                                                     42"
+                block <td> at 506,12352 size 120x96
+                  line at y 12384: "                                                               August 19, 2026"
+              block <tr#topic-list-item-47410> at 10,12448 size 620x80
+                block <td> at 10,12448 size 360x80
+                  anonymous block at 10,12464 size 344x16
+                    line at y 12464: " [24]Code review on embedded project : 🚗"
+                  block <div> at 10,12484 size 344x16
+                    block <a> link 25 "/c/embedded/10" at 10,12484 size 104x16
+                      line at y 12484: " [25] embedded"
+                    block <div> at 122,12492 size 0x0
+                block <td> at 378,12448 size 120x80
+                  line at y 12480: "                                                     18"
+                block <td> at 506,12448 size 120x80
+                  line at y 12480: "                                                               August 25, 2020"
+              block <tr#topic-list-item-111046> at 10,12528 size 620x96
+                block <td> at 10,12528 size 360x96
+                  anonymous block at 10,12544 size 344x32
+                    line at y 12544: " [26]Simplex version of uart communication"
+                    line at y 12560: " works in C but not on rust"
+                  block <div> at 10,12580 size 344x16
+                    block <a> link 27 "/c/uncategorized/1" at 10,12580 size 144x16
+                      line at y 12580: " [27] uncategorized"
+                    block <div> at 162,12588 size 0x0
+                block <td> at 378,12528 size 120x96
+                  line at y 12560: "                                                      7"
+                block <td> at 506,12528 size 120x96
+                  line at y 12560: "                                                                 May 9, 2024"
+              block <tr#topic-list-item-80015> at 10,12624 size 620x96
+                block <td> at 10,12624 size 360x96
+                  anonymous block at 10,12640 size 344x32
+                    line at y 12640: " [28]Help - Raspberry Pi Pico - Stepper"
+                    line at y 12656: " motor A4988/DRV8825"
+                  block <div> at 10,12676 size 344x16
+                    block <a> link 29 "/c/embedded/10" at 10,12676 size 104x16
+                      line at y 12676: " [29] embedded"
+                    block <div> at 122,12684 size 0x0
+                block <td> at 378,12624 size 120x96
+                  line at y 12656: "                                                      0"
+                block <td> at 506,12624 size 120x96
+                  line at y 12656: "                                                               August 17, 2022"
+              block <tr#topic-list-item-140636> at 10,12720 size 620x96
+                block <td> at 10,12720 size 360x96
+                  anonymous block at 10,12736 size 344x32
+                    line at y 12736: " [30][Beginner] Trait Dependency Cycle Error"
+                    line at y 12752: " E0391"
+                  block <div> at 10,12772 size 344x16
+                    block <a> link 31 "/c/help/5" at 10,12772 size 72x16
+                      line at y 12772: " [31] help"
+                    block <div> at 90,12780 size 0x0
+                block <td> at 378,12720 size 120x96
+                  line at y 12752: "                                                      9"
+                block <td> at 506,12720 size 120x96
+                  line at y 12752: "                                                                June 14, 2026"
+    block <footer> at 0,12858 size 640x64
+      block  at 10.72,12858 size 618.56x0
+      block <nav> at 10.72,12874 size 618.56x16
+        block <ul> at 10.72,12874 size 618.56x16
+          line at y 12874: " [32]Home [33]Categories [34]Guidelines [35]Terms of Service"
+      block <p> at 10.72,12906 size 618.56x16
+        line at y 12906: " Powered by [36]Discourse, best viewed with JavaScript enabled"
+      block  at 10.72,12938 size 618.56x0

@@ -92,11 +92,12 @@ The pages we judge ourselves by, each with a saved copy in
 | API docs | docs.rs | yes |
 | Books and guides | the Rust Book (mdBook) | yes |
 | Blogs | the Rust blog | yes |
-| Reference docs | MDN | not yet |
-| Code hosting | a GitHub README, a GitHub issue | not yet |
-| Forums | a Discourse thread | not yet |
-| Standards | an IETF RFC | not yet |
-| Other doc generators | Sphinx / Read the Docs, a static-site blog | not yet |
+| Reference docs | MDN | yes |
+| Code hosting | a GitHub README, a GitHub issue | not yet (see the corpus README) |
+| Forums | a Discourse thread (users.rust-lang.org) | yes |
+| Standards | an IETF RFC | yes |
+| Other doc generators | Sphinx (Python docs) | yes |
+| | Read the Docs, a static-site blog | not yet |
 
 ## Success tests
 

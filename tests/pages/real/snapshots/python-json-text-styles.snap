@@ -1,0 +1,3586 @@
+---
+source: tests/pages.rs
+expression: text_styles
+input_file: tests/pages/real/python-json.html
+---
+1:3 " "  on #ffffff
+1:4 "   "  on #000000
+1:7 "  "  on #ffffff
+1:9 "[1] Python logo"  #0090c0 on #ffffff underline
+1:24 "["  #000000 on #ffffff
+1:25 "Quick search        "  #000000 on #ffffff italic underline
+1:45 "]"  #000000 on #ffffff
+1:46 "                                 "  on #ffffff
+1:79 "[Go]"  #000000 on #ffffff
+2:3 "                                                                                "  on #ffffff
+3:3 "                                                                            "  on #ffffff
+4:3 "                                                                            "  on #ffffff
+5:3 "Navigation"  #000000 on #ffffff bold
+5:13 "                                                                  "  on #ffffff
+6:3 "                                                                            "  on #ffffff
+7:1 "* "  #000000
+7:3 "                                                                            "  on #ffffff
+8:1 "* "  #000000
+8:3 "[2]3.15.3 documentation"  #444444 on #ffffff
+8:26 " »"  #000000 on #ffffff
+8:28 "                                                   "  on #ffffff
+9:1 "* "  #000000
+9:3 "[3]The Python standard library"  #444444 on #ffffff
+9:33 " »"  #000000 on #ffffff
+9:35 "                                            "  on #ffffff
+10:1 "* "  #000000
+10:3 "[4]Internet Data Handling"  #444444 on #ffffff
+10:28 " »"  #000000 on #ffffff
+10:30 "                                                 "  on #ffffff
+11:1 "* "  #000000
+11:3 "[5]"  #444444 on #ffffff
+11:6 "json"  #444444 on #ecf0f3
+11:10 " — JSON encoder and decoder"  #444444 on #ffffff
+11:37 "                                          "  on #ffffff
+12:3 "                                                                            "  on #ffffff
+13:3 "                                                                            "  on #ffffff
+14:3 "                                                                            "  on #ffffff
+15:3 "json"  #000000 on #ecf0f3 underline
+15:7 " — JSON encoder and decoder"  #000000 on #ffffff underline
+15:34 "[6]¶"  #0072aa on #ffffff underline
+15:38 "                                         "  on #ffffff
+16:3 "                                                                            "  on #ffffff
+17:3 "Source code:"  #000000 on #ffffff bold
+17:15 " "  #000000 on #ffffff
+17:16 "[7]Lib/json/__init__.py"  #0072aa on #ffffff underline
+17:39 "                                        "  on #ffffff
+18:3 "                                                                            "  on #ffffff
+19:3 "────────────────────────────────────────────────────────────────────────────"  #000000 on #cccccc
+20:3 "                                                                            "  on #cccccc
+21:3 "[8]JSON (JavaScript Object Notation)"  #0072aa on #ffffff underline
+21:39 ", specified by "  #000000 on #ffffff
+21:54 "[9]"  #0072aa on #ffffff underline
+21:57 "RFC 7159"  #0072aa on #ffffff bold underline
+21:65 " (which"  #000000 on #ffffff
+21:72 "       "  on #ffffff
+22:3 "obsoletes "  #000000 on #ffffff
+22:13 "[10]"  #0072aa on #ffffff underline
+22:17 "RFC 4627"  #0072aa on #ffffff bold underline
+22:25 ") and by "  #000000 on #ffffff
+22:34 "[11]ECMA-404"  #0072aa on #ffffff underline
+22:46 ", is a lightweight data"  #000000 on #ffffff
+22:69 "          "  on #ffffff
+23:3 "interchange format inspired by "  #000000 on #ffffff
+23:34 "[12]JavaScript"  #0072aa on #ffffff underline
+23:48 " object literal syntax"  #000000 on #ffffff
+23:70 "         "  on #ffffff
+24:3 "(although it is not a strict subset of JavaScript "  #000000 on #ffffff
+24:53 "[13][1]"  #0072aa on #ffffff underline
+24:60 " )."  #000000 on #ffffff
+24:63 "                "  on #ffffff
+25:3 "                                                                            "  on #ffffff
+26:3 "Note: The term “object” in the context of JSON processing in Python can be"  #000000 on #eeeeee
+26:77 "  "  on #eeeeee
+27:3 "ambiguous. All values in Python are objects. In JSON, an object refers to"  #000000 on #eeeeee
+27:76 "   "  on #eeeeee
+28:3 "any data wrapped in curly braces, similar to a Python dictionary."  #000000 on #eeeeee
+28:68 "           "  on #eeeeee
+29:3 "Warning: Be cautious when parsing JSON data from untrusted sources. A"  #000000 on #ffe4e4
+29:72 "       "  on #ffe4e4
+30:3 "malicious JSON string may cause the decoder to consume considerable CPU and"  #000000 on #ffe4e4
+30:78 " "  on #ffe4e4
+31:3 "memory resources. Limiting the size of data to be parsed is recommended."  #000000 on #ffe4e4
+31:75 "    "  on #ffe4e4
+32:3 "                                                                            "  on #ffe4e4
+33:3 "This module exposes an API familiar to users of the standard library"  #000000 on #ffffff
+33:71 "        "  on #ffffff
+34:3 "[14]"  #0072aa on #ffffff underline
+34:7 "marshal"  #0072aa on #ecf0f3 underline
+34:14 " and "  #000000 on #ffffff
+34:19 "[15]"  #0072aa on #ffffff underline
+34:23 "pickle"  #0072aa on #ecf0f3 underline
+34:29 " modules."  #000000 on #ffffff
+34:38 "                                         "  on #ffffff
+35:3 "                                                                            "  on #ffffff
+36:3 "Encoding basic Python object hierarchies:"  #000000 on #ffffff
+36:44 "                                   "  on #ffffff
+37:3 "                                                                            "  on #ffffff
+38:3 "                                                                            "  on #f8f8f8
+39:3 " "  on #f8f8f8
+39:4 ">>> "  #000080 on #f8f8f8 bold
+39:8 "import"  #008000 on #f8f8f8 bold
+39:14 " "  #bbbbbb on #f8f8f8
+39:15 "json"  #0000ff on #f8f8f8 bold
+39:19 "                                                            "  on #f8f8f8
+40:3 " "  on #f8f8f8
+40:4 ">>> "  #000080 on #f8f8f8 bold
+40:8 "json"  #000000 on #f8f8f8
+40:12 "."  #666666 on #f8f8f8
+40:13 "dumps(["  #000000 on #f8f8f8
+40:20 "'foo'"  #ba2121 on #f8f8f8
+40:25 ", {"  #000000 on #f8f8f8
+40:28 "'bar'"  #ba2121 on #f8f8f8
+40:33 ": ("  #000000 on #f8f8f8
+40:36 "'baz'"  #ba2121 on #f8f8f8
+40:41 ", "  #000000 on #f8f8f8
+40:43 "None"  #008000 on #f8f8f8 bold
+40:47 ", "  #000000 on #f8f8f8
+40:49 "1.0"  #666666 on #f8f8f8
+40:52 ", "  #000000 on #f8f8f8
+40:54 "2"  #666666 on #f8f8f8
+40:55 ")}])"  #000000 on #f8f8f8
+40:59 "                    "  on #f8f8f8
+41:3 " "  on #f8f8f8
+41:4 "'[\"foo\", {\"bar\": [\"baz\", null, 1.0, 2]}]'"  #717171 on #f8f8f8
+41:45 "                                  "  on #f8f8f8
+42:3 " "  on #f8f8f8
+42:4 ">>> "  #000080 on #f8f8f8 bold
+42:8 "print"  #008000 on #f8f8f8
+42:13 "(json"  #000000 on #f8f8f8
+42:18 "."  #666666 on #f8f8f8
+42:19 "dumps("  #000000 on #f8f8f8
+42:25 "\""  #ba2121 on #f8f8f8
+42:26 "\\\""  #aa5d1f on #f8f8f8 bold
+42:28 "foo"  #ba2121 on #f8f8f8
+42:31 "\\b"  #aa5d1f on #f8f8f8 bold
+42:33 "ar\""  #ba2121 on #f8f8f8
+42:36 "))"  #000000 on #f8f8f8
+42:38 "                                         "  on #f8f8f8
+43:3 " "  on #f8f8f8
+43:4 "\"\\\"foo\\bar\""  #717171 on #f8f8f8
+43:15 "                                                                "  on #f8f8f8
+44:3 " "  on #f8f8f8
+44:4 ">>> "  #000080 on #f8f8f8 bold
+44:8 "print"  #008000 on #f8f8f8
+44:13 "(json"  #000000 on #f8f8f8
+44:18 "."  #666666 on #f8f8f8
+44:19 "dumps("  #000000 on #f8f8f8
+44:25 "'"  #ba2121 on #f8f8f8
+44:26 "\\u1234"  #aa5d1f on #f8f8f8 bold
+44:32 "'"  #ba2121 on #f8f8f8
+44:33 "))"  #000000 on #f8f8f8
+44:35 "                                            "  on #f8f8f8
+45:3 " "  on #f8f8f8
+45:4 "\"\\u1234\""  #717171 on #f8f8f8
+45:12 "                                                                   "  on #f8f8f8
+46:3 " "  on #f8f8f8
+46:4 ">>> "  #000080 on #f8f8f8 bold
+46:8 "print"  #008000 on #f8f8f8
+46:13 "(json"  #000000 on #f8f8f8
+46:18 "."  #666666 on #f8f8f8
+46:19 "dumps("  #000000 on #f8f8f8
+46:25 "'"  #ba2121 on #f8f8f8
+46:26 "\\\\"  #aa5d1f on #f8f8f8 bold
+46:28 "'"  #ba2121 on #f8f8f8
+46:29 "))"  #000000 on #f8f8f8
+46:31 "                                                "  on #f8f8f8
+47:3 " "  on #f8f8f8
+47:4 "\"\\\\\""  #717171 on #f8f8f8
+47:8 "                                                                       "  on #f8f8f8
+48:3 " "  on #f8f8f8
+48:4 ">>> "  #000080 on #f8f8f8 bold
+48:8 "print"  #008000 on #f8f8f8
+48:13 "(json"  #000000 on #f8f8f8
+48:18 "."  #666666 on #f8f8f8
+48:19 "dumps({"  #000000 on #f8f8f8
+48:26 "\"c\""  #ba2121 on #f8f8f8
+48:29 ": "  #000000 on #f8f8f8
+48:31 "0"  #666666 on #f8f8f8
+48:32 ", "  #000000 on #f8f8f8
+48:34 "\"b\""  #ba2121 on #f8f8f8
+48:37 ": "  #000000 on #f8f8f8
+48:39 "0"  #666666 on #f8f8f8
+48:40 ", "  #000000 on #f8f8f8
+48:42 "\"a\""  #ba2121 on #f8f8f8
+48:45 ": "  #000000 on #f8f8f8
+48:47 "0"  #666666 on #f8f8f8
+48:48 "}, sort_keys"  #000000 on #f8f8f8
+48:60 "="  #666666 on #f8f8f8
+48:61 "True"  #008000 on #f8f8f8 bold
+48:65 "))"  #000000 on #f8f8f8
+48:67 "            "  on #f8f8f8
+49:3 " "  on #f8f8f8
+49:4 "{\"a\": 0, \"b\": 0, \"c\": 0}"  #717171 on #f8f8f8
+49:28 "                                                   "  on #f8f8f8
+50:3 " "  on #f8f8f8
+50:4 ">>> "  #000080 on #f8f8f8 bold
+50:8 "from"  #008000 on #f8f8f8 bold
+50:12 " "  #bbbbbb on #f8f8f8
+50:13 "io"  #0000ff on #f8f8f8 bold
+50:15 " "  #bbbbbb on #f8f8f8
+50:16 "import"  #008000 on #f8f8f8 bold
+50:22 " StringIO"  #000000 on #f8f8f8
+50:31 "                                                "  on #f8f8f8
+51:3 " "  on #f8f8f8
+51:4 ">>> "  #000080 on #f8f8f8 bold
+51:8 "io "  #000000 on #f8f8f8
+51:11 "="  #666666 on #f8f8f8
+51:12 " StringIO()"  #000000 on #f8f8f8
+51:23 "                                                        "  on #f8f8f8
+52:3 " "  on #f8f8f8
+52:4 ">>> "  #000080 on #f8f8f8 bold
+52:8 "json"  #000000 on #f8f8f8
+52:12 "."  #666666 on #f8f8f8
+52:13 "dump(["  #000000 on #f8f8f8
+52:19 "'streaming API'"  #ba2121 on #f8f8f8
+52:34 "], io)"  #000000 on #f8f8f8
+52:40 "                                       "  on #f8f8f8
+53:3 " "  on #f8f8f8
+53:4 ">>> "  #000080 on #f8f8f8 bold
+53:8 "io"  #000000 on #f8f8f8
+53:10 "."  #666666 on #f8f8f8
+53:11 "getvalue()"  #000000 on #f8f8f8
+53:21 "                                                          "  on #f8f8f8
+54:3 " "  on #f8f8f8
+54:4 "'[\"streaming API\"]'"  #717171 on #f8f8f8
+54:23 "                                                        "  on #f8f8f8
+55:3 "                                                                            "  on #ffffff
+56:3 "Compact encoding:"  #000000 on #ffffff
+56:20 "                                                           "  on #ffffff
+57:3 "                                                                            "  on #f8f8f8
+58:3 " "  on #f8f8f8
+58:4 ">>> "  #000080 on #f8f8f8 bold
+58:8 "import"  #008000 on #f8f8f8 bold
+58:14 " "  #bbbbbb on #f8f8f8
+58:15 "json"  #0000ff on #f8f8f8 bold
+58:19 "                                                            "  on #f8f8f8
+59:3 " "  on #f8f8f8
+59:4 ">>> "  #000080 on #f8f8f8 bold
+59:8 "json"  #000000 on #f8f8f8
+59:12 "."  #666666 on #f8f8f8
+59:13 "dumps(["  #000000 on #f8f8f8
+59:20 "1"  #666666 on #f8f8f8
+59:21 ", "  #000000 on #f8f8f8
+59:23 "2"  #666666 on #f8f8f8
+59:24 ", "  #000000 on #f8f8f8
+59:26 "3"  #666666 on #f8f8f8
+59:27 ", {"  #000000 on #f8f8f8
+59:30 "'4'"  #ba2121 on #f8f8f8
+59:33 ": "  #000000 on #f8f8f8
+59:35 "5"  #666666 on #f8f8f8
+59:36 ", "  #000000 on #f8f8f8
+59:38 "'6'"  #ba2121 on #f8f8f8
+59:41 ": "  #000000 on #f8f8f8
+59:43 "7"  #666666 on #f8f8f8
+59:44 "}], separators"  #000000 on #f8f8f8
+59:58 "="  #666666 on #f8f8f8
+59:59 "("  #000000 on #f8f8f8
+59:60 "','"  #ba2121 on #f8f8f8
+59:63 ", "  #000000 on #f8f8f8
+59:65 "':'"  #ba2121 on #f8f8f8
+59:68 "))"  #000000 on #f8f8f8
+59:70 "         "  on #f8f8f8
+60:3 " "  on #f8f8f8
+60:4 "'[1,2,3,{\"4\":5,\"6\":7}]'"  #717171 on #f8f8f8
+60:27 "                                                    "  on #f8f8f8
+61:3 "                                                                            "  on #f8f8f8
+62:3 "                                                                            "  on #ffffff
+63:3 "Pretty printing:"  #000000 on #ffffff
+63:19 "                                                            "  on #ffffff
+64:3 "                                                                            "  on #f8f8f8
+65:3 " "  on #f8f8f8
+65:4 ">>> "  #000080 on #f8f8f8 bold
+65:8 "import"  #008000 on #f8f8f8 bold
+65:14 " "  #bbbbbb on #f8f8f8
+65:15 "json"  #0000ff on #f8f8f8 bold
+65:19 "                                                            "  on #f8f8f8
+66:3 " "  on #f8f8f8
+66:4 ">>> "  #000080 on #f8f8f8 bold
+66:8 "print"  #008000 on #f8f8f8
+66:13 "(json"  #000000 on #f8f8f8
+66:18 "."  #666666 on #f8f8f8
+66:19 "dumps({"  #000000 on #f8f8f8
+66:26 "'6'"  #ba2121 on #f8f8f8
+66:29 ": "  #000000 on #f8f8f8
+66:31 "7"  #666666 on #f8f8f8
+66:32 ", "  #000000 on #f8f8f8
+66:34 "'4'"  #ba2121 on #f8f8f8
+66:37 ": "  #000000 on #f8f8f8
+66:39 "5"  #666666 on #f8f8f8
+66:40 "}, sort_keys"  #000000 on #f8f8f8
+66:52 "="  #666666 on #f8f8f8
+66:53 "True"  #008000 on #f8f8f8 bold
+66:57 ", indent"  #000000 on #f8f8f8
+66:65 "=4"  #666666 on #f8f8f8
+66:67 "))"  #000000 on #f8f8f8
+66:69 "          "  on #f8f8f8
+67:3 " "  on #f8f8f8
+67:4 "{"  #717171 on #f8f8f8
+67:5 "                                                                          "  on #f8f8f8
+68:3 " "  on #f8f8f8
+68:4 "    \"4\": 5,"  #717171 on #f8f8f8
+68:15 "                                                                "  on #f8f8f8
+69:3 " "  on #f8f8f8
+69:4 "    \"6\": 7"  #717171 on #f8f8f8
+69:14 "                                                                 "  on #f8f8f8
+70:3 " "  on #f8f8f8
+70:4 "}"  #717171 on #f8f8f8
+70:5 "                                                                          "  on #f8f8f8
+71:3 "                                                                            "  on #f8f8f8
+72:3 "Customizing JSON object encoding:"  #000000 on #ffffff
+72:36 "                                           "  on #ffffff
+73:3 "                                                                            "  on #ffffff
+74:3 " "  on #f8f8f8
+74:4 ">>> "  #000080 on #f8f8f8 bold
+74:8 "import"  #008000 on #f8f8f8 bold
+74:14 " "  #bbbbbb on #f8f8f8
+74:15 "json"  #0000ff on #f8f8f8 bold
+74:19 "                                                            "  on #f8f8f8
+75:3 " "  on #f8f8f8
+75:4 ">>> "  #000080 on #f8f8f8 bold
+75:8 "def"  #008000 on #f8f8f8 bold
+75:11 " "  #bbbbbb on #f8f8f8
+75:12 "custom_json"  #0000ff on #f8f8f8
+75:23 "(obj):"  #000000 on #f8f8f8
+75:29 "                                                  "  on #f8f8f8
+76:3 " "  on #f8f8f8
+76:4 "... "  #000080 on #f8f8f8 bold
+76:8 "    "  #000000 on #f8f8f8
+76:12 "if"  #008000 on #f8f8f8 bold
+76:14 " "  #000000 on #f8f8f8
+76:15 "isinstance"  #008000 on #f8f8f8
+76:25 "(obj, "  #000000 on #f8f8f8
+76:31 "complex"  #008000 on #f8f8f8
+76:38 "):"  #000000 on #f8f8f8
+76:40 "                                       "  on #f8f8f8
+77:3 " "  on #f8f8f8
+77:4 "... "  #000080 on #f8f8f8 bold
+77:8 "        "  #000000 on #f8f8f8
+77:16 "return"  #008000 on #f8f8f8 bold
+77:22 " {"  #000000 on #f8f8f8
+77:24 "'__complex__'"  #ba2121 on #f8f8f8
+77:37 ": "  #000000 on #f8f8f8
+77:39 "True"  #008000 on #f8f8f8 bold
+77:43 ", "  #000000 on #f8f8f8
+77:45 "'real'"  #ba2121 on #f8f8f8
+77:51 ": obj"  #000000 on #f8f8f8
+77:56 "."  #666666 on #f8f8f8
+77:57 "real, "  #000000 on #f8f8f8
+77:63 "'imag'"  #ba2121 on #f8f8f8
+77:69 ": obj"  #000000 on #f8f8f8
+77:74 "."  #666666 on #f8f8f8
+77:75 "imag"  #000000 on #f8f8f8
+77:79 "}"  #000000
+78:3 " "  on #f8f8f8
+78:4 "... "  #000080 on #f8f8f8 bold
+78:8 "    "  #000000 on #f8f8f8
+78:12 "raise"  #008000 on #f8f8f8 bold
+78:17 " "  #000000 on #f8f8f8
+78:18 "TypeError"  #cb3f38 on #f8f8f8 bold
+78:27 "("  #000000 on #f8f8f8
+78:28 "f'Cannot serialize object of "  #ba2121 on #f8f8f8
+78:57 "{"  #a45a77 on #f8f8f8 bold
+78:58 "type"  #008000 on #f8f8f8
+78:62 "(obj)"  #000000 on #f8f8f8
+78:67 "}"  #a45a77 on #f8f8f8 bold
+78:68 "'"  #ba2121 on #f8f8f8
+78:69 ")"  #000000 on #f8f8f8
+78:70 "         "  on #f8f8f8
+79:3 " "  on #f8f8f8
+79:4 "..."  #000080 on #f8f8f8 bold
+79:7 "                                                                        "  on #f8f8f8
+80:3 " "  on #f8f8f8
+80:4 ">>> "  #000080 on #f8f8f8 bold
+80:8 "json"  #000000 on #f8f8f8
+80:12 "."  #666666 on #f8f8f8
+80:13 "dumps("  #000000 on #f8f8f8
+80:19 "1"  #666666 on #f8f8f8
+80:20 " "  #000000 on #f8f8f8
+80:21 "+"  #666666 on #f8f8f8
+80:22 " "  #000000 on #f8f8f8
+80:23 "2"  #666666 on #f8f8f8
+80:24 "j, default"  #000000 on #f8f8f8
+80:34 "="  #666666 on #f8f8f8
+80:35 "custom_json)"  #000000 on #f8f8f8
+80:47 "                                "  on #f8f8f8
+81:3 " "  on #f8f8f8
+81:4 "'{\"__complex__\": true, \"real\": 1.0, \"imag\": 2.0}'"  #717171 on #f8f8f8
+81:53 "                          "  on #f8f8f8
+82:3 "                                                                            "  on #f8f8f8
+83:3 "                                                                            "  on #ffffff
+84:3 "Decoding JSON:"  #000000 on #ffffff
+84:17 "                                                              "  on #ffffff
+85:3 "                                                                            "  on #f8f8f8
+86:3 " "  on #f8f8f8
+86:4 ">>> "  #000080 on #f8f8f8 bold
+86:8 "import"  #008000 on #f8f8f8 bold
+86:14 " "  #bbbbbb on #f8f8f8
+86:15 "json"  #0000ff on #f8f8f8 bold
+86:19 "                                                            "  on #f8f8f8
+87:3 " "  on #f8f8f8
+87:4 ">>> "  #000080 on #f8f8f8 bold
+87:8 "json"  #000000 on #f8f8f8
+87:12 "."  #666666 on #f8f8f8
+87:13 "loads("  #000000 on #f8f8f8
+87:19 "'[\"foo\", {\"bar\":[\"baz\", null, 1.0, 2]}]'"  #ba2121 on #f8f8f8
+87:59 ")"  #000000 on #f8f8f8
+87:60 "                   "  on #f8f8f8
+88:3 " "  on #f8f8f8
+88:4 "['foo', {'bar': ['baz', None, 1.0, 2]}]"  #717171 on #f8f8f8
+88:43 "                                    "  on #f8f8f8
+89:3 " "  on #f8f8f8
+89:4 ">>> "  #000080 on #f8f8f8 bold
+89:8 "json"  #000000 on #f8f8f8
+89:12 "."  #666666 on #f8f8f8
+89:13 "loads("  #000000 on #f8f8f8
+89:19 "'\""  #ba2121 on #f8f8f8
+89:21 "\\\\"  #aa5d1f on #f8f8f8 bold
+89:23 "\"foo"  #ba2121 on #f8f8f8
+89:27 "\\\\"  #aa5d1f on #f8f8f8 bold
+89:29 "bar\"'"  #ba2121 on #f8f8f8
+89:34 ")"  #000000 on #f8f8f8
+89:35 "                                            "  on #f8f8f8
+90:3 " "  on #f8f8f8
+90:4 "'\"foo\\x08ar'"  #717171 on #f8f8f8
+90:16 "                                                               "  on #f8f8f8
+91:3 " "  on #f8f8f8
+91:4 ">>> "  #000080 on #f8f8f8 bold
+91:8 "from"  #008000 on #f8f8f8 bold
+91:12 " "  #bbbbbb on #f8f8f8
+91:13 "io"  #0000ff on #f8f8f8 bold
+91:15 " "  #bbbbbb on #f8f8f8
+91:16 "import"  #008000 on #f8f8f8 bold
+91:22 " StringIO"  #000000 on #f8f8f8
+91:31 "                                                "  on #f8f8f8
+92:3 " "  on #f8f8f8
+92:4 ">>> "  #000080 on #f8f8f8 bold
+92:8 "io "  #000000 on #f8f8f8
+92:11 "="  #666666 on #f8f8f8
+92:12 " StringIO("  #000000 on #f8f8f8
+92:22 "'[\"streaming API\"]'"  #ba2121 on #f8f8f8
+92:41 ")"  #000000 on #f8f8f8
+92:42 "                                     "  on #f8f8f8
+93:3 " "  on #f8f8f8
+93:4 ">>> "  #000080 on #f8f8f8 bold
+93:8 "json"  #000000 on #f8f8f8
+93:12 "."  #666666 on #f8f8f8
+93:13 "load(io)"  #000000 on #f8f8f8
+93:21 "                                                          "  on #f8f8f8
+94:3 " "  on #f8f8f8
+94:4 "['streaming API']"  #717171 on #f8f8f8
+94:21 "                                                          "  on #f8f8f8
+95:3 "                                                                            "  on #f8f8f8
+96:3 "Customizing JSON object decoding:"  #000000 on #ffffff
+96:36 "                                           "  on #ffffff
+97:3 "                                                                            "  on #ffffff
+98:3 "                                                                            "  on #f8f8f8
+99:3 " "  on #f8f8f8
+99:4 ">>> "  #000080 on #f8f8f8 bold
+99:8 "import"  #008000 on #f8f8f8 bold
+99:14 " "  #bbbbbb on #f8f8f8
+99:15 "json"  #0000ff on #f8f8f8 bold
+99:19 "                                                            "  on #f8f8f8
+100:3 " "  on #f8f8f8
+100:4 ">>> "  #000080 on #f8f8f8 bold
+100:8 "def"  #008000 on #f8f8f8 bold
+100:11 " "  #bbbbbb on #f8f8f8
+100:12 "as_complex"  #0000ff on #f8f8f8
+100:22 "(dct):"  #000000 on #f8f8f8
+100:28 "                                                   "  on #f8f8f8
+101:3 " "  on #f8f8f8
+101:4 "... "  #000080 on #f8f8f8 bold
+101:8 "    "  #000000 on #f8f8f8
+101:12 "if"  #008000 on #f8f8f8 bold
+101:14 " "  #000000 on #f8f8f8
+101:15 "'__complex__'"  #ba2121 on #f8f8f8
+101:28 " "  #000000 on #f8f8f8
+101:29 "in"  #aa22ff on #f8f8f8 bold
+101:31 " dct:"  #000000 on #f8f8f8
+101:36 "                                           "  on #f8f8f8
+102:3 " "  on #f8f8f8
+102:4 "... "  #000080 on #f8f8f8 bold
+102:8 "        "  #000000 on #f8f8f8
+102:16 "return"  #008000 on #f8f8f8 bold
+102:22 " "  #000000 on #f8f8f8
+102:23 "complex"  #008000 on #f8f8f8
+102:30 "(dct["  #000000 on #f8f8f8
+102:35 "'real'"  #ba2121 on #f8f8f8
+102:41 "], dct["  #000000 on #f8f8f8
+102:48 "'imag'"  #ba2121 on #f8f8f8
+102:54 "])"  #000000 on #f8f8f8
+102:56 "                       "  on #f8f8f8
+103:3 " "  on #f8f8f8
+103:4 "... "  #000080 on #f8f8f8 bold
+103:8 "    "  #000000 on #f8f8f8
+103:12 "return"  #008000 on #f8f8f8 bold
+103:18 " dct"  #000000 on #f8f8f8
+103:22 "                                                         "  on #f8f8f8
+104:3 " "  on #f8f8f8
+104:4 "..."  #000080 on #f8f8f8 bold
+104:7 "                                                                        "  on #f8f8f8
+105:3 " "  on #f8f8f8
+105:4 ">>> "  #000080 on #f8f8f8 bold
+105:8 "json"  #000000 on #f8f8f8
+105:12 "."  #666666 on #f8f8f8
+105:13 "loads("  #000000 on #f8f8f8
+105:19 "'{\"__complex__\": true, \"real\": 1, \"imag\": 2}'"  #ba2121 on #f8f8f8
+105:64 ","  #000000 on #f8f8f8
+105:65 "              "  on #f8f8f8
+106:3 " "  on #f8f8f8
+106:4 "... "  #000080 on #f8f8f8 bold
+106:8 "    object_hook"  #000000 on #f8f8f8
+106:23 "="  #666666 on #f8f8f8
+106:24 "as_complex)"  #000000 on #f8f8f8
+106:35 "                                            "  on #f8f8f8
+107:3 " "  on #f8f8f8
+107:4 "(1+2j)"  #717171 on #f8f8f8
+107:10 "                                                                     "  on #f8f8f8
+108:3 " "  on #f8f8f8
+108:4 ">>> "  #000080 on #f8f8f8 bold
+108:8 "import"  #008000 on #f8f8f8 bold
+108:14 " "  #bbbbbb on #f8f8f8
+108:15 "decimal"  #0000ff on #f8f8f8 bold
+108:22 "                                                         "  on #f8f8f8
+109:3 " "  on #f8f8f8
+109:4 ">>> "  #000080 on #f8f8f8 bold
+109:8 "json"  #000000 on #f8f8f8
+109:12 "."  #666666 on #f8f8f8
+109:13 "loads("  #000000 on #f8f8f8
+109:19 "'1.1'"  #ba2121 on #f8f8f8
+109:24 ", parse_float"  #000000 on #f8f8f8
+109:37 "="  #666666 on #f8f8f8
+109:38 "decimal"  #000000 on #f8f8f8
+109:45 "."  #666666 on #f8f8f8
+109:46 "Decimal)"  #000000 on #f8f8f8
+109:54 "                         "  on #f8f8f8
+110:3 " "  on #f8f8f8
+110:4 "Decimal('1.1')"  #717171 on #f8f8f8
+110:18 "                                                             "  on #f8f8f8
+111:3 " "  on #f8f8f8
+111:4 ">>> "  #000080 on #f8f8f8 bold
+111:8 "json"  #000000 on #f8f8f8
+111:12 "."  #666666 on #f8f8f8
+111:13 "loads("  #000000 on #f8f8f8
+111:19 "'{\"name\": \"point\", \"coords\": [[1, 2], [3, 4]]}'"  #ba2121 on #f8f8f8
+111:66 ","  #000000 on #f8f8f8
+111:67 "            "  on #f8f8f8
+112:3 " "  on #f8f8f8
+112:4 "... "  #000080 on #f8f8f8 bold
+112:8 "    array_hook"  #000000 on #f8f8f8
+112:22 "="  #666666 on #f8f8f8
+112:23 "tuple"  #008000 on #f8f8f8
+112:28 ")"  #000000 on #f8f8f8
+112:29 "                                                  "  on #f8f8f8
+113:3 " "  on #f8f8f8
+113:4 "{'name': 'point', 'coords': ((1, 2), (3, 4))}"  #717171 on #f8f8f8
+113:49 "                              "  on #f8f8f8
+114:3 " "  on #f8f8f8
+114:4 ">>> "  #000080 on #f8f8f8 bold
+114:8 "json"  #000000 on #f8f8f8
+114:12 "."  #666666 on #f8f8f8
+114:13 "loads("  #000000 on #f8f8f8
+114:19 "'{\"name\": \"point\", \"coords\": [1, 2]}'"  #ba2121 on #f8f8f8
+114:56 ","  #000000 on #f8f8f8
+114:57 "                      "  on #f8f8f8
+115:3 " "  on #f8f8f8
+115:4 "... "  #000080 on #f8f8f8 bold
+115:8 "    object_pairs_hook"  #000000 on #f8f8f8
+115:29 "="  #666666 on #f8f8f8
+115:30 "frozendict"  #008000 on #f8f8f8
+115:40 ", array_hook"  #000000 on #f8f8f8
+115:52 "="  #666666 on #f8f8f8
+115:53 "tuple"  #008000 on #f8f8f8
+115:58 ")"  #000000 on #f8f8f8
+115:59 "                    "  on #f8f8f8
+116:3 " "  on #f8f8f8
+116:4 "frozendict({'name': 'point', 'coords': (1, 2)})"  #717171 on #f8f8f8
+116:51 "                            "  on #f8f8f8
+117:3 "                                                                            "  on #f8f8f8
+118:3 "Extending "  #000000 on #ffffff
+118:13 "[16]"  #0072aa on #ffffff underline
+118:17 "JSONEncoder"  #0072aa on #ecf0f3 underline
+118:28 ":"  #000000 on #ffffff
+118:29 "                                                  "  on #ffffff
+119:3 "                                                                            "  on #ffffff
+120:3 " "  on #f8f8f8
+120:4 ">>> "  #000080 on #f8f8f8 bold
+120:8 "import"  #008000 on #f8f8f8 bold
+120:14 " "  #bbbbbb on #f8f8f8
+120:15 "json"  #0000ff on #f8f8f8 bold
+120:19 "                                                            "  on #f8f8f8
+121:3 " "  on #f8f8f8
+121:4 ">>> "  #000080 on #f8f8f8 bold
+121:8 "class"  #008000 on #f8f8f8 bold
+121:13 " "  #bbbbbb on #f8f8f8
+121:14 "ComplexEncoder"  #0000ff on #f8f8f8 bold
+121:28 "(json"  #000000 on #f8f8f8
+121:33 "."  #666666 on #f8f8f8
+121:34 "JSONEncoder):"  #000000 on #f8f8f8
+121:47 "                                "  on #f8f8f8
+122:3 " "  on #f8f8f8
+122:4 "... "  #000080 on #f8f8f8 bold
+122:8 "    "  #000000 on #f8f8f8
+122:12 "def"  #008000 on #f8f8f8 bold
+122:15 " "  #bbbbbb on #f8f8f8
+122:16 "default"  #0000ff on #f8f8f8
+122:23 "("  #000000 on #f8f8f8
+122:24 "self"  #008000 on #f8f8f8
+122:28 ", obj):"  #000000 on #f8f8f8
+122:35 "                                            "  on #f8f8f8
+123:3 " "  on #f8f8f8
+123:4 "... "  #000080 on #f8f8f8 bold
+123:8 "        "  #000000 on #f8f8f8
+123:16 "if"  #008000 on #f8f8f8 bold
+123:18 " "  #000000 on #f8f8f8
+123:19 "isinstance"  #008000 on #f8f8f8
+123:29 "(obj, "  #000000 on #f8f8f8
+123:35 "complex"  #008000 on #f8f8f8
+123:42 "):"  #000000 on #f8f8f8
+123:44 "                                   "  on #f8f8f8
+124:3 " "  on #f8f8f8
+124:4 "... "  #000080 on #f8f8f8 bold
+124:8 "            "  #000000 on #f8f8f8
+124:20 "return"  #008000 on #f8f8f8 bold
+124:26 " [obj"  #000000 on #f8f8f8
+124:31 "."  #666666 on #f8f8f8
+124:32 "real, obj"  #000000 on #f8f8f8
+124:41 "."  #666666 on #f8f8f8
+124:42 "imag]"  #000000 on #f8f8f8
+124:47 "                                "  on #f8f8f8
+125:3 " "  on #f8f8f8
+125:4 "... "  #000080 on #f8f8f8 bold
+125:8 "        "  #000000 on #f8f8f8
+125:16 "# Let the base class default method raise the TypeError"  #3d7b7b on #f8f8f8 italic
+125:71 "        "  on #f8f8f8
+126:3 " "  on #f8f8f8
+126:4 "... "  #000080 on #f8f8f8 bold
+126:8 "        "  #000000 on #f8f8f8
+126:16 "return"  #008000 on #f8f8f8 bold
+126:22 " "  #000000 on #f8f8f8
+126:23 "super"  #008000 on #f8f8f8
+126:28 "()"  #000000 on #f8f8f8
+126:30 "."  #666666 on #f8f8f8
+126:31 "default(obj)"  #000000 on #f8f8f8
+126:43 "                                    "  on #f8f8f8
+127:3 " "  on #f8f8f8
+127:4 "..."  #000080 on #f8f8f8 bold
+127:7 "                                                                        "  on #f8f8f8
+128:3 " "  on #f8f8f8
+128:4 ">>> "  #000080 on #f8f8f8 bold
+128:8 "json"  #000000 on #f8f8f8
+128:12 "."  #666666 on #f8f8f8
+128:13 "dumps("  #000000 on #f8f8f8
+128:19 "2"  #666666 on #f8f8f8
+128:20 " "  #000000 on #f8f8f8
+128:21 "+"  #666666 on #f8f8f8
+128:22 " "  #000000 on #f8f8f8
+128:23 "1"  #666666 on #f8f8f8
+128:24 "j, "  #000000 on #f8f8f8
+128:27 "cls"  #008000 on #f8f8f8
+128:30 "="  #666666 on #f8f8f8
+128:31 "ComplexEncoder)"  #000000 on #f8f8f8
+128:46 "                                 "  on #f8f8f8
+129:3 " "  on #f8f8f8
+129:4 "'[2.0, 1.0]'"  #717171 on #f8f8f8
+129:16 "                                                               "  on #f8f8f8
+130:3 " "  on #f8f8f8
+130:4 ">>> "  #000080 on #f8f8f8 bold
+130:8 "ComplexEncoder()"  #000000 on #f8f8f8
+130:24 "."  #666666 on #f8f8f8
+130:25 "encode("  #000000 on #f8f8f8
+130:32 "2"  #666666 on #f8f8f8
+130:33 " "  #000000 on #f8f8f8
+130:34 "+"  #666666 on #f8f8f8
+130:35 " "  #000000 on #f8f8f8
+130:36 "1"  #666666 on #f8f8f8
+130:37 "j)"  #000000 on #f8f8f8
+130:39 "                                        "  on #f8f8f8
+131:3 " "  on #f8f8f8
+131:4 "'[2.0, 1.0]'"  #717171 on #f8f8f8
+131:16 "                                                               "  on #f8f8f8
+132:3 " "  on #f8f8f8
+132:4 ">>> "  #000080 on #f8f8f8 bold
+132:8 "list"  #008000 on #f8f8f8
+132:12 "(ComplexEncoder()"  #000000 on #f8f8f8
+132:29 "."  #666666 on #f8f8f8
+132:30 "iterencode("  #000000 on #f8f8f8
+132:41 "2"  #666666 on #f8f8f8
+132:42 " "  #000000 on #f8f8f8
+132:43 "+"  #666666 on #f8f8f8
+132:44 " "  #000000 on #f8f8f8
+132:45 "1"  #666666 on #f8f8f8
+132:46 "j))"  #000000 on #f8f8f8
+132:49 "                              "  on #f8f8f8
+133:3 " "  on #f8f8f8
+133:4 "['[2.0', ', 1.0', ']']"  #717171 on #f8f8f8
+133:26 "                                                     "  on #f8f8f8
+134:3 "                                                                            "  on #f8f8f8
+135:3 "                                                                            "  on #ffffff
+136:3 "Using "  #000000 on #ffffff
+136:9 "json"  #000000 on #ecf0f3
+136:13 " from the shell to validate and pretty-print:"  #000000 on #ffffff
+136:58 "                     "  on #ffffff
+137:3 "                                                                            "  on #f8f8f8
+138:3 " "  on #f8f8f8
+138:4 "$ "  #000080 on #f8f8f8 bold
+138:6 "echo"  #008000 on #f8f8f8
+138:10 " "  #bbbbbb on #f8f8f8
+138:11 "'{\"json\":\"obj\"}'"  #ba2121 on #f8f8f8
+138:27 " "  #bbbbbb on #f8f8f8
+138:28 "|"  #000000 on #f8f8f8
+138:29 " "  #bbbbbb on #f8f8f8
+138:30 "python"  #000000 on #f8f8f8
+138:36 " "  #bbbbbb on #f8f8f8
+138:37 "-m"  #000000 on #f8f8f8
+138:39 " "  #bbbbbb on #f8f8f8
+138:40 "json"  #000000 on #f8f8f8
+138:44 "                                   "  on #f8f8f8
+139:3 " "  on #f8f8f8
+139:4 "{"  #717171 on #f8f8f8
+139:5 "                                                                          "  on #f8f8f8
+140:3 " "  on #f8f8f8
+140:4 "    \"json\": \"obj\""  #717171 on #f8f8f8
+140:21 "                                                          "  on #f8f8f8
+141:3 " "  on #f8f8f8
+141:4 "}"  #717171 on #f8f8f8
+141:5 "                                                                          "  on #f8f8f8
+142:3 " "  on #f8f8f8
+142:4 "$ "  #000080 on #f8f8f8 bold
+142:6 "echo"  #008000 on #f8f8f8
+142:10 " "  #bbbbbb on #f8f8f8
+142:11 "'{1.2:3.4}'"  #ba2121 on #f8f8f8
+142:22 " "  #bbbbbb on #f8f8f8
+142:23 "|"  #000000 on #f8f8f8
+142:24 " "  #bbbbbb on #f8f8f8
+142:25 "python"  #000000 on #f8f8f8
+142:31 " "  #bbbbbb on #f8f8f8
+142:32 "-m"  #000000 on #f8f8f8
+142:34 " "  #bbbbbb on #f8f8f8
+142:35 "json"  #000000 on #f8f8f8
+142:39 "                                        "  on #f8f8f8
+143:3 " "  on #f8f8f8
+143:4 "Expecting property name enclosed in double quotes: line 1 column 2 (char 1)"  #717171 on #f8f8f8
+144:3 "                                                                            "  on #f8f8f8
+145:3 "See "  #000000 on #ffffff
+145:7 "[17]Command-line interface"  #0072aa on #ffffff underline
+145:33 " for detailed documentation."  #000000 on #ffffff
+145:61 "                  "  on #ffffff
+146:3 "                                                                            "  on #ffffff
+147:3 "Note: JSON is a subset of "  #000000 on #eeeeee
+147:29 "[18]YAML"  #0072aa on #eeeeee underline
+147:37 " 1.2. The JSON produced by this module’s"  #000000 on #eeeeee
+147:77 "  "  on #eeeeee
+148:3 "default settings (in particular, the default "  #000000 on #eeeeee
+148:48 "separators"  #000000 on #eeeeee italic
+148:58 " value) is also a"  #000000 on #eeeeee
+148:75 "    "  on #eeeeee
+149:3 "subset of YAML 1.0 and 1.1. This module can thus also be used as a YAML"  #000000 on #eeeeee
+149:74 "     "  on #eeeeee
+150:3 "serializer."  #000000 on #eeeeee
+150:14 "                                                                 "  on #eeeeee
+151:3 "Note: This module’s encoders and decoders preserve input and output order by"  #000000 on #eeeeee
+152:3 "default. Order is only lost if the underlying containers are unordered."  #000000 on #eeeeee
+152:74 "     "  on #eeeeee
+153:3 "                                                                            "  on #eeeeee
+154:3 "Basic Usage"  #000000 on #ffffff underline
+154:14 "[19]¶"  #0072aa on #ffffff underline
+154:19 "                                                            "  on #ffffff
+155:3 "                                                                            "  on #ffffff
+156:3 "json.dump("  #000000 on #ffffff
+156:13 "obj"  #000000 on #ffffff italic
+156:16 ", "  #000000 on #ffffff
+156:18 "fp"  #000000 on #ffffff italic
+156:20 ", "  #000000 on #ffffff
+156:22 "*"  #000000 on #ffffff italic
+156:23 ", "  #000000 on #ffffff
+156:25 "skipkeys=False"  #000000 on #ffffff italic
+156:39 ", "  #000000 on #ffffff
+156:41 "ensure_ascii=True"  #000000 on #ffffff italic
+156:58 ","  #000000 on #ffffff
+156:59 "                    "  on #ffffff
+157:3 "check_circular=True"  #000000 on #ffffff italic
+157:22 ", "  #000000 on #ffffff
+157:24 "allow_nan=True"  #000000 on #ffffff italic
+157:38 ", "  #000000 on #ffffff
+157:40 "cls=None"  #000000 on #ffffff italic
+157:48 ", "  #000000 on #ffffff
+157:50 "indent=None"  #000000 on #ffffff italic
+157:61 ", "  #000000 on #ffffff
+157:63 "separators=None"  #000000 on #ffffff italic
+157:78 ","  #000000 on #ffffff
+158:3 "default=None"  #000000 on #ffffff italic
+158:15 ", "  #000000 on #ffffff
+158:17 "sort_keys=False"  #000000 on #ffffff italic
+158:32 ", "  #000000 on #ffffff
+158:34 "**kw"  #000000 on #ffffff italic
+158:38 ")"  #000000 on #ffffff
+158:39 "[20]¶"  #0072aa on #ffffff
+158:44 "                                   "  on #ffffff
+159:3 "                                                                            "  on #ffffff
+160:3 "     "  on #ffffff
+160:8 "Serialize "  #000000 on #ffffff
+160:18 "obj"  #000000 on #ffffff italic
+160:21 " as a JSON formatted stream to "  #000000 on #ffffff
+160:52 "fp"  #000000 on #ffffff italic
+160:54 " (a "  #000000 on #ffffff
+160:58 ".write()"  #000000 on #ecf0f3
+160:66 "-supporting"  #000000 on #ffffff
+160:77 "  "  on #ffffff
+161:3 "     "  on #ffffff
+161:8 "[21]file-like object"  #0072aa on #ffffff underline
+161:28 ") using this "  #000000 on #ffffff
+161:41 "[22]Python-to-JSON conversion table"  #0072aa on #ffffff underline
+161:76 "."  #000000 on #ffffff
+161:77 "  "  on #ffffff
+162:3 "     "  on #ffffff
+162:8 "                                                                       "  on #eeeeee
+163:3 "     "  on #ffffff
+163:8 "Note: Unlike "  #000000 on #eeeeee
+163:21 "[23]"  #0072aa on #eeeeee underline
+163:25 "pickle"  #0072aa on #d6d6d6 underline
+163:31 " and "  #000000 on #eeeeee
+163:36 "[24]"  #0072aa on #eeeeee underline
+163:40 "marshal"  #0072aa on #d6d6d6 underline
+163:47 ", JSON is not a framed protocol,"  #000000 on #eeeeee
+164:3 "     "  on #ffffff
+164:8 "so trying to serialize multiple objects with repeated calls to "  #000000 on #eeeeee
+164:71 "dump()"  #000000 on #d6d6d6
+164:77 "  "  on #eeeeee
+165:3 "     "  on #ffffff
+165:8 "using the same "  #000000 on #eeddee
+165:23 "fp"  #000000 on #eeddee italic
+165:25 " will result in an invalid JSON file."  #000000 on #eeddee
+165:62 "                 "  on #eeddee
+166:3 "     "  on #ffffff
+166:8 "Parameters:"  #000000 on #eeddee
+166:19 "                                                            "  on #eeddee
+167:3 "                                                                            "  on #ffffff
+168:3 "             "  on #ffffff
+168:16 "* "  #000000 on #ffffff
+168:18 "obj"  #000000 on #ffffff bold
+168:21 " ("  #000000 on #ffffff
+168:23 "[25]"  #0072aa on #ffffff underline
+168:27 "object"  #0072aa on #ffffff italic underline
+168:33 ") – The Python object to be serialized."  #000000 on #ffffff
+168:72 "       "  on #ffffff
+169:3 "                                                                            "  on #ffffff
+170:3 "             "  on #ffffff
+170:16 "* "  #000000 on #ffffff
+170:18 "fp"  #000000 on #ffffff bold
+170:20 " ("  #000000 on #ffffff
+170:22 "[26]file-like object"  #0072aa on #ffffff underline
+170:42 ") – The file-like object "  #000000 on #ffffff
+170:67 "obj"  #000000 on #ffffff italic
+170:70 " will be"  #000000 on #ffffff
+170:78 " "  on #ffffff
+171:3 "               "  on #ffffff
+171:18 "serialized to. The "  #000000 on #ffffff
+171:37 "json"  #000000 on #ecf0f3
+171:41 " module always produces "  #000000 on #ffffff
+171:65 "[27]"  #0072aa on #ffffff underline
+171:69 "str"  #0072aa on #ecf0f3 underline
+171:72 "       "  on #ffffff
+172:3 "               "  on #ffffff
+172:18 "objects, not "  #000000 on #ffffff
+172:31 "[28]"  #0072aa on #ffffff underline
+172:35 "bytes"  #0072aa on #ecf0f3 underline
+172:40 " objects, therefore "  #000000 on #ffffff
+172:60 "fp.write()"  #000000 on #ecf0f3
+172:70 " must"  #000000 on #ffffff
+172:75 "    "  on #ffffff
+173:3 "               "  on #ffffff
+173:18 "support "  #000000 on #ffffff
+173:26 "str"  #000000 on #ecf0f3
+173:29 " input."  #000000 on #ffffff
+173:36 "                                           "  on #ffffff
+174:3 "                                                                            "  on #ffffff
+175:3 "             "  on #ffffff
+175:16 "* "  #000000 on #ffffff
+175:18 "skipkeys"  #000000 on #ffffff bold
+175:26 " ("  #000000 on #ffffff
+175:28 "[29]"  #0072aa on #ffffff underline
+175:32 "bool"  #0072aa on #ffffff italic underline
+175:36 ") – If "  #000000 on #ffffff
+175:43 "True"  #000000 on #ecf0f3
+175:47 ", keys that are not of a basic"  #000000 on #ffffff
+175:77 "  "  on #ffffff
+176:3 "               "  on #ffffff
+176:18 "type ("  #000000 on #ffffff
+176:24 "[30]"  #0072aa on #ffffff underline
+176:28 "str"  #0072aa on #ecf0f3 underline
+176:31 ", "  #000000 on #ffffff
+176:33 "[31]"  #0072aa on #ffffff underline
+176:37 "int"  #0072aa on #ecf0f3 underline
+176:40 ", "  #000000 on #ffffff
+176:42 "[32]"  #0072aa on #ffffff underline
+176:46 "float"  #0072aa on #ecf0f3 underline
+176:51 ", "  #000000 on #ffffff
+176:53 "bool"  #000000 on #ecf0f3
+176:57 ", "  #000000 on #ffffff
+176:59 "None"  #000000 on #ecf0f3
+176:63 ") will be"  #000000 on #ffffff
+176:72 "       "  on #ffffff
+177:3 "               "  on #ffffff
+177:18 "skipped instead of raising a "  #000000 on #ffffff
+177:47 "[33]"  #0072aa on #ffffff underline
+177:51 "TypeError"  #0072aa on #ecf0f3 underline
+177:60 ". Default "  #000000 on #ffffff
+177:70 "False"  #000000 on #ecf0f3
+177:75 "."  #000000 on #ffffff
+177:76 "   "  on #ffffff
+178:3 "                                                                            "  on #ffffff
+179:3 "             "  on #ffffff
+179:16 "* "  #000000 on #ffffff
+179:18 "ensure_ascii"  #000000 on #ffffff bold
+179:30 " ("  #000000 on #ffffff
+179:32 "[34]"  #0072aa on #ffffff underline
+179:36 "bool"  #0072aa on #ffffff italic underline
+179:40 ") – If "  #000000 on #ffffff
+179:47 "True"  #000000 on #ecf0f3
+179:51 " (the default), the output"  #000000 on #ffffff
+179:77 "  "  on #ffffff
+180:3 "               "  on #ffffff
+180:18 "is guaranteed to have all incoming non-ASCII and"  #000000 on #ffffff
+180:66 "             "  on #ffffff
+181:3 "               "  on #ffffff
+181:18 "non-printable characters escaped. If "  #000000 on #ffffff
+181:55 "False"  #000000 on #ecf0f3
+181:60 ", all characters"  #000000 on #ffffff
+181:76 "   "  on #ffffff
+182:3 "               "  on #ffffff
+182:18 "will be outputted as-is, except for the characters that must"  #000000 on #ffffff
+182:78 " "  on #ffffff
+183:3 "               "  on #ffffff
+183:18 "be escaped: quotation mark, reverse solidus, and the control"  #000000 on #ffffff
+183:78 " "  on #ffffff
+184:3 "               "  on #ffffff
+184:18 "characters U+0000 through U+001F."  #000000 on #ffffff
+184:51 "                            "  on #ffffff
+185:3 "                                                                            "  on #ffffff
+186:3 "             "  on #ffffff
+186:16 "* "  #000000 on #ffffff
+186:18 "check_circular"  #000000 on #ffffff bold
+186:32 " ("  #000000 on #ffffff
+186:34 "[35]"  #0072aa on #ffffff underline
+186:38 "bool"  #0072aa on #ffffff italic underline
+186:42 ") – If "  #000000 on #ffffff
+186:49 "False"  #000000 on #ecf0f3
+186:54 ", the circular reference"  #000000 on #ffffff
+186:78 " "  on #ffffff
+187:3 "               "  on #ffffff
+187:18 "check for container types is skipped and a circular reference"  #000000 on #ffffff
+188:3 "               "  on #ffffff
+188:18 "will result in a "  #000000 on #ffffff
+188:35 "[36]"  #0072aa on #ffffff underline
+188:39 "RecursionError"  #0072aa on #ecf0f3 underline
+188:53 " (or worse). Default "  #000000 on #ffffff
+188:74 "True"  #000000 on #ecf0f3
+188:78 "."  #000000 on #ffffff
+189:3 "                                                                            "  on #ffffff
+190:3 "             "  on #ffffff
+190:16 "* "  #000000 on #ffffff
+190:18 "allow_nan"  #000000 on #ffffff bold
+190:27 " ("  #000000 on #ffffff
+190:29 "[37]"  #0072aa on #ffffff underline
+190:33 "bool"  #0072aa on #ffffff italic underline
+190:37 ") – If "  #000000 on #ffffff
+190:44 "False"  #000000 on #ecf0f3
+190:49 ", serialization of"  #000000 on #ffffff
+190:67 "            "  on #ffffff
+191:3 "               "  on #ffffff
+191:18 "out-of-range "  #000000 on #ffffff
+191:31 "[38]"  #0072aa on #ffffff underline
+191:35 "float"  #0072aa on #ecf0f3 underline
+191:40 " values ("  #000000 on #ffffff
+191:49 "nan"  #000000 on #ecf0f3
+191:52 ", "  #000000 on #ffffff
+191:54 "inf"  #000000 on #ecf0f3
+191:57 ", "  #000000 on #ffffff
+191:59 "-inf"  #000000 on #ecf0f3
+191:63 ") will result in"  #000000 on #ffffff
+192:3 "               "  on #ffffff
+192:18 "a "  #000000 on #ffffff
+192:20 "[39]"  #0072aa on #ffffff underline
+192:24 "ValueError"  #0072aa on #ecf0f3 underline
+192:34 ", in strict compliance with the JSON"  #000000 on #ffffff
+192:70 "         "  on #ffffff
+193:3 "               "  on #ffffff
+193:18 "specification. If "  #000000 on #ffffff
+193:36 "True"  #000000 on #ecf0f3
+193:40 " (the default), their JavaScript"  #000000 on #ffffff
+193:72 "       "  on #ffffff
+194:3 "               "  on #ffffff
+194:18 "equivalents ("  #000000 on #ffffff
+194:31 "NaN"  #000000 on #ecf0f3
+194:34 ", "  #000000 on #ffffff
+194:36 "Infinity"  #000000 on #ecf0f3
+194:44 ", "  #000000 on #ffffff
+194:46 "-Infinity"  #000000 on #ecf0f3
+194:55 ") are used."  #000000 on #ffffff
+194:66 "             "  on #ffffff
+195:3 "                                                                            "  on #ffffff
+196:3 "             "  on #ffffff
+196:16 "* "  #000000 on #ffffff
+196:18 "cls"  #000000 on #ffffff bold
+196:21 " (a "  #000000 on #ffffff
+196:25 "[40]"  #0072aa on #ffffff underline
+196:29 "JSONEncoder"  #0072aa on #ecf0f3 underline
+196:40 " subclass) – If set, a custom JSON"  #000000 on #ffffff
+196:74 "     "  on #ffffff
+197:3 "               "  on #ffffff
+197:18 "encoder with the "  #000000 on #ffffff
+197:35 "[41]"  #0072aa on #ffffff underline
+197:39 "default()"  #0072aa on #ecf0f3 underline
+197:48 " method overridden, for"  #000000 on #ffffff
+197:71 "        "  on #ffffff
+198:3 "               "  on #ffffff
+198:18 "serializing into custom datatypes. If "  #000000 on #ffffff
+198:56 "None"  #000000 on #ecf0f3
+198:60 " (the default),"  #000000 on #ffffff
+198:75 "    "  on #ffffff
+199:3 "               "  on #ffffff
+199:18 "JSONEncoder"  #000000 on #ecf0f3
+199:29 " is used."  #000000 on #ffffff
+199:38 "                                         "  on #ffffff
+200:3 "                                                                            "  on #ffffff
+201:3 "             "  on #ffffff
+201:16 "* "  #000000 on #ffffff
+201:18 "indent"  #000000 on #ffffff bold
+201:24 " ("  #000000 on #ffffff
+201:26 "[42]"  #0072aa on #ffffff underline
+201:30 "int"  #0072aa on #ffffff italic underline
+201:33 " | "  #000000 on #ffffff italic
+201:36 "[43]"  #0072aa on #ffffff underline
+201:40 "str"  #0072aa on #ffffff italic underline
+201:43 " | "  #000000 on #ffffff italic
+201:46 "[44]"  #0072aa on #ffffff underline
+201:50 "None"  #0072aa on #ffffff italic underline
+201:54 ") – If a positive integer"  #000000 on #ffffff
+202:3 "               "  on #ffffff
+202:18 "or string, JSON array elements and object members will be"  #000000 on #ffffff
+202:75 "    "  on #ffffff
+203:3 "               "  on #ffffff
+203:18 "pretty-printed with that indent level. A positive integer"  #000000 on #ffffff
+203:75 "    "  on #ffffff
+204:3 "               "  on #ffffff
+204:18 "indents that many spaces per level; a string (such as "  #000000 on #ffffff
+204:72 "\"\\t\""  #000000 on #ecf0f3
+204:76 ")"  #000000 on #ffffff
+204:77 "  "  on #ffffff
+205:3 "               "  on #ffffff
+205:18 "is used to indent each level. If zero, negative, or "  #000000 on #ffffff
+205:70 "\"\""  #000000 on #ecf0f3
+205:72 " (the"  #000000 on #ffffff
+205:77 "  "  on #ffffff
+206:3 "               "  on #ffffff
+206:18 "empty string), only newlines are inserted. If "  #000000 on #ffffff
+206:64 "None"  #000000 on #ecf0f3
+206:68 " (the"  #000000 on #ffffff
+206:73 "      "  on #ffffff
+207:3 "               "  on #ffffff
+207:18 "default), no newlines are inserted."  #000000 on #ffffff
+207:53 "                          "  on #ffffff
+208:3 "                                                                            "  on #ffffff
+209:3 "             "  on #ffffff
+209:16 "* "  #000000 on #ffffff
+209:18 "separators"  #000000 on #ffffff bold
+209:28 " ("  #000000 on #ffffff
+209:30 "[45]"  #0072aa on #ffffff underline
+209:34 "tuple"  #0072aa on #ffffff italic underline
+209:39 " | "  #000000 on #ffffff italic
+209:42 "[46]"  #0072aa on #ffffff underline
+209:46 "None"  #0072aa on #ffffff italic underline
+209:50 ") – A two-tuple:"  #000000 on #ffffff
+209:66 "             "  on #ffffff
+210:3 "               "  on #ffffff
+210:18 "(item_separator, key_separator)"  #000000 on #ecf0f3
+210:49 ". If "  #000000 on #ffffff
+210:54 "None"  #000000 on #ecf0f3
+210:58 " (the default),"  #000000 on #ffffff
+210:73 "      "  on #ffffff
+211:3 "               "  on #ffffff
+211:18 "separators"  #000000 on #ffffff italic
+211:28 " defaults to "  #000000 on #ffffff
+211:41 "(', ', ': ')"  #000000 on #ecf0f3
+211:53 " if "  #000000 on #ffffff
+211:57 "indent"  #000000 on #ffffff italic
+211:63 " is "  #000000 on #ffffff
+211:67 "None"  #000000 on #ecf0f3
+211:71 ", and"  #000000 on #ffffff
+211:76 "   "  on #ffffff
+212:3 "               "  on #ffffff
+212:18 "(',', ': ')"  #000000 on #ecf0f3
+212:29 " otherwise. For the most compact JSON, specify"  #000000 on #ffffff
+212:75 "    "  on #ffffff
+213:3 "               "  on #ffffff
+213:18 "(',', ':')"  #000000 on #ecf0f3
+213:28 " to eliminate whitespace."  #000000 on #ffffff
+213:53 "                          "  on #ffffff
+214:3 "                                                                            "  on #ffffff
+215:3 "             "  on #ffffff
+215:16 "* "  #000000 on #ffffff
+215:18 "default"  #000000 on #ffffff bold
+215:25 " ("  #000000 on #ffffff
+215:27 "[47]callable"  #0072aa on #ffffff underline
+215:39 " | None) – A function that is called for"  #000000 on #ffffff
+216:3 "               "  on #ffffff
+216:18 "objects that can’t otherwise be serialized. It should return"  #000000 on #ffffff
+216:78 " "  on #ffffff
+217:3 "               "  on #ffffff
+217:18 "a JSON encodable version of the object or raise a"  #000000 on #ffffff
+217:67 "            "  on #ffffff
+218:3 "               "  on #ffffff
+218:18 "[48]"  #0072aa on #ffffff underline
+218:22 "TypeError"  #0072aa on #ecf0f3 underline
+218:31 ". If "  #000000 on #ffffff
+218:36 "None"  #000000 on #ecf0f3
+218:40 " (the default), "  #000000 on #ffffff
+218:56 "TypeError"  #000000 on #ecf0f3
+218:65 " is raised."  #000000 on #ffffff
+218:76 "   "  on #ffffff
+219:3 "                                                                            "  on #ffffff
+220:3 "             "  on #ffffff
+220:16 "* "  #000000 on #ffffff
+220:18 "sort_keys"  #000000 on #ffffff bold
+220:27 " ("  #000000 on #ffffff
+220:29 "[49]"  #0072aa on #ffffff underline
+220:33 "bool"  #0072aa on #ffffff italic underline
+220:37 ") – If "  #000000 on #ffffff
+220:44 "True"  #000000 on #ecf0f3
+220:48 ", dictionaries will be"  #000000 on #ffffff
+220:70 "         "  on #ffffff
+221:3 "               "  on #ffffff
+221:18 "outputted sorted by key. Default "  #000000 on #ffffff
+221:51 "False"  #000000 on #ecf0f3
+221:56 "."  #000000 on #ffffff
+221:57 "                      "  on #ffffff
+222:3 "     "  on #ffffff
+222:8 "                                                                       "  on #eeeeee
+223:3 "     "  on #ffffff
+223:8 "Note: Keys in key/value pairs of JSON are always of the type "  #000000 on #eeeeee
+223:69 "[50]"  #0072aa on #eeeeee underline
+223:73 "str"  #0072aa on #d6d6d6 underline
+223:76 "."  #000000 on #eeeeee
+223:77 "  "  on #eeeeee
+224:3 "     "  on #ffffff
+224:8 "When a dictionary is converted into JSON, all the keys of the"  #000000 on #eeeeee
+224:69 "          "  on #eeeeee
+225:3 "     "  on #ffffff
+225:8 "dictionary are converted to strings. As a result of this, if a"  #000000 on #eeeeee
+225:70 "         "  on #eeeeee
+226:3 "     "  on #ffffff
+226:8 "dictionary is converted into JSON and then back into a dictionary, the"  #000000 on #eeeeee
+226:78 " "  on #eeeeee
+227:3 "     "  on #ffffff
+227:8 "dictionary may not equal the original one. That is, "  #000000 on #eeeeee
+227:60 "loads(dumps(x)) !="  #000000 on #d6d6d6
+227:78 " "  on #eeeeee
+228:3 "     "  on #ffffff
+228:8 "x"  #000000 on #d6d6d6
+228:9 " if x has non-string keys. "  #000000 on #eeeeee
+228:36 "sort_keys"  #000000 on #eeeeee italic
+228:45 " sorts the keys before they are"  #000000 on #eeeeee
+228:76 "   "  on #eeeeee
+229:3 "     "  on #ffffff
+229:8 "converted to strings, so numeric keys are sorted by value, not by their"  #000000 on #eeeeee
+230:3 "     "  on #ffffff
+230:8 "string representation."  #000000 on #eeeeee
+230:30 "                                                 "  on #eeeeee
+231:3 "                                                                            "  on #ffffff
+232:3 "       "  on #ffffff
+232:10 "Changed in version 3.2: "  #854826 on #ffffff
+232:34 "Allow strings for "  #000000 on #ffffff
+232:52 "indent"  #000000 on #ffffff italic
+232:58 " in addition to"  #000000 on #ffffff
+232:73 "      "  on #ffffff
+233:3 "       "  on #ffffff
+233:10 "integers."  #000000 on #ffffff
+233:19 "                                                            "  on #ffffff
+234:3 "                                                                            "  on #ffffff
+235:3 "       "  on #ffffff
+235:10 "Changed in version 3.4: "  #854826 on #ffffff
+235:34 "Use "  #000000 on #ffffff
+235:38 "(',', ': ')"  #000000 on #ecf0f3
+235:49 " as default if "  #000000 on #ffffff
+235:64 "indent"  #000000 on #ffffff italic
+235:70 " is not"  #000000 on #ffffff
+235:77 "  "  on #ffffff
+236:3 "       "  on #ffffff
+236:10 "None"  #000000 on #ecf0f3
+236:14 "."  #000000 on #ffffff
+236:15 "                                                                "  on #ffffff
+237:3 "                                                                            "  on #ffffff
+238:3 "       "  on #ffffff
+238:10 "Changed in version 3.6: "  #854826 on #ffffff
+238:34 "All optional parameters are now"  #000000 on #ffffff
+238:65 "              "  on #ffffff
+239:3 "       "  on #ffffff
+239:10 "[51]keyword-only"  #0072aa on #ffffff underline
+239:26 "."  #000000 on #ffffff
+239:27 "                                                    "  on #ffffff
+240:3 "                                                                            "  on #ffffff
+241:3 "json.dumps("  #000000 on #ffffff
+241:14 "obj"  #000000 on #ffffff italic
+241:17 ", "  #000000 on #ffffff
+241:19 "*"  #000000 on #ffffff italic
+241:20 ", "  #000000 on #ffffff
+241:22 "skipkeys=False"  #000000 on #ffffff italic
+241:36 ", "  #000000 on #ffffff
+241:38 "ensure_ascii=True"  #000000 on #ffffff italic
+241:55 ", "  #000000 on #ffffff
+241:57 "check_circular=True"  #000000 on #ffffff italic
+241:76 ","  #000000 on #ffffff
+241:77 "  "  on #ffffff
+242:3 "allow_nan=True"  #000000 on #ffffff italic
+242:17 ", "  #000000 on #ffffff
+242:19 "cls=None"  #000000 on #ffffff italic
+242:27 ", "  #000000 on #ffffff
+242:29 "indent=None"  #000000 on #ffffff italic
+242:40 ", "  #000000 on #ffffff
+242:42 "separators=None"  #000000 on #ffffff italic
+242:57 ", "  #000000 on #ffffff
+242:59 "default=None"  #000000 on #ffffff italic
+242:71 ","  #000000 on #ffffff
+242:72 "       "  on #ffffff
+243:3 "sort_keys=False"  #000000 on #ffffff italic
+243:18 ", "  #000000 on #ffffff
+243:20 "**kw"  #000000 on #ffffff italic
+243:24 ")"  #000000 on #ffffff
+243:25 "[52]¶"  #0072aa on #ffffff
+243:30 "                                                 "  on #ffffff
+244:3 "                                                                            "  on #ffffff
+245:3 "     "  on #ffffff
+245:8 "Serialize "  #000000 on #ffffff
+245:18 "obj"  #000000 on #ffffff italic
+245:21 " to a JSON formatted "  #000000 on #ffffff
+245:42 "[53]"  #0072aa on #ffffff underline
+245:46 "str"  #0072aa on #ecf0f3 underline
+245:49 " using this "  #000000 on #ffffff
+245:61 "[54]conversion"  #0072aa on #ffffff underline
+245:75 "    "  on #ffffff
+246:3 "     "  on #ffffff
+246:8 "table"  #0072aa on #ffffff underline
+246:13 ". The arguments have the same meaning as in "  #000000 on #ffffff
+246:57 "[55]"  #0072aa on #ffffff underline
+246:61 "dump()"  #0072aa on #ecf0f3 underline
+246:67 "."  #000000 on #ffffff
+246:68 "           "  on #ffffff
+247:3 "                                                                            "  on #ffffff
+248:3 "json.load("  #000000 on #ffffff
+248:13 "fp"  #000000 on #ffffff italic
+248:15 ", "  #000000 on #ffffff
+248:17 "*"  #000000 on #ffffff italic
+248:18 ", "  #000000 on #ffffff
+248:20 "cls=None"  #000000 on #ffffff italic
+248:28 ", "  #000000 on #ffffff
+248:30 "object_hook=None"  #000000 on #ffffff italic
+248:46 ", "  #000000 on #ffffff
+248:48 "parse_float=None"  #000000 on #ffffff italic
+248:64 ","  #000000 on #ffffff
+248:65 "              "  on #ffffff
+249:3 "parse_int=None"  #000000 on #ffffff italic
+249:17 ", "  #000000 on #ffffff
+249:19 "parse_constant=None"  #000000 on #ffffff italic
+249:38 ", "  #000000 on #ffffff
+249:40 "object_pairs_hook=None"  #000000 on #ffffff italic
+249:62 ","  #000000 on #ffffff
+249:63 "                "  on #ffffff
+250:3 "array_hook=None"  #000000 on #ffffff italic
+250:18 ", "  #000000 on #ffffff
+250:20 "**kw"  #000000 on #ffffff italic
+250:24 ")"  #000000 on #ffffff
+250:25 "[56]¶"  #0072aa on #ffffff
+250:30 "                                                 "  on #ffffff
+251:3 "                                                                            "  on #ffffff
+252:3 "     "  on #ffffff
+252:8 "Deserialize "  #000000 on #ffffff
+252:20 "fp"  #000000 on #ffffff italic
+252:22 " to a Python object using the "  #000000 on #ffffff
+252:52 "[57]JSON-to-Python"  #0072aa on #ffffff underline
+252:70 "         "  on #ffffff
+253:3 "     "  on #ffffff
+253:8 "conversion table"  #0072aa on #ffffff underline
+253:24 "."  #000000 on #ffffff
+253:25 "                                                      "  on #ffffff
+254:3 "     "  on #ffffff
+254:8 "                                                                       "  on #eeddee
+255:3 "     "  on #ffffff
+255:8 "Parameters:"  #000000 on #eeddee
+255:19 "                                                            "  on #eeddee
+256:3 "                                                                            "  on #ffffff
+257:3 "             "  on #ffffff
+257:16 "* "  #000000 on #ffffff
+257:18 "fp"  #000000 on #ffffff bold
+257:20 " ("  #000000 on #ffffff
+257:22 "[58]file-like object"  #0072aa on #ffffff underline
+257:42 ") – A "  #000000 on #ffffff
+257:48 ".read()"  #000000 on #ecf0f3
+257:55 "-supporting "  #000000 on #ffffff
+257:67 "[59]text"  #0072aa on #ffffff underline
+257:75 "    "  on #ffffff
+258:3 "               "  on #ffffff
+258:18 "file"  #0072aa on #ffffff underline
+258:22 " or "  #000000 on #ffffff
+258:26 "[60]binary file"  #0072aa on #ffffff underline
+258:41 " containing the JSON document to be"  #000000 on #ffffff
+258:76 "   "  on #ffffff
+259:3 "               "  on #ffffff
+259:18 "deserialized."  #000000 on #ffffff
+259:31 "                                                "  on #ffffff
+260:3 "                                                                            "  on #ffffff
+261:3 "             "  on #ffffff
+261:16 "* "  #000000 on #ffffff
+261:18 "cls"  #000000 on #ffffff bold
+261:21 " (a "  #000000 on #ffffff
+261:25 "[61]"  #0072aa on #ffffff underline
+261:29 "JSONDecoder"  #0072aa on #ecf0f3 underline
+261:40 " subclass) – If set, a custom JSON"  #000000 on #ffffff
+261:74 "     "  on #ffffff
+262:3 "               "  on #ffffff
+262:18 "decoder. Additional keyword arguments to "  #000000 on #ffffff
+262:59 "load()"  #000000 on #ecf0f3
+262:65 " will be"  #000000 on #ffffff
+262:73 "      "  on #ffffff
+263:3 "               "  on #ffffff
+263:18 "passed to the constructor of "  #000000 on #ffffff
+263:47 "cls"  #000000 on #ffffff italic
+263:50 ". If "  #000000 on #ffffff
+263:55 "None"  #000000 on #ecf0f3
+263:59 " (the default),"  #000000 on #ffffff
+263:74 "     "  on #ffffff
+264:3 "               "  on #ffffff
+264:18 "JSONDecoder"  #000000 on #ecf0f3
+264:29 " is used."  #000000 on #ffffff
+264:38 "                                         "  on #ffffff
+265:3 "                                                                            "  on #ffffff
+266:3 "             "  on #ffffff
+266:16 "* "  #000000 on #ffffff
+266:18 "object_hook"  #000000 on #ffffff bold
+266:29 " ("  #000000 on #ffffff
+266:31 "[62]callable"  #0072aa on #ffffff underline
+266:43 " | None) – If set, a function that"  #000000 on #ffffff
+266:77 "  "  on #ffffff
+267:3 "               "  on #ffffff
+267:18 "is called with the result of any JSON object literal decoded"  #000000 on #ffffff
+267:78 " "  on #ffffff
+268:3 "               "  on #ffffff
+268:18 "(a "  #000000 on #ffffff
+268:21 "[63]"  #0072aa on #ffffff underline
+268:25 "dict"  #0072aa on #ecf0f3 underline
+268:29 "). The return value of this function will be used"  #000000 on #ffffff
+268:78 " "  on #ffffff
+269:3 "               "  on #ffffff
+269:18 "instead of the "  #000000 on #ffffff
+269:33 "dict"  #000000 on #ecf0f3
+269:37 ". This feature can be used to implement"  #000000 on #ffffff
+269:76 "   "  on #ffffff
+270:3 "               "  on #ffffff
+270:18 "custom decoders, for example "  #000000 on #ffffff
+270:47 "[64]JSON-RPC"  #0072aa on #ffffff underline
+270:59 " class hinting."  #000000 on #ffffff
+270:74 "     "  on #ffffff
+271:3 "               "  on #ffffff
+271:18 "Default "  #000000 on #ffffff
+271:26 "None"  #000000 on #ecf0f3
+271:30 "."  #000000 on #ffffff
+271:31 "                                                "  on #ffffff
+272:3 "                                                                            "  on #ffffff
+273:3 "             "  on #ffffff
+273:16 "* "  #000000 on #ffffff
+273:18 "object_pairs_hook"  #000000 on #ffffff bold
+273:35 " ("  #000000 on #ffffff
+273:37 "[65]callable"  #0072aa on #ffffff underline
+273:49 " | None) – If set, a function"  #000000 on #ffffff
+273:78 " "  on #ffffff
+274:3 "               "  on #ffffff
+274:18 "that is called with the result of any JSON object literal"  #000000 on #ffffff
+274:75 "    "  on #ffffff
+275:3 "               "  on #ffffff
+275:18 "decoded with an ordered list of pairs. The return value of"  #000000 on #ffffff
+275:76 "   "  on #ffffff
+276:3 "               "  on #ffffff
+276:18 "this function will be used instead of the "  #000000 on #ffffff
+276:60 "[66]"  #0072aa on #ffffff underline
+276:64 "dict"  #0072aa on #ecf0f3 underline
+276:68 ". This"  #000000 on #ffffff
+276:74 "     "  on #ffffff
+277:3 "               "  on #ffffff
+277:18 "feature can be used to implement custom decoders. If"  #000000 on #ffffff
+277:70 "         "  on #ffffff
+278:3 "               "  on #ffffff
+278:18 "object_hook"  #000000 on #ffffff italic
+278:29 " is also set, "  #000000 on #ffffff
+278:43 "object_pairs_hook"  #000000 on #ffffff italic
+278:60 " takes priority."  #000000 on #ffffff
+278:76 "   "  on #ffffff
+279:3 "               "  on #ffffff
+279:18 "Default "  #000000 on #ffffff
+279:26 "None"  #000000 on #ecf0f3
+279:30 "."  #000000 on #ffffff
+279:31 "                                                "  on #ffffff
+280:3 "                                                                            "  on #ffffff
+281:3 "             "  on #ffffff
+281:16 "* "  #000000 on #ffffff
+281:18 "array_hook"  #000000 on #ffffff bold
+281:28 " ("  #000000 on #ffffff
+281:30 "[67]callable"  #0072aa on #ffffff underline
+281:42 " | None) – If set, a function that is"  #000000 on #ffffff
+282:3 "               "  on #ffffff
+282:18 "called with the result of any JSON array literal decoded as a"  #000000 on #ffffff
+283:3 "               "  on #ffffff
+283:18 "Python list. The return value of this function will be used"  #000000 on #ffffff
+283:77 "  "  on #ffffff
+284:3 "               "  on #ffffff
+284:18 "instead of the "  #000000 on #ffffff
+284:33 "[68]"  #0072aa on #ffffff underline
+284:37 "list"  #0072aa on #ecf0f3 underline
+284:41 ". This feature can be used to"  #000000 on #ffffff
+284:70 "         "  on #ffffff
+285:3 "               "  on #ffffff
+285:18 "implement custom decoders. Default "  #000000 on #ffffff
+285:53 "None"  #000000 on #ecf0f3
+285:57 "."  #000000 on #ffffff
+285:58 "                     "  on #ffffff
+286:3 "                                                                            "  on #ffffff
+287:3 "             "  on #ffffff
+287:16 "* "  #000000 on #ffffff
+287:18 "parse_float"  #000000 on #ffffff bold
+287:29 " ("  #000000 on #ffffff
+287:31 "[69]callable"  #0072aa on #ffffff underline
+287:43 " | None) – If set, a function that"  #000000 on #ffffff
+287:77 "  "  on #ffffff
+288:3 "               "  on #ffffff
+288:18 "is called with the string of every JSON float to be decoded."  #000000 on #ffffff
+288:78 " "  on #ffffff
+289:3 "               "  on #ffffff
+289:18 "If "  #000000 on #ffffff
+289:21 "None"  #000000 on #ecf0f3
+289:25 " (the default), it is equivalent to "  #000000 on #ffffff
+289:61 "float(num_str)"  #000000 on #ecf0f3
+289:75 "."  #000000 on #ffffff
+289:76 "   "  on #ffffff
+290:3 "               "  on #ffffff
+290:18 "This can be used to parse JSON floats into custom datatypes,"  #000000 on #ffffff
+290:78 " "  on #ffffff
+291:3 "               "  on #ffffff
+291:18 "for example "  #000000 on #ffffff
+291:30 "[70]"  #0072aa on #ffffff underline
+291:34 "decimal.Decimal"  #0072aa on #ecf0f3 underline
+291:49 "."  #000000 on #ffffff
+291:50 "                             "  on #ffffff
+292:3 "                                                                            "  on #ffffff
+293:3 "             "  on #ffffff
+293:16 "* "  #000000 on #ffffff
+293:18 "parse_int"  #000000 on #ffffff bold
+293:27 " ("  #000000 on #ffffff
+293:29 "[71]callable"  #0072aa on #ffffff underline
+293:41 " | None) – If set, a function that is"  #000000 on #ffffff
+293:78 " "  on #ffffff
+294:3 "               "  on #ffffff
+294:18 "called with the string of every JSON int to be decoded. If"  #000000 on #ffffff
+294:76 "   "  on #ffffff
+295:3 "               "  on #ffffff
+295:18 "None"  #000000 on #ecf0f3
+295:22 " (the default), it is equivalent to "  #000000 on #ffffff
+295:58 "int(num_str)"  #000000 on #ecf0f3
+295:70 ". This"  #000000 on #ffffff
+295:76 "   "  on #ffffff
+296:3 "               "  on #ffffff
+296:18 "can be used to parse JSON integers into custom datatypes, for"  #000000 on #ffffff
+297:3 "               "  on #ffffff
+297:18 "example "  #000000 on #ffffff
+297:26 "[72]"  #0072aa on #ffffff underline
+297:30 "float"  #0072aa on #ecf0f3 underline
+297:35 "."  #000000 on #ffffff
+297:36 "                                           "  on #ffffff
+298:3 "                                                                            "  on #ffffff
+299:3 "             "  on #ffffff
+299:16 "* "  #000000 on #ffffff
+299:18 "parse_constant"  #000000 on #ffffff bold
+299:32 " ("  #000000 on #ffffff
+299:34 "[73]callable"  #0072aa on #ffffff underline
+299:46 " | None) – If set, a function"  #000000 on #ffffff
+299:75 "    "  on #ffffff
+300:3 "               "  on #ffffff
+300:18 "that is called with one of the following strings:"  #000000 on #ffffff
+300:67 "            "  on #ffffff
+301:3 "               "  on #ffffff
+301:18 "'-Infinity'"  #000000 on #ecf0f3
+301:29 ", "  #000000 on #ffffff
+301:31 "'Infinity'"  #000000 on #ecf0f3
+301:41 ", or "  #000000 on #ffffff
+301:46 "'NaN'"  #000000 on #ecf0f3
+301:51 ". This can be used to raise"  #000000 on #ffffff
+301:78 " "  on #ffffff
+302:3 "               "  on #ffffff
+302:18 "an exception if invalid JSON numbers are encountered. Default"  #000000 on #ffffff
+303:3 "               "  on #ffffff
+303:18 "None"  #000000 on #ecf0f3
+303:22 "."  #000000 on #ffffff
+303:23 "                                                        "  on #ffffff
+304:3 "     "  on #ffffff
+304:8 "                                                                       "  on #eeddee
+305:3 "     "  on #ffffff
+305:8 "Raises:"  #000000 on #eeddee
+305:15 "                                                                "  on #eeddee
+306:3 "                                                                            "  on #ffffff
+307:3 "             "  on #ffffff
+307:16 "* "  #000000 on #ffffff
+307:18 "[74]"  #0072aa on #ffffff underline
+307:22 "JSONDecodeError"  #0072aa on #ffffff bold underline
+307:37 " – When the data being deserialized is not"  #000000 on #ffffff
+308:3 "               "  on #ffffff
+308:18 "a valid JSON document."  #000000 on #ffffff
+308:40 "                                       "  on #ffffff
+309:3 "                                                                            "  on #ffffff
+310:3 "             "  on #ffffff
+310:16 "* "  #000000 on #ffffff
+310:18 "[75]"  #0072aa on #ffffff underline
+310:22 "UnicodeDecodeError"  #0072aa on #ffffff bold underline
+310:40 " – When the data being deserialized"  #000000 on #ffffff
+310:75 "    "  on #ffffff
+311:3 "               "  on #ffffff
+311:18 "does not contain UTF-8, UTF-16 or UTF-32 encoded data."  #000000 on #ffffff
+311:72 "       "  on #ffffff
+312:3 "                                                                            "  on #ffffff
+313:3 "       "  on #ffffff
+313:10 "Changed in version 3.1:"  #854826 on #ffffff
+313:33 "                                              "  on #ffffff
+314:3 "                                                                            "  on #ffffff
+315:3 "          "  on #ffffff
+315:13 "* Added the optional "  #000000 on #ffffff
+315:34 "object_pairs_hook"  #000000 on #ffffff italic
+315:51 " parameter."  #000000 on #ffffff
+315:62 "                 "  on #ffffff
+316:3 "                                                                            "  on #ffffff
+317:3 "          "  on #ffffff
+317:13 "* "  #000000 on #ffffff
+317:15 "parse_constant"  #000000 on #ffffff italic
+317:29 " doesn’t get called on ‘null’, ‘true’, ‘false’"  #000000 on #ffffff
+317:75 "    "  on #ffffff
+318:3 "            "  on #ffffff
+318:15 "anymore."  #000000 on #ffffff
+318:23 "                                                        "  on #ffffff
+319:3 "                                                                            "  on #ffffff
+320:3 "       "  on #ffffff
+320:10 "Changed in version 3.6:"  #854826 on #ffffff
+320:33 "                                              "  on #ffffff
+321:3 "                                                                            "  on #ffffff
+322:3 "          "  on #ffffff
+322:13 "* All optional parameters are now "  #000000 on #ffffff
+322:47 "[76]keyword-only"  #0072aa on #ffffff underline
+322:63 "."  #000000 on #ffffff
+322:64 "               "  on #ffffff
+323:3 "                                                                            "  on #ffffff
+324:3 "          "  on #ffffff
+324:13 "* "  #000000 on #ffffff
+324:15 "fp"  #000000 on #ffffff italic
+324:17 " can now be a "  #000000 on #ffffff
+324:31 "[77]binary file"  #0072aa on #ffffff underline
+324:46 ". The input encoding should be"  #000000 on #ffffff
+324:76 "   "  on #ffffff
+325:3 "            "  on #ffffff
+325:15 "UTF-8, UTF-16 or UTF-32."  #000000 on #ffffff
+325:39 "                                        "  on #ffffff
+326:3 "                                                                            "  on #ffffff
+327:3 "       "  on #ffffff
+327:10 "Changed in version 3.11: "  #854826 on #ffffff
+327:35 "The default "  #000000 on #ffffff
+327:47 "parse_int"  #000000 on #ffffff italic
+327:56 " of "  #000000 on #ffffff
+327:60 "[78]"  #0072aa on #ffffff underline
+327:64 "int()"  #0072aa on #ecf0f3 underline
+327:69 " now"  #000000 on #ffffff
+327:73 "      "  on #ffffff
+328:3 "       "  on #ffffff
+328:10 "limits the maximum length of the integer string via the"  #000000 on #ffffff
+328:65 "              "  on #ffffff
+329:3 "       "  on #ffffff
+329:10 "interpreter’s "  #000000 on #ffffff
+329:24 "[79]integer string conversion length limitation"  #0072aa on #ffffff underline
+329:71 " to"  #000000 on #ffffff
+329:74 "     "  on #ffffff
+330:3 "       "  on #ffffff
+330:10 "help avoid denial of service attacks."  #000000 on #ffffff
+330:47 "                                "  on #ffffff
+331:3 "                                                                            "  on #ffffff
+332:3 "       "  on #ffffff
+332:10 "Changed in version 3.15: "  #854826 on #ffffff
+332:35 "Added the optional "  #000000 on #ffffff
+332:54 "array_hook"  #000000 on #ffffff italic
+332:64 " parameter."  #000000 on #ffffff
+332:75 "    "  on #ffffff
+333:3 "                                                                            "  on #ffffff
+334:3 "json.loads("  #000000 on #ffffff
+334:14 "s"  #000000 on #ffffff italic
+334:15 ", "  #000000 on #ffffff
+334:17 "*"  #000000 on #ffffff italic
+334:18 ", "  #000000 on #ffffff
+334:20 "cls=None"  #000000 on #ffffff italic
+334:28 ", "  #000000 on #ffffff
+334:30 "object_hook=None"  #000000 on #ffffff italic
+334:46 ", "  #000000 on #ffffff
+334:48 "parse_float=None"  #000000 on #ffffff italic
+334:64 ","  #000000 on #ffffff
+334:65 "              "  on #ffffff
+335:3 "parse_int=None"  #000000 on #ffffff italic
+335:17 ", "  #000000 on #ffffff
+335:19 "parse_constant=None"  #000000 on #ffffff italic
+335:38 ", "  #000000 on #ffffff
+335:40 "object_pairs_hook=None"  #000000 on #ffffff italic
+335:62 ","  #000000 on #ffffff
+335:63 "                "  on #ffffff
+336:3 "array_hook=None"  #000000 on #ffffff italic
+336:18 ", "  #000000 on #ffffff
+336:20 "**kw"  #000000 on #ffffff italic
+336:24 ")"  #000000 on #ffffff
+336:25 "[80]¶"  #0072aa on #ffffff
+336:30 "                                                 "  on #ffffff
+337:3 "                                                                            "  on #ffffff
+338:3 "     "  on #ffffff
+338:8 "Identical to "  #000000 on #ffffff
+338:21 "[81]"  #0072aa on #ffffff underline
+338:25 "load()"  #0072aa on #ecf0f3 underline
+338:31 ", but instead of a file-like object, deserialize"  #000000 on #ffffff
+339:3 "     "  on #ffffff
+339:8 "s"  #000000 on #ffffff italic
+339:9 " (a "  #000000 on #ffffff
+339:13 "[82]"  #0072aa on #ffffff underline
+339:17 "str"  #0072aa on #ecf0f3 underline
+339:20 ", "  #000000 on #ffffff
+339:22 "[83]"  #0072aa on #ffffff underline
+339:26 "bytes"  #0072aa on #ecf0f3 underline
+339:31 " or "  #000000 on #ffffff
+339:35 "[84]"  #0072aa on #ffffff underline
+339:39 "bytearray"  #0072aa on #ecf0f3 underline
+339:48 " instance containing a JSON"  #000000 on #ffffff
+339:75 "    "  on #ffffff
+340:3 "     "  on #ffffff
+340:8 "document) to a Python object using this "  #000000 on #ffffff
+340:48 "[85]conversion table"  #0072aa on #ffffff underline
+340:68 "."  #000000 on #ffffff
+340:69 "          "  on #ffffff
+341:3 "                                                                            "  on #ffffff
+342:3 "       "  on #ffffff
+342:10 "Changed in version 3.6: "  #854826 on #ffffff
+342:34 "s"  #000000 on #ffffff italic
+342:35 " can now be of type "  #000000 on #ffffff
+342:55 "[86]"  #0072aa on #ffffff underline
+342:59 "bytes"  #0072aa on #ecf0f3 underline
+342:64 " or"  #000000 on #ffffff
+342:67 "            "  on #ffffff
+343:3 "       "  on #ffffff
+343:10 "[87]"  #0072aa on #ffffff underline
+343:14 "bytearray"  #0072aa on #ecf0f3 underline
+343:23 ". The input encoding should be UTF-8, UTF-16 or"  #000000 on #ffffff
+343:70 "         "  on #ffffff
+344:3 "       "  on #ffffff
+344:10 "UTF-32."  #000000 on #ffffff
+344:17 "                                                              "  on #ffffff
+345:3 "                                                                            "  on #ffffff
+346:3 "       "  on #ffffff
+346:10 "Changed in version 3.9: "  #854826 on #ffffff
+346:34 "The keyword argument "  #000000 on #ffffff
+346:55 "encoding"  #000000 on #ffffff italic
+346:63 " has been"  #000000 on #ffffff
+346:72 "       "  on #ffffff
+347:3 "       "  on #ffffff
+347:10 "removed."  #000000 on #ffffff
+347:18 "                                                             "  on #ffffff
+348:3 "                                                                            "  on #ffffff
+349:3 "Encoders and Decoders"  #000000 on #ffffff underline
+349:24 "[88]¶"  #0072aa on #ffffff underline
+349:29 "                                                  "  on #ffffff
+350:3 "                                                                            "  on #ffffff
+351:3 "                                                                            "  on #ffffff
+352:3 "class json.JSONDecoder("  #000000 on #ffffff
+352:26 "*"  #000000 on #ffffff italic
+352:27 ", "  #000000 on #ffffff
+352:29 "object_hook=None"  #000000 on #ffffff italic
+352:45 ", "  #000000 on #ffffff
+352:47 "parse_float=None"  #000000 on #ffffff italic
+352:63 ","  #000000 on #ffffff
+352:64 "               "  on #ffffff
+353:3 "parse_int=None"  #000000 on #ffffff italic
+353:17 ", "  #000000 on #ffffff
+353:19 "parse_constant=None"  #000000 on #ffffff italic
+353:38 ", "  #000000 on #ffffff
+353:40 "strict=True"  #000000 on #ffffff italic
+353:51 ", "  #000000 on #ffffff
+353:53 "object_pairs_hook=None"  #000000 on #ffffff italic
+353:75 ","  #000000 on #ffffff
+353:76 "   "  on #ffffff
+354:3 "array_hook=None"  #000000 on #ffffff italic
+354:18 ")"  #000000 on #ffffff
+354:19 "[89]¶"  #0072aa on #ffffff
+354:24 "                                                       "  on #ffffff
+355:3 "                                                                            "  on #ffffff
+356:3 "     "  on #ffffff
+356:8 "Simple JSON decoder."  #000000 on #ffffff
+356:28 "                                                   "  on #ffffff
+357:3 "                                                                            "  on #ffffff
+358:3 "     "  on #ffffff
+358:8 "Performs the following translations in decoding by default:"  #000000 on #ffffff
+358:67 "            "  on #ffffff
+359:3 "                                                                            "  on #ffffff
+360:3 "     "  on #ffffff
+360:8 "┌───────────────┬────────┐"  #dddddd on #ffffff
+360:34 "                                             "  on #ffffff
+361:3 "     "  on #ffffff
+361:8 "│"  #dddddd on #ffffff
+361:9 "               "  on #eeeeee
+361:24 "│"  #dddddd on #ffffff
+361:25 "        "  on #eeeeee
+361:33 "│"  #dddddd on #ffffff
+361:34 "                                             "  on #ffffff
+362:3 "     "  on #ffffff
+362:8 "│"  #dddddd on #ffffff
+362:9 " "  on #eeeeee
+362:10 "JSON"  #000000 on #eeeeee bold
+362:14 "          "  on #eeeeee
+362:24 "│"  #dddddd on #ffffff
+362:25 " "  on #eeeeee
+362:26 "Python"  #000000 on #eeeeee bold
+362:32 " "  on #eeeeee
+362:33 "│"  #dddddd on #ffffff
+362:34 "                                             "  on #ffffff
+363:3 "     "  on #ffffff
+363:8 "│"  #dddddd on #ffffff
+363:9 "               "  on #eeeeee
+363:24 "│"  #dddddd on #ffffff
+363:25 "        "  on #eeeeee
+363:33 "│"  #dddddd on #ffffff
+363:34 "                                             "  on #ffffff
+364:3 "     "  on #ffffff
+364:8 "├───────────────┼────────┤"  #dddddd on #ffffff
+364:34 "                                             "  on #ffffff
+365:3 "     "  on #ffffff
+365:8 "│"  #dddddd on #ffffff
+365:9 "               "  on #ffffff
+365:24 "│"  #dddddd on #ffffff
+365:25 "        "  on #ffffff
+365:33 "│"  #dddddd on #ffffff
+365:34 "                                             "  on #ffffff
+366:3 "     "  on #ffffff
+366:8 "│"  #dddddd on #ffffff
+366:9 " "  on #ffffff
+366:10 "object"  #000000 on #ffffff
+366:16 "        "  on #ffffff
+366:24 "│"  #dddddd on #ffffff
+366:25 " "  on #ffffff
+366:26 "dict"  #000000 on #ffffff
+366:30 "   "  on #ffffff
+366:33 "│"  #dddddd on #ffffff
+366:34 "                                             "  on #ffffff
+367:3 "     "  on #ffffff
+367:8 "│"  #dddddd on #ffffff
+367:9 "               "  on #ffffff
+367:24 "│"  #dddddd on #ffffff
+367:25 "        "  on #ffffff
+367:33 "│"  #dddddd on #ffffff
+367:34 "                                             "  on #ffffff
+368:3 "     "  on #ffffff
+368:8 "├───────────────┼────────┤"  #dddddd on #ffffff
+368:34 "                                             "  on #ffffff
+369:3 "     "  on #ffffff
+369:8 "│"  #dddddd on #ffffff
+369:9 "               "  on #ffffff
+369:24 "│"  #dddddd on #ffffff
+369:25 "        "  on #ffffff
+369:33 "│"  #dddddd on #ffffff
+369:34 "                                             "  on #ffffff
+370:3 "     "  on #ffffff
+370:8 "│"  #dddddd on #ffffff
+370:9 " "  on #ffffff
+370:10 "array"  #000000 on #ffffff
+370:15 "         "  on #ffffff
+370:24 "│"  #dddddd on #ffffff
+370:25 " "  on #ffffff
+370:26 "list"  #000000 on #ffffff
+370:30 "   "  on #ffffff
+370:33 "│"  #dddddd on #ffffff
+370:34 "                                             "  on #ffffff
+371:3 "     "  on #ffffff
+371:8 "│"  #dddddd on #ffffff
+371:9 "               "  on #ffffff
+371:24 "│"  #dddddd on #ffffff
+371:25 "        "  on #ffffff
+371:33 "│"  #dddddd on #ffffff
+371:34 "                                             "  on #ffffff
+372:3 "     "  on #ffffff
+372:8 "├───────────────┼────────┤"  #dddddd on #ffffff
+372:34 "                                             "  on #ffffff
+373:3 "     "  on #ffffff
+373:8 "│"  #dddddd on #ffffff
+373:9 "               "  on #ffffff
+373:24 "│"  #dddddd on #ffffff
+373:25 "        "  on #ffffff
+373:33 "│"  #dddddd on #ffffff
+373:34 "                                             "  on #ffffff
+374:3 "     "  on #ffffff
+374:8 "│"  #dddddd on #ffffff
+374:9 " "  on #ffffff
+374:10 "string"  #000000 on #ffffff
+374:16 "        "  on #ffffff
+374:24 "│"  #dddddd on #ffffff
+374:25 " "  on #ffffff
+374:26 "str"  #000000 on #ffffff
+374:29 "    "  on #ffffff
+374:33 "│"  #dddddd on #ffffff
+374:34 "                                             "  on #ffffff
+375:3 "     "  on #ffffff
+375:8 "│"  #dddddd on #ffffff
+375:9 "               "  on #ffffff
+375:24 "│"  #dddddd on #ffffff
+375:25 "        "  on #ffffff
+375:33 "│"  #dddddd on #ffffff
+375:34 "                                             "  on #ffffff
+376:3 "     "  on #ffffff
+376:8 "├───────────────┼────────┤"  #dddddd on #ffffff
+376:34 "                                             "  on #ffffff
+377:3 "     "  on #ffffff
+377:8 "│"  #dddddd on #ffffff
+377:9 "               "  on #ffffff
+377:24 "│"  #dddddd on #ffffff
+377:25 "        "  on #ffffff
+377:33 "│"  #dddddd on #ffffff
+377:34 "                                             "  on #ffffff
+378:3 "     "  on #ffffff
+378:8 "│"  #dddddd on #ffffff
+378:9 " "  on #ffffff
+378:10 "number (int)"  #000000 on #ffffff
+378:22 "  "  on #ffffff
+378:24 "│"  #dddddd on #ffffff
+378:25 " "  on #ffffff
+378:26 "int"  #000000 on #ffffff
+378:29 "    "  on #ffffff
+378:33 "│"  #dddddd on #ffffff
+378:34 "                                             "  on #ffffff
+379:3 "     "  on #ffffff
+379:8 "│"  #dddddd on #ffffff
+379:9 "               "  on #ffffff
+379:24 "│"  #dddddd on #ffffff
+379:25 "        "  on #ffffff
+379:33 "│"  #dddddd on #ffffff
+379:34 "                                             "  on #ffffff
+380:3 "     "  on #ffffff
+380:8 "├───────────────┼────────┤"  #dddddd on #ffffff
+380:34 "                                             "  on #ffffff
+381:3 "     "  on #ffffff
+381:8 "│"  #dddddd on #ffffff
+381:9 "               "  on #ffffff
+381:24 "│"  #dddddd on #ffffff
+381:25 "        "  on #ffffff
+381:33 "│"  #dddddd on #ffffff
+381:34 "                                             "  on #ffffff
+382:3 "     "  on #ffffff
+382:8 "│"  #dddddd on #ffffff
+382:9 " "  on #ffffff
+382:10 "number (real)"  #000000 on #ffffff
+382:23 " "  on #ffffff
+382:24 "│"  #dddddd on #ffffff
+382:25 " "  on #ffffff
+382:26 "float"  #000000 on #ffffff
+382:31 "  "  on #ffffff
+382:33 "│"  #dddddd on #ffffff
+382:34 "                                             "  on #ffffff
+383:3 "     "  on #ffffff
+383:8 "│"  #dddddd on #ffffff
+383:9 "               "  on #ffffff
+383:24 "│"  #dddddd on #ffffff
+383:25 "        "  on #ffffff
+383:33 "│"  #dddddd on #ffffff
+383:34 "                                             "  on #ffffff
+384:3 "     "  on #ffffff
+384:8 "├───────────────┼────────┤"  #dddddd on #ffffff
+384:34 "                                             "  on #ffffff
+385:3 "     "  on #ffffff
+385:8 "│"  #dddddd on #ffffff
+385:9 "               "  on #ffffff
+385:24 "│"  #dddddd on #ffffff
+385:25 "        "  on #ffffff
+385:33 "│"  #dddddd on #ffffff
+385:34 "                                             "  on #ffffff
+386:3 "     "  on #ffffff
+386:8 "│"  #dddddd on #ffffff
+386:9 " "  on #ffffff
+386:10 "true"  #000000 on #ffffff
+386:14 "          "  on #ffffff
+386:24 "│"  #dddddd on #ffffff
+386:25 " "  on #ffffff
+386:26 "True"  #000000 on #ffffff
+386:30 "   "  on #ffffff
+386:33 "│"  #dddddd on #ffffff
+386:34 "                                             "  on #ffffff
+387:3 "     "  on #ffffff
+387:8 "│"  #dddddd on #ffffff
+387:9 "               "  on #ffffff
+387:24 "│"  #dddddd on #ffffff
+387:25 "        "  on #ffffff
+387:33 "│"  #dddddd on #ffffff
+387:34 "                                             "  on #ffffff
+388:3 "     "  on #ffffff
+388:8 "├───────────────┼────────┤"  #dddddd on #ffffff
+388:34 "                                             "  on #ffffff
+389:3 "     "  on #ffffff
+389:8 "│"  #dddddd on #ffffff
+389:9 "               "  on #ffffff
+389:24 "│"  #dddddd on #ffffff
+389:25 "        "  on #ffffff
+389:33 "│"  #dddddd on #ffffff
+389:34 "                                             "  on #ffffff
+390:3 "     "  on #ffffff
+390:8 "│"  #dddddd on #ffffff
+390:9 " "  on #ffffff
+390:10 "false"  #000000 on #ffffff
+390:15 "         "  on #ffffff
+390:24 "│"  #dddddd on #ffffff
+390:25 " "  on #ffffff
+390:26 "False"  #000000 on #ffffff
+390:31 "  "  on #ffffff
+390:33 "│"  #dddddd on #ffffff
+390:34 "                                             "  on #ffffff
+391:3 "     "  on #ffffff
+391:8 "│"  #dddddd on #ffffff
+391:9 "               "  on #ffffff
+391:24 "│"  #dddddd on #ffffff
+391:25 "        "  on #ffffff
+391:33 "│"  #dddddd on #ffffff
+391:34 "                                             "  on #ffffff
+392:3 "     "  on #ffffff
+392:8 "├───────────────┼────────┤"  #dddddd on #ffffff
+392:34 "                                             "  on #ffffff
+393:3 "     "  on #ffffff
+393:8 "│"  #dddddd on #ffffff
+393:9 "               "  on #ffffff
+393:24 "│"  #dddddd on #ffffff
+393:25 "        "  on #ffffff
+393:33 "│"  #dddddd on #ffffff
+393:34 "                                             "  on #ffffff
+394:3 "     "  on #ffffff
+394:8 "│"  #dddddd on #ffffff
+394:9 " "  on #ffffff
+394:10 "null"  #000000 on #ffffff
+394:14 "          "  on #ffffff
+394:24 "│"  #dddddd on #ffffff
+394:25 " "  on #ffffff
+394:26 "None"  #000000 on #ffffff
+394:30 "   "  on #ffffff
+394:33 "│"  #dddddd on #ffffff
+394:34 "                                             "  on #ffffff
+395:3 "     "  on #ffffff
+395:8 "│"  #dddddd on #ffffff
+395:9 "               "  on #ffffff
+395:24 "│"  #dddddd on #ffffff
+395:25 "        "  on #ffffff
+395:33 "│"  #dddddd on #ffffff
+395:34 "                                             "  on #ffffff
+396:3 "     "  on #ffffff
+396:8 "└───────────────┴────────┘"  #dddddd on #ffffff
+396:34 "                                             "  on #ffffff
+397:3 "                                                                            "  on #ffffff
+398:3 "     "  on #ffffff
+398:8 "It also understands "  #000000 on #ffffff
+398:28 "NaN"  #000000 on #ecf0f3
+398:31 ", "  #000000 on #ffffff
+398:33 "Infinity"  #000000 on #ecf0f3
+398:41 ", and "  #000000 on #ffffff
+398:47 "-Infinity"  #000000 on #ecf0f3
+398:56 " as their corresponding"  #000000 on #ffffff
+399:3 "     "  on #ffffff
+399:8 "float"  #000000 on #ecf0f3
+399:13 " values, which is outside the JSON spec."  #000000 on #ffffff
+399:53 "                          "  on #ffffff
+400:3 "                                                                            "  on #ffffff
+401:3 "     "  on #ffffff
+401:8 "object_hook"  #000000 on #ffffff italic
+401:19 " is an optional function that will be called with the result"  #000000 on #ffffff
+402:3 "     "  on #ffffff
+402:8 "of every JSON object decoded and its return value will be used in place"  #000000 on #ffffff
+403:3 "     "  on #ffffff
+403:8 "of the given "  #000000 on #ffffff
+403:21 "[90]"  #0072aa on #ffffff underline
+403:25 "dict"  #0072aa on #ecf0f3 underline
+403:29 ". This can be used to provide custom"  #000000 on #ffffff
+403:65 "              "  on #ffffff
+404:3 "     "  on #ffffff
+404:8 "deserializations (e.g. to support "  #000000 on #ffffff
+404:42 "[91]JSON-RPC"  #0072aa on #ffffff underline
+404:54 " class hinting)."  #000000 on #ffffff
+404:70 "         "  on #ffffff
+405:3 "                                                                            "  on #ffffff
+406:3 "     "  on #ffffff
+406:8 "object_pairs_hook"  #000000 on #ffffff italic
+406:25 " is an optional function that will be called with the"  #000000 on #ffffff
+406:78 " "  on #ffffff
+407:3 "     "  on #ffffff
+407:8 "result of every JSON object decoded with an ordered list of pairs. The"  #000000 on #ffffff
+407:78 " "  on #ffffff
+408:3 "     "  on #ffffff
+408:8 "return value of "  #000000 on #ffffff
+408:24 "object_pairs_hook"  #000000 on #ffffff italic
+408:41 " will be used instead of the "  #000000 on #ffffff
+408:70 "[92]"  #0072aa on #ffffff underline
+408:74 "dict"  #0072aa on #ecf0f3 underline
+408:78 "."  #000000 on #ffffff
+409:3 "     "  on #ffffff
+409:8 "This feature can be used to implement custom decoders. If "  #000000 on #ffffff
+409:66 "object_hook"  #000000 on #ffffff italic
+409:77 "  "  on #ffffff
+410:3 "     "  on #ffffff
+410:8 "is also defined, the "  #000000 on #ffffff
+410:29 "object_pairs_hook"  #000000 on #ffffff italic
+410:46 " takes priority."  #000000 on #ffffff
+410:62 "                 "  on #ffffff
+411:3 "                                                                            "  on #ffffff
+412:3 "       "  on #ffffff
+412:10 "Changed in version 3.1: "  #854826 on #ffffff
+412:34 "Added support for "  #000000 on #ffffff
+412:52 "object_pairs_hook"  #000000 on #ffffff italic
+412:69 "."  #000000 on #ffffff
+412:70 "         "  on #ffffff
+413:3 "                                                                            "  on #ffffff
+414:3 "     "  on #ffffff
+414:8 "array_hook"  #000000 on #ffffff italic
+414:18 " is an optional function that will be called with the result"  #000000 on #ffffff
+414:78 " "  on #ffffff
+415:3 "     "  on #ffffff
+415:8 "of every JSON array decoded as a list. The return value of "  #000000 on #ffffff
+415:67 "array_hook"  #000000 on #ffffff italic
+415:77 "  "  on #ffffff
+416:3 "     "  on #ffffff
+416:8 "will be used instead of the "  #000000 on #ffffff
+416:36 "[93]"  #0072aa on #ffffff underline
+416:40 "list"  #0072aa on #ecf0f3 underline
+416:44 ". This feature can be used to"  #000000 on #ffffff
+416:73 "      "  on #ffffff
+417:3 "     "  on #ffffff
+417:8 "implement custom decoders."  #000000 on #ffffff
+417:34 "                                             "  on #ffffff
+418:3 "                                                                            "  on #ffffff
+419:3 "       "  on #ffffff
+419:10 "Changed in version 3.15: "  #854826 on #ffffff
+419:35 "Added support for "  #000000 on #ffffff
+419:53 "array_hook"  #000000 on #ffffff italic
+419:63 "."  #000000 on #ffffff
+419:64 "               "  on #ffffff
+420:3 "                                                                            "  on #ffffff
+421:3 "     "  on #ffffff
+421:8 "parse_float"  #000000 on #ffffff italic
+421:19 " is an optional function that will be called with the string"  #000000 on #ffffff
+422:3 "     "  on #ffffff
+422:8 "of every JSON float to be decoded. By default, this is equivalent to"  #000000 on #ffffff
+422:76 "   "  on #ffffff
+423:3 "     "  on #ffffff
+423:8 "float(num_str)"  #000000 on #ecf0f3
+423:22 ". This can be used to use another datatype or parser for"  #000000 on #ffffff
+423:78 " "  on #ffffff
+424:3 "     "  on #ffffff
+424:8 "JSON floats (e.g. "  #000000 on #ffffff
+424:26 "[94]"  #0072aa on #ffffff underline
+424:30 "decimal.Decimal"  #0072aa on #ecf0f3 underline
+424:45 ")."  #000000 on #ffffff
+424:47 "                                "  on #ffffff
+425:3 "                                                                            "  on #ffffff
+426:3 "     "  on #ffffff
+426:8 "parse_int"  #000000 on #ffffff italic
+426:17 " is an optional function that will be called with the string"  #000000 on #ffffff
+426:77 "  "  on #ffffff
+427:3 "     "  on #ffffff
+427:8 "of every JSON int to be decoded. By default, this is equivalent to"  #000000 on #ffffff
+427:74 "     "  on #ffffff
+428:3 "     "  on #ffffff
+428:8 "int(num_str)"  #000000 on #ecf0f3
+428:20 ". This can be used to use another datatype or parser for"  #000000 on #ffffff
+428:76 "   "  on #ffffff
+429:3 "     "  on #ffffff
+429:8 "JSON integers (e.g. "  #000000 on #ffffff
+429:28 "[95]"  #0072aa on #ffffff underline
+429:32 "float"  #0072aa on #ecf0f3 underline
+429:37 ")."  #000000 on #ffffff
+429:39 "                                        "  on #ffffff
+430:3 "                                                                            "  on #ffffff
+431:3 "     "  on #ffffff
+431:8 "parse_constant"  #000000 on #ffffff italic
+431:22 " is an optional function that will be called with one of"  #000000 on #ffffff
+431:78 " "  on #ffffff
+432:3 "     "  on #ffffff
+432:8 "the following strings: "  #000000 on #ffffff
+432:31 "'-Infinity'"  #000000 on #ecf0f3
+432:42 ", "  #000000 on #ffffff
+432:44 "'Infinity'"  #000000 on #ecf0f3
+432:54 ", "  #000000 on #ffffff
+432:56 "'NaN'"  #000000 on #ecf0f3
+432:61 ". This can be used"  #000000 on #ffffff
+433:3 "     "  on #ffffff
+433:8 "to raise an exception if invalid JSON numbers are encountered."  #000000 on #ffffff
+433:70 "         "  on #ffffff
+434:3 "                                                                            "  on #ffffff
+435:3 "     "  on #ffffff
+435:8 "If "  #000000 on #ffffff
+435:11 "strict"  #000000 on #ffffff italic
+435:17 " is false ("  #000000 on #ffffff
+435:28 "True"  #000000 on #ecf0f3
+435:32 " is the default), then control characters will"  #000000 on #ffffff
+435:78 " "  on #ffffff
+436:3 "     "  on #ffffff
+436:8 "be allowed inside strings. Control characters in this context are those"  #000000 on #ffffff
+437:3 "     "  on #ffffff
+437:8 "with character codes in the 0–31 range, including "  #000000 on #ffffff
+437:58 "'\\t'"  #000000 on #ecf0f3
+437:62 " (tab), "  #000000 on #ffffff
+437:70 "'\\n'"  #000000 on #ecf0f3
+437:74 ","  #000000 on #ffffff
+437:75 "    "  on #ffffff
+438:3 "     "  on #ffffff
+438:8 "'\\r'"  #000000 on #ecf0f3
+438:12 " and "  #000000 on #ffffff
+438:17 "'\\0'"  #000000 on #ecf0f3
+438:21 "."  #000000 on #ffffff
+438:22 "                                                         "  on #ffffff
+439:3 "                                                                            "  on #ffffff
+440:3 "     "  on #ffffff
+440:8 "If the data being deserialized is not a valid JSON document, a"  #000000 on #ffffff
+440:70 "         "  on #ffffff
+441:3 "     "  on #ffffff
+441:8 "[96]"  #0072aa on #ffffff underline
+441:12 "JSONDecodeError"  #0072aa on #ecf0f3 underline
+441:27 " will be raised."  #000000 on #ffffff
+441:43 "                                    "  on #ffffff
+442:3 "                                                                            "  on #ffffff
+443:3 "       "  on #ffffff
+443:10 "Changed in version 3.6: "  #854826 on #ffffff
+443:34 "All parameters are now "  #000000 on #ffffff
+443:57 "[97]keyword-only"  #0072aa on #ffffff underline
+443:73 "."  #000000 on #ffffff
+443:74 "     "  on #ffffff
+444:3 "                                                                            "  on #ffffff
+445:3 "     "  on #ffffff
+445:8 "decode("  #000000 on #ffffff
+445:15 "s"  #000000 on #ffffff italic
+445:16 ")"  #000000 on #ffffff
+445:17 "[98]¶"  #0072aa on #ffffff
+445:22 "                                                         "  on #ffffff
+446:3 "                                                                            "  on #ffffff
+447:3 "          "  on #ffffff
+447:13 "Return the Python representation of "  #000000 on #ffffff
+447:49 "s"  #000000 on #ffffff italic
+447:50 " (a "  #000000 on #ffffff
+447:54 "[99]"  #0072aa on #ffffff underline
+447:58 "str"  #0072aa on #ecf0f3 underline
+447:61 " instance"  #000000 on #ffffff
+447:70 "         "  on #ffffff
+448:3 "          "  on #ffffff
+448:13 "containing a JSON document)."  #000000 on #ffffff
+448:41 "                                      "  on #ffffff
+449:3 "                                                                            "  on #ffffff
+450:3 "          "  on #ffffff
+450:13 "[100]"  #0072aa on #ffffff underline
+450:18 "JSONDecodeError"  #0072aa on #ecf0f3 underline
+450:33 " will be raised if the given JSON document is"  #000000 on #ffffff
+450:78 " "  on #ffffff
+451:3 "          "  on #ffffff
+451:13 "not valid."  #000000 on #ffffff
+451:23 "                                                        "  on #ffffff
+452:3 "                                                                            "  on #ffffff
+453:3 "     "  on #ffffff
+453:8 "raw_decode("  #000000 on #ffffff
+453:19 "s"  #000000 on #ffffff italic
+453:20 ")"  #000000 on #ffffff
+453:21 "[101]¶"  #0072aa on #ffffff
+453:27 "                                                    "  on #ffffff
+454:3 "                                                                            "  on #ffffff
+455:3 "          "  on #ffffff
+455:13 "Decode a JSON document from "  #000000 on #ffffff
+455:41 "s"  #000000 on #ffffff italic
+455:42 " (a "  #000000 on #ffffff
+455:46 "[102]"  #0072aa on #ffffff underline
+455:51 "str"  #0072aa on #ecf0f3 underline
+455:54 " beginning with a JSON"  #000000 on #ffffff
+455:76 "   "  on #ffffff
+456:3 "          "  on #ffffff
+456:13 "document) and return a 2-tuple of the Python representation and"  #000000 on #ffffff
+456:76 "   "  on #ffffff
+457:3 "          "  on #ffffff
+457:13 "the index in "  #000000 on #ffffff
+457:26 "s"  #000000 on #ffffff italic
+457:27 " where the document ended."  #000000 on #ffffff
+457:53 "                          "  on #ffffff
+458:3 "                                                                            "  on #ffffff
+459:3 "          "  on #ffffff
+459:13 "This can be used to decode a JSON document from a string that may"  #000000 on #ffffff
+459:78 " "  on #ffffff
+460:3 "          "  on #ffffff
+460:13 "have extraneous data at the end."  #000000 on #ffffff
+460:45 "                                  "  on #ffffff
+461:3 "                                                                            "  on #ffffff
+462:3 "class json.JSONEncoder("  #000000 on #ffffff
+462:26 "*"  #000000 on #ffffff italic
+462:27 ", "  #000000 on #ffffff
+462:29 "skipkeys=False"  #000000 on #ffffff italic
+462:43 ", "  #000000 on #ffffff
+462:45 "ensure_ascii=True"  #000000 on #ffffff italic
+462:62 ","  #000000 on #ffffff
+462:63 "                "  on #ffffff
+463:3 "check_circular=True"  #000000 on #ffffff italic
+463:22 ", "  #000000 on #ffffff
+463:24 "allow_nan=True"  #000000 on #ffffff italic
+463:38 ", "  #000000 on #ffffff
+463:40 "sort_keys=False"  #000000 on #ffffff italic
+463:55 ", "  #000000 on #ffffff
+463:57 "indent=None"  #000000 on #ffffff italic
+463:68 ","  #000000 on #ffffff
+463:69 "          "  on #ffffff
+464:3 "separators=None"  #000000 on #ffffff italic
+464:18 ", "  #000000 on #ffffff
+464:20 "default=None"  #000000 on #ffffff italic
+464:32 ")"  #000000 on #ffffff
+464:33 "[103]¶"  #0072aa on #ffffff
+464:39 "                                        "  on #ffffff
+465:3 "                                                                            "  on #ffffff
+466:3 "     "  on #ffffff
+466:8 "Extensible JSON encoder for Python data structures."  #000000 on #ffffff
+466:59 "                    "  on #ffffff
+467:3 "                                                                            "  on #ffffff
+468:3 "     "  on #ffffff
+468:8 "Supports the following objects and types by default:"  #000000 on #ffffff
+468:60 "                   "  on #ffffff
+469:3 "                                                                            "  on #ffffff
+470:3 "     "  on #ffffff
+470:8 "┌────────────────────────────────────────┬────────┐"  #dddddd on #ffffff
+470:59 "                    "  on #ffffff
+471:3 "     "  on #ffffff
+471:8 "│"  #dddddd on #ffffff
+471:9 "                                        "  on #eeeeee
+471:49 "│"  #dddddd on #ffffff
+471:50 "        "  on #eeeeee
+471:58 "│"  #dddddd on #ffffff
+471:59 "                    "  on #ffffff
+472:3 "     "  on #ffffff
+472:8 "│"  #dddddd on #ffffff
+472:9 " "  on #eeeeee
+472:10 "Python"  #000000 on #eeeeee bold
+472:16 "                                 "  on #eeeeee
+472:49 "│"  #dddddd on #ffffff
+472:50 " "  on #eeeeee
+472:51 "JSON"  #000000 on #eeeeee bold
+472:55 "   "  on #eeeeee
+472:58 "│"  #dddddd on #ffffff
+472:59 "                    "  on #ffffff
+473:3 "     "  on #ffffff
+473:8 "│"  #dddddd on #ffffff
+473:9 "                                        "  on #eeeeee
+473:49 "│"  #dddddd on #ffffff
+473:50 "        "  on #eeeeee
+473:58 "│"  #dddddd on #ffffff
+473:59 "                    "  on #ffffff
+474:3 "     "  on #ffffff
+474:8 "├────────────────────────────────────────┼────────┤"  #dddddd on #ffffff
+474:59 "                    "  on #ffffff
+475:3 "     "  on #ffffff
+475:8 "│"  #dddddd on #ffffff
+475:9 "                                        "  on #ffffff
+475:49 "│"  #dddddd on #ffffff
+475:50 "        "  on #ffffff
+475:58 "│"  #dddddd on #ffffff
+475:59 "                    "  on #ffffff
+476:3 "     "  on #ffffff
+476:8 "│"  #dddddd on #ffffff
+476:9 " "  on #ffffff
+476:10 "dict, frozendict"  #000000 on #ffffff
+476:26 "                       "  on #ffffff
+476:49 "│"  #dddddd on #ffffff
+476:50 " "  on #ffffff
+476:51 "object"  #000000 on #ffffff
+476:57 " "  on #ffffff
+476:58 "│"  #dddddd on #ffffff
+476:59 "                    "  on #ffffff
+477:3 "     "  on #ffffff
+477:8 "│"  #dddddd on #ffffff
+477:9 "                                        "  on #ffffff
+477:49 "│"  #dddddd on #ffffff
+477:50 "        "  on #ffffff
+477:58 "│"  #dddddd on #ffffff
+477:59 "                    "  on #ffffff
+478:3 "     "  on #ffffff
+478:8 "├────────────────────────────────────────┼────────┤"  #dddddd on #ffffff
+478:59 "                    "  on #ffffff
+479:3 "     "  on #ffffff
+479:8 "│"  #dddddd on #ffffff
+479:9 "                                        "  on #ffffff
+479:49 "│"  #dddddd on #ffffff
+479:50 "        "  on #ffffff
+479:58 "│"  #dddddd on #ffffff
+479:59 "                    "  on #ffffff
+480:3 "     "  on #ffffff
+480:8 "│"  #dddddd on #ffffff
+480:9 " "  on #ffffff
+480:10 "list, tuple"  #000000 on #ffffff
+480:21 "                            "  on #ffffff
+480:49 "│"  #dddddd on #ffffff
+480:50 " "  on #ffffff
+480:51 "array"  #000000 on #ffffff
+480:56 "  "  on #ffffff
+480:58 "│"  #dddddd on #ffffff
+480:59 "                    "  on #ffffff
+481:3 "     "  on #ffffff
+481:8 "│"  #dddddd on #ffffff
+481:9 "                                        "  on #ffffff
+481:49 "│"  #dddddd on #ffffff
+481:50 "        "  on #ffffff
+481:58 "│"  #dddddd on #ffffff
+481:59 "                    "  on #ffffff
+482:3 "     "  on #ffffff
+482:8 "├────────────────────────────────────────┼────────┤"  #dddddd on #ffffff
+482:59 "                    "  on #ffffff
+483:3 "     "  on #ffffff
+483:8 "│"  #dddddd on #ffffff
+483:9 "                                        "  on #ffffff
+483:49 "│"  #dddddd on #ffffff
+483:50 "        "  on #ffffff
+483:58 "│"  #dddddd on #ffffff
+483:59 "                    "  on #ffffff
+484:3 "     "  on #ffffff
+484:8 "│"  #dddddd on #ffffff
+484:9 " "  on #ffffff
+484:10 "str"  #000000 on #ffffff
+484:13 "                                    "  on #ffffff
+484:49 "│"  #dddddd on #ffffff
+484:50 " "  on #ffffff
+484:51 "string"  #000000 on #ffffff
+484:57 " "  on #ffffff
+484:58 "│"  #dddddd on #ffffff
+484:59 "                    "  on #ffffff
+485:3 "     "  on #ffffff
+485:8 "│"  #dddddd on #ffffff
+485:9 "                                        "  on #ffffff
+485:49 "│"  #dddddd on #ffffff
+485:50 "        "  on #ffffff
+485:58 "│"  #dddddd on #ffffff
+485:59 "                    "  on #ffffff
+486:3 "     "  on #ffffff
+486:8 "├────────────────────────────────────────┼────────┤"  #dddddd on #ffffff
+486:59 "                    "  on #ffffff
+487:3 "     "  on #ffffff
+487:8 "│"  #dddddd on #ffffff
+487:9 "                                        "  on #ffffff
+487:49 "│"  #dddddd on #ffffff
+487:50 "        "  on #ffffff
+487:58 "│"  #dddddd on #ffffff
+487:59 "                    "  on #ffffff
+488:3 "     "  on #ffffff
+488:8 "│"  #dddddd on #ffffff
+488:9 " "  on #ffffff
+488:10 "int, float, int- & float-derived Enums"  #000000 on #ffffff
+488:48 " "  on #ffffff
+488:49 "│"  #dddddd on #ffffff
+488:50 " "  on #ffffff
+488:51 "number"  #000000 on #ffffff
+488:57 " "  on #ffffff
+488:58 "│"  #dddddd on #ffffff
+488:59 "                    "  on #ffffff
+489:3 "     "  on #ffffff
+489:8 "│"  #dddddd on #ffffff
+489:9 "                                        "  on #ffffff
+489:49 "│"  #dddddd on #ffffff
+489:50 "        "  on #ffffff
+489:58 "│"  #dddddd on #ffffff
+489:59 "                    "  on #ffffff
+490:3 "     "  on #ffffff
+490:8 "├────────────────────────────────────────┼────────┤"  #dddddd on #ffffff
+490:59 "                    "  on #ffffff
+491:3 "     "  on #ffffff
+491:8 "│"  #dddddd on #ffffff
+491:9 "                                        "  on #ffffff
+491:49 "│"  #dddddd on #ffffff
+491:50 "        "  on #ffffff
+491:58 "│"  #dddddd on #ffffff
+491:59 "                    "  on #ffffff
+492:3 "     "  on #ffffff
+492:8 "│"  #dddddd on #ffffff
+492:9 " "  on #ffffff
+492:10 "True"  #000000 on #ffffff
+492:14 "                                   "  on #ffffff
+492:49 "│"  #dddddd on #ffffff
+492:50 " "  on #ffffff
+492:51 "true"  #000000 on #ffffff
+492:55 "   "  on #ffffff
+492:58 "│"  #dddddd on #ffffff
+492:59 "                    "  on #ffffff
+493:3 "     "  on #ffffff
+493:8 "│"  #dddddd on #ffffff
+493:9 "                                        "  on #ffffff
+493:49 "│"  #dddddd on #ffffff
+493:50 "        "  on #ffffff
+493:58 "│"  #dddddd on #ffffff
+493:59 "                    "  on #ffffff
+494:3 "     "  on #ffffff
+494:8 "├────────────────────────────────────────┼────────┤"  #dddddd on #ffffff
+494:59 "                    "  on #ffffff
+495:3 "     "  on #ffffff
+495:8 "│"  #dddddd on #ffffff
+495:9 "                                        "  on #ffffff
+495:49 "│"  #dddddd on #ffffff
+495:50 "        "  on #ffffff
+495:58 "│"  #dddddd on #ffffff
+495:59 "                    "  on #ffffff
+496:3 "     "  on #ffffff
+496:8 "│"  #dddddd on #ffffff
+496:9 " "  on #ffffff
+496:10 "False"  #000000 on #ffffff
+496:15 "                                  "  on #ffffff
+496:49 "│"  #dddddd on #ffffff
+496:50 " "  on #ffffff
+496:51 "false"  #000000 on #ffffff
+496:56 "  "  on #ffffff
+496:58 "│"  #dddddd on #ffffff
+496:59 "                    "  on #ffffff
+497:3 "     "  on #ffffff
+497:8 "│"  #dddddd on #ffffff
+497:9 "                                        "  on #ffffff
+497:49 "│"  #dddddd on #ffffff
+497:50 "        "  on #ffffff
+497:58 "│"  #dddddd on #ffffff
+497:59 "                    "  on #ffffff
+498:3 "     "  on #ffffff
+498:8 "├────────────────────────────────────────┼────────┤"  #dddddd on #ffffff
+498:59 "                    "  on #ffffff
+499:3 "     "  on #ffffff
+499:8 "│"  #dddddd on #ffffff
+499:9 "                                        "  on #ffffff
+499:49 "│"  #dddddd on #ffffff
+499:50 "        "  on #ffffff
+499:58 "│"  #dddddd on #ffffff
+499:59 "                    "  on #ffffff
+500:3 "     "  on #ffffff
+500:8 "│"  #dddddd on #ffffff
+500:9 " "  on #ffffff
+500:10 "None"  #000000 on #ffffff
+500:14 "                                   "  on #ffffff
+500:49 "│"  #dddddd on #ffffff
+500:50 " "  on #ffffff
+500:51 "null"  #000000 on #ffffff
+500:55 "   "  on #ffffff
+500:58 "│"  #dddddd on #ffffff
+500:59 "                    "  on #ffffff
+501:3 "     "  on #ffffff
+501:8 "│"  #dddddd on #ffffff
+501:9 "                                        "  on #ffffff
+501:49 "│"  #dddddd on #ffffff
+501:50 "        "  on #ffffff
+501:58 "│"  #dddddd on #ffffff
+501:59 "                    "  on #ffffff
+502:3 "     "  on #ffffff
+502:8 "└────────────────────────────────────────┴────────┘"  #dddddd on #ffffff
+502:59 "                    "  on #ffffff
+503:3 "                                                                            "  on #ffffff
+504:3 "       "  on #ffffff
+504:10 "Changed in version 3.4: "  #854826 on #ffffff
+504:34 "Added support for int- and float-derived"  #000000 on #ffffff
+504:74 "     "  on #ffffff
+505:3 "       "  on #ffffff
+505:10 "Enum classes."  #000000 on #ffffff
+505:23 "                                                        "  on #ffffff
+506:3 "                                                                            "  on #ffffff
+507:3 "       "  on #ffffff
+507:10 "Changed in version 3.15: "  #854826 on #ffffff
+507:35 "Added support for "  #000000 on #ffffff
+507:53 "[104]"  #0072aa on #ffffff underline
+507:58 "frozendict"  #0072aa on #ecf0f3 underline
+507:68 "."  #000000 on #ffffff
+507:69 "          "  on #ffffff
+508:3 "                                                                            "  on #ffffff
+509:3 "     "  on #ffffff
+509:8 "To extend this to recognize other objects, subclass and implement a"  #000000 on #ffffff
+509:75 "    "  on #ffffff
+510:3 "     "  on #ffffff
+510:8 "[105]"  #0072aa on #ffffff underline
+510:13 "default()"  #0072aa on #ecf0f3 underline
+510:22 " method with another method that returns a serializable"  #000000 on #ffffff
+510:77 "  "  on #ffffff
+511:3 "     "  on #ffffff
+511:8 "object for "  #000000 on #ffffff
+511:19 "o"  #000000 on #ecf0f3
+511:20 " if possible, otherwise it should call the superclass"  #000000 on #ffffff
+511:73 "      "  on #ffffff
+512:3 "     "  on #ffffff
+512:8 "implementation (to raise "  #000000 on #ffffff
+512:33 "[106]"  #0072aa on #ffffff underline
+512:38 "TypeError"  #0072aa on #ecf0f3 underline
+512:47 ")."  #000000 on #ffffff
+512:49 "                              "  on #ffffff
+513:3 "                                                                            "  on #ffffff
+514:3 "     "  on #ffffff
+514:8 "If "  #000000 on #ffffff
+514:11 "skipkeys"  #000000 on #ffffff italic
+514:19 " is false (the default), a "  #000000 on #ffffff
+514:46 "[107]"  #0072aa on #ffffff underline
+514:51 "TypeError"  #0072aa on #ecf0f3 underline
+514:60 " will be raised"  #000000 on #ffffff
+514:75 "    "  on #ffffff
+515:3 "     "  on #ffffff
+515:8 "when trying to encode keys that are not "  #000000 on #ffffff
+515:48 "[108]"  #0072aa on #ffffff underline
+515:53 "str"  #0072aa on #ecf0f3 underline
+515:56 ", "  #000000 on #ffffff
+515:58 "[109]"  #0072aa on #ffffff underline
+515:63 "int"  #0072aa on #ecf0f3 underline
+515:66 ", "  #000000 on #ffffff
+515:68 "[110]"  #0072aa on #ffffff underline
+515:73 "float"  #0072aa on #ecf0f3 underline
+515:78 ","  #000000 on #ffffff
+516:3 "     "  on #ffffff
+516:8 "[111]"  #0072aa on #ffffff underline
+516:13 "bool"  #0072aa on #ecf0f3 underline
+516:17 " or "  #000000 on #ffffff
+516:21 "None"  #000000 on #ecf0f3
+516:25 ". If "  #000000 on #ffffff
+516:30 "skipkeys"  #000000 on #ffffff italic
+516:38 " is true, such items are simply skipped."  #000000 on #ffffff
+516:78 " "  on #ffffff
+517:3 "                                                                            "  on #ffffff
+518:3 "     "  on #ffffff
+518:8 "If "  #000000 on #ffffff
+518:11 "ensure_ascii"  #000000 on #ffffff italic
+518:23 " is true (the default), the output is guaranteed to have"  #000000 on #ffffff
+519:3 "     "  on #ffffff
+519:8 "all incoming non-ASCII and non-printable characters escaped. If"  #000000 on #ffffff
+519:71 "        "  on #ffffff
+520:3 "     "  on #ffffff
+520:8 "ensure_ascii"  #000000 on #ffffff italic
+520:20 " is false, all characters will be output as-is, except for"  #000000 on #ffffff
+520:78 " "  on #ffffff
+521:3 "     "  on #ffffff
+521:8 "the characters that must be escaped: quotation mark, reverse solidus,"  #000000 on #ffffff
+521:77 "  "  on #ffffff
+522:3 "     "  on #ffffff
+522:8 "and the control characters U+0000 through U+001F."  #000000 on #ffffff
+522:57 "                      "  on #ffffff
+523:3 "                                                                            "  on #ffffff
+524:3 "     "  on #ffffff
+524:8 "If "  #000000 on #ffffff
+524:11 "check_circular"  #000000 on #ffffff italic
+524:25 " is true (the default), then lists, dicts, and custom"  #000000 on #ffffff
+524:78 " "  on #ffffff
+525:3 "     "  on #ffffff
+525:8 "encoded objects will be checked for circular references during encoding"  #000000 on #ffffff
+526:3 "     "  on #ffffff
+526:8 "to prevent an infinite recursion (which would cause a"  #000000 on #ffffff
+526:61 "                  "  on #ffffff
+527:3 "     "  on #ffffff
+527:8 "[112]"  #0072aa on #ffffff underline
+527:13 "RecursionError"  #0072aa on #ecf0f3 underline
+527:27 "). Otherwise, no such check takes place."  #000000 on #ffffff
+527:67 "            "  on #ffffff
+528:3 "                                                                            "  on #ffffff
+529:3 "     "  on #ffffff
+529:8 "If "  #000000 on #ffffff
+529:11 "allow_nan"  #000000 on #ffffff italic
+529:20 " is true (the default), then "  #000000 on #ffffff
+529:49 "NaN"  #000000 on #ecf0f3
+529:52 ", "  #000000 on #ffffff
+529:54 "Infinity"  #000000 on #ecf0f3
+529:62 ", and "  #000000 on #ffffff
+529:68 "-Infinity"  #000000 on #ecf0f3
+529:77 "  "  on #ffffff
+530:3 "     "  on #ffffff
+530:8 "will be encoded as such. This behavior is not JSON specification"  #000000 on #ffffff
+530:72 "       "  on #ffffff
+531:3 "     "  on #ffffff
+531:8 "compliant, but is consistent with most JavaScript based encoders and"  #000000 on #ffffff
+531:76 "   "  on #ffffff
+532:3 "     "  on #ffffff
+532:8 "decoders. Otherwise, it will be a "  #000000 on #ffffff
+532:42 "[113]"  #0072aa on #ffffff underline
+532:47 "ValueError"  #0072aa on #ecf0f3 underline
+532:57 " to encode such"  #000000 on #ffffff
+532:72 "       "  on #ffffff
+533:3 "     "  on #ffffff
+533:8 "floats."  #000000 on #ffffff
+533:15 "                                                                "  on #ffffff
+534:3 "                                                                            "  on #ffffff
+535:3 "     "  on #ffffff
+535:8 "If "  #000000 on #ffffff
+535:11 "sort_keys"  #000000 on #ffffff italic
+535:20 " is true (default: "  #000000 on #ffffff
+535:39 "False"  #000000 on #ecf0f3
+535:44 "), then the output of dictionaries"  #000000 on #ffffff
+535:78 " "  on #ffffff
+536:3 "     "  on #ffffff
+536:8 "will be sorted by key; this is useful for regression tests to ensure"  #000000 on #ffffff
+536:76 "   "  on #ffffff
+537:3 "     "  on #ffffff
+537:8 "that JSON serializations can be compared on a day-to-day basis."  #000000 on #ffffff
+537:71 "        "  on #ffffff
+538:3 "                                                                            "  on #ffffff
+539:3 "     "  on #ffffff
+539:8 "If "  #000000 on #ffffff
+539:11 "indent"  #000000 on #ffffff italic
+539:17 " is a non-negative integer or string, then JSON array elements"  #000000 on #ffffff
+540:3 "     "  on #ffffff
+540:8 "and object members will be pretty-printed with that indent level. An"  #000000 on #ffffff
+540:76 "   "  on #ffffff
+541:3 "     "  on #ffffff
+541:8 "indent level of 0, negative, or "  #000000 on #ffffff
+541:40 "\"\""  #000000 on #ecf0f3
+541:42 " will only insert newlines. "  #000000 on #ffffff
+541:70 "None"  #000000 on #ecf0f3
+541:74 " (the"  #000000 on #ffffff
+542:3 "     "  on #ffffff
+542:8 "default) selects the most compact representation. Using a positive"  #000000 on #ffffff
+542:74 "     "  on #ffffff
+543:3 "     "  on #ffffff
+543:8 "integer indent indents that many spaces per level. If "  #000000 on #ffffff
+543:62 "indent"  #000000 on #ffffff italic
+543:68 " is a"  #000000 on #ffffff
+543:73 "      "  on #ffffff
+544:3 "     "  on #ffffff
+544:8 "string (such as "  #000000 on #ffffff
+544:24 "\"\\t\""  #000000 on #ecf0f3
+544:28 "), that string is used to indent each level."  #000000 on #ffffff
+544:72 "       "  on #ffffff
+545:3 "                                                                            "  on #ffffff
+546:3 "       "  on #ffffff
+546:10 "Changed in version 3.2: "  #854826 on #ffffff
+546:34 "Allow strings for "  #000000 on #ffffff
+546:52 "indent"  #000000 on #ffffff italic
+546:58 " in addition to"  #000000 on #ffffff
+546:73 "      "  on #ffffff
+547:3 "       "  on #ffffff
+547:10 "integers."  #000000 on #ffffff
+547:19 "                                                            "  on #ffffff
+548:3 "                                                                            "  on #ffffff
+549:3 "     "  on #ffffff
+549:8 "If specified, "  #000000 on #ffffff
+549:22 "separators"  #000000 on #ffffff italic
+549:32 " should be an "  #000000 on #ffffff
+549:46 "(item_separator, key_separator)"  #000000 on #ecf0f3
+549:77 "  "  on #ffffff
+550:3 "     "  on #ffffff
+550:8 "tuple. The default is "  #000000 on #ffffff
+550:30 "(', ', ': ')"  #000000 on #ecf0f3
+550:42 " if "  #000000 on #ffffff
+550:46 "indent"  #000000 on #ffffff italic
+550:52 " is "  #000000 on #ffffff
+550:56 "None"  #000000 on #ecf0f3
+550:60 " and "  #000000 on #ffffff
+550:65 "(',', ': ')"  #000000 on #ecf0f3
+550:76 "   "  on #ffffff
+551:3 "     "  on #ffffff
+551:8 "otherwise. To get the most compact JSON representation, you should"  #000000 on #ffffff
+551:74 "     "  on #ffffff
+552:3 "     "  on #ffffff
+552:8 "specify "  #000000 on #ffffff
+552:16 "(',', ':')"  #000000 on #ecf0f3
+552:26 " to eliminate whitespace."  #000000 on #ffffff
+552:51 "                            "  on #ffffff
+553:3 "                                                                            "  on #ffffff
+554:3 "       "  on #ffffff
+554:10 "Changed in version 3.4: "  #854826 on #ffffff
+554:34 "Use "  #000000 on #ffffff
+554:38 "(',', ': ')"  #000000 on #ecf0f3
+554:49 " as default if "  #000000 on #ffffff
+554:64 "indent"  #000000 on #ffffff italic
+554:70 " is not"  #000000 on #ffffff
+554:77 "  "  on #ffffff
+555:3 "       "  on #ffffff
+555:10 "None"  #000000 on #ecf0f3
+555:14 "."  #000000 on #ffffff
+555:15 "                                                                "  on #ffffff
+556:3 "                                                                            "  on #ffffff
+557:3 "     "  on #ffffff
+557:8 "If specified, "  #000000 on #ffffff
+557:22 "default"  #000000 on #ffffff italic
+557:29 " should be a function that gets called for objects"  #000000 on #ffffff
+558:3 "     "  on #ffffff
+558:8 "that can’t otherwise be serialized. It should return a JSON encodable"  #000000 on #ffffff
+558:77 "  "  on #ffffff
+559:3 "     "  on #ffffff
+559:8 "version of the object or raise a "  #000000 on #ffffff
+559:41 "[114]"  #0072aa on #ffffff underline
+559:46 "TypeError"  #0072aa on #ecf0f3 underline
+559:55 ". If not specified,"  #000000 on #ffffff
+559:74 "     "  on #ffffff
+560:3 "     "  on #ffffff
+560:8 "TypeError"  #000000 on #ecf0f3
+560:17 " is raised."  #000000 on #ffffff
+560:28 "                                                   "  on #ffffff
+561:3 "                                                                            "  on #ffffff
+562:3 "       "  on #ffffff
+562:10 "Changed in version 3.6: "  #854826 on #ffffff
+562:34 "All parameters are now "  #000000 on #ffffff
+562:57 "[115]keyword-only"  #0072aa on #ffffff underline
+562:74 "."  #000000 on #ffffff
+562:75 "    "  on #ffffff
+563:3 "                                                                            "  on #ffffff
+564:3 "     "  on #ffffff
+564:8 "default("  #000000 on #ffffff
+564:16 "o"  #000000 on #ffffff italic
+564:17 ")"  #000000 on #ffffff
+564:18 "[116]¶"  #0072aa on #ffffff
+564:24 "                                                       "  on #ffffff
+565:3 "                                                                            "  on #ffffff
+566:3 "          "  on #ffffff
+566:13 "Implement this method in a subclass such that it returns a"  #000000 on #ffffff
+566:71 "        "  on #ffffff
+567:3 "          "  on #ffffff
+567:13 "serializable object for "  #000000 on #ffffff
+567:37 "o"  #000000 on #ffffff italic
+567:38 ", or calls the base implementation (to"  #000000 on #ffffff
+567:76 "   "  on #ffffff
+568:3 "          "  on #ffffff
+568:13 "raise a "  #000000 on #ffffff
+568:21 "[117]"  #0072aa on #ffffff underline
+568:26 "TypeError"  #0072aa on #ecf0f3 underline
+568:35 ")."  #000000 on #ffffff
+568:37 "                                          "  on #ffffff
+569:3 "                                                                            "  on #ffffff
+570:3 "          "  on #ffffff
+570:13 "For example, to support arbitrary iterators, you could implement"  #000000 on #ffffff
+570:77 "  "  on #ffffff
+571:3 "          "  on #ffffff
+571:13 "default()"  #000000 on #ecf0f3
+571:22 " like this:"  #000000 on #ffffff
+571:33 "                                              "  on #ffffff
+572:3 "                                                                            "  on #ffffff
+573:3 "          "  on #ffffff
+573:13 " "  on #f8f8f8
+573:14 "def"  #008000 on #f8f8f8 bold
+573:17 " "  #bbbbbb on #f8f8f8
+573:18 "default"  #0000ff on #f8f8f8
+573:25 "("  #000000 on #f8f8f8
+573:26 "self"  #008000 on #f8f8f8
+573:30 ", o):"  #000000 on #f8f8f8
+573:35 "                                            "  on #f8f8f8
+574:3 "          "  on #ffffff
+574:13 " "  on #f8f8f8
+574:14 "   "  #000000 on #f8f8f8
+574:17 "try"  #008000 on #f8f8f8 bold
+574:20 ":"  #000000 on #f8f8f8
+574:21 "                                                          "  on #f8f8f8
+575:3 "          "  on #ffffff
+575:13 " "  on #f8f8f8
+575:14 "       iterable "  #000000 on #f8f8f8
+575:30 "="  #666666 on #f8f8f8
+575:31 " "  #000000 on #f8f8f8
+575:32 "iter"  #008000 on #f8f8f8
+575:36 "(o)"  #000000 on #f8f8f8
+575:39 "                                        "  on #f8f8f8
+576:3 "          "  on #ffffff
+576:13 " "  on #f8f8f8
+576:14 "   "  #000000 on #f8f8f8
+576:17 "except"  #008000 on #f8f8f8 bold
+576:23 " "  #000000 on #f8f8f8
+576:24 "TypeError"  #cb3f38 on #f8f8f8 bold
+576:33 ":"  #000000 on #f8f8f8
+576:34 "                                             "  on #f8f8f8
+577:3 "          "  on #ffffff
+577:13 " "  on #f8f8f8
+577:14 "       "  #000000 on #f8f8f8
+577:21 "pass"  #008000 on #f8f8f8 bold
+577:25 "                                                      "  on #f8f8f8
+578:3 "          "  on #ffffff
+578:13 " "  on #f8f8f8
+578:14 "   "  #000000 on #f8f8f8
+578:17 "else"  #008000 on #f8f8f8 bold
+578:21 ":"  #000000 on #f8f8f8
+578:22 "                                                         "  on #f8f8f8
+579:3 "          "  on #ffffff
+579:13 " "  on #f8f8f8
+579:14 "       "  #000000 on #f8f8f8
+579:21 "return"  #008000 on #f8f8f8 bold
+579:27 " "  #000000 on #f8f8f8
+579:28 "list"  #008000 on #f8f8f8
+579:32 "(iterable)"  #000000 on #f8f8f8
+579:42 "                                     "  on #f8f8f8
+580:3 "          "  on #ffffff
+580:13 " "  on #f8f8f8
+580:14 "   "  #000000 on #f8f8f8
+580:17 "# Let the base class default method raise the TypeError"  #3d7b7b on #f8f8f8 italic
+580:72 "       "  on #f8f8f8
+581:3 "          "  on #ffffff
+581:13 " "  on #f8f8f8
+581:14 "   "  #000000 on #f8f8f8
+581:17 "return"  #008000 on #f8f8f8 bold
+581:23 " "  #000000 on #f8f8f8
+581:24 "super"  #008000 on #f8f8f8
+581:29 "()"  #000000 on #f8f8f8
+581:31 "."  #666666 on #f8f8f8
+581:32 "default(o)"  #000000 on #f8f8f8
+581:42 "                                     "  on #f8f8f8
+582:3 "          "  on #ffffff
+582:13 "                                                                  "  on #f8f8f8
+583:3 "                                                                            "  on #ffffff
+584:3 "     "  on #ffffff
+584:8 "encode("  #000000 on #ffffff
+584:15 "o"  #000000 on #ffffff italic
+584:16 ")"  #000000 on #ffffff
+584:17 "[118]¶"  #0072aa on #ffffff
+584:23 "                                                        "  on #ffffff
+585:3 "                                                                            "  on #ffffff
+586:3 "          "  on #ffffff
+586:13 "Return a JSON string representation of a Python data structure, "  #000000 on #ffffff
+586:77 "o"  #000000 on #ffffff italic
+586:78 "."  #000000 on #ffffff
+587:3 "          "  on #ffffff
+587:13 "For example:"  #000000 on #ffffff
+587:25 "                                                      "  on #ffffff
+588:3 "          "  on #ffffff
+588:13 "                                                                  "  on #f8f8f8
+589:3 "          "  on #ffffff
+589:13 " "  on #f8f8f8
+589:14 ">>> "  #000080 on #f8f8f8 bold
+589:18 "json"  #000000 on #f8f8f8
+589:22 "."  #666666 on #f8f8f8
+589:23 "JSONEncoder()"  #000000 on #f8f8f8
+589:36 "."  #666666 on #f8f8f8
+589:37 "encode({"  #000000 on #f8f8f8
+589:45 "\"foo\""  #ba2121 on #f8f8f8
+589:50 ": ["  #000000 on #f8f8f8
+589:53 "\"bar\""  #ba2121 on #f8f8f8
+589:58 ", "  #000000 on #f8f8f8
+589:60 "\"baz\""  #ba2121 on #f8f8f8
+589:65 "]})"  #000000 on #f8f8f8
+589:68 "           "  on #f8f8f8
+590:3 "          "  on #ffffff
+590:13 " "  on #f8f8f8
+590:14 "'{\"foo\": [\"bar\", \"baz\"]}'"  #717171 on #f8f8f8
+590:39 "                                        "  on #f8f8f8
+591:3 "          "  on #ffffff
+591:13 "                                                                  "  on #f8f8f8
+592:3 "     "  on #ffffff
+592:8 "iterencode("  #000000 on #ffffff
+592:19 "o"  #000000 on #ffffff italic
+592:20 ")"  #000000 on #ffffff
+592:21 "[119]¶"  #0072aa on #ffffff
+592:27 "                                                    "  on #ffffff
+593:3 "                                                                            "  on #ffffff
+594:3 "          "  on #ffffff
+594:13 "Encode the given object, "  #000000 on #ffffff
+594:38 "o"  #000000 on #ffffff italic
+594:39 ", and yield each string representation"  #000000 on #ffffff
+594:77 "  "  on #ffffff
+595:3 "          "  on #ffffff
+595:13 "as available. For example:"  #000000 on #ffffff
+595:39 "                                        "  on #ffffff
+596:3 "                                                                            "  on #ffffff
+597:3 "          "  on #ffffff
+597:13 "                                                                  "  on #f8f8f8
+598:3 "          "  on #ffffff
+598:13 " "  on #f8f8f8
+598:14 "for"  #008000 on #f8f8f8 bold
+598:17 " chunk "  #000000 on #f8f8f8
+598:24 "in"  #aa22ff on #f8f8f8 bold
+598:26 " json"  #000000 on #f8f8f8
+598:31 "."  #666666 on #f8f8f8
+598:32 "JSONEncoder()"  #000000 on #f8f8f8
+598:45 "."  #666666 on #f8f8f8
+598:46 "iterencode(bigobject):"  #000000 on #f8f8f8
+598:68 "           "  on #f8f8f8
+599:3 "          "  on #ffffff
+599:13 " "  on #f8f8f8
+599:14 "    mysocket"  #000000 on #f8f8f8
+599:26 "."  #666666 on #f8f8f8
+599:27 "write(chunk)"  #000000 on #f8f8f8
+599:39 "                                        "  on #f8f8f8
+600:3 "                                                                            "  on #ffffff
+601:3 "Exceptions"  #000000 on #ffffff underline
+601:13 "[120]¶"  #0072aa on #ffffff underline
+601:19 "                                                            "  on #ffffff
+602:3 "                                                                            "  on #ffffff
+603:3 "exception json.JSONDecodeError("  #000000 on #ffffff
+603:34 "msg"  #000000 on #ffffff italic
+603:37 ", "  #000000 on #ffffff
+603:39 "doc"  #000000 on #ffffff italic
+603:42 ", "  #000000 on #ffffff
+603:44 "pos"  #000000 on #ffffff italic
+603:47 ")"  #000000 on #ffffff
+603:48 "[121]¶"  #0072aa on #ffffff
+603:54 "                         "  on #ffffff
+604:3 "                                                                            "  on #ffffff
+605:3 "     "  on #ffffff
+605:8 "Subclass of "  #000000 on #ffffff
+605:20 "[122]"  #0072aa on #ffffff underline
+605:25 "ValueError"  #0072aa on #ecf0f3 underline
+605:35 " with the following additional attributes:"  #000000 on #ffffff
+605:77 "  "  on #ffffff
+606:3 "                                                                            "  on #ffffff
+607:3 "     "  on #ffffff
+607:8 "msg"  #000000 on #ffffff
+607:11 "[123]¶"  #0072aa on #ffffff
+607:17 "                                                              "  on #ffffff
+608:3 "                                                                            "  on #ffffff
+609:3 "          "  on #ffffff
+609:13 "The unformatted error message."  #000000 on #ffffff
+609:43 "                                    "  on #ffffff
+610:3 "                                                                            "  on #ffffff
+611:3 "     "  on #ffffff
+611:8 "doc"  #000000 on #ffffff
+611:11 "[124]¶"  #0072aa on #ffffff
+611:17 "                                                              "  on #ffffff
+612:3 "                                                                            "  on #ffffff
+613:3 "          "  on #ffffff
+613:13 "The JSON document being parsed."  #000000 on #ffffff
+613:44 "                                   "  on #ffffff
+614:3 "                                                                            "  on #ffffff
+615:3 "     "  on #ffffff
+615:8 "pos"  #000000 on #ffffff
+615:11 "[125]¶"  #0072aa on #ffffff
+615:17 "                                                              "  on #ffffff
+616:3 "                                                                            "  on #ffffff
+617:3 "          "  on #ffffff
+617:13 "The start index of "  #000000 on #ffffff
+617:32 "doc"  #000000 on #ffffff italic
+617:35 " where parsing failed."  #000000 on #ffffff
+617:57 "                      "  on #ffffff
+618:3 "                                                                            "  on #ffffff
+619:3 "     "  on #ffffff
+619:8 "lineno"  #000000 on #ffffff
+619:14 "[126]¶"  #0072aa on #ffffff
+619:20 "                                                           "  on #ffffff
+620:3 "                                                                            "  on #ffffff
+621:3 "          "  on #ffffff
+621:13 "The line corresponding to "  #000000 on #ffffff
+621:39 "pos"  #000000 on #ffffff italic
+621:42 "."  #000000 on #ffffff
+621:43 "                                    "  on #ffffff
+622:3 "                                                                            "  on #ffffff
+623:3 "     "  on #ffffff
+623:8 "colno"  #000000 on #ffffff
+623:13 "[127]¶"  #0072aa on #ffffff
+623:19 "                                                            "  on #ffffff
+624:3 "                                                                            "  on #ffffff
+625:3 "          "  on #ffffff
+625:13 "The column corresponding to "  #000000 on #ffffff
+625:41 "pos"  #000000 on #ffffff italic
+625:44 "."  #000000 on #ffffff
+625:45 "                                  "  on #ffffff
+626:3 "                                                                            "  on #ffffff
+627:3 "       "  on #ffffff
+627:10 "Added in version 3.5."  #296433 on #ffffff
+627:31 "                                                "  on #ffffff
+628:3 "                                                                            "  on #ffffff
+629:3 "                                                                            "  on #ffffff
+630:3 "Standard Compliance and Interoperability"  #000000 on #ffffff underline
+630:43 "[128]¶"  #0072aa on #ffffff underline
+630:49 "                              "  on #ffffff
+631:3 "                                                                            "  on #ffffff
+632:3 "The JSON format is specified by "  #000000 on #ffffff
+632:35 "[129]"  #0072aa on #ffffff underline
+632:40 "RFC 7159"  #0072aa on #ffffff bold underline
+632:48 " and by "  #000000 on #ffffff
+632:56 "[130]ECMA-404"  #0072aa on #ffffff underline
+632:69 ". This"  #000000 on #ffffff
+632:75 "    "  on #ffffff
+633:3 "section details this module’s level of compliance with the RFC. For"  #000000 on #ffffff
+633:70 "         "  on #ffffff
+634:3 "simplicity, "  #000000 on #ffffff
+634:15 "[131]"  #0072aa on #ffffff underline
+634:20 "JSONEncoder"  #0072aa on #ecf0f3 underline
+634:31 " and "  #000000 on #ffffff
+634:36 "[132]"  #0072aa on #ffffff underline
+634:41 "JSONDecoder"  #0072aa on #ecf0f3 underline
+634:52 " subclasses, and parameters"  #000000 on #ffffff
+635:3 "other than those explicitly mentioned, are not considered."  #000000 on #ffffff
+635:61 "                  "  on #ffffff
+636:3 "                                                                            "  on #ffffff
+637:3 "This module does not comply with the RFC in a strict fashion, implementing"  #000000 on #ffffff
+637:77 "  "  on #ffffff
+638:3 "some extensions that are valid JavaScript but not valid JSON. In particular:"  #000000 on #ffffff
+639:3 "                                                                            "  on #ffffff
+640:3 "   "  on #ffffff
+640:6 "* Infinite and NaN number values are accepted and output;"  #000000 on #ffffff
+640:63 "                "  on #ffffff
+641:3 "                                                                            "  on #ffffff
+642:3 "   "  on #ffffff
+642:6 "* Repeated names within an object are accepted, and only the value of the"  #000000 on #ffffff
+643:3 "     "  on #ffffff
+643:8 "last name-value pair is used."  #000000 on #ffffff
+643:37 "                                          "  on #ffffff
+644:3 "                                                                            "  on #ffffff
+645:3 "Since the RFC permits RFC-compliant parsers to accept input texts that are"  #000000 on #ffffff
+645:77 "  "  on #ffffff
+646:3 "not RFC-compliant, this module’s deserializer is technically RFC-compliant"  #000000 on #ffffff
+646:77 "  "  on #ffffff
+647:3 "under default settings."  #000000 on #ffffff
+647:26 "                                                     "  on #ffffff
+648:3 "                                                                            "  on #ffffff
+649:3 "Character Encodings"  #000000 on #ffffff
+649:22 "[133]¶"  #0072aa on #ffffff
+649:28 "                                                   "  on #ffffff
+650:3 "                                                                            "  on #ffffff
+651:3 "                                                                            "  on #ffffff
+652:3 "The RFC requires that JSON be represented using either UTF-8, UTF-16, or"  #000000 on #ffffff
+652:75 "    "  on #ffffff
+653:3 "UTF-32, with UTF-8 being the recommended default for maximum"  #000000 on #ffffff
+653:63 "                "  on #ffffff
+654:3 "interoperability."  #000000 on #ffffff
+654:20 "                                                           "  on #ffffff
+655:3 "                                                                            "  on #ffffff
+656:3 "As permitted, though not required, by the RFC, this module’s serializer sets"  #000000 on #ffffff
+657:3 "ensure_ascii=True"  #000000 on #ffffff italic
+657:20 " by default, thus escaping the output so that the resulting"  #000000 on #ffffff
+658:3 "strings only contain printable ASCII characters."  #000000 on #ffffff
+658:51 "                            "  on #ffffff
+659:3 "                                                                            "  on #ffffff
+660:3 "Other than the "  #000000 on #ffffff
+660:18 "ensure_ascii"  #000000 on #ffffff italic
+660:30 " parameter, this module is defined strictly in"  #000000 on #ffffff
+660:76 "   "  on #ffffff
+661:3 "terms of conversion between Python objects and "  #000000 on #ffffff
+661:50 "[134]"  #0072aa on #ffffff underline
+661:55 "Unicode strings"  #0072aa on #ecf0f3 underline
+661:70 ", and"  #000000 on #ffffff
+661:75 "    "  on #ffffff
+662:3 "thus does not otherwise directly address the issue of character encodings."  #000000 on #ffffff
+662:77 "  "  on #ffffff
+663:3 "                                                                            "  on #ffffff
+664:3 "The RFC prohibits adding a byte order mark (BOM) to the start of a JSON"  #000000 on #ffffff
+664:74 "     "  on #ffffff
+665:3 "text, and this module’s serializer does not add a BOM to its output. The RFC"  #000000 on #ffffff
+666:3 "permits, but does not require, JSON deserializers to ignore an initial BOM"  #000000 on #ffffff
+666:77 "  "  on #ffffff
+667:3 "in their input. This module’s deserializer raises a "  #000000 on #ffffff
+667:55 "[135]"  #0072aa on #ffffff underline
+667:60 "ValueError"  #0072aa on #ecf0f3 underline
+667:70 " when an"  #000000 on #ffffff
+667:78 " "  on #ffffff
+668:3 "initial BOM is present."  #000000 on #ffffff
+668:26 "                                                     "  on #ffffff
+669:3 "                                                                            "  on #ffffff
+670:3 "The RFC does not explicitly forbid JSON strings which contain byte sequences"  #000000 on #ffffff
+671:3 "that don’t correspond to valid Unicode characters (e.g. unpaired UTF-16"  #000000 on #ffffff
+671:74 "     "  on #ffffff
+672:3 "surrogates), but it does note that they may cause interoperability problems."  #000000 on #ffffff
+673:3 "By default, this module accepts and outputs (when present in the original"  #000000 on #ffffff
+673:76 "   "  on #ffffff
+674:3 "[136]"  #0072aa on #ffffff underline
+674:8 "str"  #0072aa on #ecf0f3 underline
+674:11 ") code points for such sequences."  #000000 on #ffffff
+674:44 "                                   "  on #ffffff
+675:3 "                                                                            "  on #ffffff
+676:3 "Infinite and NaN Number Values"  #000000 on #ffffff
+676:33 "[137]¶"  #0072aa on #ffffff
+676:39 "                                        "  on #ffffff
+677:3 "                                                                            "  on #ffffff
+678:3 "The RFC does not permit the representation of infinite or NaN number values."  #000000 on #ffffff
+679:3 "Despite that, by default, this module accepts and outputs "  #000000 on #ffffff
+679:61 "Infinity"  #000000 on #ecf0f3
+679:69 ","  #000000 on #ffffff
+679:70 "         "  on #ffffff
+680:3 "-Infinity"  #000000 on #ecf0f3
+680:12 ", and "  #000000 on #ffffff
+680:18 "NaN"  #000000 on #ecf0f3
+680:21 " as if they were valid JSON number literal values:"  #000000 on #ffffff
+680:71 "        "  on #ffffff
+681:3 "                                                                            "  on #ffffff
+682:3 "                                                                            "  on #f8f8f8
+683:3 " "  on #f8f8f8
+683:4 ">>> "  #000080 on #f8f8f8 bold
+683:8 "# Neither of these calls raises an exception, but the results are not v"  #3d7b7b on #f8f8f8 italic
+683:79 "alid JSON"  #3d7b7b italic
+684:3 " "  on #f8f8f8
+684:4 ">>> "  #000080 on #f8f8f8 bold
+684:8 "json"  #000000 on #f8f8f8
+684:12 "."  #666666 on #f8f8f8
+684:13 "dumps("  #000000 on #f8f8f8
+684:19 "float"  #008000 on #f8f8f8
+684:24 "("  #000000 on #f8f8f8
+684:25 "'-inf'"  #ba2121 on #f8f8f8
+684:31 "))"  #000000 on #f8f8f8
+684:33 "                                              "  on #f8f8f8
+685:3 " "  on #f8f8f8
+685:4 "'-Infinity'"  #717171 on #f8f8f8
+685:15 "                                                                "  on #f8f8f8
+686:3 " "  on #f8f8f8
+686:4 ">>> "  #000080 on #f8f8f8 bold
+686:8 "json"  #000000 on #f8f8f8
+686:12 "."  #666666 on #f8f8f8
+686:13 "dumps("  #000000 on #f8f8f8
+686:19 "float"  #008000 on #f8f8f8
+686:24 "("  #000000 on #f8f8f8
+686:25 "'nan'"  #ba2121 on #f8f8f8
+686:30 "))"  #000000 on #f8f8f8
+686:32 "                                               "  on #f8f8f8
+687:3 " "  on #f8f8f8
+687:4 "'NaN'"  #717171 on #f8f8f8
+687:9 "                                                                      "  on #f8f8f8
+688:3 " "  on #f8f8f8
+688:4 ">>> "  #000080 on #f8f8f8 bold
+688:8 "# Same when deserializing"  #3d7b7b on #f8f8f8 italic
+688:33 "                                              "  on #f8f8f8
+689:3 " "  on #f8f8f8
+689:4 ">>> "  #000080 on #f8f8f8 bold
+689:8 "json"  #000000 on #f8f8f8
+689:12 "."  #666666 on #f8f8f8
+689:13 "loads("  #000000 on #f8f8f8
+689:19 "'-Infinity'"  #ba2121 on #f8f8f8
+689:30 ")"  #000000 on #f8f8f8
+689:31 "                                                "  on #f8f8f8
+690:3 " "  on #f8f8f8
+690:4 "-inf"  #717171 on #f8f8f8
+690:8 "                                                                       "  on #f8f8f8
+691:3 " "  on #f8f8f8
+691:4 ">>> "  #000080 on #f8f8f8 bold
+691:8 "json"  #000000 on #f8f8f8
+691:12 "."  #666666 on #f8f8f8
+691:13 "loads("  #000000 on #f8f8f8
+691:19 "'NaN'"  #ba2121 on #f8f8f8
+691:24 ")"  #000000 on #f8f8f8
+691:25 "                                                      "  on #f8f8f8
+692:3 " "  on #f8f8f8
+692:4 "nan"  #717171 on #f8f8f8
+692:7 "                                                                        "  on #f8f8f8
+693:3 "                                                                            "  on #ffffff
+694:3 "In the serializer, the "  #000000 on #ffffff
+694:26 "allow_nan"  #000000 on #ffffff italic
+694:35 " parameter can be used to alter this"  #000000 on #ffffff
+694:71 "        "  on #ffffff
+695:3 "behavior. In the deserializer, the "  #000000 on #ffffff
+695:38 "parse_constant"  #000000 on #ffffff italic
+695:52 " parameter can be used to"  #000000 on #ffffff
+695:77 "  "  on #ffffff
+696:3 "alter this behavior."  #000000 on #ffffff
+696:23 "                                                        "  on #ffffff
+697:3 "                                                                            "  on #ffffff
+698:3 "Repeated Names Within an Object"  #000000 on #ffffff
+698:34 "[138]¶"  #0072aa on #ffffff
+698:40 "                                       "  on #ffffff
+699:3 "                                                                            "  on #ffffff
+700:3 "The RFC specifies that the names within a JSON object should be unique, but"  #000000 on #ffffff
+700:78 " "  on #ffffff
+701:3 "does not mandate how repeated names in JSON objects should be handled. By"  #000000 on #ffffff
+701:76 "   "  on #ffffff
+702:3 "default, this module does not raise an exception; instead, it ignores all"  #000000 on #ffffff
+702:76 "   "  on #ffffff
+703:3 "but the last name-value pair for a given name:"  #000000 on #ffffff
+703:49 "                              "  on #ffffff
+704:3 "                                                                            "  on #ffffff
+705:3 "                                                                            "  on #f8f8f8
+706:3 " "  on #f8f8f8
+706:4 ">>> "  #000080 on #f8f8f8 bold
+706:8 "weird_json "  #000000 on #f8f8f8
+706:19 "="  #666666 on #f8f8f8
+706:20 " "  #000000 on #f8f8f8
+706:21 "'{\"x\": 1, \"x\": 2, \"x\": 3}'"  #ba2121 on #f8f8f8
+706:47 "                                "  on #f8f8f8
+707:3 " "  on #f8f8f8
+707:4 ">>> "  #000080 on #f8f8f8 bold
+707:8 "json"  #000000 on #f8f8f8
+707:12 "."  #666666 on #f8f8f8
+707:13 "loads(weird_json)"  #000000 on #f8f8f8
+707:30 "                                                 "  on #f8f8f8
+708:3 " "  on #f8f8f8
+708:4 "{'x': 3}"  #717171 on #f8f8f8
+708:12 "                                                                   "  on #f8f8f8
+709:3 "                                                                            "  on #f8f8f8
+710:3 "The "  #000000 on #ffffff
+710:7 "object_pairs_hook"  #000000 on #ffffff italic
+710:24 " parameter can be used to alter this behavior."  #000000 on #ffffff
+710:70 "         "  on #ffffff
+711:3 "                                                                            "  on #ffffff
+712:3 "Top-level Non-Object, Non-Array Values"  #000000 on #ffffff
+712:41 "[139]¶"  #0072aa on #ffffff
+712:47 "                                "  on #ffffff
+713:3 "                                                                            "  on #ffffff
+714:3 "                                                                            "  on #ffffff
+715:3 "The old version of JSON specified by the obsolete "  #000000 on #ffffff
+715:53 "[140]"  #0072aa on #ffffff underline
+715:58 "RFC 4627"  #0072aa on #ffffff bold underline
+715:66 " required"  #000000 on #ffffff
+715:75 "    "  on #ffffff
+716:3 "that the top-level value of a JSON text must be either a JSON object or"  #000000 on #ffffff
+716:74 "     "  on #ffffff
+717:3 "array (Python "  #000000 on #ffffff
+717:17 "[141]"  #0072aa on #ffffff underline
+717:22 "dict"  #0072aa on #ecf0f3 underline
+717:26 " or "  #000000 on #ffffff
+717:30 "[142]"  #0072aa on #ffffff underline
+717:35 "list"  #0072aa on #ecf0f3 underline
+717:39 "), and could not be a JSON null,"  #000000 on #ffffff
+717:71 "        "  on #ffffff
+718:3 "boolean, number, or string value. "  #000000 on #ffffff
+718:37 "[143]"  #0072aa on #ffffff underline
+718:42 "RFC 7159"  #0072aa on #ffffff bold underline
+718:50 " removed that restriction,"  #000000 on #ffffff
+718:76 "   "  on #ffffff
+719:3 "and this module does not and has never implemented that restriction in"  #000000 on #ffffff
+719:73 "      "  on #ffffff
+720:3 "either its serializer or its deserializer."  #000000 on #ffffff
+720:45 "                                  "  on #ffffff
+721:3 "                                                                            "  on #ffffff
+722:3 "Regardless, for maximum interoperability, you may wish to voluntarily adhere"  #000000 on #ffffff
+723:3 "to the restriction yourself."  #000000 on #ffffff
+723:31 "                                                "  on #ffffff
+724:3 "                                                                            "  on #ffffff
+725:3 "Implementation Limitations"  #000000 on #ffffff
+725:29 "[144]¶"  #0072aa on #ffffff
+725:35 "                                            "  on #ffffff
+726:3 "                                                                            "  on #ffffff
+727:3 "Some JSON deserializer implementations may set limits on:"  #000000 on #ffffff
+727:60 "                   "  on #ffffff
+728:3 "                                                                            "  on #ffffff
+729:3 "   "  on #ffffff
+729:6 "* the size of accepted JSON texts"  #000000 on #ffffff
+729:39 "                                        "  on #ffffff
+730:3 "                                                                            "  on #ffffff
+731:3 "   "  on #ffffff
+731:6 "* the maximum level of nesting of JSON objects and arrays"  #000000 on #ffffff
+731:63 "                "  on #ffffff
+732:3 "                                                                            "  on #ffffff
+733:3 "   "  on #ffffff
+733:6 "* the range and precision of JSON numbers"  #000000 on #ffffff
+733:47 "                                "  on #ffffff
+734:3 "                                                                            "  on #ffffff
+735:3 "   "  on #ffffff
+735:6 "* the content and maximum length of JSON strings"  #000000 on #ffffff
+735:54 "                         "  on #ffffff
+736:3 "                                                                            "  on #ffffff
+737:3 "This module does not impose any such limits beyond those of the relevant"  #000000 on #ffffff
+737:75 "    "  on #ffffff
+738:3 "Python datatypes themselves or the Python interpreter itself."  #000000 on #ffffff
+738:64 "               "  on #ffffff
+739:3 "                                                                            "  on #ffffff
+740:3 "When serializing to JSON, beware any such limitations in applications that"  #000000 on #ffffff
+740:77 "  "  on #ffffff
+741:3 "may consume your JSON. In particular, it is common for JSON numbers to be"  #000000 on #ffffff
+741:76 "   "  on #ffffff
+742:3 "deserialized into IEEE 754 double precision numbers and thus subject to that"  #000000 on #ffffff
+743:3 "representation’s range and precision limitations. This is especially"  #000000 on #ffffff
+743:71 "        "  on #ffffff
+744:3 "relevant when serializing Python "  #000000 on #ffffff
+744:36 "[145]"  #0072aa on #ffffff underline
+744:41 "int"  #0072aa on #ecf0f3 underline
+744:44 " values of extremely large"  #000000 on #ffffff
+744:70 "         "  on #ffffff
+745:3 "magnitude, or when serializing instances of “exotic” numerical types such as"  #000000 on #ffffff
+746:3 "[146]"  #0072aa on #ffffff underline
+746:8 "decimal.Decimal"  #0072aa on #ecf0f3 underline
+746:23 "."  #000000 on #ffffff
+746:24 "                                                       "  on #ffffff
+747:3 "                                                                            "  on #ffffff
+748:3 "                                                                            "  on #ffffff
+749:3 "Command-line interface"  #000000 on #ffffff underline
+749:25 "[147]¶"  #0072aa on #ffffff underline
+749:31 "                                                "  on #ffffff
+750:3 "                                                                            "  on #ffffff
+751:3 "Source code:"  #000000 on #ffffff bold
+751:15 " "  #000000 on #ffffff
+751:16 "[148]Lib/json/tool.py"  #0072aa on #ffffff underline
+751:37 "                                          "  on #ffffff
+752:3 "                                                                            "  on #cccccc
+753:3 "────────────────────────────────────────────────────────────────────────────"  #000000 on #cccccc
+754:3 "                                                                            "  on #ffffff
+755:3 "The "  #000000 on #ffffff
+755:7 "json"  #000000 on #ecf0f3
+755:11 " module can be invoked as a script via "  #000000 on #ffffff
+755:50 "python -m json"  #000000 on #ecf0f3
+755:64 " to validate"  #000000 on #ffffff
+755:76 "   "  on #ffffff
+756:3 "and pretty-print JSON objects. The "  #000000 on #ffffff
+756:38 "json.tool"  #000000 on #ecf0f3
+756:47 " submodule implements this"  #000000 on #ffffff
+756:73 "      "  on #ffffff
+757:3 "interface."  #000000 on #ffffff
+757:13 "                                                                  "  on #ffffff
+758:3 "                                                                            "  on #ffffff
+759:3 "If the optional "  #000000 on #ffffff
+759:19 "infile"  #000000 on #ecf0f3
+759:25 " and "  #000000 on #ffffff
+759:30 "outfile"  #000000 on #ecf0f3
+759:37 " arguments are not specified,"  #000000 on #ffffff
+759:66 "             "  on #ffffff
+760:3 "[149]"  #0072aa on #ffffff underline
+760:8 "sys.stdin"  #0072aa on #ecf0f3 underline
+760:17 " and "  #000000 on #ffffff
+760:22 "[150]"  #0072aa on #ffffff underline
+760:27 "sys.stdout"  #0072aa on #ecf0f3 underline
+760:37 " will be used respectively:"  #000000 on #ffffff
+760:64 "               "  on #ffffff
+761:3 "                                                                            "  on #f8f8f8
+762:3 " "  on #f8f8f8
+762:4 "$ "  #000080 on #f8f8f8 bold
+762:6 "echo"  #008000 on #f8f8f8
+762:10 " "  #bbbbbb on #f8f8f8
+762:11 "'{\"json\": \"obj\"}'"  #ba2121 on #f8f8f8
+762:28 " "  #bbbbbb on #f8f8f8
+762:29 "|"  #000000 on #f8f8f8
+762:30 " "  #bbbbbb on #f8f8f8
+762:31 "python"  #000000 on #f8f8f8
+762:37 " "  #bbbbbb on #f8f8f8
+762:38 "-m"  #000000 on #f8f8f8
+762:40 " "  #bbbbbb on #f8f8f8
+762:41 "json"  #000000 on #f8f8f8
+762:45 "                                  "  on #f8f8f8
+763:3 " "  on #f8f8f8
+763:4 "{"  #717171 on #f8f8f8
+763:5 "                                                                          "  on #f8f8f8
+764:3 " "  on #f8f8f8
+764:4 "    \"json\": \"obj\""  #717171 on #f8f8f8
+764:21 "                                                          "  on #f8f8f8
+765:3 " "  on #f8f8f8
+765:4 "}"  #717171 on #f8f8f8
+765:5 "                                                                          "  on #f8f8f8
+766:3 " "  on #f8f8f8
+766:4 "$ "  #000080 on #f8f8f8 bold
+766:6 "echo"  #008000 on #f8f8f8
+766:10 " "  #bbbbbb on #f8f8f8
+766:11 "'{1.2:3.4}'"  #ba2121 on #f8f8f8
+766:22 " "  #bbbbbb on #f8f8f8
+766:23 "|"  #000000 on #f8f8f8
+766:24 " "  #bbbbbb on #f8f8f8
+766:25 "python"  #000000 on #f8f8f8
+766:31 " "  #bbbbbb on #f8f8f8
+766:32 "-m"  #000000 on #f8f8f8
+766:34 " "  #bbbbbb on #f8f8f8
+766:35 "json"  #000000 on #f8f8f8
+766:39 "                                        "  on #f8f8f8
+767:3 " "  on #f8f8f8
+767:4 "Expecting property name enclosed in double quotes: line 1 column 2 (char 1)"  #717171 on #f8f8f8
+768:3 "                                                                            "  on #f8f8f8
+769:3 "                                                                            "  on #ffffff
+770:3 "  "  on #ffffff
+770:5 "Changed in version 3.5: "  #854826 on #ffffff
+770:29 "The output is now in the same order as the"  #000000 on #ffffff
+770:71 "        "  on #ffffff
+771:3 "  "  on #ffffff
+771:5 "input. Use the "  #000000 on #ffffff
+771:20 "[151]"  #0072aa on #ffffff underline
+771:25 "--sort-keys"  #0072aa on #ecf0f3 underline
+771:36 " option to sort the output of"  #000000 on #ffffff
+771:65 "              "  on #ffffff
+772:3 "  "  on #ffffff
+772:5 "dictionaries alphabetically by key."  #000000 on #ffffff
+772:40 "                                       "  on #ffffff
+773:3 "                                                                            "  on #ffffff
+774:3 "  "  on #ffffff
+774:5 "Changed in version 3.14: "  #854826 on #ffffff
+774:30 "The "  #000000 on #ffffff
+774:34 "json"  #000000 on #ecf0f3
+774:38 " module may now be directly executed as"  #000000 on #ffffff
+774:77 "  "  on #ffffff
+775:3 "  "  on #ffffff
+775:5 "python -m json"  #000000 on #ecf0f3
+775:19 ". For backwards compatibility, invoking the CLI as "  #000000 on #ffffff
+775:70 "python"  #000000 on #ecf0f3
+775:76 "   "  on #ffffff
+776:3 "  "  on #ffffff
+776:5 "-m json.tool"  #000000 on #ecf0f3
+776:17 " remains supported."  #000000 on #ffffff
+776:36 "                                           "  on #ffffff
+777:3 "                                                                            "  on #ffffff
+778:3 "Command-line options"  #000000 on #ffffff
+778:23 "[152]¶"  #0072aa on #ffffff
+778:29 "                                                  "  on #ffffff
+779:3 "                                                                            "  on #ffffff
+780:3 "infile"  #000000 on #ffffff
+780:9 "[153]¶"  #0072aa on #ffffff
+780:15 "                                                                "  on #ffffff
+781:3 "                                                                            "  on #ffffff
+782:3 "     "  on #ffffff
+782:8 "The JSON file to be validated or pretty-printed:"  #000000 on #ffffff
+782:56 "                       "  on #ffffff
+783:3 "                                                                            "  on #ffffff
+784:3 "     "  on #ffffff
+784:8 " "  on #f8f8f8
+784:9 "$ "  #000080 on #f8f8f8 bold
+784:11 "python"  #000000 on #f8f8f8
+784:17 " "  #bbbbbb on #f8f8f8
+784:18 "-m"  #000000 on #f8f8f8
+784:20 " "  #bbbbbb on #f8f8f8
+784:21 "json"  #000000 on #f8f8f8
+784:25 " "  #bbbbbb on #f8f8f8
+784:26 "mp_films.json"  #000000 on #f8f8f8
+784:39 "                                        "  on #f8f8f8
+785:3 "     "  on #ffffff
+785:8 " "  on #f8f8f8
+785:9 "["  #717171 on #f8f8f8
+785:10 "                                                                     "  on #f8f8f8
+786:3 "     "  on #ffffff
+786:8 " "  on #f8f8f8
+786:9 "    {"  #717171 on #f8f8f8
+786:14 "                                                                 "  on #f8f8f8
+787:3 "     "  on #ffffff
+787:8 " "  on #f8f8f8
+787:9 "        \"title\": \"And Now for Something Completely Different\","  #717171 on #f8f8f8
+787:71 "        "  on #f8f8f8
+788:3 "     "  on #ffffff
+788:8 " "  on #f8f8f8
+788:9 "        \"year\": 1971"  #717171 on #f8f8f8
+788:29 "                                                  "  on #f8f8f8
+789:3 "     "  on #ffffff
+789:8 " "  on #f8f8f8
+789:9 "    },"  #717171 on #f8f8f8
+789:15 "                                                                "  on #f8f8f8
+790:3 "     "  on #ffffff
+790:8 " "  on #f8f8f8
+790:9 "    {"  #717171 on #f8f8f8
+790:14 "                                                                 "  on #f8f8f8
+791:3 "     "  on #ffffff
+791:8 " "  on #f8f8f8
+791:9 "        \"title\": \"Monty Python and the Holy Grail\","  #717171 on #f8f8f8
+791:60 "                   "  on #f8f8f8
+792:3 "     "  on #ffffff
+792:8 " "  on #f8f8f8
+792:9 "        \"year\": 1975"  #717171 on #f8f8f8
+792:29 "                                                  "  on #f8f8f8
+793:3 "     "  on #ffffff
+793:8 " "  on #f8f8f8
+793:9 "    }"  #717171 on #f8f8f8
+793:14 "                                                                 "  on #f8f8f8
+794:3 "     "  on #ffffff
+794:8 " "  on #f8f8f8
+794:9 "]"  #717171 on #f8f8f8
+794:10 "                                                                     "  on #f8f8f8
+795:3 "     "  on #ffffff
+795:8 "                                                                       "  on #f8f8f8
+796:3 "                                                                            "  on #ffffff
+797:3 "     "  on #ffffff
+797:8 "If "  #000000 on #ffffff
+797:11 "infile"  #000000 on #ffffff italic
+797:17 " is not specified, read from "  #000000 on #ffffff
+797:46 "[154]"  #0072aa on #ffffff underline
+797:51 "sys.stdin"  #0072aa on #ecf0f3 underline
+797:60 "."  #000000 on #ffffff
+797:61 "                  "  on #ffffff
+798:3 "                                                                            "  on #ffffff
+799:3 "outfile"  #000000 on #ffffff
+799:10 "[155]¶"  #0072aa on #ffffff
+799:16 "                                                               "  on #ffffff
+800:3 "                                                                            "  on #ffffff
+801:3 "     "  on #ffffff
+801:8 "Write the output of the "  #000000 on #ffffff
+801:32 "infile"  #000000 on #ffffff italic
+801:38 " to the given "  #000000 on #ffffff
+801:52 "outfile"  #000000 on #ffffff italic
+801:59 ". Otherwise, write"  #000000 on #ffffff
+801:77 "  "  on #ffffff
+802:3 "     "  on #ffffff
+802:8 "it to "  #000000 on #ffffff
+802:14 "[156]"  #0072aa on #ffffff underline
+802:19 "sys.stdout"  #0072aa on #ecf0f3 underline
+802:29 "."  #000000 on #ffffff
+802:30 "                                                 "  on #ffffff
+803:3 "                                                                            "  on #ffffff
+804:3 "--sort-keys"  #000000 on #ffffff
+804:14 "[157]¶"  #0072aa on #ffffff
+804:20 "                                                           "  on #ffffff
+805:3 "                                                                            "  on #ffffff
+806:3 "     "  on #ffffff
+806:8 "Sort the output of dictionaries alphabetically by key."  #000000 on #ffffff
+806:62 "                 "  on #ffffff
+807:3 "                                                                            "  on #ffffff
+808:3 "       "  on #ffffff
+808:10 "Added in version 3.5."  #296433 on #ffffff
+808:31 "                                                "  on #ffffff
+809:3 "                                                                            "  on #ffffff
+810:3 "--no-ensure-ascii"  #000000 on #ffffff
+810:20 "[158]¶"  #0072aa on #ffffff
+810:26 "                                                     "  on #ffffff
+811:3 "                                                                            "  on #ffffff
+812:3 "     "  on #ffffff
+812:8 "Disable escaping of non-ascii characters, see "  #000000 on #ffffff
+812:54 "[159]"  #0072aa on #ffffff underline
+812:59 "json.dumps()"  #0072aa on #ecf0f3 underline
+812:71 " for"  #000000 on #ffffff
+812:75 "    "  on #ffffff
+813:3 "     "  on #ffffff
+813:8 "more information."  #000000 on #ffffff
+813:25 "                                                      "  on #ffffff
+814:3 "                                                                            "  on #ffffff
+815:3 "       "  on #ffffff
+815:10 "Added in version 3.9."  #296433 on #ffffff
+815:31 "                                                "  on #ffffff
+816:3 "                                                                            "  on #ffffff
+817:3 "--json-lines"  #000000 on #ffffff
+817:15 "[160]¶"  #0072aa on #ffffff
+817:21 "                                                          "  on #ffffff
+818:3 "                                                                            "  on #ffffff
+819:3 "     "  on #ffffff
+819:8 "Parse every input line as separate JSON object."  #000000 on #ffffff
+819:55 "                        "  on #ffffff
+820:3 "                                                                            "  on #ffffff
+821:3 "       "  on #ffffff
+821:10 "Added in version 3.8."  #296433 on #ffffff
+821:31 "                                                "  on #ffffff
+822:3 "                                                                            "  on #ffffff
+823:3 "--indent, --tab, --no-indent, --compact"  #000000 on #ffffff
+823:42 "[161]¶"  #0072aa on #ffffff
+823:48 "                               "  on #ffffff
+824:3 "                                                                            "  on #ffffff
+825:3 "     "  on #ffffff
+825:8 "Mutually exclusive options for whitespace control."  #000000 on #ffffff
+825:58 "                     "  on #ffffff
+826:3 "                                                                            "  on #ffffff
+827:3 "       "  on #ffffff
+827:10 "Added in version 3.9."  #296433 on #ffffff
+827:31 "                                                "  on #ffffff
+828:3 "                                                                            "  on #ffffff
+829:3 "-h, --help"  #000000 on #ffffff
+829:13 "[162]¶"  #0072aa on #ffffff
+829:19 "                                                            "  on #ffffff
+830:3 "                                                                            "  on #ffffff
+831:3 "     "  on #ffffff
+831:8 "Show the help message."  #000000 on #ffffff
+831:30 "                                                 "  on #ffffff
+832:3 "                                                                            "  on #ffffff
+833:3 "Footnotes"  #000000 on #ffffff
+833:12 "                                                                   "  on #ffffff
+834:3 "                                                                            "  on #ffffff
+835:3 "["  #000000 on #ffffff
+835:4 "[163]1"  #0072aa on #ffffff underline
+835:10 "]"  #000000 on #ffffff
+835:11 "                                                                    "  on #ffffff
+836:3 "                                                                            "  on #ffffff
+837:3 "As noted in "  #000000 on #ffffff
+837:15 "[164]the errata for RFC 7159"  #0072aa on #ffffff underline
+837:43 ", JSON permits literal U+2028 (LINE"  #000000 on #ffffff
+837:78 " "  on #ffffff
+838:3 "SEPARATOR) and U+2029 (PARAGRAPH SEPARATOR) characters in strings, whereas"  #000000 on #ffffff
+838:77 "  "  on #ffffff
+839:3 "JavaScript (as of ECMAScript Edition 5.1) does not."  #000000 on #ffffff
+839:54 "                         "  on #ffffff
+840:3 "                                                                            "  on #ffffff
+841:3 "Navigation"  #000000 on #ffffff bold
+841:13 "                                                                  "  on #ffffff
+842:3 "                                                                            "  on #ffffff
+843:1 "* "  #000000
+843:3 "                                                                            "  on #ffffff
+844:1 "* "  #000000
+844:3 "[165]3.15.3 documentation"  #444444 on #ffffff
+844:28 " »"  #000000 on #ffffff
+844:30 "                                                 "  on #ffffff
+845:1 "* "  #000000
+845:3 "[166]The Python standard library"  #444444 on #ffffff
+845:35 " »"  #000000 on #ffffff
+845:37 "                                          "  on #ffffff
+846:1 "* "  #000000
+846:3 "[167]Internet Data Handling"  #444444 on #ffffff
+846:30 " »"  #000000 on #ffffff
+846:32 "                                               "  on #ffffff
+847:1 "* "  #000000
+847:3 "[168]"  #444444 on #ffffff
+847:8 "json"  #444444 on #ecf0f3
+847:12 " — JSON encoder and decoder"  #444444 on #ffffff
+847:39 "                                        "  on #ffffff
+848:3 "                                                                            "  on #ffffff
+849:3 "                                                                            "  on #ffffff
+850:3 "                                                                            "  on #ffffff
+851:3 "                                                                            "  on #ffffff
+852:3 "                           "  on #ffffff
+852:30 "© "  #555555 on #ffffff
+852:32 "[169]Copyright"  #555555 on #ffffff underline
+852:46 " 2001 Python Software Foundation."  #555555 on #ffffff
+853:3 "  "  on #ffffff
+853:5 "This page is licensed under the Python Software Foundation License Version"  #555555 on #ffffff
+854:3 "                                                                          "  on #ffffff
+854:77 "2."  #555555 on #ffffff
+855:3 "     "  on #ffffff
+855:8 "Examples, recipes, and other code in the documentation are additionally"  #555555 on #ffffff
+856:3 "                                 "  on #ffffff
+856:36 "licensed under the Zero Clause BSD License."  #555555 on #ffffff
+857:3 "                          "  on #ffffff
+857:29 "See "  #555555 on #ffffff
+857:33 "[170]History and License"  #555555 on #ffffff underline
+857:57 " for more information."  #555555 on #ffffff
+858:3 "                                                                            "  on #ffffff
+859:3 "     "  on #ffffff
+859:8 "The Python Software Foundation is a non-profit corporation. "  #555555 on #ffffff
+859:68 "[171]Please"  #555555 on #ffffff underline
+860:3 "                                                                     "  on #ffffff
+860:72 "donate."  #555555 on #ffffff underline
+861:3 "                                                                            "  on #ffffff
+862:3 "                 "  on #ffffff
+862:20 "Last updated on Dec 14, 2026 (17:31 UTC). "  #555555 on #ffffff
+862:62 "[172]Found a bug"  #555555 on #ffffff underline
+862:78 "?"  #555555 on #ffffff
+863:3 "                                            "  on #ffffff
+863:47 "Created using "  #555555 on #ffffff
+863:61 "[173]Sphinx"  #555555 on #ffffff underline
+863:72 " 9.1.1."  #555555 on #ffffff
+864:3 "                                                                            "  on #ffffff

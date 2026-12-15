@@ -19,10 +19,47 @@ Only save pages whose licence allows redistribution.
 | File | Source | Licence |
 | --- | --- | --- |
 | `docs-rs-serde.html` | https://docs.rs/serde/latest/serde/ | MIT OR Apache-2.0 (serde's documentation, rendered by rustdoc on docs.rs) |
+| `mdn-details.html` | https://developer.mozilla.org/en-US/docs/Web/HTML/Reference/Elements/details | [CC BY-SA 2.5](https://creativecommons.org/licenses/by-sa/2.5/) or later (prose) and CC0 (code samples), by [Mozilla Contributors](https://developer.mozilla.org/en-US/docs/Web/HTML/Reference/Elements/details/contributors.txt); see [MDN's licensing](https://developer.mozilla.org/en-US/docs/MDN/Writing_guidelines/Attrib_copyright_license). |
+| `python-json.html` | https://docs.python.org/3/library/json.html | [Python Software Foundation License Version 2](https://docs.python.org/3/license.html) (examples also Zero-Clause BSD); © 2001 Python Software Foundation. |
+| `rfc9309-robots.html` | https://www.rfc-editor.org/rfc/rfc9309.html | Reproduced in full under BCP 78 and the [IETF Trust's Legal Provisions](https://trustee.ietf.org/license-info); © 2022 IETF Trust and the persons identified as the document authors. |
 | `rust-blog-release.html` | https://blog.rust-lang.org/2026/11/12/Rust-1.100.0/ | MIT OR Apache-2.0 ([Rust project licences](https://www.rust-lang.org/policies/licenses)) |
 | `rust-book-ownership.html` | https://doc.rust-lang.org/book/ch04-01-what-is-ownership.html | MIT OR Apache-2.0 ([Rust project licences](https://www.rust-lang.org/policies/licenses)) |
+| `urlo-release-ub.html` | https://users.rust-lang.org/t/help-undefined-behaviour-in-release-but-not-in-debug-builds/144137 | MIT OR Apache-2.0: posts made since 2020-07-17 are, by the forum's [terms of service](https://users.rust-lang.org/tos); this thread is from December 2026. By the thread's authors. The page is mostly Discourse's 1.3 MB stylesheet. |
 | `wikipedia-tarantula.html` | https://en.wikipedia.org/wiki/Tarantula | [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/); authors are listed in the article's [history](https://en.wikipedia.org/w/index.php?title=Tarantula&action=history). Saved 2026-12-08, with scripts emptied and stylesheets inlined. |
 
 These files keep their own licences; they are not covered by Termantula's
 `MIT OR Apache-2.0` licence. The snapshots derived from them are under the
 same licence as the page they come from.
+
+## How the pages read
+
+Checked by reading each text snapshot at 80 columns (success test A in
+[docs/GOALS.md](../../../docs/GOALS.md)). Problems found are the work queue for
+milestone 6; fix one, add or update its snapshot, and strike it here.
+
+| Page | Main content | Problems |
+| --- | --- | --- |
+| `mdn-details` | good: headings, definition lists, code | Icon-only buttons drawn as empty `[]`; the breadcrumb squashed into a box; "Try it", "Result" and the compatibility table are empty (MDN draws them with scripts). Code lines wrap, as MDN's `pre-wrap` asks. |
+| `python-json` | good: signatures, parameter lists, doctests | An empty `*` item opens the breadcrumb; no gap between consecutive admonitions ("Note", "Warning"). |
+| `rfc9309-robots` | good: ABNF and examples exact | "Stream:" puts its value on the next line while other fields sit beside their labels; no gap between some headings and their paragraph. |
+| `urlo-release-ub` | good: every post, with author, date and code | Each post's number on a line of its own; emoji shown as their codes (`:slight_smile:`, the image's alt text). |
+
+### With JavaScript, on the live sites
+
+The saved pages have no scripts, so this was checked live, with
+`--dump --js off`, `--dump --js on` and `--dump-console` (December 2026):
+
+- **Wikipedia, scripts off:** the sidebar's table of contents puts each
+  link number on a line of its own (`[6]`, then `(Top)`).
+- **Rust Book, scripts on:** mdBook's script builds a sidebar that is laid
+  out as a narrow, broken column.
+- Script errors: Wikipedia 11 (mostly `PerformanceObserver` missing),
+  the Rust Book 3, docs.rs 2, MDN 1 (its modules import others, which isn't
+  supported); Python docs and Discourse none.
+- APIs the target sites' scripts use (first-load scripts only): custom
+  elements (docs.rs, the Rust Book, MDN), shadow DOM (docs.rs, MDN), `Intl`
+  and `IntersectionObserver` (MDN). None uses `ResizeObserver`.
+
+GitHub is not in the corpus yet: this environment can't fetch it, and its
+page layout and scripts are GitHub's own, so a README page needs a licence
+decision first.
