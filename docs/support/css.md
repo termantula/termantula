@@ -309,7 +309,9 @@ or room of under 10 columns, moves down below it. Floats go side by side while
 there is room, and otherwise below the ones before. A float wider than half its
 container is laid out as a block instead, in the normal flow, with the text
 below it: beside it, the text would be squeezed into a few columns (as browsers'
-text is on a phone's screen). A float in the middle of a line of text goes below
+text is on a phone's screen). It still floats where it fits beside floats
+already on its line, as a value beside its label does in an RFC's header. A
+float in the middle of a line of text goes below
 that line, rather than on it. Tables, flex and grid containers and rules beside
 a float are narrowed to the room beside it, or moved below it if they don't fit.
 Table cells, flex and grid items, floats, absolutely positioned boxes, `display:

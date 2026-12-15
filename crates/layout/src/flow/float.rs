@@ -281,7 +281,12 @@ impl Flow<'_> {
         // Its margins don't collapse with its children's.
         self.independent[id.index()] = true;
 
-        if outer_width > width / 2.0 {
+        // Beside floats already there, with room for it: the floats make
+        // a row (an RFC's label and value), and no text is squeezed.
+        let (room_left, room_right) = self.free_between(x, width, y, 1.0, false);
+        let beside_floats = room_left > x || room_right < x + width;
+        let fits_beside = beside_floats && room_right - room_left >= outer_width - 0.01;
+        if outer_width > width / 2.0 && !fits_beside {
             // Too wide: a block, below the floats before it, that the
             // lines after it go below too.
             if let Some(clear) = self.clearance(Clear::Both) {

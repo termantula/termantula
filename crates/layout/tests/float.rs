@@ -67,6 +67,26 @@ fn a_float_wider_than_half_its_container_is_a_block() {
 }
 
 #[test]
+fn a_wide_float_that_fits_beside_other_floats_floats() {
+    // An RFC's header: labels and values, each a float. The value is wider
+    // than half the page, but it fits beside its label, and no text is
+    // squeezed beside it.
+    let html = "<style>dl { margin: 0 } dt { float: left; width: 8em; clear: left }\
+                dd { float: left; margin: 0 0 0 1em }</style>\
+                <dl><dt>Stream:</dt><dd id=wide>Internet Engineering Task Force</dd>\
+                <dt>RFC:</dt><dd>9309</dd></dl>";
+    let wide = rect(html, 480.0, "wide");
+    assert_eq!((wide.x, wide.y), (144.0, 0.0));
+    assert_eq!(
+        screen(html, 480.0),
+        [
+            "Stream:           Internet Engineering Task Force",
+            "RFC:              9309"
+        ]
+    );
+}
+
+#[test]
 fn a_float_can_hold_blocks() {
     let html = "<div style='float: left; width: 96px'><p style='margin: 0'>First</p>\
                 <p style='margin: 0'>Second</p></div><p style='margin: 0'>Beside it</p>";

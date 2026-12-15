@@ -43,7 +43,7 @@ milestone 6; fix one, add or update its snapshot, and strike it here.
 | `github-ripgrep-readme` | good: tables, lists, code | No gap between headings and their first paragraph. github-markdown-css is written for GitHub's older heading markup (the anchor inside the heading), so it doesn't hide the permalink icons as github.com does; in dumps they show nothing either way. ~~Permalink anchors numbered and cut off at the left edge~~ (fixed: links with nothing shown get no number). |
 | `mdn-details` | good: headings, definition lists, code | "Try it", "Result" and the compatibility table are empty (MDN draws them with scripts). Code lines wrap, as MDN's `pre-wrap` asks. |
 | `python-json` | good: signatures, parameter lists, doctests | Nothing noted yet. (`basic.css`, which its stylesheet imports, was missing from the saved page until December 2026.) |
-| `rfc9309-robots` | good: ABNF and examples exact | "Stream:" puts its value on the next line while other fields sit beside their labels; no gap between some headings and their paragraph. |
+| `rfc9309-robots` | good: ABNF and examples exact | No gap between some headings and their paragraph: the gap is half a line, which rounds to a blank line or to none depending on where it falls. |
 | `urlo-release-ub` | good: every post, with author, date and code | Each post's number on a line of its own; emoji shown as their codes (`:slight_smile:`, the image's alt text). |
 
 Older pages:

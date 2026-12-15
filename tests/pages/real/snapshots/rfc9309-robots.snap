@@ -7,8 +7,7 @@ input_file: tests/pages/real/rfc9309-robots.html
 
 
 
-     Stream:
-       Internet Engineering Task Force (IETF)
+     Stream:             Internet Engineering Task Force (IETF)
      RFC:                [1]9309
      Category:           Standards Track
      Published:          September 2022
