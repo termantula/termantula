@@ -58,7 +58,8 @@ The saved pages have no scripts, so this was checked live, with
   supported); Python docs and Discourse none.
 - APIs the target sites' scripts use (first-load scripts only): custom
   elements (docs.rs, the Rust Book, MDN), shadow DOM (docs.rs, MDN), `Intl`
-  and `IntersectionObserver` (MDN). None uses `ResizeObserver`.
+  (since removed) and `IntersectionObserver` (MDN). None uses
+  `ResizeObserver`.
 
 GitHub is not in the corpus yet: this environment can't fetch it, and its
 page layout and scripts are GitHub's own, so a README page needs a licence

@@ -197,6 +197,6 @@ CI) or **manual**.
   deliverable and the terminal reader as its first consumer; the
   priorities, principles and milestones above.
 - **Removing JS features** (Dec 2026): decided by the corpus, not by
-  category. Once MDN, GitHub, Discourse and an RFC are in it, every page
-  is checked with JS on and off, and APIs no page needs are removed
-  (`Intl` is the likeliest).
+  category. Custom elements and shadow DOM stay (docs.rs, the Rust Book and
+  MDN use them). `Intl` was removed: only MDN's scripts use it, and they
+  can't run yet; pages with scripts start about 6 ms faster without it.

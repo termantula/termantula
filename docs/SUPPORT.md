@@ -260,7 +260,7 @@ What scripts can use of the DOM:
 | `TextEncoder`, `TextDecoder` | partial | UTF-8 only, which nearly every page uses: `encode`, `encodeInto`, and `decode` with `fatal`, `ignoreBOM` and `stream`. Other encodings throw `RangeError`. |
 | `Blob`, `File` | partial | Made from strings, buffers and other Blobs; `size`, `type`, `slice`, `text()`, `arrayBuffer()`; a File's `name` and `lastModified`. |
 | `FormData` | supported | Empty, or a form's fields as it would send them; file inputs give empty files. |
-| `Intl` | partial | A small Intl of our own (QuickJS has none): English formats for numbers, dates and lists, and plain comparisons. |
+| `Intl` | ignored | Not provided (QuickJS has none), so scripts that check for it fall back. `toLocaleString` and `localeCompare` ignore the locale. |
 | `crypto` | partial | `getRandomValues` and `randomUUID`, from the operating system's random source. |
 | `localStorage`, `sessionStorage` | partial | The full API, kept apart for each origin; `localStorage` saved in `storage.txt` in the viewer, `sessionStorage` per tab. |
 | `matchMedia`, `innerWidth`, `innerHeight` | supported | `matchMedia` answers as `@media` does; `innerWidth`/`innerHeight` and the like are the terminal's size in CSS pixels. |
