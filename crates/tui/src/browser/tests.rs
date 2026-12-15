@@ -1,3 +1,4 @@
+use super::drawing::{busy_label, fit};
 use super::*;
 use ratatui::Terminal;
 use ratatui::backend::TestBackend;
