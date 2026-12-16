@@ -8,6 +8,7 @@ fn wide(width: f32) -> Viewport {
         width,
         height: 400.0,
         scripting: false,
+        print: false,
     }
 }
 
@@ -38,6 +39,32 @@ fn media_types() {
         "only print",
     ] {
         assert!(!matches(query, 640.0), "{query:?} should not match");
+    }
+}
+
+#[test]
+fn print_media_types_match_when_printing() {
+    let printing = Viewport {
+        print: true,
+        ..wide(640.0)
+    };
+    for query in [
+        "print",
+        "all",
+        "only print",
+        "not screen",
+        "print and (width > 100px)",
+    ] {
+        assert!(
+            MediaQueryList::parse(query).matches(&printing),
+            "{query:?} should match"
+        );
+    }
+    for query in ["screen", "not print", "speech"] {
+        assert!(
+            !MediaQueryList::parse(query).matches(&printing),
+            "{query:?} should not match"
+        );
     }
 }
 

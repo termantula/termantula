@@ -25,34 +25,43 @@ pub enum Format {
     Json,
 }
 
-/// The main content of `document`, styled by `styles`, as Markdown. Links
-/// and images are resolved against `base`, the document's base URL; `page`
-/// is where the page itself is, so that links to it can be told apart.
-pub fn markdown(document: &Document, styles: &Styles, base: &Url, page: &Url) -> String {
-    Extractor::new(document, styles, base, page, false).content()
+/// A page to extract from: its document, its styles, and where it is.
+#[derive(Debug, Clone, Copy)]
+pub struct Source<'a> {
+    /// The document.
+    pub document: &'a Document,
+    /// Its computed styles, as on a screen.
+    pub styles: &'a Styles,
+    /// Its computed styles for printing, if known: what the page hides
+    /// when printed (edit links, feedback forms, sidebars) is left out.
+    pub print_styles: Option<&'a Styles>,
+    /// The document's base URL, which links and images are resolved
+    /// against.
+    pub base: &'a Url,
+    /// Where the page itself is, so that links to it can be told apart.
+    pub url: &'a Url,
 }
 
-/// The main content of `document` as plain text: as [`markdown`], with
+/// The main content of `source` as Markdown.
+pub fn markdown(source: &Source) -> String {
+    Extractor::new(*source, false).content()
+}
+
+/// The main content of `source` as plain text: as [`markdown`], with
 /// its blocks, lists and tables, but without links, emphasis, code fences
 /// or escapes.
-pub fn text(document: &Document, styles: &Styles, base: &Url, page: &Url) -> String {
-    Extractor::new(document, styles, base, page, true).content()
+pub fn text(source: &Source) -> String {
+    Extractor::new(*source, true).content()
 }
 
-/// The main content of `document` as a JSON object: the page's `url`, its
+/// The main content of `source` as a JSON object: the page's `url`, its
 /// `title` (or `null`), its `content` as Markdown (see [`markdown`]), and
 /// the `links` in it, each with its `text` and `url`, once each, leaving
 /// out links to the page itself.
-pub fn json(
-    document: &Document,
-    styles: &Styles,
-    base: &Url,
-    page: &Url,
-    title: Option<&str>,
-) -> String {
-    let extractor = Extractor::new(document, styles, base, page, false);
+pub fn json(source: &Source, title: Option<&str>) -> String {
+    let extractor = Extractor::new(*source, false);
     let extraction = Extraction {
-        url: page.as_str(),
+        url: source.url.as_str(),
         title,
         content: extractor.content(),
         links: extractor.links(),
@@ -82,13 +91,14 @@ struct Link {
 /// element with `role="main"` that is shown, or else the page's only
 /// `<article>`, or else the `<body>`. (The document itself if it has no
 /// body.)
-pub fn main_content(document: &Document, styles: &Styles) -> NodeId {
+pub fn main_content(source: &Source) -> NodeId {
+    let document = source.document;
     let mut articles = Vec::new();
     let mut body = None;
     let mut stack = vec![document.root()];
     while let Some(node) = stack.pop() {
         if let Some(element) = document.node(node).as_element() {
-            if !is_shown(styles, node) {
+            if !is_shown(source, node) {
                 continue;
             }
             let name = element.name();
@@ -136,6 +146,7 @@ fn join_blocks(blocks: &[Block]) -> String {
 
 /// Walks the main content, writing Markdown.
 struct Extractor<'a> {
+    source: Source<'a>,
     document: &'a Document,
     styles: &'a Styles,
     base: &'a Url,
@@ -145,25 +156,20 @@ struct Extractor<'a> {
 }
 
 impl<'a> Extractor<'a> {
-    fn new(
-        document: &'a Document,
-        styles: &'a Styles,
-        base: &'a Url,
-        page: &'a Url,
-        plain: bool,
-    ) -> Extractor<'a> {
+    fn new(source: Source<'a>, plain: bool) -> Extractor<'a> {
         Extractor {
-            document,
-            styles,
-            base,
-            page,
+            source,
+            document: source.document,
+            styles: source.styles,
+            base: source.base,
+            page: source.url,
             plain,
         }
     }
 
     /// The main content, ending in a newline (or empty).
     fn content(&self) -> String {
-        let root = main_content(self.document, self.styles);
+        let root = main_content(&self.source);
         let mut blocks = Vec::new();
         self.flow_element(root, &mut blocks);
         let mut text = join_blocks(&blocks);
@@ -182,7 +188,7 @@ impl<'a> Extractor<'a> {
             ..*self
         };
         let mut links: Vec<Link> = Vec::new();
-        let mut stack = self.shown_children(main_content(self.document, self.styles));
+        let mut stack = self.shown_children(main_content(&self.source));
         stack.reverse();
         while let Some(node) = stack.pop() {
             let href = self
@@ -643,7 +649,7 @@ impl<'a> Extractor<'a> {
     /// form control, or something with no text to give (a script, an
     /// SVG drawing).
     fn is_left_out(&self, node: NodeId, element: &Element) -> bool {
-        if !is_shown(self.styles, node) || element.attribute("aria-hidden") == Some("true") {
+        if !is_shown(&self.source, node) || element.attribute("aria-hidden") == Some("true") {
             return true;
         }
         let landmark = [
@@ -745,11 +751,15 @@ impl<'a> Extractor<'a> {
 }
 
 /// Whether element `node` has a box: it has a computed style, and its
-/// `display` is not `none`.
-fn is_shown(styles: &Styles, node: NodeId) -> bool {
-    styles
-        .get(node)
-        .is_some_and(|style| style.display != Display::None)
+/// `display` is not `none`, on a screen and, if `source` has print styles,
+/// in print too.
+fn is_shown(source: &Source, node: NodeId) -> bool {
+    let has_box = |styles: &Styles| {
+        styles
+            .get(node)
+            .is_some_and(|style| style.display != Display::None)
+    };
+    has_box(source.styles) && source.print_styles.is_none_or(has_box)
 }
 
 /// Whether `element`'s `role` attribute names `role`.

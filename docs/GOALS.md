@@ -218,6 +218,11 @@ CI) or **manual**.
   `--extract[=markdown|text|json]`, rather than a separate `--format` that
   does nothing alone. JSON is written with `serde_json` (already built for
   the cookie store), so its escaping is not ours to get wrong.
+- **Clutter by print styles** (Dec 2026): extraction also leaves out
+  what the page hides when printed, which is how sites mark edit links,
+  badges and feedback forms (six of the nine corpus pages have print
+  styles). A list of known class names was not chosen: it guesses per
+  site. Extraction takes about 20% longer for the second styling.
 - **Script time in dumps** (Dec 2026): with `--js on`, each timer or
   request callback may run for 2 seconds, as a script in the page may, and
   all of them for 10 seconds together. At 100 ms each, Wikipedia's module

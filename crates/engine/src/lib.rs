@@ -58,6 +58,7 @@ pub fn viewport_for_cells(columns: usize, rows: usize) -> Viewport {
         width: columns as f32 * CELL_WIDTH,
         height: rows as f32 * CELL_HEIGHT,
         scripting: false,
+        print: false,
     }
 }
 
@@ -532,17 +533,29 @@ impl Page {
     }
 
     /// The page's main content in `format`: what the page marks as its
-    /// main content, without navigation, sidebars or what is hidden.
-    pub fn extract(&self, format: ExtractFormat) -> String {
+    /// main content, without navigation, sidebars, or what is hidden on
+    /// the screen or in print.
+    pub fn extract(&mut self, format: ExtractFormat) -> String {
+        // The page styled again as if printed: sites hide edit links,
+        // feedback forms and sidebars there.
+        let print = Viewport {
+            print: true,
+            ..self.viewport
+        };
+        let sheets = self.current_sheets();
+        let print_styles = style::compute_styles(&self.document, &sheets, &print);
         let base = paint::document_base_url(&self.document, &self.address);
-        let (document, styles, page) = (&self.document, &self.styles, &self.address);
+        let source = extract::Source {
+            document: &self.document,
+            styles: &self.styles,
+            print_styles: Some(&print_styles),
+            base: &base,
+            url: &self.address,
+        };
         match format {
-            ExtractFormat::Markdown => extract::markdown(document, styles, &base, page),
-            ExtractFormat::Text => extract::text(document, styles, &base, page),
-            ExtractFormat::Json => {
-                let title = self.title();
-                extract::json(document, styles, &base, page, title.as_deref())
-            }
+            ExtractFormat::Markdown => extract::markdown(&source),
+            ExtractFormat::Text => extract::text(&source),
+            ExtractFormat::Json => extract::json(&source, self.title().as_deref()),
         }
     }
 }

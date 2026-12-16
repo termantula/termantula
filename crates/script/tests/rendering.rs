@@ -195,6 +195,7 @@ fn scripts_see_what_the_browser_draws_the_page_with() {
         width: 400.0,
         height: 200.0,
         scripting: true,
+        print: false,
     });
     let _ = scripts.run(report, "test.js", &mut document);
     assert_eq!(

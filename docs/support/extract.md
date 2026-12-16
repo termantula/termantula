@@ -24,15 +24,25 @@ gives its whole body, without the parts left out below.
 
 *supported.*
 
-Elements with `display: none`, text in elements with `visibility: hidden`
-and elements with `aria-hidden="true"`; `<nav>`, `<aside>` and the roles
+Elements with `display: none`, on the screen or when the page is printed
+(the page is styled a second time, with `@media print` matching instead of
+`@media screen`), text in elements with `visibility: hidden` and elements
+with `aria-hidden="true"`; `<nav>`, `<aside>` and the roles
 `navigation`, `banner`, `contentinfo`, `complementary` and `search`;
 `<header>` and `<footer>` unless they are in an `<article>`, `<section>`,
 `<aside>`, `<nav>` or the main content (then they belong to it, as the
 HTML accessibility mappings say); form controls; scripts, styles,
 templates, frames, canvases, media; and SVG and MathML, whose text is not
-prose. Cookie banners and other clutter that is not marked as such are not
-yet recognised.
+prose.
+
+Print styles are how sites say what is not content: Wikipedia hides its
+edit links, "citation needed" tags, hatnotes, category list and protection
+icon (`.noprint`), MDN its "Baseline" badge and feedback footer, the RFC
+editor its "back to top" arrows. Sites without print styles (the Rust blog,
+the Rust Book, GitHub) gain nothing. The second styling costs about a fifth
+more time (about 13 ms on the Wikipedia page, in a release build). Cookie
+banners and other clutter that is not marked as such are not yet
+recognised.
 
 ### Markdown
 

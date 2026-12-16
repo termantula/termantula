@@ -22,6 +22,10 @@ pub struct Viewport {
     /// Whether the page's scripts run, for `@media (scripting)` and to hide
     /// `<noscript>`.
     pub scripting: bool,
+    /// Whether the page is styled for printing: `@media print` matches,
+    /// and `@media screen` doesn't. Extraction uses it to leave out what a
+    /// page hides when printed.
+    pub print: bool,
 }
 
 impl Default for Viewport {
@@ -31,6 +35,7 @@ impl Default for Viewport {
             width: 640.0,
             height: 384.0,
             scripting: false,
+            print: false,
         }
     }
 }
@@ -47,10 +52,21 @@ pub struct MediaQueryList {
 struct MediaQuery {
     /// Whether it starts with `not`, which negates the whole query.
     negated: bool,
-    /// Whether the media type (`all`, `screen`, `print`...) is one we are.
-    type_matches: bool,
+    /// The media type: `all` (or none written), `screen`, `print`, or
+    /// another, which matches nothing.
+    media_type: MediaType,
     /// The conditions after the type, if any.
     condition: Option<Condition>,
+}
+
+/// A media type. See https://www.w3.org/TR/mediaqueries-4/#media-types
+#[derive(Debug, Clone, Copy, PartialEq)]
+enum MediaType {
+    All,
+    Screen,
+    Print,
+    /// An old type like `tv` or `handheld`, which now matches nothing.
+    Other,
 }
 
 /// A test on the viewport, such as `(min-width: 600px) and (hover)`.
@@ -151,7 +167,7 @@ pub(crate) fn parse_media_query_list(input: &mut Parser) -> MediaQueryList {
                 while input.next().is_ok() {}
                 MediaQuery {
                     negated: false,
-                    type_matches: false,
+                    media_type: MediaType::Other,
                     condition: None,
                 }
             });
@@ -168,7 +184,13 @@ impl MediaQuery {
             Some(condition) => condition.evaluate(viewport) == Some(true),
             None => true,
         };
-        let result = self.type_matches && condition;
+        let type_matches = match self.media_type {
+            MediaType::All => true,
+            MediaType::Screen => !viewport.print,
+            MediaType::Print => viewport.print,
+            MediaType::Other => false,
+        };
+        let result = type_matches && condition;
         result != self.negated
     }
 }
@@ -292,7 +314,7 @@ fn parse_query(input: &mut Parser) -> Result<MediaQuery, Error> {
         input.expect_exhausted()?;
         return Ok(MediaQuery {
             negated: false,
-            type_matches: true,
+            media_type: MediaType::All,
             condition: Some(condition),
         });
     }
@@ -304,13 +326,14 @@ fn parse_query(input: &mut Parser) -> Result<MediaQuery, Error> {
         negated = word == "not";
         word = input.expect_ident_cloned()?.to_ascii_lowercase();
     }
-    let type_matches = match word.as_str() {
-        "all" | "screen" => true,
+    let media_type = match word.as_str() {
+        "all" => MediaType::All,
+        "screen" => MediaType::Screen,
+        "print" => MediaType::Print,
         // These words cannot be a media type.
         "not" | "only" | "and" | "or" | "layer" => return Err(input.new_error_for_next_token()),
-        // `print`, and old types like `tv` and `handheld`, which now
-        // match nothing.
-        _ => false,
+        // Old types like `tv` and `handheld`, which now match nothing.
+        _ => MediaType::Other,
     };
     let condition = if input
         .try_parse(|input| input.expect_ident_matching("and"))
@@ -324,7 +347,7 @@ fn parse_query(input: &mut Parser) -> Result<MediaQuery, Error> {
     input.expect_exhausted()?;
     Ok(MediaQuery {
         negated,
-        type_matches,
+        media_type,
         condition,
     })
 }

@@ -21,6 +21,7 @@ fn viewport(width: f32, height: f32) -> style::Viewport {
         width,
         height,
         scripting: false,
+        print: false,
     }
 }
 

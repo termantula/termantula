@@ -5,8 +5,6 @@ input_file: tests/pages/real/urlo-release-ub.html
 ---
 # Help! Undefined behaviour in release but not in debug builds
 
-[help](https://users.rust-lang.org/c/help/5)
-
 [Joraspberry](https://users.rust-lang.org/u/Joraspberry) December 2, 2026, 8:35pm 1
 
 TLDR:-

@@ -2,40 +2,69 @@
 
 use dom::Document;
 use style::{StyleSource, Styles, Stylesheet, Viewport, compute_styles, style_sources};
+use termantula_extract::Source;
 use url::Url;
 
-/// `html` parsed and styled, as if it came from
-/// https://example.com/dir/page, which is also returned.
-fn page(html: &str) -> (Document, Styles, Url) {
-    let url = Url::parse("https://example.com/dir/page").expect("valid URL");
-    let document = Document::parse(html);
-    let sheets: Vec<Stylesheet> = style_sources(&document)
-        .into_iter()
-        .filter_map(|source| match source {
-            StyleSource::Inline { css, media } => Some(Stylesheet::parse_for_media(&css, &media)),
-            StyleSource::Link { .. } => None,
-        })
-        .collect();
-    let styles = compute_styles(&document, &sheets, &Viewport::default());
-    (document, styles, url)
+/// A page, parsed and styled for a screen and for print, as if it came
+/// from https://example.com/dir/page.
+struct Page {
+    document: Document,
+    styles: Styles,
+    print_styles: Styles,
+    url: Url,
+}
+
+impl Page {
+    fn new(html: &str) -> Page {
+        let url = Url::parse("https://example.com/dir/page").expect("valid URL");
+        let document = Document::parse(html);
+        let sheets: Vec<Stylesheet> = style_sources(&document)
+            .into_iter()
+            .filter_map(|source| match source {
+                StyleSource::Inline { css, media } => {
+                    Some(Stylesheet::parse_for_media(&css, &media))
+                }
+                StyleSource::Link { .. } => None,
+            })
+            .collect();
+        let styles = compute_styles(&document, &sheets, &Viewport::default());
+        let print = Viewport {
+            print: true,
+            ..Viewport::default()
+        };
+        let print_styles = compute_styles(&document, &sheets, &print);
+        Page {
+            document,
+            styles,
+            print_styles,
+            url,
+        }
+    }
+
+    fn source(&self) -> Source<'_> {
+        Source {
+            document: &self.document,
+            styles: &self.styles,
+            print_styles: Some(&self.print_styles),
+            base: &self.url,
+            url: &self.url,
+        }
+    }
 }
 
 /// The Markdown for `html`.
 fn markdown(html: &str) -> String {
-    let (document, styles, url) = page(html);
-    termantula_extract::markdown(&document, &styles, &url, &url)
+    termantula_extract::markdown(&Page::new(html).source())
 }
 
 /// The plain text for `html`.
 fn text(html: &str) -> String {
-    let (document, styles, url) = page(html);
-    termantula_extract::text(&document, &styles, &url, &url)
+    termantula_extract::text(&Page::new(html).source())
 }
 
 /// The JSON for `html`, with the title "Page".
 fn json(html: &str) -> String {
-    let (document, styles, url) = page(html);
-    termantula_extract::json(&document, &styles, &url, &url, Some("Page"))
+    termantula_extract::json(&Page::new(html).source(), Some("Page"))
 }
 
 #[test]
@@ -237,4 +266,15 @@ fn an_inline_element_holding_a_heading_is_a_block() {
     let html = "<section><header style='display: inline-block'><h2>Title</h2></header>\
                 <p>Text <span><b>bold</b></span></p></section>";
     assert_eq!(markdown(html), "## Title\n\nText **bold**\n");
+}
+
+#[test]
+fn what_the_page_hides_in_print_is_left_out() {
+    // Wikipedia's `.noprint`; MDN's article footer.
+    let html = "<style>@media print { .noprint, footer { display: none } }\
+                @media screen { .print-only { display: none } }</style>\
+                <main><p>Text<span class=noprint> [edit]</span></p>\
+                <p class=print-only>Printed from example.com</p>\
+                <footer>Was this page helpful?</footer></main>";
+    assert_eq!(markdown(html), "Text\n");
 }

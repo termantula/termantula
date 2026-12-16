@@ -49,8 +49,9 @@ milestone 6; fix one, add or update its snapshot, and strike it here.
 Extraction (`--extract`, in each `<name>-extract.snap`): every page gives
 its article without the site's navigation. ~~Headings that are links
 to themselves keep the link~~ (fixed). To do: Wikipedia's species
-box is a table of mixed rows; MDN's "Baseline" badge and Wikipedia's
-"semi-protected" icon come before the text.
+box is a table of mixed rows. ~~MDN's "Baseline" badge and Wikipedia's
+"semi-protected" icon come before the text~~ (fixed: what a page hides in
+print is left out).
 
 Older pages:
 

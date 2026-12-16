@@ -5,8 +5,6 @@ input_file: tests/pages/real/docs-rs-serde.html
 ---
 # Crate serde
 
-[Source](https://docs.rs/serde/latest/src/serde/lib.rs.html#1-285)
-
 ## Serde
 
 Serde is a framework for ***ser***ializing and ***de***serializing Rust data structures efficiently and generically.
