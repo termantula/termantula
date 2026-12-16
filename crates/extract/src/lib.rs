@@ -1,0 +1,825 @@
+//! Termantula's extractor: the main content of a page, as Markdown.
+//!
+//! It works from the DOM and the computed styles, not from the painted
+//! page: what CSS hides is left out, and the page's own structure
+//! (headings, lists, tables, code) becomes Markdown's.
+//!
+//! The main content is the element the page marks as such (`<main>`,
+//! `role="main"`, or its only `<article>`), or else the `<body>`. Inside it,
+//! navigation, sidebars, page headers and footers, form controls and hidden
+//! elements are left out.
+
+use dom::{Document, Element, NodeId};
+use style::{Display, Styles, Visibility};
+use url::Url;
+
+/// The main content of `document`, styled by `styles`, as Markdown. Links
+/// and images are resolved against `base`, the document's base URL.
+pub fn markdown(document: &Document, styles: &Styles, base: &Url) -> String {
+    let extractor = Extractor {
+        document,
+        styles,
+        base,
+    };
+    let root = main_content(document, styles);
+    let mut blocks = Vec::new();
+    extractor.flow_element(root, &mut blocks);
+    let mut text = join_blocks(&blocks);
+    if !text.is_empty() {
+        text.push('\n');
+    }
+    text
+}
+
+/// The element that holds the page's main content: the first `<main>` or
+/// element with `role="main"` that is shown, or else the page's only
+/// `<article>`, or else the `<body>`. (The document itself if it has no
+/// body.)
+pub fn main_content(document: &Document, styles: &Styles) -> NodeId {
+    let mut articles = Vec::new();
+    let mut body = None;
+    let mut stack = vec![document.root()];
+    while let Some(node) = stack.pop() {
+        if let Some(element) = document.node(node).as_element() {
+            if !is_shown(styles, node) {
+                continue;
+            }
+            let name = element.name();
+            if element.is_html() && (name == "main" || has_role(element, "main")) {
+                return node;
+            }
+            if element.is_html() && name == "article" {
+                articles.push(node);
+            }
+            if element.is_html() && name == "body" && body.is_none() {
+                body = Some(node);
+            }
+        }
+        stack.extend(document.flat_children(node).iter().rev());
+    }
+    match articles.as_slice() {
+        [article] => *article,
+        _ => body.unwrap_or(document.root()),
+    }
+}
+
+/// A piece of the Markdown output, separated from the next by a blank
+/// line.
+struct Block {
+    text: String,
+    /// Whether it is a list, which goes straight after the text of the
+    /// list item it is in, without a blank line.
+    is_list: bool,
+}
+
+impl Block {
+    fn new(text: String) -> Block {
+        Block {
+            text,
+            is_list: false,
+        }
+    }
+}
+
+/// Joins blocks with blank lines between them.
+fn join_blocks(blocks: &[Block]) -> String {
+    let texts: Vec<&str> = blocks.iter().map(|block| block.text.as_str()).collect();
+    texts.join("\n\n")
+}
+
+/// Walks the main content, writing Markdown.
+struct Extractor<'a> {
+    document: &'a Document,
+    styles: &'a Styles,
+    base: &'a Url,
+}
+
+impl Extractor<'_> {
+    /// Adds the blocks for the content of element `node`, which is
+    /// block-level: its block-level children become blocks of their own,
+    /// and each run of inline content between them a paragraph.
+    fn flow_element(&self, node: NodeId, blocks: &mut Vec<Block>) {
+        let mut paragraph = String::new();
+        self.flow_children(node, &mut paragraph, blocks);
+        push_paragraph(&mut paragraph, blocks);
+    }
+
+    /// As [`Extractor::flow_element`], with the paragraph so far in
+    /// `paragraph`, which the children's inline content goes on.
+    fn flow_children(&self, node: NodeId, paragraph: &mut String, blocks: &mut Vec<Block>) {
+        for &child in self.document.flat_children(node).iter() {
+            let Some(element) = self.document.node(child).as_element() else {
+                paragraph.push_str(&self.inline(child));
+                continue;
+            };
+            if self.is_left_out(child, element) {
+                continue;
+            }
+            let Some(style) = self.styles.get(child) else {
+                continue;
+            };
+            if style.display == Display::Contents {
+                // No box of its own: its children are in this one.
+                self.flow_children(child, paragraph, blocks);
+            } else if is_block_level(style.display) || is_structure(element) {
+                push_paragraph(paragraph, blocks);
+                self.block(child, element, blocks);
+            } else {
+                paragraph.push_str(&self.inline(child));
+            }
+        }
+    }
+
+    /// Adds the blocks for block-level element `node`.
+    fn block(&self, node: NodeId, element: &Element, blocks: &mut Vec<Block>) {
+        let name = if element.is_html() {
+            element.name()
+        } else {
+            ""
+        };
+        match name {
+            "h1" | "h2" | "h3" | "h4" | "h5" | "h6" => {
+                let level = name[1..].parse::<usize>().unwrap_or(1);
+                let text = finish_inline(&self.inline_children(node)).replace("\\\n", " ");
+                if !text.is_empty() {
+                    blocks.push(Block::new(format!("{} {text}", "#".repeat(level))));
+                }
+            }
+            "pre" => {
+                if let Some(code) = self.code_block(node, element) {
+                    blocks.push(Block::new(code));
+                }
+            }
+            "ul" | "ol" | "menu" => {
+                if let Some(list) = self.list(node, element) {
+                    blocks.push(Block {
+                        text: list,
+                        is_list: true,
+                    });
+                }
+            }
+            "blockquote" => {
+                let mut inner = Vec::new();
+                self.flow_element(node, &mut inner);
+                if !inner.is_empty() {
+                    blocks.push(Block::new(prefix_lines(&join_blocks(&inner), ">")));
+                }
+            }
+            "hr" => blocks.push(Block::new("---".to_string())),
+            "table" => self.table(node, blocks),
+            "dt" => {
+                let text = finish_inline(&self.inline_children(node));
+                if !text.is_empty() {
+                    blocks.push(Block::new(format!("**{text}**")));
+                }
+            }
+            _ => self.flow_element(node, blocks),
+        }
+    }
+
+    /// The Markdown for inline content: a text node, or an inline element
+    /// and what is in it. Spaces are collapsed later, by
+    /// [`finish_inline`].
+    fn inline(&self, node: NodeId) -> String {
+        let document = self.document;
+        if let Some(text) = document.node(node).as_text() {
+            let shown = document
+                .node(node)
+                .parent()
+                .and_then(|parent| self.styles.get(parent))
+                .is_none_or(|style| style.visibility == Visibility::Visible);
+            return if shown {
+                escape(&collapse_spaces(text))
+            } else {
+                String::new()
+            };
+        }
+        let Some(element) = document.node(node).as_element() else {
+            return String::new();
+        };
+        if self.is_left_out(node, element) {
+            return String::new();
+        }
+        let Some(style) = self.styles.get(node) else {
+            return String::new();
+        };
+        let name = if element.is_html() {
+            element.name()
+        } else {
+            ""
+        };
+        let text = match name {
+            "br" => "\\\n".to_string(),
+            "a" => self.link(node, element),
+            "img" => self.image(element),
+            "strong" | "b" => wrap(&self.inline_children(node), "**"),
+            "em" | "i" => wrap(&self.inline_children(node), "*"),
+            "code" | "kbd" | "samp" | "tt" => code_span(&collapse_spaces(&self.raw_text(node))),
+            _ => self.inline_children(node),
+        };
+        // A block in inline content (a `<div>` in a link) is set apart
+        // from the text around it.
+        if is_block_level(style.display) {
+            format!(" {text} ")
+        } else {
+            text
+        }
+    }
+
+    /// The Markdown for the content of element `node`, as inline content.
+    fn inline_children(&self, node: NodeId) -> String {
+        let mut text = String::new();
+        for &child in self.document.flat_children(node).iter() {
+            text.push_str(&self.inline(child));
+        }
+        text
+    }
+
+    /// A link, `[text](url)`, or just its text if it goes nowhere we can
+    /// follow.
+    fn link(&self, node: NodeId, element: &Element) -> String {
+        let text = self.inline_children(node);
+        let label = finish_inline(&text);
+        if label.is_empty() {
+            return String::new();
+        }
+        match element.attribute("href").and_then(|href| self.url(href)) {
+            Some(url) => {
+                // Spaces go outside the brackets, as in the text.
+                let lead = if text.starts_with(char::is_whitespace) {
+                    " "
+                } else {
+                    ""
+                };
+                let trail = if text.ends_with(char::is_whitespace) {
+                    " "
+                } else {
+                    ""
+                };
+                format!("{lead}[{label}]({url}){trail}")
+            }
+            None => text,
+        }
+    }
+
+    /// An image, `![alt](url)`, or nothing if it has no `alt` text.
+    fn image(&self, element: &Element) -> String {
+        let alt = escape(&collapse_spaces(element.attribute("alt").unwrap_or("")));
+        let alt = alt.trim();
+        if alt.is_empty() {
+            return String::new();
+        }
+        match element.attribute("src").and_then(|src| self.url(src)) {
+            Some(url) => format!("![{alt}]({url})"),
+            None => alt.to_string(),
+        }
+    }
+
+    /// `href` resolved against the base URL, if it is a link that can be
+    /// followed (not `javascript:`).
+    fn url(&self, href: &str) -> Option<String> {
+        let url = self.base.join(href.trim()).ok()?;
+        if !matches!(url.scheme(), "http" | "https" | "mailto" | "ftp" | "file") {
+            return None;
+        }
+        // Parentheses would end the link early.
+        Some(
+            url.as_str()
+                .replace('(', "%28")
+                .replace(')', "%29")
+                .replace(' ', "%20"),
+        )
+    }
+
+    /// A fenced code block for `<pre>` element `node`, with the language
+    /// its `language-*` class names, if any.
+    fn code_block(&self, node: NodeId, element: &Element) -> Option<String> {
+        let text = self.raw_text(node);
+        let text = text.trim_end_matches(['\n', ' ', '\t']);
+        if text.trim().is_empty() {
+            return None;
+        }
+        let code = self
+            .document
+            .flat_children(node)
+            .iter()
+            .find_map(|&child| self.document.node(child).as_element())
+            .filter(|child| child.name() == "code");
+        let language = language(element)
+            .or_else(|| code.and_then(language))
+            .unwrap_or_default();
+        let fence = "`".repeat(longest_run(text, '`').max(2) + 1);
+        Some(format!("{fence}{language}\n{text}\n{fence}"))
+    }
+
+    /// The text in element `node` as written, without control characters
+    /// other than newlines and tabs, leaving out what is hidden.
+    fn raw_text(&self, node: NodeId) -> String {
+        let mut text = String::new();
+        for &child in self.document.flat_children(node).iter() {
+            match self.document.node(child).as_element() {
+                Some(element) => {
+                    if !self.is_left_out(child, element) && self.styles.get(child).is_some() {
+                        text.push_str(&self.raw_text(child));
+                    }
+                }
+                None => {
+                    if let Some(more) = self.document.node(child).as_text() {
+                        text.extend(
+                            more.chars()
+                                .filter(|&c| !c.is_control() || c == '\n' || c == '\t'),
+                        );
+                    }
+                }
+            }
+        }
+        text
+    }
+
+    /// A list, one item to a line, with `- ` or numbers.
+    fn list(&self, node: NodeId, element: &Element) -> Option<String> {
+        let ordered = element.name() == "ol";
+        let mut number = element
+            .attribute("start")
+            .and_then(|start| start.trim().parse::<i64>().ok())
+            .unwrap_or(1);
+        let mut items = Vec::new();
+        for &child in self.document.flat_children(node).iter() {
+            let Some(item) = self.document.node(child).as_element() else {
+                continue;
+            };
+            if self.is_left_out(child, item) || self.styles.get(child).is_none() {
+                continue;
+            }
+            let mut blocks = Vec::new();
+            self.flow_element(child, &mut blocks);
+            if blocks.is_empty() {
+                continue;
+            }
+            let marker = if ordered {
+                let marker = format!("{number}. ");
+                number = number.saturating_add(1);
+                marker
+            } else {
+                "- ".to_string()
+            };
+            items.push(list_item(&marker, &blocks));
+        }
+        if items.is_empty() {
+            None
+        } else {
+            Some(items.join("\n"))
+        }
+    }
+
+    /// Adds the blocks for `<table>` element `node`: a Markdown table, or,
+    /// for a table used for layout (one with headings, paragraphs, lists or
+    /// code in its cells), the content of each cell in turn.
+    fn table(&self, node: NodeId, blocks: &mut Vec<Block>) {
+        let rows = self.rows(node);
+        let for_layout = rows.iter().flatten().any(|&cell| self.holds_blocks(cell));
+        if for_layout {
+            for cell in rows.into_iter().flatten() {
+                self.flow_element(cell, blocks);
+            }
+            return;
+        }
+        let mut table: Vec<Vec<String>> = Vec::new();
+        for row in rows {
+            let mut cells = Vec::new();
+            for cell in row {
+                let text = finish_inline(&self.inline_children(cell))
+                    .replace("\\\n", " ")
+                    .replace('|', "\\|");
+                let span = self
+                    .document
+                    .node(cell)
+                    .as_element()
+                    .and_then(|element| element.attribute("colspan"))
+                    .and_then(|span| span.trim().parse::<usize>().ok())
+                    .unwrap_or(1)
+                    .clamp(1, 50);
+                cells.push(text);
+                cells.extend(std::iter::repeat_n(String::new(), span - 1));
+            }
+            if cells.iter().any(|cell| !cell.is_empty()) {
+                table.push(cells);
+            }
+        }
+        let columns = table.iter().map(Vec::len).max().unwrap_or(0);
+        if columns == 0 {
+            return;
+        }
+        let mut lines = Vec::new();
+        for (index, row) in table.iter_mut().enumerate() {
+            row.resize(columns, String::new());
+            lines.push(format!("| {} |", row.join(" | ")));
+            if index == 0 {
+                lines.push(format!("|{}", " --- |".repeat(columns)));
+            }
+        }
+        blocks.push(Block::new(lines.join("\n")));
+    }
+
+    /// The rows of table `node`, each a list of its shown cells, from the
+    /// table itself and its `<thead>`, `<tbody>` and `<tfoot>`.
+    fn rows(&self, node: NodeId) -> Vec<Vec<NodeId>> {
+        let mut rows = Vec::new();
+        for &child in self.shown_children(node).iter() {
+            match self.element_name(child) {
+                "tr" => rows.push(self.cells(child)),
+                "thead" | "tbody" | "tfoot" => {
+                    for &row in self.shown_children(child).iter() {
+                        if self.element_name(row) == "tr" {
+                            rows.push(self.cells(row));
+                        }
+                    }
+                }
+                _ => {}
+            }
+        }
+        rows
+    }
+
+    /// The shown `<td>` and `<th>` cells of row `row`.
+    fn cells(&self, row: NodeId) -> Vec<NodeId> {
+        self.shown_children(row)
+            .into_iter()
+            .filter(|&cell| matches!(self.element_name(cell), "td" | "th"))
+            .collect()
+    }
+
+    /// The element children of `node` that are shown and not left out.
+    fn shown_children(&self, node: NodeId) -> Vec<NodeId> {
+        self.document
+            .flat_children(node)
+            .iter()
+            .copied()
+            .filter(|&child| {
+                self.document
+                    .node(child)
+                    .as_element()
+                    .is_some_and(|element| !self.is_left_out(child, element))
+                    && self.styles.get(child).is_some()
+            })
+            .collect()
+    }
+
+    /// The name of element `node`, or "" if it isn't an HTML element.
+    fn element_name(&self, node: NodeId) -> &str {
+        match self.document.node(node).as_element() {
+            Some(element) if element.is_html() => element.name(),
+            _ => "",
+        }
+    }
+
+    /// Whether `node` holds a heading, paragraph, list, code block, quote
+    /// or table: content that doesn't fit in a cell of a Markdown table.
+    fn holds_blocks(&self, node: NodeId) -> bool {
+        let mut stack: Vec<NodeId> = self.shown_children(node);
+        while let Some(child) = stack.pop() {
+            if matches!(
+                self.element_name(child),
+                "h1" | "h2"
+                    | "h3"
+                    | "h4"
+                    | "h5"
+                    | "h6"
+                    | "p"
+                    | "ul"
+                    | "ol"
+                    | "pre"
+                    | "blockquote"
+                    | "table"
+            ) {
+                return true;
+            }
+            stack.extend(self.shown_children(child));
+        }
+        false
+    }
+
+    /// Whether element `node` and what is in it are left out: it is
+    /// hidden, or it is navigation, a sidebar, a page header or footer, a
+    /// form control, or something with no text to give (a script, an
+    /// SVG drawing).
+    fn is_left_out(&self, node: NodeId, element: &Element) -> bool {
+        if !is_shown(self.styles, node) || element.attribute("aria-hidden") == Some("true") {
+            return true;
+        }
+        let landmark = [
+            "navigation",
+            "banner",
+            "contentinfo",
+            "complementary",
+            "search",
+        ]
+        .iter()
+        .any(|role| has_role(element, role));
+        if landmark {
+            return true;
+        }
+        if !element.is_html() {
+            // SVG drawings and MathML; their text is not prose.
+            return true;
+        }
+        match element.name() {
+            "nav" | "aside" | "script" | "style" | "template" | "iframe" | "canvas" | "video"
+            | "audio" | "object" | "embed" | "input" | "button" | "select" | "textarea" => true,
+            // A header or footer is the page's own unless it is in an
+            // article, a section, the main content or a sidebar.
+            // See https://www.w3.org/TR/html-aam-1.0/#el-header
+            "header" | "footer" => !self.is_in_section(node),
+            _ => false,
+        }
+    }
+
+    /// Whether `node` is inside an `<article>`, `<aside>`, `<main>`,
+    /// `<nav>` or `<section>`, or an element with `role="main"`.
+    fn is_in_section(&self, node: NodeId) -> bool {
+        let mut parent = self.document.node(node).parent();
+        while let Some(ancestor) = parent {
+            if let Some(element) = self.document.node(ancestor).as_element()
+                && element.is_html()
+                && (matches!(
+                    element.name(),
+                    "article" | "aside" | "main" | "nav" | "section"
+                ) || has_role(element, "main"))
+            {
+                return true;
+            }
+            parent = self.document.node(ancestor).parent();
+        }
+        false
+    }
+}
+
+/// Whether element `node` has a box: it has a computed style, and its
+/// `display` is not `none`.
+fn is_shown(styles: &Styles, node: NodeId) -> bool {
+    styles
+        .get(node)
+        .is_some_and(|style| style.display != Display::None)
+}
+
+/// Whether `element`'s `role` attribute names `role`.
+fn has_role(element: &Element, role: &str) -> bool {
+    element.attribute("role").is_some_and(|roles| {
+        roles
+            .split_ascii_whitespace()
+            .any(|name| name.eq_ignore_ascii_case(role))
+    })
+}
+
+/// Whether boxes with this `display` start a new line (are block-level).
+fn is_block_level(display: Display) -> bool {
+    !matches!(
+        display,
+        Display::Inline
+            | Display::InlineBlock
+            | Display::InlineFlex
+            | Display::InlineGrid
+            | Display::InlineTable
+            | Display::Contents
+            | Display::None
+    )
+}
+
+/// Whether `element` is part of a document's structure that Markdown
+/// writes as a block of its own (a heading, paragraph, list, code block,
+/// table, quote or rule), whatever its `display`: the Rust blog's headings
+/// are `inline-block`.
+fn is_structure(element: &Element) -> bool {
+    element.is_html()
+        && matches!(
+            element.name(),
+            "h1" | "h2"
+                | "h3"
+                | "h4"
+                | "h5"
+                | "h6"
+                | "p"
+                | "ul"
+                | "ol"
+                | "pre"
+                | "table"
+                | "blockquote"
+                | "hr"
+        )
+}
+
+/// Turns the inline content collected so far into a paragraph, if it has
+/// any text.
+fn push_paragraph(paragraph: &mut String, blocks: &mut Vec<Block>) {
+    let text = finish_inline(paragraph);
+    paragraph.clear();
+    if !text.is_empty() {
+        blocks.push(Block::new(escape_line_starts(&text)));
+    }
+}
+
+/// Inline content made tidy: runs of spaces collapsed into one, and none
+/// at the start or end of a line.
+fn finish_inline(text: &str) -> String {
+    let lines: Vec<String> = text
+        .split('\n')
+        .map(|line| {
+            line.split(' ')
+                .filter(|word| !word.is_empty())
+                .collect::<Vec<_>>()
+                .join(" ")
+        })
+        .collect();
+    let text = lines.join("\n");
+    // No hard break at the end, or before another.
+    let mut text = text.trim().to_string();
+    while let Some(rest) = text.strip_suffix('\\') {
+        text = rest.trim_end().to_string();
+    }
+    text
+}
+
+/// Text with each run of whitespace made one space, and control
+/// characters removed. A no-break space is kept as a space.
+/// See https://www.w3.org/TR/css-text-3/#white-space-phase-1
+fn collapse_spaces(text: &str) -> String {
+    let mut out = String::with_capacity(text.len());
+    let mut space = false;
+    for c in text.chars() {
+        if c.is_whitespace() {
+            space = true;
+        } else if !c.is_control() {
+            if space {
+                out.push(' ');
+                space = false;
+            }
+            out.push(c);
+        }
+    }
+    if space {
+        out.push(' ');
+    }
+    out
+}
+
+/// Text with the characters that Markdown would read as markup escaped:
+/// `\`, `*`, `` ` ``, `[`, `]`, `<`, and `_` at the edge of a word (inside
+/// one, as in `snake_case`, it is not markup).
+fn escape(text: &str) -> String {
+    let chars: Vec<char> = text.chars().collect();
+    let mut out = String::with_capacity(text.len());
+    for (index, &c) in chars.iter().enumerate() {
+        let markup = match c {
+            '\\' | '*' | '`' | '[' | ']' | '<' => true,
+            '_' => {
+                let before = index
+                    .checked_sub(1)
+                    .and_then(|before| chars.get(before))
+                    .is_some_and(|c| c.is_alphanumeric());
+                let after = chars.get(index + 1).is_some_and(|c| c.is_alphanumeric());
+                !(before && after)
+            }
+            _ => false,
+        };
+        if markup {
+            out.push('\\');
+        }
+        out.push(c);
+    }
+    out
+}
+
+/// A paragraph with the starts of its lines escaped where Markdown would
+/// read them as a heading, list, quote or rule: `#`, `-`, `+`, `>`, `=`,
+/// or a number and a dot.
+fn escape_line_starts(text: &str) -> String {
+    let lines: Vec<String> = text
+        .split('\n')
+        .map(|line| {
+            let digits = line.chars().take_while(char::is_ascii_digit).count();
+            let numbered = digits > 0 && line[digits..].starts_with(['.', ')']);
+            if line.starts_with(['#', '-', '+', '>', '=']) {
+                format!("\\{line}")
+            } else if numbered {
+                format!("{}\\{}", &line[..digits], &line[digits..])
+            } else {
+                line.to_string()
+            }
+        })
+        .collect();
+    lines.join("\n")
+}
+
+/// `text` between `mark`s (`**` for bold), with the spaces at its edges
+/// outside them, as Markdown needs. Nothing if it has no text.
+fn wrap(text: &str, mark: &str) -> String {
+    let inner = text.trim();
+    if inner.is_empty() {
+        return text.to_string();
+    }
+    let lead = if text.starts_with(char::is_whitespace) {
+        " "
+    } else {
+        ""
+    };
+    let trail = if text.ends_with(char::is_whitespace) {
+        " "
+    } else {
+        ""
+    };
+    format!("{lead}{mark}{inner}{mark}{trail}")
+}
+
+/// Inline code: `text` between backticks, more of them than any run of
+/// backticks in it.
+fn code_span(text: &str) -> String {
+    let inner = text.trim();
+    if inner.is_empty() {
+        return text.to_string();
+    }
+    let ticks = "`".repeat(longest_run(inner, '`') + 1);
+    // A backtick at an edge needs a space between it and the fence.
+    let pad = if inner.starts_with('`') || inner.ends_with('`') {
+        " "
+    } else {
+        ""
+    };
+    let lead = if text.starts_with(' ') { " " } else { "" };
+    let trail = if text.ends_with(' ') { " " } else { "" };
+    format!("{lead}{ticks}{pad}{inner}{pad}{ticks}{trail}")
+}
+
+/// The longest run of `c` in `text`.
+fn longest_run(text: &str, c: char) -> usize {
+    let mut longest = 0;
+    let mut run = 0;
+    for next in text.chars() {
+        if next == c {
+            run += 1;
+            longest = longest.max(run);
+        } else {
+            run = 0;
+        }
+    }
+    longest
+}
+
+/// The language a `language-*` or `lang-*` class on `element` names.
+fn language(element: &Element) -> Option<String> {
+    element
+        .attribute("class")?
+        .split_ascii_whitespace()
+        .find_map(|class| {
+            class
+                .strip_prefix("language-")
+                .or_else(|| class.strip_prefix("lang-"))
+        })
+        .filter(|name| {
+            name.chars()
+                .all(|c| c.is_ascii_alphanumeric() || matches!(c, '-' | '+' | '#' | '_'))
+        })
+        .map(str::to_string)
+}
+
+/// A list item: `marker` before its first line, and its other lines
+/// indented to line up with the first. A list in the item goes straight
+/// after the text before it; other blocks have a blank line between.
+fn list_item(marker: &str, blocks: &[Block]) -> String {
+    let mut text = String::new();
+    for (index, block) in blocks.iter().enumerate() {
+        if index > 0 {
+            text.push_str(if block.is_list { "\n" } else { "\n\n" });
+        }
+        text.push_str(&block.text);
+    }
+    let indent = " ".repeat(marker.len());
+    let mut out = String::new();
+    for (index, line) in text.split('\n').enumerate() {
+        if index == 0 {
+            out.push_str(marker);
+        } else {
+            out.push('\n');
+            if !line.is_empty() {
+                out.push_str(&indent);
+            }
+        }
+        out.push_str(line);
+    }
+    out
+}
+
+/// `text` with `prefix` and a space before each line (just `prefix` before
+/// an empty one).
+fn prefix_lines(text: &str, prefix: &str) -> String {
+    let lines: Vec<String> = text
+        .split('\n')
+        .map(|line| {
+            if line.is_empty() {
+                prefix.to_string()
+            } else {
+                format!("{prefix} {line}")
+            }
+        })
+        .collect();
+    lines.join("\n")
+}

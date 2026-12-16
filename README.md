@@ -30,6 +30,7 @@ cargo run -- example.com                         # the same: https:// is added
 cargo run -- "tarantula moulting"                # search DuckDuckGo Lite
 cargo run -- --dump https://example.com          # print a page as text
 cargo run -- --dump --width 60 page.html         # a local file, 60 columns wide
+cargo run -- --extract https://example.com       # print the main content as Markdown
 cargo run -- --dump-dom https://example.com      # print the parsed tree
 cargo run -- --dump-styles https://example.com   # print each element's computed style
 cargo run -- --dump-layout https://example.com   # print the CSS box tree
@@ -120,6 +121,7 @@ how to add a page with `scripts/save-page.py`.
 | `crates/style`  | CSS: parsing, selector matching and the cascade     |
 | `crates/layout` | turning the tree into positioned boxes and text     |
 | `crates/paint`  | turning the layout into a display list of cells     |
+| `crates/extract`| a page's main content as Markdown (`--extract`)     |
 | `crates/engine` | loading a page with its stylesheets, ready to show  |
 | `crates/tui`    | the terminal user interface (`ratatui`) and images  |
 | `tests/pages`   | HTML test pages and their snapshots                 |

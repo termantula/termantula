@@ -207,6 +207,13 @@ CI) or **manual**.
   makes the same gap anywhere on a page (an RFC's headings had a blank line
   under some and none under others). Layout dumps no longer match browsers'
   pixels exactly above and below boxes.
+- **Main content by landmarks** (Dec 2026): `--extract` takes the element
+  the page marks as its main content (`<main>`, `role="main"`, or its only
+  `<article>`), or else the `<body>`, and leaves out navigation, sidebars,
+  page headers and footers inside it. Seven of the nine corpus pages mark
+  their content. Scoring blocks by their text and links, as Firefox's
+  Reader View does, was not chosen: it needs many tuned numbers, and is
+  hard to explain when it picks wrongly.
 - **Script time in dumps** (Dec 2026): with `--js on`, each timer or
   request callback may run for 2 seconds, as a script in the page may, and
   all of them for 10 seconds together. At 100 ms each, Wikipedia's module

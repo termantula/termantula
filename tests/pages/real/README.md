@@ -46,6 +46,12 @@ milestone 6; fix one, add or update its snapshot, and strike it here.
 | `rfc9309-robots` | good: ABNF and examples exact | Nothing noted yet. |
 | `urlo-release-ub` | good: every post, with author, date and code | ~~Each post's number comes before its author~~ (fixed: a float in an `inline-block` stays in its text). The forum's own emoji (`:ferris_happy:`) show their codes. |
 
+Extraction (`--extract`, in each `<name>-extract.snap`): every page gives
+its article without the site's navigation. To do: headings that are links
+to themselves (mdBook, MDN, Discourse) keep the link; Wikipedia's species
+box is a table of mixed rows; MDN's "Baseline" badge and Wikipedia's
+"semi-protected" icon come before the text.
+
 Older pages:
 
 - `wikipedia-tarantula`: the species box's geological timeline is a row of

@@ -274,6 +274,18 @@ What scripts can use of the DOM:
 | Custom elements | partial | `customElements.define` and its methods, with upgrades and lifecycle callbacks. |
 | Shadow DOM | partial | `attachShadow`, slots, `:host`, `::slotted` and scoped styles; shadow trees are drawn. |
 
+## Extraction
+
+`termantula --extract <page>` prints the page's main content as Markdown,
+from the DOM and computed styles. Longer notes:
+[support/extract.md](support/extract.md#extraction).
+
+| Feature | Status | Notes |
+| --- | --- | --- |
+| Main content | supported | `<main>` or `role="main"`, else the only `<article>`, else `<body>`. |
+| Left out | supported | Navigation, sidebars, page headers and footers, form controls, scripts, SVG and what CSS or `aria-hidden` hides. |
+| Markdown | partial | Headings, paragraphs, emphasis, code, links, images, lists, code blocks, quotes, rules and tables. Text and JSON output come later. |
+
 ## Networking
 
 Longer notes: [support/net.md](support/net.md#networking).

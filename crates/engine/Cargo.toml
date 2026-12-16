@@ -9,6 +9,7 @@ repository.workspace = true
 
 [dependencies]
 dom = { package = "termantula-dom", path = "../dom", version = "0.3.0" }
+extract = { package = "termantula-extract", path = "../extract", version = "0.3.0" }
 layout = { package = "termantula-layout", path = "../layout", version = "0.3.0" }
 net = { package = "termantula-net", path = "../net", version = "0.3.0" }
 paint = { package = "termantula-paint", path = "../paint", version = "0.3.0" }

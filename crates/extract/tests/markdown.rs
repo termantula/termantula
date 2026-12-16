@@ -1,0 +1,161 @@
+//! Tests for extracting a page's main content as Markdown.
+
+use dom::Document;
+use style::{StyleSource, Stylesheet, Viewport, compute_styles, style_sources};
+use url::Url;
+
+/// The Markdown for `html`, as if it came from https://example.com/dir/page.
+fn markdown(html: &str) -> String {
+    let base = Url::parse("https://example.com/dir/page").expect("valid URL");
+    let document = Document::parse(html);
+    let sheets: Vec<Stylesheet> = style_sources(&document)
+        .into_iter()
+        .filter_map(|source| match source {
+            StyleSource::Inline { css, media } => Some(Stylesheet::parse_for_media(&css, &media)),
+            StyleSource::Link { .. } => None,
+        })
+        .collect();
+    let styles = compute_styles(&document, &sheets, &Viewport::default());
+    termantula_extract::markdown(&document, &styles, &base)
+}
+
+#[test]
+fn the_main_element_is_the_content() {
+    let html = "<header>Site</header><nav><a href=/>Home</a></nav>\
+                <main><h1>Title</h1><p>Text.</p></main><footer>Footer</footer>";
+    assert_eq!(markdown(html), "# Title\n\nText.\n");
+    let html = "<div>Menu</div><div role=main><p>Text.</p></div>";
+    assert_eq!(markdown(html), "Text.\n");
+}
+
+#[test]
+fn the_only_article_is_the_content() {
+    let html = "<p>Intro</p><article><p>Text.</p></article>";
+    assert_eq!(markdown(html), "Text.\n");
+    // With two, neither is chosen.
+    let html = "<p>Intro</p><article><p>One</p></article><article><p>Two</p></article>";
+    assert_eq!(markdown(html), "Intro\n\nOne\n\nTwo\n");
+}
+
+#[test]
+fn without_landmarks_the_body_is_the_content_without_navigation() {
+    let html = "<header><a href=/>Blog</a></header>\
+                <div role=navigation>Menu</div>\
+                <h1>Post</h1><p>Text.</p>\
+                <aside>Related</aside><footer>Footer</footer>";
+    assert_eq!(markdown(html), "# Post\n\nText.\n");
+}
+
+#[test]
+fn an_articles_own_header_and_footer_are_kept() {
+    let html = "<main><article><header><h1>Post</h1><p>By Ann</p></header>\
+                <p>Text.</p><footer>Tags: rust</footer></article></main>";
+    assert_eq!(markdown(html), "# Post\n\nBy Ann\n\nText.\n\nTags: rust\n");
+}
+
+#[test]
+fn inline_markup_becomes_markdown() {
+    let html = "<p>Some <b>bold</b>, <em>emphasis </em>and <code>code()</code>. \
+                See <a href='other#part'>the other page</a>.<br>Next line</p>";
+    assert_eq!(
+        markdown(html),
+        "Some **bold**, *emphasis* and `code()`. See \
+         [the other page](https://example.com/dir/other#part).\\\nNext line\n"
+    );
+}
+
+#[test]
+fn links_without_text_or_somewhere_to_go_are_dropped() {
+    let html = "<h2>Usage<a href='#usage'></a></h2>\
+                <p><a href='javascript:void(0)'>Menu</a> text</p>";
+    assert_eq!(markdown(html), "## Usage\n\nMenu text\n");
+}
+
+#[test]
+fn images_keep_their_alt_text() {
+    let html = "<p><img src=cat.png alt='A cat'> <img src=spacer.gif alt=''></p>";
+    assert_eq!(
+        markdown(html),
+        "![A cat](https://example.com/dir/cat.png)\n"
+    );
+}
+
+#[test]
+fn lists_nest_and_count_from_their_start() {
+    let html = "<ul><li>One<ul><li>Inner</li></ul></li><li>Two</li></ul>\
+                <ol start=3><li>Three</li><li><p>Four</p><p>More</p></li></ol>";
+    assert_eq!(
+        markdown(html),
+        "- One\n  - Inner\n- Two\n\n3. Three\n4. Four\n\n   More\n"
+    );
+}
+
+#[test]
+fn code_blocks_keep_their_lines_and_language() {
+    let html =
+        "<pre><code class='language-rust'>fn main() {\n    let s = \"```\";\n}\n</code></pre>";
+    assert_eq!(
+        markdown(html),
+        "````rust\nfn main() {\n    let s = \"```\";\n}\n````\n"
+    );
+}
+
+#[test]
+fn tables_become_markdown_tables() {
+    let html = "<table><thead><tr><th>Name</th><th>Value</th></tr></thead>\
+                <tbody><tr><td>a | b</td><td><code>1</code></td></tr>\
+                <tr><td colspan=2>wide</td></tr></tbody></table>";
+    assert_eq!(
+        markdown(html),
+        "| Name | Value |\n| --- | --- |\n| a \\| b | `1` |\n| wide |  |\n"
+    );
+}
+
+#[test]
+fn tables_for_layout_give_their_cells_content() {
+    let html = "<table><tr><td><h1>Title</h1><p>Text.</p></td><td>Side</td></tr></table>";
+    assert_eq!(markdown(html), "# Title\n\nText.\n\nSide\n");
+}
+
+#[test]
+fn blockquotes_and_rules() {
+    let html = "<blockquote><p>One</p><p>Two</p></blockquote><hr><p>After</p>";
+    assert_eq!(markdown(html), "> One\n>\n> Two\n\n---\n\nAfter\n");
+}
+
+#[test]
+fn hidden_content_and_form_controls_are_left_out() {
+    let html = "<p>Shown<span style='display: none'> hidden</span>\
+                <span style='visibility: hidden'> invisible</span>\
+                <span aria-hidden=true> icon</span>\
+                <button>Copy</button><input value=x></p>\
+                <script>let x = 1;</script><svg><text>Drawing</text></svg>";
+    assert_eq!(markdown(html), "Shown\n");
+}
+
+#[test]
+fn text_that_looks_like_markdown_is_escaped() {
+    let html = "<p>2 * 3 [note] &lt;tag&gt; _start snake_case</p><p># not a heading</p>\
+                <p>1. not a list</p>";
+    assert_eq!(
+        markdown(html),
+        "2 \\* 3 \\[note\\] \\<tag> \\_start snake_case\n\n\\# not a heading\n\n1\\. not a list\n"
+    );
+}
+
+#[test]
+fn control_characters_are_removed() {
+    let html = "<p>bad\u{1b}[31m red\u{7}</p><pre>line\u{1b}]0;title\u{7}\n\tnext</pre>";
+    assert_eq!(
+        markdown(html),
+        "bad\\[31m red\n\n```\nline]0;title\n\tnext\n```\n"
+    );
+}
+
+#[test]
+fn headings_and_paragraphs_are_blocks_whatever_their_display() {
+    // The Rust blog's headings are `inline-block`.
+    let html = "<style>h2, p { display: inline-block }</style>\
+                <h2>Title</h2><p>One</p><p>Two</p>";
+    assert_eq!(markdown(html), "## Title\n\nOne\n\nTwo\n");
+}

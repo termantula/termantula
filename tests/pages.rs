@@ -11,7 +11,8 @@
 //! Each starts with a `<!-- termantula-fixture url=... -->` comment naming
 //! the page it was saved from, which is used as the base URL. Their
 //! stylesheets were inlined when they were saved. Their snapshots are in
-//! `tests/pages/real/snapshots/`.
+//! `tests/pages/real/snapshots/`, with `<name>-extract.snap` for the main
+//! content as `--extract` gives it.
 //!
 //! Pages run their scripts, and their timers for a second (without
 //! waiting), as `--dump` does, unless they have a
@@ -41,7 +42,7 @@ fn pages_match_their_snapshots() {
         // include the path to this checkout.)
         let base =
             Url::parse(&format!("https://example.com/pages/{name}.html")).expect("valid base URL");
-        check_page(&page, base, "pages/snapshots");
+        check_page(&page, base, "pages/snapshots", false);
     }
 }
 
@@ -57,14 +58,15 @@ fn real_pages_match_their_snapshots() {
         let html = std::fs::read_to_string(&page).expect("read page");
         let base = fixture_url(&html)
             .unwrap_or_else(|| panic!("{} has no termantula-fixture url", page.display()));
-        check_page(&page, base, "pages/real/snapshots");
+        check_page(&page, base, "pages/real/snapshots", true);
     }
 }
 
 /// Renders `page` at [`WIDTH`] columns and compares its text, text styles,
 /// computed styles and layout with the snapshots in `snapshot_dir`
-/// (relative to `tests/`).
-fn check_page(page: &Path, base: Url, snapshot_dir: &str) {
+/// (relative to `tests/`), and, if `extract`, its main content as
+/// `--extract` gives it.
+fn check_page(page: &Path, base: Url, snapshot_dir: &str, extract: bool) {
     let name = file_name(page);
     let html = std::fs::read_to_string(page).expect("read page");
     let viewport = engine::Viewport {
@@ -89,6 +91,7 @@ fn check_page(page: &Path, base: Url, snapshot_dir: &str) {
     let text_styles = painted.dump_styles();
     let styles = loaded.styles.dump(&loaded.document);
     let layout = loaded.layout(WIDTH).dump(&loaded.document);
+    let extracted = extract.then(|| loaded.extract());
 
     let mut settings = insta::Settings::clone_current();
     settings.set_snapshot_path(snapshot_dir);
@@ -99,6 +102,9 @@ fn check_page(page: &Path, base: Url, snapshot_dir: &str) {
         insta::assert_snapshot!(format!("{name}-text-styles"), text_styles);
         insta::assert_snapshot!(format!("{name}-styles"), styles);
         insta::assert_snapshot!(format!("{name}-layout"), layout);
+        if let Some(extracted) = extracted {
+            insta::assert_snapshot!(format!("{name}-extract"), extracted);
+        }
     });
 }
 

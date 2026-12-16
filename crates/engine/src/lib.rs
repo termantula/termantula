@@ -529,6 +529,13 @@ impl Page {
     pub fn paint(&self, columns: usize) -> DisplayList {
         paint::paint(&self.layout(columns), &self.document, &self.url)
     }
+
+    /// The page's main content as Markdown: what the page marks as its
+    /// main content, without navigation, sidebars or what is hidden.
+    pub fn extract(&self) -> String {
+        let base = paint::document_base_url(&self.document, &self.address);
+        extract::markdown(&self.document, &self.styles, &base)
+    }
 }
 
 #[cfg(test)]

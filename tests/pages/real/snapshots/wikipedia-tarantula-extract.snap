@@ -1,0 +1,542 @@
+---
+source: tests/pages.rs
+expression: extracted
+input_file: tests/pages/real/wikipedia-tarantula.html
+---
+# Tarantula
+
+[![Page semi-protected](https://thumb.wikimedia.org/wikipedia/en/thumb/1/1b/Semi-protection-shackle.svg/20px-Semi-protection-shackle.svg.png?utm_source=en.wikipedia.org&utm_campaign=parser&utm_content=thumbnail)](https://en.wikipedia.org/wiki/Wikipedia:Protection_policy#semi)
+
+From Wikipedia, the free encyclopedia
+
+This article is about the spider family, Theraphosidae. For the European tarantula wolf spider, see [Lycosa tarantula](https://en.wikipedia.org/wiki/Lycosa_tarantula). For other uses, see [Tarantula (disambiguation)](https://en.wikipedia.org/wiki/Tarantula_%28disambiguation%29).
+
+Not to be confused with [tarantella](https://en.wikipedia.org/wiki/Tarantella).
+
+| Tarantula Temporal range: Cretaceous–present [PreꞒ](https://en.wikipedia.org/wiki/Precambrian) [Ꞓ](https://en.wikipedia.org/wiki/Cambrian) [O](https://en.wikipedia.org/wiki/Ordovician) [S](https://en.wikipedia.org/wiki/Silurian) [D](https://en.wikipedia.org/wiki/Devonian) [C](https://en.wikipedia.org/wiki/Carboniferous) [P](https://en.wikipedia.org/wiki/Permian) [T](https://en.wikipedia.org/wiki/Triassic) [J](https://en.wikipedia.org/wiki/Jurassic) [K](https://en.wikipedia.org/wiki/Cretaceous) [Pg](https://en.wikipedia.org/wiki/Paleogene) [N](https://en.wikipedia.org/wiki/Neogene) |  |
+| --- | --- |
+| *[Tliltocatl vagans](https://en.wikipedia.org/wiki/Tliltocatl_vagans)* |  |
+| [Scientific classification](https://en.wikipedia.org/wiki/Taxonomy_%28biology%29) [![Edit this classification](https://thumb.wikimedia.org/wikipedia/commons/thumb/8/8a/OOjs_UI_icon_edit-ltr.svg/20px-OOjs_UI_icon_edit-ltr.svg.png?utm_source=en.wikipedia.org&utm_campaign=parser&utm_content=thumbnail)](https://en.wikipedia.org/wiki/Template:Taxonomy/Theraphosidae) |  |
+| Kingdom: | [Animalia](https://en.wikipedia.org/wiki/Animal) |
+| Phylum: | [Arthropoda](https://en.wikipedia.org/wiki/Arthropod) |
+| Subphylum: | [Chelicerata](https://en.wikipedia.org/wiki/Chelicerata) |
+| Class: | [Arachnida](https://en.wikipedia.org/wiki/Arachnid) |
+| Order: | [Araneae](https://en.wikipedia.org/wiki/Spider) |
+| Infraorder: | [Mygalomorphae](https://en.wikipedia.org/wiki/Mygalomorphae) |
+| *Clade*: | [Avicularioidea](https://en.wikipedia.org/wiki/Avicularioidea) |
+| Family: | [Theraphosidae](https://en.wikipedia.org/wiki/Tarantula) [Thorell](https://en.wikipedia.org/wiki/Tamerlan_Thorell), 1869 |
+| [Diversity](https://en.wikipedia.org/wiki/Biodiversity)[\[1\]](https://en.wikipedia.org/wiki/Tarantula#cite_note-wsc-1) |  |
+| [186 genera](https://en.wikipedia.org/wiki/Tarantula#Genera), 1,164 species |  |
+| blue: reported countries ([WSC](https://en.wikipedia.org/wiki/World_Spider_Catalog)) green: observation hotspots ([iNaturalist](https://en.wikipedia.org/wiki/INaturalist)) |  |
+
+**Tarantulas** are a group of large and often hairy [spiders](https://en.wikipedia.org/wiki/Spider) of the [family](https://en.wikipedia.org/wiki/Family_%28taxonomy%29) **Theraphosidae**.[\[2\]](https://en.wikipedia.org/wiki/Tarantula#cite_note-shultz2009-2) More than a thousand [species](https://en.wikipedia.org/wiki/Species) have been identified, within almost 200 [genera](https://en.wikipedia.org/wiki/Genera).[\[3\]](https://en.wikipedia.org/wiki/Tarantula#cite_note-WSC_stats-3) The term "tarantula" is usually used to describe members of the family Theraphosidae, although many other members of the same infraorder ([Mygalomorphae](https://en.wikipedia.org/wiki/Mygalomorphae)) are commonly referred to as "tarantulas" or "false tarantulas". Some of the more common species have become popular in the [exotic pet](https://en.wikipedia.org/wiki/Exotic_pet) trade. Many [New World](https://en.wikipedia.org/wiki/New_World) species kept as pets have setae known as [urticating hairs](https://en.wikipedia.org/wiki/Urticating_hair) that can cause irritation to the skin, and in extreme cases, cause damage to the [eyes](https://en.wikipedia.org/wiki/Human_eye).[\[4\]](https://en.wikipedia.org/wiki/Tarantula#cite_note-Blaikie97-4)
+
+## Overview
+
+Like all [arthropods](https://en.wikipedia.org/wiki/Arthropod), the tarantula is an [invertebrate](https://en.wikipedia.org/wiki/Invertebrate) that relies on an [exoskeleton](https://en.wikipedia.org/wiki/Exoskeleton) for muscular support.[\[5\]](https://en.wikipedia.org/wiki/Tarantula#cite_note-pomeroy2014-5) Like other [Arachnida](https://en.wikipedia.org/wiki/Arachnid), a tarantula's body comprises two main parts, the [prosoma](https://en.wikipedia.org/wiki/Prosoma) (or cephalothorax) and the [opisthosoma](https://en.wikipedia.org/wiki/Opisthosoma) (or [abdomen](https://en.wikipedia.org/wiki/Opisthosoma)). The prosoma and opisthosoma are connected by the pedicel, or [pregenital somite](https://en.wikipedia.org/wiki/Spider_anatomy). This waist-like connecting piece is actually part of the prosoma and gives the opisthosoma a wide range of motion relative to the prosoma.
+
+Depending on the species, the body length of tarantulas ranges from about 5 to 11 cm (2 to 4+1⁄2 in)[\[6\]](https://en.wikipedia.org/wiki/Tarantula#cite_note-Blondi-6) with leg spans of 8–30 cm (3–12 in).\[*[citation needed](https://en.wikipedia.org/wiki/Wikipedia:Citation_needed)* \] Leg span is determined by measuring from the tip of the back leg to the tip of the front leg on the opposite side. Some of the largest species of tarantula may weigh over 85 g (3 oz); the largest of all, the [goliath birdeater](https://en.wikipedia.org/wiki/Goliath_birdeater) (*Theraphosa blondi*) from Venezuela and Brazil, has been reported to attain a weight of 170 g (6 oz)[\[7\]](https://en.wikipedia.org/wiki/Tarantula#cite_note-lewis2014-7) and a leg-span up to 30 cm (12 in), males being longer and females greater in girth. The fang size of this tarantula reaches a maximum of 4 cm (1+1⁄2 in).[\[7\]](https://en.wikipedia.org/wiki/Tarantula#cite_note-lewis2014-7)
+
+Opening to a tarantula burrow
+
+*[Theraphosa apophysis](https://en.wikipedia.org/wiki/Theraphosa_apophysis)* (the pinkfoot goliath) was described 187 years after the goliath birdeater, so its characteristics are not as well attested. *[T. blondi](https://en.wikipedia.org/wiki/Goliath_birdeater)* is generally thought to be the heaviest tarantula, and *[T. apophysis](https://en.wikipedia.org/wiki/Theraphosa_apophysis)* has the greatest leg span. Two other species, *[Lasiodora parahybana](https://en.wikipedia.org/wiki/Lasiodora_parahybana)* (the Brazilian salmon birdeater) and *[Lasiodora klugi](https://en.wikipedia.org/wiki/Lasiodora_klugi)*, rival the size of the two goliath spiders.
+
+Tarantula at the mouth of its burrow
+
+Most species of North American tarantulas are brown. Elsewhere, species have been found that variously display cobalt blue (*[Cyriopagopus lividus](https://en.wikipedia.org/wiki/Cobalt_blue_tarantula)*), black with white stripes (*[Aphonopelma seemanni](https://en.wikipedia.org/wiki/Aphonopelma_seemanni)*), yellow leg markings (*[Eupalaestrus campestratus](https://en.wikipedia.org/wiki/Eupalaestrus_campestratus)*), metallic blue legs with vibrant orange abdomen and green prosoma (*[Chromatopelma cyaneopubescens](https://en.wikipedia.org/wiki/Greenbottle_blue_tarantula)*). Their natural habitats include [savanna](https://en.wikipedia.org/wiki/Savanna), [grassland](https://en.wikipedia.org/wiki/Grassland) such as in the [pampas](https://en.wikipedia.org/wiki/Pampa), [rainforest](https://en.wikipedia.org/wiki/Rainforest), [desert](https://en.wikipedia.org/wiki/Desert), [scrubland](https://en.wikipedia.org/wiki/Scrubland), mountains, and [cloud forest](https://en.wikipedia.org/wiki/Cloud_forest). They are generally classed among the terrestrial types. They are burrowers that live in the ground.
+
+Tarantulas are becoming increasingly popular as pets and some species are readily available in captivity.
+
+## Identification
+
+Tarantulas can be confused with other members of the order [Mygalomorphae](https://en.wikipedia.org/wiki/Mygalomorphae), such as [trapdoor spiders](https://en.wikipedia.org/wiki/List_of_trapdoor_spiders), [funnel-web spiders](https://en.wikipedia.org/wiki/Funnel-web_spider) and [purseweb spiders](https://en.wikipedia.org/wiki/Purseweb_spider). They can also be confused with some members of the order [Araneomorphae](https://en.wikipedia.org/wiki/Araneomorphae) such as the [Lycosidae](https://en.wikipedia.org/wiki/Lycosidae) family. There are multiple ways to identify a tarantula. First the hairs: in the Americas most tarantulas have [urticating hairs](https://en.wikipedia.org/wiki/Urticating_hair), though some, such as the *[Hemirrhagus](https://en.wikipedia.org/wiki/Hemirrhagus)* genus, lack these. The hairs are usually more noticeable than with most other spiders. Another is the size, as tarantulas tend to be bigger, but this is again not a failproof way. They also do not use their [webs](https://en.wikipedia.org/wiki/Spider_web) for hunting, instead using them as building material or tripwire.[\[8\]](https://en.wikipedia.org/wiki/Tarantula#cite_note-faunaf-8)
+
+One of the most decisive ways to tell is by looking at their fangs. Tarantula fangs face downward, as opposed to those of [true spiders](https://en.wikipedia.org/wiki/Araneomorphae), which face each other, allowing them to make pincerlike motions. They also have two [book lungs](https://en.wikipedia.org/wiki/Book_lung), as opposed to true spiders, which only have one. Their lifespan is also longer than most spiders.[\[8\]](https://en.wikipedia.org/wiki/Tarantula#cite_note-faunaf-8)
+
+- Comparison of the fangs between a tarantula and a 'true' spider
+- Fangs of the tarantula *[Lasiodora parahybana](https://en.wikipedia.org/wiki/Lasiodora_parahybana)* from below
+- Fangs of the jumping spider *[Phidippus johnsoni](https://en.wikipedia.org/wiki/Phidippus_johnsoni)*, frontal view
+
+## Etymology
+
+The spider originally bearing the name *tarantula* was *[Lycosa tarantula](https://en.wikipedia.org/wiki/Lycosa_tarantula)*, a species of [wolf spider](https://en.wikipedia.org/wiki/Wolf_spider) native to Mediterranean Europe.[\[9\]](https://en.wikipedia.org/wiki/Tarantula#cite_note-JHFLS-9) The name is derived from the southern Italian town of [Taranto](https://en.wikipedia.org/wiki/Taranto).[\[10\]](https://en.wikipedia.org/wiki/Tarantula#cite_note-taranto-10) The term *tarantula* was subsequently applied to almost any large, unfamiliar species of ground-dwelling spider, in particular to the [Mygalomorphae](https://en.wikipedia.org/wiki/Mygalomorphae) and especially the [New World](https://en.wikipedia.org/wiki/New_World) [Theraphosidae](https://en.wikipedia.org/wiki/Theraphosinae). Compared to tarantulas, [wolf spiders](https://en.wikipedia.org/wiki/Wolf_spider) are not particularly large or hairy, and so among English speakers in particular, usage eventually shifted in favour of the Theraphosidae, even though they are not closely related to wolf spiders at all, being in a different [infraorder](https://en.wikipedia.org/wiki/Infraorder).
+
+A tarantula next to a U.S. size 11 shoe, to show scale, taken near Austin, Texas
+
+![Tarantula native to the Mojave Desert searches for burrow.](https://thumb.wikimedia.org/wikipedia/commons/thumb/d/d3/Mojave_Tarantula.jpg/250px-Mojave_Tarantula.jpg?utm_source=en.wikipedia.org&utm_campaign=parser&utm_content=thumbnail)
+
+*[Aphonopelma mojave](https://en.wikipedia.org/wiki/Aphonopelma_mojave)*, a tarantula native to the Mojave Desert, searches for a burrow.
+
+The name *tarantula* is also incorrectly applied to other large-bodied spiders, including the [purseweb spiders](https://en.wikipedia.org/wiki/Purseweb_spider) or [atypical tarantulas](https://en.wikipedia.org/wiki/Atypical_tarantula), the funnel-webs ([Dipluridae](https://en.wikipedia.org/wiki/Dipluridae) and [Hexathelidae](https://en.wikipedia.org/wiki/Hexathelidae)), and the [dwarf tarantulas](https://en.wikipedia.org/wiki/Dwarf_tarantula). These spiders are related to tarantulas (all being [mygalomorphs](https://en.wikipedia.org/wiki/Mygalomorphae)) but fall into different [families](https://en.wikipedia.org/wiki/Family_%28taxonomy%29) from them. [Huntsman spiders](https://en.wikipedia.org/wiki/Huntsman_spider) of the family [Sparassidae](https://en.wikipedia.org/wiki/Sparassidae) have also been termed *tarantulas* because of their large size, when, in fact, they are not related. Instead, huntsman spiders belong to the infraorder [Araneomorphae](https://en.wikipedia.org/wiki/Araneomorphae).\[*[citation needed](https://en.wikipedia.org/wiki/Wikipedia:Citation_needed)* \]
+
+### The element *pelma* in genus names
+
+Many theraphosid genera have names, either accepted or [synonymous](https://en.wikipedia.org/wiki/Synonym_%28taxonomy%29), containing the element *pelma*. This can be traced back to [Carl Ludwig Koch](https://en.wikipedia.org/wiki/Carl_Ludwig_Koch) in 1850,[\[11\]](https://en.wikipedia.org/wiki/Tarantula#cite_note-EstrCame12-11) who in describing his new genus *Eurypelma* wrote, "*Die Sammetbürste der Fussohlen sehr breit*" (lit. 'the velvet-brush of the footsole very wide').[\[12\]](https://en.wikipedia.org/wiki/Tarantula#cite_note-Koch50-12) German [arachnologists](https://en.wikipedia.org/wiki/Arachnology) use the word *Fuß* to refer to the tarsus (the last article of a spider's leg).[\[13\]](https://en.wikipedia.org/wiki/Tarantula#cite_note-Foel92-13) Translations of *Sammetbürste* into Latin use the word *scopula*.[\[14\]](https://en.wikipedia.org/wiki/Tarantula#cite_note-Schm94-14) Hence in English arachnological terminology, Koch meant 'the [scopula](https://en.wikipedia.org/wiki/Glossary_of_spider_terms#scopula) of the base of the tarsus very wide'. *Eury-* is derived from the [Greek](https://en.wikipedia.org/wiki/Ancient_Greek) *eurýs* ([εὐρύϛ](https://en.wiktionary.org/wiki/%CE%B5%E1%BD%90%CF%81%CF%8D%CF%9B#Ancient_Greek)), meaning 'wide', while *pélma* ([πέλμα](https://en.wiktionary.org/wiki/%CF%80%CE%AD%CE%BB%CE%BC%CE%B1#Ancient_Greek)) means 'the sole of the foot',[\[11\]](https://en.wikipedia.org/wiki/Tarantula#cite_note-EstrCame12-11) paralleling Koch's use of *Fußsohle* (in modern spelling). Thus *Eurypelma* literally means 'wide footsole'; however, arachnologists have conventionally taken *pelma* in such names to refer to the scopula, so producing the meaning 'with a wide scopula'.[\[11\]](https://en.wikipedia.org/wiki/Tarantula#cite_note-EstrCame12-11)
+
+Other genus names or synonyms that Estrada-Alvarez and Cameron regard as having 'footsole' or 'scopula' meanings include:[\[11\]](https://en.wikipedia.org/wiki/Tarantula#cite_note-EstrCame12-11)
+
+- *[Acanthopelma](https://en.wikipedia.org/wiki/Acanthopelma)* – Greek *ácantha* ([ἄκανθα](https://en.wiktionary.org/wiki/%E1%BC%84%CE%BA%CE%B1%CE%BD%CE%B8%CE%B1#Ancient_Greek)) 'thorn, spine'; overall meaning 'spiny footsole'
+- *[Brachypelma](https://en.wikipedia.org/wiki/Brachypelma)* – Greek *brachýs* ([βραχύϛ](https://en.wiktionary.org/wiki/%CE%B2%CF%81%CE%B1%CF%87%CF%8D%CF%9B#Ancient_Greek)) 'short'; overall meaning 'short scopula'
+- *[Metriopelma](https://en.wikipedia.org/wiki/Metriopelma)* – Greek *métrios* ([μέτριοϛ](https://en.wiktionary.org/wiki/%CE%BC%CE%AD%CF%84%CF%81%CE%B9%CE%BF%CF%9B#Ancient_Greek)) 'of moderate size'; overall meaning 'medium length scopula'
+- *[Schizopelma](https://en.wikipedia.org/wiki/Schizopelma)* – from the Greek origin combining form *schizo-* ([σχίζω](https://en.wiktionary.org/wiki/%CF%83%CF%87%CE%AF%CE%B6%CF%89#Ancient_Greek)) 'split'; overall meaning 'split footsole'
+- *[Sericopelma](https://en.wikipedia.org/wiki/Sericopelma)* – Greek *sericós* ([σηρικόϛ](https://en.wiktionary.org/wiki/%CF%83%CE%B7%CF%81%CE%B9%CE%BA%CF%8C%CF%9B#Ancient_Greek)) 'silky'; overall meaning 'silken scopula'
+
+Later, particularly following genus names published by [R.I. Pocock](https://en.wikipedia.org/wiki/Reginald_Innes_Pocock) in 1901,[\[15\]](https://en.wikipedia.org/wiki/Tarantula#cite_note-Poco01-15) the element *pelma* appears to have become synonymous with 'theraphosid'. For example, the author of *Cardiopelma* writes, "*Cardiopelma fait réference aux genitalia de la femelle qui évoquent la forme d'un Coeur*" ('Cardiopelma refers to the female genitalia that evoke the shape of a heart'), with no reference to either 'footsole' or 'scopula'. Names interpreted in this way include:[\[11\]](https://en.wikipedia.org/wiki/Tarantula#cite_note-EstrCame12-11)
+
+- *[Aphonopelma](https://en.wikipedia.org/wiki/Aphonopelma)* – Greek *áphonos* ([ἄφωνοϛ](https://en.wiktionary.org/wiki/%E1%BC%84%CF%86%CF%89%CE%BD%CE%BF%CF%9B#Ancient_Greek)) 'soundless'; overall meaning 'theraphosid without sound'
+- *[Cardiopelma](https://en.wikipedia.org/wiki/Cardiopelma)* – Greek *cardía* ([καρδία](https://en.wiktionary.org/wiki/%CE%BA%CE%B1%CF%81%CE%B4%CE%AF%CE%B1#Ancient_Greek)) 'heart'; overall meaning 'heart theraphosid' (referring to the heart-shaped female genitalia)
+- *[Clavopelma](https://en.wikipedia.org/wiki/Clavopelma)* – Latin *[clavis](https://en.wiktionary.org/wiki/clavis#Latin)* 'club'; overall meaning 'theraphosid with club-shaped hairs'
+- *[Delopelma](https://en.wikipedia.org/wiki/Delopelma)* – Greek *delós* ([δηλόϛ](https://en.wiktionary.org/wiki/%CE%B4%CE%B7%CE%BB%CF%8C%CF%9B#Ancient_Greek)) 'clear, obvious, visible, conspicuous, plain'; overall meaning 'theraphosid without plumose hair'
+- *[Gosipelma](https://en.wikipedia.org/wiki/Gosipelma)* – the element *gosi-* means 'desert', relating to the [Gosiute people](https://en.wikipedia.org/wiki/Goshute); overall meaning 'desert theraphosid'
+- *[Spelopelma](https://en.wikipedia.org/wiki/Spelopelma)* – Greek *spélaion* ([σπήλαιον](https://en.wiktionary.org/wiki/%CF%83%CF%80%CE%AE%CE%BB%CE%B1%CE%B9%CE%BF%CE%BD#Ancient_Greek)) 'cave'; overall meaning 'cave theraphosid'
+
+## Distribution
+
+Tarantula striking at a cricket
+
+Tarantulas of various species occur throughout the United States, Mexico, Central America, and throughout South America. Other species occur variously throughout Africa, much of Asia (including the [Ryukyu Islands](https://en.wikipedia.org/wiki/Ryukyu_Islands) in southern Japan), and all of Australia. In Europe, some species occur in Spain, Portugal, Turkey, southern Italy, and Cyprus.
+
+## Habits
+
+Some [genera](https://en.wikipedia.org/wiki/Genus) of tarantulas hunt prey primarily in trees; others hunt on or near the ground. All tarantulas can produce [silk](https://en.wikipedia.org/wiki/Spider_silk); while arboreal species typically reside in a silken "tube tent", [terrestrial](https://en.wikipedia.org/wiki/Terrestrial_animal) species line their [burrows](https://en.wikipedia.org/wiki/Burrow) with silk to stabilize the [burrow](https://en.wikipedia.org/wiki/Burrow) wall and facilitate climbing up and down. Tarantulas mainly eat large insects and other arthropods such as [centipedes](https://en.wikipedia.org/wiki/Centipede), [millipedes](https://en.wikipedia.org/wiki/Millipede), and other spiders, using ambush as their primary method of prey capture. Armed with their massive, powerful [chelicerae](https://en.wikipedia.org/wiki/Chelicerae) tipped with long, [chitinous](https://en.wikipedia.org/wiki/Chitinous) fangs, tarantulas are well-adapted to killing other large [arthropods](https://en.wikipedia.org/wiki/Arthropod). The biggest tarantulas sometimes kill and consume small vertebrates such as lizards, [mice](https://en.wikipedia.org/wiki/Mouse), bats, birds, and small snakes.
+
+### Appendages
+
+Subadult female *[Poecilotheria regalis](https://en.wikipedia.org/wiki/Poecilotheria_regalis)*
+
+The eight legs, the two chelicerae with their fangs, and the [pedipalps](https://en.wikipedia.org/wiki/Pedipalp) are attached to the [prosoma](https://en.wikipedia.org/wiki/Prosoma). The [chelicerae](https://en.wikipedia.org/wiki/Chelicerae) are two double-segmented appendages located just below the eyes and directly forward of the mouth. The chelicerae contain the [venom](https://en.wikipedia.org/wiki/Venom) glands that vent through the fangs. The fangs are hollow extensions of the chelicerae that inject venom into prey or animals that the tarantula bites in defense, and they are also used to [masticate](https://en.wikipedia.org/wiki/Masticate). These fangs are articulated so that they can extend downward and outward in preparation to bite or can fold back toward the [chelicerae](https://en.wikipedia.org/wiki/Chelicerae) as a pocket knife blade folds back into its handle. The chelicerae of a tarantula completely contain the venom glands and the muscles that surround them, and can cause the venom to be forcefully injected into prey.
+
+The pedipalpi are two six-segmented appendages connected to the prosoma near the mouth and protruding on either side of both chelicerae. In most species of tarantulas, the pedipalpi contain sharp, jagged plates used to cut and crush food often called the [coxae](https://en.wikipedia.org/wiki/Arthropod_leg) or [maxillae](https://en.wikipedia.org/wiki/Arthropod_mouthparts#Maxilla). As with other spiders, the terminal portions of the pedipalpi of males function as part of their reproductive system. Male spiders spin a silken platform (sperm web) on the ground onto which they release [semen](https://en.wikipedia.org/wiki/Semen) from glands in their [opisthosoma](https://en.wikipedia.org/wiki/Opisthosoma). Then they insert their pedipalps into the semen, absorb the semen into the pedipalps, and later insert the pedipalps (one at a time) into the reproductive organ of the female, which is located in her abdomen. The terminal segments of the pedipalps of male tarantulas are moderately larger in circumference than those of a female tarantula. Male tarantulas have special [spinnerets](https://en.wikipedia.org/wiki/Spinneret_%28spider%29) surrounding the genital opening. Silk for the sperm web of the tarantula is exuded from these special spinnerets.
+
+Claws at the end of the leg of *[Lasiodora parahybana](https://en.wikipedia.org/wiki/Lasiodora_parahybana)*
+
+A Brazilian tarantula in defensively threatening position
+
+A tarantula has four pairs of legs and two additional pairs of appendages. Each leg has seven segments, which from the prosoma out are: coxa, trochanter, femur, patella, tibia, tarsus and pretarsus, and claw. Two or three retractable claws at the end of each leg are used to grip surfaces for climbing. Also on the end of each leg, surrounding the claws, is a group of bristles, called the scopula, which help the tarantula to grip better when climbing surfaces such as glass. The fifth pair is the pedipalps, which aid in feeling, gripping prey, and mating in the case of a mature male. The sixth pair of appendages is the chelicerae and their attached fangs. When walking, a tarantula's first and third legs on one side move at the same time as the second and fourth legs on the other side of its body. The muscles in a tarantula's legs cause the legs to bend at the joints, but to extend a leg, the tarantula increases the pressure of [haemolymph](https://en.wikipedia.org/wiki/Hemolymph) entering the leg.
+
+Tarantulas, like almost all other spiders, have their primary spinnerets at the end of the opisthosoma. Unlike most spider species in the infraorder [Araneomorphae](https://en.wikipedia.org/wiki/Araneomorphae), which includes the majority of extant spider species, and most of which have six, tarantula species have two or four spinnerets. Spinnerets are flexible, tube-like structures from which the spider exudes its silk. The tip of each spinneret is called the spinning field. Each spinning field is covered by as many as 100 spinning tubes through which silk is exuded. As the silk is pulled out of the spinnerets, the shear forces cause proteins in the silk to crystallize, transforming it from a liquid to a solid thread.
+
+## Internal anatomy
+
+### Digestive system
+
+Tarantula food leftovers
+
+Eye ports seen in an [exuvia](https://en.wikipedia.org/wiki/Exuvia) (molted skin)
+
+The tarantula's mouth is located under its [chelicerae](https://en.wikipedia.org/wiki/Chelicerae) on the lower front part of its [prosoma](https://en.wikipedia.org/wiki/Cephalothorax). The mouth is a short, straw-shaped opening that can only suck, meaning that anything taken into it must be in liquid form. Prey with large amounts of solid parts, such as mice, must be crushed and ground up or predigested, which is accomplished by coating the prey with digestive juices secreted from openings in the [chelicerae](https://en.wikipedia.org/wiki/Chelicerae).
+
+The tarantula's digestive organ (stomach) is a tube that runs the length of its body. In the [prosoma](https://en.wikipedia.org/wiki/Prosoma), this tube is wider and forms the sucking stomach. When the sucking stomach's powerful muscles contract, the stomach is increased in cross-section, creating a strong sucking action that permits the tarantula to suck its liquefied prey up through the mouth and into the intestines. Once the liquefied food enters the intestines, it is broken down into particles small enough to pass through the intestine walls into the [hemolymph](https://en.wikipedia.org/wiki/Hemolymph) (blood stream), where it is distributed throughout the body. After feeding, the leftovers are formed into a small ball by the tarantula and thrown away. In a terrarium, they often put them into the same corner.[\[16\]](https://en.wikipedia.org/wiki/Tarantula#cite_note-kovarik2001-16)
+
+### Nervous system
+
+A tarantula's central nervous system (brain) is located in the bottom of the inner [prosoma](https://en.wikipedia.org/wiki/Cephalothorax). A tarantula perceives its surroundings primarily via sensory organs called setae (bristles or spines, sometimes referred to as hairs). Although a tarantula has eight eyes like most spiders, touch is its keenest sense, and in hunting, it primarily depends on vibrations given off by the movements of its prey. A tarantula's setae are very sensitive organs and are used to sense chemical signatures, vibrations, wind direction, and possibly even sound. Tarantulas are also very responsive to the presence of certain chemicals such as [pheromones](https://en.wikipedia.org/wiki/Pheromone).
+
+Close-up of a tarantula's eyes
+
+The eyes are located above the chelicerae on the forward part of the prosoma. They are small and are usually set in two rows of four. Most tarantulas are not able to see much more than light, darkness, and motion. Arboreal tarantulas generally have better vision compared to terrestrial tarantulas.
+
+### Respiratory system
+
+All types of tarantulas have two sets of [book lungs](https://en.wikipedia.org/wiki/Book_lung) (breathing organs); the first pair is located in a cavity inside the lower front part of the abdomen near where the abdomen connects to the [cephalothorax](https://en.wikipedia.org/wiki/Cephalothorax), and the second pair is slightly farther back on the abdomen. Air enters the cavity through a tiny slit on each side of and near the front of the abdomen. Each lung consists of 15 or more thin sheets of folded tissue arranged like the pages of a book. These sheets of tissue are supplied by blood vessels. As air enters each lung, oxygen is taken into the blood stream through the blood vessels in the lungs. Needed moisture may also be absorbed from humid air by these organs.
+
+### Circulatory system
+
+Thermal image of an ectothermic tarantula on an endothermic human hand
+
+A tarantula's blood is unique (not only in appearance); an oxygen-transporting protein is present (the copper-based [hemocyanin](https://en.wikipedia.org/wiki/Hemocyanin)), but not enclosed in blood cells such as the erythrocytes of mammals. A tarantula's blood is not true blood, but rather a liquid called [hemolymph](https://en.wikipedia.org/wiki/Hemolymph) (or haemolymph). At least four types of [hemocytes](https://en.wikipedia.org/wiki/Hemocytes), or hemolymph cells, are known.
+
+The tarantula's heart is a long, slender tube located along the top of the [opisthosoma](https://en.wikipedia.org/wiki/Opisthosoma). The heart is neurogenic as opposed to myogenic, so nerve cells instead of muscle cells initiate and coordinate the heart. It pumps hemolymph to all parts of the body through open passages often referred to as sinuses, and not through a circular system of blood vessels. If the [exoskeleton](https://en.wikipedia.org/wiki/Exoskeleton) is breached, loss of hemolymph will kill the spider unless the wound is small enough that the hemolymph can dry and close it.
+
+## Predators
+
+Despite their large size, fearsome appearance, and reputation, tarantulas themselves are prey for many other animals. The most specialized of these predators are large members of the wasp family [Pompilidae](https://en.wikipedia.org/wiki/Pompilidae) such as the wasp *[Hemipepsis ustulata](https://en.wikipedia.org/wiki/Hemipepsis_ustulata)*. These wasps are called "[tarantula hawks](https://en.wikipedia.org/wiki/Tarantula_hawk)". The largest tarantula hawks, such as those in the genus *[Pepsis](https://en.wikipedia.org/wiki/Pepsis)*, track, attack, and kill large tarantulas. They use [olfaction](https://en.wikipedia.org/wiki/Olfaction) to find the lair of a tarantula. The wasp must deliver a sting to the underside of the spider's cephalothorax, exploiting the thin membrane between the basal leg segments. This paralyzes the spider, and the wasp then drags it back into its burrow before depositing an egg on the prey's abdomen. The wasp then seals the spider in its burrow and flies off to search for more hosts. The wasp egg hatches into a larva and feeds on the spider's inessential parts, and as it approaches pupation, it consumes the remainder.[\[17\]](https://en.wikipedia.org/wiki/Tarantula#cite_note-piper2007-17) Other arthropods, such as large scorpions and [giant centipedes](https://en.wikipedia.org/wiki/Scolopendra_gigantea), are also known to prey on tarantulas.[\[18\]](https://en.wikipedia.org/wiki/Tarantula#cite_note-centip-18)
+
+Tarantulas are also preyed upon by a wide variety of vertebrates. Many of these, including lizards, frogs, birds, snakes and mammals, are generalist predators of all kinds of large arthropods. Mammals that have been known to prey on tarantulas, such as the [coati](https://en.wikipedia.org/wiki/Coati), [kinkajou](https://en.wikipedia.org/wiki/Kinkajou), and [opossum](https://en.wikipedia.org/wiki/Opossum) in the [New World](https://en.wikipedia.org/wiki/New_World), and [mongooses](https://en.wikipedia.org/wiki/Mongoose) and the [honey badger](https://en.wikipedia.org/wiki/Honey_badger) in the [Old World](https://en.wikipedia.org/wiki/Old_World), are often immune to the venom of their arthropod prey.
+
+Humans also consume tarantulas for food in their native ranges. They are considered a delicacy in certain cultures (e.g. Venezuela[\[19\]](https://en.wikipedia.org/wiki/Tarantula#cite_note-murtonbbc-19) and Cambodia). They can be roasted over an open fire to remove the bristles (described further below) and then eaten.
+
+Fried tarantula in a Cambodian restaurant
+
+Tarantulas have evolved specialized bristles, or setae, to defend themselves against predators. Besides the normal bristles covering the body, some tarantulas also have a dense covering of irritating bristles called [urticating hairs](https://en.wikipedia.org/wiki/Urticating_hair), on the [opisthosoma](https://en.wikipedia.org/wiki/Opisthosoma), that they sometimes use as protection against enemies.[\[20\]](https://en.wikipedia.org/wiki/Tarantula#cite_note-Cooke1972-20) These bristles are present on most New World species, but not on any specimens from the Old World. Urticating hairs are usually kicked off the abdomen by the tarantula, but some may simply rub the abdomen against the target, like the genus *[Avicularia](https://en.wikipedia.org/wiki/Avicularia)*. These fine bristles are barbed and serve to irritate. They can be lethal to small animals such as rodents. Some people are sensitive to these bristles, and develop serious itching and rashes at the site. Exposure of the eyes and respiratory system to urticating hairs should be strictly avoided. Species with urticating hairs can kick these bristles off; they are flicked into the air at a target using their back pairs of legs. Tarantulas also use these bristles for other purposes, such as to mark territory or to line their shelters (the latter such practice may discourage [flies](https://en.wikipedia.org/wiki/Fly) from feeding on the spiderlings). Urticating hairs do not grow back, but are replaced with each [molt](https://en.wikipedia.org/wiki/Molt). The intensity, number, and flotation of the bristles depends on the species of tarantula.
+
+To predators and other enemies, these bristles can range from being lethal to simply being a deterrent. With humans, they can cause irritation to eyes, nose, and skin, and more dangerously, the lungs and airways, if inhaled. The symptoms range from species to species, from person to person, from a burning itch to a minor rash. In some cases, tarantula bristles have caused permanent damage to human eyes.[\[4\]](https://en.wikipedia.org/wiki/Tarantula#cite_note-Blaikie97-4)
+
+Some setae are used to [stridulate](https://en.wikipedia.org/wiki/Stridulation), which makes a hissing sound. These bristles are usually found on the chelicerae. Stridulation seems to be more common in Old World species.
+
+## Bites and urticating bristles
+
+*L. parahybana*, [chelicerae](https://en.wikipedia.org/wiki/Chelicerae) of an adult female
+
+All tarantulas are venomous. Although their [venom](https://en.wikipedia.org/wiki/Venom) is not deadly to humans, some bites cause serious discomfort that might persist for several days. In general, the effects of the bites of all kinds of tarantula are not well known. While the bites of many species are known to be no worse than a wasp sting, accounts of bites by some species are reported to be very painful and to produce intense spasms that may recur over a period of several days; the [venom](https://en.wikipedia.org/wiki/Venom) of the African tarantula *[Pelinobius muticus](https://en.wikipedia.org/wiki/Pelinobius_muticus)* also causes strong hallucinations.[\[21\]](https://en.wikipedia.org/wiki/Tarantula#cite_note-klatil-21)\[*[need quotation to verify](https://en.wikipedia.org/wiki/Wikipedia:Verifiability)*\]\[*[additional citation(s) needed](https://en.wikipedia.org/wiki/Wikipedia:Citation_needed)* \] For *[Poecilotheria](https://en.wikipedia.org/wiki/Poecilotheria)* species, researchers have described more than 20 bites with the delayed onset of severe and diffuse muscle cramps, lasting for several days, that in most cases resolved completely with the use of [benzodiazepines](https://en.wikipedia.org/wiki/Benzodiazepines) and [magnesium](https://en.wikipedia.org/wiki/Magnesium). In all cases, seeking medical aid is advised. Because other proteins are included when a [toxin](https://en.wikipedia.org/wiki/Toxin) is injected, some individuals may suffer severe symptoms due to an [allergic reaction](https://en.wikipedia.org/wiki/Anaphylaxis) rather than to the venom. Such allergic effects can be life-threatening.\[*[citation needed](https://en.wikipedia.org/wiki/Wikipedia:Citation_needed)* \] Additionally, the large fangs of a tarantula can inflict painful [puncture wounds](https://en.wikipedia.org/wiki/Puncture_wound), which can lead to secondary [bacterial infections](https://en.wikipedia.org/wiki/Bacterial_infection) if not properly treated.
+
+Before biting, a tarantula may signal its intention to attack by rearing up into a "threat posture", which may involve raising its prosoma and lifting its front legs into the air, spreading and extending its fangs, and (in certain species) making a loud hissing by [stridulating](https://en.wikipedia.org/wiki/Stridulation). Tarantulas often hold this position for longer than the duration of the original threat. Their next step, without biting, may be to slap down on the intruder with their raised front legs. If that response fails to deter the attacker, the tarantulas of the Americas may next turn away and flick [urticating hairs](https://en.wikipedia.org/wiki/Urticating_hair) toward the pursuing predator. The next response may be to leave the scene entirely, but especially if no line of retreat is available, their final response may also be to whirl suddenly and bite. Some tarantulas are well known to give "dry bites", i.e., they may defensively bite some animal that intrudes on their space and threatens them, but they do not pump [venom](https://en.wikipedia.org/wiki/Venom) into the wound.
+
+New-world tarantulas—those indigenous to the Americas—have bites that generally pose little threat to humans (other than causing localized pain). Most of them are equipped with [urticating hairs](https://en.wikipedia.org/wiki/Urticating_hair) on their abdomens, and almost always throw these barbed bristles as the first line of defense. These bristles irritate sensitive areas of the body and especially seem to target curious animals that may sniff these bristles into the mucous membranes of the nose. Some species have more effective [urticating bristles](https://en.wikipedia.org/wiki/Urticating_hair) than others. The [goliath birdeater](https://en.wikipedia.org/wiki/Goliath_birdeater) is known for its particularly irritating [urticating bristles](https://en.wikipedia.org/wiki/Urticating_hair). They can penetrate the [cornea](https://en.wikipedia.org/wiki/Cornea), so eye protection should be worn when handling such tarantulas.[\[22\]](https://en.wikipedia.org/wiki/Tarantula#cite_note-nbc-22)
+
+[Old World](https://en.wikipedia.org/wiki/Old_World) tarantulas have no [urticating bristles](https://en.wikipedia.org/wiki/Urticating_hair) and are more likely to attack when disturbed. They often have more potent, medically significant [venom](https://en.wikipedia.org/wiki/Venom), and are faster and much more nervous and defensive than [New World](https://en.wikipedia.org/wiki/New_World) species.
+
+Some dangerous spider species are related to tarantulas and are frequently confused with them. A popular [urban legend](https://en.wikipedia.org/wiki/Urban_legend) maintains that deadly varieties of tarantula exist somewhere in South America. This claim is often made without identifying a particular spider, although the "banana tarantula" is sometimes named. A likely candidate for the true identity of this spider is the dangerous [Brazilian wandering spider](https://en.wikipedia.org/wiki/Brazilian_wandering_spider) of the family [Ctenidae](https://en.wikipedia.org/wiki/Ctenidae), as it is sometimes found hiding in clusters of bananas and is one of several spiders called "banana spiders". It is not technically a tarantula, but it is fairly large (4- to 5-inch legspan), somewhat ″hairy″, and is highly [venomous](https://en.wikipedia.org/wiki/Venom) to humans. Another dangerous type of spiders that have been confused with tarantulas are the [Australian funnel-web spiders](https://en.wikipedia.org/wiki/Australian_funnel-web_spider). The best known species of these is the [Sydney funnel-web spider](https://en.wikipedia.org/wiki/Sydney_funnel-web_spider) (*[Atrax robustus](https://en.wikipedia.org/wiki/Atrax_robustus)*) a spider that is aggressive, highly [venomous](https://en.wikipedia.org/wiki/Venom), and (prior to the development of [antivenom](https://en.wikipedia.org/wiki/Antivenom) in the 1980s) was responsible for numerous deaths in Australia. These spiders are members of the same infraorder as tarantulas, [Mygalomorphae](https://en.wikipedia.org/wiki/Mygalomorphae). Some Australians use the slang term "triantelope" (a corruption of the incorrect term tarantula, which is also used) for large, ″hairy″, and harmless members of the [huntsman spider](https://en.wikipedia.org/wiki/Huntsman_spider) family, which are often found on interior household walls and in automobiles.[\[23\]](https://en.wikipedia.org/wiki/Tarantula#cite_note-wonderbook-23)
+
+## Sexual dimorphism
+
+Some tarantula species exhibit pronounced [sexual dimorphism](https://en.wikipedia.org/wiki/Sexual_dimorphism). Males tend to be smaller (especially their abdomens, which can appear quite narrow) and may be dull in color when compared to their female counterparts, as in the species *[Haplopelma lividum](https://en.wikipedia.org/wiki/Haplopelma_lividum)*. Mature male tarantulas also may have tibial hooks on their front legs, which are used to restrain the female's fangs during copulation. Males typically have longer legs than the females.
+
+Male California ebony tarantula (*[Aphonopelma eutylenum](https://en.wikipedia.org/wiki/Aphonopelma_eutylenum)*) wandering near Exeter, CA
+
+A juvenile male's sex can be determined by looking at a cast [exuvia](https://en.wikipedia.org/wiki/Exuvia) for [epiandrous fusillae](https://en.wikipedia.org/wiki/Epiandrous_fusillae?action=edit&redlink=1) or [spermathecae](https://en.wikipedia.org/wiki/Spermathecae). Females possess [spermathecae](https://en.wikipedia.org/wiki/Spermatheca), except for the species *[Sickius longibulbi](https://en.wikipedia.org/wiki/Sickius_longibulbi)* and *[Encyocratella olivacea](https://en.wikipedia.org/wiki/Encyocratella_olivacea)*.[\[24\]](https://en.wikipedia.org/wiki/Tarantula#cite_note-Bertani2008-24)[\[25\]](https://en.wikipedia.org/wiki/Tarantula#cite_note-Gallon2003-25) Males have much shorter lifespans than females because they die relatively soon after maturing. Few live long enough for a postultimate [molt](https://en.wikipedia.org/wiki/Moulting), which is unlikely in natural habitats because they are vulnerable to predation, but has happened in captivity, though rarely. Most males do not live through this [molt](https://en.wikipedia.org/wiki/Moulting), as they tend to get their emboli, mature male sexual organs on [pedipalps](https://en.wikipedia.org/wiki/Pedipalp), stuck in the [molt](https://en.wikipedia.org/wiki/Moulting). Most tarantula fanciers regard females as more desirable as pets due to their much longer lifespans. Wild-caught tarantulas are often mature males because they wander out in the open and are more likely to be caught.
+
+## Life cycle
+
+The molting process
+
+Like other spiders, tarantulas have to shed their [exoskeleton](https://en.wikipedia.org/wiki/Exoskeleton) periodically as they grow, a process called [molting](https://en.wikipedia.org/wiki/Ecdysis). A young tarantula may do this several times a year as a part of the maturation process, while full-grown specimens only molt once a year or less, or sooner, to replace lost limbs or lost [urticating hairs](https://en.wikipedia.org/wiki/Urticating_hair). It is visibly apparent that molting is imminent when the [exoskeleton](https://en.wikipedia.org/wiki/Exoskeleton) takes on a darker shade. If a tarantula previously used its urticating hairs, the bald patch turns from a peach color to deep blue. The tarantula also stops feeding and becomes more lethargic during this time.
+
+While most Tarantulas species take between two and five years to reach sexual maturity, some species can take up to 10 years. Upon reaching adulthood, males typically have an 18-month period left to live so immediately go in search of a female mate. Although females continue to molt after reaching maturity, males rarely do again once they reach adulthood. Those that do often can become stuck during the molting process due to their sexual organs and die.
+
+Females can live for 30 to 40 years.[\[26\]](https://en.wikipedia.org/wiki/Tarantula#cite_note-Schultz-26) *[Grammostola rosea](https://en.wikipedia.org/wiki/Grammostola_rosea)* spiders, which eat once or twice a week, have lived up to 20 years in captivity.[\[27\]](https://en.wikipedia.org/wiki/Tarantula#cite_note-rosehairt-27) Some have survived on water alone for up to two years.[\[26\]](https://en.wikipedia.org/wiki/Tarantula#cite_note-Schultz-26)
+
+### Reproduction
+
+The molted skin of a juvenile *[Phormictopus cancerides](https://en.wikipedia.org/wiki/Phormictopus_cancerides) cancerides* (second molting)
+
+After reaching sexual maturity, a female tarantula normally mates and lays eggs once per year,[\[28\]](https://en.wikipedia.org/wiki/Tarantula#cite_note-Ferretti-28)[\[29\]](https://en.wikipedia.org/wiki/Tarantula#cite_note-Punzo-29) although they do not always do so.[\[30\]](https://en.wikipedia.org/wiki/Tarantula#cite_note-Punzo1999-30)
+
+As with other spiders, the mechanics of intercourse are quite different from those of [mammals](https://en.wikipedia.org/wiki/Mammal). Once a male spider reaches maturity and becomes motivated to mate, he weaves a web mat on a flat surface. The spider then rubs his abdomen on the surface of this mat, and in so doing, releases a quantity of semen. He may then insert his [pedipalps](https://en.wikipedia.org/wiki/Pedipalp) (short, leg-like appendages between the [chelicerae](https://en.wikipedia.org/wiki/Chelicerae) and front legs) into the pool of semen. The pedipalps absorb the semen and keep it viable until a mate can be found. When a male spider detects the presence of a female, the two exchange signals to establish that they are of the same species. These signals may also lull the female into a receptive state. If the female is receptive, then the male approaches her and inserts his pedipalps into an opening in the lower surface of her abdomen, the [opisthosoma](https://en.wikipedia.org/wiki/Opisthosoma). After the semen has been transferred to the receptive female's body, the male swiftly leaves the scene before the female recovers her appetite. Although females may show some aggression after mating, the male rarely becomes a meal.\[*[citation needed](https://en.wikipedia.org/wiki/Wikipedia:Citation_needed)* \][\[9\]](https://en.wikipedia.org/wiki/Tarantula#cite_note-JHFLS-9)
+
+Females deposit 50 to 2,000 eggs, depending on the species, in a silken [egg sac](https://en.wikipedia.org/wiki/Spider) and guard it for six to eight weeks. During this time, the females stay very close to the egg sacs and become more aggressive. Within most species, the females turn the egg sac often, which is called brooding. This keeps the eggs from deforming due to sitting in one position too long. The young spiderlings remain in the nest for some time after hatching, where they live off the remains of their yolk sacs before dispersing.\[*[citation needed](https://en.wikipedia.org/wiki/Wikipedia:Citation_needed)* \][\[31\]](https://en.wikipedia.org/wiki/Tarantula#cite_note-tarfacts-31)
+
+## Taxonomy
+
+[Linnaeus](https://en.wikipedia.org/wiki/Carl_Linnaeus) placed all spiders in a single genus, *Aranea*. In 1802, [Charles Athanase Walckenaer](https://en.wikipedia.org/wiki/Charles_Athanase_Walckenaer) separated mygalomorph spiders into a separate genus, *Mygale*, leaving all other spiders in *[Aranea](https://en.wikipedia.org/wiki/Spider)*. However, *Mygale* had already been used in 1800 by [Georges Cuvier](https://en.wikipedia.org/wiki/Georges_Cuvier) for a genus of mammals (in Greek, *mygale* means "[shrew](https://en.wikipedia.org/wiki/Shrew)"). Accordingly, in 1869, [Tamerlan Thorell](https://en.wikipedia.org/wiki/Tamerlan_Thorell) used the family name "Theraphosoidae" (modern Theraphosidae) for the [mygalomorph](https://en.wikipedia.org/wiki/Mygalomorphae) spiders known to him, rather than "Mygalidae" (as used, for example, by [John Blackwall](https://en.wikipedia.org/wiki/John_Blackwall)). [Thorell](https://en.wikipedia.org/wiki/Tamerlan_Thorell) later split the family into a number of genera, including *Theraphosa*.[\[32\]](https://en.wikipedia.org/wiki/Tarantula#cite_note-Thor69-32)[\[33\]](https://en.wikipedia.org/wiki/Tarantula#cite_note-Thor70-33)
+
+### Subfamilies
+
+A 2019 [phylogenomic](https://en.wikipedia.org/wiki/Phylogenomic) study recognized 12 subfamilies, one (Ischnocolinae) known not to be [monophyletic](https://en.wikipedia.org/wiki/Monophyly).[\[34\]](https://en.wikipedia.org/wiki/Tarantula#cite_note-FoleLuddChenKreh19-34)
+
+- [Aviculariinae](https://en.wikipedia.org/wiki/Aviculariinae)
+- [Eumenophorinae](https://en.wikipedia.org/wiki/Eumenophorinae)
+- [Harpactirinae](https://en.wikipedia.org/wiki/Harpactirinae)
+- [Ischnocolinae](https://en.wikipedia.org/wiki/Ischnocolinae)
+- [Ornithoctoninae](https://en.wikipedia.org/wiki/Ornithoctoninae)
+- [Poecilotheriinae](https://en.wikipedia.org/wiki/Poecilotheriinae)
+- [Psalmopoeinae](https://en.wikipedia.org/wiki/Psalmopoeinae?action=edit&redlink=1)
+- [Schismatothelinae](https://en.wikipedia.org/wiki/Schismatothelinae?action=edit&redlink=1)
+- [Selenocosmiinae](https://en.wikipedia.org/wiki/Selenocosmiinae)
+- [Stromatopelminae](https://en.wikipedia.org/wiki/Stromatopelminae)
+- [Theraphosinae](https://en.wikipedia.org/wiki/Theraphosinae)
+- [Thrigmopoeinae](https://en.wikipedia.org/wiki/Thrigmopoeinae?action=edit&redlink=1)
+
+The relationship between the subfamilies found in the study is shown in the following [cladogram](https://en.wikipedia.org/wiki/Cladogram).[\[34\]](https://en.wikipedia.org/wiki/Tarantula#cite_note-FoleLuddChenKreh19-34) The dual placing of Ischnocolinae is highlighted.
+
+Theraphosidae
+
+[Ischnocolinae](https://en.wikipedia.org/wiki/Ischnocolinae) (*[Catamiri](https://en.wikipedia.org/wiki/Catamiri?action=edit&redlink=1)* sp.)
+
+[Eumenophorinae](https://en.wikipedia.org/wiki/Eumenophorinae)
+
+[Thrigmopoeinae](https://en.wikipedia.org/wiki/Thrigmopoeinae?action=edit&redlink=1)
+
+[Selenocosmiinae](https://en.wikipedia.org/wiki/Selenocosmiinae)
+
+[Poecilotheriinae](https://en.wikipedia.org/wiki/Poecilotheriinae)
+
+[Ornithoctoninae](https://en.wikipedia.org/wiki/Ornithoctoninae)
+
+[Stromatopelminae](https://en.wikipedia.org/wiki/Stromatopelminae)
+
+[Harpactirinae](https://en.wikipedia.org/wiki/Harpactirinae)
+
+[Ischnocolinae](https://en.wikipedia.org/wiki/Ischnocolinae) (*[Trichopelma laselva](https://en.wikipedia.org/wiki/Trichopelma_laselva?action=edit&redlink=1)*)
+
+"bombardier clade"
+
+[Aviculariinae](https://en.wikipedia.org/wiki/Aviculariinae)
+
+[Schismatothelinae](https://en.wikipedia.org/wiki/Schismatothelinae?action=edit&redlink=1)
+
+[Psalmopoeinae](https://en.wikipedia.org/wiki/Psalmopoeinae?action=edit&redlink=1)
+
+[Theraphosinae](https://en.wikipedia.org/wiki/Theraphosinae)
+
+All the species that possess [urticating hairs](https://en.wikipedia.org/wiki/Urticating_hair) and have been seen to use them in bombardment behavior are placed in the "bombardier clade", although not all species in the included subfamilies possess such hairs (all *[Schismatothelinae](https://en.wikipedia.org/wiki/Schismatothelinae?action=edit&redlink=1)* lack them as do most *[Psalmopoeinae](https://en.wikipedia.org/wiki/Psalmopoeinae?action=edit&redlink=1)* genera). It is not clear whether the possession of [urticating hairs](https://en.wikipedia.org/wiki/Urticating_hair) was an ancestral trait of the clade, and has been lost in some species, or whether it represents multiple gains. Foley *et al.* suggested that the second hypothesis appeared to be better supported.[\[34\]](https://en.wikipedia.org/wiki/Tarantula#cite_note-FoleLuddChenKreh19-34)
+
+Other subfamilies that have been recognized include:\[*[citation needed](https://en.wikipedia.org/wiki/Wikipedia:Citation_needed)* \]
+
+- [Acanthopelminae](https://en.wikipedia.org/wiki/Acanthopelminae) – may be treated as synonymous with Ischnocolinae
+- [Selenogyrinae](https://en.wikipedia.org/wiki/Selenogyrinae)
+- [Spelopelminae](https://en.wikipedia.org/wiki/Spelopelminae?action=edit&redlink=1) – typically not accepted, *Hemirrhagus* being treated as Theraphosinae
+
+## Genera
+
+As of January 2026, this family includes 187 genera and 1,193 species:[\[1\]](https://en.wikipedia.org/wiki/Tarantula#cite_note-wsc-1)
+
+- *[Abdomegaphobema](https://en.wikipedia.org/wiki/Abdomegaphobema)* Sherwood, Gabriel, Peñaherrera-R., Léon-E., Cisneros-Heredia, Brescovit & [Lucas](https://en.wikipedia.org/wiki/Hippolyte_Lucas), 2023 – Costa Rica
+- *[Acanthopelma](https://en.wikipedia.org/wiki/Acanthopelma)* [F. O. Pickard-Cambridge](https://en.wikipedia.org/wiki/Frederick_Octavius_Pickard-Cambridge), 1897 – Guyana
+- *[Acanthoscurria](https://en.wikipedia.org/wiki/Acanthoscurria)* [Ausserer](https://en.wikipedia.org/wiki/Anton_Ausserer), 1871 – South America, Lesser Antilles
+- *[Acentropelma](https://en.wikipedia.org/wiki/Acentropelma)* [Pocock](https://en.wikipedia.org/wiki/Reginald_Innes_Pocock), 1901 – Belize, Guatemala
+- *[Aenigmarachne](https://en.wikipedia.org/wiki/Aenigmarachne)* Schmidt, 2005 – Costa Rica, Colombia
+- *[Agnostopelma](https://en.wikipedia.org/wiki/Agnostopelma)* Pérez-Miles & Weinmann, 2010 – Colombia
+- *[Aguapanela](https://en.wikipedia.org/wiki/Aguapanela)* Perafán & Cifuentes, 2015 – Colombia
+- *[Amazonius](https://en.wikipedia.org/wiki/Amazonius)* Cifuentes & Bertani, 2022 – South America
+- *[Annandaliella](https://en.wikipedia.org/wiki/Annandaliella)* Hirst, 1909 – India
+- *[Anoploscelus](https://en.wikipedia.org/wiki/Anoploscelus)* Pocock, 1897 – Eastern Africa
+- *[Anqasha](https://en.wikipedia.org/wiki/Anqasha)* Sherwood & Gabriel, 2022 – Peru
+- *[Antikuna](https://en.wikipedia.org/wiki/Antikuna_%28spider%29)* Kaderka, Ferretti, West, Lüddecke & Hüsser, 2021 – Peru
+- *[Antillena](https://en.wikipedia.org/wiki/Antillena)* Bertani, Huff & Fukushima, 2017 – [Dominican Rep](https://en.wikipedia.org/wiki/Dominican_Rep)
+- *[Aphonopelma](https://en.wikipedia.org/wiki/Aphonopelma)* Pocock, 1901 – North America
+- *[Arboriticus](https://en.wikipedia.org/wiki/Arboriticus)* Borges & Bertani, 2025 – Brazil
+- *[Aspinochilus](https://en.wikipedia.org/wiki/Aspinochilus)* Müller, Fardiansah, Schneider, Wanke, von Wirth & Wendt, 2024 – Indonesia
+- *[Augacephalus](https://en.wikipedia.org/wiki/Augacephalus)* Gallon, 2002 – Mozambique, [Eswatini](https://en.wikipedia.org/wiki/Eswatini), Namibia, South Africa
+- *[Avicularia](https://en.wikipedia.org/wiki/Avicularia)* Lamarck, 1818 – Trinidad and Tobago, Panama, South America
+- *[Bacillochilus](https://en.wikipedia.org/wiki/Bacillochilus)* Gallon, 2010 – Angola
+- *[Batesiella](https://en.wikipedia.org/wiki/Batesiella)* Pocock, 1903 – Cameroon
+- *[Bermejoa](https://en.wikipedia.org/wiki/Bermejoa)* Gabriel, Sherwood & Pérez-Miles, 2023 – Bolivia, Peru
+- *[Birupes](https://en.wikipedia.org/wiki/Birupes)* Gabriel & Sherwood, 2019 – Malaysia
+- *[Bistriopelma](https://en.wikipedia.org/wiki/Bistriopelma)* Kaderka, 2015 – Peru
+- *[Bonnetina](https://en.wikipedia.org/wiki/Bonnetina)* Vol, 2000 – Mexico, Mexicoa
+- *[Brachionopus](https://en.wikipedia.org/wiki/Brachionopus)* Pocock, 1897 – South Africa
+- *[Brachypelma](https://en.wikipedia.org/wiki/Brachypelma)* [Simon](https://en.wikipedia.org/wiki/Eug%C3%A8ne_Simon), 1891 – Mexico
+- *[Bumba](https://en.wikipedia.org/wiki/Bumba_%28spider%29)* Pérez-Miles, Bonaldo & Miglio, 2014 – South America
+- *[Cardiopelma](https://en.wikipedia.org/wiki/Cardiopelma)* Vol, 1999 – Unknown
+- *[Caribena](https://en.wikipedia.org/wiki/Caribena)* Fukushima & Bertani, 2017 – Cuba, [Martinique](https://en.wikipedia.org/wiki/Martinique), Puerto Rico, US Virgin Islands
+- *[Caribothele](https://en.wikipedia.org/wiki/Caribothele)* Sherwood, Gabriel, Peñaherrera-R., Rollard, Leguin & Privet, 2025 – Caribbean, US Virgin Islands
+- *[Catanduba](https://en.wikipedia.org/wiki/Catanduba)* Yamamoto, Lucas & Brescovit, 2012 – Brazil
+- *[Catumiri](https://en.wikipedia.org/wiki/Catumiri)* Guadanucci, 2004 – South America
+- *[Ceratogyrus](https://en.wikipedia.org/wiki/Ceratogyrus)* Pocock, 1897 – Africa
+- *[Chaetopelma](https://en.wikipedia.org/wiki/Chaetopelma)* Ausserer, 1871 – Cameroon, Egypt, Sudan, Western Asia, Cyprus, Greece
+- *[Chilobrachys](https://en.wikipedia.org/wiki/Chilobrachys)* [Karsch](https://en.wikipedia.org/wiki/Ferdinand_Karsch), 1892 – Asia
+- *[Chilocosmia](https://en.wikipedia.org/wiki/Chilocosmia)* Schmidt & von Wirth, 1992 – Indonesia
+- *[Chinchaysuyu](https://en.wikipedia.org/wiki/Chinchaysuyu)* Ferretti, Chaparro, Ochoa & West, 2023 – Peru
+- *[Chromatopelma](https://en.wikipedia.org/wiki/Chromatopelma)* Schmidt, 1995 – Venezuela
+- *[Cilantica](https://en.wikipedia.org/wiki/Cilantica)* Mirza, 2024 – India
+- *[Citharacanthus](https://en.wikipedia.org/wiki/Citharacanthus)* Pocock, 1901 – Cuba, [Hispaniola](https://en.wikipedia.org/wiki/Hispaniola), Belize, Guatemala, Mexico
+- *[Citharognathus](https://en.wikipedia.org/wiki/Citharognathus)* Pocock, 1895 – Malaysia
+- *[Clavopelma](https://en.wikipedia.org/wiki/Clavopelma)* [Chamberlin](https://en.wikipedia.org/wiki/Ralph_Vary_Chamberlin), 1940 – Mexico
+- *[Colombiarachne](https://en.wikipedia.org/wiki/Colombiarachne)* Sherwood, Gabriel, Peñaherrera-R., Guerrero-Campoverde, León-E., Mora-Bolaños, Ríos-Tamayo & Cisneros-Heredia, 2025 – Colombia
+- *[Coremiocnemis](https://en.wikipedia.org/wiki/Coremiocnemis)* Simon, 1892 – Indonesia, Malaysia, Australia
+- *[Cotztetlana](https://en.wikipedia.org/wiki/Cotztetlana)* Mendoza, 2012 – Mexico
+- *[Crassicrus](https://en.wikipedia.org/wiki/Crassicrus)* Reichling & West, 1996 – Belize, Guatemala, Mexico
+- *[Crypsidromus](https://en.wikipedia.org/wiki/Crypsidromus)* Ausserer, 1871 – Costa Rica, Brazil
+- *[Crypticarachne](https://en.wikipedia.org/wiki/Crypticarachne)* Peñaherrera-R., Sherwood, Gabriel, León-E., Rollard, Leguin, Brescovit & Lucas, 2025 – Ecuador
+- *[Cubanana](https://en.wikipedia.org/wiki/Cubanana)* Ortiz, 2008 – Cuba
+- *[Cyclosternum](https://en.wikipedia.org/wiki/Cyclosternum)* Ausserer, 1871 – Costa Rica, Panama, Mexico, South America
+- *[Cymbiapophysa](https://en.wikipedia.org/wiki/Cymbiapophysa)* Gabriel & Sherwood, 2020 – Colombia, Ecuador, Peru
+- *[Cyriocosmus](https://en.wikipedia.org/wiki/Cyriocosmus)* Simon, 1903 – Trinidad and Tobago, South America
+- *[Cyriopagopus](https://en.wikipedia.org/wiki/Cyriopagopus)* Simon, 1887 – Asia
+- *[Cyrtogrammomma](https://en.wikipedia.org/wiki/Cyrtogrammomma)* Pocock, 1895 – Brazil, Guyana
+- *[Cyrtopholis](https://en.wikipedia.org/wiki/Cyrtopholis)* Simon, 1892 – North America, Antigua, Barthelemy, St, Thomas
+- *[Davus](https://en.wikipedia.org/wiki/Davus)* O. Pickard-Cambridge, 1892 – North America
+- *[Devicarina](https://en.wikipedia.org/wiki/Devicarina)* Peñaherrera-R., Sherwood, Gabriel, Léon-E., Rollard, Leguin, Brescovit & Lucas, 2025 – Brazil
+- *[Dolichothele](https://en.wikipedia.org/wiki/Dolichothele)* [Mello-Leitão](https://en.wikipedia.org/wiki/C%C3%A2ndido_Firmino_de_Mello-Leit%C3%A3o), 1923 – Bolivia, Brazil
+- *[Dugesiella](https://en.wikipedia.org/wiki/Dugesiella)* Pocock, 1901 – Mexico
+- *[Encantarana](https://en.wikipedia.org/wiki/Encantarana)* Sherwood, Gabriel, Peñaherrera-R., Rollard, Leguin & Privet, 2025 – Puerto Rico
+- *[Encyocratella](https://en.wikipedia.org/wiki/Encyocratella)* [Strand](https://en.wikipedia.org/wiki/Embrik_Strand), 1907 – Tanzania
+- *[Encyocrates](https://en.wikipedia.org/wiki/Encyocrates)* Simon, 1892 – Madagascar
+- *[Ephebopus](https://en.wikipedia.org/wiki/Ephebopus)* Simon, 1892 – South America
+- *[Euathlus](https://en.wikipedia.org/wiki/Euathlus)* Ausserer, 1875 – Argentina, Chile, Peru
+- *[Eucratoscelus](https://en.wikipedia.org/wiki/Eucratoscelus)* Pocock, 1898 – Kenya, Tanzania
+- *[Eumenophorus](https://en.wikipedia.org/wiki/Eumenophorus)* Pocock, 1897 – Sierra Leone
+- *[Eupalaestrus](https://en.wikipedia.org/wiki/Eupalaestrus)* Pocock, 1901 – South America
+- *[Euphrictus](https://en.wikipedia.org/wiki/Euphrictus)* Hirst, 1908 – Cameroon, DR Congo
+- *[Euthycaelus](https://en.wikipedia.org/wiki/Euthycaelus)* Simon, 1889 – Panama, Colombia, Peru, Venezuela
+- *[Ewok](https://en.wikipedia.org/wiki/Ewok_%28spider%29)* Peñaherrera-R., Sherwood, Gabriel, León-E., Rollard, Leguin, Brescovit & Lucas, 2025 – Peru
+- *[Grammostola](https://en.wikipedia.org/wiki/Grammostola)* Simon, 1892 – South America
+- *[Guyruita](https://en.wikipedia.org/wiki/Guyruita)* Guadanucci, Lucas, Indicatti & Yamamoto, 2007 – Brazil, [French Guiana](https://en.wikipedia.org/wiki/French_Guiana)
+- *[Hapalopus](https://en.wikipedia.org/wiki/Hapalopus)* Ausserer, 1875 – Panama, Colombia, Ecuador, Venezuela
+- *[Hapalotremus](https://en.wikipedia.org/wiki/Hapalotremus)* Simon, 1903 – Argentina, Bolivia, Peru
+- *[Haploclastus](https://en.wikipedia.org/wiki/Haploclastus)* Simon, 1892 – India
+- *[Haplocosmia](https://en.wikipedia.org/wiki/Haplocosmia)* Schmidt & von Wirth, 1996 – China, Nepal, Himalayas
+- *[Harpactira](https://en.wikipedia.org/wiki/Harpactira)* Ausserer, 1871 – Namibia, South Africa
+- *[Harpactirella](https://en.wikipedia.org/wiki/Harpactirella)* [Purcell](https://en.wikipedia.org/wiki/William_Frederick_Purcell), 1902 – South Africa
+- *[Hemirrhagus](https://en.wikipedia.org/wiki/Hemirrhagus)* Simon, 1903 – Mexico
+- *[Heterophrictus](https://en.wikipedia.org/wiki/Heterophrictus)* Pocock, 1900 – India
+- *[Heteroscodra](https://en.wikipedia.org/wiki/Heteroscodra)* Pocock, 1900 – Cameroon, Congo, Gabon, West
+- *[Heterothele](https://en.wikipedia.org/wiki/Heterothele)* Karsch, 1879 – Central Africa, Tanzania, Nigeria
+- *[Holothele](https://en.wikipedia.org/wiki/Holothele)* Karsch, 1879 – Trinidad and Tobago, Panama, South America
+- *[Homoeomma](https://en.wikipedia.org/wiki/Homoeomma)* Ausserer, 1871 – South America
+- *[Hysterocrates](https://en.wikipedia.org/wiki/Hysterocrates)* Simon, 1892 – Africa, Rep
+- *[Idiothele](https://en.wikipedia.org/wiki/Idiothele)* [Hewitt](https://en.wikipedia.org/wiki/John_Hewitt_%28herpetologist%29), 1919 – Mozambique, Southern Africa
+- *[Iridopelma](https://en.wikipedia.org/wiki/Iridopelma)* Pocock, 1901 – Brazil
+- *[Ischnocolus](https://en.wikipedia.org/wiki/Ischnocolus)* Ausserer, 1871 – Africa, Western Asia, Italy, Spain, Brazil, Saudia Arabia, Tunesia
+- *[Isiboroa](https://en.wikipedia.org/wiki/Isiboroa)* Gabriel, Sherwood & Pérez-Miles, 2023 – Bolivia, Peru
+- *[Jambu](https://en.wikipedia.org/wiki/Jambu_%28spider%29)* Miglio, Perafán & Pérez-Miles, 2024 – Brazil, Guyana
+- *[Kankuamo](https://en.wikipedia.org/wiki/Kankuamo_%28spider%29)* Perafán, Galvis & Pérez-Miles, 2016 – Colombia
+- *[Kochiana](https://en.wikipedia.org/wiki/Kochiana)* Fukushima, Nagahama & Bertani, 2008 – Brazil
+- *[Lampropelma](https://en.wikipedia.org/wiki/Lampropelma)* Simon, 1892 – Indonesia, Malaysia
+- *[Lasiocyano](https://en.wikipedia.org/wiki/Lasiocyano)* Galleti-Lima, Hamilton, Borges & Guadanucci, 2023 – Brazil
+- *[Lasiodora](https://en.wikipedia.org/wiki/Lasiodora)* [C. L. Koch](https://en.wikipedia.org/wiki/Carl_Ludwig_Koch), 1850 – Brazil
+- *[Lasiodorides](https://en.wikipedia.org/wiki/Lasiodorides)* Schmidt & Bischoff, 1997 – Peru
+- *[Longilyra](https://en.wikipedia.org/wiki/Longilyra)* Gabriel, 2014 – El Salvador
+- *[Loxomphalia](https://en.wikipedia.org/wiki/Loxomphalia)* Simon, 1889 – Tanzania
+- *[Loxoptygus](https://en.wikipedia.org/wiki/Loxoptygus)* Simon, 1903 – Ethiopia
+- *[Luphocemus](https://en.wikipedia.org/wiki/Luphocemus)* Denis, 1960- Morocco
+- *[Lyrognathus](https://en.wikipedia.org/wiki/Lyrognathus)* Pocock, 1895 – Indonesia, Malaysia, India, Borneo
+- *[Magnacarina](https://en.wikipedia.org/wiki/Magnacarina)* Mendoza, Locht, Kaderka, Medina & Pérez-Miles, 2016 – Mexico
+- *[Magnacrus](https://en.wikipedia.org/wiki/Magnacrus)* Hoang, Yu, Wendt, West & von Wirth, 2025 – China? Vietnam
+- *[Mascaraneus](https://en.wikipedia.org/wiki/Mascaraneus)* Gallon, 2005 – Mauritius
+- *[Megaphobema](https://en.wikipedia.org/wiki/Megaphobema)* Pocock, 1901 – South America
+- *[Melognathus](https://en.wikipedia.org/wiki/Melognathus)* Chamberlin, 1917 – Philippines
+- *[Metriopelma](https://en.wikipedia.org/wiki/Metriopelma)* Becker, 1878 – Mexico
+- *[Miaschistopus](https://en.wikipedia.org/wiki/Miaschistopus)* Pocock, 1897 – Venezuela
+- *[Monocentropus](https://en.wikipedia.org/wiki/Monocentropus)* Pocock, 1897 – Madagascar, Yemen
+- *[Munduruku](https://en.wikipedia.org/wiki/Munduruku)* Miglio, Bonaldo & Pérez-MIles, 2013 – Brazil
+- *[Murphyarachne](https://en.wikipedia.org/wiki/Murphyarachne)* Sherwood & Gabriel, 2022 – Peru
+- *[Mygalarachne](https://en.wikipedia.org/wiki/Mygalarachne)* Ausserer, 1871 – Honduras
+- *[Myostola](https://en.wikipedia.org/wiki/Myostola)* Simon, 1903 – Cameroon, Gabon
+- *[Neischnocolus](https://en.wikipedia.org/wiki/Neischnocolus)* Petrunkevitch, 1925 – Costa Rica, Panama, South America
+- *[Neoheterophrictus](https://en.wikipedia.org/wiki/Neoheterophrictus)* Siliwal & [Raven](https://en.wikipedia.org/wiki/Robert_Raven), 2012 – India
+- *[Neoholothele](https://en.wikipedia.org/wiki/Neoholothele)* Guadanucci & Weinmann, 2015 – Trinidad and Tobago, Colombia, Venezuela
+- *[Neostenotarsus](https://en.wikipedia.org/wiki/Neostenotarsus)* Pribik & Weinmann, 2004 – French Guiana, Guyana
+- *[Nesiergus](https://en.wikipedia.org/wiki/Nesiergus)* Simon, 1903 – Seychelles
+- *[Nesipelma](https://en.wikipedia.org/wiki/Nesipelma)* Schmidt & Kovařík, 1996 – [Nevis](https://en.wikipedia.org/wiki/Nevis), [St. Kitts](https://en.wikipedia.org/wiki/St._Kitts)
+- *[Nhandu](https://en.wikipedia.org/wiki/Nhandu)* Lucas, 1983 – Brazil, Paraguay
+- *[Notahapalopus](https://en.wikipedia.org/wiki/Notahapalopus)* Sherwood, Gabriel, Peñaherrera-R., Osorio, Benavides, Hörweg, Brescovit & Lucas, 2024 – Bolivia, Brazil, French Guiana
+- *[Omothymus](https://en.wikipedia.org/wiki/Omothymus)* [Thorell](https://en.wikipedia.org/wiki/Tamerlan_Thorell), 1891 – Southeast Asia
+- *[Ornithoctonus](https://en.wikipedia.org/wiki/Ornithoctonus)* Pocock, 1892 – Myanmar, Thailand
+- *[Orphnaecus](https://en.wikipedia.org/wiki/Orphnaecus)* Simon, 1892 – Philippines
+- *[Ozopactus](https://en.wikipedia.org/wiki/Ozopactus)* Simon, 1889 – Venezuela
+- *[Pachistopelma](https://en.wikipedia.org/wiki/Pachistopelma)* Pocock, 1901 – Brazil
+- *[Pamphobeteus](https://en.wikipedia.org/wiki/Pamphobeteus)* Pocock, 1901 – Panama, South America
+- *[Parvicarina](https://en.wikipedia.org/wiki/Parvicarina)* Galleti-Lima, Hamilton, Borges & Guadanucci, 2023 – Brazil
+- *[Pelinobius](https://en.wikipedia.org/wiki/Pelinobius)* Karsch, 1885 – Kenya, Tanzania
+- *[Phlogiellus](https://en.wikipedia.org/wiki/Phlogiellus)* Pocock, 1897 – Asia, Papua New Guinea, Solomon Islands, Borneo
+- *[Phlogiodes](https://en.wikipedia.org/wiki/Phlogiodes)* Pocock, 1899 – India
+- *[Phoneyusa](https://en.wikipedia.org/wiki/Phoneyusa)* Karsch, 1884 – Central Africa, Madagascar, Guinea-Bissau, Central African Rep, West Africa, West
+- *[Phormictopus](https://en.wikipedia.org/wiki/Phormictopus)* Pocock, 1901 – Cuba, Hispaniola, United States, Argentina, Brazil, Caribbean to Brazil, probably Hispaniola
+- *[Phormingochilus](https://en.wikipedia.org/wiki/Phormingochilus)* Pocock, 1895 – Indonesia, Malaysia, Borneo
+- *[Phrixotrichus](https://en.wikipedia.org/wiki/Phrixotrichus)* Simon, 1889 – Argentina, Chile
+- *[Plesiopelma](https://en.wikipedia.org/wiki/Plesiopelma)* Pocock, 1901 – South America
+- *[Plesiophrictus](https://en.wikipedia.org/wiki/Plesiophrictus)* Pocock, 1899 – India, Sri Lanka
+- *[Poecilotheria](https://en.wikipedia.org/wiki/Poecilotheria)* Simon, 1885 – India, Sri Lanka
+- *[Psalistops](https://en.wikipedia.org/wiki/Psalistops)* Simon, 1889 – Colombia, Venezuela
+- *[Psalmopoeus](https://en.wikipedia.org/wiki/Psalmopoeus)* Pocock, 1895 – North America, South America
+- *[Psednocnemis](https://en.wikipedia.org/wiki/Psednocnemis)* West, Nunn & Hogg, 2012 – Indonesia, Malaysia
+- *[Pseudhapalopus](https://en.wikipedia.org/wiki/Pseudhapalopus)* Strand, 1907 – Bolivia
+- *[Pseudoschizopelma](https://en.wikipedia.org/wiki/Pseudoschizopelma)* Smith, 1995 – Mexico
+- *[Pterinochilus](https://en.wikipedia.org/wiki/Pterinochilus)* Pocock, 1897 – Africa
+- *[Pterinopelma](https://en.wikipedia.org/wiki/Pterinopelma)* Pocock, 1901 – Argentina, Brazil
+- *[Pululahua](https://en.wikipedia.org/wiki/Pululahua_%28spider%29)* Dupérré & Tapia, 2025 – Ecuador
+- *[Reichlingia](https://en.wikipedia.org/wiki/Reichlingia)* Rudloff, 2001 – Belize
+- *[Reversopelma](https://en.wikipedia.org/wiki/Reversopelma)* Schmidt, 2001 – Ecuador, Peru
+- *[Romopelma](https://en.wikipedia.org/wiki/Romopelma)* Peñaherrera-R., Pinos-Sanchez, Guerrero-Campoverde, León-E. & Cisneros-Heredia, 2024 – Ecuador
+- *[Sahydroaraneus](https://en.wikipedia.org/wiki/Sahydroaraneus)* Mirza & Sanap, 2014 – India
+- *[Sandinista](https://en.wikipedia.org/wiki/Sandinista)* Longhorn & Gabriel, 2019 – Costa Rica, Nicaragua
+- *[Satyrex](https://en.wikipedia.org/wiki/Satyrex)* Zamani & von Wirth, 2025 – Somalia, Oman, Saudi Arabia, Yemen
+- *[Schismatothele](https://en.wikipedia.org/wiki/Schismatothele)* Karsch, 1879 – Trinidad and Tobago, South America
+- *[Schizopelma](https://en.wikipedia.org/wiki/Schizopelma)* F. O. Pickard-Cambridge, 1897 – Mexico
+- *[Scopelobates](https://en.wikipedia.org/wiki/Scopelobates)* Simon, 1903 – Dominican Republic
+- *[Selenobrachys](https://en.wikipedia.org/wiki/Selenobrachys)* Schmidt, 1999 – Philippines
+- *[Selenocosmia](https://en.wikipedia.org/wiki/Selenocosmia)* Ausserer, 1871 – Asia, Australia, [New Guinea](https://en.wikipedia.org/wiki/New_Guinea), Papua New Guinea
+- *[Selenogyrus](https://en.wikipedia.org/wiki/Selenogyrus)* Pocock, 1897 – Guinea, Ivory Coast, Sierra Leone
+- *[Selenotholus](https://en.wikipedia.org/wiki/Selenotholus)* Hogg, 1902 – Australia
+- *[Selenotypus](https://en.wikipedia.org/wiki/Selenotypus)* Pocock, 1895 – Australia
+- *[Sericopelma](https://en.wikipedia.org/wiki/Sericopelma)* Ausserer, 1875 – Costa Rica, Panama, Mexico, Brazil
+- *[Sickius](https://en.wikipedia.org/wiki/Sickius)* Soares & Camargo, 1948 – Brazil
+- *[Sphaerobothria](https://en.wikipedia.org/wiki/Sphaerobothria)* Karsch, 1879 – Costa Rica, Panama
+- *[Spinosatibiapalpus](https://en.wikipedia.org/wiki/Spinosatibiapalpus)* Gabriel & Sherwood, 2020 – [Trinidad](https://en.wikipedia.org/wiki/Trinidad), Trinidad and Tobago, Panama, Colombia, Peru
+- *[Stichoplastoris](https://en.wikipedia.org/wiki/Stichoplastoris)* Rudloff, 1997 – Central America
+- *[Stromatopelma](https://en.wikipedia.org/wiki/Stromatopelma)* Karsch, 1881 – Africa, West Africa
+- *[Taksinus](https://en.wikipedia.org/wiki/Taksinus)* Songsangchote, Sippawat, Khaikaew & Chomphuphuang, 2022 – Thailand
+- *[Tandayarachne](https://en.wikipedia.org/wiki/Tandayarachne)* Peñaherrera-R. & Guayasamin, 2025 – Colombia, Ecuador
+- *[Tapinauchenius](https://en.wikipedia.org/wiki/Tapinauchenius)* Ausserer, 1871 – St. Vincent, Trinidad and Tobago, Panama, South America, Lesser Antilles
+- *[Tekoapora](https://en.wikipedia.org/wiki/Tekoapora)* Galleti-Lima, Hamilton, Borges & Guadanucci, 2023 – Brazil
+- *[Thalerommata](https://en.wikipedia.org/wiki/Thalerommata)* Ausserer, 1875 – Bahamas, Cuba, Jamaica, South America
+- *[Theraphosa](https://en.wikipedia.org/wiki/Theraphosa)* [Walckenaer](https://en.wikipedia.org/wiki/Charles_Walckenaer), 1805 – South America
+- *[Thrigmopoeus](https://en.wikipedia.org/wiki/Thrigmopoeus)* Pocock, 1899 – India
+- *[Thrixopelma](https://en.wikipedia.org/wiki/Thrixopelma)* Schmidt, 1994 – Ecuador, Peru
+- *[Tliltocatl](https://en.wikipedia.org/wiki/Tliltocatl)* Mendoza & Francke, 2020 – Belize, Costa Rica, Guatemala, Mexico
+- *[Tmesiphantes](https://en.wikipedia.org/wiki/Tmesiphantes)* Simon, 1892 – Argentina, Brazil, Peru
+- *[Trichognathella](https://en.wikipedia.org/wiki/Trichognathella)* Gallon, 2004 – South Africa
+- *[Trichopelma](https://en.wikipedia.org/wiki/Trichopelma)* Simon, 1888 – North America, Brazil, Venezuela, St. Vincent and the Grenadines, US Virgin Is
+- *[Typhochlaena](https://en.wikipedia.org/wiki/Typhochlaena)* C. L. Koch, 1850 – Brazil
+- *[Umbyquyra](https://en.wikipedia.org/wiki/Umbyquyra)* Gargiulo, Brescovit & Lucas, 2018 – Bolivia, Brazil
+- *[Urupelma](https://en.wikipedia.org/wiki/Urupelma)* Kaderka, Lüddecke, Řezáč, Řezáčová & Hüsser, 2023 – Peru
+- *[Vitalius](https://en.wikipedia.org/wiki/Vitalius)* Lucas, Silva & Bertani, 1993 – Argentina, Brazil
+- *[Vitriemboli](https://en.wikipedia.org/wiki/Vitriemboli)* Peñaherrera-R., Ríos-Tamayo, Sherwood, Gabriel, Guerrero-Campoverde, León-E., Mora-Bolaños & Cisneros-Heredia, 2025 – Argentina, Bolivia
+- *[Warmiru](https://en.wikipedia.org/wiki/Warmiru)* Peñaherrera-R., Sherwood, Gabriel, León-E., Rollard, Leguin, Brescovit & Lucas, 2025 – Ecuador, Peru
+- *[Xenesthis](https://en.wikipedia.org/wiki/Xenesthis)* Simon, 1891 – Colombia? Venezuela
+- *[Yanomamius](https://en.wikipedia.org/wiki/Yanomamius)* Bertani & Almeida, 2021 – Brazil, Venezuela
+- *[Ybyrapora](https://en.wikipedia.org/wiki/Ybyrapora)* Fukushima & Bertani, 2017 – Brazil
+
+Former genera:
+
+- *Ami* Pérez-Miles, 2008 → *[Neischnocolus](https://en.wikipedia.org/wiki/Neischnocolus)*
+- *Barropelma* Chamberlin, 1940 → *[Neischnocolus](https://en.wikipedia.org/wiki/Neischnocolus)*
+- *[Eurypelmella](https://en.wikipedia.org/wiki/Eurypelmella)* Strand, 1907, *[nomen dubium](https://en.wikipedia.org/wiki/Nomen_dubium)*
+- *Magulla* Simon, 1892 → *[Tmesiphantes](https://en.wikipedia.org/wiki/Tmesiphantes)*
+- *Melloleitaoina* Gerschman & Schiapelli, 1960 → *[Tmesiphantes](https://en.wikipedia.org/wiki/Tmesiphantes)*
+
+## Fossil record
+
+Fossils of [mygalomorph](https://en.wikipedia.org/wiki/Mygalomorphae) infraorder date back to the [Triassic](https://en.wikipedia.org/wiki/Triassic) period.[\[35\]](https://en.wikipedia.org/wiki/Tarantula#cite_note-35) One species assigned to the Theraphosidae is *[Protertheraphosa spinipes](https://en.wikipedia.org/wiki/Protertheraphosa_spinipes?action=edit&redlink=1)*, found in [Burmese amber](https://en.wikipedia.org/wiki/Burmese_amber), which is dated to the mid and late [Cretaceous period](https://en.wikipedia.org/wiki/Cretaceous).[\[36\]](https://en.wikipedia.org/wiki/Tarantula#cite_note-Wund20-36)
+
+## See also
+
+- [Cultural depictions of spiders](https://en.wikipedia.org/wiki/Cultural_depictions_of_spiders)
+- [Guangxitoxin](https://en.wikipedia.org/wiki/Guangxitoxin)
+- [Spider bite](https://en.wikipedia.org/wiki/Spider_bite)
+- [Spider taxonomy](https://en.wikipedia.org/wiki/Spider_taxonomy)
+- [Tarantula Fest](https://en.wikipedia.org/wiki/Tarantula_Fest)
+
+## References
+
+1. ["Family Theraphosidae Thorell, 1869"](https://wsc.nmbe.ch/lsid/urn:lsid:nmbe.ch:spiderfam:000100). World Spider Catalog. [doi](https://en.wikipedia.org/wiki/Doi_%28identifier%29):[10.24436/2](https://doi.org/10.24436%2F2). Retrieved 22 January 2026.
+2. Shultz, Stanley; Shultz, Marguerite (2009). *The Tarantula Keeper's Guide*. Hauppauge, New York: Barron's. p. 28. [ISBN](https://en.wikipedia.org/wiki/ISBN_%28identifier%29) [978-0-7641-3885-0](https://en.wikipedia.org/wiki/Special:BookSources/978-0-7641-3885-0).
+3. ["Families"](http://www.wsc.nmbe.ch/families/), *World Spider Catalog*, Natural History Museum Bern, retrieved 23 January 2026
+4. Blaikie, Andrew J; John Ellis; Roshini Sanders; Caroline J. MacEwen (24 May 1997). ["Eye disease associated with handling pet tarantulas: three case reports"](https://www.ncbi.nlm.nih.gov/pmc/articles/PMC2126783). *[BMJ](https://en.wikipedia.org/wiki/BMJ)*. **314** (7093): 1524–5. [doi](https://en.wikipedia.org/wiki/Doi_%28identifier%29):[10.1136/bmj.314.7093.1524](https://doi.org/10.1136%2Fbmj.314.7093.1524). [PMC](https://en.wikipedia.org/wiki/PMC_%28identifier%29) [2126783](https://www.ncbi.nlm.nih.gov/pmc/articles/PMC2126783). [PMID](https://en.wikipedia.org/wiki/PMID_%28identifier%29) [9183200](https://pubmed.ncbi.nlm.nih.gov/9183200).
+5. Pomeroy, R. (4 February 2014). Pub. Real Clear Science, "Spiders, and Their Amazing Hydraulic Legs and Genitalia". Retrieved 13 October 2019, from [https://www.realclearscience.com/blog/2013/02/spiders-their-amazing-hydraulic-legs-and-genitals.html](https://www.realclearscience.com/blog/2013/02/spiders-their-amazing-hydraulic-legs-and-genitals.html).
+6. Jovan, Dennis, Kj, & Kenneth. (1 May 2019). Theraphosa blondi. Retrieved 13 October 2019, from [https://www.theraphosidae.be/en/theraphosa-blondi/](https://www.theraphosidae.be/en/theraphosa-blondi/) [Archived](https://web.archive.org/web/20210518012418/https://www.theraphosidae.be/en/theraphosa-blondi/) 18 May 2021 at the [Wayback Machine](https://en.wikipedia.org/wiki/Wayback_Machine).
+7. Lewis, Tanya (17 October 2014). ["Goliath Encounter: Puppy-Sized Spider Surprises Scientist in Rainforest"](http://www.livescience.com/48340-goliath-birdeater-surprises-scientist.html). *LiveScience.com*. Live Science. [Archived](https://web.archive.org/web/20141204074434/http://www.livescience.com/48340-goliath-birdeater-surprises-scientist.html) from the original on 4 December 2014. Retrieved 29 November 2014.
+8. ["Tarantula vs Other Spiders – 7 Key Differences – Fauna Facts"](https://faunafacts.com/spiders/tarantula-vs-spider-differences/). Retrieved 15 July 2022.
+9. Fabre, Jean-Henri; Translated by Alexander Teixeira de Mattos (1916) [The Life of the spider](https://archive.org/details/lifespider00fabrgoog), Dodd, Mead, New York.
+10. ["Taranto"](http://www.lifeinitaly.com/tourism/puglia/taranto). *lifeinitaly*. [Archived](https://web.archive.org/web/20150904145001/http://www.lifeinitaly.com/tourism/puglia/taranto) from the original on 4 September 2015. Retrieved 29 August 2015.
+11. Estrada-Alvarez, Julio C. & Cameron, H.D. (2012). ["Etymological origins of the generic names of Mexican tarantulas (Araneae:Theraphosidae)"](https://www.researchgate.net/publication/320839094). *Revista Ibérica de Aracnología* (21): 153–160. Retrieved 10 October 2019.
+12. Koch, C.L. (1850). [*Übersicht des Arachnidensystems, Heft 5*](https://www.biodiversitylibrary.org/itempdf/87778) (in German). Nürnberg: J.L. Lotzbeck. p. 73. [doi](https://en.wikipedia.org/wiki/Doi_%28identifier%29):[10.5962/bhl.title.39561](https://doi.org/10.5962%2Fbhl.title.39561).
+13. Foelix, Rainer F. (1992). *Biologie der Spinnen* (in German). Stuttgart: Georg Thieme. p. 17. [ISBN](https://en.wikipedia.org/wiki/ISBN_%28identifier%29) [3-13-575802-8](https://en.wikipedia.org/wiki/Special:BookSources/3-13-575802-8).
+14. Schmerler, Johann Adam (1794). [*Lateinisch-deutsches und deutsch lateinisches Wörterbuch 3. Aufl, Volume 2*](https://books.google.com/books?id=n_ROAAAAcAAJ&pg=PA2401) (in German and Latin). Erlangen: J.J. Palm. p. 2402. [OCLC](https://en.wikipedia.org/wiki/OCLC_%28identifier%29) [669374426](https://search.worldcat.org/oclc/669374426). Retrieved 10 October 2019.
+15. Pocock, R.I. (1901). ["Some new and old genera of S.-American Avicularidae"](https://zenodo.org/record/1430516). *Annals and Magazine of Natural History*. 7th Series. **8** (48): 540–555. [doi](https://en.wikipedia.org/wiki/Doi_%28identifier%29):[10.1080/03745480109443359](https://doi.org/10.1080%2F03745480109443359).
+16. Kovařík, F (2001), *Chov sklípkanů* (Keeping Tarantulas); Madagaskar, [Jihlava](https://en.wikipedia.org/wiki/Jihlava), p. 23
+17. Piper, R (2007) *Extraordinary Animals: An Encyclopedia of Curious and Unusual Animals*, [Greenwood Press](https://en.wikipedia.org/wiki/Greenwood_Publishing_Group), [ISBN](https://en.wikipedia.org/wiki/ISBN_%28identifier%29) [0313339228](https://en.wikipedia.org/wiki/Special:BookSources/0313339228).
+18. ["Wild or Giant Centipedes versus Other Predators"](http://howtogetridofhousecentipedes.blogspot.com/2015/01/giant-centipedes-versus-predators.html). *howtogetridofhousecentipedes*. [Archived](https://web.archive.org/web/20160304224952/http://howtogetridofhousecentipedes.blogspot.com/2015/01/giant-centipedes-versus-predators.html) from the original on 4 March 2016. Retrieved 29 August 2015.
+19. Murton, Willow. ["Tarantula kebab anyone?"](https://www.bbc.co.uk/blogs/food/2011/02/tarantula-kebab-anyone.shtml). *BBC Food Blog, with video from [Human Planet](https://en.wikipedia.org/wiki/Human_Planet)*. BBC. [Archived](https://web.archive.org/web/20111206053619/http://www.bbc.co.uk/blogs/food/2011/02/tarantula-kebab-anyone.shtml) from the original on 6 December 2011. Retrieved 7 December 2011.
+20. Cooke, J.A.L.; Roth, V.D.; Miller, F.H. (1972). "The urticating hairs of theraphosid spiders". *American Museum Novitates*: 2498. [hdl](https://en.wikipedia.org/wiki/Hdl_%28identifier%29):[2246/2705](https://hdl.handle.net/2246%2F2705).
+21. Klátil, Lubomír (1998). [*Sklípkani: krasavci s chlupatýma nohama*](https://books.google.com/books?id=LJPIAAAACAAJ). Nakl. Kabourek Zlín. p. 40. [ISBN](https://en.wikipedia.org/wiki/ISBN_%28identifier%29) [978-80-901466-5-5](https://en.wikipedia.org/wiki/Special:BookSources/978-80-901466-5-5). [Archived](https://web.archive.org/web/20131231200356/http://books.google.com/books?id=LJPIAAAACAAJ) from the original on 31 December 2013.
+22. [Tarantula shoots sharp bristles into owner's eye](http://www.nbcnews.com/id/34647048)\[*[dead link](https://en.wikipedia.org/wiki/Wikipedia:Link_rot)*\] NBC News/LiveScience
+23. [Huntsman Spiders](http://www.wonderbookofknowledge.com/huntsmanspiders.php) [Archived](https://web.archive.org/web/20090712003221/http://www.wonderbookofknowledge.com/huntsmanspiders.php) 12 July 2009 at the [Wayback Machine](https://en.wikipedia.org/wiki/Wayback_Machine) at The Australian Wonder Book of Knowledge
+24. [Bertani, R.](https://en.wikipedia.org/wiki/Rog%C3%A9rio_Bertani); Fukushima, C.S.; Júnior, P.I.S. (2008). ["Mating behavior of Sickius longibulbi (Araneae, Theraphosidae, Ischnocolinae), a spider that lacks spermathecae"](http://birdspider.de/doc/Sickius-longibulbi-01.pdf) (PDF). *The Journal of Arachnology*. **36** (2): 331–335. [doi](https://en.wikipedia.org/wiki/Doi_%28identifier%29):[10.1636/CSt07-100.1](https://doi.org/10.1636%2FCSt07-100.1). [S2CID](https://en.wikipedia.org/wiki/S2CID_%28identifier%29) [55978068](https://api.semanticscholar.org/CorpusID:55978068).
+25. Gallon, R. C. (2003). ["A new African arboreal genus and species of theraphosid spider (Araneae, Theraphosidae, Stromatopelminae) which lacks spermathecae"](http://birdspider.de/doc/Encyocratella-olivacea-formerly-Xenodendrophila-gabrieli-01.pdf) (PDF). *Bulletin of the British Arachnological Society*. **12** (9): 405–411.
+26. Schultz, Stanley A.; Schultz, Marguerite J. (1998). *The Tarantula Keeper's Guide*. Barron's Educational Series. p. 75. [ISBN](https://en.wikipedia.org/wiki/ISBN_%28identifier%29) [0-7641-0076-9](https://en.wikipedia.org/wiki/Special:BookSources/0-7641-0076-9).
+27. Animal-World. ["Rose-haired Tarantula"](https://web.archive.org/web/20170111042025/http://animal-world.com/encyclo/reptiles/spiders/rosehairtarantula.php). *Animal World*. Archived from [the original](http://animal-world.com/encyclo/reptiles/spiders/rosehairtarantula.php) on 11 January 2017. Retrieved 13 February 2017.
+28. Ferretti, Nelson; Pérez-Miles, Fernando; González, Alda (13 May 2014). "Historical relationships among Argentinean biogeographic provinces based on mygalomorph spider distribution data (Araneae: Mygalomorphae)". *Studies on Neotropical Fauna and Environment*. **49** (1): 2. [Bibcode](https://en.wikipedia.org/wiki/Bibcode_%28identifier%29):[2014SNFE...49....1F](https://scixplorer.org/abs/2014SNFE...49....1F). [doi](https://en.wikipedia.org/wiki/Doi_%28identifier%29):[10.1080/01650521.2014.903616](https://doi.org/10.1080%2F01650521.2014.903616). [hdl](https://en.wikipedia.org/wiki/Hdl_%28identifier%29):[11336/33878](https://hdl.handle.net/11336%2F33878). [S2CID](https://en.wikipedia.org/wiki/S2CID_%28identifier%29) [85259715](https://api.semanticscholar.org/CorpusID:85259715). Mygalomorph spiders are well-suited models for biogeographical analysis... They are long-lived and univoltine, and show high local endemicity.
+29. Punzo, Fred (2007). *Spiders: Biology, Ecology, Natural History, and Behaviour*. Brill. p. 182. [ISBN](https://en.wikipedia.org/wiki/ISBN_%28identifier%29) [978-90-04-15664-7](https://en.wikipedia.org/wiki/Special:BookSources/978-90-04-15664-7).
+30. Punzo, Fred (1999). "Aspects of the natural history and behavioural ecology of the tarantula spider *Aphonopelma hentzi* (Girard, 1854) (Orthognatha, Theraphosidae)". *Bulletin of the British Arachnological Society*. **11** (4): 122.
+31. ["Tarantula Facts"](http://www.livescience.com/39963-tarantula.html). *Live Science*. [Archived](https://web.archive.org/web/20170213165004/http://www.livescience.com/39963-tarantula.html) from the original on 13 February 2017. Retrieved 13 February 2017.
+32. Thorell, T. (1869), "On European spiders. Part I. Review of the European genera of spiders, preceded by some observations on zoological nomenclature", *Nova Acta Regiae Societatis Scientiarum Upsaliensis*, Series 3, **7**: 1–108
+33. Thorell, T. (1870), "On European spiders", *Nova Acta Regiae Societatis Scientiarum Upsaliensis*, Series 3, **7**: 109–242
+34. Foley, Saoirse; Lüddecke, Tim; Cheng, Dong-Qiang; Krehenwinkel, Henrik; Künzel, Sven; Longhorn, Stuart J.; Wendt, Ingo; von Wirth, Volker; Tänzler, Rene; Vences, Miguel & Piel, William H. (2019). "Tarantula phylogenomics: A robust phylogeny of deep theraphosid clades inferred from transcriptome data sheds light on the prickly issue of urticating setae evolution". *Molecular Phylogenetics and Evolution*. **140** 106573. [Bibcode](https://en.wikipedia.org/wiki/Bibcode_%28identifier%29):[2019MolPE.14006573F](https://scixplorer.org/abs/2019MolPE.14006573F). [doi](https://en.wikipedia.org/wiki/Doi_%28identifier%29):[10.1016/j.ympev.2019.106573](https://doi.org/10.1016%2Fj.ympev.2019.106573). [PMID](https://en.wikipedia.org/wiki/PMID_%28identifier%29) [31374259](https://pubmed.ncbi.nlm.nih.gov/31374259). [S2CID](https://en.wikipedia.org/wiki/S2CID_%28identifier%29) [199389268](https://api.semanticscholar.org/CorpusID:199389268).
+35. Dunlop, J. A., Penney, D. & Jekel, D. (2020). [*A summary list of fossil spiders and their relatives*](https://web.archive.org/web/20241007122800/https://wsc.nmbe.ch/resources/fossils/Fossils23.5.pdf) (PDF). Natural History Museum Bern: World Spider Catalog. p. 142. Archived from [the original](https://wsc.nmbe.ch/resources/fossils/Fossils23.5.pdf) (PDF) on 7 October 2024. Retrieved 20 November 2025.
+36. Wunderlich, J.; Müller, Patrick (2020). ["New and already described fossil spiders (Araneae) of 20 families in mid and late Cretaceous Burmese amber with notes on spider phylogeny, evolution and classification"](http://www.joergwunderlich.de/Downloads/Beitr._Araneol._Band_13_%282020%29.pdf) (PDF). *Beiträge zur Araneologie*. **13**: 22–164. Retrieved 28 March 2024. pp. 43–45.
+
+## Further reading
+
+- S. B. Reichling & R. C. West (1996). ["A new genus and species of theraphosid spider from Belize (Araneae, Theraphosidae)"](http://www.americanarachnology.org/JoA_free/JoA_V24_n3/JoA_v24_p254.pdf) (PDF). *Journal of Arachnology*. **24**: 254–261.
+- [Raven R. R.](https://en.wikipedia.org/wiki/Robert_Raven) (2005). ["A new tarantula species from northern Australia (Araneae, Theraphosidae)"](http://www.mapress.com/zootaxa/2005f/zt01004p028.pdf) (PDF). *[Zootaxa](https://en.wikipedia.org/wiki/Zootaxa)*. **1004**: 15–28. [doi](https://en.wikipedia.org/wiki/Doi_%28identifier%29):[10.11646/zootaxa.1004.1.2](https://doi.org/10.11646%2Fzootaxa.1004.1.2).
+
+## External links
+
+- [Citizen science observations for Tarantula](https://www.inaturalist.org/taxa/47424) at [iNaturalist](https://en.wikipedia.org/wiki/INaturalist) [![Edit this at Wikidata](https://thumb.wikimedia.org/wikipedia/en/thumb/8/8a/OOjs_UI_icon_edit-ltr-progressive.svg/20px-OOjs_UI_icon_edit-ltr-progressive.svg.png?utm_source=en.wikipedia.org&utm_campaign=parser&utm_content=thumbnail)](https://www.wikidata.org/wiki/Q213383#P3151)
+
+- [Listing of all currently named Theraphosidae](http://research.amnh.org/entomology/spiders/catalog/THERAPHOSIDAE.html)
+- NMSU Entomology Plant Pathology & Weed Science. ["The Spiders of the Arid Southwest"](http://aces.nmsu.edu/academics/spiders/). Retrieved 15 July 2013.
+
+[![Wikisource logo](https://thumb.wikimedia.org/wikipedia/commons/thumb/4/4c/Wikisource-logo.svg/40px-Wikisource-logo.svg.png?utm_source=en.wikipedia.org&utm_campaign=parser&utm_content=thumbnail)](https://en.wikipedia.org/wiki/File:Wikisource-logo.svg)
+
+English [Wikisource](https://en.wikipedia.org/wiki/Wikisource) has original text related to this article:
+
+**[The Life of the Spider](https://en.wikisource.org/wiki/en:The%20Life%20of%20the%20Spider)**
+
+[Categories](https://en.wikipedia.org/wiki/Help:Category):
+
+- [Extant Miocene first appearances](https://en.wikipedia.org/wiki/Category:Extant_Miocene_first_appearances)
+- [Tarantulas](https://en.wikipedia.org/wiki/Category:Tarantulas)

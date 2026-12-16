@@ -2703,10 +2703,20 @@ name = "termantula-engine"
 version = "0.3.0"
 dependencies = [
  "termantula-dom",
+ "termantula-extract",
  "termantula-layout",
  "termantula-net",
  "termantula-paint",
  "termantula-script",
+ "termantula-style",
+ "url",
+]
+
+[[package]]
+name = "termantula-extract"
+version = "0.3.0"
+dependencies = [
+ "termantula-dom",
  "termantula-style",
  "url",
 ]

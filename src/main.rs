@@ -37,6 +37,11 @@ struct Args {
     #[arg(long, conflicts_with_all = ["dump", "dump_dom", "dump_styles", "dump_layout"])]
     dump_console: bool,
 
+    /// Print the page's main content as Markdown, without its navigation,
+    /// sidebars and other clutter, instead of opening the viewer.
+    #[arg(long, conflicts_with_all = ["dump", "dump_dom", "dump_styles", "dump_layout", "dump_console"])]
+    extract: bool,
+
     /// The width to wrap text to with --dump, in columns. (The viewer uses
     /// the terminal's width.)
     #[arg(long, default_value_t = 80)]
@@ -105,8 +110,12 @@ fn main() -> anyhow::Result<()> {
     // Open the full-screen viewer, unless asked for a dump, or the output is
     // going to a file or another program (`termantula <url> | less`): then
     // print the text.
-    let dumping =
-        args.dump || args.dump_dom || args.dump_styles || args.dump_layout || args.dump_console;
+    let dumping = args.dump
+        || args.dump_dom
+        || args.dump_styles
+        || args.dump_layout
+        || args.dump_console
+        || args.extract;
     if !dumping && std::io::stdout().is_terminal() {
         // The viewer keeps cookies between runs, so you stay logged in.
         let (client, cookie_warning) = match engine::default_cookie_file() {
@@ -213,6 +222,9 @@ fn main() -> anyhow::Result<()> {
             })
             .collect();
         return print_output(&lines);
+    }
+    if args.extract {
+        return print_output(&page.extract());
     }
     if args.dump_layout {
         return print_output(&page.layout(args.width).dump(&page.document));

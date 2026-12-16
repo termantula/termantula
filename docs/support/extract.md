@@ -1,0 +1,54 @@
+# Extraction: details
+
+The full notes for rows of [SUPPORT.md](../SUPPORT.md) with more to say
+than fits there. Change a note here and its summary there together.
+
+## Extraction
+
+`termantula --extract <page>` prints the page's main content as Markdown.
+It works from the DOM and the computed styles, not from the painted page,
+so what CSS hides is left out but the text is not wrapped or cut to a
+width. Scripts run only with `--js on`, as for `--dump`.
+
+### Main content
+
+*supported.*
+
+The first shown `<main>` element or element with `role="main"`; if there
+is none, the page's only `<article>` (with two or more, none is chosen);
+otherwise the `<body>`. A page with no landmarks (an RFC, the Rust blog)
+gives its whole body, without the parts left out below.
+
+### Left out
+
+*supported.*
+
+Elements with `display: none`, text in elements with `visibility: hidden`
+and elements with `aria-hidden="true"`; `<nav>`, `<aside>` and the roles
+`navigation`, `banner`, `contentinfo`, `complementary` and `search`;
+`<header>` and `<footer>` unless they are in an `<article>`, `<section>`,
+`<aside>`, `<nav>` or the main content (then they belong to it, as the
+HTML accessibility mappings say); form controls; scripts, styles,
+templates, frames, canvases, media; and SVG and MathML, whose text is not
+prose. Cookie banners and other clutter that is not marked as such are not
+yet recognised.
+
+### Markdown
+
+*partial.*
+
+Headings (`#` to `######`), paragraphs, bold, italics, inline code, links
+(resolved against the page's base URL; `javascript:` links and links with
+no text give just their text), images with `alt` text, `<br>` (a
+backslash at the end of the line), lists (nested, numbered from `start`),
+code blocks (fenced, with the language from a `language-*` or `lang-*`
+class), block quotes, rules, definition lists (the term in bold) and
+tables. Headings, paragraphs, lists, code blocks, tables, quotes and rules
+are blocks whatever their `display` (the Rust blog's headings are
+`inline-block`); other elements are blocks if their `display` is
+block-level. A table with headings, paragraphs, lists, code or tables in
+its cells is taken to be for layout, and gives the content of its cells in
+turn. Cells spanning columns are padded with empty ones; rows spanning
+rows are not. Text that Markdown would read as markup is escaped, and
+control characters are removed. Text and JSON output (title, content, key
+links) come later.
