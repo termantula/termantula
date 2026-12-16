@@ -170,10 +170,11 @@ The default text colour is the terminal's own. In the viewer, a colour that
 would be hard to read on the terminal's background (WCAG contrast below 4.5) is
 lightened, or darkened on a light terminal, keeping its hue; a grey becomes the
 terminal's own text colour. The terminal is assumed dark unless `COLORFGBG` says
-otherwise or `--light-background` is given. Drawn in 24-bit colour if the
-terminal says it shows it (`COLORTERM` is `truecolor` or `24bit`), otherwise as
-the nearest of xterm's 256-colour palette (its colour cube and greys, never the
-16 colours themes change); `--colors truecolor` or `--colors 256` chooses.
+otherwise or `--light-background` is given. A test checks every text cell of
+every test page this way, on both kinds of terminal. Drawn in 24-bit colour if
+the terminal says it shows it (`COLORTERM` is `truecolor` or `24bit`), otherwise
+as the nearest of xterm's 256-colour palette (its colour cube and greys, never
+the 16 colours themes change); `--colors truecolor` or `--colors 256` chooses.
 Backgrounds and half-block images are reduced the same way.
 
 ### `background-color`

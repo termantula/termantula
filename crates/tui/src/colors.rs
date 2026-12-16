@@ -533,4 +533,74 @@ mod tests {
         );
         assert_eq!(Background::from_colorfgbg("rubbish"), None);
     }
+
+    /// The colours a cell drawn in `style` is shown in on the terminal:
+    /// its text colour and its background colour.
+    fn shown_colors(style: &Style, background: Background) -> (Rgba, Rgba) {
+        let text = style
+            .fg
+            .map_or(background.text_color(), |fg| rgb_of(Some(fg)));
+        let behind = style.bg.map_or(background.color(), |bg| rgb_of(Some(bg)));
+        (text, behind)
+    }
+
+    #[test]
+    fn every_test_page_is_readable_on_dark_and_light_terminals() {
+        // Success test A in docs/GOALS.md: no text colour too close to the
+        // background it is drawn on.
+        let tests = std::path::Path::new(env!("CARGO_MANIFEST_DIR")).join("../../tests/pages");
+        let mut pages = Vec::new();
+        for dir in [tests.clone(), tests.join("real")] {
+            pages.extend(
+                std::fs::read_dir(&dir)
+                    .expect("read the test pages")
+                    .filter_map(|entry| entry.ok().map(|entry| entry.path()))
+                    .filter(|path| {
+                        path.extension()
+                            .is_some_and(|extension| extension == "html")
+                    }),
+            );
+        }
+        pages.sort();
+        assert!(
+            pages.len() > 10,
+            "test pages missing from {}",
+            tests.display()
+        );
+        let mut unreadable = Vec::new();
+        for path in pages {
+            let html = std::fs::read_to_string(&path).expect("read a corpus page");
+            let url = url::Url::parse("https://example.com/").expect("a URL");
+            let page = engine::Page::from_html(&html, url, engine::viewport_for_cells(80, 24));
+            let list = page.paint(80);
+            let grid = paint::Grid::new(&list);
+            let canvas = list.canvas.unwrap_or(DEFAULT_PAGE_BACKGROUND);
+            for background in [Background::Dark, Background::Light] {
+                for row in 0..grid.len() {
+                    for cell in grid.row(row) {
+                        if cell.symbol.trim().is_empty() {
+                            continue;
+                        }
+                        let style = terminal_style(&cell.style, background, canvas);
+                        let (text, behind) = shown_colors(&style, background);
+                        let ratio = contrast(text, behind);
+                        if ratio < MIN_TEXT_CONTRAST - 0.01 {
+                            unreadable.push(format!(
+                                "{}, {background:?}, row {row}: {:?} {text:?} on {behind:?} ({ratio:.2})",
+                                path.file_name().unwrap_or_default().display(),
+                                grid.row_text(row).trim(),
+                            ));
+                            break;
+                        }
+                    }
+                }
+            }
+        }
+        assert!(
+            unreadable.is_empty(),
+            "{} rows:\n{}",
+            unreadable.len(),
+            unreadable.join("\n")
+        );
+    }
 }

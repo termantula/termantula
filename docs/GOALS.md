@@ -120,8 +120,8 @@ CI) or **manual**.
   readable when too wide). **Manual**, recorded per page in
   `tests/pages/real/README.md`.
 - Text stays readable on both dark and light terminals: no foreground
-  colour too close to the background. **CI** (a contrast check on the
-  styled snapshots)
+  colour too close to the background. **CI** (every text cell of every
+  test page, as the viewer draws it, has WCAG contrast of at least 4.5)
 
 ### B. Interaction (the terminal reader)
 
