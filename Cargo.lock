@@ -2716,6 +2716,8 @@ dependencies = [
 name = "termantula-extract"
 version = "0.3.0"
 dependencies = [
+ "serde",
+ "serde_json",
  "termantula-dom",
  "termantula-style",
  "url",

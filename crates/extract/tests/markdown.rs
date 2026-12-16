@@ -1,12 +1,13 @@
-//! Tests for extracting a page's main content as Markdown.
+//! Tests for extracting a page's main content as Markdown, text and JSON.
 
 use dom::Document;
-use style::{StyleSource, Stylesheet, Viewport, compute_styles, style_sources};
+use style::{StyleSource, Styles, Stylesheet, Viewport, compute_styles, style_sources};
 use url::Url;
 
-/// The Markdown for `html`, as if it came from https://example.com/dir/page.
-fn markdown(html: &str) -> String {
-    let base = Url::parse("https://example.com/dir/page").expect("valid URL");
+/// `html` parsed and styled, as if it came from
+/// https://example.com/dir/page, which is also returned.
+fn page(html: &str) -> (Document, Styles, Url) {
+    let url = Url::parse("https://example.com/dir/page").expect("valid URL");
     let document = Document::parse(html);
     let sheets: Vec<Stylesheet> = style_sources(&document)
         .into_iter()
@@ -16,7 +17,25 @@ fn markdown(html: &str) -> String {
         })
         .collect();
     let styles = compute_styles(&document, &sheets, &Viewport::default());
-    termantula_extract::markdown(&document, &styles, &base, &base)
+    (document, styles, url)
+}
+
+/// The Markdown for `html`.
+fn markdown(html: &str) -> String {
+    let (document, styles, url) = page(html);
+    termantula_extract::markdown(&document, &styles, &url, &url)
+}
+
+/// The plain text for `html`.
+fn text(html: &str) -> String {
+    let (document, styles, url) = page(html);
+    termantula_extract::text(&document, &styles, &url, &url)
+}
+
+/// The JSON for `html`, with the title "Page".
+fn json(html: &str) -> String {
+    let (document, styles, url) = page(html);
+    termantula_extract::json(&document, &styles, &url, &url, Some("Page"))
 }
 
 #[test]
@@ -171,4 +190,51 @@ fn headings_that_link_to_the_page_itself_keep_just_their_text() {
         markdown(html),
         "# Topic\n\n## Usage\n\n## More [Other](https://example.com/dir/other)\n"
     );
+}
+
+#[test]
+fn plain_text_has_the_structure_without_the_markup() {
+    let html = "<h1>Title</h1><p>Some <b>bold</b> and <a href=other>a link</a> * \
+                <code>x</code><br>next</p><ul><li>One</li></ul>\
+                <pre class=language-rust>fn main() {}</pre>\
+                <table><tr><th>A</th><th>B</th></tr><tr><td>1|2</td><td>3</td></tr></table>";
+    assert_eq!(
+        text(html),
+        "Title\n\nSome bold and a link * x\nnext\n\n- One\n\nfn main() {}\n\n\
+         | A | B |\n| --- | --- |\n| 1|2 | 3 |\n"
+    );
+}
+
+#[test]
+fn json_has_the_title_content_and_links() {
+    let html = "<nav><a href=/>Home</a></nav><main><h1><a href='#top'>Title</a></h1>\
+                <p>See <a href=a>A</a>, <a href=b>B <i>too</i></a> and <a href=a>A again</a>.</p>\
+                <p>\"Quoted\"</p></main>";
+    assert_eq!(
+        json(html),
+        r##"{
+  "url": "https://example.com/dir/page",
+  "title": "Page",
+  "content": "# Title\n\nSee [A](https://example.com/dir/a), [B *too*](https://example.com/dir/b) and [A again](https://example.com/dir/a).\n\n\"Quoted\"\n",
+  "links": [
+    {
+      "text": "A",
+      "url": "https://example.com/dir/a"
+    },
+    {
+      "text": "B too",
+      "url": "https://example.com/dir/b"
+    }
+  ]
+}
+"##
+    );
+}
+
+#[test]
+fn an_inline_element_holding_a_heading_is_a_block() {
+    // The Rust blog's title: an `inline-block` header around a heading.
+    let html = "<section><header style='display: inline-block'><h2>Title</h2></header>\
+                <p>Text <span><b>bold</b></span></p></section>";
+    assert_eq!(markdown(html), "## Title\n\nText **bold**\n");
 }

@@ -5,7 +5,8 @@ than fits there. Change a note here and its summary there together.
 
 ## Extraction
 
-`termantula --extract <page>` prints the page's main content as Markdown.
+`termantula --extract <page>` prints the page's main content as Markdown
+(`--extract=text` and `--extract=json` for the other forms).
 It works from the DOM and the computed styles, not from the painted page,
 so what CSS hides is left out but the text is not wrapped or cut to a
 width. Scripts run only with `--js on`, as for `--dump`.
@@ -46,8 +47,22 @@ from a `language-*` or `lang-*` class), block quotes, rules, definition lists
 (the term in bold) and tables. Headings, paragraphs, lists, code blocks, tables,
 quotes and rules are blocks whatever their `display` (the Rust blog's headings
 are `inline-block`); other elements are blocks if their `display` is
-block-level. A table with headings, paragraphs, lists, code or tables in its
-cells is taken to be for layout, and gives the content of its cells in turn.
-Cells spanning columns are padded with empty ones; rows spanning rows are not.
-Text that Markdown would read as markup is escaped, and control characters are
-removed. Text and JSON output (title, content, key links) come later.
+block-level, or if they hold one of those (GitHub's tables and the Rust blog's
+title are in inline elements). A table with headings, paragraphs, lists, code or
+tables in its cells is taken to be for layout, and gives the content of its
+cells in turn. Cells spanning columns are padded with empty ones; rows spanning
+rows are not. Text that Markdown would read as markup is escaped, and control
+characters are removed.
+
+### Text and JSON
+
+*supported.*
+
+`--extract=text` gives the same blocks as Markdown, without its markup:
+headings without `#`, links and emphasis as their text, images as their
+`alt` text, code without fences and nothing escaped. Lists keep their
+markers and tables their `|` columns. `--extract=json` gives an object with
+the page's `url`, its `title` (from `<title>`, or `null`), its `content` as
+Markdown, and its `links`: each link in the main content with its `text`
+(as plain text) and `url`, in order, once each, leaving out links with no
+text and links to the page itself.

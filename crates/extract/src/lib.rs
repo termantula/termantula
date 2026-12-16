@@ -10,27 +10,72 @@
 //! elements are left out.
 
 use dom::{Document, Element, NodeId};
+use serde::Serialize;
 use style::{Display, Styles, Visibility};
 use url::Url;
+
+/// The forms `--extract` can give the main content in.
+#[derive(Debug, Clone, Copy, PartialEq, Eq)]
+pub enum Format {
+    /// Markdown: see [`markdown`].
+    Markdown,
+    /// Plain text: see [`text`].
+    Text,
+    /// A JSON object with the Markdown, title and links: see [`json`].
+    Json,
+}
 
 /// The main content of `document`, styled by `styles`, as Markdown. Links
 /// and images are resolved against `base`, the document's base URL; `page`
 /// is where the page itself is, so that links to it can be told apart.
 pub fn markdown(document: &Document, styles: &Styles, base: &Url, page: &Url) -> String {
-    let extractor = Extractor {
-        document,
-        styles,
-        base,
-        page,
+    Extractor::new(document, styles, base, page, false).content()
+}
+
+/// The main content of `document` as plain text: as [`markdown`], with
+/// its blocks, lists and tables, but without links, emphasis, code fences
+/// or escapes.
+pub fn text(document: &Document, styles: &Styles, base: &Url, page: &Url) -> String {
+    Extractor::new(document, styles, base, page, true).content()
+}
+
+/// The main content of `document` as a JSON object: the page's `url`, its
+/// `title` (or `null`), its `content` as Markdown (see [`markdown`]), and
+/// the `links` in it, each with its `text` and `url`, once each, leaving
+/// out links to the page itself.
+pub fn json(
+    document: &Document,
+    styles: &Styles,
+    base: &Url,
+    page: &Url,
+    title: Option<&str>,
+) -> String {
+    let extractor = Extractor::new(document, styles, base, page, false);
+    let extraction = Extraction {
+        url: page.as_str(),
+        title,
+        content: extractor.content(),
+        links: extractor.links(),
     };
-    let root = main_content(document, styles);
-    let mut blocks = Vec::new();
-    extractor.flow_element(root, &mut blocks);
-    let mut text = join_blocks(&blocks);
-    if !text.is_empty() {
-        text.push('\n');
-    }
-    text
+    // Writing strings into a `String` can't fail.
+    serde_json::to_string_pretty(&extraction).unwrap_or_default() + "\n"
+}
+
+/// What `--extract=json` gives. `#[derive(Serialize)]` has serde write the
+/// code that turns it into JSON, one key for each field.
+#[derive(Serialize)]
+struct Extraction<'a> {
+    url: &'a str,
+    title: Option<&'a str>,
+    content: String,
+    links: Vec<Link>,
+}
+
+/// A link in the main content.
+#[derive(Serialize, PartialEq)]
+struct Link {
+    text: String,
+    url: String,
 }
 
 /// The element that holds the page's main content: the first `<main>` or
@@ -95,16 +140,83 @@ struct Extractor<'a> {
     styles: &'a Styles,
     base: &'a Url,
     page: &'a Url,
+    /// Whether to write plain text, rather than Markdown.
+    plain: bool,
 }
 
-impl Extractor<'_> {
+impl<'a> Extractor<'a> {
+    fn new(
+        document: &'a Document,
+        styles: &'a Styles,
+        base: &'a Url,
+        page: &'a Url,
+        plain: bool,
+    ) -> Extractor<'a> {
+        Extractor {
+            document,
+            styles,
+            base,
+            page,
+            plain,
+        }
+    }
+
+    /// The main content, ending in a newline (or empty).
+    fn content(&self) -> String {
+        let root = main_content(self.document, self.styles);
+        let mut blocks = Vec::new();
+        self.flow_element(root, &mut blocks);
+        let mut text = join_blocks(&blocks);
+        if !text.is_empty() {
+            text.push('\n');
+        }
+        text
+    }
+
+    /// The links in the main content, in order, once each, leaving out
+    /// links to the page itself, links with no text and those left out
+    /// with the content around them.
+    fn links(&self) -> Vec<Link> {
+        let plain = Extractor {
+            plain: true,
+            ..*self
+        };
+        let mut links: Vec<Link> = Vec::new();
+        let mut stack = self.shown_children(main_content(self.document, self.styles));
+        stack.reverse();
+        while let Some(node) = stack.pop() {
+            let href = self
+                .document
+                .node(node)
+                .as_element()
+                .filter(|_| self.element_name(node) == "a")
+                .and_then(|element| element.attribute("href"));
+            let Some(href) = href else {
+                // Not a link: look inside it.
+                stack.extend(self.shown_children(node).into_iter().rev());
+                continue;
+            };
+            let text = one_line(&finish_inline(&plain.inline_children(node)));
+            let Some(url) = self.url(href) else {
+                continue;
+            };
+            if !text.is_empty()
+                && !self.is_this_page(href)
+                && !links.iter().any(|link| link.url == url)
+            {
+                links.push(Link { text, url });
+            }
+        }
+        links
+    }
+
     /// Adds the blocks for the content of element `node`, which is
     /// block-level: its block-level children become blocks of their own,
     /// and each run of inline content between them a paragraph.
     fn flow_element(&self, node: NodeId, blocks: &mut Vec<Block>) {
         let mut paragraph = String::new();
         self.flow_children(node, &mut paragraph, blocks);
-        push_paragraph(&mut paragraph, blocks);
+        self.push_paragraph(&mut paragraph, blocks);
     }
 
     /// As [`Extractor::flow_element`], with the paragraph so far in
@@ -124,8 +236,13 @@ impl Extractor<'_> {
             if style.display == Display::Contents {
                 // No box of its own: its children are in this one.
                 self.flow_children(child, paragraph, blocks);
-            } else if is_block_level(style.display) || is_structure(element) {
-                push_paragraph(paragraph, blocks);
+            } else if is_block_level(style.display)
+                || is_structure(element)
+                // An inline element around a heading or list is a block
+                // too, as its box would be in layout.
+                || self.holds_blocks(child)
+            {
+                self.push_paragraph(paragraph, blocks);
                 self.block(child, element, blocks);
             } else {
                 paragraph.push_str(&self.inline(child));
@@ -143,8 +260,10 @@ impl Extractor<'_> {
         match name {
             "h1" | "h2" | "h3" | "h4" | "h5" | "h6" => {
                 let level = name[1..].parse::<usize>().unwrap_or(1);
-                let text = finish_inline(&self.inline_children(node)).replace("\\\n", " ");
-                if !text.is_empty() {
+                let text = one_line(&finish_inline(&self.inline_children(node)));
+                if self.plain && !text.is_empty() {
+                    blocks.push(Block::new(text));
+                } else if !text.is_empty() {
                     blocks.push(Block::new(format!("{} {text}", "#".repeat(level))));
                 }
             }
@@ -173,7 +292,11 @@ impl Extractor<'_> {
             "dt" => {
                 let text = finish_inline(&self.inline_children(node));
                 if !text.is_empty() {
-                    blocks.push(Block::new(format!("**{text}**")));
+                    blocks.push(Block::new(if self.plain {
+                        text
+                    } else {
+                        format!("**{text}**")
+                    }));
                 }
             }
             _ => self.flow_element(node, blocks),
@@ -192,7 +315,7 @@ impl Extractor<'_> {
                 .and_then(|parent| self.styles.get(parent))
                 .is_none_or(|style| style.visibility == Visibility::Visible);
             return if shown {
-                escape(&collapse_spaces(text))
+                self.escape(&collapse_spaces(text))
             } else {
                 String::new()
             };
@@ -212,9 +335,11 @@ impl Extractor<'_> {
             ""
         };
         let text = match name {
+            "br" if self.plain => "\n".to_string(),
             "br" => "\\\n".to_string(),
-            "a" => self.link(node, element),
             "img" => self.image(element),
+            _ if self.plain => self.inline_children(node),
+            "a" => self.link(node, element),
             "strong" | "b" => wrap(&self.inline_children(node), "**"),
             "em" | "i" => wrap(&self.inline_children(node), "*"),
             "code" | "kbd" | "samp" | "tt" => code_span(&collapse_spaces(&self.raw_text(node))),
@@ -269,12 +394,13 @@ impl Extractor<'_> {
         }
     }
 
-    /// An image, `![alt](url)`, or nothing if it has no `alt` text.
+    /// An image, `![alt](url)` (in plain text, its `alt` text), or nothing
+    /// if it has no `alt` text.
     fn image(&self, element: &Element) -> String {
-        let alt = escape(&collapse_spaces(element.attribute("alt").unwrap_or("")));
+        let alt = self.escape(&collapse_spaces(element.attribute("alt").unwrap_or("")));
         let alt = alt.trim();
-        if alt.is_empty() {
-            return String::new();
+        if alt.is_empty() || self.plain {
+            return alt.to_string();
         }
         match element.attribute("src").and_then(|src| self.url(src)) {
             Some(url) => format!("![{alt}]({url})"),
@@ -316,6 +442,9 @@ impl Extractor<'_> {
             .or_else(|| code.and_then(language))
             .unwrap_or_default();
         let fence = "`".repeat(longest_run(text, '`').max(2) + 1);
+        if self.plain {
+            return Some(text.to_string());
+        }
         Some(format!("{fence}{language}\n{text}\n{fence}"))
     }
 
@@ -395,9 +524,12 @@ impl Extractor<'_> {
         for row in rows {
             let mut cells = Vec::new();
             for cell in row {
-                let text = finish_inline(&self.inline_children(cell))
-                    .replace("\\\n", " ")
-                    .replace('|', "\\|");
+                let text = one_line(&finish_inline(&self.inline_children(cell)));
+                let text = if self.plain {
+                    text
+                } else {
+                    text.replace('|', "\\|")
+                };
                 let span = self
                     .document
                     .node(cell)
@@ -541,6 +673,31 @@ impl Extractor<'_> {
         }
     }
 
+    /// Turns the inline content collected so far into a paragraph, if it
+    /// has any text.
+    fn push_paragraph(&self, paragraph: &mut String, blocks: &mut Vec<Block>) {
+        let text = finish_inline(paragraph);
+        paragraph.clear();
+        if text.is_empty() {
+            return;
+        }
+        blocks.push(Block::new(if self.plain {
+            text
+        } else {
+            escape_line_starts(&text)
+        }));
+    }
+
+    /// `text` with what Markdown would read as markup escaped (see
+    /// [`escape`]), unless writing plain text.
+    fn escape(&self, text: &str) -> String {
+        if self.plain {
+            text.to_string()
+        } else {
+            escape(text)
+        }
+    }
+
     /// Whether `href` leads to this page (or a part of it).
     fn is_this_page(&self, href: &str) -> bool {
         let Ok(mut url) = self.base.join(href.trim()) else {
@@ -641,14 +798,9 @@ fn is_structure(element: &Element) -> bool {
         )
 }
 
-/// Turns the inline content collected so far into a paragraph, if it has
-/// any text.
-fn push_paragraph(paragraph: &mut String, blocks: &mut Vec<Block>) {
-    let text = finish_inline(paragraph);
-    paragraph.clear();
-    if !text.is_empty() {
-        blocks.push(Block::new(escape_line_starts(&text)));
-    }
+/// Inline content on one line: its line breaks made spaces.
+fn one_line(text: &str) -> String {
+    text.replace("\\\n", " ").replace('\n', " ")
 }
 
 /// Inline content made tidy: runs of spaces collapsed into one, and none

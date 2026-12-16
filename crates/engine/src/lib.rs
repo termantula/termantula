@@ -24,6 +24,7 @@ use style::{StyleSource, Styles, Stylesheet};
 
 pub use controls::ControlInfo;
 pub use dom::{ButtonKind, Control, NodeId, SelectOption};
+pub use extract::Format as ExtractFormat;
 pub use form::{Submission, SubmitError};
 pub use js::JsSettings;
 pub use loader::{Load, Loaded, Loader, Ticket};
@@ -530,11 +531,19 @@ impl Page {
         paint::paint(&self.layout(columns), &self.document, &self.url)
     }
 
-    /// The page's main content as Markdown: what the page marks as its
+    /// The page's main content in `format`: what the page marks as its
     /// main content, without navigation, sidebars or what is hidden.
-    pub fn extract(&self) -> String {
+    pub fn extract(&self, format: ExtractFormat) -> String {
         let base = paint::document_base_url(&self.document, &self.address);
-        extract::markdown(&self.document, &self.styles, &base, &self.address)
+        let (document, styles, page) = (&self.document, &self.styles, &self.address);
+        match format {
+            ExtractFormat::Markdown => extract::markdown(document, styles, &base, page),
+            ExtractFormat::Text => extract::text(document, styles, &base, page),
+            ExtractFormat::Json => {
+                let title = self.title();
+                extract::json(document, styles, &base, page, title.as_deref())
+            }
+        }
     }
 }
 

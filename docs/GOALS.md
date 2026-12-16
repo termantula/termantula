@@ -214,6 +214,10 @@ CI) or **manual**.
   their content. Scoring blocks by their text and links, as Firefox's
   Reader View does, was not chosen: it needs many tuned numbers, and is
   hard to explain when it picks wrongly.
+- **Extraction formats** (Dec 2026): one flag with an optional value,
+  `--extract[=markdown|text|json]`, rather than a separate `--format` that
+  does nothing alone. JSON is written with `serde_json` (already built for
+  the cookie store), so its escaping is not ours to get wrong.
 - **Script time in dumps** (Dec 2026): with `--js on`, each timer or
   request callback may run for 2 seconds, as a script in the page may, and
   all of them for 10 seconds together. At 100 ms each, Wikipedia's module

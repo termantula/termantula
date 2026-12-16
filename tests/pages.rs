@@ -91,7 +91,7 @@ fn check_page(page: &Path, base: Url, snapshot_dir: &str, extract: bool) {
     let text_styles = painted.dump_styles();
     let styles = loaded.styles.dump(&loaded.document);
     let layout = loaded.layout(WIDTH).dump(&loaded.document);
-    let extracted = extract.then(|| loaded.extract());
+    let extracted = extract.then(|| loaded.extract(engine::ExtractFormat::Markdown));
 
     let mut settings = insta::Settings::clone_current();
     settings.set_snapshot_path(snapshot_dir);

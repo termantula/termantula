@@ -37,10 +37,20 @@ struct Args {
     #[arg(long, conflicts_with_all = ["dump", "dump_dom", "dump_styles", "dump_layout"])]
     dump_console: bool,
 
-    /// Print the page's main content as Markdown, without its navigation,
-    /// sidebars and other clutter, instead of opening the viewer.
-    #[arg(long, conflicts_with_all = ["dump", "dump_dom", "dump_styles", "dump_layout", "dump_console"])]
-    extract: bool,
+    /// Print the page's main content, without its navigation, sidebars and
+    /// other clutter, instead of opening the viewer: as Markdown, or with
+    /// `--extract=text` as plain text, or with `--extract=json` as JSON
+    /// (its URL, title, Markdown and links).
+    #[arg(
+        long,
+        value_name = "FORMAT",
+        num_args = 0..=1,
+        require_equals = true,
+        default_missing_value = "markdown",
+        value_parser = ["markdown", "text", "json"],
+        conflicts_with_all = ["dump", "dump_dom", "dump_styles", "dump_layout", "dump_console"]
+    )]
+    extract: Option<String>,
 
     /// The width to wrap text to with --dump, in columns. (The viewer uses
     /// the terminal's width.)
@@ -115,7 +125,7 @@ fn main() -> anyhow::Result<()> {
         || args.dump_styles
         || args.dump_layout
         || args.dump_console
-        || args.extract;
+        || args.extract.is_some();
     if !dumping && std::io::stdout().is_terminal() {
         // The viewer keeps cookies between runs, so you stay logged in.
         let (client, cookie_warning) = match engine::default_cookie_file() {
@@ -223,8 +233,13 @@ fn main() -> anyhow::Result<()> {
             .collect();
         return print_output(&lines);
     }
-    if args.extract {
-        return print_output(&page.extract());
+    if let Some(format) = &args.extract {
+        let format = match format.as_str() {
+            "text" => engine::ExtractFormat::Text,
+            "json" => engine::ExtractFormat::Json,
+            _ => engine::ExtractFormat::Markdown,
+        };
+        return print_output(&page.extract(format));
     }
     if args.dump_layout {
         return print_output(&page.layout(args.width).dump(&page.document));
