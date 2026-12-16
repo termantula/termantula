@@ -79,6 +79,7 @@ termantula/
     style/            CSS parsing, selector matching, cascade, computed styles
     layout/           box tree; block, inline and flex/grid → positioned fragments
     paint/            fragments → display list (text runs, boxes, borders, images)
+    extract/          main content as Markdown (--extract), from dom + computed styles
     engine/           a Page: load, restyle, relayout, hit-testing, events
     tui/              ratatui frontend: grid painter, input, tabs, link hints, images
     script/           JS engine (QuickJS) + DOM bindings
