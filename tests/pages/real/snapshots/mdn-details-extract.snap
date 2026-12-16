@@ -209,14 +209,13 @@ See the [`<summary>`](https://developer.mozilla.org/en-US/docs/Web/HTML/Referenc
 
 ## Technical summary
 
-| [Content categories](https://developer.mozilla.org/en-US/docs/Web/HTML/Guides/Content_categories) | [Flow content](https://developer.mozilla.org/en-US/docs/Web/HTML/Guides/Content_categories#flow_content), sectioning root, interactive content, palpable content. |
-| --- | --- |
-| Permitted content | One [`<summary>`](https://developer.mozilla.org/en-US/docs/Web/HTML/Reference/Elements/summary) element followed by [flow content](https://developer.mozilla.org/en-US/docs/Web/HTML/Guides/Content_categories#flow_content). |
-| Tag omission | None, both the starting and ending tag are mandatory. |
-| Permitted parents | Any element that accepts [flow content](https://developer.mozilla.org/en-US/docs/Web/HTML/Guides/Content_categories#flow_content). |
-| Implicit ARIA role | [`group`](https://developer.mozilla.org/en-US/docs/Web/Accessibility/ARIA/Reference/Roles/group_role) |
-| Permitted ARIA roles | No `role` permitted |
-| DOM interface | [`HTMLDetailsElement`](https://developer.mozilla.org/en-US/docs/Web/API/HTMLDetailsElement) |
+- [Content categories](https://developer.mozilla.org/en-US/docs/Web/HTML/Guides/Content_categories): [Flow content](https://developer.mozilla.org/en-US/docs/Web/HTML/Guides/Content_categories#flow_content), sectioning root, interactive content, palpable content.
+- Permitted content: One [`<summary>`](https://developer.mozilla.org/en-US/docs/Web/HTML/Reference/Elements/summary) element followed by [flow content](https://developer.mozilla.org/en-US/docs/Web/HTML/Guides/Content_categories#flow_content).
+- Tag omission: None, both the starting and ending tag are mandatory.
+- Permitted parents: Any element that accepts [flow content](https://developer.mozilla.org/en-US/docs/Web/HTML/Guides/Content_categories#flow_content).
+- Implicit ARIA role: [`group`](https://developer.mozilla.org/en-US/docs/Web/Accessibility/ARIA/Reference/Roles/group_role)
+- Permitted ARIA roles: No `role` permitted
+- DOM interface: [`HTMLDetailsElement`](https://developer.mozilla.org/en-US/docs/Web/API/HTMLDetailsElement)
 
 ## Specifications
 

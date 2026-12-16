@@ -278,3 +278,20 @@ fn what_the_page_hides_in_print_is_left_out() {
                 <footer>Was this page helpful?</footer></main>";
     assert_eq!(markdown(html), "Text\n");
 }
+
+#[test]
+fn a_two_column_table_without_a_header_is_a_list_of_facts() {
+    // Wikipedia's species box: rows spanning the box, and label-value pairs.
+    let html = "<table><tr><th colspan=2>Tarantula</th></tr>\
+                <tr><td colspan=2><i>Tliltocatl vagans</i></td></tr>\
+                <tr><th colspan=2>Scientific classification</th></tr>\
+                <tr><td>Kingdom:</td><td>Animalia</td></tr>\
+                <tr><td>Order</td><td>Araneae</td></tr></table>\
+                <table><tr><th>Name</th><th>Value</th></tr><tr><td>a</td><td>1</td></tr></table>";
+    assert_eq!(
+        markdown(html),
+        "**Tarantula**\n\n*Tliltocatl vagans*\n\n**Scientific classification**\n\n\
+         - Kingdom: Animalia\n- Order: Araneae\n\n\
+         | Name | Value |\n| --- | --- |\n| a | 1 |\n"
+    );
+}

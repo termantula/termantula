@@ -61,8 +61,12 @@ block-level, or if they hold one of those (GitHub's tables and the Rust blog's
 title are in inline elements). A table with headings, paragraphs, lists, code or
 tables in its cells is taken to be for layout, and gives the content of its
 cells in turn. Cells spanning columns are padded with empty ones; rows spanning
-rows are not. Text that Markdown would read as markup is escaped, and control
-characters are removed.
+rows are not. A table of at most two columns with no row of column headings is a
+list of facts (Wikipedia's species box, MDN's technical summary): a row of one
+cell becomes a line of its own (bold for a `<th>`), and a row of a label and a
+value a list item, `- Kingdom: Animalia`, as Markdown tables must have a heading
+row. Text that Markdown would read as markup is escaped, and control characters
+are removed.
 
 ### Text and JSON
 

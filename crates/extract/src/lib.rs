@@ -516,7 +516,8 @@ impl<'a> Extractor<'a> {
 
     /// Adds the blocks for `<table>` element `node`: a Markdown table, or,
     /// for a table used for layout (one with headings, paragraphs, lists or
-    /// code in its cells), the content of each cell in turn.
+    /// code in its cells), the content of each cell in turn, or, for a
+    /// table of facts, a list (see [`Extractor::is_list_of_facts`]).
     fn table(&self, node: NodeId, blocks: &mut Vec<Block>) {
         let rows = self.rows(node);
         let for_layout = rows.iter().flatten().any(|&cell| self.holds_blocks(cell));
@@ -524,6 +525,10 @@ impl<'a> Extractor<'a> {
             for cell in rows.into_iter().flatten() {
                 self.flow_element(cell, blocks);
             }
+            return;
+        }
+        if self.is_list_of_facts(&rows) {
+            self.facts(&rows, blocks);
             return;
         }
         let mut table: Vec<Vec<String>> = Vec::new();
@@ -564,6 +569,71 @@ impl<'a> Extractor<'a> {
             }
         }
         blocks.push(Block::new(lines.join("\n")));
+    }
+
+    /// Whether a table with these `rows` is a list of facts, like
+    /// Wikipedia's species box: rows of a label and a value, and rows of one
+    /// cell across the table (a title or a picture's caption), with no row
+    /// of column headings. Markdown tables must have a heading row, so it
+    /// is written as a list instead.
+    fn is_list_of_facts(&self, rows: &[Vec<NodeId>]) -> bool {
+        let pairs = rows.iter().filter(|row| row.len() == 2).count();
+        let headed = rows.first().is_some_and(|row| {
+            row.len() > 1 && row.iter().all(|&cell| self.element_name(cell) == "th")
+        });
+        pairs > 0 && !headed && rows.iter().all(|row| row.len() <= 2)
+    }
+
+    /// Adds the blocks for a table of facts: each row of one cell as a line
+    /// of its own (bold, if it is a heading cell), and each run of rows of
+    /// a label and a value as a list, `- Label: value`.
+    fn facts(&self, rows: &[Vec<NodeId>], blocks: &mut Vec<Block>) {
+        let cell_text = |cell: NodeId| one_line(&finish_inline(&self.inline_children(cell)));
+        let mut items: Vec<String> = Vec::new();
+        let end_list = |items: &mut Vec<String>, blocks: &mut Vec<Block>| {
+            if !items.is_empty() {
+                blocks.push(Block {
+                    text: items.join("\n"),
+                    is_list: true,
+                });
+                items.clear();
+            }
+        };
+        for row in rows {
+            match row.as_slice() {
+                [cell] => {
+                    end_list(&mut items, blocks);
+                    let text = cell_text(*cell);
+                    if text.is_empty() {
+                        continue;
+                    }
+                    blocks.push(Block::new(
+                        if self.element_name(*cell) == "th" && !self.plain {
+                            format!("**{text}**")
+                        } else if self.plain {
+                            text
+                        } else {
+                            escape_line_starts(&text)
+                        },
+                    ));
+                }
+                [label, value] => {
+                    let (label, value) = (cell_text(*label), cell_text(*value));
+                    let fact = if label.is_empty() || value.is_empty() {
+                        format!("{label}{value}")
+                    } else if label.ends_with(':') {
+                        format!("{label} {value}")
+                    } else {
+                        format!("{label}: {value}")
+                    };
+                    if !fact.is_empty() {
+                        items.push(format!("- {fact}"));
+                    }
+                }
+                _ => {}
+            }
+        }
+        end_list(&mut items, blocks);
     }
 
     /// The rows of table `node`, each a list of its shown cells, from the
