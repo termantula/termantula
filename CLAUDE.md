@@ -54,6 +54,7 @@ Rust (stable, 2024 edition) throughout. Use existing crates for solved problems 
 | Emoji | `emojis` | Emoji images (`alt=":smile:"`) shown as characters |
 | JavaScript | `rquickjs` | QuickJS; DOM shims in `crates/script/src/*.js` |
 | CLI args | `clap` |  |
+| JSON | `serde` + `serde_json` | `--extract=json` output |
 | Errors | `anyhow` (binaries), `thiserror` (libraries) |  |
 | Logging | `tracing` | Logs to a file, never to the terminal UI |
 | Testing | `insta` | Snapshot tests |
