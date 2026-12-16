@@ -47,6 +47,36 @@ impl Visibility {
     }
 }
 
+/// Values of `user-select`: whether the text can be selected (and so
+/// copied). See https://www.w3.org/TR/css-ui-4/#content-selection
+#[derive(Debug, Clone, Copy, PartialEq, Eq)]
+pub enum UserSelect {
+    /// `auto`.
+    Auto,
+    /// `text`.
+    Text,
+    /// `none`: the element and what is in it can't be selected, such as
+    /// a code listing's line numbers.
+    None,
+    /// `all`.
+    All,
+    /// `contain`.
+    Contain,
+}
+
+impl UserSelect {
+    /// The value as written in CSS.
+    pub fn as_css(self) -> &'static str {
+        match self {
+            UserSelect::Auto => "auto",
+            UserSelect::Text => "text",
+            UserSelect::None => "none",
+            UserSelect::All => "all",
+            UserSelect::Contain => "contain",
+        }
+    }
+}
+
 /// Values of `position`: how a box is placed.
 /// See https://www.w3.org/TR/css-position-3/#position-property
 #[derive(Debug, Clone, Copy, PartialEq, Eq)]
@@ -275,6 +305,18 @@ pub(super) fn parse_visibility(input: &mut Parser) -> Result<Visibility, Error> 
         "visible" => Visibility::Visible,
         "hidden" => Visibility::Hidden,
         "collapse" => Visibility::Collapse,
+        _ => return Err(input.new_error_for_next_token()),
+    })
+}
+
+pub(super) fn parse_user_select(input: &mut Parser) -> Result<UserSelect, Error> {
+    let ident = input.expect_ident_cloned()?;
+    Ok(match ident.to_ascii_lowercase().as_str() {
+        "auto" => UserSelect::Auto,
+        "text" => UserSelect::Text,
+        "none" => UserSelect::None,
+        "all" => UserSelect::All,
+        "contain" | "element" => UserSelect::Contain,
         _ => return Err(input.new_error_for_next_token()),
     })
 }

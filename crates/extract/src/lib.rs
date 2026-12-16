@@ -11,7 +11,7 @@
 
 use dom::{Document, Element, NodeId};
 use serde::Serialize;
-use style::{Display, Styles, Visibility};
+use style::{Display, Styles, UserSelect, Visibility};
 use url::Url;
 
 /// The forms `--extract` can give the main content in.
@@ -455,14 +455,29 @@ impl<'a> Extractor<'a> {
     }
 
     /// The text in element `node` as written, without control characters
-    /// other than newlines and tabs, leaving out what is hidden.
+    /// other than newlines and tabs, leaving out what is hidden and line
+    /// numbers: text of digits and spaces that can't be selected
+    /// (`user-select: none`), which the page keeps out of a copy. Other
+    /// text that can't be selected, such as a doctest's `>>>` prompts, is
+    /// kept, as it tells input from output.
     fn raw_text(&self, node: NodeId) -> String {
         let mut text = String::new();
         for &child in self.document.flat_children(node).iter() {
             match self.document.node(child).as_element() {
                 Some(element) => {
-                    if !self.is_left_out(child, element) && self.styles.get(child).is_some() {
-                        text.push_str(&self.raw_text(child));
+                    let Some(style) = self.styles.get(child) else {
+                        continue;
+                    };
+                    if self.is_left_out(child, element) {
+                        continue;
+                    }
+                    let inner = self.raw_text(child);
+                    let line_number = style.user_select == UserSelect::None
+                        && inner
+                            .chars()
+                            .all(|c| c.is_ascii_digit() || c.is_whitespace());
+                    if !line_number {
+                        text.push_str(&inner);
                     }
                 }
                 None => {

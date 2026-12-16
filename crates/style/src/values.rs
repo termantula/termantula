@@ -76,6 +76,8 @@ pub enum Value {
     Content(Option<Vec<ContentPart>>),
     /// `visibility`.
     Visibility(Visibility),
+    /// `user-select`.
+    UserSelect(UserSelect),
     /// `position`.
     Position(Position),
     /// `opacity`, from 0 to 1.
@@ -182,6 +184,8 @@ pub enum Property {
     Content,
     /// `visibility`.
     Visibility,
+    /// `user-select` (and `-webkit-user-select`).
+    UserSelect,
     /// `position`.
     Position,
     /// `opacity`.
@@ -264,6 +268,7 @@ pub(crate) fn property_for_name(name: &str) -> Option<Property> {
         "list-style-type" | "list-style" => Property::ListStyleType,
         "content" => Property::Content,
         "visibility" => Property::Visibility,
+        "user-select" | "-webkit-user-select" => Property::UserSelect,
         "position" => Property::Position,
         "opacity" => Property::Opacity,
         "clip" => Property::Clip,
@@ -332,6 +337,7 @@ pub(crate) fn parse_value(name: &str, input: &mut Parser) -> Result<Value, Error
             Property::ListStyleType => Value::ListStyleType(parse_list_style_type(input)?),
             Property::Content => Value::Content(parse_content(input)?),
             Property::Visibility => Value::Visibility(parse_visibility(input)?),
+            Property::UserSelect => Value::UserSelect(parse_user_select(input)?),
             Property::Position => Value::Position(parse_position(input)?),
             Property::Opacity => Value::Opacity(parse_opacity(input)?),
             Property::Clip => Value::Clip(parse_clip(input)?),

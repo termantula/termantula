@@ -37,7 +37,7 @@ html  display: block; height: 100%
     link  display: none
   body  display: block; color: #202122; background-color: #f8f9fa; height: 100%
     div#mw-aria-live-region  display: block; color: #202122
-    a  display: block; color: #3366cc; margin: -1px -1px -1px -1px; height: 1px; overflow: hidden hidden
+    a  display: block; color: #3366cc; margin: -1px -1px -1px -1px; height: 1px; user-select: none; overflow: hidden hidden
     div  display: flex; color: #202122; width: 100%; justify-content: center
       header  display: flex; color: #202122; background-color: #ffffff; padding: 8px 24px 8px 24px; width: 100%; max-width: 1596px; min-width: 300px; box-sizing: border-box; position: relative; flex-wrap: wrap; align-items: center; row-gap: 16px; column-gap: 16px
         div  display: flex; color: #202122; align-items: center; row-gap: 20px; column-gap: 20px
@@ -46,7 +46,7 @@ html  display: block; height: 100%
               input#vector-main-menu-dropdown-checkbox  display: block; color: #202122; width: 100%; height: 100%; position: absolute; opacity: 0; inset: 0px auto auto 0px
               label#vector-main-menu-dropdown-label  display: inline-flex; white-space: nowrap; color: #404244; font-weight: 700; max-width: 448px; min-width: 44px; box-sizing: border-box; overflow: hidden hidden; border-top: 1px solid #00000000; border-right: 1px solid #00000000; border-bottom: 1px solid #00000000; border-left: 1px solid #00000000; justify-content: center; align-items: center; row-gap: 6px; column-gap: 6px
                 span  display: inline-block; white-space: nowrap; color: #404244; background-color: #202122; font-weight: 700; width: 20px; height: 20px; min-width: 10px; vertical-align: middle
-                span  display: block; white-space: nowrap; color: #404244; font-weight: 700; margin: -1px -1px -1px -1px; height: 1px; overflow: hidden hidden
+                span  display: block; white-space: nowrap; color: #404244; font-weight: 700; margin: -1px -1px -1px -1px; height: 1px; user-select: none; overflow: hidden hidden
               div  display: block; color: #202122; background-color: #ffffff; padding: 16px 16px 16px 16px; height: 0px; max-width: 200px; visibility: hidden; overflow: hidden auto; opacity: 0; inset: 100% auto auto -1px
                 div#vector-main-menu-unpinned-container  display: block; color: #202122; visibility: hidden
                   div#vector-main-menu  display: block; color: #202122; visibility: hidden
@@ -107,7 +107,7 @@ html  display: block; height: 100%
           div#p-search  display: block; color: #202122; flex-grow: 1
             a  display: flex; white-space: nowrap; color: #404244; font-weight: 700; max-width: 448px; min-width: 44px; box-sizing: border-box; float: right; overflow: hidden hidden; border-top: 1px solid #00000000; border-right: 1px solid #00000000; border-bottom: 1px solid #00000000; border-left: 1px solid #00000000; justify-content: center; align-items: center; row-gap: 6px; column-gap: 6px
               span  display: inline-block; white-space: nowrap; color: #404244; background-color: #202122; font-weight: 700; width: 20px; height: 20px; min-width: 10px; vertical-align: middle
-              span  display: block; white-space: nowrap; color: #404244; font-weight: 700; margin: -1px -1px -1px -1px; height: 1px; overflow: hidden hidden
+              span  display: block; white-space: nowrap; color: #404244; font-weight: 700; margin: -1px -1px -1px -1px; height: 1px; user-select: none; overflow: hidden hidden
             div  display: none; color: #202122; margin: 0px 12px 0px 0px; max-width: 500px
               div  display: block; color: #202122; margin: 0px 0px 0px 26px
                 form#searchform  display: flex; color: #202122; background-color: #ffffff; border-top: 1px solid #a2a9b1; border-right: 1px solid #a2a9b1; border-bottom: 1px solid #a2a9b1; border-left: 1px solid #a2a9b1
@@ -130,7 +130,7 @@ html  display: block; height: 100%
                   input#vector-appearance-dropdown-checkbox  display: block; color: #202122; width: 100%; height: 100%; position: absolute; opacity: 0; inset: 0px auto auto 0px
                   label#vector-appearance-dropdown-label  display: inline-flex; white-space: nowrap; color: #404244; font-weight: 700; margin: 0px 4px 0px 4px; max-width: 448px; min-width: 44px; box-sizing: border-box; overflow: hidden hidden; border-top: 1px solid #00000000; border-right: 1px solid #00000000; border-bottom: 1px solid #00000000; border-left: 1px solid #00000000; justify-content: center; align-items: center; row-gap: 6px; column-gap: 6px
                     span  display: inline-block; white-space: nowrap; color: #404244; background-color: #202122; font-weight: 700; width: 20px; height: 20px; min-width: 10px; vertical-align: middle
-                    span  display: block; white-space: nowrap; color: #404244; font-weight: 700; margin: -1px -1px -1px -1px; height: 1px; overflow: hidden hidden
+                    span  display: block; white-space: nowrap; color: #404244; font-weight: 700; margin: -1px -1px -1px -1px; height: 1px; user-select: none; overflow: hidden hidden
                   div  display: block; color: #202122; background-color: #ffffff; padding: 16px 16px 16px 16px; height: 0px; max-width: 200px; visibility: hidden; overflow: hidden auto; opacity: 0; inset: 100% 0px auto auto
                     div#vector-appearance-unpinned-container  display: block; color: #202122; visibility: hidden
               div#p-vector-user-menu-notifications  display: none; color: #202122
@@ -152,7 +152,7 @@ html  display: block; height: 100%
               input#vector-user-links-dropdown-checkbox  display: block; color: #202122; width: 100%; height: 100%; position: absolute; opacity: 0; inset: 0px auto auto 0px
               label#vector-user-links-dropdown-label  display: inline-flex; white-space: nowrap; color: #404244; font-weight: 700; margin: 0px 4px 0px 4px; max-width: 448px; min-width: 44px; box-sizing: border-box; overflow: hidden hidden; border-top: 1px solid #00000000; border-right: 1px solid #00000000; border-bottom: 1px solid #00000000; border-left: 1px solid #00000000; justify-content: center; align-items: center; row-gap: 6px; column-gap: 6px
                 span  display: inline-block; white-space: nowrap; color: #404244; background-color: #202122; font-weight: 700; width: 20px; height: 20px; min-width: 10px; vertical-align: middle
-                span  display: block; white-space: nowrap; color: #404244; font-weight: 700; margin: -1px -1px -1px -1px; height: 1px; overflow: hidden hidden
+                span  display: block; white-space: nowrap; color: #404244; font-weight: 700; margin: -1px -1px -1px -1px; height: 1px; user-select: none; overflow: hidden hidden
               div  display: block; color: #202122; background-color: #ffffff; padding: 16px 16px 16px 16px; height: 0px; max-width: 200px; visibility: hidden; overflow: hidden auto; opacity: 0; inset: 100% 0px auto auto
                 div#p-personal  display: block; color: #202122; visibility: hidden
                   div  display: block; color: #202122; visibility: hidden
@@ -209,7 +209,7 @@ html  display: block; height: 100%
                           span  display: inline; color: #3366cc; list-style-type: none
                       button  display: none; white-space: nowrap; color: #404244; font-weight: 700; max-width: 448px; min-width: 22px; box-sizing: border-box; list-style-type: none; position: absolute; overflow: hidden hidden; inset: 3px auto auto -11px; border-top: 1px solid #00000000; border-right: 1px solid #00000000; border-bottom: 1px solid #00000000; border-left: 1px solid #00000000; justify-content: center; align-items: center; row-gap: 6px; column-gap: 6px
                         span  display: inline-block; white-space: nowrap; color: #404244; background-color: #202122; font-weight: 700; width: 20px; height: 20px; min-width: 10px; list-style-type: none
-                        span  display: block; white-space: nowrap; color: #404244; font-weight: 700; margin: -1px -1px -1px -1px; height: 1px; list-style-type: none; overflow: hidden hidden
+                        span  display: block; white-space: nowrap; color: #404244; font-weight: 700; margin: -1px -1px -1px -1px; height: 1px; list-style-type: none; user-select: none; overflow: hidden hidden
                       ul#toc-Etymology-sublist  display: block; color: #202122; list-style-type: none
                         li#toc-The_element_pelma_in_genus_names  display: list-item; color: #202122; padding: 0px 0px 0px 12px; list-style-type: none; position: relative
                           a  display: block; color: #3366cc; list-style-type: none
@@ -231,7 +231,7 @@ html  display: block; height: 100%
                           span  display: inline; color: #3366cc; list-style-type: none
                       button  display: none; white-space: nowrap; color: #404244; font-weight: 700; max-width: 448px; min-width: 22px; box-sizing: border-box; list-style-type: none; position: absolute; overflow: hidden hidden; inset: 3px auto auto -11px; border-top: 1px solid #00000000; border-right: 1px solid #00000000; border-bottom: 1px solid #00000000; border-left: 1px solid #00000000; justify-content: center; align-items: center; row-gap: 6px; column-gap: 6px
                         span  display: inline-block; white-space: nowrap; color: #404244; background-color: #202122; font-weight: 700; width: 20px; height: 20px; min-width: 10px; list-style-type: none
-                        span  display: block; white-space: nowrap; color: #404244; font-weight: 700; margin: -1px -1px -1px -1px; height: 1px; list-style-type: none; overflow: hidden hidden
+                        span  display: block; white-space: nowrap; color: #404244; font-weight: 700; margin: -1px -1px -1px -1px; height: 1px; list-style-type: none; user-select: none; overflow: hidden hidden
                       ul#toc-Habits-sublist  display: block; color: #202122; list-style-type: none
                         li#toc-Appendages  display: list-item; color: #202122; padding: 0px 0px 0px 12px; list-style-type: none; position: relative
                           a  display: block; color: #3366cc; list-style-type: none
@@ -246,7 +246,7 @@ html  display: block; height: 100%
                           span  display: inline; color: #3366cc; list-style-type: none
                       button  display: none; white-space: nowrap; color: #404244; font-weight: 700; max-width: 448px; min-width: 22px; box-sizing: border-box; list-style-type: none; position: absolute; overflow: hidden hidden; inset: 3px auto auto -11px; border-top: 1px solid #00000000; border-right: 1px solid #00000000; border-bottom: 1px solid #00000000; border-left: 1px solid #00000000; justify-content: center; align-items: center; row-gap: 6px; column-gap: 6px
                         span  display: inline-block; white-space: nowrap; color: #404244; background-color: #202122; font-weight: 700; width: 20px; height: 20px; min-width: 10px; list-style-type: none
-                        span  display: block; white-space: nowrap; color: #404244; font-weight: 700; margin: -1px -1px -1px -1px; height: 1px; list-style-type: none; overflow: hidden hidden
+                        span  display: block; white-space: nowrap; color: #404244; font-weight: 700; margin: -1px -1px -1px -1px; height: 1px; list-style-type: none; user-select: none; overflow: hidden hidden
                       ul#toc-Internal_anatomy-sublist  display: block; color: #202122; list-style-type: none
                         li#toc-Digestive_system  display: list-item; color: #202122; padding: 0px 0px 0px 12px; list-style-type: none; position: relative
                           a  display: block; color: #3366cc; list-style-type: none
@@ -297,7 +297,7 @@ html  display: block; height: 100%
                           span  display: inline; color: #3366cc; list-style-type: none
                       button  display: none; white-space: nowrap; color: #404244; font-weight: 700; max-width: 448px; min-width: 22px; box-sizing: border-box; list-style-type: none; position: absolute; overflow: hidden hidden; inset: 3px auto auto -11px; border-top: 1px solid #00000000; border-right: 1px solid #00000000; border-bottom: 1px solid #00000000; border-left: 1px solid #00000000; justify-content: center; align-items: center; row-gap: 6px; column-gap: 6px
                         span  display: inline-block; white-space: nowrap; color: #404244; background-color: #202122; font-weight: 700; width: 20px; height: 20px; min-width: 10px; list-style-type: none
-                        span  display: block; white-space: nowrap; color: #404244; font-weight: 700; margin: -1px -1px -1px -1px; height: 1px; list-style-type: none; overflow: hidden hidden
+                        span  display: block; white-space: nowrap; color: #404244; font-weight: 700; margin: -1px -1px -1px -1px; height: 1px; list-style-type: none; user-select: none; overflow: hidden hidden
                       ul#toc-Life_cycle-sublist  display: block; color: #202122; list-style-type: none
                         li#toc-Reproduction  display: list-item; color: #202122; padding: 0px 0px 0px 12px; list-style-type: none; position: relative
                           a  display: block; color: #3366cc; list-style-type: none
@@ -312,7 +312,7 @@ html  display: block; height: 100%
                           span  display: inline; color: #3366cc; list-style-type: none
                       button  display: none; white-space: nowrap; color: #404244; font-weight: 700; max-width: 448px; min-width: 22px; box-sizing: border-box; list-style-type: none; position: absolute; overflow: hidden hidden; inset: 3px auto auto -11px; border-top: 1px solid #00000000; border-right: 1px solid #00000000; border-bottom: 1px solid #00000000; border-left: 1px solid #00000000; justify-content: center; align-items: center; row-gap: 6px; column-gap: 6px
                         span  display: inline-block; white-space: nowrap; color: #404244; background-color: #202122; font-weight: 700; width: 20px; height: 20px; min-width: 10px; list-style-type: none
-                        span  display: block; white-space: nowrap; color: #404244; font-weight: 700; margin: -1px -1px -1px -1px; height: 1px; list-style-type: none; overflow: hidden hidden
+                        span  display: block; white-space: nowrap; color: #404244; font-weight: 700; margin: -1px -1px -1px -1px; height: 1px; list-style-type: none; user-select: none; overflow: hidden hidden
                       ul#toc-Taxonomy-sublist  display: block; color: #202122; list-style-type: none
                         li#toc-Subfamilies  display: list-item; color: #202122; padding: 0px 0px 0px 12px; list-style-type: none; position: relative
                           a  display: block; color: #3366cc; list-style-type: none
@@ -364,7 +364,7 @@ html  display: block; height: 100%
                   input#vector-page-titlebar-toc-checkbox  display: block; color: #202122; width: 100%; height: 100%; position: absolute; opacity: 0; inset: 0px auto auto 0px
                   label#vector-page-titlebar-toc-label  display: inline-flex; white-space: nowrap; color: #404244; font-weight: 700; max-width: 448px; min-width: 44px; box-sizing: border-box; overflow: hidden hidden; border-top: 1px solid #00000000; border-right: 1px solid #00000000; border-bottom: 1px solid #00000000; border-left: 1px solid #00000000; justify-content: center; align-items: center; row-gap: 6px; column-gap: 6px
                     span  display: inline-block; white-space: nowrap; color: #404244; background-color: #202122; font-weight: 700; width: 20px; height: 20px; min-width: 10px; vertical-align: middle
-                    span  display: block; white-space: nowrap; color: #404244; font-weight: 700; margin: -1px -1px -1px -1px; height: 1px; overflow: hidden hidden
+                    span  display: block; white-space: nowrap; color: #404244; font-weight: 700; margin: -1px -1px -1px -1px; height: 1px; user-select: none; overflow: hidden hidden
                   div  display: block; color: #202122; background-color: #ffffff; padding: 16px 16px 16px 16px; height: 0px; max-width: 200px; visibility: hidden; overflow: hidden auto; opacity: 0; inset: 100% auto auto -1px
                     div#vector-page-titlebar-toc-unpinned-container  display: block; color: #202122; visibility: hidden
               h1#firstHeading  display: flow-root; color: #101418; text-decoration-line: underline; flex-grow: 1
@@ -372,7 +372,7 @@ html  display: block; height: 100%
                   span  display: inline; color: #101418
               div#p-lang-btn  display: block; color: #202122; margin: 0px -12px 0px 0px; box-sizing: border-box; position: relative; float: right; flex-shrink: 0
                 input#p-lang-btn-checkbox  display: flex; color: #202122; width: 100%; height: 100%; position: absolute; ::after content: ""; opacity: 0; inset: 0px auto auto 0px; align-items: center
-                label#p-lang-btn-label  display: inline-flex; white-space: nowrap; color: #3366cc; font-weight: 700; padding: 0px 11px 0px 11px; max-width: 448px; box-sizing: border-box; ::after content: ""; overflow: hidden hidden; border-top: 1px solid #00000000; border-right: 1px solid #00000000; border-bottom: 1px solid #00000000; border-left: 1px solid #00000000; justify-content: center; align-items: center; row-gap: 6px; column-gap: 6px
+                label#p-lang-btn-label  display: inline-flex; white-space: nowrap; color: #3366cc; font-weight: 700; padding: 0px 11px 0px 11px; max-width: 448px; box-sizing: border-box; user-select: none; ::after content: ""; overflow: hidden hidden; border-top: 1px solid #00000000; border-right: 1px solid #00000000; border-bottom: 1px solid #00000000; border-left: 1px solid #00000000; justify-content: center; align-items: center; row-gap: 6px; column-gap: 6px
                   span  display: inline-block; white-space: nowrap; color: #3366cc; background-color: #3366cc; font-weight: 700; width: 20px; height: 20px; min-width: 10px; vertical-align: middle
                   span  display: inline; white-space: nowrap; color: #3366cc; font-weight: 700
                 div  display: block; color: #202122; background-color: #ffffff; padding: 16px 16px 16px 16px; height: 0px; max-width: 200px; box-sizing: border-box; visibility: hidden; overflow: auto auto; opacity: 0; inset: 100% 0px auto auto
@@ -659,13 +659,13 @@ html  display: block; height: 100%
                           li#ca-bookmark  display: none; white-space: nowrap; color: #202122; list-style-type: none
                             a#  display: inline-flex; white-space: nowrap; color: #404244; max-width: 448px; min-width: 32px; box-sizing: border-box; list-style-type: none; overflow: hidden hidden; border-top: 1px solid #00000000; border-right: 1px solid #00000000; border-bottom: 1px solid #00000000; border-left: 1px solid #00000000; justify-content: center; align-items: center; row-gap: 6px; column-gap: 6px
                               span  display: inline-block; white-space: nowrap; color: #404244; background-color: #202122; width: 20px; height: 20px; min-width: 10px; list-style-type: none; vertical-align: middle
-                              span  display: block; white-space: nowrap; color: #404244; margin: -1px -1px -1px -1px; height: 1px; list-style-type: none; overflow: hidden hidden
+                              span  display: block; white-space: nowrap; color: #404244; margin: -1px -1px -1px -1px; height: 1px; list-style-type: none; user-select: none; overflow: hidden hidden
                   nav  display: block; color: #202122
                     div#vector-page-tools-dropdown  display: block; color: #202122; position: relative
                       input#vector-page-tools-dropdown-checkbox  display: block; color: #202122; width: 100%; height: 100%; position: absolute; opacity: 0; inset: 0px auto auto 0px
                       label#vector-page-tools-dropdown-label  display: inline-flex; white-space: nowrap; color: #404244; max-width: 448px; min-width: 32px; box-sizing: border-box; overflow: hidden hidden; border-top: 1px solid #00000000; border-right: 1px solid #00000000; border-bottom: 1px solid #00000000; border-left: 1px solid #00000000; justify-content: center; align-items: center; row-gap: 6px; column-gap: 6px
                         span  display: inline-block; white-space: nowrap; color: #404244; background-color: #202122; width: 20px; height: 20px; min-width: 10px; vertical-align: middle
-                        span  display: block; white-space: nowrap; color: #404244; margin: -1px -1px -1px -1px; height: 1px; overflow: hidden hidden
+                        span  display: block; white-space: nowrap; color: #404244; margin: -1px -1px -1px -1px; height: 1px; user-select: none; overflow: hidden hidden
                       div  display: block; color: #202122; background-color: #ffffff; padding: 16px 16px 16px 16px; height: 0px; max-width: 200px; visibility: hidden; overflow: hidden auto; opacity: 0; inset: 100% 0px auto auto
                         div#vector-page-tools-unpinned-container  display: block; color: #202122; visibility: hidden
                           div#vector-page-tools  display: block; color: #202122; visibility: hidden
@@ -2917,7 +2917,7 @@ html  display: block; height: 100%
                       div#mwAw8  display: block; color: #202122; margin: 4.8px 0px 0px 0px
                         ol#mwAxA  display: block; color: #202122; margin: 0px 0px 8px 51.2px; list-style-type: decimal
                           li#cite_note-wsc-1  display: list-item; color: #202122; margin: 0px 0px 1.6px 0px; list-style-type: decimal
-                            span#mwAxE  display: inline; color: #202122; list-style-type: decimal; ::before content: "^ "
+                            span#mwAxE  display: inline; color: #202122; list-style-type: decimal; user-select: none; ::before content: "^ "
                               a#mwAxI  display: inline; color: #3366cc; list-style-type: decimal; ::before content: ; ::after content: " "
                                 span#mwAxM  display: none; color: #3366cc; list-style-type: decimal
                               a#mwAxQ  display: inline; color: #3366cc; list-style-type: decimal; ::before content: ; ::after content: ""
@@ -2932,7 +2932,7 @@ html  display: block; height: 100%
                                   span#mwAxw  display: inline; white-space: nowrap; color: #202122; list-style-type: decimal
                               span#mwAx0  display: inline; color: #202122; list-style-type: decimal
                           li#cite_note-shultz2009-2  display: list-item; color: #202122; margin: 0px 0px 1.6px 0px; list-style-type: decimal
-                            span#mwAx4  display: inline; color: #202122; list-style-type: decimal
+                            span#mwAx4  display: inline; color: #202122; list-style-type: decimal; user-select: none
                               a#mwAx8  display: inline; color: #3366cc; list-style-type: decimal; ::before content: "^"
                                 span#mwAyA  display: none; color: #3366cc; list-style-type: decimal
                             span#mw-reference-text-cite_note-shultz2009-2  display: inline; color: #202122; list-style-type: decimal
@@ -2946,7 +2946,7 @@ html  display: block; height: 100%
                                   bdi#mwAyc  display: inline; color: #3366cc; list-style-type: decimal
                               span#mwAyg  display: inline; color: #202122; list-style-type: decimal
                           li#cite_note-WSC_stats-3  display: list-item; color: #202122; margin: 0px 0px 1.6px 0px; list-style-type: decimal
-                            span#mwAyk  display: inline; color: #202122; list-style-type: decimal
+                            span#mwAyk  display: inline; color: #202122; list-style-type: decimal; user-select: none
                               a#mwAyo  display: inline; color: #3366cc; list-style-type: decimal; ::before content: "^"
                                 span#mwAys  display: none; color: #3366cc; list-style-type: decimal
                             span#mw-reference-text-cite_note-WSC_stats-3  display: inline; color: #202122; list-style-type: decimal
@@ -2958,7 +2958,7 @@ html  display: block; height: 100%
                                   span#mwAzE  display: inline; white-space: nowrap; color: #202122; list-style-type: decimal
                               span#mwAzI  display: inline; color: #202122; list-style-type: decimal
                           li#cite_note-Blaikie97-4  display: list-item; color: #202122; margin: 0px 0px 1.6px 0px; list-style-type: decimal
-                            span#mwAzM  display: inline; color: #202122; list-style-type: decimal; ::before content: "^ "
+                            span#mwAzM  display: inline; color: #202122; list-style-type: decimal; user-select: none; ::before content: "^ "
                               a#mwAzQ  display: inline; color: #3366cc; list-style-type: decimal; ::before content: ; ::after content: " "
                                 span#mwAzU  display: none; color: #3366cc; list-style-type: decimal
                               a#mwAzY  display: inline; color: #3366cc; list-style-type: decimal; ::before content: ; ::after content: ""
@@ -2982,13 +2982,13 @@ html  display: block; height: 100%
                                 a#mwA0Y  display: inline; color: #3366cc; padding: 0px 16px 0px 0px; list-style-type: decimal
                               span#mwA0c  display: inline; color: #202122; list-style-type: decimal
                           li#cite_note-pomeroy2014-5  display: list-item; color: #202122; margin: 0px 0px 1.6px 0px; list-style-type: decimal
-                            span#mwA0g  display: inline; color: #202122; list-style-type: decimal
+                            span#mwA0g  display: inline; color: #202122; list-style-type: decimal; user-select: none
                               a#mwA0k  display: inline; color: #3366cc; list-style-type: decimal; ::before content: "^"
                                 span#mwA0o  display: none; color: #3366cc; list-style-type: decimal
                             span#mw-reference-text-cite_note-pomeroy2014-5  display: inline; color: #202122; list-style-type: decimal
                               a#mwA0s  display: inline; color: #3366cc; padding: 0px 16px 0px 0px; list-style-type: decimal
                           li#cite_note-Blondi-6  display: list-item; color: #202122; margin: 0px 0px 1.6px 0px; list-style-type: decimal
-                            span#mwA0w  display: inline; color: #202122; list-style-type: decimal
+                            span#mwA0w  display: inline; color: #202122; list-style-type: decimal; user-select: none
                               a#mwA00  display: inline; color: #3366cc; list-style-type: decimal; ::before content: "^"
                                 span#mwA04  display: none; color: #3366cc; list-style-type: decimal
                             span#mw-reference-text-cite_note-Blondi-6  display: inline; color: #202122; list-style-type: decimal
@@ -2997,7 +2997,7 @@ html  display: block; height: 100%
                               a#mwA1E  display: inline; color: #3366cc; list-style-type: decimal
                               link#mwA1I  display: none; color: #202122; list-style-type: decimal
                           li#cite_note-lewis2014-7  display: list-item; color: #202122; margin: 0px 0px 1.6px 0px; list-style-type: decimal
-                            span#mwA1M  display: inline; color: #202122; list-style-type: decimal; ::before content: "^ "
+                            span#mwA1M  display: inline; color: #202122; list-style-type: decimal; user-select: none; ::before content: "^ "
                               a#mwA1Q  display: inline; color: #3366cc; list-style-type: decimal; ::before content: ; ::after content: " "
                                 span#mwA1U  display: none; color: #3366cc; list-style-type: decimal
                               a#mwA1Y  display: inline; color: #3366cc; list-style-type: decimal; ::before content: ; ::after content: ""
@@ -3012,7 +3012,7 @@ html  display: block; height: 100%
                                   span#mwA10  display: inline; white-space: nowrap; color: #202122; list-style-type: decimal
                               span#mwA14  display: inline; color: #202122; list-style-type: decimal
                           li#cite_note-faunaf-8  display: list-item; color: #202122; margin: 0px 0px 1.6px 0px; list-style-type: decimal
-                            span#mwA18  display: inline; color: #202122; list-style-type: decimal; ::before content: "^ "
+                            span#mwA18  display: inline; color: #202122; list-style-type: decimal; user-select: none; ::before content: "^ "
                               a#mwA2A  display: inline; color: #3366cc; list-style-type: decimal; ::before content: ; ::after content: " "
                                 span#mwA2E  display: none; color: #3366cc; list-style-type: decimal
                               a#mwA2I  display: inline; color: #3366cc; list-style-type: decimal; ::before content: ; ::after content: ""
@@ -3025,7 +3025,7 @@ html  display: block; height: 100%
                                   span#mwA2g  display: inline; white-space: nowrap; color: #202122; list-style-type: decimal
                               span#mwA2k  display: inline; color: #202122; list-style-type: decimal
                           li#cite_note-JHFLS-9  display: list-item; color: #202122; margin: 0px 0px 1.6px 0px; list-style-type: decimal
-                            span#mwA2o  display: inline; color: #202122; list-style-type: decimal; ::before content: "^ "
+                            span#mwA2o  display: inline; color: #202122; list-style-type: decimal; user-select: none; ::before content: "^ "
                               a#mwA2s  display: inline; color: #3366cc; list-style-type: decimal; ::before content: ; ::after content: " "
                                 span#mwA2w  display: none; color: #3366cc; list-style-type: decimal
                               a#mwA20  display: inline; color: #3366cc; list-style-type: decimal; ::before content: ; ::after content: ""
@@ -3033,7 +3033,7 @@ html  display: block; height: 100%
                             span#mw-reference-text-cite_note-JHFLS-9  display: inline; color: #202122; list-style-type: decimal
                               a#mwA28  display: inline; color: #3366cc; padding: 0px 16px 0px 0px; list-style-type: decimal
                           li#cite_note-taranto-10  display: list-item; color: #202122; margin: 0px 0px 1.6px 0px; list-style-type: decimal
-                            span#mwA3A  display: inline; color: #202122; list-style-type: decimal
+                            span#mwA3A  display: inline; color: #202122; list-style-type: decimal; user-select: none
                               a#mwA3E  display: inline; color: #3366cc; list-style-type: decimal; ::before content: "^"
                                 span#mwA3I  display: none; color: #3366cc; list-style-type: decimal
                             span#mw-reference-text-cite_note-taranto-10  display: inline; color: #202122; list-style-type: decimal
@@ -3046,7 +3046,7 @@ html  display: block; height: 100%
                                   span#mwA3k  display: inline; white-space: nowrap; color: #202122; list-style-type: decimal
                               span#mwA3o  display: inline; color: #202122; list-style-type: decimal
                           li#cite_note-EstrCame12-11  display: list-item; color: #202122; margin: 0px 0px 1.6px 0px; list-style-type: decimal
-                            span#mwA3s  display: inline; color: #202122; list-style-type: decimal; ::before content: "^ "
+                            span#mwA3s  display: inline; color: #202122; list-style-type: decimal; user-select: none; ::before content: "^ "
                               a#mwA3w  display: inline; color: #3366cc; list-style-type: decimal; ::before content: ; ::after content: " "
                                 span#mwA30  display: none; color: #3366cc; list-style-type: decimal
                               a#mwA34  display: inline; color: #3366cc; list-style-type: decimal; ::before content: ; ::after content: " "
@@ -3067,7 +3067,7 @@ html  display: block; height: 100%
                                   span#mwA4s  display: inline; white-space: nowrap; color: #202122; list-style-type: decimal
                               span#mwA4w  display: inline; color: #202122; list-style-type: decimal
                           li#cite_note-Koch50-12  display: list-item; color: #202122; margin: 0px 0px 1.6px 0px; list-style-type: decimal
-                            span#mwA40  display: inline; color: #202122; list-style-type: decimal
+                            span#mwA40  display: inline; color: #202122; list-style-type: decimal; user-select: none
                               a#mwA44  display: inline; color: #3366cc; list-style-type: decimal; ::before content: "^"
                                 span#mwA48  display: none; color: #3366cc; list-style-type: decimal
                             span#mw-reference-text-cite_note-Koch50-12  display: inline; color: #202122; list-style-type: decimal
@@ -3082,7 +3082,7 @@ html  display: block; height: 100%
                               span#mwA5c  display: inline; color: #202122; list-style-type: decimal
                               link#mwA5g  display: none; color: #202122; list-style-type: decimal
                           li#cite_note-Foel92-13  display: list-item; color: #202122; margin: 0px 0px 1.6px 0px; list-style-type: decimal
-                            span#mwA5k  display: inline; color: #202122; list-style-type: decimal
+                            span#mwA5k  display: inline; color: #202122; list-style-type: decimal; user-select: none
                               a#mwA5o  display: inline; color: #3366cc; list-style-type: decimal; ::before content: "^"
                                 span#mwA5s  display: none; color: #3366cc; list-style-type: decimal
                             span#mw-reference-text-cite_note-Foel92-13  display: inline; color: #202122; list-style-type: decimal
@@ -3097,7 +3097,7 @@ html  display: block; height: 100%
                               span#mwA6M  display: inline; color: #202122; list-style-type: decimal
                               link#mwA6Q  display: none; color: #202122; list-style-type: decimal
                           li#cite_note-Schm94-14  display: list-item; color: #202122; margin: 0px 0px 1.6px 0px; list-style-type: decimal
-                            span#mwA6U  display: inline; color: #202122; list-style-type: decimal
+                            span#mwA6U  display: inline; color: #202122; list-style-type: decimal; user-select: none
                               a#mwA6Y  display: inline; color: #3366cc; list-style-type: decimal; ::before content: "^"
                                 span#mwA6c  display: none; color: #3366cc; list-style-type: decimal
                             span#mw-reference-text-cite_note-Schm94-14  display: inline; color: #202122; list-style-type: decimal
@@ -3115,7 +3115,7 @@ html  display: block; height: 100%
                               link#mwA7I  display: none; color: #202122; list-style-type: decimal
                               link#mwA7M  display: none; color: #202122; list-style-type: decimal
                           li#cite_note-Poco01-15  display: list-item; color: #202122; margin: 0px 0px 1.6px 0px; list-style-type: decimal
-                            span#mwA7Q  display: inline; color: #202122; list-style-type: decimal
+                            span#mwA7Q  display: inline; color: #202122; list-style-type: decimal; user-select: none
                               a#mwA7U  display: inline; color: #3366cc; list-style-type: decimal; ::before content: "^"
                                 span#mwA7Y  display: none; color: #3366cc; list-style-type: decimal
                             span#mw-reference-text-cite_note-Poco01-15  display: inline; color: #202122; list-style-type: decimal
@@ -3129,14 +3129,14 @@ html  display: block; height: 100%
                                 a#mwA70  display: inline; color: #3366cc; padding: 0px 16px 0px 0px; list-style-type: decimal
                               span#mwA74  display: inline; color: #202122; list-style-type: decimal
                           li#cite_note-kovarik2001-16  display: list-item; color: #202122; margin: 0px 0px 1.6px 0px; list-style-type: decimal
-                            span#mwA78  display: inline; color: #202122; list-style-type: decimal
+                            span#mwA78  display: inline; color: #202122; list-style-type: decimal; user-select: none
                               a#mwA8A  display: inline; color: #3366cc; list-style-type: decimal; ::before content: "^"
                                 span#mwA8E  display: none; color: #3366cc; list-style-type: decimal
                             span#mw-reference-text-cite_note-kovarik2001-16  display: inline; color: #202122; list-style-type: decimal
                               i#mwA8I  display: inline; color: #202122; font-style: italic; list-style-type: decimal
                               a#mwA8M  display: inline; color: #3366cc; list-style-type: decimal
                           li#cite_note-piper2007-17  display: list-item; color: #202122; margin: 0px 0px 1.6px 0px; list-style-type: decimal
-                            span#mwA8Q  display: inline; color: #202122; list-style-type: decimal
+                            span#mwA8Q  display: inline; color: #202122; list-style-type: decimal; user-select: none
                               a#mwA8U  display: inline; color: #3366cc; list-style-type: decimal; ::before content: "^"
                                 span#mwA8Y  display: none; color: #3366cc; list-style-type: decimal
                             span#mw-reference-text-cite_note-piper2007-17  display: inline; color: #202122; list-style-type: decimal
@@ -3148,7 +3148,7 @@ html  display: block; height: 100%
                               a#mwA8w  display: inline; color: #3366cc; list-style-type: decimal
                                 bdi#mwA80  display: inline; color: #3366cc; list-style-type: decimal
                           li#cite_note-centip-18  display: list-item; color: #202122; margin: 0px 0px 1.6px 0px; list-style-type: decimal
-                            span#mwA84  display: inline; color: #202122; list-style-type: decimal
+                            span#mwA84  display: inline; color: #202122; list-style-type: decimal; user-select: none
                               a#mwA88  display: inline; color: #3366cc; list-style-type: decimal; ::before content: "^"
                                 span#mwA9A  display: none; color: #3366cc; list-style-type: decimal
                             span#mw-reference-text-cite_note-centip-18  display: inline; color: #202122; list-style-type: decimal
@@ -3161,7 +3161,7 @@ html  display: block; height: 100%
                                   span#mwA9c  display: inline; white-space: nowrap; color: #202122; list-style-type: decimal
                               span#mwA9g  display: inline; color: #202122; list-style-type: decimal
                           li#cite_note-murtonbbc-19  display: list-item; color: #202122; margin: 0px 0px 1.6px 0px; list-style-type: decimal
-                            span#mwA9k  display: inline; color: #202122; list-style-type: decimal
+                            span#mwA9k  display: inline; color: #202122; list-style-type: decimal; user-select: none
                               a#mwA9o  display: inline; color: #3366cc; list-style-type: decimal; ::before content: "^"
                                 span#mwA9s  display: none; color: #3366cc; list-style-type: decimal
                             span#mw-reference-text-cite_note-murtonbbc-19  display: inline; color: #202122; list-style-type: decimal
@@ -3175,7 +3175,7 @@ html  display: block; height: 100%
                                   span#mwA-I  display: inline; white-space: nowrap; color: #202122; list-style-type: decimal
                               span#mwA-M  display: inline; color: #202122; list-style-type: decimal
                           li#cite_note-Cooke1972-20  display: list-item; color: #202122; margin: 0px 0px 1.6px 0px; list-style-type: decimal
-                            span#mwA-Q  display: inline; color: #202122; list-style-type: decimal
+                            span#mwA-Q  display: inline; color: #202122; list-style-type: decimal; user-select: none
                               a#mwA-U  display: inline; color: #3366cc; list-style-type: decimal; ::before content: "^"
                                 span#mwA-Y  display: none; color: #3366cc; list-style-type: decimal
                             span#mw-reference-text-cite_note-Cooke1972-20  display: inline; color: #202122; list-style-type: decimal
@@ -3186,7 +3186,7 @@ html  display: block; height: 100%
                                 a#mwA-o  display: inline; color: #3366cc; padding: 0px 16px 0px 0px; list-style-type: decimal
                               span#mwA-s  display: inline; color: #202122; list-style-type: decimal
                           li#cite_note-klatil-21  display: list-item; color: #202122; margin: 0px 0px 1.6px 0px; list-style-type: decimal
-                            span#mwA-w  display: inline; color: #202122; list-style-type: decimal
+                            span#mwA-w  display: inline; color: #202122; list-style-type: decimal; user-select: none
                               a#mwA-0  display: inline; color: #3366cc; list-style-type: decimal; ::before content: "^"
                                 span#mwA-4  display: none; color: #3366cc; list-style-type: decimal
                             span#mw-reference-text-cite_note-klatil-21  display: inline; color: #202122; list-style-type: decimal
@@ -3202,7 +3202,7 @@ html  display: block; height: 100%
                                 a#mwA_c  display: inline; color: #3366cc; padding: 0px 16px 0px 0px; list-style-type: decimal
                               span#mwA_g  display: inline; color: #202122; list-style-type: decimal
                           li#cite_note-nbc-22  display: list-item; color: #202122; margin: 0px 0px 1.6px 0px; list-style-type: decimal
-                            span#mwA_k  display: inline; color: #202122; list-style-type: decimal
+                            span#mwA_k  display: inline; color: #202122; list-style-type: decimal; user-select: none
                               a#mwA_o  display: inline; color: #3366cc; list-style-type: decimal; ::before content: "^"
                                 span#mwA_s  display: none; color: #3366cc; list-style-type: decimal
                             span#mw-reference-text-cite_note-nbc-22  display: inline; color: #202122; list-style-type: decimal
@@ -3217,7 +3217,7 @@ html  display: block; height: 100%
                                       span#mwBAQ  display: inline; white-space: nowrap; color: #3366cc; font-style: italic; list-style-type: decimal
                                   span#mwBAU  display: inline; white-space: nowrap; color: #202122; list-style-type: decimal
                           li#cite_note-wonderbook-23  display: list-item; color: #202122; margin: 0px 0px 1.6px 0px; list-style-type: decimal
-                            span#mwBAY  display: inline; color: #202122; list-style-type: decimal
+                            span#mwBAY  display: inline; color: #202122; list-style-type: decimal; user-select: none
                               a#mwBAc  display: inline; color: #3366cc; list-style-type: decimal; ::before content: "^"
                                 span#mwBAg  display: none; color: #3366cc; list-style-type: decimal
                             span#mw-reference-text-cite_note-wonderbook-23  display: inline; color: #202122; list-style-type: decimal
@@ -3226,7 +3226,7 @@ html  display: block; height: 100%
                               a#mwBAs  display: inline; color: #3366cc; list-style-type: decimal
                               link#mwBAw  display: none; color: #202122; list-style-type: decimal
                           li#cite_note-Bertani2008-24  display: list-item; color: #202122; margin: 0px 0px 1.6px 0px; list-style-type: decimal
-                            span#mwBA0  display: inline; color: #202122; list-style-type: decimal
+                            span#mwBA0  display: inline; color: #202122; list-style-type: decimal; user-select: none
                               a#mwBA4  display: inline; color: #3366cc; list-style-type: decimal; ::before content: "^"
                                 span#mwBA8  display: none; color: #3366cc; list-style-type: decimal
                             span#mw-reference-text-cite_note-Bertani2008-24  display: inline; color: #202122; list-style-type: decimal
@@ -3245,7 +3245,7 @@ html  display: block; height: 100%
                                 a#mwBBs  display: inline; color: #3366cc; padding: 0px 16px 0px 0px; list-style-type: decimal
                               span#mwBBw  display: inline; color: #202122; list-style-type: decimal
                           li#cite_note-Gallon2003-25  display: list-item; color: #202122; margin: 0px 0px 1.6px 0px; list-style-type: decimal
-                            span#mwBB0  display: inline; color: #202122; list-style-type: decimal
+                            span#mwBB0  display: inline; color: #202122; list-style-type: decimal; user-select: none
                               a#mwBB4  display: inline; color: #3366cc; list-style-type: decimal; ::before content: "^"
                                 span#mwBB8  display: none; color: #3366cc; list-style-type: decimal
                             span#mw-reference-text-cite_note-Gallon2003-25  display: inline; color: #202122; list-style-type: decimal
@@ -3258,7 +3258,7 @@ html  display: block; height: 100%
                                 span#mwBCU  display: inline; white-space: nowrap; color: #202122; list-style-type: decimal
                               span#mwBCY  display: inline; color: #202122; list-style-type: decimal
                           li#cite_note-Schultz-26  display: list-item; color: #202122; margin: 0px 0px 1.6px 0px; list-style-type: decimal
-                            span#mwBCc  display: inline; color: #202122; list-style-type: decimal; ::before content: "^ "
+                            span#mwBCc  display: inline; color: #202122; list-style-type: decimal; user-select: none; ::before content: "^ "
                               a#mwBCg  display: inline; color: #3366cc; list-style-type: decimal; ::before content: ; ::after content: " "
                                 span#mwBCk  display: none; color: #3366cc; list-style-type: decimal
                               a#mwBCo  display: inline; color: #3366cc; list-style-type: decimal; ::before content: ; ::after content: ""
@@ -3274,7 +3274,7 @@ html  display: block; height: 100%
                                   bdi#mwBDI  display: inline; color: #3366cc; list-style-type: decimal
                               span#mwBDM  display: inline; color: #202122; list-style-type: decimal
                           li#cite_note-rosehairt-27  display: list-item; color: #202122; margin: 0px 0px 1.6px 0px; list-style-type: decimal
-                            span#mwBDQ  display: inline; color: #202122; list-style-type: decimal
+                            span#mwBDQ  display: inline; color: #202122; list-style-type: decimal; user-select: none
                               a#mwBDU  display: inline; color: #3366cc; list-style-type: decimal; ::before content: "^"
                                 span#mwBDY  display: none; color: #3366cc; list-style-type: decimal
                             span#mw-reference-text-cite_note-rosehairt-27  display: inline; color: #202122; list-style-type: decimal
@@ -3287,7 +3287,7 @@ html  display: block; height: 100%
                                   span#mwBDw  display: inline; white-space: nowrap; color: #202122; list-style-type: decimal
                               span#mwBD0  display: inline; color: #202122; list-style-type: decimal
                           li#cite_note-Ferretti-28  display: list-item; color: #202122; margin: 0px 0px 1.6px 0px; list-style-type: decimal
-                            span#mwBD4  display: inline; color: #202122; list-style-type: decimal
+                            span#mwBD4  display: inline; color: #202122; list-style-type: decimal; user-select: none
                               a#mwBD8  display: inline; color: #3366cc; list-style-type: decimal; ::before content: "^"
                                 span#mwBEA  display: none; color: #3366cc; list-style-type: decimal
                             span#mw-reference-text-cite_note-Ferretti-28  display: inline; color: #202122; list-style-type: decimal
@@ -3308,7 +3308,7 @@ html  display: block; height: 100%
                                 q#mwBE4  display: inline; color: #202122; list-style-type: decimal; ::before content: open-quote; ::after content: close-quote
                               span#mwBE8  display: inline; color: #202122; list-style-type: decimal
                           li#cite_note-Punzo-29  display: list-item; color: #202122; margin: 0px 0px 1.6px 0px; list-style-type: decimal
-                            span#mwBFA  display: inline; color: #202122; list-style-type: decimal
+                            span#mwBFA  display: inline; color: #202122; list-style-type: decimal; user-select: none
                               a#mwBFE  display: inline; color: #3366cc; list-style-type: decimal; ::before content: "^"
                                 span#mwBFI  display: none; color: #3366cc; list-style-type: decimal
                             span#mw-reference-text-cite_note-Punzo-29  display: inline; color: #202122; list-style-type: decimal
@@ -3322,7 +3322,7 @@ html  display: block; height: 100%
                                   bdi#mwBFk  display: inline; color: #3366cc; list-style-type: decimal
                               span#mwBFo  display: inline; color: #202122; list-style-type: decimal
                           li#cite_note-Punzo1999-30  display: list-item; color: #202122; margin: 0px 0px 1.6px 0px; list-style-type: decimal
-                            span#mwBFs  display: inline; color: #202122; list-style-type: decimal
+                            span#mwBFs  display: inline; color: #202122; list-style-type: decimal; user-select: none
                               a#mwBFw  display: inline; color: #3366cc; list-style-type: decimal; ::before content: "^"
                                 span#mwBF0  display: none; color: #3366cc; list-style-type: decimal
                             span#mw-reference-text-cite_note-Punzo1999-30  display: inline; color: #202122; list-style-type: decimal
@@ -3333,7 +3333,7 @@ html  display: block; height: 100%
                                 b#mwBGE  display: inline; color: #202122; font-weight: 700; list-style-type: decimal
                               span#mwBGI  display: inline; color: #202122; list-style-type: decimal
                           li#cite_note-tarfacts-31  display: list-item; color: #202122; margin: 0px 0px 1.6px 0px; list-style-type: decimal
-                            span#mwBGM  display: inline; color: #202122; list-style-type: decimal
+                            span#mwBGM  display: inline; color: #202122; list-style-type: decimal; user-select: none
                               a#mwBGQ  display: inline; color: #3366cc; list-style-type: decimal; ::before content: "^"
                                 span#mwBGU  display: none; color: #3366cc; list-style-type: decimal
                             span#mw-reference-text-cite_note-tarfacts-31  display: inline; color: #202122; list-style-type: decimal
@@ -3346,7 +3346,7 @@ html  display: block; height: 100%
                                   span#mwBGw  display: inline; white-space: nowrap; color: #202122; list-style-type: decimal
                               span#mwBG0  display: inline; color: #202122; list-style-type: decimal
                           li#cite_note-Thor69-32  display: list-item; color: #202122; margin: 0px 0px 1.6px 0px; list-style-type: decimal
-                            span#mwBG4  display: inline; color: #202122; list-style-type: decimal
+                            span#mwBG4  display: inline; color: #202122; list-style-type: decimal; user-select: none
                               a#mwBG8  display: inline; color: #3366cc; list-style-type: decimal; ::before content: "^"
                                 span#mwBHA  display: none; color: #3366cc; list-style-type: decimal
                             span#mw-reference-text-cite_note-Thor69-32  display: inline; color: #202122; list-style-type: decimal
@@ -3357,7 +3357,7 @@ html  display: block; height: 100%
                                 span#mwBHQ  display: inline; white-space: nowrap; color: #202122; list-style-type: decimal
                               span#mwBHU  display: inline; color: #202122; list-style-type: decimal
                           li#cite_note-Thor70-33  display: list-item; color: #202122; margin: 0px 0px 1.6px 0px; list-style-type: decimal
-                            span#mwBHY  display: inline; color: #202122; list-style-type: decimal
+                            span#mwBHY  display: inline; color: #202122; list-style-type: decimal; user-select: none
                               a#mwBHc  display: inline; color: #3366cc; list-style-type: decimal; ::before content: "^"
                                 span#mwBHg  display: none; color: #3366cc; list-style-type: decimal
                             span#mw-reference-text-cite_note-Thor70-33  display: inline; color: #202122; list-style-type: decimal
@@ -3368,7 +3368,7 @@ html  display: block; height: 100%
                                 span#mwBHw  display: inline; white-space: nowrap; color: #202122; list-style-type: decimal
                               span#mwBH0  display: inline; color: #202122; list-style-type: decimal
                           li#cite_note-FoleLuddChenKreh19-34  display: list-item; color: #202122; margin: 0px 0px 1.6px 0px; list-style-type: decimal
-                            span#mwBH4  display: inline; color: #202122; list-style-type: decimal; ::before content: "^ "
+                            span#mwBH4  display: inline; color: #202122; list-style-type: decimal; user-select: none; ::before content: "^ "
                               a#mwBH8  display: inline; color: #3366cc; list-style-type: decimal; ::before content: ; ::after content: " "
                                 span#mwBIA  display: none; color: #3366cc; list-style-type: decimal
                               a#mwBIE  display: inline; color: #3366cc; list-style-type: decimal; ::before content: ; ::after content: " "
@@ -3392,7 +3392,7 @@ html  display: block; height: 100%
                                 a#mwBJE  display: inline; color: #3366cc; padding: 0px 16px 0px 0px; list-style-type: decimal
                               span#mwBJI  display: inline; color: #202122; list-style-type: decimal
                           li#cite_note-35  display: list-item; color: #202122; margin: 0px 0px 1.6px 0px; list-style-type: decimal
-                            span#mwBJM  display: inline; color: #202122; list-style-type: decimal
+                            span#mwBJM  display: inline; color: #202122; list-style-type: decimal; user-select: none
                               a#mwBJQ  display: inline; color: #3366cc; list-style-type: decimal; ::before content: "^"
                                 span#mwBJU  display: none; color: #3366cc; list-style-type: decimal
                             span#mw-reference-text-cite_note-35  display: inline; color: #202122; list-style-type: decimal
@@ -3413,7 +3413,7 @@ html  display: block; height: 100%
                                 a#mwBKM  display: inline; color: #3366cc; list-style-type: decimal
                               link#mwBKQ  display: none; color: #202122; list-style-type: decimal
                           li#cite_note-Wund20-36  display: list-item; color: #202122; margin: 0px 0px 1.6px 0px; list-style-type: decimal
-                            span#mwBKU  display: inline; color: #202122; list-style-type: decimal
+                            span#mwBKU  display: inline; color: #202122; list-style-type: decimal; user-select: none
                               a#mwBKY  display: inline; color: #3366cc; list-style-type: decimal; ::before content: "^"
                                 span#mwBKc  display: none; color: #3366cc; list-style-type: decimal
                             span#mw-reference-text-cite_note-Wund20-36  display: inline; color: #202122; list-style-type: decimal
@@ -4262,7 +4262,7 @@ html  display: block; height: 100%
           div  display: block; color: #202122; margin: 0px 0px 0px -12px
             button  display: inline-flex; white-space: nowrap; color: #404244; font-weight: 700; max-width: 448px; min-width: 32px; box-sizing: border-box; overflow: hidden hidden; border-top: 1px solid #00000000; border-right: 1px solid #00000000; border-bottom: 1px solid #00000000; border-left: 1px solid #00000000; justify-content: center; align-items: center; row-gap: 6px; column-gap: 6px
               span  display: inline-block; white-space: nowrap; color: #404244; background-color: #202122; font-weight: 700; width: 20px; height: 20px; min-width: 10px; vertical-align: middle
-              span  display: block; white-space: nowrap; color: #404244; font-weight: 700; margin: -1px -1px -1px -1px; height: 1px; overflow: hidden hidden
+              span  display: block; white-space: nowrap; color: #404244; font-weight: 700; margin: -1px -1px -1px -1px; height: 1px; user-select: none; overflow: hidden hidden
           div  display: block; color: #202122; flex-grow: 1
             div  display: block; color: #202122; margin: 0px 12px 0px 0px; max-width: 500px
               div  display: block; color: #202122
@@ -4279,7 +4279,7 @@ html  display: block; height: 100%
                 input#vector-sticky-header-toc-checkbox  display: block; color: #202122; width: 100%; height: 100%; position: absolute; opacity: 0; inset: 0px auto auto 0px
                 label#vector-sticky-header-toc-label  display: inline-flex; white-space: nowrap; color: #404244; font-weight: 700; max-width: 448px; min-width: 32px; box-sizing: border-box; overflow: hidden hidden; border-top: 1px solid #00000000; border-right: 1px solid #00000000; border-bottom: 1px solid #00000000; border-left: 1px solid #00000000; justify-content: center; align-items: center; row-gap: 6px; column-gap: 6px
                   span  display: inline-block; white-space: nowrap; color: #404244; background-color: #202122; font-weight: 700; width: 20px; height: 20px; min-width: 10px; vertical-align: middle
-                  span  display: block; white-space: nowrap; color: #404244; font-weight: 700; margin: -1px -1px -1px -1px; height: 1px; overflow: hidden hidden
+                  span  display: block; white-space: nowrap; color: #404244; font-weight: 700; margin: -1px -1px -1px -1px; height: 1px; user-select: none; overflow: hidden hidden
                 div  display: block; color: #202122; background-color: #ffffff; padding: 16px 16px 16px 16px; height: 0px; max-width: 200px; visibility: hidden; overflow: hidden auto; opacity: 0; inset: 100% auto auto -1px
                   div#vector-sticky-header-toc-unpinned-container  display: block; color: #202122; visibility: hidden
             div  display: block; color: #202122
@@ -4289,25 +4289,25 @@ html  display: block; height: 100%
           div  display: block; color: #202122
             a#ca-talk-sticky-header  display: inline-flex; white-space: nowrap; color: #404244; font-weight: 700; max-width: 448px; min-width: 32px; box-sizing: border-box; overflow: hidden hidden; border-top: 1px solid #00000000; border-right: 1px solid #00000000; border-bottom: 1px solid #00000000; border-left: 1px solid #00000000; justify-content: center; align-items: center; row-gap: 6px; column-gap: 6px
               span  display: inline-block; white-space: nowrap; color: #404244; background-color: #202122; font-weight: 700; width: 20px; height: 20px; min-width: 10px; vertical-align: middle
-              span  display: block; white-space: nowrap; color: #404244; font-weight: 700; margin: -1px -1px -1px -1px; height: 1px; overflow: hidden hidden
+              span  display: block; white-space: nowrap; color: #404244; font-weight: 700; margin: -1px -1px -1px -1px; height: 1px; user-select: none; overflow: hidden hidden
             a#ca-subject-sticky-header  display: inline-flex; white-space: nowrap; color: #404244; font-weight: 700; max-width: 448px; min-width: 32px; box-sizing: border-box; overflow: hidden hidden; border-top: 1px solid #00000000; border-right: 1px solid #00000000; border-bottom: 1px solid #00000000; border-left: 1px solid #00000000; justify-content: center; align-items: center; row-gap: 6px; column-gap: 6px
               span  display: inline-block; white-space: nowrap; color: #404244; background-color: #202122; font-weight: 700; width: 20px; height: 20px; min-width: 10px; vertical-align: middle
-              span  display: block; white-space: nowrap; color: #404244; font-weight: 700; margin: -1px -1px -1px -1px; height: 1px; overflow: hidden hidden
+              span  display: block; white-space: nowrap; color: #404244; font-weight: 700; margin: -1px -1px -1px -1px; height: 1px; user-select: none; overflow: hidden hidden
             a#ca-history-sticky-header  display: inline-flex; white-space: nowrap; color: #404244; font-weight: 700; max-width: 448px; min-width: 32px; box-sizing: border-box; overflow: hidden hidden; border-top: 1px solid #00000000; border-right: 1px solid #00000000; border-bottom: 1px solid #00000000; border-left: 1px solid #00000000; justify-content: center; align-items: center; row-gap: 6px; column-gap: 6px
               span  display: inline-block; white-space: nowrap; color: #404244; background-color: #202122; font-weight: 700; width: 20px; height: 20px; min-width: 10px; vertical-align: middle
-              span  display: block; white-space: nowrap; color: #404244; font-weight: 700; margin: -1px -1px -1px -1px; height: 1px; overflow: hidden hidden
+              span  display: block; white-space: nowrap; color: #404244; font-weight: 700; margin: -1px -1px -1px -1px; height: 1px; user-select: none; overflow: hidden hidden
             a#ca-watchstar-sticky-header  display: inline-flex; white-space: nowrap; color: #404244; font-weight: 700; max-width: 448px; min-width: 32px; box-sizing: border-box; overflow: hidden hidden; border-top: 1px solid #00000000; border-right: 1px solid #00000000; border-bottom: 1px solid #00000000; border-left: 1px solid #00000000; justify-content: center; align-items: center; row-gap: 6px; column-gap: 6px
               span  display: inline-block; white-space: nowrap; color: #404244; background-color: #202122; font-weight: 700; width: 20px; height: 20px; min-width: 10px; vertical-align: middle
-              span  display: block; white-space: nowrap; color: #404244; font-weight: 700; margin: -1px -1px -1px -1px; height: 1px; overflow: hidden hidden
+              span  display: block; white-space: nowrap; color: #404244; font-weight: 700; margin: -1px -1px -1px -1px; height: 1px; user-select: none; overflow: hidden hidden
             a#ca-edit-sticky-header  display: inline-flex; white-space: nowrap; color: #404244; font-weight: 700; max-width: 448px; min-width: 32px; box-sizing: border-box; overflow: hidden hidden; border-top: 1px solid #00000000; border-right: 1px solid #00000000; border-bottom: 1px solid #00000000; border-left: 1px solid #00000000; justify-content: center; align-items: center; row-gap: 6px; column-gap: 6px
               span  display: inline-block; white-space: nowrap; color: #404244; background-color: #202122; font-weight: 700; width: 20px; height: 20px; min-width: 10px; vertical-align: middle
-              span  display: block; white-space: nowrap; color: #404244; font-weight: 700; margin: -1px -1px -1px -1px; height: 1px; overflow: hidden hidden
+              span  display: block; white-space: nowrap; color: #404244; font-weight: 700; margin: -1px -1px -1px -1px; height: 1px; user-select: none; overflow: hidden hidden
             a#ca-ve-edit-sticky-header  display: inline-flex; white-space: nowrap; color: #404244; font-weight: 700; max-width: 448px; min-width: 32px; box-sizing: border-box; overflow: hidden hidden; border-top: 1px solid #00000000; border-right: 1px solid #00000000; border-bottom: 1px solid #00000000; border-left: 1px solid #00000000; justify-content: center; align-items: center; row-gap: 6px; column-gap: 6px
               span  display: inline-block; white-space: nowrap; color: #404244; background-color: #202122; font-weight: 700; width: 20px; height: 20px; min-width: 10px; vertical-align: middle
-              span  display: block; white-space: nowrap; color: #404244; font-weight: 700; margin: -1px -1px -1px -1px; height: 1px; overflow: hidden hidden
+              span  display: block; white-space: nowrap; color: #404244; font-weight: 700; margin: -1px -1px -1px -1px; height: 1px; user-select: none; overflow: hidden hidden
             a#ca-viewsource-sticky-header  display: inline-flex; white-space: nowrap; color: #404244; font-weight: 700; max-width: 448px; min-width: 32px; box-sizing: border-box; overflow: hidden hidden; border-top: 1px solid #00000000; border-right: 1px solid #00000000; border-bottom: 1px solid #00000000; border-left: 1px solid #00000000; justify-content: center; align-items: center; row-gap: 6px; column-gap: 6px
               span  display: inline-block; white-space: nowrap; color: #404244; background-color: #202122; font-weight: 700; width: 20px; height: 20px; min-width: 10px; vertical-align: middle
-              span  display: block; white-space: nowrap; color: #404244; font-weight: 700; margin: -1px -1px -1px -1px; height: 1px; overflow: hidden hidden
+              span  display: block; white-space: nowrap; color: #404244; font-weight: 700; margin: -1px -1px -1px -1px; height: 1px; user-select: none; overflow: hidden hidden
           div  display: block; color: #202122
             button#p-lang-btn-sticky-header  display: inline-flex; white-space: nowrap; color: #404244; font-weight: 700; padding: 0px 11px 0px 11px; max-width: 448px; box-sizing: border-box; ::after content: ""; overflow: hidden hidden; border-top: 1px solid #00000000; border-right: 1px solid #00000000; border-bottom: 1px solid #00000000; border-left: 1px solid #00000000; justify-content: center; align-items: center; row-gap: 6px; column-gap: 6px
               span  display: inline-block; white-space: nowrap; color: #404244; background-color: #202122; font-weight: 700; width: 20px; height: 20px; min-width: 10px; vertical-align: middle

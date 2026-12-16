@@ -197,7 +197,7 @@ html  display: block; color: #222222; background-color: #ffffff; height: 100%
                 span  display: block; color: #666666; margin: 0px 8px 0px 0px; float: left
             div  display: block; color: #222222; max-width: 100%; overflow: auto auto
               aside  display: block; color: #222222; margin: 16px 0px 16px 0px
-                div  display: flex; color: #646464; background-color: #e9e9e9; padding: 12.8px 12.8px 0px 12.8px; align-items: start; row-gap: 8px; column-gap: 8px
+                div  display: flex; color: #646464; background-color: #e9e9e9; padding: 12.8px 12.8px 0px 12.8px; user-select: none; align-items: start; row-gap: 8px; column-gap: 8px
                   div  display: none; color: #bdbdbd; margin: 0px 0px 0px auto; align-items: center; order: 2
                   img  display: inline; color: #646464; width: 24px; max-width: 100%; vertical-align: middle
                 blockquote  display: block; color: #222222; background-color: #e9e9e9; margin: 0px 0px 16px 0px; padding: 12px 12px 12px 12px
@@ -221,7 +221,7 @@ html  display: block; color: #222222; background-color: #ffffff; height: 100%
                 span  display: block; color: #666666; margin: 0px 8px 0px 0px; float: left
             div  display: block; color: #222222; max-width: 100%; overflow: auto auto
               aside  display: block; color: #222222; margin: 16px 0px 16px 0px
-                div  display: flex; color: #646464; background-color: #e9e9e9; padding: 12.8px 12.8px 0px 12.8px; align-items: start; row-gap: 8px; column-gap: 8px
+                div  display: flex; color: #646464; background-color: #e9e9e9; padding: 12.8px 12.8px 0px 12.8px; user-select: none; align-items: start; row-gap: 8px; column-gap: 8px
                   div  display: none; color: #bdbdbd; margin: 0px 0px 0px auto; align-items: center; order: 2
                   img  display: inline; color: #646464; width: 24px; max-width: 100%; vertical-align: middle
                 blockquote  display: block; color: #222222; background-color: #e9e9e9; margin: 0px 0px 16px 0px; padding: 12px 12px 12px 12px
@@ -309,7 +309,7 @@ html  display: block; color: #222222; background-color: #ffffff; height: 100%
                 span  display: block; color: #666666; margin: 0px 8px 0px 0px; float: left
             div  display: block; color: #222222; max-width: 100%; overflow: auto auto
               aside  display: block; color: #222222; margin: 16px 0px 16px 0px
-                div  display: flex; color: #646464; background-color: #e9e9e9; padding: 12.8px 12.8px 0px 12.8px; align-items: start; row-gap: 8px; column-gap: 8px
+                div  display: flex; color: #646464; background-color: #e9e9e9; padding: 12.8px 12.8px 0px 12.8px; user-select: none; align-items: start; row-gap: 8px; column-gap: 8px
                   div  display: none; color: #bdbdbd; margin: 0px 0px 0px auto; align-items: center; order: 2
                   img  display: inline; color: #646464; width: 24px; max-width: 100%; vertical-align: middle
                 blockquote  display: block; color: #222222; background-color: #e9e9e9; margin: 0px 0px 16px 0px; padding: 12px 12px 12px 12px

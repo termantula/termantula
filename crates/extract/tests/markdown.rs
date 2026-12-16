@@ -295,3 +295,16 @@ fn a_two_column_table_without_a_header_is_a_list_of_facts() {
          | Name | Value |\n| --- | --- |\n| a | 1 |\n"
     );
 }
+
+#[test]
+fn code_leaves_out_line_numbers_that_cannot_be_selected() {
+    // Sphinx's line numbers, which the page keeps out of a copy.
+    let html = "<style>.linenos, .gp { user-select: none }</style>\
+                <pre><span class=linenos> 1</span>version: 2\n\
+                <span class=linenos> 2</span>build: {}</pre>";
+    assert_eq!(markdown(html), "```\nversion: 2\nbuild: {}\n```\n");
+    // Prompts are kept: in a doctest they tell input from output.
+    let html = "<style>.gp { user-select: none }</style>\
+                <pre><span class=gp>&gt;&gt;&gt; </span>1 + 1\n2</pre>";
+    assert_eq!(markdown(html), "```\n>>> 1 + 1\n2\n```\n");
+}

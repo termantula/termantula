@@ -53,20 +53,20 @@ Headings (`#` to `######`), paragraphs, bold, italics, inline code, links
 and links in a heading to the page itself, which are permalinks, give just their
 text), images with `alt` text, `<br>` (a backslash at the end of the line),
 lists (nested, numbered from `start`), code blocks (fenced, with the language
-from a `language-*` or `lang-*` class), block quotes, rules, definition lists
-(the term in bold) and tables. Headings, paragraphs, lists, code blocks, tables,
-quotes and rules are blocks whatever their `display` (the Rust blog's headings
-are `inline-block`); other elements are blocks if their `display` is
-block-level, or if they hold one of those (GitHub's tables and the Rust blog's
-title are in inline elements). A table with headings, paragraphs, lists, code or
-tables in its cells is taken to be for layout, and gives the content of its
-cells in turn. Cells spanning columns are padded with empty ones; rows spanning
-rows are not. A table of at most two columns with no row of column headings is a
-list of facts (Wikipedia's species box, MDN's technical summary): a row of one
-cell becomes a line of its own (bold for a `<th>`), and a row of a label and a
-value a list item, `- Kingdom: Animalia`, as Markdown tables must have a heading
-row. Text that Markdown would read as markup is escaped, and control characters
-are removed.
+from a `language-*` or `lang-*` class; line numbers that can't be selected left
+out), block quotes, rules, definition lists (the term in bold) and tables.
+Headings, paragraphs, lists, code blocks, tables, quotes and rules are blocks
+whatever their `display` (the Rust blog's headings are `inline-block`); other
+elements are blocks if their `display` is block-level, or if they hold one of
+those (GitHub's tables and the Rust blog's title are in inline elements). A
+table with headings, paragraphs, lists, code or tables in its cells is taken to
+be for layout, and gives the content of its cells in turn. Cells spanning
+columns are padded with empty ones; rows spanning rows are not. A table of at
+most two columns with no row of column headings is a list of facts (Wikipedia's
+species box, MDN's technical summary): a row of one cell becomes a line of its
+own (bold for a `<th>`), and a row of a label and a value a list item, `-
+Kingdom: Animalia`, as Markdown tables must have a heading row. Text that
+Markdown would read as markup is escaped, and control characters are removed.
 
 ### Text and JSON
 

@@ -256,6 +256,17 @@ room would be a big gap. Inherited, but a child made `visible` again stays
 hidden. A dropdown opened by a checkbox (`:checked ~ .menu { visibility: visible
 }`), as on Wikipedia, opens when the checkbox is checked.
 
+
+### `user-select`, `-webkit-user-select`
+
+*partial.*
+
+Computed (not inherited), but nothing can be selected in the viewer yet.
+`--extract` uses it: in code, text of digits and spaces with `user-select:
+none` is a line number (Sphinx's `.linenos`), and is left out, as a copy in a
+browser leaves it out. Other unselectable text in code, such as a doctest's
+`>>>` prompts, is kept, as it tells input from output.
+
 ### `clip`, `clip-path` (and `-webkit-clip-path`)
 
 *partial.*

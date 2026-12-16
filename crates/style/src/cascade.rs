@@ -18,8 +18,8 @@ use crate::{
     BorderStyle, BoxSizing, CaptionSide, Clear, Color, ContentPart, CssWideKeyword, Declaration,
     Display, Float, FontStyle, FontWeight, LayerPath, LengthPercentage, LengthPercentageAuto,
     ListStyleType, MEDIUM_BORDER, Overflow, Paint, Position, Property, Rgba, Rule, Specificity,
-    Stylesheet, TRANSPARENT, TextAlign, TextDecorationLine, Translation, Value, VerticalAlign,
-    Viewport, Visibility, WhiteSpace, parse_declarations,
+    Stylesheet, TRANSPARENT, TextAlign, TextDecorationLine, Translation, UserSelect, Value,
+    VerticalAlign, Viewport, Visibility, WhiteSpace, parse_declarations,
 };
 
 /// The built-in stylesheet every page starts with.
@@ -92,6 +92,9 @@ pub struct ComputedStyle {
     pub list_style_type: ListStyleType,
     /// Whether the element is shown. Inherited.
     pub visibility: Visibility,
+    /// Whether its text can be selected. Not inherited: `none` applies to
+    /// what is in the element too, as its descendants' `auto` follows it.
+    pub user_select: UserSelect,
     /// How the box is placed. Not inherited.
     pub position: Position,
     /// How opaque the element is, from 0 (invisible) to 1. Not inherited
@@ -215,6 +218,7 @@ impl ComputedStyle {
         caption_side: CaptionSide::Top,
         list_style_type: ListStyleType::Disc,
         visibility: Visibility::Visible,
+        user_select: UserSelect::Auto,
         position: Position::Static,
         opacity: 1.0,
         inset: [LengthPercentageAuto::Auto; 4],
@@ -363,6 +367,9 @@ fn describe(style: &ComputedStyle) -> String {
     }
     if style.visibility != initial.visibility {
         parts.push(format!("visibility: {}", style.visibility.as_css()));
+    }
+    if style.user_select != initial.user_select {
+        parts.push(format!("user-select: {}", style.user_select.as_css()));
     }
     if style.position != initial.position {
         parts.push(format!("position: {}", style.position.as_css()));
@@ -1348,6 +1355,7 @@ fn apply(style: &mut ComputedStyle, value: &Value, parent: &ComputedStyle) {
         Value::ListStyleType(kind) => style.list_style_type = *kind,
         Value::Content(content) => style.content = content.clone(),
         Value::Visibility(visibility) => style.visibility = *visibility,
+        Value::UserSelect(user_select) => style.user_select = *user_select,
         Value::Position(position) => style.position = *position,
         Value::Float(float) => style.float = *float,
         Value::Clear(clear) => style.clear = *clear,
@@ -1452,6 +1460,7 @@ fn apply_keyword(
         Property::ListStyleType => style.list_style_type = from.list_style_type,
         Property::Content => style.content = from.content.clone(),
         Property::Visibility => style.visibility = from.visibility,
+        Property::UserSelect => style.user_select = from.user_select,
         Property::Position => style.position = from.position,
         Property::Float => style.float = from.float,
         Property::Clear => style.clear = from.clear,

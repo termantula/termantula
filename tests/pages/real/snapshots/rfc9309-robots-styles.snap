@@ -73,29 +73,29 @@ html  display: block
       h2#abstract  display: block; color: #222222; font-weight: 700; text-decoration-line: underline; margin: -18px 0px 8px 0px; padding: 31px 0px 0px 0px
         a  display: inline; color: #222222; font-weight: 700
       p#section-abstract-1  display: block; color: #222222; margin: 0px 0px 16px 0px
-        a  display: inline; color: #666666; visibility: hidden
+        a  display: inline; color: #666666; visibility: hidden; user-select: none
     div#status-of-memo  display: block; color: #222222; position: relative
       section#section-boilerplate.1  display: block; color: #222222; clear: both
         h2#name-status-of-this-memo  display: block; color: #222222; font-weight: 700; text-decoration-line: underline; margin: -18px 0px 8px 0px; padding: 31px 0px 0px 0px
           a  display: inline; color: #222222; font-weight: 700
         p#section-boilerplate.1-1  display: block; color: #222222; margin: 0px 0px 16px 0px
-          a  display: inline; color: #666666; visibility: hidden
+          a  display: inline; color: #666666; visibility: hidden; user-select: none
         p#section-boilerplate.1-2  display: block; color: #222222; margin: 0px 0px 16px 0px
-          a  display: inline; color: #666666; visibility: hidden
+          a  display: inline; color: #666666; visibility: hidden; user-select: none
         p#section-boilerplate.1-3  display: block; color: #222222; margin: 0px 0px 16px 0px
           span  display: inline; color: #222222; position: relative
             a  display: inline; color: #2222ee
-          a  display: inline; color: #666666; visibility: hidden
+          a  display: inline; color: #666666; visibility: hidden; user-select: none
     div#copyright  display: block; color: #222222; position: relative
       section#section-boilerplate.2  display: block; color: #222222; clear: both
         h2#name-copyright-notice  display: block; color: #222222; font-weight: 700; text-decoration-line: underline; margin: -18px 0px 8px 0px; padding: 31px 0px 0px 0px
           a  display: inline; color: #222222; font-weight: 700
         p#section-boilerplate.2-1  display: block; color: #222222; margin: 0px 0px 16px 0px
-          a  display: inline; color: #666666; visibility: hidden
+          a  display: inline; color: #666666; visibility: hidden; user-select: none
         p#section-boilerplate.2-2  display: block; color: #222222; margin: 0px 0px 16px 0px
           span  display: inline; color: #222222; position: relative
             a  display: inline; color: #2222ee
-          a  display: inline; color: #666666; visibility: hidden
+          a  display: inline; color: #666666; visibility: hidden; user-select: none
     div#toc  display: block; color: #222222; background-color: #ffffff; position: fixed; inset: 0px 0px auto auto; border-bottom: 1px solid #cccccc
       section#section-toc.1  display: block; color: #222222; clear: both
         a  display: block; color: #ffffff; background-color: #444444; margin: 0px 8px 0px 0px; float: right
@@ -226,17 +226,17 @@ html  display: block
         p#section-1-1  display: block; color: #222222; margin: 0px 0px 16px 0px
           span  display: inline; color: #222222; position: relative
             a  display: inline; color: #2222ee
-          a  display: inline; color: #666666; visibility: hidden
+          a  display: inline; color: #666666; visibility: hidden; user-select: none
         p#section-1-2  display: block; color: #222222; margin: 0px 0px 16px 0px
           span  display: inline; color: #222222; position: relative
             a  display: inline; color: #2222ee
-          a  display: inline; color: #666666; visibility: hidden
+          a  display: inline; color: #666666; visibility: hidden; user-select: none
         p#section-1-3  display: block; color: #222222; margin: 0px 0px 16px 0px
           span  display: inline; color: #222222; position: relative
             a  display: inline; color: #2222ee
-          a  display: inline; color: #666666; visibility: hidden
+          a  display: inline; color: #666666; visibility: hidden; user-select: none
         p#section-1-4  display: block; color: #222222; margin: 0px 0px 16px 0px
-          a  display: inline; color: #666666; visibility: hidden
+          a  display: inline; color: #666666; visibility: hidden; user-select: none
         div#requirements-language  display: block; color: #222222; position: relative
           section#section-1.1  display: block; color: #222222; clear: both
             h3#name-requirements-language  display: block; color: #222222; font-weight: 700; margin: -18px 0px 8px 0px; padding: 24px 0px 0px 0px
@@ -258,7 +258,7 @@ html  display: block
                 a  display: inline; color: #2222ee
               span  display: inline; color: #222222; position: relative
                 a  display: inline; color: #2222ee
-              a  display: inline; color: #666666; visibility: hidden
+              a  display: inline; color: #666666; visibility: hidden; user-select: none
     div#specification  display: block; color: #222222; position: relative
       section#section-2  display: block; color: #222222; clear: both
         h2#name-specification  display: block; color: #222222; font-weight: 700; text-decoration-line: underline; margin: -18px 0px 8px 0px; padding: 31px 0px 0px 0px
@@ -271,18 +271,18 @@ html  display: block
               a  display: inline; color: #222222; font-weight: 700
             p#section-2.1-1  display: block; color: #222222; margin: 0px 0px 16px 0px
               a  display: inline; color: #2222ee
-              a  display: inline; color: #666666; visibility: hidden
+              a  display: inline; color: #666666; visibility: hidden; user-select: none
             span  display: inline; color: #222222; position: relative
             dl#section-2.1-2  display: block; color: #222222; margin: 16px 0px 16px 0px
               dt#section-2.1-2.1  display: block; color: #222222; margin: 0px 16px 0px 0px; float: left
               dd#section-2.1-2.2  display: block; color: #222222; margin: 0px 0px 12.8px 24px
                 a  display: inline; color: #2222ee
-                a  display: inline; color: #666666; visibility: hidden
+                a  display: inline; color: #666666; visibility: hidden; user-select: none
               dd  display: block; color: #222222; margin: 0px 0px 0px 40px
               dt#section-2.1-2.3  display: block; color: #222222; margin: 0px 16px 0px 0px; float: left
               dd#section-2.1-2.4  display: block; color: #222222; margin: 0px 0px 12.8px 24px
                 a  display: inline; color: #2222ee
-                a  display: inline; color: #666666; visibility: hidden
+                a  display: inline; color: #666666; visibility: hidden; user-select: none
               dd  display: block; color: #222222; margin: 0px 0px 0px 40px
         div#formal-syntax  display: block; color: #222222; position: relative
           section#section-2.2  display: block; color: #222222; clear: both
@@ -292,10 +292,10 @@ html  display: block
             p#section-2.2-1  display: block; color: #222222; margin: 0px 0px 16px 0px
               span  display: inline; color: #222222; position: relative
                 a  display: inline; color: #2222ee
-              a  display: inline; color: #666666; visibility: hidden
+              a  display: inline; color: #666666; visibility: hidden; user-select: none
             div#section-2.2-2  display: block; color: #222222; position: relative
               pre  display: block; white-space: pre; color: #222222; background-color: #f9f9f9; margin: 0.5px 0px 0px 0px; padding: 16px 16px 16px 16px; max-width: calc(100% - 22px); overflow: auto visible; border-top: 1px solid #eeeeee; border-right: 1px solid #eeeeee; border-bottom: 1px solid #eeeeee; border-left: 1px solid #eeeeee
-              a  display: inline; color: #666666; visibility: hidden
+              a  display: inline; color: #666666; visibility: hidden; user-select: none
             div#the-user-agent-line  display: block; color: #222222; position: relative
               section#section-2.2.1  display: block; color: #222222; clear: both
                 h4#name-the-user-agent-line  display: block; color: #222222; font-weight: 700; margin: -18px 0px 8px 0px; padding: 24px 0px 0px 0px
@@ -308,7 +308,7 @@ html  display: block
                     a  display: inline; color: #2222ee
                   span  display: inline; color: #222222; font-weight: 700; position: relative
                   span  display: inline; color: #222222; font-weight: 700; position: relative
-                  a  display: inline; color: #666666; visibility: hidden
+                  a  display: inline; color: #666666; visibility: hidden; user-select: none
                 span#name-example-of-a-user-agent-htt  display: inline; color: #222222; position: relative
                 div#fig-1  display: block; color: #222222; position: relative
                   figure#figure-1  display: block; color: #222222
@@ -318,12 +318,12 @@ html  display: block
                       a  display: inline; color: #222222; font-style: italic
                       a  display: inline; color: #222222; font-style: italic
                 p#section-2.2.1-3  display: block; color: #222222; margin: 0px 0px 16px 0px
-                  a  display: inline; color: #666666; visibility: hidden
+                  a  display: inline; color: #666666; visibility: hidden; user-select: none
                 p#section-2.2.1-4  display: block; color: #222222; margin: 0px 0px 16px 0px
                   span  display: inline; color: #222222; font-weight: 700; position: relative
                   span  display: inline; color: #222222; font-weight: 700; position: relative
                   a  display: inline; color: #2222ee
-                  a  display: inline; color: #666666; visibility: hidden
+                  a  display: inline; color: #666666; visibility: hidden; user-select: none
                 span#name-example-of-how-to-merge-two  display: inline; color: #222222; position: relative
                 div#fig-2  display: block; color: #222222; position: relative
                   figure#figure-2  display: block; color: #222222
@@ -334,7 +334,7 @@ html  display: block
                       a  display: inline; color: #222222; font-style: italic
                 p#section-2.2.1-6  display: block; color: #222222; margin: 0px 0px 16px 0px
                   span  display: inline; color: #222222; font-weight: 700; position: relative
-                  a  display: inline; color: #666666; visibility: hidden
+                  a  display: inline; color: #666666; visibility: hidden; user-select: none
                 span#name-example-of-no-matching-grou  display: inline; color: #222222; position: relative
                 div#fig-3  display: block; color: #222222; position: relative
                   figure#figure-3  display: block; color: #222222
@@ -344,14 +344,14 @@ html  display: block
                       a  display: inline; color: #222222; font-style: italic
                       a  display: inline; color: #222222; font-style: italic
                 p#section-2.2.1-8  display: block; color: #222222; margin: 0px 0px 16px 0px
-                  a  display: inline; color: #666666; visibility: hidden
+                  a  display: inline; color: #666666; visibility: hidden; user-select: none
             div#the-allow-and-disallow-lines  display: block; color: #222222; position: relative
               section#section-2.2.2  display: block; color: #222222; clear: both
                 h4#name-the-allow-and-disallow-line  display: block; color: #222222; font-weight: 700; margin: -18px 0px 8px 0px; padding: 24px 0px 0px 0px
                   a  display: inline; color: #222222; font-weight: 700; padding: 0px 8px 0px 0px
                   a  display: inline; color: #222222; font-weight: 700
                 p#section-2.2.2-1  display: block; color: #222222; margin: 0px 0px 16px 0px
-                  a  display: inline; color: #666666; visibility: hidden
+                  a  display: inline; color: #666666; visibility: hidden; user-select: none
                 p#section-2.2.2-2  display: block; color: #222222; margin: 0px 0px 16px 0px
                   span  display: inline; color: #222222; font-weight: 700; position: relative
                   span  display: inline; color: #222222; font-weight: 700; position: relative
@@ -359,21 +359,21 @@ html  display: block
                   span  display: inline; color: #222222; font-weight: 700; position: relative
                   span  display: inline; color: #222222; font-weight: 700; position: relative
                   span  display: inline; color: #222222; font-weight: 700; position: relative
-                  a  display: inline; color: #666666; visibility: hidden
+                  a  display: inline; color: #666666; visibility: hidden; user-select: none
                 p#section-2.2.2-3  display: block; color: #222222; margin: 0px 0px 16px 0px
                   span  display: inline; color: #222222; position: relative
                     a  display: inline; color: #2222ee
                   span  display: inline; color: #222222; font-weight: 700; position: relative
                   span  display: inline; color: #222222; position: relative
                     a  display: inline; color: #2222ee
-                  a  display: inline; color: #666666; visibility: hidden
+                  a  display: inline; color: #666666; visibility: hidden; user-select: none
                 p#section-2.2.2-4  display: block; color: #222222; margin: 0px 0px 16px 0px
                   span  display: inline; color: #222222; font-weight: 700; position: relative
                   span  display: inline; color: #222222; position: relative
                     a  display: inline; color: #2222ee
-                  a  display: inline; color: #666666; visibility: hidden
+                  a  display: inline; color: #666666; visibility: hidden; user-select: none
                 p#section-2.2.2-5  display: block; color: #222222; margin: 0px 0px 16px 0px
-                  a  display: inline; color: #666666; visibility: hidden
+                  a  display: inline; color: #666666; visibility: hidden; user-select: none
                 span#name-examples-of-matching-percen  display: inline; color: #222222; position: relative
                 div#fig-4  display: block; color: #222222; position: relative
                   figure#figure-4  display: block; color: #222222
@@ -384,10 +384,10 @@ html  display: block
                       a  display: inline; color: #222222; font-style: italic
                 p#section-2.2.2-7  display: block; color: #222222; margin: 0px 0px 16px 0px
                   span  display: inline; color: #222222; font-weight: 700; position: relative
-                  a  display: inline; color: #666666; visibility: hidden
+                  a  display: inline; color: #666666; visibility: hidden; user-select: none
                 p#section-2.2.2-8  display: block; color: #222222; margin: 0px 0px 16px 0px
                   span  display: inline; color: #222222; font-weight: 700; position: relative
-                  a  display: inline; color: #666666; visibility: hidden
+                  a  display: inline; color: #666666; visibility: hidden; user-select: none
             div#special-characters  display: block; color: #222222; position: relative
               section#section-2.2.3  display: block; color: #222222; clear: both
                 h4#name-special-characters  display: block; color: #222222; font-weight: 700; margin: -18px 0px 8px 0px; padding: 24px 0px 0px 0px
@@ -395,7 +395,7 @@ html  display: block
                   a  display: inline; color: #222222; font-weight: 700
                 p#section-2.2.3-1  display: block; color: #222222; margin: 0px 0px 16px 0px
                   span  display: inline; color: #222222; font-weight: 700; position: relative
-                  a  display: inline; color: #666666; visibility: hidden
+                  a  display: inline; color: #666666; visibility: hidden; user-select: none
                 span#name-list-of-special-characters-  display: inline; color: #222222; position: relative
                 div#fig-5  display: block; color: #222222; position: relative
                   figure#figure-5  display: block; color: #222222
@@ -406,7 +406,7 @@ html  display: block
                       a  display: inline; color: #222222; font-style: italic
                 p#section-2.2.3-3  display: block; color: #222222; margin: 0px 0px 16px 0px
                   span  display: inline; color: #222222; font-weight: 700; position: relative
-                  a  display: inline; color: #666666; visibility: hidden
+                  a  display: inline; color: #666666; visibility: hidden; user-select: none
                 span#name-example-of-percent-encoding  display: inline; color: #222222; position: relative
                 div#fig-6  display: block; color: #222222; position: relative
                   figure#figure-6  display: block; color: #222222
@@ -425,12 +425,12 @@ html  display: block
                   span  display: inline; color: #222222; position: relative
                     a  display: inline; color: #2222ee
                   span  display: inline; color: #222222; font-weight: 700; position: relative
-                  a  display: inline; color: #666666; visibility: hidden
+                  a  display: inline; color: #666666; visibility: hidden; user-select: none
                 p#section-2.2.4-2  display: block; color: #222222; margin: 0px 0px 16px 0px
                   span  display: inline; color: #222222; font-weight: 700; position: relative
                   a  display: inline; color: #2222ee
                   span  display: inline; color: #222222; font-weight: 700; position: relative
-                  a  display: inline; color: #666666; visibility: hidden
+                  a  display: inline; color: #666666; visibility: hidden; user-select: none
         div#access-method  display: block; color: #222222; position: relative
           section#section-2.3  display: block; color: #222222; clear: both
             h3#name-access-method  display: block; color: #222222; font-weight: 700; margin: -18px 0px 8px 0px; padding: 24px 0px 0px 0px
@@ -443,18 +443,18 @@ html  display: block
                 a  display: inline; color: #2222ee
               span  display: inline; color: #222222; position: relative
                 a  display: inline; color: #2222ee
-              a  display: inline; color: #666666; visibility: hidden
+              a  display: inline; color: #666666; visibility: hidden; user-select: none
             p#section-2.3-2  display: block; color: #222222; margin: 0px 0px 16px 0px
               span  display: inline; color: #222222; position: relative
                 a  display: inline; color: #2222ee
-              a  display: inline; color: #666666; visibility: hidden
+              a  display: inline; color: #666666; visibility: hidden; user-select: none
             p#section-2.3-3  display: block; color: #222222; margin: 0px 0px 16px 0px
-              a  display: inline; color: #666666; visibility: hidden
+              a  display: inline; color: #666666; visibility: hidden; user-select: none
             p#section-2.3-4  display: block; color: #222222; margin: 0px 0px 16px 0px
-              a  display: inline; color: #666666; visibility: hidden
+              a  display: inline; color: #666666; visibility: hidden; user-select: none
             div#section-2.3-5  display: block; color: #222222; margin: 16px 0px 0px 0px; position: relative
               pre  display: block; white-space: pre; color: #222222; background-color: #f9f9f9; margin: 0.5px 0px 0px 0px; padding: 16px 16px 16px 16px; max-width: calc(100% - 22px); overflow: auto visible; border-top: 1px solid #eeeeee; border-right: 1px solid #eeeeee; border-bottom: 1px solid #eeeeee; border-left: 1px solid #eeeeee
-              a  display: block; color: #666666; margin: 2.4px 0px 0px 0px; visibility: hidden
+              a  display: block; color: #666666; margin: 2.4px 0px 0px 0px; visibility: hidden; user-select: none
             div#access-results  display: block; color: #222222; position: relative
               section#section-2.3.1  display: block; color: #222222; clear: both
                 h4#name-access-results  display: block; color: #222222; font-weight: 700; margin: -18px 0px 8px 0px; padding: 24px 0px 0px 0px
@@ -467,7 +467,7 @@ html  display: block
                       a  display: inline; color: #222222; font-weight: 700
                     p#section-2.3.1.1-1  display: block; color: #222222; margin: 0px 0px 16px 0px
                       span  display: inline; color: #222222; font-weight: 700; position: relative
-                      a  display: inline; color: #666666; visibility: hidden
+                      a  display: inline; color: #666666; visibility: hidden; user-select: none
                 div#redirects  display: block; color: #222222; position: relative
                   section#section-2.3.1.2  display: block; color: #222222; clear: both
                     h5#name-redirects  display: block; color: #222222; font-weight: 700; margin: 16px 0px 8px 0px
@@ -475,23 +475,23 @@ html  display: block
                       a  display: inline; color: #222222; font-weight: 700
                     p#section-2.3.1.2-1  display: block; color: #222222; margin: 0px 0px 16px 0px
                       span  display: inline; color: #222222; font-weight: 700; position: relative
-                      a  display: inline; color: #666666; visibility: hidden
+                      a  display: inline; color: #666666; visibility: hidden; user-select: none
                     p#section-2.3.1.2-2  display: block; color: #222222; margin: 0px 0px 16px 0px
                       span  display: inline; color: #222222; font-weight: 700; position: relative
-                      a  display: inline; color: #666666; visibility: hidden
+                      a  display: inline; color: #666666; visibility: hidden; user-select: none
                     p#section-2.3.1.2-3  display: block; color: #222222; margin: 0px 0px 16px 0px
                       span  display: inline; color: #222222; font-weight: 700; position: relative
-                      a  display: inline; color: #666666; visibility: hidden
+                      a  display: inline; color: #666666; visibility: hidden; user-select: none
                 div#unavailable-status  display: block; color: #222222; position: relative
                   section#section-2.3.1.3  display: block; color: #222222; clear: both
                     h5#name-unavailable-status  display: block; color: #222222; font-weight: 700; margin: 16px 0px 8px 0px
                       a  display: inline; color: #222222; font-weight: 700; padding: 0px 8px 0px 0px
                       a  display: inline; color: #222222; font-weight: 700
                     p#section-2.3.1.3-1  display: block; color: #222222; margin: 0px 0px 16px 0px
-                      a  display: inline; color: #666666; visibility: hidden
+                      a  display: inline; color: #666666; visibility: hidden; user-select: none
                     p#section-2.3.1.3-2  display: block; color: #222222; margin: 0px 0px 16px 0px
                       span  display: inline; color: #222222; font-weight: 700; position: relative
-                      a  display: inline; color: #666666; visibility: hidden
+                      a  display: inline; color: #666666; visibility: hidden; user-select: none
                 div#unreachable-status  display: block; color: #222222; position: relative
                   section#section-2.3.1.4  display: block; color: #222222; clear: both
                     h5#name-unreachable-status  display: block; color: #222222; font-weight: 700; margin: 16px 0px 8px 0px
@@ -499,11 +499,11 @@ html  display: block
                       a  display: inline; color: #222222; font-weight: 700
                     p#section-2.3.1.4-1  display: block; color: #222222; margin: 0px 0px 16px 0px
                       span  display: inline; color: #222222; font-weight: 700; position: relative
-                      a  display: inline; color: #666666; visibility: hidden
+                      a  display: inline; color: #666666; visibility: hidden; user-select: none
                     p#section-2.3.1.4-2  display: block; color: #222222; margin: 0px 0px 16px 0px
                       span  display: inline; color: #222222; font-weight: 700; position: relative
                       a  display: inline; color: #2222ee
-                      a  display: inline; color: #666666; visibility: hidden
+                      a  display: inline; color: #666666; visibility: hidden; user-select: none
                 div#parsing-errors  display: block; color: #222222; position: relative
                   section#section-2.3.1.5  display: block; color: #222222; clear: both
                     h5#name-parsing-errors  display: block; color: #222222; font-weight: 700; margin: 16px 0px 8px 0px
@@ -512,7 +512,7 @@ html  display: block
                     p#section-2.3.1.5-1  display: block; color: #222222; margin: 0px 0px 16px 0px
                       span  display: inline; color: #222222; font-weight: 700; position: relative
                       span  display: inline; color: #222222; font-weight: 700; position: relative
-                      a  display: inline; color: #666666; visibility: hidden
+                      a  display: inline; color: #666666; visibility: hidden; user-select: none
         div#caching  display: block; color: #222222; position: relative
           section#section-2.4  display: block; color: #222222; clear: both
             h3#name-caching  display: block; color: #222222; font-weight: 700; margin: -18px 0px 8px 0px; padding: 24px 0px 0px 0px
@@ -524,7 +524,7 @@ html  display: block
               span  display: inline; color: #222222; position: relative
                 a  display: inline; color: #2222ee
               span  display: inline; color: #222222; font-weight: 700; position: relative
-              a  display: inline; color: #666666; visibility: hidden
+              a  display: inline; color: #666666; visibility: hidden; user-select: none
         div#limits  display: block; color: #222222; position: relative
           section#section-2.5  display: block; color: #222222; clear: both
             h3#name-limits  display: block; color: #222222; font-weight: 700; margin: -18px 0px 8px 0px; padding: 24px 0px 0px 0px
@@ -536,7 +536,7 @@ html  display: block
               span  display: inline; color: #222222; font-weight: 700; position: relative
               span  display: inline; color: #222222; position: relative
                 a  display: inline; color: #2222ee
-              a  display: inline; color: #666666; visibility: hidden
+              a  display: inline; color: #666666; visibility: hidden; user-select: none
     div#security  display: block; color: #222222; position: relative
       section#section-3  display: block; color: #222222; clear: both
         h2#name-security-considerations  display: block; color: #222222; font-weight: 700; text-decoration-line: underline; margin: -18px 0px 8px 0px; padding: 31px 0px 0px 0px
@@ -545,26 +545,26 @@ html  display: block
         p#section-3-1  display: block; color: #222222; margin: 0px 0px 16px 0px
           span  display: inline; color: #222222; position: relative
             a  display: inline; color: #2222ee
-          a  display: inline; color: #666666; visibility: hidden
+          a  display: inline; color: #666666; visibility: hidden; user-select: none
         p#section-3-2  display: block; color: #222222; margin: 0px 0px 16px 0px
-          a  display: inline; color: #666666; visibility: hidden
+          a  display: inline; color: #666666; visibility: hidden; user-select: none
         span  display: inline; color: #222222; position: relative
         dl#section-3-3  display: block; color: #222222; margin: 16px 0px 16px 0px
           dt#section-3-3.1  display: block; color: #222222; margin: 0px 16px 0px 0px; float: left
           dd#section-3-3.2  display: block; color: #222222; margin: 0px 0px 12.8px 24px
             a  display: inline; color: #2222ee
-            a  display: inline; color: #666666; visibility: hidden
+            a  display: inline; color: #666666; visibility: hidden; user-select: none
           dd  display: block; color: #222222; margin: 0px 0px 0px 40px
           dt#section-3-3.3  display: block; color: #222222; margin: 0px 16px 0px 0px; float: left
           dd#section-3-3.4  display: block; color: #222222; margin: 0px 0px 12.8px 24px
             a  display: inline; color: #2222ee
-            a  display: inline; color: #666666; visibility: hidden
+            a  display: inline; color: #666666; visibility: hidden; user-select: none
           dd  display: block; color: #222222; margin: 0px 0px 0px 40px
           dt#section-3-3.5  display: block; color: #222222; margin: 0px 16px 0px 0px; float: left
           dd#section-3-3.6  display: block; color: #222222; margin: 0px 0px 12.8px 24px
             span  display: inline; color: #222222; position: relative
               a  display: inline; color: #2222ee
-            a  display: inline; color: #666666; visibility: hidden
+            a  display: inline; color: #666666; visibility: hidden; user-select: none
           dd  display: block; color: #222222; margin: 0px 0px 0px 40px
     div#IANA  display: block; color: #222222; position: relative
       section#section-4  display: block; color: #222222; clear: both
@@ -572,7 +572,7 @@ html  display: block
           a  display: inline; color: #222222; font-weight: 700; padding: 0px 8px 0px 0px
           a  display: inline; color: #222222; font-weight: 700
         p#section-4-1  display: block; color: #222222; margin: 0px 0px 16px 0px
-          a  display: inline; color: #666666; visibility: hidden
+          a  display: inline; color: #666666; visibility: hidden; user-select: none
     div#examples  display: block; color: #222222; position: relative
       section#section-5  display: block; color: #222222; clear: both
         h2#name-examples  display: block; color: #222222; font-weight: 700; text-decoration-line: underline; margin: -18px 0px 8px 0px; padding: 31px 0px 0px 0px
@@ -584,30 +584,30 @@ html  display: block
               a  display: inline; color: #222222; font-weight: 700; padding: 0px 8px 0px 0px
               a  display: inline; color: #222222; font-weight: 700
             p#section-5.1-1  display: block; color: #222222; margin: 0px 0px 16px 0px
-              a  display: inline; color: #666666; visibility: hidden
+              a  display: inline; color: #666666; visibility: hidden; user-select: none
             span  display: inline; color: #222222; position: relative
             dl#section-5.1-2  display: block; color: #222222; margin: 16px 0px 16px 0px
               dt#section-5.1-2.1  display: block; color: #222222; margin: 0px 16px 0px 0px; float: left
               dd#section-5.1-2.2  display: block; color: #222222; margin: 0px 0px 12.8px 24px
                 a  display: inline; color: #2222ee
-                a  display: inline; color: #666666; visibility: hidden
+                a  display: inline; color: #666666; visibility: hidden; user-select: none
               dd  display: block; color: #222222; margin: 0px 0px 0px 40px
               dt#section-5.1-2.3  display: block; color: #222222; margin: 0px 16px 0px 0px; float: left
               dd#section-5.1-2.4  display: block; color: #222222; margin: 0px 0px 12.8px 24px
                 a  display: inline; color: #2222ee
-                a  display: inline; color: #666666; visibility: hidden
+                a  display: inline; color: #666666; visibility: hidden; user-select: none
               dd  display: block; color: #222222; margin: 0px 0px 0px 40px
               dt#section-5.1-2.5  display: block; color: #222222; margin: 0px 16px 0px 0px; float: left
               dd#section-5.1-2.6  display: block; color: #222222; margin: 0px 0px 12.8px 24px
-                a  display: inline; color: #666666; visibility: hidden
+                a  display: inline; color: #666666; visibility: hidden; user-select: none
               dd  display: block; color: #222222; margin: 0px 0px 0px 40px
               dt#section-5.1-2.7  display: block; color: #222222; margin: 0px 16px 0px 0px; float: left
               dd#section-5.1-2.8  display: block; color: #222222; margin: 0px 0px 12.8px 24px
-                a  display: inline; color: #666666; visibility: hidden
+                a  display: inline; color: #666666; visibility: hidden; user-select: none
               dd  display: block; color: #222222; margin: 0px 0px 0px 40px
             div#section-5.1-3  display: block; color: #222222; margin: 16px 0px 0px 0px; position: relative
               pre  display: block; white-space: pre; color: #222222; background-color: #f9f9f9; margin: 0.5px 0px 0px 0px; padding: 16px 16px 16px 16px; max-width: calc(100% - 22px); overflow: auto visible; border-top: 1px solid #eeeeee; border-right: 1px solid #eeeeee; border-bottom: 1px solid #eeeeee; border-left: 1px solid #eeeeee
-              a  display: block; color: #666666; margin: 2.4px 0px 0px 0px; visibility: hidden
+              a  display: block; color: #666666; margin: 2.4px 0px 0px 0px; visibility: hidden; user-select: none
         div#longest-match  display: block; color: #222222; position: relative
           section#section-5.2  display: block; color: #222222; clear: both
             h3#name-longest-match  display: block; color: #222222; font-weight: 700; margin: -18px 0px 8px 0px; padding: 24px 0px 0px 0px
@@ -615,10 +615,10 @@ html  display: block
               a  display: inline; color: #222222; font-weight: 700
             p#section-5.2-1  display: block; color: #222222; margin: 0px 0px 16px 0px
               span  display: inline; color: #222222; font-weight: 700; position: relative
-              a  display: inline; color: #666666; visibility: hidden
+              a  display: inline; color: #666666; visibility: hidden; user-select: none
             div#section-5.2-2  display: block; color: #222222; margin: 16px 0px 0px 0px; position: relative
               pre  display: block; white-space: pre; color: #222222; background-color: #f9f9f9; margin: 0.5px 0px 0px 0px; padding: 16px 16px 16px 16px; max-width: calc(100% - 22px); overflow: auto visible; border-top: 1px solid #eeeeee; border-right: 1px solid #eeeeee; border-bottom: 1px solid #eeeeee; border-left: 1px solid #eeeeee
-              a  display: block; color: #666666; margin: 2.4px 0px 0px 0px; visibility: hidden
+              a  display: block; color: #666666; margin: 2.4px 0px 0px 0px; visibility: hidden; user-select: none
     section#section-6  display: block; color: #222222; clear: both
       h2#name-references  display: block; color: #222222; font-weight: 700; text-decoration-line: underline; margin: -18px 0px 8px 0px; padding: 31px 0px 0px 0px
         a  display: inline; color: #222222; font-weight: 700; padding: 0px 8px 0px 0px

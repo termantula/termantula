@@ -158,6 +158,7 @@ Longer notes: [support/css.md](support/css.md#properties).
 | `caption-side` | supported | `top` and `bottom` (and `block-start`, `block-end`). |
 | `vertical-align` | partial | `top`, `middle`, `bottom` place table-cell content in whole lines; inline content is never moved. |
 | `visibility` | partial | `hidden` and `collapse` leave the element out, unlike browsers, which keep its room (sites hide menus with it). |
+| `user-select`, `-webkit-user-select` | partial | Computed; used only by `--extract`, which leaves code listings' unselectable line numbers out of code. |
 | `opacity` | partial | `0` leaves the element out, as `visibility: hidden` does; anything above 0 is drawn as usual. |
 | `clip`, `clip-path` (and `-webkit-clip-path`) | partial | Only used to leave out "visually hidden" elements (clipped to nothing); any other clip is not applied. |
 | `transform` (and `-webkit-transform`) | partial | Not applied, except that a positioned element moved off by its whole size (as a percentage, or in pixels) is left out (slide-in menus). |

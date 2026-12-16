@@ -318,6 +318,22 @@ fn visibility_is_inherited() {
 }
 
 #[test]
+fn user_select_is_parsed_and_not_inherited() {
+    use termantula_style::UserSelect;
+    // Sphinx's code listings: their line numbers can't be selected.
+    let page = Page::new(
+        "<style>.linenos { -webkit-user-select: none; user-select: none }\
+         #all { user-select: ALL } #bad { user-select: sideways }</style>\
+         <pre><span class=linenos id=n><b id=inner>1</b></span>code</pre>\
+         <p id=all>a</p><p id=bad>b</p>",
+    );
+    assert_eq!(page.style("n").user_select, UserSelect::None);
+    assert_eq!(page.style("inner").user_select, UserSelect::Auto);
+    assert_eq!(page.style("all").user_select, UserSelect::All);
+    assert_eq!(page.style("bad").user_select, UserSelect::Auto);
+}
+
+#[test]
 fn position_and_offsets() {
     use termantula_style::{LengthPercentageAuto as Lpa, Position};
     let page = Page::new(
