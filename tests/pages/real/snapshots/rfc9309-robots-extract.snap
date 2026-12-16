@@ -31,11 +31,11 @@ M. Koster G. Illyes Google LLC H. Zeller Google LLC L. Sassman Google LLC
 
 # Robots Exclusion Protocol
 
-## [Abstract](https://www.rfc-editor.org/rfc/rfc9309.html#abstract)
+## Abstract
 
 This document specifies and extends the "Robots Exclusion Protocol" method originally defined by Martijn Koster in 1994 for service owners to control how content served by their services may be accessed, if at all, by automatic clients known as crawlers. Specifically, it adds definition language for the protocol, instructions for handling errors, and instructions for caching.
 
-## [Status of This Memo](https://www.rfc-editor.org/rfc/rfc9309.html#name-status-of-this-memo)
+## Status of This Memo
 
 This is an Internet Standards Track document.
 
@@ -43,7 +43,7 @@ This document is a product of the Internet Engineering Task Force (IETF). It rep
 
 Information about the current status of this document, any errata, and how to provide feedback on it may be obtained at [https://www.rfc-editor.org/info/rfc9309](https://www.rfc-editor.org/info/rfc9309).
 
-## [Copyright Notice](https://www.rfc-editor.org/rfc/rfc9309.html#name-copyright-notice)
+## Copyright Notice
 
 Copyright (c) 2022 IETF Trust and the persons identified as the document authors. All rights reserved.
 
@@ -51,9 +51,9 @@ This document is subject to BCP 78 and the IETF Trust's Legal Provisions Relatin
 
 ▲
 
-## [Table of Contents](https://www.rfc-editor.org/rfc/rfc9309.html#name-table-of-contents)
+## Table of Contents
 
-## [1.](https://www.rfc-editor.org/rfc/rfc9309.html#section-1) [Introduction](https://www.rfc-editor.org/rfc/rfc9309.html#name-introduction)
+## 1. Introduction
 
 This document applies to services that provide resources that clients can access through URIs as defined in \[[RFC3986](https://www.rfc-editor.org/rfc/rfc9309.html#RFC3986)\]. For example, in the context of HTTP, a browser is a client that displays the content of a web page.
 
@@ -63,13 +63,13 @@ It may be inconvenient for service owners if crawlers visit the entirety of thei
 
 These rules are not a form of access authorization.
 
-### [1.1.](https://www.rfc-editor.org/rfc/rfc9309.html#section-1.1) [Requirements Language](https://www.rfc-editor.org/rfc/rfc9309.html#name-requirements-language)
+### 1.1. Requirements Language
 
 The key words "MUST", "MUST NOT", "REQUIRED", "SHALL", "SHALL NOT", "SHOULD", "SHOULD NOT", "RECOMMENDED", "NOT RECOMMENDED", "MAY", and "OPTIONAL" in this document are to be interpreted as described in BCP 14 \[[RFC2119](https://www.rfc-editor.org/rfc/rfc9309.html#RFC2119)\] \[[RFC8174](https://www.rfc-editor.org/rfc/rfc9309.html#RFC8174)\] when, and only when, they appear in all capitals, as shown here.
 
-## [2.](https://www.rfc-editor.org/rfc/rfc9309.html#section-2) [Specification](https://www.rfc-editor.org/rfc/rfc9309.html#name-specification)
+## 2. Specification
 
-### [2.1.](https://www.rfc-editor.org/rfc/rfc9309.html#section-2.1) [Protocol Definition](https://www.rfc-editor.org/rfc/rfc9309.html#name-protocol-definition)
+### 2.1. Protocol Definition
 
 The protocol language consists of rule(s) and group(s) that the service makes available in a file named "robots.txt" as described in [Section 2.3](https://www.rfc-editor.org/rfc/rfc9309.html#access-method):
 
@@ -81,7 +81,7 @@ A line with a key-value pair that defines how a crawler may access URIs. See [Se
 
 One or more user-agent lines that are followed by one or more rules. The group is terminated by a user-agent line or end of file. See [Section 2.2.1](https://www.rfc-editor.org/rfc/rfc9309.html#the-user-agent-line). The last group may have no rules, which means it implicitly allows everything.
 
-### [2.2.](https://www.rfc-editor.org/rfc/rfc9309.html#section-2.2) [Formal Syntax](https://www.rfc-editor.org/rfc/rfc9309.html#name-formal-syntax)
+### 2.2. Formal Syntax
 
 Below is an Augmented Backus-Naur Form (ABNF) description, as described in \[[RFC5234](https://www.rfc-editor.org/rfc/rfc9309.html#RFC5234)\].
 
@@ -128,7 +128,7 @@ Below is an Augmented Backus-Naur Form (ABNF) description, as described in \[[RF
  UTF8-tail = %x80-BF
 ```
 
-#### [2.2.1.](https://www.rfc-editor.org/rfc/rfc9309.html#section-2.2.1) [The User-Agent Line](https://www.rfc-editor.org/rfc/rfc9309.html#name-the-user-agent-line)
+#### 2.2.1. The User-Agent Line
 
 Crawlers set their own name, which is called a product token, to find relevant groups. The product token MUST contain only uppercase and lowercase letters ("a-z" and "A-Z"), underscores ("\_"), and hyphens ("-"). The product token SHOULD be a substring of the identification string that the crawler sends to the service. For example, in the case of HTTP \[[RFC9110](https://www.rfc-editor.org/rfc/rfc9309.html#RFC9110)\], the product token SHOULD be a substring in the User-Agent header. The identification string SHOULD describe the purpose of the crawler. Here's an example of a User-Agent HTTP request header with a link pointing to a page describing the purpose of the ExampleBot crawler, which appears as a substring in the User-Agent HTTP header and as a product token in the robots.txt user-agent line:
 
@@ -185,7 +185,7 @@ If no matching group exists, crawlers MUST obey the group with a user-agent line
 
 If no group matches the product token and there is no group with a user-agent line with the "\*" value, or no groups are present at all, no rules apply.
 
-#### [2.2.2.](https://www.rfc-editor.org/rfc/rfc9309.html#section-2.2.2) [The "Allow" and "Disallow" Lines](https://www.rfc-editor.org/rfc/rfc9309.html#name-the-allow-and-disallow-line)
+#### 2.2.2. The "Allow" and "Disallow" Lines
 
 These lines indicate whether accessing a URI that matches the corresponding path is allowed or disallowed.
 
@@ -223,7 +223,7 @@ The crawler SHOULD ignore "disallow" and "allow" rules that are not in any group
 
 Implementors MAY bridge encoding mismatches if they detect that the robots.txt file is not UTF-8 encoded.
 
-#### [2.2.3.](https://www.rfc-editor.org/rfc/rfc9309.html#section-2.2.3) [Special Characters](https://www.rfc-editor.org/rfc/rfc9309.html#name-special-characters)
+#### 2.2.3. Special Characters
 
 Crawlers MUST support the following special characters:
 
@@ -262,13 +262,13 @@ If crawlers match special characters verbatim in the URI, crawlers SHOULD use "%
 
 [Figure 6](https://www.rfc-editor.org/rfc/rfc9309.html#figure-6): [Example of percent-encoding](https://www.rfc-editor.org/rfc/rfc9309.html#name-example-of-percent-encoding)
 
-#### [2.2.4.](https://www.rfc-editor.org/rfc/rfc9309.html#section-2.2.4) [Other Records](https://www.rfc-editor.org/rfc/rfc9309.html#name-other-records)
+#### 2.2.4. Other Records
 
 Crawlers MAY interpret other records that are not part of the robots.txt protocol -- for example, "Sitemaps" \[[SITEMAPS](https://www.rfc-editor.org/rfc/rfc9309.html#SITEMAPS)\]. Crawlers MAY be lenient when interpreting other records. For example, crawlers may accept common misspellings of the record.
 
 Parsing of other records MUST NOT interfere with the parsing of explicitly defined records in [Section 2](https://www.rfc-editor.org/rfc/rfc9309.html#specification). For example, a "Sitemaps" record MUST NOT terminate a group.
 
-### [2.3.](https://www.rfc-editor.org/rfc/rfc9309.html#section-2.3) [Access Method](https://www.rfc-editor.org/rfc/rfc9309.html#name-access-method)
+### 2.3. Access Method
 
 The rules MUST be accessible in a file named "/robots.txt" (all lowercase) in the top-level path of the service. The file MUST be UTF-8 encoded (as defined in \[[RFC3629](https://www.rfc-editor.org/rfc/rfc9309.html#RFC3629)\]) and Internet Media Type "text/plain" (as defined in \[[RFC2046](https://www.rfc-editor.org/rfc/rfc9309.html#RFC2046)\]).
 
@@ -284,13 +284,13 @@ For example, in the context of HTTP or FTP, the URI is:
           ftp://ftp.example.com/robots.txt
 ```
 
-#### [2.3.1.](https://www.rfc-editor.org/rfc/rfc9309.html#section-2.3.1) [Access Results](https://www.rfc-editor.org/rfc/rfc9309.html#name-access-results)
+#### 2.3.1. Access Results
 
-##### [2.3.1.1.](https://www.rfc-editor.org/rfc/rfc9309.html#section-2.3.1.1) [Successful Access](https://www.rfc-editor.org/rfc/rfc9309.html#name-successful-access)
+##### 2.3.1.1. Successful Access
 
 If the crawler successfully downloads the robots.txt file, the crawler MUST follow the parseable rules.
 
-##### [2.3.1.2.](https://www.rfc-editor.org/rfc/rfc9309.html#section-2.3.1.2) [Redirects](https://www.rfc-editor.org/rfc/rfc9309.html#name-redirects)
+##### 2.3.1.2. Redirects
 
 It's possible that a server responds to a robots.txt fetch request with a redirect, such as HTTP 301 or HTTP 302 in the case of HTTP. The crawlers SHOULD follow at least five consecutive redirects, even across authorities (for example, hosts in the case of HTTP).
 
@@ -298,31 +298,31 @@ If a robots.txt file is reached within five consecutive redirects, the robots.tx
 
 If there are more than five consecutive redirects, crawlers MAY assume that the robots.txt file is unavailable.
 
-##### [2.3.1.3.](https://www.rfc-editor.org/rfc/rfc9309.html#section-2.3.1.3) ["Unavailable" Status](https://www.rfc-editor.org/rfc/rfc9309.html#name-unavailable-status)
+##### 2.3.1.3. "Unavailable" Status
 
 "Unavailable" means the crawler tries to fetch the robots.txt file and the server responds with status codes indicating that the resource in question is unavailable. For example, in the context of HTTP, such status codes are in the 400-499 range.
 
 If a server status code indicates that the robots.txt file is unavailable to the crawler, then the crawler MAY access any resources on the server.
 
-##### [2.3.1.4.](https://www.rfc-editor.org/rfc/rfc9309.html#section-2.3.1.4) ["Unreachable" Status](https://www.rfc-editor.org/rfc/rfc9309.html#name-unreachable-status)
+##### 2.3.1.4. "Unreachable" Status
 
 If the robots.txt file is unreachable due to server or network errors, this means the robots.txt file is undefined and the crawler MUST assume complete disallow. For example, in the context of HTTP, server errors are identified by status codes in the 500-599 range.
 
 If the robots.txt file is undefined for a reasonably long period of time (for example, 30 days), crawlers MAY assume that the robots.txt file is unavailable as defined in [Section 2.3.1.3](https://www.rfc-editor.org/rfc/rfc9309.html#unavailable-status) or continue to use a cached copy.
 
-##### [2.3.1.5.](https://www.rfc-editor.org/rfc/rfc9309.html#section-2.3.1.5) [Parsing Errors](https://www.rfc-editor.org/rfc/rfc9309.html#name-parsing-errors)
+##### 2.3.1.5. Parsing Errors
 
 Crawlers MUST try to parse each line of the robots.txt file. Crawlers MUST use the parseable rules.
 
-### [2.4.](https://www.rfc-editor.org/rfc/rfc9309.html#section-2.4) [Caching](https://www.rfc-editor.org/rfc/rfc9309.html#name-caching)
+### 2.4. Caching
 
 Crawlers MAY cache the fetched robots.txt file's contents. Crawlers MAY use standard cache control as defined in \[[RFC9111](https://www.rfc-editor.org/rfc/rfc9309.html#RFC9111)\]. Crawlers SHOULD NOT use the cached version for more than 24 hours, unless the robots.txt file is unreachable.
 
-### [2.5.](https://www.rfc-editor.org/rfc/rfc9309.html#section-2.5) [Limits](https://www.rfc-editor.org/rfc/rfc9309.html#name-limits)
+### 2.5. Limits
 
 Crawlers SHOULD impose a parsing limit to protect their systems; see [Section 3](https://www.rfc-editor.org/rfc/rfc9309.html#security). The parsing limit MUST be at least 500 kibibytes \[[KiB](https://www.rfc-editor.org/rfc/rfc9309.html#KiB)\].
 
-## [3.](https://www.rfc-editor.org/rfc/rfc9309.html#section-3) [Security Considerations](https://www.rfc-editor.org/rfc/rfc9309.html#name-security-considerations)
+## 3. Security Considerations
 
 The Robots Exclusion Protocol is not a substitute for valid content security measures. Listing paths in the robots.txt file exposes them publicly and thus makes the paths discoverable. To control access to the URI paths in a robots.txt file, users of the protocol should employ a valid security measure relevant to the application layer on which the robots.txt file is served -- for example, in the case of HTTP, HTTP Authentication as defined in \[[RFC9110](https://www.rfc-editor.org/rfc/rfc9309.html#RFC9110)\].
 
@@ -340,13 +340,13 @@ To protect against attacks against their system, implementors of robots.txt pars
 
 Implementors should treat the content of a robots.txt file as untrusted content, as defined by the specification of the application layer used. For example, in the context of HTTP, implementors should follow the Security Considerations section of \[[RFC9110](https://www.rfc-editor.org/rfc/rfc9309.html#RFC9110)\].
 
-## [4.](https://www.rfc-editor.org/rfc/rfc9309.html#section-4) [IANA Considerations](https://www.rfc-editor.org/rfc/rfc9309.html#name-iana-considerations)
+## 4. IANA Considerations
 
 This document has no IANA actions.
 
-## [5.](https://www.rfc-editor.org/rfc/rfc9309.html#section-5) [Examples](https://www.rfc-editor.org/rfc/rfc9309.html#name-examples)
+## 5. Examples
 
-### [5.1.](https://www.rfc-editor.org/rfc/rfc9309.html#section-5.1) [Simple Example](https://www.rfc-editor.org/rfc/rfc9309.html#name-simple-example)
+### 5.1. Simple Example
 
 The following example shows:
 
@@ -386,7 +386,7 @@ An empty group at the end of the file. The crawler has unrestricted access to th
             EOF
 ```
 
-### [5.2.](https://www.rfc-editor.org/rfc/rfc9309.html#section-5.2) [Longest Match](https://www.rfc-editor.org/rfc/rfc9309.html#name-longest-match)
+### 5.2. Longest Match
 
 The following example shows that in the case of two rules, the longest one is used for matching. In the following case, /example/page/disallowed.gif MUST be used for the URI example.com/example/page/disallow.gif.
 
@@ -396,9 +396,9 @@ The following example shows that in the case of two rules, the longest one is us
             Disallow: /example/page/disallowed.gif
 ```
 
-## [6.](https://www.rfc-editor.org/rfc/rfc9309.html#section-6) [References](https://www.rfc-editor.org/rfc/rfc9309.html#name-references)
+## 6. References
 
-### [6.1.](https://www.rfc-editor.org/rfc/rfc9309.html#section-6.1) [Normative References](https://www.rfc-editor.org/rfc/rfc9309.html#name-normative-references)
+### 6.1. Normative References
 
 **\[RFC2046\]**
 
@@ -436,7 +436,7 @@ Fielding, R., Ed., Nottingham, M., Ed., and J. Reschke, Ed., "HTTP Semantics", S
 
 Fielding, R., Ed., Nottingham, M., Ed., and J. Reschke, Ed., "HTTP Caching", STD 98, RFC 9111, DOI 10.17487/RFC9111, June 2022, \<[https://www.rfc-editor.org/info/rfc9111](https://www.rfc-editor.org/info/rfc9111)>.
 
-### [6.2.](https://www.rfc-editor.org/rfc/rfc9309.html#section-6.2) [Informative References](https://www.rfc-editor.org/rfc/rfc9309.html#name-informative-references)
+### 6.2. Informative References
 
 **\[KiB\]**
 
@@ -450,7 +450,7 @@ Fielding, R., Ed., Nottingham, M., Ed., and J. Reschke, Ed., "HTTP Caching", STD
 
 "What are Sitemaps? (Sitemap protocol)", April 2020, \<[https://www.sitemaps.org/index.html](https://www.sitemaps.org/index.html)>.
 
-## [Authors' Addresses](https://www.rfc-editor.org/rfc/rfc9309.html#name-authors-addresses)
+## Authors' Addresses
 
 Martijn Koster
 

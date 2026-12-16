@@ -534,7 +534,7 @@ impl Page {
     /// main content, without navigation, sidebars or what is hidden.
     pub fn extract(&self) -> String {
         let base = paint::document_base_url(&self.document, &self.address);
-        extract::markdown(&self.document, &self.styles, &base)
+        extract::markdown(&self.document, &self.styles, &base, &self.address)
     }
 }
 

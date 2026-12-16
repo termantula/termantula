@@ -22,9 +22,9 @@ The **`<details>`** [HTML](https://developer.mozilla.org/en-US/docs/Web/HTML) el
 
 A disclosure widget is typically presented onscreen using a small triangle that rotates (or twists) to indicate open/closed state, with a label next to the triangle. The contents of the `<summary>` element are used as the label for the disclosure widget. The contents of the `<details>` provide the [accessible description](https://developer.mozilla.org/en-US/docs/Glossary/Accessible_description) for the `<summary>`.
 
-## [Try it](https://developer.mozilla.org/en-US/docs/Web/HTML/Reference/Elements/details#try_it)
+## Try it
 
-## [Attributes](https://developer.mozilla.org/en-US/docs/Web/HTML/Reference/Elements/details#attributes)
+## Attributes
 
 This element includes the [global attributes](https://developer.mozilla.org/en-US/docs/Web/HTML/Reference/Global_attributes).
 
@@ -42,7 +42,7 @@ The `name` attribute specifies a group name — give multiple `<details>` elemen
 
 **Note:** `<details>` elements don't have to be adjacent to one another in the source to be part of the same group.
 
-## [Usage notes](https://developer.mozilla.org/en-US/docs/Web/HTML/Reference/Elements/details#usage_notes)
+## Usage notes
 
 A `<details>` widget can be in one of two states. The default *closed* state displays only the triangle and the label inside `<summary>` (or a [user agent](https://developer.mozilla.org/en-US/docs/Glossary/User_agent)-defined default string if no `<summary>`).
 
@@ -50,7 +50,7 @@ When the user clicks on the widget or focuses it then presses the space bar, it 
 
 You can programmatically open and close the widget by setting/removing its [`open`](https://developer.mozilla.org/en-US/docs/Web/HTML/Reference/Elements/details#open) attribute.
 
-### [Styling the `<details>` element](https://developer.mozilla.org/en-US/docs/Web/HTML/Reference/Elements/details#styling_the_details_element)
+### Styling the `<details>` element
 
 The `<details>` element can be thought of as a container of two elements: the `<summary>` element, which is visible both when expanded and collapsed; and the [`::details-content`](https://developer.mozilla.org/en-US/docs/Web/CSS/Reference/Selectors/::details-content) pseudo-element, whose contents are hidden when collapsed.
 
@@ -58,7 +58,7 @@ The `<summary>` element is automatically given a [`display`](https://developer.m
 
 The [`::details-content`](https://developer.mozilla.org/en-US/docs/Web/CSS/Reference/Selectors/::details-content) pseudo-element enables you to animate the transition between open and closed. See the [`::details-content` reference page](https://developer.mozilla.org/en-US/docs/Web/CSS/Reference/Selectors/::details-content#transition_example) for an example.
 
-### [Events](https://developer.mozilla.org/en-US/docs/Web/HTML/Reference/Elements/details#events)
+### Events
 
 In addition to the usual events supported by HTML elements, the `<details>` element supports the [`toggle`](https://developer.mozilla.org/en-US/docs/Web/API/HTMLElement/toggle_event) event, which is dispatched to the `<details>` element whenever its state changes between open and closed. It is sent *after* the state is changed, although if the state changes multiple times before the browser can dispatch the event, the events are coalesced so that only one is sent.
 
@@ -76,9 +76,9 @@ details.addEventListener("toggle", (event) => {
 });
 ```
 
-## [Examples](https://developer.mozilla.org/en-US/docs/Web/HTML/Reference/Elements/details#examples)
+## Examples
 
-### [A basic disclosure example](https://developer.mozilla.org/en-US/docs/Web/HTML/Reference/Elements/details#a_basic_disclosure_example)
+### A basic disclosure example
 
 This example shows a basic `<details>` element with a `<summary>`.
 
@@ -97,7 +97,7 @@ html
 
 #### Result
 
-### [Creating an open disclosure box](https://developer.mozilla.org/en-US/docs/Web/HTML/Reference/Elements/details#creating_an_open_disclosure_box)
+### Creating an open disclosure box
 
 To start the `<details>` box in its open state, add the Boolean `open` attribute:
 
@@ -116,7 +116,7 @@ html
 
 #### Result
 
-### [Multiple named disclosure boxes](https://developer.mozilla.org/en-US/docs/Web/HTML/Reference/Elements/details#multiple_named_disclosure_boxes)
+### Multiple named disclosure boxes
 
 We include several `<details>` boxes, all with the same name so only one can be open at a time:
 
@@ -152,7 +152,7 @@ html
 
 Try opening all the disclosure widgets. When you open one, all the others automatically close.
 
-### [Customizing the appearance](https://developer.mozilla.org/en-US/docs/Web/HTML/Reference/Elements/details#customizing_the_appearance)
+### Customizing the appearance
 
 This example uses CSS to customize the appearance of the disclosure box.
 
@@ -214,7 +214,7 @@ This CSS creates a look similar to a tabbed interface, where clicking the tab op
 
 See the [`<summary>`](https://developer.mozilla.org/en-US/docs/Web/HTML/Reference/Elements/summary) page for an [example of customizing the disclosure widget](https://developer.mozilla.org/en-US/docs/Web/HTML/Reference/Elements/summary#changing_the_summarys_icon).
 
-## [Technical summary](https://developer.mozilla.org/en-US/docs/Web/HTML/Reference/Elements/details#technical_summary)
+## Technical summary
 
 | [Content categories](https://developer.mozilla.org/en-US/docs/Web/HTML/Guides/Content_categories) | [Flow content](https://developer.mozilla.org/en-US/docs/Web/HTML/Guides/Content_categories#flow_content), sectioning root, interactive content, palpable content. |
 | --- | --- |
@@ -225,15 +225,15 @@ See the [`<summary>`](https://developer.mozilla.org/en-US/docs/Web/HTML/Referenc
 | Permitted ARIA roles | No `role` permitted |
 | DOM interface | [`HTMLDetailsElement`](https://developer.mozilla.org/en-US/docs/Web/API/HTMLDetailsElement) |
 
-## [Specifications](https://developer.mozilla.org/en-US/docs/Web/HTML/Reference/Elements/details#specifications)
+## Specifications
 
 | Specification |
 | --- |
 | [HTML # the-details-element](https://html.spec.whatwg.org/multipage/interactive-elements.html#the-details-element) |
 
-## [Browser compatibility](https://developer.mozilla.org/en-US/docs/Web/HTML/Reference/Elements/details#browser_compatibility)
+## Browser compatibility
 
-## [See also](https://developer.mozilla.org/en-US/docs/Web/HTML/Reference/Elements/details#see_also)
+## See also
 
 - [`<summary>`](https://developer.mozilla.org/en-US/docs/Web/HTML/Reference/Elements/summary)
 - [`::details-content`](https://developer.mozilla.org/en-US/docs/Web/CSS/Reference/Selectors/::details-content)

@@ -14,12 +14,14 @@ use style::{Display, Styles, Visibility};
 use url::Url;
 
 /// The main content of `document`, styled by `styles`, as Markdown. Links
-/// and images are resolved against `base`, the document's base URL.
-pub fn markdown(document: &Document, styles: &Styles, base: &Url) -> String {
+/// and images are resolved against `base`, the document's base URL; `page`
+/// is where the page itself is, so that links to it can be told apart.
+pub fn markdown(document: &Document, styles: &Styles, base: &Url, page: &Url) -> String {
     let extractor = Extractor {
         document,
         styles,
         base,
+        page,
     };
     let root = main_content(document, styles);
     let mut blocks = Vec::new();
@@ -92,6 +94,7 @@ struct Extractor<'a> {
     document: &'a Document,
     styles: &'a Styles,
     base: &'a Url,
+    page: &'a Url,
 }
 
 impl Extractor<'_> {
@@ -236,14 +239,18 @@ impl Extractor<'_> {
     }
 
     /// A link, `[text](url)`, or just its text if it goes nowhere we can
-    /// follow.
+    /// follow, or is a heading's link to the page itself (a permalink).
     fn link(&self, node: NodeId, element: &Element) -> String {
         let text = self.inline_children(node);
         let label = finish_inline(&text);
         if label.is_empty() {
             return String::new();
         }
-        match element.attribute("href").and_then(|href| self.url(href)) {
+        let href = element.attribute("href");
+        if href.is_some_and(|href| self.is_this_page(href)) && self.is_in_heading(node) {
+            return text;
+        }
+        match href.and_then(|href| self.url(href)) {
             Some(url) => {
                 // Spaces go outside the brackets, as in the text.
                 let lead = if text.starts_with(char::is_whitespace) {
@@ -532,6 +539,32 @@ impl Extractor<'_> {
             "header" | "footer" => !self.is_in_section(node),
             _ => false,
         }
+    }
+
+    /// Whether `href` leads to this page (or a part of it).
+    fn is_this_page(&self, href: &str) -> bool {
+        let Ok(mut url) = self.base.join(href.trim()) else {
+            return false;
+        };
+        let mut page = self.page.clone();
+        url.set_fragment(None);
+        page.set_fragment(None);
+        url == page
+    }
+
+    /// Whether `node` is inside a heading.
+    fn is_in_heading(&self, node: NodeId) -> bool {
+        let mut parent = self.document.node(node).parent();
+        while let Some(ancestor) = parent {
+            if matches!(
+                self.element_name(ancestor),
+                "h1" | "h2" | "h3" | "h4" | "h5" | "h6"
+            ) {
+                return true;
+            }
+            parent = self.document.node(ancestor).parent();
+        }
+        false
     }
 
     /// Whether `node` is inside an `<article>`, `<aside>`, `<main>`,

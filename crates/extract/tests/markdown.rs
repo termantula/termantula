@@ -16,7 +16,7 @@ fn markdown(html: &str) -> String {
         })
         .collect();
     let styles = compute_styles(&document, &sheets, &Viewport::default());
-    termantula_extract::markdown(&document, &styles, &base)
+    termantula_extract::markdown(&document, &styles, &base, &base)
 }
 
 #[test]
@@ -158,4 +158,17 @@ fn headings_and_paragraphs_are_blocks_whatever_their_display() {
     let html = "<style>h2, p { display: inline-block }</style>\
                 <h2>Title</h2><p>One</p><p>Two</p>";
     assert_eq!(markdown(html), "## Title\n\nOne\n\nTwo\n");
+}
+
+#[test]
+fn headings_that_link_to_the_page_itself_keep_just_their_text() {
+    // mdBook and MDN: a permalink to the heading. Discourse: the topic's
+    // title links to the topic.
+    let html = "<main><h1><a href='page'>Topic</a></h1>\
+                <h2><a href='#usage'>Usage</a></h2>\
+                <h2><a href='/dir/page#more'>More</a> <a href='other'>Other</a></h2></main>";
+    assert_eq!(
+        markdown(html),
+        "# Topic\n\n## Usage\n\n## More [Other](https://example.com/dir/other)\n"
+    );
 }

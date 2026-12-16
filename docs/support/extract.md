@@ -38,17 +38,16 @@ yet recognised.
 *partial.*
 
 Headings (`#` to `######`), paragraphs, bold, italics, inline code, links
-(resolved against the page's base URL; `javascript:` links and links with
-no text give just their text), images with `alt` text, `<br>` (a
-backslash at the end of the line), lists (nested, numbered from `start`),
-code blocks (fenced, with the language from a `language-*` or `lang-*`
-class), block quotes, rules, definition lists (the term in bold) and
-tables. Headings, paragraphs, lists, code blocks, tables, quotes and rules
-are blocks whatever their `display` (the Rust blog's headings are
-`inline-block`); other elements are blocks if their `display` is
-block-level. A table with headings, paragraphs, lists, code or tables in
-its cells is taken to be for layout, and gives the content of its cells in
-turn. Cells spanning columns are padded with empty ones; rows spanning
-rows are not. Text that Markdown would read as markup is escaped, and
-control characters are removed. Text and JSON output (title, content, key
-links) come later.
+(resolved against the page's base URL; `javascript:` links, links with no text
+and links in a heading to the page itself, which are permalinks, give just their
+text), images with `alt` text, `<br>` (a backslash at the end of the line),
+lists (nested, numbered from `start`), code blocks (fenced, with the language
+from a `language-*` or `lang-*` class), block quotes, rules, definition lists
+(the term in bold) and tables. Headings, paragraphs, lists, code blocks, tables,
+quotes and rules are blocks whatever their `display` (the Rust blog's headings
+are `inline-block`); other elements are blocks if their `display` is
+block-level. A table with headings, paragraphs, lists, code or tables in its
+cells is taken to be for layout, and gives the content of its cells in turn.
+Cells spanning columns are padded with empty ones; rows spanning rows are not.
+Text that Markdown would read as markup is escaped, and control characters are
+removed. Text and JSON output (title, content, key links) come later.

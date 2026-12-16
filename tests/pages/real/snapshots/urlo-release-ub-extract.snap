@@ -3,7 +3,7 @@ source: tests/pages.rs
 expression: extracted
 input_file: tests/pages/real/urlo-release-ub.html
 ---
-# [Help! Undefined behaviour in release but not in debug builds](https://users.rust-lang.org/t/help-undefined-behaviour-in-release-but-not-in-debug-builds/144137)
+# Help! Undefined behaviour in release but not in debug builds
 
 [help](https://users.rust-lang.org/c/help/5)
 
