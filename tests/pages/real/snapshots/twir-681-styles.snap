@@ -1,0 +1,804 @@
+---
+source: tests/pages.rs
+expression: styles
+input_file: tests/pages/real/twir-681.html
+---
+html  display: block; box-sizing: border-box
+  head  display: none; box-sizing: border-box
+    meta  display: none; box-sizing: border-box
+    meta  display: none; box-sizing: border-box
+    meta  display: none; box-sizing: border-box
+    meta  display: none; box-sizing: border-box
+    meta  display: none; box-sizing: border-box
+    meta  display: none; box-sizing: border-box
+    title  display: none; box-sizing: border-box
+    link  display: none; box-sizing: border-box
+    link  display: none; box-sizing: border-box
+    style  display: none; box-sizing: border-box
+    style  display: none; box-sizing: border-box
+    link  display: none; box-sizing: border-box
+    link  display: none; box-sizing: border-box
+    link  display: none; box-sizing: border-box
+  body  display: block; color: #444444; background-color: #fdfdfd; box-sizing: border-box
+    header  display: block; color: #444444; box-sizing: border-box; position: relative; border-top: 5px solid #424242; border-bottom: 1px solid #e8e8e8
+      div  display: block; color: #444444; margin: 0px auto 0px auto; padding: 0px 15px 0px 15px; max-width: 770px; box-sizing: border-box; ::after clear: both; ::before content: " "; ::after content: ""
+        a  display: inline; color: #444444; font-weight: 700; box-sizing: border-box
+    div  display: block; color: #444444; padding: 30px 0px 0px 0px; box-sizing: border-box
+      div  display: block; color: #444444; margin: 0px auto 0px auto; padding: 0px 15px 0px 15px; max-width: 770px; box-sizing: border-box; ::after clear: both; ::before content: " "; ::after content: ""
+        div  display: block; color: #444444; margin: 0px 0px 32px 0px; padding: 24px 24px 24px 24px; box-sizing: border-box; border-bottom: 1px solid #e8e8e8
+          header  display: block; color: #444444; margin: 0px 0px 30px 0px; box-sizing: border-box
+            div  display: block; color: #444444; margin: 0px -15px 0px -15px; box-sizing: border-box; ::after clear: both; ::before content: " "; ::after content: " "
+              div  display: block; color: #444444; padding: 0px 15px 0px 15px; width: 100%; box-sizing: border-box; position: relative; float: left
+                span  display: inline; color: #777777; box-sizing: border-box
+                  time  display: inline; color: #777777; box-sizing: border-box
+              div  display: block; color: #444444; padding: 0px 15px 0px 15px; width: 100%; box-sizing: border-box; position: relative; float: left
+                a  display: inline; color: #2a7ae2; box-sizing: border-box
+          article  display: block; color: #444444; margin: 0px 0px 30px 0px; box-sizing: border-box
+            p  display: block; color: #444444; margin: 0px 0px 15px 0px; box-sizing: border-box
+              em  display: inline; color: #444444; font-style: italic; box-sizing: border-box
+              a  display: inline; color: #2a7ae2; box-sizing: border-box
+              a  display: inline; color: #2a7ae2; box-sizing: border-box
+              a  display: inline; color: #2a7ae2; box-sizing: border-box
+              a  display: inline; color: #2a7ae2; box-sizing: border-box
+              a  display: inline; color: #2a7ae2; box-sizing: border-box
+            p  display: block; color: #444444; margin: 0px 0px 15px 0px; box-sizing: border-box
+              em  display: inline; color: #444444; font-style: italic; box-sizing: border-box
+              a  display: inline; color: #2a7ae2; box-sizing: border-box
+              a  display: inline; color: #2a7ae2; box-sizing: border-box
+              a  display: inline; color: #2a7ae2; box-sizing: border-box
+            p  display: block; color: #444444; margin: 0px 0px 15px 0px; box-sizing: border-box
+              a  display: inline; color: #2a7ae2; box-sizing: border-box
+            h2#updates-from-rust-community  display: block; color: #444444; font-weight: 700; text-decoration-line: underline; margin: 0px 0px 15px 0px; box-sizing: border-box
+              a  display: inline; color: #444444; font-weight: 700; box-sizing: border-box
+            h3#foundation  display: block; color: #444444; font-weight: 700; margin: 0px 0px 15px 0px; box-sizing: border-box
+              a  display: inline; color: #444444; font-weight: 700; box-sizing: border-box
+            ul  display: block; color: #444444; margin: 0px 0px 15px 30px; box-sizing: border-box
+              li  display: list-item; color: #444444; box-sizing: border-box
+                a  display: inline; color: #2a7ae2; box-sizing: border-box
+              li  display: list-item; color: #444444; box-sizing: border-box
+                a  display: inline; color: #2a7ae2; box-sizing: border-box
+            h3#newsletters  display: block; color: #444444; font-weight: 700; margin: 0px 0px 15px 0px; box-sizing: border-box
+              a  display: inline; color: #444444; font-weight: 700; box-sizing: border-box
+            ul  display: block; color: #444444; margin: 0px 0px 15px 30px; box-sizing: border-box
+              li  display: list-item; color: #444444; box-sizing: border-box
+                a  display: inline; color: #2a7ae2; box-sizing: border-box
+              li  display: list-item; color: #444444; box-sizing: border-box
+                a  display: inline; color: #2a7ae2; box-sizing: border-box
+            h3#observationsthoughts  display: block; color: #444444; font-weight: 700; margin: 0px 0px 15px 0px; box-sizing: border-box
+              a  display: inline; color: #444444; font-weight: 700; box-sizing: border-box
+            ul  display: block; color: #444444; margin: 0px 0px 15px 30px; box-sizing: border-box
+              li  display: list-item; color: #444444; box-sizing: border-box
+                a  display: inline; color: #2a7ae2; box-sizing: border-box
+              li  display: list-item; color: #444444; box-sizing: border-box
+                a  display: inline; color: #2a7ae2; box-sizing: border-box
+              li  display: list-item; color: #444444; box-sizing: border-box
+                a  display: inline; color: #2a7ae2; box-sizing: border-box
+              li  display: list-item; color: #444444; box-sizing: border-box
+                a  display: inline; color: #2a7ae2; box-sizing: border-box
+              li  display: list-item; color: #444444; box-sizing: border-box
+                a  display: inline; color: #2a7ae2; box-sizing: border-box
+              li  display: list-item; color: #444444; box-sizing: border-box
+                a  display: inline; color: #2a7ae2; box-sizing: border-box
+              li  display: list-item; color: #444444; box-sizing: border-box
+                a  display: inline; color: #2a7ae2; box-sizing: border-box
+              li  display: list-item; color: #444444; box-sizing: border-box
+                a  display: inline; color: #2a7ae2; box-sizing: border-box
+              li  display: list-item; color: #444444; box-sizing: border-box
+                a  display: inline; color: #2a7ae2; box-sizing: border-box
+              li  display: list-item; color: #444444; box-sizing: border-box
+                a  display: inline; color: #2a7ae2; box-sizing: border-box
+              li  display: list-item; color: #444444; box-sizing: border-box
+                a  display: inline; color: #2a7ae2; box-sizing: border-box
+              li  display: list-item; color: #444444; box-sizing: border-box
+                a  display: inline; color: #2a7ae2; box-sizing: border-box
+              li  display: list-item; color: #444444; box-sizing: border-box
+                a  display: inline; color: #2a7ae2; box-sizing: border-box
+            h3#rust-walkthroughs  display: block; color: #444444; font-weight: 700; margin: 0px 0px 15px 0px; box-sizing: border-box
+              a  display: inline; color: #444444; font-weight: 700; box-sizing: border-box
+            ul  display: block; color: #444444; margin: 0px 0px 15px 30px; box-sizing: border-box
+              li  display: list-item; color: #444444; box-sizing: border-box
+                a  display: inline; color: #2a7ae2; box-sizing: border-box
+              li  display: list-item; color: #444444; box-sizing: border-box
+                a  display: inline; color: #2a7ae2; box-sizing: border-box
+              li  display: list-item; color: #444444; box-sizing: border-box
+                a  display: inline; color: #2a7ae2; box-sizing: border-box
+              li  display: list-item; color: #444444; box-sizing: border-box
+                a  display: inline; color: #2a7ae2; box-sizing: border-box
+              li  display: list-item; color: #444444; box-sizing: border-box
+                a  display: inline; color: #2a7ae2; box-sizing: border-box
+              li  display: list-item; color: #444444; box-sizing: border-box
+                a  display: inline; color: #2a7ae2; box-sizing: border-box
+              li  display: list-item; color: #444444; box-sizing: border-box
+                a  display: inline; color: #2a7ae2; box-sizing: border-box
+              li  display: list-item; color: #444444; box-sizing: border-box
+                a  display: inline; color: #2a7ae2; box-sizing: border-box
+            h3#miscellaneous  display: block; color: #444444; font-weight: 700; margin: 0px 0px 15px 0px; box-sizing: border-box
+              a  display: inline; color: #444444; font-weight: 700; box-sizing: border-box
+            ul  display: block; color: #444444; margin: 0px 0px 15px 30px; box-sizing: border-box
+              li  display: list-item; color: #444444; box-sizing: border-box
+                a  display: inline; color: #2a7ae2; box-sizing: border-box
+            h2#crate-of-the-week  display: block; color: #444444; font-weight: 700; text-decoration-line: underline; margin: 0px 0px 15px 0px; box-sizing: border-box
+              a  display: inline; color: #444444; font-weight: 700; box-sizing: border-box
+            p  display: block; color: #444444; margin: 0px 0px 15px 0px; box-sizing: border-box
+              a  display: inline; color: #2a7ae2; box-sizing: border-box
+            p  display: block; color: #444444; margin: 0px 0px 15px 0px; box-sizing: border-box
+              a  display: inline; color: #2a7ae2; box-sizing: border-box
+            p  display: block; color: #444444; margin: 0px 0px 15px 0px; box-sizing: border-box
+              a  display: inline; color: #2a7ae2; box-sizing: border-box
+            h2#calls-for-testing  display: block; color: #444444; font-weight: 700; text-decoration-line: underline; margin: 0px 0px 15px 0px; box-sizing: border-box
+              a  display: inline; color: #444444; font-weight: 700; box-sizing: border-box
+            p  display: block; color: #444444; margin: 0px 0px 15px 0px; box-sizing: border-box
+            p  display: block; color: #444444; margin: 0px 0px 15px 0px; box-sizing: border-box
+              code  display: inline; color: #c7254e; background-color: #eeeeff; padding: 1px 5px 1px 5px; box-sizing: border-box; border-top: 1px solid #e8e8e8; border-right: 1px solid #e8e8e8; border-bottom: 1px solid #e8e8e8; border-left: 1px solid #e8e8e8
+            p  display: block; color: #444444; margin: 0px 0px 15px 0px; box-sizing: border-box
+              em  display: inline; color: #444444; font-style: italic; box-sizing: border-box
+                a  display: inline; color: #2a7ae2; font-style: italic; box-sizing: border-box
+                a  display: inline; color: #2a7ae2; font-style: italic; box-sizing: border-box
+                a  display: inline; color: #2a7ae2; font-style: italic; box-sizing: border-box
+                a  display: inline; color: #2a7ae2; font-style: italic; box-sizing: border-box
+            p  display: block; color: #444444; margin: 0px 0px 15px 0px; box-sizing: border-box
+              a  display: inline; color: #2a7ae2; box-sizing: border-box
+            h2#call-for-participation-events  display: block; color: #444444; font-weight: 700; text-decoration-line: underline; margin: 0px 0px 15px 0px; box-sizing: border-box
+              a  display: inline; color: #444444; font-weight: 700; box-sizing: border-box
+            p  display: block; color: #444444; margin: 0px 0px 15px 0px; box-sizing: border-box
+            p  display: block; color: #444444; margin: 0px 0px 15px 0px; box-sizing: border-box
+              a  display: inline; color: #2a7ae2; box-sizing: border-box
+              a  display: inline; color: #2a7ae2; box-sizing: border-box
+              a  display: inline; color: #2a7ae2; box-sizing: border-box
+            h2#updates-from-the-rust-project  display: block; color: #444444; font-weight: 700; text-decoration-line: underline; margin: 0px 0px 15px 0px; box-sizing: border-box
+              a  display: inline; color: #444444; font-weight: 700; box-sizing: border-box
+            p  display: block; color: #444444; margin: 0px 0px 15px 0px; box-sizing: border-box
+              a  display: inline; color: #2a7ae2; box-sizing: border-box
+            h4#compiler  display: block; color: #444444; font-weight: 700; margin: 0px 0px 15px 0px; box-sizing: border-box
+              a  display: inline; color: #444444; font-weight: 700; box-sizing: border-box
+            ul  display: block; color: #444444; margin: 0px 0px 15px 30px; box-sizing: border-box
+              li  display: list-item; color: #444444; box-sizing: border-box
+                a  display: inline; color: #2a7ae2; box-sizing: border-box
+                  code  display: inline; color: #c7254e; background-color: #eeeeff; padding: 1px 5px 1px 5px; box-sizing: border-box; border-top: 1px solid #e8e8e8; border-right: 1px solid #e8e8e8; border-bottom: 1px solid #e8e8e8; border-left: 1px solid #e8e8e8
+              li  display: list-item; color: #444444; box-sizing: border-box
+                a  display: inline; color: #2a7ae2; box-sizing: border-box
+              li  display: list-item; color: #444444; box-sizing: border-box
+                a  display: inline; color: #2a7ae2; box-sizing: border-box
+              li  display: list-item; color: #444444; box-sizing: border-box
+                a  display: inline; color: #2a7ae2; box-sizing: border-box
+                  code  display: inline; color: #c7254e; background-color: #eeeeff; padding: 1px 5px 1px 5px; box-sizing: border-box; border-top: 1px solid #e8e8e8; border-right: 1px solid #e8e8e8; border-bottom: 1px solid #e8e8e8; border-left: 1px solid #e8e8e8
+              li  display: list-item; color: #444444; box-sizing: border-box
+                a  display: inline; color: #2a7ae2; box-sizing: border-box
+              li  display: list-item; color: #444444; box-sizing: border-box
+                a  display: inline; color: #2a7ae2; box-sizing: border-box
+              li  display: list-item; color: #444444; box-sizing: border-box
+                a  display: inline; color: #2a7ae2; box-sizing: border-box
+                  code  display: inline; color: #c7254e; background-color: #eeeeff; padding: 1px 5px 1px 5px; box-sizing: border-box; border-top: 1px solid #e8e8e8; border-right: 1px solid #e8e8e8; border-bottom: 1px solid #e8e8e8; border-left: 1px solid #e8e8e8
+                  code  display: inline; color: #c7254e; background-color: #eeeeff; padding: 1px 5px 1px 5px; box-sizing: border-box; border-top: 1px solid #e8e8e8; border-right: 1px solid #e8e8e8; border-bottom: 1px solid #e8e8e8; border-left: 1px solid #e8e8e8
+              li  display: list-item; color: #444444; box-sizing: border-box
+                a  display: inline; color: #2a7ae2; box-sizing: border-box
+                  code  display: inline; color: #c7254e; background-color: #eeeeff; padding: 1px 5px 1px 5px; box-sizing: border-box; border-top: 1px solid #e8e8e8; border-right: 1px solid #e8e8e8; border-bottom: 1px solid #e8e8e8; border-left: 1px solid #e8e8e8
+              li  display: list-item; color: #444444; box-sizing: border-box
+                a  display: inline; color: #2a7ae2; box-sizing: border-box
+                  code  display: inline; color: #c7254e; background-color: #eeeeff; padding: 1px 5px 1px 5px; box-sizing: border-box; border-top: 1px solid #e8e8e8; border-right: 1px solid #e8e8e8; border-bottom: 1px solid #e8e8e8; border-left: 1px solid #e8e8e8
+              li  display: list-item; color: #444444; box-sizing: border-box
+                a  display: inline; color: #2a7ae2; box-sizing: border-box
+              li  display: list-item; color: #444444; box-sizing: border-box
+                a  display: inline; color: #2a7ae2; box-sizing: border-box
+              li  display: list-item; color: #444444; box-sizing: border-box
+                a  display: inline; color: #2a7ae2; box-sizing: border-box
+                  code  display: inline; color: #c7254e; background-color: #eeeeff; padding: 1px 5px 1px 5px; box-sizing: border-box; border-top: 1px solid #e8e8e8; border-right: 1px solid #e8e8e8; border-bottom: 1px solid #e8e8e8; border-left: 1px solid #e8e8e8
+              li  display: list-item; color: #444444; box-sizing: border-box
+                a  display: inline; color: #2a7ae2; box-sizing: border-box
+                  code  display: inline; color: #c7254e; background-color: #eeeeff; padding: 1px 5px 1px 5px; box-sizing: border-box; border-top: 1px solid #e8e8e8; border-right: 1px solid #e8e8e8; border-bottom: 1px solid #e8e8e8; border-left: 1px solid #e8e8e8
+              li  display: list-item; color: #444444; box-sizing: border-box
+                a  display: inline; color: #2a7ae2; box-sizing: border-box
+              li  display: list-item; color: #444444; box-sizing: border-box
+                a  display: inline; color: #2a7ae2; box-sizing: border-box
+                  code  display: inline; color: #c7254e; background-color: #eeeeff; padding: 1px 5px 1px 5px; box-sizing: border-box; border-top: 1px solid #e8e8e8; border-right: 1px solid #e8e8e8; border-bottom: 1px solid #e8e8e8; border-left: 1px solid #e8e8e8
+            h4#library  display: block; color: #444444; font-weight: 700; margin: 0px 0px 15px 0px; box-sizing: border-box
+              a  display: inline; color: #444444; font-weight: 700; box-sizing: border-box
+            ul  display: block; color: #444444; margin: 0px 0px 15px 30px; box-sizing: border-box
+              li  display: list-item; color: #444444; box-sizing: border-box
+                a  display: inline; color: #2a7ae2; box-sizing: border-box
+                  code  display: inline; color: #c7254e; background-color: #eeeeff; padding: 1px 5px 1px 5px; box-sizing: border-box; border-top: 1px solid #e8e8e8; border-right: 1px solid #e8e8e8; border-bottom: 1px solid #e8e8e8; border-left: 1px solid #e8e8e8
+                  code  display: inline; color: #c7254e; background-color: #eeeeff; padding: 1px 5px 1px 5px; box-sizing: border-box; border-top: 1px solid #e8e8e8; border-right: 1px solid #e8e8e8; border-bottom: 1px solid #e8e8e8; border-left: 1px solid #e8e8e8
+              li  display: list-item; color: #444444; box-sizing: border-box
+                a  display: inline; color: #2a7ae2; box-sizing: border-box
+              li  display: list-item; color: #444444; box-sizing: border-box
+                a  display: inline; color: #2a7ae2; box-sizing: border-box
+              li  display: list-item; color: #444444; box-sizing: border-box
+                a  display: inline; color: #2a7ae2; box-sizing: border-box
+                  code  display: inline; color: #c7254e; background-color: #eeeeff; padding: 1px 5px 1px 5px; box-sizing: border-box; border-top: 1px solid #e8e8e8; border-right: 1px solid #e8e8e8; border-bottom: 1px solid #e8e8e8; border-left: 1px solid #e8e8e8
+              li  display: list-item; color: #444444; box-sizing: border-box
+                a  display: inline; color: #2a7ae2; box-sizing: border-box
+                  code  display: inline; color: #c7254e; background-color: #eeeeff; padding: 1px 5px 1px 5px; box-sizing: border-box; border-top: 1px solid #e8e8e8; border-right: 1px solid #e8e8e8; border-bottom: 1px solid #e8e8e8; border-left: 1px solid #e8e8e8
+                  code  display: inline; color: #c7254e; background-color: #eeeeff; padding: 1px 5px 1px 5px; box-sizing: border-box; border-top: 1px solid #e8e8e8; border-right: 1px solid #e8e8e8; border-bottom: 1px solid #e8e8e8; border-left: 1px solid #e8e8e8
+                  code  display: inline; color: #c7254e; background-color: #eeeeff; padding: 1px 5px 1px 5px; box-sizing: border-box; border-top: 1px solid #e8e8e8; border-right: 1px solid #e8e8e8; border-bottom: 1px solid #e8e8e8; border-left: 1px solid #e8e8e8
+              li  display: list-item; color: #444444; box-sizing: border-box
+                a  display: inline; color: #2a7ae2; box-sizing: border-box
+                  code  display: inline; color: #c7254e; background-color: #eeeeff; padding: 1px 5px 1px 5px; box-sizing: border-box; border-top: 1px solid #e8e8e8; border-right: 1px solid #e8e8e8; border-bottom: 1px solid #e8e8e8; border-left: 1px solid #e8e8e8
+                  code  display: inline; color: #c7254e; background-color: #eeeeff; padding: 1px 5px 1px 5px; box-sizing: border-box; border-top: 1px solid #e8e8e8; border-right: 1px solid #e8e8e8; border-bottom: 1px solid #e8e8e8; border-left: 1px solid #e8e8e8
+              li  display: list-item; color: #444444; box-sizing: border-box
+                a  display: inline; color: #2a7ae2; box-sizing: border-box
+                  code  display: inline; color: #c7254e; background-color: #eeeeff; padding: 1px 5px 1px 5px; box-sizing: border-box; border-top: 1px solid #e8e8e8; border-right: 1px solid #e8e8e8; border-bottom: 1px solid #e8e8e8; border-left: 1px solid #e8e8e8
+              li  display: list-item; color: #444444; box-sizing: border-box
+                a  display: inline; color: #2a7ae2; box-sizing: border-box
+                  code  display: inline; color: #c7254e; background-color: #eeeeff; padding: 1px 5px 1px 5px; box-sizing: border-box; border-top: 1px solid #e8e8e8; border-right: 1px solid #e8e8e8; border-bottom: 1px solid #e8e8e8; border-left: 1px solid #e8e8e8
+              li  display: list-item; color: #444444; box-sizing: border-box
+                a  display: inline; color: #2a7ae2; box-sizing: border-box
+                  code  display: inline; color: #c7254e; background-color: #eeeeff; padding: 1px 5px 1px 5px; box-sizing: border-box; border-top: 1px solid #e8e8e8; border-right: 1px solid #e8e8e8; border-bottom: 1px solid #e8e8e8; border-left: 1px solid #e8e8e8
+                  code  display: inline; color: #c7254e; background-color: #eeeeff; padding: 1px 5px 1px 5px; box-sizing: border-box; border-top: 1px solid #e8e8e8; border-right: 1px solid #e8e8e8; border-bottom: 1px solid #e8e8e8; border-left: 1px solid #e8e8e8
+            h4#cargo  display: block; color: #444444; font-weight: 700; margin: 0px 0px 15px 0px; box-sizing: border-box
+              a  display: inline; color: #444444; font-weight: 700; box-sizing: border-box
+            ul  display: block; color: #444444; margin: 0px 0px 15px 30px; box-sizing: border-box
+              li  display: list-item; color: #444444; box-sizing: border-box
+                a  display: inline; color: #2a7ae2; box-sizing: border-box
+                  code  display: inline; color: #c7254e; background-color: #eeeeff; padding: 1px 5px 1px 5px; box-sizing: border-box; border-top: 1px solid #e8e8e8; border-right: 1px solid #e8e8e8; border-bottom: 1px solid #e8e8e8; border-left: 1px solid #e8e8e8
+                  code  display: inline; color: #c7254e; background-color: #eeeeff; padding: 1px 5px 1px 5px; box-sizing: border-box; border-top: 1px solid #e8e8e8; border-right: 1px solid #e8e8e8; border-bottom: 1px solid #e8e8e8; border-left: 1px solid #e8e8e8
+              li  display: list-item; color: #444444; box-sizing: border-box
+                a  display: inline; color: #2a7ae2; box-sizing: border-box
+                  code  display: inline; color: #c7254e; background-color: #eeeeff; padding: 1px 5px 1px 5px; box-sizing: border-box; border-top: 1px solid #e8e8e8; border-right: 1px solid #e8e8e8; border-bottom: 1px solid #e8e8e8; border-left: 1px solid #e8e8e8
+              li  display: list-item; color: #444444; box-sizing: border-box
+                a  display: inline; color: #2a7ae2; box-sizing: border-box
+              li  display: list-item; color: #444444; box-sizing: border-box
+                a  display: inline; color: #2a7ae2; box-sizing: border-box
+              li  display: list-item; color: #444444; box-sizing: border-box
+                a  display: inline; color: #2a7ae2; box-sizing: border-box
+              li  display: list-item; color: #444444; box-sizing: border-box
+                a  display: inline; color: #2a7ae2; box-sizing: border-box
+            h4#rustdoc  display: block; color: #444444; font-weight: 700; margin: 0px 0px 15px 0px; box-sizing: border-box
+              a  display: inline; color: #444444; font-weight: 700; box-sizing: border-box
+            ul  display: block; color: #444444; margin: 0px 0px 15px 30px; box-sizing: border-box
+              li  display: list-item; color: #444444; box-sizing: border-box
+                a  display: inline; color: #2a7ae2; box-sizing: border-box
+              li  display: list-item; color: #444444; box-sizing: border-box
+                a  display: inline; color: #2a7ae2; box-sizing: border-box
+            h4#rustfmt  display: block; color: #444444; font-weight: 700; margin: 0px 0px 15px 0px; box-sizing: border-box
+              a  display: inline; color: #444444; font-weight: 700; box-sizing: border-box
+            ul  display: block; color: #444444; margin: 0px 0px 15px 30px; box-sizing: border-box
+              li  display: list-item; color: #444444; box-sizing: border-box
+                a  display: inline; color: #2a7ae2; box-sizing: border-box
+              li  display: list-item; color: #444444; box-sizing: border-box
+                a  display: inline; color: #2a7ae2; box-sizing: border-box
+              li  display: list-item; color: #444444; box-sizing: border-box
+                a  display: inline; color: #2a7ae2; box-sizing: border-box
+                  code  display: inline; color: #c7254e; background-color: #eeeeff; padding: 1px 5px 1px 5px; box-sizing: border-box; border-top: 1px solid #e8e8e8; border-right: 1px solid #e8e8e8; border-bottom: 1px solid #e8e8e8; border-left: 1px solid #e8e8e8
+                  code  display: inline; color: #c7254e; background-color: #eeeeff; padding: 1px 5px 1px 5px; box-sizing: border-box; border-top: 1px solid #e8e8e8; border-right: 1px solid #e8e8e8; border-bottom: 1px solid #e8e8e8; border-left: 1px solid #e8e8e8
+              li  display: list-item; color: #444444; box-sizing: border-box
+                a  display: inline; color: #2a7ae2; box-sizing: border-box
+              li  display: list-item; color: #444444; box-sizing: border-box
+                a  display: inline; color: #2a7ae2; box-sizing: border-box
+            h4#clippy  display: block; color: #444444; font-weight: 700; margin: 0px 0px 15px 0px; box-sizing: border-box
+              a  display: inline; color: #444444; font-weight: 700; box-sizing: border-box
+            ul  display: block; color: #444444; margin: 0px 0px 15px 30px; box-sizing: border-box
+              li  display: list-item; color: #444444; box-sizing: border-box
+                a  display: inline; color: #2a7ae2; box-sizing: border-box
+                  code  display: inline; color: #c7254e; background-color: #eeeeff; padding: 1px 5px 1px 5px; box-sizing: border-box; border-top: 1px solid #e8e8e8; border-right: 1px solid #e8e8e8; border-bottom: 1px solid #e8e8e8; border-left: 1px solid #e8e8e8
+                  code  display: inline; color: #c7254e; background-color: #eeeeff; padding: 1px 5px 1px 5px; box-sizing: border-box; border-top: 1px solid #e8e8e8; border-right: 1px solid #e8e8e8; border-bottom: 1px solid #e8e8e8; border-left: 1px solid #e8e8e8
+              li  display: list-item; color: #444444; box-sizing: border-box
+                a  display: inline; color: #2a7ae2; box-sizing: border-box
+                  code  display: inline; color: #c7254e; background-color: #eeeeff; padding: 1px 5px 1px 5px; box-sizing: border-box; border-top: 1px solid #e8e8e8; border-right: 1px solid #e8e8e8; border-bottom: 1px solid #e8e8e8; border-left: 1px solid #e8e8e8
+              li  display: list-item; color: #444444; box-sizing: border-box
+                a  display: inline; color: #2a7ae2; box-sizing: border-box
+                  code  display: inline; color: #c7254e; background-color: #eeeeff; padding: 1px 5px 1px 5px; box-sizing: border-box; border-top: 1px solid #e8e8e8; border-right: 1px solid #e8e8e8; border-bottom: 1px solid #e8e8e8; border-left: 1px solid #e8e8e8
+                  code  display: inline; color: #c7254e; background-color: #eeeeff; padding: 1px 5px 1px 5px; box-sizing: border-box; border-top: 1px solid #e8e8e8; border-right: 1px solid #e8e8e8; border-bottom: 1px solid #e8e8e8; border-left: 1px solid #e8e8e8
+              li  display: list-item; color: #444444; box-sizing: border-box
+                a  display: inline; color: #2a7ae2; box-sizing: border-box
+                  code  display: inline; color: #c7254e; background-color: #eeeeff; padding: 1px 5px 1px 5px; box-sizing: border-box; border-top: 1px solid #e8e8e8; border-right: 1px solid #e8e8e8; border-bottom: 1px solid #e8e8e8; border-left: 1px solid #e8e8e8
+              li  display: list-item; color: #444444; box-sizing: border-box
+                a  display: inline; color: #2a7ae2; box-sizing: border-box
+                  code  display: inline; color: #c7254e; background-color: #eeeeff; padding: 1px 5px 1px 5px; box-sizing: border-box; border-top: 1px solid #e8e8e8; border-right: 1px solid #e8e8e8; border-bottom: 1px solid #e8e8e8; border-left: 1px solid #e8e8e8
+                  code  display: inline; color: #c7254e; background-color: #eeeeff; padding: 1px 5px 1px 5px; box-sizing: border-box; border-top: 1px solid #e8e8e8; border-right: 1px solid #e8e8e8; border-bottom: 1px solid #e8e8e8; border-left: 1px solid #e8e8e8
+              li  display: list-item; color: #444444; box-sizing: border-box
+                a  display: inline; color: #2a7ae2; box-sizing: border-box
+                  code  display: inline; color: #c7254e; background-color: #eeeeff; padding: 1px 5px 1px 5px; box-sizing: border-box; border-top: 1px solid #e8e8e8; border-right: 1px solid #e8e8e8; border-bottom: 1px solid #e8e8e8; border-left: 1px solid #e8e8e8
+            h4#rust-analyzer  display: block; color: #444444; font-weight: 700; margin: 0px 0px 15px 0px; box-sizing: border-box
+              a  display: inline; color: #444444; font-weight: 700; box-sizing: border-box
+            ul  display: block; color: #444444; margin: 0px 0px 15px 30px; box-sizing: border-box
+              li  display: list-item; color: #444444; box-sizing: border-box
+                a  display: inline; color: #2a7ae2; box-sizing: border-box
+              li  display: list-item; color: #444444; box-sizing: border-box
+                a  display: inline; color: #2a7ae2; box-sizing: border-box
+              li  display: list-item; color: #444444; box-sizing: border-box
+                a  display: inline; color: #2a7ae2; box-sizing: border-box
+                  code  display: inline; color: #c7254e; background-color: #eeeeff; padding: 1px 5px 1px 5px; box-sizing: border-box; border-top: 1px solid #e8e8e8; border-right: 1px solid #e8e8e8; border-bottom: 1px solid #e8e8e8; border-left: 1px solid #e8e8e8
+              li  display: list-item; color: #444444; box-sizing: border-box
+                a  display: inline; color: #2a7ae2; box-sizing: border-box
+              li  display: list-item; color: #444444; box-sizing: border-box
+                a  display: inline; color: #2a7ae2; box-sizing: border-box
+                  code  display: inline; color: #c7254e; background-color: #eeeeff; padding: 1px 5px 1px 5px; box-sizing: border-box; border-top: 1px solid #e8e8e8; border-right: 1px solid #e8e8e8; border-bottom: 1px solid #e8e8e8; border-left: 1px solid #e8e8e8
+              li  display: list-item; color: #444444; box-sizing: border-box
+                a  display: inline; color: #2a7ae2; box-sizing: border-box
+                  code  display: inline; color: #c7254e; background-color: #eeeeff; padding: 1px 5px 1px 5px; box-sizing: border-box; border-top: 1px solid #e8e8e8; border-right: 1px solid #e8e8e8; border-bottom: 1px solid #e8e8e8; border-left: 1px solid #e8e8e8
+              li  display: list-item; color: #444444; box-sizing: border-box
+                a  display: inline; color: #2a7ae2; box-sizing: border-box
+              li  display: list-item; color: #444444; box-sizing: border-box
+                a  display: inline; color: #2a7ae2; box-sizing: border-box
+            h3#rust-compiler-performance-triage  display: block; color: #444444; font-weight: 700; margin: 0px 0px 15px 0px; box-sizing: border-box
+              a  display: inline; color: #444444; font-weight: 700; box-sizing: border-box
+            p  display: block; color: #444444; margin: 0px 0px 15px 0px; box-sizing: border-box
+              a  display: inline; color: #2a7ae2; box-sizing: border-box
+            p  display: block; color: #444444; margin: 0px 0px 15px 0px; box-sizing: border-box
+              em  display: inline; color: #444444; font-style: italic; box-sizing: border-box
+            p  display: block; color: #444444; margin: 0px 0px 15px 0px; box-sizing: border-box
+              strong  display: inline; color: #444444; font-weight: 700; box-sizing: border-box
+              a  display: inline; color: #2a7ae2; box-sizing: border-box
+            p  display: block; color: #444444; margin: 0px 0px 15px 0px; box-sizing: border-box
+              strong  display: inline; color: #444444; font-weight: 700; box-sizing: border-box
+            table  display: table; color: #444444; margin: 16px 0px 16px 0px; box-sizing: border-box
+              thead  display: table-header-group; color: #444444; box-sizing: border-box; vertical-align: middle
+                tr  display: table-row; color: #444444; box-sizing: border-box; vertical-align: middle
+                  th  display: table-cell; color: #444444; background-color: #eeeeee; font-weight: 700; padding: 2px 8px 2px 8px; box-sizing: border-box; text-align: center; vertical-align: middle; border-top: 1px solid #d2d2d2; border-right: 1px solid #d2d2d2; border-bottom: 1px solid #d2d2d2; border-left: 1px solid #d2d2d2
+                  th  display: table-cell; color: #444444; background-color: #eeeeee; font-weight: 700; padding: 2px 8px 2px 8px; box-sizing: border-box; text-align: center; vertical-align: middle; border-top: 1px solid #d2d2d2; border-right: 1px solid #d2d2d2; border-bottom: 1px solid #d2d2d2; border-left: 1px solid #d2d2d2
+                  th  display: table-cell; color: #444444; background-color: #eeeeee; font-weight: 700; padding: 2px 8px 2px 8px; box-sizing: border-box; text-align: center; vertical-align: middle; border-top: 1px solid #d2d2d2; border-right: 1px solid #d2d2d2; border-bottom: 1px solid #d2d2d2; border-left: 1px solid #d2d2d2
+                  th  display: table-cell; color: #444444; background-color: #eeeeee; font-weight: 700; padding: 2px 8px 2px 8px; box-sizing: border-box; text-align: center; vertical-align: middle; border-top: 1px solid #d2d2d2; border-right: 1px solid #d2d2d2; border-bottom: 1px solid #d2d2d2; border-left: 1px solid #d2d2d2
+              tbody  display: table-row-group; color: #444444; box-sizing: border-box; vertical-align: middle
+                tr  display: table-row; color: #444444; box-sizing: border-box; vertical-align: middle
+                  td  display: table-cell; color: #444444; padding: 2px 8px 2px 8px; box-sizing: border-box; text-align: center; vertical-align: middle; border-top: 1px solid #d2d2d2; border-right: 1px solid #d2d2d2; border-bottom: 1px solid #d2d2d2; border-left: 1px solid #d2d2d2
+                    br  display: inline; color: #444444; box-sizing: border-box; text-align: center
+                  td  display: table-cell; color: #444444; padding: 2px 8px 2px 8px; box-sizing: border-box; text-align: center; vertical-align: middle; border-top: 1px solid #d2d2d2; border-right: 1px solid #d2d2d2; border-bottom: 1px solid #d2d2d2; border-left: 1px solid #d2d2d2
+                  td  display: table-cell; color: #444444; padding: 2px 8px 2px 8px; box-sizing: border-box; text-align: center; vertical-align: middle; border-top: 1px solid #d2d2d2; border-right: 1px solid #d2d2d2; border-bottom: 1px solid #d2d2d2; border-left: 1px solid #d2d2d2
+                  td  display: table-cell; color: #444444; padding: 2px 8px 2px 8px; box-sizing: border-box; text-align: center; vertical-align: middle; border-top: 1px solid #d2d2d2; border-right: 1px solid #d2d2d2; border-bottom: 1px solid #d2d2d2; border-left: 1px solid #d2d2d2
+                tr  display: table-row; color: #444444; box-sizing: border-box; vertical-align: middle
+                  td  display: table-cell; color: #444444; background-color: #f7f7f7; padding: 2px 8px 2px 8px; box-sizing: border-box; text-align: center; vertical-align: middle; border-top: 1px solid #d2d2d2; border-right: 1px solid #d2d2d2; border-bottom: 1px solid #d2d2d2; border-left: 1px solid #d2d2d2
+                    br  display: inline; color: #444444; box-sizing: border-box; text-align: center
+                  td  display: table-cell; color: #444444; background-color: #f7f7f7; padding: 2px 8px 2px 8px; box-sizing: border-box; text-align: center; vertical-align: middle; border-top: 1px solid #d2d2d2; border-right: 1px solid #d2d2d2; border-bottom: 1px solid #d2d2d2; border-left: 1px solid #d2d2d2
+                  td  display: table-cell; color: #444444; background-color: #f7f7f7; padding: 2px 8px 2px 8px; box-sizing: border-box; text-align: center; vertical-align: middle; border-top: 1px solid #d2d2d2; border-right: 1px solid #d2d2d2; border-bottom: 1px solid #d2d2d2; border-left: 1px solid #d2d2d2
+                  td  display: table-cell; color: #444444; background-color: #f7f7f7; padding: 2px 8px 2px 8px; box-sizing: border-box; text-align: center; vertical-align: middle; border-top: 1px solid #d2d2d2; border-right: 1px solid #d2d2d2; border-bottom: 1px solid #d2d2d2; border-left: 1px solid #d2d2d2
+                tr  display: table-row; color: #444444; box-sizing: border-box; vertical-align: middle
+                  td  display: table-cell; color: #444444; padding: 2px 8px 2px 8px; box-sizing: border-box; text-align: center; vertical-align: middle; border-top: 1px solid #d2d2d2; border-right: 1px solid #d2d2d2; border-bottom: 1px solid #d2d2d2; border-left: 1px solid #d2d2d2
+                    br  display: inline; color: #444444; box-sizing: border-box; text-align: center
+                  td  display: table-cell; color: #444444; padding: 2px 8px 2px 8px; box-sizing: border-box; text-align: center; vertical-align: middle; border-top: 1px solid #d2d2d2; border-right: 1px solid #d2d2d2; border-bottom: 1px solid #d2d2d2; border-left: 1px solid #d2d2d2
+                  td  display: table-cell; color: #444444; padding: 2px 8px 2px 8px; box-sizing: border-box; text-align: center; vertical-align: middle; border-top: 1px solid #d2d2d2; border-right: 1px solid #d2d2d2; border-bottom: 1px solid #d2d2d2; border-left: 1px solid #d2d2d2
+                  td  display: table-cell; color: #444444; padding: 2px 8px 2px 8px; box-sizing: border-box; text-align: center; vertical-align: middle; border-top: 1px solid #d2d2d2; border-right: 1px solid #d2d2d2; border-bottom: 1px solid #d2d2d2; border-left: 1px solid #d2d2d2
+                tr  display: table-row; color: #444444; box-sizing: border-box; vertical-align: middle
+                  td  display: table-cell; color: #444444; background-color: #f7f7f7; padding: 2px 8px 2px 8px; box-sizing: border-box; text-align: center; vertical-align: middle; border-top: 1px solid #d2d2d2; border-right: 1px solid #d2d2d2; border-bottom: 1px solid #d2d2d2; border-left: 1px solid #d2d2d2
+                    br  display: inline; color: #444444; box-sizing: border-box; text-align: center
+                  td  display: table-cell; color: #444444; background-color: #f7f7f7; padding: 2px 8px 2px 8px; box-sizing: border-box; text-align: center; vertical-align: middle; border-top: 1px solid #d2d2d2; border-right: 1px solid #d2d2d2; border-bottom: 1px solid #d2d2d2; border-left: 1px solid #d2d2d2
+                  td  display: table-cell; color: #444444; background-color: #f7f7f7; padding: 2px 8px 2px 8px; box-sizing: border-box; text-align: center; vertical-align: middle; border-top: 1px solid #d2d2d2; border-right: 1px solid #d2d2d2; border-bottom: 1px solid #d2d2d2; border-left: 1px solid #d2d2d2
+                  td  display: table-cell; color: #444444; background-color: #f7f7f7; padding: 2px 8px 2px 8px; box-sizing: border-box; text-align: center; vertical-align: middle; border-top: 1px solid #d2d2d2; border-right: 1px solid #d2d2d2; border-bottom: 1px solid #d2d2d2; border-left: 1px solid #d2d2d2
+                tr  display: table-row; color: #444444; box-sizing: border-box; vertical-align: middle
+                  td  display: table-cell; color: #444444; padding: 2px 8px 2px 8px; box-sizing: border-box; text-align: center; vertical-align: middle; border-top: 1px solid #d2d2d2; border-right: 1px solid #d2d2d2; border-bottom: 1px solid #d2d2d2; border-left: 1px solid #d2d2d2
+                  td  display: table-cell; color: #444444; padding: 2px 8px 2px 8px; box-sizing: border-box; text-align: center; vertical-align: middle; border-top: 1px solid #d2d2d2; border-right: 1px solid #d2d2d2; border-bottom: 1px solid #d2d2d2; border-left: 1px solid #d2d2d2
+                  td  display: table-cell; color: #444444; padding: 2px 8px 2px 8px; box-sizing: border-box; text-align: center; vertical-align: middle; border-top: 1px solid #d2d2d2; border-right: 1px solid #d2d2d2; border-bottom: 1px solid #d2d2d2; border-left: 1px solid #d2d2d2
+                  td  display: table-cell; color: #444444; padding: 2px 8px 2px 8px; box-sizing: border-box; text-align: center; vertical-align: middle; border-top: 1px solid #d2d2d2; border-right: 1px solid #d2d2d2; border-bottom: 1px solid #d2d2d2; border-left: 1px solid #d2d2d2
+            p  display: block; color: #444444; margin: 0px 0px 15px 0px; box-sizing: border-box
+            p  display: block; color: #444444; margin: 0px 0px 15px 0px; box-sizing: border-box
+              a  display: inline; color: #2a7ae2; box-sizing: border-box
+            h3#approved-rfcs  display: block; color: #444444; font-weight: 700; margin: 0px 0px 15px 0px; box-sizing: border-box
+              a  display: inline; color: #444444; font-weight: 700; box-sizing: border-box
+              a  display: inline; color: #2a7ae2; font-weight: 700; box-sizing: border-box
+            p  display: block; color: #444444; margin: 0px 0px 15px 0px; box-sizing: border-box
+              a  display: inline; color: #2a7ae2; box-sizing: border-box
+            ul  display: block; color: #444444; margin: 0px 0px 15px 30px; box-sizing: border-box
+              li  display: list-item; color: #444444; box-sizing: border-box
+                a  display: inline; color: #2a7ae2; box-sizing: border-box
+            h3#final-comment-period  display: block; color: #444444; font-weight: 700; margin: 0px 0px 15px 0px; box-sizing: border-box
+              a  display: inline; color: #444444; font-weight: 700; box-sizing: border-box
+            p  display: block; color: #444444; margin: 0px 0px 15px 0px; box-sizing: border-box
+              a  display: inline; color: #2a7ae2; box-sizing: border-box
+            h4#tracking-issues-prs  display: block; color: #444444; font-weight: 700; margin: 0px 0px 15px 0px; box-sizing: border-box
+              a  display: inline; color: #444444; font-weight: 700; box-sizing: border-box
+            h5#rust  display: block; color: #444444; font-weight: 700; margin: 0px 0px 15px 0px; box-sizing: border-box
+              a  display: inline; color: #444444; font-weight: 700; box-sizing: border-box
+              a  display: inline; color: #2a7ae2; font-weight: 700; box-sizing: border-box
+            ul  display: block; color: #444444; margin: 0px 0px 15px 30px; box-sizing: border-box
+              li  display: list-item; color: #444444; box-sizing: border-box
+                a  display: inline; color: #2a7ae2; box-sizing: border-box
+                  code  display: inline; color: #c7254e; background-color: #eeeeff; padding: 1px 5px 1px 5px; box-sizing: border-box; border-top: 1px solid #e8e8e8; border-right: 1px solid #e8e8e8; border-bottom: 1px solid #e8e8e8; border-left: 1px solid #e8e8e8
+                  code  display: inline; color: #c7254e; background-color: #eeeeff; padding: 1px 5px 1px 5px; box-sizing: border-box; border-top: 1px solid #e8e8e8; border-right: 1px solid #e8e8e8; border-bottom: 1px solid #e8e8e8; border-left: 1px solid #e8e8e8
+                  code  display: inline; color: #c7254e; background-color: #eeeeff; padding: 1px 5px 1px 5px; box-sizing: border-box; border-top: 1px solid #e8e8e8; border-right: 1px solid #e8e8e8; border-bottom: 1px solid #e8e8e8; border-left: 1px solid #e8e8e8
+                  code  display: inline; color: #c7254e; background-color: #eeeeff; padding: 1px 5px 1px 5px; box-sizing: border-box; border-top: 1px solid #e8e8e8; border-right: 1px solid #e8e8e8; border-bottom: 1px solid #e8e8e8; border-left: 1px solid #e8e8e8
+              li  display: list-item; color: #444444; box-sizing: border-box
+                a  display: inline; color: #2a7ae2; box-sizing: border-box
+                  code  display: inline; color: #c7254e; background-color: #eeeeff; padding: 1px 5px 1px 5px; box-sizing: border-box; border-top: 1px solid #e8e8e8; border-right: 1px solid #e8e8e8; border-bottom: 1px solid #e8e8e8; border-left: 1px solid #e8e8e8
+                  code  display: inline; color: #c7254e; background-color: #eeeeff; padding: 1px 5px 1px 5px; box-sizing: border-box; border-top: 1px solid #e8e8e8; border-right: 1px solid #e8e8e8; border-bottom: 1px solid #e8e8e8; border-left: 1px solid #e8e8e8
+                  code  display: inline; color: #c7254e; background-color: #eeeeff; padding: 1px 5px 1px 5px; box-sizing: border-box; border-top: 1px solid #e8e8e8; border-right: 1px solid #e8e8e8; border-bottom: 1px solid #e8e8e8; border-left: 1px solid #e8e8e8
+                  code  display: inline; color: #c7254e; background-color: #eeeeff; padding: 1px 5px 1px 5px; box-sizing: border-box; border-top: 1px solid #e8e8e8; border-right: 1px solid #e8e8e8; border-bottom: 1px solid #e8e8e8; border-left: 1px solid #e8e8e8
+                  code  display: inline; color: #c7254e; background-color: #eeeeff; padding: 1px 5px 1px 5px; box-sizing: border-box; border-top: 1px solid #e8e8e8; border-right: 1px solid #e8e8e8; border-bottom: 1px solid #e8e8e8; border-left: 1px solid #e8e8e8
+                  code  display: inline; color: #c7254e; background-color: #eeeeff; padding: 1px 5px 1px 5px; box-sizing: border-box; border-top: 1px solid #e8e8e8; border-right: 1px solid #e8e8e8; border-bottom: 1px solid #e8e8e8; border-left: 1px solid #e8e8e8
+                  code  display: inline; color: #c7254e; background-color: #eeeeff; padding: 1px 5px 1px 5px; box-sizing: border-box; border-top: 1px solid #e8e8e8; border-right: 1px solid #e8e8e8; border-bottom: 1px solid #e8e8e8; border-left: 1px solid #e8e8e8
+              li  display: list-item; color: #444444; box-sizing: border-box
+                a  display: inline; color: #2a7ae2; box-sizing: border-box
+              li  display: list-item; color: #444444; box-sizing: border-box
+                a  display: inline; color: #2a7ae2; box-sizing: border-box
+              li  display: list-item; color: #444444; box-sizing: border-box
+                a  display: inline; color: #2a7ae2; box-sizing: border-box
+                  code  display: inline; color: #c7254e; background-color: #eeeeff; padding: 1px 5px 1px 5px; box-sizing: border-box; border-top: 1px solid #e8e8e8; border-right: 1px solid #e8e8e8; border-bottom: 1px solid #e8e8e8; border-left: 1px solid #e8e8e8
+              li  display: list-item; color: #444444; box-sizing: border-box
+                a  display: inline; color: #2a7ae2; box-sizing: border-box
+                  code  display: inline; color: #c7254e; background-color: #eeeeff; padding: 1px 5px 1px 5px; box-sizing: border-box; border-top: 1px solid #e8e8e8; border-right: 1px solid #e8e8e8; border-bottom: 1px solid #e8e8e8; border-left: 1px solid #e8e8e8
+              li  display: list-item; color: #444444; box-sizing: border-box
+                a  display: inline; color: #2a7ae2; box-sizing: border-box
+              li  display: list-item; color: #444444; box-sizing: border-box
+                a  display: inline; color: #2a7ae2; box-sizing: border-box
+                  code  display: inline; color: #c7254e; background-color: #eeeeff; padding: 1px 5px 1px 5px; box-sizing: border-box; border-top: 1px solid #e8e8e8; border-right: 1px solid #e8e8e8; border-bottom: 1px solid #e8e8e8; border-left: 1px solid #e8e8e8
+                  code  display: inline; color: #c7254e; background-color: #eeeeff; padding: 1px 5px 1px 5px; box-sizing: border-box; border-top: 1px solid #e8e8e8; border-right: 1px solid #e8e8e8; border-bottom: 1px solid #e8e8e8; border-left: 1px solid #e8e8e8
+              li  display: list-item; color: #444444; box-sizing: border-box
+                a  display: inline; color: #2a7ae2; box-sizing: border-box
+                  code  display: inline; color: #c7254e; background-color: #eeeeff; padding: 1px 5px 1px 5px; box-sizing: border-box; border-top: 1px solid #e8e8e8; border-right: 1px solid #e8e8e8; border-bottom: 1px solid #e8e8e8; border-left: 1px solid #e8e8e8
+                  code  display: inline; color: #c7254e; background-color: #eeeeff; padding: 1px 5px 1px 5px; box-sizing: border-box; border-top: 1px solid #e8e8e8; border-right: 1px solid #e8e8e8; border-bottom: 1px solid #e8e8e8; border-left: 1px solid #e8e8e8
+              li  display: list-item; color: #444444; box-sizing: border-box
+                a  display: inline; color: #2a7ae2; box-sizing: border-box
+              li  display: list-item; color: #444444; box-sizing: border-box
+                a  display: inline; color: #2a7ae2; box-sizing: border-box
+              li  display: list-item; color: #444444; box-sizing: border-box
+                a  display: inline; color: #2a7ae2; box-sizing: border-box
+              li  display: list-item; color: #444444; box-sizing: border-box
+                a  display: inline; color: #2a7ae2; box-sizing: border-box
+                  code  display: inline; color: #c7254e; background-color: #eeeeff; padding: 1px 5px 1px 5px; box-sizing: border-box; border-top: 1px solid #e8e8e8; border-right: 1px solid #e8e8e8; border-bottom: 1px solid #e8e8e8; border-left: 1px solid #e8e8e8
+              li  display: list-item; color: #444444; box-sizing: border-box
+                a  display: inline; color: #2a7ae2; box-sizing: border-box
+            h5#cargo_1  display: block; color: #444444; font-weight: 700; margin: 0px 0px 15px 0px; box-sizing: border-box
+              a  display: inline; color: #444444; font-weight: 700; box-sizing: border-box
+              a  display: inline; color: #2a7ae2; font-weight: 700; box-sizing: border-box
+            ul  display: block; color: #444444; margin: 0px 0px 15px 30px; box-sizing: border-box
+              li  display: list-item; color: #444444; box-sizing: border-box
+                a  display: inline; color: #2a7ae2; box-sizing: border-box
+              li  display: list-item; color: #444444; box-sizing: border-box
+                a  display: inline; color: #2a7ae2; box-sizing: border-box
+                  code  display: inline; color: #c7254e; background-color: #eeeeff; padding: 1px 5px 1px 5px; box-sizing: border-box; border-top: 1px solid #e8e8e8; border-right: 1px solid #e8e8e8; border-bottom: 1px solid #e8e8e8; border-left: 1px solid #e8e8e8
+              li  display: list-item; color: #444444; box-sizing: border-box
+                a  display: inline; color: #2a7ae2; box-sizing: border-box
+              li  display: list-item; color: #444444; box-sizing: border-box
+                a  display: inline; color: #2a7ae2; box-sizing: border-box
+                  code  display: inline; color: #c7254e; background-color: #eeeeff; padding: 1px 5px 1px 5px; box-sizing: border-box; border-top: 1px solid #e8e8e8; border-right: 1px solid #e8e8e8; border-bottom: 1px solid #e8e8e8; border-left: 1px solid #e8e8e8
+              li  display: list-item; color: #444444; box-sizing: border-box
+                a  display: inline; color: #2a7ae2; box-sizing: border-box
+              li  display: list-item; color: #444444; box-sizing: border-box
+                a  display: inline; color: #2a7ae2; box-sizing: border-box
+            h5#compiler-team-mcps-only  display: block; color: #444444; font-weight: 700; margin: 0px 0px 15px 0px; box-sizing: border-box
+              a  display: inline; color: #444444; font-weight: 700; box-sizing: border-box
+              a  display: inline; color: #2a7ae2; font-weight: 700; box-sizing: border-box
+              a  display: inline; color: #2a7ae2; font-weight: 700; box-sizing: border-box
+            ul  display: block; color: #444444; margin: 0px 0px 15px 30px; box-sizing: border-box
+              li  display: list-item; color: #444444; box-sizing: border-box
+                a  display: inline; color: #2a7ae2; box-sizing: border-box
+              li  display: list-item; color: #444444; box-sizing: border-box
+                a  display: inline; color: #2a7ae2; box-sizing: border-box
+            h5#leadership-council  display: block; color: #444444; font-weight: 700; margin: 0px 0px 15px 0px; box-sizing: border-box
+              a  display: inline; color: #444444; font-weight: 700; box-sizing: border-box
+              a  display: inline; color: #2a7ae2; font-weight: 700; box-sizing: border-box
+            ul  display: block; color: #444444; margin: 0px 0px 15px 30px; box-sizing: border-box
+              li  display: list-item; color: #444444; box-sizing: border-box
+                a  display: inline; color: #2a7ae2; box-sizing: border-box
+            p  display: block; color: #444444; margin: 0px 0px 15px 0px; box-sizing: border-box
+              em  display: inline; color: #444444; font-style: italic; box-sizing: border-box
+                a  display: inline; color: #2a7ae2; font-style: italic; box-sizing: border-box
+                a  display: inline; color: #2a7ae2; font-style: italic; box-sizing: border-box
+                a  display: inline; color: #2a7ae2; font-style: italic; box-sizing: border-box
+                a  display: inline; color: #2a7ae2; font-style: italic; box-sizing: border-box
+            h3#new-and-updated-rfcs  display: block; color: #444444; font-weight: 700; margin: 0px 0px 15px 0px; box-sizing: border-box
+              a  display: inline; color: #444444; font-weight: 700; box-sizing: border-box
+              a  display: inline; color: #2a7ae2; font-weight: 700; box-sizing: border-box
+            ul  display: block; color: #444444; margin: 0px 0px 15px 30px; box-sizing: border-box
+              li  display: list-item; color: #444444; box-sizing: border-box
+                em  display: inline; color: #444444; font-style: italic; box-sizing: border-box
+            h2#upcoming-events  display: block; color: #444444; font-weight: 700; text-decoration-line: underline; margin: 0px 0px 15px 0px; box-sizing: border-box
+              a  display: inline; color: #444444; font-weight: 700; box-sizing: border-box
+            p  display: block; color: #444444; margin: 0px 0px 15px 0px; box-sizing: border-box
+            h3#virtual  display: block; color: #444444; font-weight: 700; margin: 0px 0px 15px 0px; box-sizing: border-box
+              a  display: inline; color: #444444; font-weight: 700; box-sizing: border-box
+            ul  display: block; color: #444444; margin: 0px 0px 15px 30px; box-sizing: border-box
+              li  display: list-item; color: #444444; box-sizing: border-box
+                a  display: inline; color: #2a7ae2; box-sizing: border-box
+                ul  display: block; color: #444444; margin: 0px 0px 0px 30px; box-sizing: border-box; list-style-type: circle
+                  li  display: list-item; color: #444444; box-sizing: border-box; list-style-type: circle
+                    a  display: inline; color: #2a7ae2; box-sizing: border-box; list-style-type: circle
+                      strong  display: inline; color: #2a7ae2; font-weight: 700; box-sizing: border-box; list-style-type: circle
+              li  display: list-item; color: #444444; box-sizing: border-box
+                a  display: inline; color: #2a7ae2; box-sizing: border-box
+                ul  display: block; color: #444444; margin: 0px 0px 0px 30px; box-sizing: border-box; list-style-type: circle
+                  li  display: list-item; color: #444444; box-sizing: border-box; list-style-type: circle
+                    a  display: inline; color: #2a7ae2; box-sizing: border-box; list-style-type: circle
+                      strong  display: inline; color: #2a7ae2; font-weight: 700; box-sizing: border-box; list-style-type: circle
+              li  display: list-item; color: #444444; box-sizing: border-box
+                a  display: inline; color: #2a7ae2; box-sizing: border-box
+                ul  display: block; color: #444444; margin: 0px 0px 0px 30px; box-sizing: border-box; list-style-type: circle
+                  li  display: list-item; color: #444444; box-sizing: border-box; list-style-type: circle
+                    a  display: inline; color: #2a7ae2; box-sizing: border-box; list-style-type: circle
+                      strong  display: inline; color: #2a7ae2; font-weight: 700; box-sizing: border-box; list-style-type: circle
+              li  display: list-item; color: #444444; box-sizing: border-box
+                a  display: inline; color: #2a7ae2; box-sizing: border-box
+                ul  display: block; color: #444444; margin: 0px 0px 0px 30px; box-sizing: border-box; list-style-type: circle
+                  li  display: list-item; color: #444444; box-sizing: border-box; list-style-type: circle
+                    a  display: inline; color: #2a7ae2; box-sizing: border-box; list-style-type: circle
+                      strong  display: inline; color: #2a7ae2; font-weight: 700; box-sizing: border-box; list-style-type: circle
+              li  display: list-item; color: #444444; box-sizing: border-box
+                a  display: inline; color: #2a7ae2; box-sizing: border-box
+                ul  display: block; color: #444444; margin: 0px 0px 0px 30px; box-sizing: border-box; list-style-type: circle
+                  li  display: list-item; color: #444444; box-sizing: border-box; list-style-type: circle
+                    a  display: inline; color: #2a7ae2; box-sizing: border-box; list-style-type: circle
+                      strong  display: inline; color: #2a7ae2; font-weight: 700; box-sizing: border-box; list-style-type: circle
+              li  display: list-item; color: #444444; box-sizing: border-box
+                a  display: inline; color: #2a7ae2; box-sizing: border-box
+                ul  display: block; color: #444444; margin: 0px 0px 0px 30px; box-sizing: border-box; list-style-type: circle
+                  li  display: list-item; color: #444444; box-sizing: border-box; list-style-type: circle
+                    a  display: inline; color: #2a7ae2; box-sizing: border-box; list-style-type: circle
+                      strong  display: inline; color: #2a7ae2; font-weight: 700; box-sizing: border-box; list-style-type: circle
+              li  display: list-item; color: #444444; box-sizing: border-box
+                a  display: inline; color: #2a7ae2; box-sizing: border-box
+                ul  display: block; color: #444444; margin: 0px 0px 0px 30px; box-sizing: border-box; list-style-type: circle
+                  li  display: list-item; color: #444444; box-sizing: border-box; list-style-type: circle
+                    a  display: inline; color: #2a7ae2; box-sizing: border-box; list-style-type: circle
+                      strong  display: inline; color: #2a7ae2; font-weight: 700; box-sizing: border-box; list-style-type: circle
+              li  display: list-item; color: #444444; box-sizing: border-box
+                a  display: inline; color: #2a7ae2; box-sizing: border-box
+                ul  display: block; color: #444444; margin: 0px 0px 0px 30px; box-sizing: border-box; list-style-type: circle
+                  li  display: list-item; color: #444444; box-sizing: border-box; list-style-type: circle
+                    a  display: inline; color: #2a7ae2; box-sizing: border-box; list-style-type: circle
+                      strong  display: inline; color: #2a7ae2; font-weight: 700; box-sizing: border-box; list-style-type: circle
+              li  display: list-item; color: #444444; box-sizing: border-box
+                a  display: inline; color: #2a7ae2; box-sizing: border-box
+                ul  display: block; color: #444444; margin: 0px 0px 0px 30px; box-sizing: border-box; list-style-type: circle
+                  li  display: list-item; color: #444444; box-sizing: border-box; list-style-type: circle
+                    a  display: inline; color: #2a7ae2; box-sizing: border-box; list-style-type: circle
+                      strong  display: inline; color: #2a7ae2; font-weight: 700; box-sizing: border-box; list-style-type: circle
+              li  display: list-item; color: #444444; box-sizing: border-box
+                a  display: inline; color: #2a7ae2; box-sizing: border-box
+                ul  display: block; color: #444444; margin: 0px 0px 0px 30px; box-sizing: border-box; list-style-type: circle
+                  li  display: list-item; color: #444444; box-sizing: border-box; list-style-type: circle
+                    a  display: inline; color: #2a7ae2; box-sizing: border-box; list-style-type: circle
+                      strong  display: inline; color: #2a7ae2; font-weight: 700; box-sizing: border-box; list-style-type: circle
+              li  display: list-item; color: #444444; box-sizing: border-box
+                a  display: inline; color: #2a7ae2; box-sizing: border-box
+                ul  display: block; color: #444444; margin: 0px 0px 0px 30px; box-sizing: border-box; list-style-type: circle
+                  li  display: list-item; color: #444444; box-sizing: border-box; list-style-type: circle
+                    a  display: inline; color: #2a7ae2; box-sizing: border-box; list-style-type: circle
+                      strong  display: inline; color: #2a7ae2; font-weight: 700; box-sizing: border-box; list-style-type: circle
+              li  display: list-item; color: #444444; box-sizing: border-box
+                a  display: inline; color: #2a7ae2; box-sizing: border-box
+                ul  display: block; color: #444444; margin: 0px 0px 0px 30px; box-sizing: border-box; list-style-type: circle
+                  li  display: list-item; color: #444444; box-sizing: border-box; list-style-type: circle
+                    a  display: inline; color: #2a7ae2; box-sizing: border-box; list-style-type: circle
+                      strong  display: inline; color: #2a7ae2; font-weight: 700; box-sizing: border-box; list-style-type: circle
+              li  display: list-item; color: #444444; box-sizing: border-box
+                a  display: inline; color: #2a7ae2; box-sizing: border-box
+                ul  display: block; color: #444444; margin: 0px 0px 0px 30px; box-sizing: border-box; list-style-type: circle
+                  li  display: list-item; color: #444444; box-sizing: border-box; list-style-type: circle
+                    a  display: inline; color: #2a7ae2; box-sizing: border-box; list-style-type: circle
+                      strong  display: inline; color: #2a7ae2; font-weight: 700; box-sizing: border-box; list-style-type: circle
+              li  display: list-item; color: #444444; box-sizing: border-box
+                a  display: inline; color: #2a7ae2; box-sizing: border-box
+                ul  display: block; color: #444444; margin: 0px 0px 0px 30px; box-sizing: border-box; list-style-type: circle
+                  li  display: list-item; color: #444444; box-sizing: border-box; list-style-type: circle
+                    a  display: inline; color: #2a7ae2; box-sizing: border-box; list-style-type: circle
+                      strong  display: inline; color: #2a7ae2; font-weight: 700; box-sizing: border-box; list-style-type: circle
+              li  display: list-item; color: #444444; box-sizing: border-box
+                a  display: inline; color: #2a7ae2; box-sizing: border-box
+                ul  display: block; color: #444444; margin: 0px 0px 0px 30px; box-sizing: border-box; list-style-type: circle
+                  li  display: list-item; color: #444444; box-sizing: border-box; list-style-type: circle
+                    a  display: inline; color: #2a7ae2; box-sizing: border-box; list-style-type: circle
+                      strong  display: inline; color: #2a7ae2; font-weight: 700; box-sizing: border-box; list-style-type: circle
+              li  display: list-item; color: #444444; box-sizing: border-box
+                a  display: inline; color: #2a7ae2; box-sizing: border-box
+                ul  display: block; color: #444444; margin: 0px 0px 0px 30px; box-sizing: border-box; list-style-type: circle
+                  li  display: list-item; color: #444444; box-sizing: border-box; list-style-type: circle
+                    a  display: inline; color: #2a7ae2; box-sizing: border-box; list-style-type: circle
+                      strong  display: inline; color: #2a7ae2; font-weight: 700; box-sizing: border-box; list-style-type: circle
+              li  display: list-item; color: #444444; box-sizing: border-box
+                a  display: inline; color: #2a7ae2; box-sizing: border-box
+                ul  display: block; color: #444444; margin: 0px 0px 0px 30px; box-sizing: border-box; list-style-type: circle
+                  li  display: list-item; color: #444444; box-sizing: border-box; list-style-type: circle
+                    a  display: inline; color: #2a7ae2; box-sizing: border-box; list-style-type: circle
+                      strong  display: inline; color: #2a7ae2; font-weight: 700; box-sizing: border-box; list-style-type: circle
+              li  display: list-item; color: #444444; box-sizing: border-box
+                a  display: inline; color: #2a7ae2; box-sizing: border-box
+                ul  display: block; color: #444444; margin: 0px 0px 0px 30px; box-sizing: border-box; list-style-type: circle
+                  li  display: list-item; color: #444444; box-sizing: border-box; list-style-type: circle
+                    a  display: inline; color: #2a7ae2; box-sizing: border-box; list-style-type: circle
+                      strong  display: inline; color: #2a7ae2; font-weight: 700; box-sizing: border-box; list-style-type: circle
+              li  display: list-item; color: #444444; box-sizing: border-box
+                a  display: inline; color: #2a7ae2; box-sizing: border-box
+                ul  display: block; color: #444444; margin: 0px 0px 0px 30px; box-sizing: border-box; list-style-type: circle
+                  li  display: list-item; color: #444444; box-sizing: border-box; list-style-type: circle
+                    a  display: inline; color: #2a7ae2; box-sizing: border-box; list-style-type: circle
+                      strong  display: inline; color: #2a7ae2; font-weight: 700; box-sizing: border-box; list-style-type: circle
+            h3#asia  display: block; color: #444444; font-weight: 700; margin: 0px 0px 15px 0px; box-sizing: border-box
+              a  display: inline; color: #444444; font-weight: 700; box-sizing: border-box
+            ul  display: block; color: #444444; margin: 0px 0px 15px 30px; box-sizing: border-box
+              li  display: list-item; color: #444444; box-sizing: border-box
+                a  display: inline; color: #2a7ae2; box-sizing: border-box
+                ul  display: block; color: #444444; margin: 0px 0px 0px 30px; box-sizing: border-box; list-style-type: circle
+                  li  display: list-item; color: #444444; box-sizing: border-box; list-style-type: circle
+                    a  display: inline; color: #2a7ae2; box-sizing: border-box; list-style-type: circle
+                      strong  display: inline; color: #2a7ae2; font-weight: 700; box-sizing: border-box; list-style-type: circle
+              li  display: list-item; color: #444444; box-sizing: border-box
+                a  display: inline; color: #2a7ae2; box-sizing: border-box
+                ul  display: block; color: #444444; margin: 0px 0px 0px 30px; box-sizing: border-box; list-style-type: circle
+                  li  display: list-item; color: #444444; box-sizing: border-box; list-style-type: circle
+                    a  display: inline; color: #2a7ae2; box-sizing: border-box; list-style-type: circle
+                      strong  display: inline; color: #2a7ae2; font-weight: 700; box-sizing: border-box; list-style-type: circle
+            h3#europe  display: block; color: #444444; font-weight: 700; margin: 0px 0px 15px 0px; box-sizing: border-box
+              a  display: inline; color: #444444; font-weight: 700; box-sizing: border-box
+            ul  display: block; color: #444444; margin: 0px 0px 15px 30px; box-sizing: border-box
+              li  display: list-item; color: #444444; box-sizing: border-box
+                a  display: inline; color: #2a7ae2; box-sizing: border-box
+                ul  display: block; color: #444444; margin: 0px 0px 0px 30px; box-sizing: border-box; list-style-type: circle
+                  li  display: list-item; color: #444444; box-sizing: border-box; list-style-type: circle
+                    a  display: inline; color: #2a7ae2; box-sizing: border-box; list-style-type: circle
+                      strong  display: inline; color: #2a7ae2; font-weight: 700; box-sizing: border-box; list-style-type: circle
+              li  display: list-item; color: #444444; box-sizing: border-box
+                a  display: inline; color: #2a7ae2; box-sizing: border-box
+                ul  display: block; color: #444444; margin: 0px 0px 0px 30px; box-sizing: border-box; list-style-type: circle
+                  li  display: list-item; color: #444444; box-sizing: border-box; list-style-type: circle
+                    a  display: inline; color: #2a7ae2; box-sizing: border-box; list-style-type: circle
+                      strong  display: inline; color: #2a7ae2; font-weight: 700; box-sizing: border-box; list-style-type: circle
+              li  display: list-item; color: #444444; box-sizing: border-box
+                a  display: inline; color: #2a7ae2; box-sizing: border-box
+                ul  display: block; color: #444444; margin: 0px 0px 0px 30px; box-sizing: border-box; list-style-type: circle
+                  li  display: list-item; color: #444444; box-sizing: border-box; list-style-type: circle
+                    a  display: inline; color: #2a7ae2; box-sizing: border-box; list-style-type: circle
+                      strong  display: inline; color: #2a7ae2; font-weight: 700; box-sizing: border-box; list-style-type: circle
+              li  display: list-item; color: #444444; box-sizing: border-box
+                a  display: inline; color: #2a7ae2; box-sizing: border-box
+                ul  display: block; color: #444444; margin: 0px 0px 0px 30px; box-sizing: border-box; list-style-type: circle
+                  li  display: list-item; color: #444444; box-sizing: border-box; list-style-type: circle
+                    a  display: inline; color: #2a7ae2; box-sizing: border-box; list-style-type: circle
+                      strong  display: inline; color: #2a7ae2; font-weight: 700; box-sizing: border-box; list-style-type: circle
+              li  display: list-item; color: #444444; box-sizing: border-box
+                a  display: inline; color: #2a7ae2; box-sizing: border-box
+                ul  display: block; color: #444444; margin: 0px 0px 0px 30px; box-sizing: border-box; list-style-type: circle
+                  li  display: list-item; color: #444444; box-sizing: border-box; list-style-type: circle
+                    a  display: inline; color: #2a7ae2; box-sizing: border-box; list-style-type: circle
+                      strong  display: inline; color: #2a7ae2; font-weight: 700; box-sizing: border-box; list-style-type: circle
+              li  display: list-item; color: #444444; box-sizing: border-box
+                a  display: inline; color: #2a7ae2; box-sizing: border-box
+                ul  display: block; color: #444444; margin: 0px 0px 0px 30px; box-sizing: border-box; list-style-type: circle
+                  li  display: list-item; color: #444444; box-sizing: border-box; list-style-type: circle
+                    a  display: inline; color: #2a7ae2; box-sizing: border-box; list-style-type: circle
+                      strong  display: inline; color: #2a7ae2; font-weight: 700; box-sizing: border-box; list-style-type: circle
+            h3#north-america  display: block; color: #444444; font-weight: 700; margin: 0px 0px 15px 0px; box-sizing: border-box
+              a  display: inline; color: #444444; font-weight: 700; box-sizing: border-box
+            ul  display: block; color: #444444; margin: 0px 0px 15px 30px; box-sizing: border-box
+              li  display: list-item; color: #444444; box-sizing: border-box
+                a  display: inline; color: #2a7ae2; box-sizing: border-box
+                ul  display: block; color: #444444; margin: 0px 0px 0px 30px; box-sizing: border-box; list-style-type: circle
+                  li  display: list-item; color: #444444; box-sizing: border-box; list-style-type: circle
+                    a  display: inline; color: #2a7ae2; box-sizing: border-box; list-style-type: circle
+                      strong  display: inline; color: #2a7ae2; font-weight: 700; box-sizing: border-box; list-style-type: circle
+              li  display: list-item; color: #444444; box-sizing: border-box
+                a  display: inline; color: #2a7ae2; box-sizing: border-box
+                ul  display: block; color: #444444; margin: 0px 0px 0px 30px; box-sizing: border-box; list-style-type: circle
+                  li  display: list-item; color: #444444; box-sizing: border-box; list-style-type: circle
+                    a  display: inline; color: #2a7ae2; box-sizing: border-box; list-style-type: circle
+                      strong  display: inline; color: #2a7ae2; font-weight: 700; box-sizing: border-box; list-style-type: circle
+              li  display: list-item; color: #444444; box-sizing: border-box
+                a  display: inline; color: #2a7ae2; box-sizing: border-box
+                ul  display: block; color: #444444; margin: 0px 0px 0px 30px; box-sizing: border-box; list-style-type: circle
+                  li  display: list-item; color: #444444; box-sizing: border-box; list-style-type: circle
+                    a  display: inline; color: #2a7ae2; box-sizing: border-box; list-style-type: circle
+                      strong  display: inline; color: #2a7ae2; font-weight: 700; box-sizing: border-box; list-style-type: circle
+              li  display: list-item; color: #444444; box-sizing: border-box
+                a  display: inline; color: #2a7ae2; box-sizing: border-box
+                ul  display: block; color: #444444; margin: 0px 0px 0px 30px; box-sizing: border-box; list-style-type: circle
+                  li  display: list-item; color: #444444; box-sizing: border-box; list-style-type: circle
+                    a  display: inline; color: #2a7ae2; box-sizing: border-box; list-style-type: circle
+                      strong  display: inline; color: #2a7ae2; font-weight: 700; box-sizing: border-box; list-style-type: circle
+              li  display: list-item; color: #444444; box-sizing: border-box
+                a  display: inline; color: #2a7ae2; box-sizing: border-box
+                ul  display: block; color: #444444; margin: 0px 0px 0px 30px; box-sizing: border-box; list-style-type: circle
+                  li  display: list-item; color: #444444; box-sizing: border-box; list-style-type: circle
+                    a  display: inline; color: #2a7ae2; box-sizing: border-box; list-style-type: circle
+                      strong  display: inline; color: #2a7ae2; font-weight: 700; box-sizing: border-box; list-style-type: circle
+              li  display: list-item; color: #444444; box-sizing: border-box
+                a  display: inline; color: #2a7ae2; box-sizing: border-box
+                ul  display: block; color: #444444; margin: 0px 0px 0px 30px; box-sizing: border-box; list-style-type: circle
+                  li  display: list-item; color: #444444; box-sizing: border-box; list-style-type: circle
+                    a  display: inline; color: #2a7ae2; box-sizing: border-box; list-style-type: circle
+                      strong  display: inline; color: #2a7ae2; font-weight: 700; box-sizing: border-box; list-style-type: circle
+              li  display: list-item; color: #444444; box-sizing: border-box
+                a  display: inline; color: #2a7ae2; box-sizing: border-box
+                ul  display: block; color: #444444; margin: 0px 0px 0px 30px; box-sizing: border-box; list-style-type: circle
+                  li  display: list-item; color: #444444; box-sizing: border-box; list-style-type: circle
+                    a  display: inline; color: #2a7ae2; box-sizing: border-box; list-style-type: circle
+                      strong  display: inline; color: #2a7ae2; font-weight: 700; box-sizing: border-box; list-style-type: circle
+            h3#south-america  display: block; color: #444444; font-weight: 700; margin: 0px 0px 15px 0px; box-sizing: border-box
+              a  display: inline; color: #444444; font-weight: 700; box-sizing: border-box
+            ul  display: block; color: #444444; margin: 0px 0px 15px 30px; box-sizing: border-box
+              li  display: list-item; color: #444444; box-sizing: border-box
+                a  display: inline; color: #2a7ae2; box-sizing: border-box
+                ul  display: block; color: #444444; margin: 0px 0px 0px 30px; box-sizing: border-box; list-style-type: circle
+                  li  display: list-item; color: #444444; box-sizing: border-box; list-style-type: circle
+                    a  display: inline; color: #2a7ae2; box-sizing: border-box; list-style-type: circle
+                      strong  display: inline; color: #2a7ae2; font-weight: 700; box-sizing: border-box; list-style-type: circle
+              li  display: list-item; color: #444444; box-sizing: border-box
+                a  display: inline; color: #2a7ae2; box-sizing: border-box
+                ul  display: block; color: #444444; margin: 0px 0px 0px 30px; box-sizing: border-box; list-style-type: circle
+                  li  display: list-item; color: #444444; box-sizing: border-box; list-style-type: circle
+                    a  display: inline; color: #2a7ae2; box-sizing: border-box; list-style-type: circle
+                      strong  display: inline; color: #2a7ae2; font-weight: 700; box-sizing: border-box; list-style-type: circle
+              li  display: list-item; color: #444444; box-sizing: border-box
+                a  display: inline; color: #2a7ae2; box-sizing: border-box
+                ul  display: block; color: #444444; margin: 0px 0px 0px 30px; box-sizing: border-box; list-style-type: circle
+                  li  display: list-item; color: #444444; box-sizing: border-box; list-style-type: circle
+                    a  display: inline; color: #2a7ae2; box-sizing: border-box; list-style-type: circle
+                      strong  display: inline; color: #2a7ae2; font-weight: 700; box-sizing: border-box; list-style-type: circle
+            p  display: block; color: #444444; margin: 0px 0px 15px 0px; box-sizing: border-box
+              a  display: inline; color: #2a7ae2; box-sizing: border-box
+              a  display: inline; color: #2a7ae2; box-sizing: border-box
+            h2#jobs  display: block; color: #444444; font-weight: 700; text-decoration-line: underline; margin: 0px 0px 15px 0px; box-sizing: border-box
+              a  display: inline; color: #444444; font-weight: 700; box-sizing: border-box
+            p  display: block; color: #444444; margin: 0px 0px 15px 0px; box-sizing: border-box
+              a  display: inline; color: #2a7ae2; box-sizing: border-box
+            h1#quote-of-the-week  display: block; color: #444444; font-weight: 700; text-decoration-line: underline; margin: 0px 0px 15px 0px; box-sizing: border-box
+              a  display: inline; color: #444444; font-weight: 700; box-sizing: border-box
+            blockquote  display: block; color: #828282; font-style: italic; margin: 0px 0px 15px 0px; padding: 0px 0px 0px 15px; box-sizing: border-box; border-left: 4px solid #e8e8e8
+              p  display: block; white-space: pre-line; color: #828282; font-style: italic; box-sizing: border-box
+            p  display: block; color: #444444; margin: 0px 0px 15px 0px; box-sizing: border-box
+              a  display: inline; color: #2a7ae2; box-sizing: border-box
+            p  display: block; color: #444444; margin: 0px 0px 15px 0px; box-sizing: border-box
+              a  display: inline; color: #2a7ae2; box-sizing: border-box
+            p  display: block; color: #444444; margin: 0px 0px 15px 0px; box-sizing: border-box
+              a  display: inline; color: #2a7ae2; box-sizing: border-box
+            p  display: block; color: #444444; margin: 0px 0px 15px 0px; box-sizing: border-box
+            ul  display: block; color: #444444; margin: 0px 0px 15px 30px; box-sizing: border-box
+              li  display: list-item; color: #444444; box-sizing: border-box
+                a  display: inline; color: #2a7ae2; box-sizing: border-box
+              li  display: list-item; color: #444444; box-sizing: border-box
+                a  display: inline; color: #2a7ae2; box-sizing: border-box
+              li  display: list-item; color: #444444; box-sizing: border-box
+                a  display: inline; color: #2a7ae2; box-sizing: border-box
+              li  display: list-item; color: #444444; box-sizing: border-box
+                a  display: inline; color: #2a7ae2; box-sizing: border-box
+              li  display: list-item; color: #444444; box-sizing: border-box
+                a  display: inline; color: #2a7ae2; box-sizing: border-box
+              li  display: list-item; color: #444444; box-sizing: border-box
+                a  display: inline; color: #2a7ae2; box-sizing: border-box
+              li  display: list-item; color: #444444; box-sizing: border-box
+                a  display: inline; color: #2a7ae2; box-sizing: border-box
+              li  display: list-item; color: #444444; box-sizing: border-box
+                a  display: inline; color: #2a7ae2; box-sizing: border-box
+              li  display: list-item; color: #444444; box-sizing: border-box
+                a  display: inline; color: #2a7ae2; box-sizing: border-box
+              li  display: list-item; color: #444444; box-sizing: border-box
+                a  display: inline; color: #2a7ae2; box-sizing: border-box
+              li  display: list-item; color: #444444; box-sizing: border-box
+                a  display: inline; color: #2a7ae2; box-sizing: border-box
+            p  display: block; color: #444444; margin: 0px 0px 15px 0px; box-sizing: border-box
+              em  display: inline; color: #444444; font-style: italic; box-sizing: border-box
+                a  display: inline; color: #2a7ae2; font-style: italic; box-sizing: border-box
+            p  display: block; color: #444444; margin: 0px 0px 15px 0px; box-sizing: border-box
+              small  display: inline; color: #444444; box-sizing: border-box
+                a  display: inline; color: #2a7ae2; box-sizing: border-box
+          nav  display: block; color: #444444; margin: 15px 0px 0px 0px; box-sizing: border-box; ::after clear: both; ::after content: " "
+            a  display: flex; color: #444444; box-sizing: border-box; float: left; align-items: center
+              span  display: inline-block; color: #444444; margin: 0px 6px 0px 0px; box-sizing: border-box
+              span  display: inline-block; color: #444444; box-sizing: border-box
+                span  display: block; color: #444444; box-sizing: border-box
+                span  display: inline; color: #2a7ae2; box-sizing: border-box
+        div  display: block; color: #444444; margin: 0px -15px 0px -15px; box-sizing: border-box; text-align: center; ::after clear: both; ::before content: " "; ::after content: " "
+          h3  display: block; color: #444444; font-weight: 700; margin: 0px 0px 15px 0px; box-sizing: border-box; text-align: center
+        div  display: block; color: #444444; margin: 0px -15px 0px -15px; box-sizing: border-box; ::after clear: both; ::before content: " "; ::after content: " "
+          div  display: block; color: #444444; padding: 0px 15px 0px 15px; box-sizing: border-box; position: relative
+          div  display: block; color: #444444; padding: 0px 15px 0px 15px; box-sizing: border-box; position: relative
+            form  display: block; color: #444444; box-sizing: border-box
+              div  display: block; color: #444444; box-sizing: border-box; position: absolute; inset: auto auto auto -5000px
+                input  display: inline-block; color: #444444; box-sizing: border-box
+              div  display: table; color: #444444; box-sizing: border-box; position: relative
+                input  display: block; color: #555555; background-color: #ffffff; padding: 10px 16px 10px 16px; width: 100%; height: 46px; box-sizing: border-box; position: relative; float: left; border-top: 1px solid #cccccc; border-right: 1px solid #cccccc; border-bottom: 1px solid #cccccc; border-left: 1px solid #cccccc
+                span  display: table-cell; white-space: nowrap; color: #444444; width: 1%; box-sizing: border-box; position: relative; vertical-align: middle
+                  input  display: inline-block; white-space: nowrap; color: #ffffff; background-color: #428bca; margin: 0px 0px 0px -1px; padding: 10px 16px 10px 16px; height: 46px; box-sizing: border-box; text-align: center; position: relative; vertical-align: middle; border-top: 1px solid #357ebd; border-right: 1px solid #357ebd; border-bottom: 1px solid #357ebd; border-left: 1px solid #357ebd
+              span  display: block; color: #737373; margin: 5px 0px 10px 0px; box-sizing: border-box
+          div  display: block; color: #444444; padding: 0px 15px 0px 15px; box-sizing: border-box; position: relative
+    footer  display: block; color: #444444; margin: 30px 0px 0px 0px; padding: 30px 0px 30px 0px; box-sizing: border-box; border-top: 1px solid #e8e8e8
+      div  display: block; color: #444444; margin: 0px auto 0px auto; padding: 0px 15px 0px 15px; max-width: 770px; box-sizing: border-box; ::after clear: both; ::before content: " "; ::after content: ""
+        div  display: block; color: #444444; margin: 0px -15px 0px -15px; box-sizing: border-box; ::after clear: both; ::before content: " "; ::after content: " "
+          div  display: block; color: #444444; padding: 0px 15px 0px 15px; width: 100%; box-sizing: border-box; position: relative; float: left
+            ul  display: block; color: #444444; margin: 0px 0px 15px 30px; box-sizing: border-box; list-style-type: none
+              li  display: list-item; color: #444444; box-sizing: border-box; list-style-type: none
+                a  display: inline; color: #2a7ae2; box-sizing: border-box; list-style-type: none
+              li  display: list-item; color: #444444; box-sizing: border-box; list-style-type: none
+                a  display: inline; color: #2a7ae2; box-sizing: border-box; list-style-type: none
+              li  display: list-item; color: #444444; box-sizing: border-box; list-style-type: none
+                a  display: inline; color: #2a7ae2; box-sizing: border-box; list-style-type: none
+              li  display: list-item; color: #444444; box-sizing: border-box; list-style-type: none
+                a  display: inline; color: #2a7ae2; box-sizing: border-box; list-style-type: none
+          div  display: block; color: #444444; padding: 0px 15px 0px 15px; width: 100%; box-sizing: border-box; position: relative; float: left
+            ul  display: block; color: #444444; margin: 0px 0px 15px 30px; box-sizing: border-box; list-style-type: none
+              li  display: list-item; color: #444444; box-sizing: border-box; list-style-type: none
+                a  display: inline; color: #2a7ae2; box-sizing: border-box; list-style-type: none
+              li  display: list-item; color: #444444; box-sizing: border-box; list-style-type: none
+                a  display: inline; color: #2a7ae2; box-sizing: border-box; list-style-type: none
+          div  display: block; color: #444444; padding: 0px 15px 0px 15px; width: 100%; box-sizing: border-box; position: relative; float: left
+            ul  display: block; color: #444444; margin: 0px 0px 15px 30px; box-sizing: border-box; list-style-type: none
+              li  display: list-item; color: #444444; box-sizing: border-box; list-style-type: none
+                a  display: inline; color: #2a7ae2; box-sizing: border-box; list-style-type: none
+              li  display: list-item; color: #444444; box-sizing: border-box; list-style-type: none
+                a  display: inline; color: #2a7ae2; box-sizing: border-box; list-style-type: none

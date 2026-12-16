@@ -1,0 +1,749 @@
+---
+source: tests/pages.rs
+expression: text
+input_file: tests/pages/real/twir-681.html
+---
+  [1]This Week in Rust
+
+
+
+     09 DEC 2026
+     [2]This Week in Rust 681
+
+
+     Hello and welcome to another issue of This Week in Rust! [3]Rust is a
+     programming language empowering everyone to build reliable and
+     efficient software. This is a weekly summary of its progress and
+     community. Want something mentioned? Tag us at
+     [4]@thisweekinrust.bsky.social on Bluesky or [5]@ThisWeekinRust on
+     mastodon.social, or [6]send us a pull request. Want to get involved?
+     [7]We love contributions.
+
+     This Week in Rust is openly developed [8]on GitHub and archives can be
+     viewed at [9]this-week-in-rust.org. If you find any errors in this
+     week's issue, [10]please submit a PR.
+
+     Want TWIR in your inbox? [11]Subscribe here.
+
+     [12]Updates from Rust Community
+
+     [13]Foundation
+
+       * [14]Rust, Post-Quantum Cryptography, and You
+       * [15]End of Year Rewind: RustConf 2026
+
+     [16]Newsletters
+
+       * [17]The Embedded Rustacean Issue #86
+       * [18]This Month in Rust OSDev: November 2026 | Rust OSDev
+
+     [19]Observations/Thoughts
+
+       * [20]Rust in production: from embedded systems to the cloud
+       * [21]A Year of Apache DataSketches in Rust
+       * [22]Fork Off: fixing an old Tarpaulin bug
+       * [23]Finding logic bugs without general-purpose bug oracles
+       * [24]A Month Of Rust
+       * [25]100+ Rust Statistics for 2027: Adoption, Jobs, and Trends
+       * [26]If you use Tokio, you should override the default allocator
+       * [27]We Started Moving Our Busiest Endpoints to Laravel Rust
+       * [28]Rewriting Shopify’s Storefront Renderer in Rust (2026) -
+         Shopify
+       * [29]Making rustc faster with TPDE
+       * [video] [30]What's next for Rust's type system - lcnr | EuroRust
+         2026
+       * [video] [31]Lessons from building a background task processing
+         library
+       * [video] [32]Inside Cloud Hypervisor: From KVM to a Running VM
+
+     [33]Rust Walkthroughs
+
+       * [34]Handling Business Errors in Rust
+       * [35]Writing unsafe Rust
+       * [36]Embedded Rust from Scratch
+       * [37]Opt-in at the type level
+       * [38]Don't chop your bits off with Rust
+       * [39]Why are you making me use traits?
+       * [40]Reading the MacBook accelerometer from Rust, without root or a
+         permission prompt
+       * [video] [series] [41]Build a Wallet API in Rust — Part 9: Safe
+         Money Transfers with Transactions
+
+     [42]Miscellaneous
+
+       * [43]Interactive Rust Quiz Trainer: 120+ Questions with
+         Explanations
+
+     [44]Crate of the Week
+
+     This week's crate is [45]rateguard, a fast distributed rate limiter.
+
+     Thanks to [46]Vladimir Konov for the self-suggestion!
+
+     [47]Please submit your suggestions and votes for next week!
+
+     [48]Calls for Testing
+
+     An important step for RFC implementation is for people to experiment
+     with the implementation and give feedback, especially before
+     stabilization.
+
+     If you are a feature implementer and would like your RFC to appear in
+     this list, add a call-for-testing label to your RFC along with a
+     comment providing testing instructions and/or guidance on which
+     aspect(s) of the feature need testing.
+
+     No calls for testing were issued this week by [49]Rust, [50]Cargo,
+     [51]Rustup or [52]Rust language RFCs.
+
+     [53]Let us know if you would like your feature to be tracked as a part
+     of this list.
+
+     [54]Call for Participation - Events
+
+     Are you a new or experienced speaker looking for a place to share
+     something cool? This section highlights events that are being planned
+     and are accepting submissions to join their event as a speaker.
+
+     If you are an event organizer hoping to expand the reach of your
+     event, please submit a link to the website through a [55]PR to TWiR or
+     by reaching out on [56]Bluesky or [57]Mastodon!
+
+     [58]Updates from the Rust Project
+
+     641 pull requests were [59]merged in the last week
+
+     [60]Compiler
+
+       * [61]add Wrap MIR projection
+       * [62]check for no bound vars earlier to skip some work to anonymize
+       * [63]check privacy in anon const bodies
+       * [64]debuginfo: Optimize MSVC enum visualizer
+       * [65]offload: handle ABI-ignored arguments in kernel lowering
+       * [66]offload: support launch in lib
+       * [67]optimize fold_list/try_fold_list
+       * [68]perf: inline hottest bits of InferCtxt::shallow_resolve
+       * [69]perf: remove cache in Marker
+       * [70]reject Reborrow impls on types with &'static mut fields
+       * [71]remove the SVH from the working directory name
+       * [72]shrink collect_and_apply
+       * [73]stabilize -Znext-solver=globally
+       * [74]support leak check for new style region constraint
+       * [75]trait_selection: Restore type-op solver constraints
+
+     [76]Library
+
+       * [77]add FileExt::set_nonblocking and OpenOptionsExt::nonblocking
+       * [78]expose the lower bound of multibyte characters
+       * [79]fast-path integral formatting without padding or prefixes
+       * [80]fix Cycle::size_hint for clones that differ from the original
+       * [81]fix interaction between io::copy and Seek on Take
+       * [82]make Instant a signed Duration on all platforms
+       * [83]optimize Layout::repeat_packed
+       * [84]optimize PathKind::extend
+       * [85]widen isize to a signed type in carrying_mul_add fallback
+
+     [86]Cargo
+
+       * [87]timings: stabilize -Zmem-stats
+       * [88]compile: On Mac, hardlink artifacts instead of copy
+       * [89]add jemalloc feature to use jemalloc as cargo's memory
+         allocator
+       * [90]add support for build-dir artifact duplication
+       * [91]replace git2 oid
+       * [92]take unit locks for build script units
+
+     [93]Rustdoc
+
+       * [94]correctly concatenate parts of the doctests to not break the
+         line offset
+       * [95]improve display of tuples in rendered HTML
+
+     [96]Rustfmt
+
+       * [97]fix incorrect whitespace modifications to non-rust code blocks
+       * [98]fix wrong arg to cargo version
+       * [99]fix: don't collapse StructRest::Base with
+         ast::ExprKind::Range(None, _, _)
+       * [100]lint: run rustfmt for line in test
+       * [101]properly gate style edition 2027 config value
+
+     [102]Clippy
+
+       * [103]absolute_paths: do not lint paths in nested UseTrees
+       * [104]unused_async_trait_impl: don't lint inherent methods
+       * [105]vec_init_then_push: don't suggest mut in the assignment form
+       * [106]add an option to ignore single line closures for
+         implicit_return
+       * [107]fix default_numeric_fallback for named enum variant fields
+       * [108]fix just_underscores_and_digits lint attribute handling
+
+     [109]Rust-Analyzer
+
+       * [110]avoid panic in struct/tuple assists when macro expands usage
+         twice
+       * [111]do not exclude non-visible sub items
+       * [112]don't offer unwrap_type_to_generic_arg on trait references
+       * [113]fix event loop panic due to library files
+       * [114]fix Find All References on private functions in include!
+         files
+       * [115]resolve path to skip traits in unwrap_type_to_generic_arg
+       * [116]macros: port to syn 3 and synstructure 0.14
+       * [117]show outdated toolchain message as a non-modal notification
+
+     [118]Rust Compiler Performance Triage
+
+     This week we changed our benchmarks to default to the next trait
+     solver, which recently started its final road to stabilization. This
+     hid a few actual improvements, the largest one coming from
+     [119]#166972.
+
+     Note that the performance of the next trait solver, which is heading
+     towards stabilization, is worse than the performance of the old solver
+     in some cases, and better in others. In the recent months, a lot of
+     performance work has landed that has improved the performance of both
+     solvers, which partially skews the results. We expect that once the
+     next solver is stabilized, it will unblock us to improve its
+     performance further, also by removing the implementation of the old
+     trait solver.
+
+     Triage done by @kobzol. Revision range: [120]b2238fc4..1a70eb84
+
+     Summary:
+
+     ┌────────────────────┬────────┬──────────────────┬───────┐
+     │  (instructions:u)  │  mean  │      range       │ count │
+     ├────────────────────┼────────┼──────────────────┼───────┤
+     │   Regressions ❌   │  9.5%  │  [0.2%, 118.7%]  │  290  │
+     │     (primary)      │        │                  │       │
+     ├────────────────────┼────────┼──────────────────┼───────┤
+     │   Regressions ❌   │  6.7%  │  [0.2%, 77.8%]   │  283  │
+     │    (secondary)     │        │                  │       │
+     ├────────────────────┼────────┼──────────────────┼───────┤
+     │  Improvements ✅   │ -3.9%  │ [-13.8%, -0.3%]  │  25   │
+     │     (primary)      │        │                  │       │
+     ├────────────────────┼────────┼──────────────────┼───────┤
+     │  Improvements ✅   │ -12.8% │ [-80.6%, -0.1%]  │  47   │
+     │    (secondary)     │        │                  │       │
+     ├────────────────────┼────────┼──────────────────┼───────┤
+     │ All ❌✅ (primary) │  8.4%  │ [-13.8%, 118.7%] │  315  │
+     └────────────────────┴────────┴──────────────────┴───────┘
+
+     4 Regressions, 10 Improvements, 18 Mixed; 2 of them in rollups 195
+     artifact comparisons made in total
+
+     [121]Full report here.
+
+     [122][123]Approved RFCs
+
+     Changes to Rust follow the Rust [124]RFC (request for comments)
+     process. These are the RFCs that were approved for implementation this
+     week:
+
+       * [125]Fix typo in RFC 2094 reborrow constraints
+
+     [126]Final Comment Period
+
+     Every week, [127]the team announces the 'final comment period' for
+     RFCs and key PRs which are reaching a decision. Express your opinions
+     now.
+
+     [128]Tracking Issues & PRs
+
+     [129][130]Rust
+
+       * [131]std: Map ENOPROTOOPT and WSAENOPROTOOPT to Unsupported rather
+         than Uncategorized
+       * [132]implement PartialEq<VecDeque<U>> for Vec<T>, &[T], &mut [T],
+         [T; N], &[T; N] and &mut [T; N]
+       * [133]Document that SocketAddrV6 flowinfo is OS-dependent
+       * [134]Fix Command::spawn, Command::status, and Command::exec
+         returning InvalidInput error when env with interior nul byte was
+         added and then removed/cleared out
+       * [135]Tracking Issue for OnceCell/Lock::get_mut_or_init
+       * [136]Stabilize feature unix_kill_process_group
+       * [137]Guarantee that the global allocator never unwinds
+       * [138]fmt: Implement Debug for Formatter
+       * [139]stabilize Box::new_uninit_in and Box::new_zeroed_in
+       * [140]std: map Haiku's B_UNSUPPORTED to ErrorKind::Unsupported
+       * [141]Allocator: Document memory ownership, remove disjointness
+       * [142]Add a volatile form of write_bytes to the language (opsem,
+         lang)
+       * [143]Error when #[export_name] is used on invalid targets
+       * [144]make repr_c_enums_larger_than_int deny-by-default and
+         report-in-deps
+
+     [145][146]Cargo
+
+       * [147]min-publish-age: 1 yanked crate stales all unrelated crates
+       * [148]fix(install)!: install.root is now always config relative
+       * [149]fix(config)!: Don't merge alias between layers
+       * [150]feat: stabilize -Cembed-metadata=no as rlib default behavior
+       * [151]gc: track and clean whole workspace output directories
+       * [152]feat(cli): Add --debug CLI flag
+
+     [153][154]Compiler Team [155](MCPs only)
+
+       * [156]Tier 3 Alpha Linux with the GCC backend
+       * [157]Remove code for debuginfo-gdb tests on Android
+
+     [158][159]Leadership Council
+
+       * [160]Project budget request 2027
+
+     No Items entered Final Comment Period this week for [161]Rust RFCs,
+     [162]Language Team, [163]Language Reference or [164]Unsafe Code
+     Guidelines. Let us know if you would like your PRs, Tracking Issues or
+     RFCs to be tracked as a part of this list.
+
+     [165][166]New and Updated RFCs
+
+       * No New or Updated RFCs were created this week.
+
+     [167]Upcoming Events
+
+     Rusty Events between 2026-12-09 - 2027-01-06 🦀
+
+     [168]Virtual
+
+       * 2026-12-10 | Hybrid (Seattle, WA, US) | [169]Seattle Rust User
+         Group
+          o [170]December, 2026 SRUG (Seattle Rust User Group) Meetup
+       * 2026-12-10 | Virtual | [171]Rust 🦀 Maven
+          o [172]More actors with Tokio - Rafael Bachmann
+       * 2026-12-12 | Hybrid (San Carlos de Bariloche, AR) | [173]Oxidar
+         Org
+          o [174]Workshop de Embebidos · Bariloche
+       * 2026-12-12 | Hybrid (San Miguel de Tucumán, AR) | [175]Oxidar Org
+          o [176]Workshop de Embebidos · Tucumán
+       * 2026-12-12 | Hybrid (Santa Fe, AR) | [177]Oxidar Org
+          o [178]Workshop de Embebidos · Santa Fe
+       * 2026-12-12 | Virtual (Charlottesville, VA, US) |
+         [179]Charlottesville Rust Meetup
+          o [180]Building a Game with Rust and Bevy: Putting It All
+            Together (Part 3)
+       * 2026-12-15 | Virtual | [181]Rust 🦀 Maven
+          o [182]Self-Hosting Rust on A Custom Kernel - Kirill Maksimov
+       * 2026-12-15 | Virtual (Washington, DC, US) | [183]Rust DC
+          o [184]Mid-month Rustful
+       * 2026-12-16 | Hybrid (Vancouver, CA) | [185]Vancouver Rust
+          o [186]Rust Study/Hack/Hang-out
+       * 2026-12-17 | Virtual (Berlin, DE) | [187]Rust Berlin
+          o [188]Rust Hack and Learn
+       * 2026-12-20 | Virtual (Dallas, TX, US) | [189]Dallas Rust User
+         Meetup
+          o [190]Rust Deep Learning: Third Sunday
+       * 2026-12-22 | Virtual (Dallas, TX, US) | [191]Dallas Rust User
+         Meetup
+          o [192]Fourth Tuesday Rust Bookclub
+       * 2026-12-28 | Virtual | [193]Cot.rs
+          o [194]Cot.rs Monthly Town Hall
+       * 2026-12-31 | Virtual (Berlin, DE) | [195]Rust Berlin
+          o [196]Rust Hack and Learn
+       * 2026-12-31 | Virtual (Göteborg, SE) | [197]Rust Göteborg
+          o [198]We Are Moving to Göteborg Socials and Afterwork Club! New
+            chapter for us🎉❤️
+       * 2027-01-03 | Virtual (Dallas, TX, US) | [199]Dallas Rust User
+         Meetup
+          o [200]Rust Deep Learning: First Sunday
+       * 2027-01-04 | Virtual | [201]Rust 🦀 Maven
+          o [202]Cursed Rust - Milan Šedivý
+       * 2027-01-05 | Virtual (London, UK) | [203]Women in Rust
+          o [204]Rust Conferences CfP session
+       * 2027-01-06 | Virtual (Indianapolis, IN, US) | [205]Indy Rust
+          o [206]Indy.rs - with Social Distancing
+
+     [207]Asia
+
+       * 2026-12-12 | Bangalore, IN | [208]Rust Bangalore
+          o [209]December 2026 Rustacean Meetup
+       * 2026-12-12 | Shah Alam, MY | [210]Rust Malaysia Meetup
+          o [211]Year End Hack (Rust Meetup December 2026)
+
+     [212]Europe
+
+       * 2026-12-10 | Copenhagen, DK | [213]Copenhagen Rust Community
+          o [214]Rust Hack Night #13: Advent of Code, sponsored by PROSA
+       * 2026-12-10 | Geneva, CH | [215]Rust Geneva
+          o [216]Rust Meetup Geneva
+       * 2026-12-11 | Edinburgh, UK | [217]Rust and Friends
+          o [218]Rust and Friends (daytime coffee)
+       * 2026-12-17 | Bergen, NO | [219]Rust Bergen
+          o [220]Rust & AI: Show and Tell
+       * 2026-12-19 | Stockholm, SE | [221]Stockholm Rust
+          o [222]Ferris' Fika Forum #33
+       * 2026-12-22 | Leipzig, DE | [223]Rust - Modern Systems Programming
+         in Leipzig
+          o [224]Topic TBD
+
+     [225]North America
+
+       * 2026-12-10 | Hybrid (Seattle, WA, US) | [226]Seattle Rust User
+         Group
+          o [227]December, 2026 SRUG (Seattle Rust User Group) Meetup
+       * 2026-12-10 | Lehi, UT, US | [228]Utah Rust
+          o [229]Three for one Rust talk night!
+       * 2026-12-12 | Boston, MA, US | [230]Boston Rust Meetup
+          o [231]Porter Square Rust Lunch, Dec 12
+       * 2026-12-15 | San Francisco, CA, US | [232]San Francisco Rust Study
+         Group
+          o [233]Rust Hacking in Person
+       * 2026-12-16 | Hybrid (Vancouver, CA) | [234]Vancouver Rust
+          o [235]Rust Study/Hack/Hang-out
+       * 2026-12-19 | Boston, MA, US | [236]Boston Rust Meetup
+          o [237]Lechmere Rust Lunch, Dec 19
+       * 2027-01-02 | Boston, MA, US | [238]Boston Rust Meetup
+          o [239]Chinatown Rust Lunch, Jan 2
+
+     [240]South America
+
+       * 2026-12-12 | Hybrid (San Carlos de Bariloche, AR) | [241]Oxidar
+         Org
+          o [242]Workshop de Embebidos · Bariloche
+       * 2026-12-12 | Hybrid (San Miguel de Tucumán, AR) | [243]Oxidar Org
+          o [244]Workshop de Embebidos · Tucumán
+       * 2026-12-12 | Hybrid (Santa Fe, AR) | [245]Oxidar Org
+          o [246]Workshop de Embebidos · Santa Fe
+
+     If you are running a Rust event please add it to the [247]calendar to
+     get it mentioned here. Please remember to add a link to the event too.
+     Email the [248]Rust Community Team for access.
+
+     [249]Jobs
+
+     Please see the latest [250]Who's Hiring thread on r/rust
+
+     [251]Quote of the Week
+
+       IEEE-754's authors must have heard French mathematicians say "zero
+       is both positive and negative" and concluded there must be two
+       zeros.'
+
+     – [252]Tomek Czajka on rust-users
+
+     Thanks to [253]Jonas Fassbender for the suggestion!
+
+     [254]Please submit quotes and vote for next week!
+
+     This Week in Rust is edited by:
+
+       * [255]nellshamrell
+       * [256]llogiq
+       * [257]ericseppanen
+       * [258]extrawurst
+       * [259]U007D
+       * [260]mariannegoldin
+       * [261]bdillo
+       * [262]opeolluwa
+       * [263]bnchi
+       * [264]KannanPalani57
+       * [265]tzilist
+
+     Email list hosting is sponsored by [266]The Rust Foundation
+
+     [267]Discuss on r/rust
+
+
+     [268]« Previous:
+            This Week in Rust 680
+
+
+
+
+                         Like what you see? Subscribe!
+
+  [Enter your email    ] [Subscribe!]
+  Receive a weekly newsletter. Easy to unsubscribe and no spam, promise.
+
+
+
+
+      [269]past issues
+      [270]atom feed
+      [271]rss feed
+      [272]source code
+
+      [273]twitter
+      [274]mastodon
+
+      [275]privacy policy
+      [276]cc-by-sa-4.0
+
+References
+
+    1. https://this-week-in-rust.org/
+    2. https://this-week-in-rust.org/blog/2026/12/09/this-week-in-rust-681/
+    3. https://www.rust-lang.org/
+    4. https://bsky.app/profile/thisweekinrust.bsky.social
+    5. https://mastodon.social/@thisweekinrust
+    6. https://github.com/rust-lang/this-week-in-rust
+    7. https://github.com/rust-lang/rust/blob/main/CONTRIBUTING.md
+    8. https://github.com/rust-lang/this-week-in-rust
+    9. https://this-week-in-rust.org/
+   10. https://github.com/rust-lang/this-week-in-rust/pulls
+   11. https://this-week-in-rust.us11.list-manage.com/subscribe?u=fd84c1c757e02889a9b08d289&id=0ed8b72485
+   12. https://this-week-in-rust.org/blog/2026/12/09/this-week-in-rust-681/#updates-from-rust-community
+   13. https://this-week-in-rust.org/blog/2026/12/09/this-week-in-rust-681/#foundation
+   14. https://rustfoundation.org/media/rust-post-quantum-cryptography-and-you/
+   15. https://rustfoundation.org/media/end-of-year-rewind-rustconf-2026/
+   16. https://this-week-in-rust.org/blog/2026/12/09/this-week-in-rust-681/#newsletters
+   17. https://www.theembeddedrustacean.com/p/the-embedded-rustacean-issue-86
+   18. https://rust-osdev.com/this-month/2026-11/
+   19. https://this-week-in-rust.org/blog/2026/12/09/this-week-in-rust-681/#observationsthoughts
+   20. https://kerkour.com/rust-in-production-2026
+   21. https://www.tisonkun.io/posts/datasketches-rust/
+   22. https://xd009642.github.io/2026/12/07/fork-off-fixing-an-old-tarpaulin-bug/
+   23. https://www.anthropic.com/research/finding-logic-bugs
+   24. https://tylerhillery.com/blog/a-month-of-rust/
+   25. https://serokell.io/blog/100-rust-statistics-for-2027-adoption-jobs-and-trends
+   26. https://dial9-rs.github.io/blog/allocator-contention-in-a-tokio-service/
+   27. https://talivio.com/blog/we-started-moving-hot-paths-to-laravel-rust
+   28. https://shopify.engineering/rust
+   29. https://technop.org/blog/tpde/
+   30. https://www.youtube.com/watch?v=KwaHjopoDzo
+   31. https://www.youtube.com/watch?v=4y9G15hIFTw
+   32. https://www.youtube.com/watch?v=LykYE2HaRnI
+   33. https://this-week-in-rust.org/blog/2026/12/09/this-week-in-rust-681/#rust-walkthroughs
+   34. https://blog.dolczyk.rocks/blogs/handling-business-errors-in-rust/
+   35. https://andygauge.github.io/2026/12/07/writing-unsafe-rust.html
+   36. https://rodrigodd.github.io/2026/12/05/rust-embedded-from-scratch.html
+   37. https://heikoseeberger.de/2026-12-08-opt-in-at-the-type-level/
+   38. https://bitfieldconsulting.com/posts/chop-bits-off
+   39. https://hemomorphic.alexblood.net/posts/why-are-you-making-me-use-traits/
+   40. https://dev.to/nothink_5df5c6106cd93acbd/reading-the-macbook-accelerometer-from-rust-without-root-or-a-permission-prompt-cce
+   41. https://www.youtube.com/watch?v=_rgANGT5mQI
+   42. https://this-week-in-rust.org/blog/2026/12/09/this-week-in-rust-681/#miscellaneous
+   43. https://eagle2000.space/en/rust-quiz/
+   44. https://this-week-in-rust.org/blog/2026/12/09/this-week-in-rust-681/#crate-of-the-week
+   45. https://github.com/donmiro/rateguard
+   46. https://users.rust-lang.org/t/crate-of-the-week/2704/1735
+   47. https://users.rust-lang.org/t/crate-of-the-week/2704
+   48. https://this-week-in-rust.org/blog/2026/12/09/this-week-in-rust-681/#calls-for-testing
+   49. https://github.com/rust-lang/rust/issues?q=state%3Aopen%20label%3Acall-for-testing%20state%3Aopen
+   50. https://github.com/rust-lang/cargo/issues?q=state%3Aopen%20label%3Acall-for-testing%20state%3Aopen
+   51. https://github.com/rust-lang/rustup/issues?q=state%3Aopen%20label%3Acall-for-testing%20state%3Aopen
+   52. https://github.com/rust-lang/rfcs/issues?q=label%3Acall-for-testing%20state%3Aopen
+   53. https://github.com/rust-lang/this-week-in-rust/issues
+   54. https://this-week-in-rust.org/blog/2026/12/09/this-week-in-rust-681/#call-for-participation-events
+   55. https://github.com/rust-lang/this-week-in-rust
+   56. https://bsky.app/profile/thisweekinrust.bsky.social
+   57. https://mastodon.social/@thisweekinrust
+   58. https://this-week-in-rust.org/blog/2026/12/09/this-week-in-rust-681/#updates-from-the-rust-project
+   59. https://github.com/search?q=is%3Apr+org%3Arust-lang+is%3Amerged+merged%3A2026-12-01..2026-12-08
+   60. https://this-week-in-rust.org/blog/2026/12/09/this-week-in-rust-681/#compiler
+   61. https://github.com/rust-lang/rust/pull/166666
+   62. https://github.com/rust-lang/rust/pull/166934
+   63. https://github.com/rust-lang/rust/pull/166791
+   64. https://github.com/rust-lang/rust/pull/166015
+   65. https://github.com/rust-lang/rust/pull/166970
+   66. https://github.com/rust-lang/rust/pull/166576
+   67. https://github.com/rust-lang/rust/pull/166972
+   68. https://github.com/rust-lang/rust/pull/167007
+   69. https://github.com/rust-lang/rust/pull/166610
+   70. https://github.com/rust-lang/rust/pull/165006
+   71. https://github.com/rust-lang/rust/pull/167025
+   72. https://github.com/rust-lang/rust/pull/167027
+   73. https://github.com/rust-lang/rust/pull/164209
+   74. https://github.com/rust-lang/rust/pull/164350
+   75. https://github.com/rust-lang/rust/pull/163936
+   76. https://this-week-in-rust.org/blog/2026/12/09/this-week-in-rust-681/#library
+   77. https://github.com/rust-lang/rust/pull/166774
+   78. https://github.com/rust-lang/rust/pull/166694
+   79. https://github.com/rust-lang/rust/pull/166692
+   80. https://github.com/rust-lang/rust/pull/166593
+   81. https://github.com/rust-lang/rust/pull/167059
+   82. https://github.com/rust-lang/rust/pull/158368
+   83. https://github.com/rust-lang/rust/pull/166896
+   84. https://github.com/rust-lang/rust/pull/166964
+   85. https://github.com/rust-lang/rust/pull/166861
+   86. https://this-week-in-rust.org/blog/2026/12/09/this-week-in-rust-681/#cargo
+   87. https://github.com/rust-lang/cargo/pull/17826
+   88. https://github.com/rust-lang/cargo/pull/17847
+   89. https://github.com/rust-lang/cargo/pull/17851
+   90. https://github.com/rust-lang/cargo/pull/17512
+   91. https://github.com/rust-lang/cargo/pull/17848
+   92. https://github.com/rust-lang/cargo/pull/17835
+   93. https://this-week-in-rust.org/blog/2026/12/09/this-week-in-rust-681/#rustdoc
+   94. https://github.com/rust-lang/rust/pull/166873
+   95. https://github.com/rust-lang/rust/pull/167113
+   96. https://this-week-in-rust.org/blog/2026/12/09/this-week-in-rust-681/#rustfmt
+   97. https://github.com/rust-lang/rustfmt/pull/6615
+   98. https://github.com/rust-lang/rustfmt/pull/7289
+   99. https://github.com/rust-lang/rustfmt/pull/7299
+  100. https://github.com/rust-lang/rustfmt/pull/7286
+  101. https://github.com/rust-lang/rustfmt/pull/7271
+  102. https://this-week-in-rust.org/blog/2026/12/09/this-week-in-rust-681/#clippy
+  103. https://github.com/rust-lang/rust-clippy/pull/18164
+  104. https://github.com/rust-lang/rust-clippy/pull/17970
+  105. https://github.com/rust-lang/rust-clippy/pull/18192
+  106. https://github.com/rust-lang/rust-clippy/pull/18050
+  107. https://github.com/rust-lang/rust-clippy/pull/18177
+  108. https://github.com/rust-lang/rust-clippy/pull/17852
+  109. https://this-week-in-rust.org/blog/2026/12/09/this-week-in-rust-681/#rust-analyzer
+  110. https://github.com/rust-lang/rust-analyzer/pull/22586
+  111. https://github.com/rust-lang/rust-analyzer/pull/23692
+  112. https://github.com/rust-lang/rust-analyzer/pull/23774
+  113. https://github.com/rust-lang/rust-analyzer/pull/23728
+  114. https://github.com/rust-lang/rust-analyzer/pull/23790
+  115. https://github.com/rust-lang/rust-analyzer/pull/23775
+  116. https://github.com/rust-lang/rust-analyzer/pull/23760
+  117. https://github.com/rust-lang/rust-analyzer/pull/23627
+  118. https://this-week-in-rust.org/blog/2026/12/09/this-week-in-rust-681/#rust-compiler-performance-triage
+  119. https://github.com/rust-lang/rust/pull/166972
+  120. https://perf.rust-lang.org/?start=b2238fc4e6a5d91a6199868df5c3b75694832bd6&end=1a70eb840fb8121ed6a80998b2c2d229a4db001a&absolute=false&stat=instructions%3Au
+  121. https://github.com/rust-lang/rustc-perf/blob/b95c89de4ed2910438685ebf8da9672d8557d937/triage/2026/2026-12-07.md
+  122. https://this-week-in-rust.org/blog/2026/12/09/this-week-in-rust-681/#approved-rfcs
+  123. https://github.com/rust-lang/rfcs/commits/main
+  124. https://github.com/rust-lang/rfcs#rust-rfcs
+  125. https://github.com/rust-lang/rfcs/pull/4033
+  126. https://this-week-in-rust.org/blog/2026/12/09/this-week-in-rust-681/#final-comment-period
+  127. https://www.rust-lang.org/team.html
+  128. https://this-week-in-rust.org/blog/2026/12/09/this-week-in-rust-681/#tracking-issues-prs
+  129. https://this-week-in-rust.org/blog/2026/12/09/this-week-in-rust-681/#rust
+  130. https://github.com/rust-lang/rust/issues?q=is%3Aopen%20label%3Afinal-comment-period%20sort%3Aupdated-desc%20state%3Aopen
+  131. https://github.com/rust-lang/rust/pull/167295
+  132. https://github.com/rust-lang/rust/pull/163753
+  133. https://github.com/rust-lang/rust/pull/166789
+  134. https://github.com/rust-lang/rust/pull/165447
+  135. https://github.com/rust-lang/rust/issues/121641
+  136. https://github.com/rust-lang/rust/pull/166442
+  137. https://github.com/rust-lang/rust/pull/164200
+  138. https://github.com/rust-lang/rust/pull/166245
+  139. https://github.com/rust-lang/rust/pull/166148
+  140. https://github.com/rust-lang/rust/pull/166184
+  141. https://github.com/rust-lang/rust/pull/165921
+  142. https://github.com/rust-lang/rust/issues/167074
+  143. https://github.com/rust-lang/rust/pull/166351
+  144. https://github.com/rust-lang/rust/pull/166305
+  145. https://this-week-in-rust.org/blog/2026/12/09/this-week-in-rust-681/#cargo_1
+  146. https://github.com/rust-lang/cargo/issues?q=is%3Aopen%20label%3Afinal-comment-period%20sort%3Aupdated-desc%20state%3Aopen
+  147. https://github.com/rust-lang/cargo/issues/17858
+  148. https://github.com/rust-lang/cargo/pull/17784
+  149. https://github.com/rust-lang/cargo/pull/17844
+  150. https://github.com/rust-lang/cargo/pull/17533
+  151. https://github.com/rust-lang/cargo/pull/17524
+  152. https://github.com/rust-lang/cargo/pull/17830
+  153. https://this-week-in-rust.org/blog/2026/12/09/this-week-in-rust-681/#compiler-team-mcps-only
+  154. https://github.com/rust-lang/compiler-team/issues?q=label%3Amajor-change%20label%3Afinal-comment-period%20state%3Aopen
+  155. https://forge.rust-lang.org/compiler/mcp.html
+  156. https://github.com/rust-lang/compiler-team/issues/1052
+  157. https://github.com/rust-lang/compiler-team/issues/1053
+  158. https://this-week-in-rust.org/blog/2026/12/09/this-week-in-rust-681/#leadership-council
+  159. https://github.com/rust-lang/leadership-council/issues?q=state%3Aopen%20label%3Afinal-comment-period%20state%3Aopen
+  160. https://github.com/rust-lang/leadership-council/issues/374
+  161. https://github.com/rust-lang/rfcs/issues?q=state%3Aopen%20label%3Afinal-comment-period%20state%3Aopen
+  162. https://github.com/rust-lang/lang-team/issues?q=is%3Aopen%20label%3Afinal-comment-period%20sort%3Aupdated-desc%20state%3Aopen
+  163. https://github.com/rust-lang/reference/issues?q=is%3Aopen%20label%3Afinal-comment-period%20sort%3Aupdated-desc%20state%3Aopen
+  164. https://github.com/rust-lang/unsafe-code-guidelines/issues?q=is%3Aopen%20label%3Afinal-comment-period%20sort%3Aupdated-desc%20state%3Aopen
+  165. https://this-week-in-rust.org/blog/2026/12/09/this-week-in-rust-681/#new-and-updated-rfcs
+  166. https://github.com/rust-lang/rfcs/pulls
+  167. https://this-week-in-rust.org/blog/2026/12/09/this-week-in-rust-681/#upcoming-events
+  168. https://this-week-in-rust.org/blog/2026/12/09/this-week-in-rust-681/#virtual
+  169. https://www.meetup.com/join-srug
+  170. https://www.meetup.com/srug-dev/events/317745780/
+  171. https://luma.com/rust-maven
+  172. https://luma.com/kt4bs294
+  173. https://luma.com/user/oxidar
+  174. https://luma.com/a46vcdf4
+  175. https://luma.com/user/oxidar
+  176. https://luma.com/6qoek9ub
+  177. https://luma.com/user/oxidar
+  178. https://luma.com/s6xjsts6
+  179. https://www.meetup.com/charlottesville-rust-meetup
+  180. https://www.meetup.com/charlottesville-rust-meetup/events/317399435/
+  181. https://luma.com/rust-maven
+  182. https://luma.com/6idphg8e
+  183. https://www.meetup.com/rustdc
+  184. https://www.meetup.com/rustdc/events/316916636/
+  185. https://www.meetup.com/vancouver-rust
+  186. https://www.meetup.com/vancouver-rust/events/315210235/
+  187. https://www.meetup.com/rust-berlin
+  188. https://www.meetup.com/rust-berlin/events/317328457/
+  189. https://www.meetup.com/dallasrust
+  190. https://www.meetup.com/dallasrust/events/316563036/
+  191. https://www.meetup.com/dallasrust
+  192. https://www.meetup.com/dallasrust/events/310254766/
+  193. https://discord.cot.rs/
+  194. https://discord.gg/QJS9G4AKp?event=1483942519350759444
+  195. https://www.meetup.com/rust-berlin
+  196. https://www.meetup.com/rust-berlin/events/317328460/
+  197. https://www.meetup.com/rustgbg
+  198. https://www.meetup.com/rustgbg/events/317268585/
+  199. https://www.meetup.com/dallasrust
+  200. https://www.meetup.com/dallasrust/events/316331279/
+  201. https://luma.com/rust-maven
+  202. https://luma.com/omlooqv8
+  203. https://www.meetup.com/women-in-rust
+  204. https://www.meetup.com/women-in-rust/events/317045426/
+  205. https://www.meetup.com/indyrs
+  206. https://www.meetup.com/indyrs/events/wqzhftykccbjb/
+  207. https://this-week-in-rust.org/blog/2026/12/09/this-week-in-rust-681/#asia
+  208. https://hasgeek.com/rustbangalore
+  209. https://hasgeek.com/rustbangalore/december-2026-rustacean-meetup/
+  210. https://discord.gg/Uz88bnZA3B
+  211. https://forms.gle/2WPUZC3RVLXh21zP9
+  212. https://this-week-in-rust.org/blog/2026/12/09/this-week-in-rust-681/#europe
+  213. https://www.meetup.com/copenhagen-rust-community
+  214. https://www.meetup.com/copenhagen-rust-community/events/317468202/
+  215. https://www.posttenebraslab.ch/wiki/events/monthly_meeting/rust_meetup
+  216. https://www.posttenebraslab.ch/wiki/events/monthly_meeting/rust_meetup
+  217. https://www.meetup.com/rust-edi
+  218. https://www.meetup.com/rust-and-friends/events/317712765/
+  219. https://www.meetup.com/bergen-rust-new-technology/events/
+  220. https://www.meetup.com/bergen-rust-new-technology/events/317552826/
+  221. https://www.meetup.com/stockholm-rust
+  222. https://www.meetup.com/stockholm-rust/events/317751018/
+  223. https://www.meetup.com/rust-modern-systems-programming-in-leipzig
+  224. https://www.meetup.com/rust-modern-systems-programming-in-leipzig/events/313816504/
+  225. https://this-week-in-rust.org/blog/2026/12/09/this-week-in-rust-681/#north-america
+  226. https://www.meetup.com/join-srug
+  227. https://www.meetup.com/srug-dev/events/317745780/
+  228. https://www.meetup.com/utah-rust
+  229. https://www.meetup.com/utah-rust/events/317606311/
+  230. https://www.meetup.com/bostonrust
+  231. https://www.meetup.com/bostonrust/events/317664728/
+  232. https://www.meetup.com/san-francisco-rust-study-group
+  233. https://www.meetup.com/san-francisco-rust-study-group/events/315783990/
+  234. https://www.meetup.com/vancouver-rust
+  235. https://www.meetup.com/vancouver-rust/events/315210235/
+  236. https://www.meetup.com/bostonrust
+  237. https://www.meetup.com/bostonrust/events/317664732/
+  238. https://www.meetup.com/bostonrust
+  239. https://www.meetup.com/bostonrust/events/317664739/
+  240. https://this-week-in-rust.org/blog/2026/12/09/this-week-in-rust-681/#south-america
+  241. https://luma.com/user/oxidar
+  242. https://luma.com/a46vcdf4
+  243. https://luma.com/user/oxidar
+  244. https://luma.com/6qoek9ub
+  245. https://luma.com/user/oxidar
+  246. https://luma.com/s6xjsts6
+  247. https://www.google.com/calendar/embed?src=apd9vmbc22egenmtu5l6c5jbfc%40group.calendar.google.com
+  248. mailto:community-team@rust-lang.org
+  249. https://this-week-in-rust.org/blog/2026/12/09/this-week-in-rust-681/#jobs
+  250. https://www.reddit.com/r/rust/comments/1xzlbqp/official_rrust_whos_hiring_thread_for_jobseekers/
+  251. https://this-week-in-rust.org/blog/2026/12/09/this-week-in-rust-681/#quote-of-the-week
+  252. https://users.rust-lang.org/t/why-does-is-positive-for-a-integer-return-false-for-0/143785/23
+  253. https://users.rust-lang.org/t/twir-quote-of-the-week/328/1855
+  254. https://users.rust-lang.org/t/twir-quote-of-the-week/328
+  255. https://github.com/nellshamrell
+  256. https://github.com/llogiq
+  257. https://github.com/ericseppanen
+  258. https://github.com/extrawurst
+  259. https://github.com/U007D
+  260. https://github.com/mariannegoldin
+  261. https://github.com/bdillo
+  262. https://github.com/opeolluwa
+  263. https://github.com/bnchi
+  264. https://github.com/KannanPalani57
+  265. https://github.com/tzilist
+  266. https://foundation.rust-lang.org/
+  267. https://www.reddit.com/r/rust/comments/1yh8uro/this_week_in_rust_681
+  268. https://this-week-in-rust.org/blog/2026/12/02/this-week-in-rust-680/
+  269. https://this-week-in-rust.org/blog/archives/index.html
+  270. https://this-week-in-rust.org/atom.xml
+  271. https://this-week-in-rust.org/rss.xml
+  272. https://github.com/rust-lang/this-week-in-rust
+  273. https://twitter.com/ThisWeekInRust
+  274. https://mastodon.social/@thisweekinrust
+  275. https://this-week-in-rust.org/pages/privacy-policy.html
+  276. http://creativecommons.org/licenses/by-sa/4.0/

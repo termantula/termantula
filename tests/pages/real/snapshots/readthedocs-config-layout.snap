@@ -1,0 +1,1875 @@
+---
+source: tests/pages.rs
+expression: layout
+input_file: tests/pages/real/readthedocs-config.html
+---
+block <html> at 0,0 size 640x0
+  block <body> at 0,0 size 640x0
+    block <div> at 0,0 size 640x21248
+      block <section> at 0,0 size 640x21248
+        block <nav> at 0,0 size 640x32
+          line at y 0: "                      [74]Read the Docs user documentation"
+          float <i> at 12.94,0 size 0x0
+        block <div> at 0,32 size 640x21216
+          block <div> at 25.89,64 size 588.22x21168
+            block <div> at 25.89,64 size 588.22x160
+              block <ul> at 25.89,64 size 588.22x0
+              block <div> at 25.89,64 size 588.22x64
+                block <div> at 37.89,80 size 564.22x32
+                  line at y 80: "     [75]Learn more about Read the Docs"
+                  float <a> link 76 "https://about.readthedocs.com/#signup" at 490.11,80 size 112x32
+                    line at y 80: "                                                               [76]Sign up"
+              block <ul> at 25.89,160 size 588.22x16
+                line at y 160: "   [77] /Configuration file reference"
+                float <li> at 462.11,160 size 152x16
+                  line at y 160: "                                                          [78] Edit on GitHub"
+              rule at 25.89,208 size 588.22x16
+            block <div> at 25.89,256 size 588.22x20784
+              block <div> at 25.89,256 size 588.22x20784
+                block <section#configuration-file-reference> at 25.89,256 size 588.22x20784
+                  block <h1> at 25.89,256 size 588.22x16
+                    line at y 256: "   Configuration file reference"
+                  block <p> at 25.89,304 size 588.22x48
+                    line at y 304: "   Read the Docs supports configuring your documentation builds with a"
+                    line at y 320: "   configuration file. This file is named .readthedocs.yaml and should be"
+                    line at y 336: "   placed in the top level of your Git repository."
+                  block <p> at 25.89,384 size 588.22x32
+                    line at y 384: "   The .readthedocs.yaml file can contain a number of settings that are not"
+                    line at y 400: "   accessible through the Read the Docs website."
+                  block <div> at 25.89,448 size 588.22x160
+                    block <p> at 25.89,448 size 588.22x32
+                      line at y 448: "     Note"
+                    block <p> at 37.89,496 size 564.22x96
+                      line at y 496: "     When using a monorepo, it is possible to place the .readthedocs.yaml"
+                      line at y 512: "     file in a subdirectory and configure a custom path from the project"
+                      line at y 528: "     settings dashboard. All paths in the configuration file are always"
+                      line at y 544: "     relative to the repository root, not the location of the configuration"
+                      line at y 560: "     file. See the [79]How to use a .readthedocs.yaml file in a sub-folder"
+                      line at y 576: "     documentation for more details."
+                  block <p> at 25.89,640 size 588.22x48
+                    line at y 640: "   Because the file is stored in Git, the configuration will apply to the"
+                    line at y 656: "   exact version that is being built. This allows you to store different"
+                    line at y 672: "   configurations for different versions of your documentation."
+                  block <p> at 25.89,720 size 588.22x32
+                    line at y 720: "   Below is an example YAML file which shows the most common configuration"
+                    line at y 736: "   options:"
+                  block <div> at 25.89,784 size 588.22x720
+                    block <div> at 25.89,784 size 588.22x16
+                      line at y 784: "   [Sphinx][MkDocs]"
+                    block <div#panel-0-0-0> at 24.89,800 size 590.22x704
+                      block <div#id1> at 40.89,816 size 558.22x640
+                        block <div> at 40.89,816 size 558.22x48
+                          line at y 832: "                               .readthedocs.yaml"
+                        block <div> at 40.89,864 size 558.22x592
+                          block <div> at 40.89,864 size 558.22x592
+                            block <pre> at 40.89,864 size 558.22x592
+                              line at y 880: "        1# Read the Docs configuration file for Sphinx projects"
+                              line at y 896: "        2# See https://docs.readthedocs.com/platform/stable/config-file/v2.html for details"
+                              line at y 912: "        3"
+                              line at y 928: "        4# Required"
+                              line at y 944: "        5version: 2"
+                              line at y 960: "        6"
+                              line at y 976: "        7# Set the OS, Python version and other tools you might need"
+                              line at y 992: "        8build:"
+                              line at y 1008: "        9  os: ubuntu-26.04"
+                              line at y 1024: "       10  tools:"
+                              line at y 1040: "       11    python: \"3.14\""
+                              line at y 1056: "       12    # You can also specify other tool versions:"
+                              line at y 1072: "       13    # nodejs: \"20\""
+                              line at y 1088: "       14    # rust: \"1.70\""
+                              line at y 1104: "       15    # golang: \"1.20\""
+                              line at y 1120: "       16"
+                              line at y 1136: "       17# Build documentation in the \"docs/\" directory with Sphinx"
+                              line at y 1152: "       18sphinx:"
+                              line at y 1168: "       19  configuration: docs/conf.py"
+                              line at y 1184: "       20  # You can configure Sphinx to use a different builder, for instance use the dirhtml builder for simpler URLs"
+                              line at y 1200: "       21  # builder: \"dirhtml\""
+                              line at y 1216: "       22  # Fail on all warnings to avoid broken references"
+                              line at y 1232: "       23  # fail_on_warning: true"
+                              line at y 1248: "       24"
+                              line at y 1264: "       25# Optionally build your docs in additional formats such as PDF and ePub"
+                              line at y 1280: "       26# formats:"
+                              line at y 1296: "       27#   - pdf"
+                              line at y 1312: "       28#   - epub"
+                              line at y 1328: "       29"
+                              line at y 1344: "       30# Optional but recommended, declare the Python requirements required"
+                              line at y 1360: "       31# to build your documentation"
+                              line at y 1376: "       32# See https://docs.readthedocs.com/platform/stable/guides/reproducible-builds.html"
+                              line at y 1392: "       33# python:"
+                              line at y 1408: "       34#   install:"
+                              line at y 1424: "       35#     - requirements: docs/requirements.txt"
+                  block <div> at 25.89,1520 size 588.22x144
+                    block <p> at 25.89,1520 size 588.22x32
+                      line at y 1520: "     See also"
+                    block <dl> at 37.89,1568 size 564.22x64
+                      block <dt> at 37.89,1568 size 564.22x16
+                        line at y 1568: "     [80]Configuration file overview"
+                      block <dd> at 61.89,1600 size 540.22x32
+                        block <p> at 61.89,1600 size 540.22x32
+                          line at y 1600: "        Practical steps to add a configuration file to your documentation"
+                          line at y 1616: "        project."
+                  block <section#supported-settings> at 25.89,1696 size 588.22x19216
+                    block <h2> at 25.89,1696 size 588.22x16
+                      line at y 1696: "   Supported settings"
+                    block <p> at 25.89,1744 size 588.22x48
+                      line at y 1744: "   Read the Docs validates every configuration file. Any configuration"
+                      line at y 1760: "   option that isn’t supported will make the build fail. This is to avoid"
+                      line at y 1776: "   typos and provide feedback on invalid configurations."
+                    block <div> at 25.89,1824 size 588.22x96
+                      block <p> at 25.89,1824 size 588.22x32
+                        line at y 1824: "     Warning"
+                      block <p> at 37.89,1872 size 564.22x32
+                        line at y 1872: "     When using a v2 configuration file, the local settings from the web"
+                        line at y 1888: "     interface are ignored."
+                    block <nav#contents> at 25.89,1952 size 588.22x560
+                      block <ul> at 25.89,1952 size 588.22x560
+                        block <li> marker "* " at 49.89,1952 size 564.22x16
+                          block <p> at 49.89,1952 size 564.22x16
+                            line at y 1952: "    * [81]version"
+                        block <li> marker "* " at 49.89,1968 size 564.22x16
+                          block <p> at 49.89,1968 size 564.22x16
+                            line at y 1968: "    * [82]formats"
+                        block <li> marker "* " at 49.89,1984 size 564.22x80
+                          block <p> at 49.89,1984 size 564.22x16
+                            line at y 1984: "    * [83]python"
+                          block <ul> at 49.89,2000 size 564.22x64
+                            block <li> marker "o " at 73.89,2000 size 540.22x64
+                              block <p> at 73.89,2000 size 540.22x16
+                                line at y 2000: "       o [84]python.install"
+                              block <ul> at 73.89,2016 size 540.22x48
+                                block <li> marker "+ " at 97.89,2016 size 516.22x16
+                                  block <p> at 97.89,2016 size 516.22x16
+                                    line at y 2016: "          + [85]Requirements file"
+                                block <li> marker "+ " at 97.89,2032 size 516.22x16
+                                  block <p> at 97.89,2032 size 516.22x16
+                                    line at y 2032: "          + [86]Packages"
+                                block <li> marker "+ " at 97.89,2048 size 516.22x16
+                                  block <p> at 97.89,2048 size 516.22x16
+                                    line at y 2048: "          + [87]uv"
+                        block <li> marker "* " at 49.89,2064 size 564.22x32
+                          block <p> at 49.89,2064 size 564.22x16
+                            line at y 2064: "    * [88]conda"
+                          block <ul> at 49.89,2080 size 564.22x16
+                            block <li> marker "o " at 73.89,2080 size 540.22x16
+                              block <p> at 73.89,2080 size 540.22x16
+                                line at y 2080: "       o [89]conda.environment"
+                        block <li> marker "* " at 49.89,2096 size 564.22x192
+                          block <p> at 49.89,2096 size 564.22x16
+                            line at y 2096: "    * [90]build"
+                          block <ul> at 49.89,2112 size 564.22x176
+                            block <li> marker "o " at 73.89,2112 size 540.22x16
+                              block <p> at 73.89,2112 size 540.22x16
+                                line at y 2112: "       o [91]build.os"
+                            block <li> marker "o " at 73.89,2128 size 540.22x16
+                              block <p> at 73.89,2128 size 540.22x16
+                                line at y 2128: "       o [92]build.tools"
+                            block <li> marker "o " at 73.89,2144 size 540.22x16
+                              block <p> at 73.89,2144 size 540.22x16
+                                line at y 2144: "       o [93]build.tools.python"
+                            block <li> marker "o " at 73.89,2160 size 540.22x16
+                              block <p> at 73.89,2160 size 540.22x16
+                                line at y 2160: "       o [94]build.tools.nodejs"
+                            block <li> marker "o " at 73.89,2176 size 540.22x16
+                              block <p> at 73.89,2176 size 540.22x16
+                                line at y 2176: "       o [95]build.tools.ruby"
+                            block <li> marker "o " at 73.89,2192 size 540.22x16
+                              block <p> at 73.89,2192 size 540.22x16
+                                line at y 2192: "       o [96]build.tools.rust"
+                            block <li> marker "o " at 73.89,2208 size 540.22x16
+                              block <p> at 73.89,2208 size 540.22x16
+                                line at y 2208: "       o [97]build.tools.golang"
+                            block <li> marker "o " at 73.89,2224 size 540.22x16
+                              block <p> at 73.89,2224 size 540.22x16
+                                line at y 2224: "       o [98]build.apt_packages"
+                            block <li> marker "o " at 73.89,2240 size 540.22x16
+                              block <p> at 73.89,2240 size 540.22x16
+                                line at y 2240: "       o [99]build.jobs"
+                            block <li> marker "o " at 73.89,2256 size 540.22x16
+                              block <p> at 73.89,2256 size 540.22x16
+                                line at y 2256: "       o [100]build.jobs.build"
+                            block <li> marker "o " at 73.89,2272 size 540.22x16
+                              block <p> at 73.89,2272 size 540.22x16
+                                line at y 2272: "       o [101]build.commands"
+                        block <li> marker "* " at 49.89,2288 size 564.22x64
+                          block <p> at 49.89,2288 size 564.22x16
+                            line at y 2288: "    * [102]sphinx"
+                          block <ul> at 49.89,2304 size 564.22x48
+                            block <li> marker "o " at 73.89,2304 size 540.22x16
+                              block <p> at 73.89,2304 size 540.22x16
+                                line at y 2304: "       o [103]sphinx.builder"
+                            block <li> marker "o " at 73.89,2320 size 540.22x16
+                              block <p> at 73.89,2320 size 540.22x16
+                                line at y 2320: "       o [104]sphinx.configuration"
+                            block <li> marker "o " at 73.89,2336 size 540.22x16
+                              block <p> at 73.89,2336 size 540.22x16
+                                line at y 2336: "       o [105]sphinx.fail_on_warning"
+                        block <li> marker "* " at 49.89,2352 size 564.22x48
+                          block <p> at 49.89,2352 size 564.22x16
+                            line at y 2352: "    * [106]mkdocs"
+                          block <ul> at 49.89,2368 size 564.22x32
+                            block <li> marker "o " at 73.89,2368 size 540.22x16
+                              block <p> at 73.89,2368 size 540.22x16
+                                line at y 2368: "       o [107]mkdocs.configuration"
+                            block <li> marker "o " at 73.89,2384 size 540.22x16
+                              block <p> at 73.89,2384 size 540.22x16
+                                line at y 2384: "       o [108]mkdocs.fail_on_warning"
+                        block <li> marker "* " at 49.89,2400 size 564.22x64
+                          block <p> at 49.89,2400 size 564.22x16
+                            line at y 2400: "    * [109]submodules"
+                          block <ul> at 49.89,2416 size 564.22x48
+                            block <li> marker "o " at 73.89,2416 size 540.22x16
+                              block <p> at 73.89,2416 size 540.22x16
+                                line at y 2416: "       o [110]submodules.include"
+                            block <li> marker "o " at 73.89,2432 size 540.22x16
+                              block <p> at 73.89,2432 size 540.22x16
+                                line at y 2432: "       o [111]submodules.exclude"
+                            block <li> marker "o " at 73.89,2448 size 540.22x16
+                              block <p> at 73.89,2448 size 540.22x16
+                                line at y 2448: "       o [112]submodules.recursive"
+                        block <li> marker "* " at 49.89,2464 size 564.22x48
+                          block <p> at 49.89,2464 size 564.22x16
+                            line at y 2464: "    * [113]search"
+                          block <ul> at 49.89,2480 size 564.22x32
+                            block <li> marker "o " at 73.89,2480 size 540.22x16
+                              block <p> at 73.89,2480 size 540.22x16
+                                line at y 2480: "       o [114]search.ranking"
+                            block <li> marker "o " at 73.89,2496 size 540.22x16
+                              block <p> at 73.89,2496 size 540.22x16
+                                line at y 2496: "       o [115]search.ignore"
+                    block <section#version> at 25.89,2544 size 588.22x192
+                      block <h3> at 25.89,2544 size 588.22x16
+                        line at y 2544: "   [116]version"
+                      block <dl> at 25.89,2592 size 588.22x16
+                        block <dt> at 25.89,2592 size 88x16
+                          line at y 2592: "     Required:"
+                        block <dd> at 137.89,2592 size 476.22x16
+                          block <p> at 137.89,2592 size 476.22x16
+                            line at y 2592: "                 true"
+                      block <p> at 25.89,2640 size 588.22x16
+                        line at y 2640: "   Example:"
+                      block <div> at 25.89,2688 size 588.22x48
+                        block <div> at 25.89,2688 size 588.22x48
+                          block <pre> at 25.89,2688 size 588.22x48
+                            line at y 2704: "     version: 2"
+                    block <section#formats> at 25.89,2768 size 588.22x960
+                      block <h3> at 25.89,2768 size 588.22x16
+                        line at y 2768: "   [117]formats"
+                      block <p> at 25.89,2816 size 588.22x32
+                        line at y 2816: "   Additional formats of the documentation to be built, apart from the"
+                        line at y 2832: "   default HTML."
+                      block <dl> at 25.89,2880 size 588.22x48
+                        block <dt> at 25.89,2880 size 80x16
+                          line at y 2880: "     Type:"
+                        block <dd> at 129.89,2880 size 484.22x16
+                          block <p> at 129.89,2880 size 484.22x16
+                            line at y 2880: "                list"
+                        block <dt> at 25.89,2896 size 80x16
+                          line at y 2896: "     Options:"
+                        block <dd> at 129.89,2896 size 484.22x16
+                          block <p> at 129.89,2896 size 484.22x16
+                            line at y 2896: "                htmlzip, pdf, epub, all"
+                        block <dt> at 25.89,2912 size 80x16
+                          line at y 2912: "     Default:"
+                        block <dd> at 129.89,2912 size 484.22x16
+                          block <p> at 129.89,2912 size 484.22x16
+                            line at y 2912: "                []"
+                      block <p> at 25.89,2960 size 588.22x16
+                        line at y 2960: "   Example:"
+                      block <div> at 25.89,3008 size 588.22x96
+                        block <div> at 25.89,3008 size 588.22x96
+                          block <pre> at 25.89,3008 size 588.22x96
+                            line at y 3024: "     version: 2"
+                            line at y 3040: ""
+                            line at y 3056: "     # Default"
+                            line at y 3072: "     formats: []"
+                      block <div> at 25.89,3136 size 588.22x128
+                        block <div> at 25.89,3136 size 588.22x128
+                          block <pre> at 25.89,3136 size 588.22x128
+                            line at y 3152: "     version: 2"
+                            line at y 3168: ""
+                            line at y 3184: "     # Build PDF & ePub"
+                            line at y 3200: "     formats:"
+                            line at y 3216: "       - epub"
+                            line at y 3232: "       - pdf"
+                      block <div> at 25.89,3296 size 588.22x208
+                        block <p> at 25.89,3296 size 588.22x32
+                          line at y 3296: "     Note"
+                        block <p> at 37.89,3344 size 564.22x16
+                          line at y 3344: "     You can use the all keyword to indicate all formats."
+                        block <div> at 37.89,3392 size 564.22x96
+                          block <div> at 37.89,3392 size 564.22x96
+                            block <pre> at 37.89,3392 size 564.22x96
+                              line at y 3408: "      version: 2"
+                              line at y 3424: ""
+                              line at y 3440: "      # Build all formats"
+                              line at y 3456: "      formats: all"
+                      block <div> at 25.89,3536 size 588.22x192
+                        block <p> at 25.89,3536 size 588.22x32
+                          line at y 3536: "     Warning"
+                        block <p> at 37.89,3584 size 564.22x64
+                          line at y 3584: "     At the moment, only Sphinx supports additional formats. pdf, epub, and"
+                          line at y 3600: "     htmlzip output is not yet supported when using MkDocs. However, you"
+                          line at y 3616: "     can use [118]Where to put files with custom build commands to generate"
+                          line at y 3632: "     offline formats for any documentation framework."
+                        block <p> at 37.89,3680 size 564.22x32
+                          line at y 3680: "     With [119]builds from pull requests, only HTML formats are generated."
+                          line at y 3696: "     Other formats are resource intensive and will be built after merging."
+                    block <section#python> at 25.89,3760 size 588.22x3632
+                      block <h3> at 25.89,3760 size 588.22x16
+                        line at y 3760: "   [120]python"
+                      block <p> at 25.89,3808 size 588.22x16
+                        line at y 3808: "   Configuration of the Python environment to be used."
+                      block <div> at 25.89,3856 size 588.22x208
+                        block <div> at 25.89,3856 size 588.22x208
+                          block <pre> at 25.89,3856 size 588.22x208
+                            line at y 3872: "     version: 2"
+                            line at y 3888: ""
+                            line at y 3904: "     python:"
+                            line at y 3920: "       install:"
+                            line at y 3936: "         - requirements: docs/requirements.txt"
+                            line at y 3952: "         - method: pip"
+                            line at y 3968: "           path: ."
+                            line at y 3984: "           extra_requirements:"
+                            line at y 4000: "             - docs"
+                            line at y 4016: "         - method: pip"
+                            line at y 4032: "           path: another/package"
+                      block <section#python-install> at 25.89,4096 size 588.22x3296
+                        block <h4> at 25.89,4096 size 588.22x16
+                          line at y 4096: "   [121]python.install"
+                        block <p> at 25.89,4144 size 588.22x80
+                          line at y 4144: "   Read the Docs uses [122]pip by default to install your Python packages."
+                          line at y 4160: "   It also supports [123]uv through python.install. If you are using a"
+                          line at y 4176: "   [124]Conda environment to manage your build, you’ll need to use the Conda"
+                          line at y 4192: "   environment file instead. If you have a commercial plan you can also"
+                          line at y 4208: "   install [125]private dependencies."
+                        block <p> at 25.89,4256 size 588.22x32
+                          line at y 4256: "   List of installation methods of packages and requirements. You can have"
+                          line at y 4272: "   several of the following methods."
+                        block <div> at 25.89,4320 size 588.22x96
+                          block <p> at 25.89,4320 size 588.22x32
+                            line at y 4320: "     Note"
+                          block <p> at 37.89,4368 size 564.22x32
+                            line at y 4368: "     When using method: uv, currently only one entry is allowed under"
+                            line at y 4384: "     python.install."
+                        block <dl> at 25.89,4448 size 588.22x32
+                          block <dt> at 25.89,4448 size 80x16
+                            line at y 4448: "     Type:"
+                          block <dd> at 129.89,4448 size 484.22x16
+                            block <p> at 129.89,4448 size 484.22x16
+                              line at y 4448: "                list"
+                          block <dt> at 25.89,4464 size 80x16
+                            line at y 4464: "     Default:"
+                          block <dd> at 129.89,4464 size 484.22x16
+                            block <p> at 129.89,4464 size 484.22x16
+                              line at y 4464: "                []"
+                        block <section#requirements-file> at 25.89,4512 size 588.22x400
+                          block <h5> at 25.89,4512 size 588.22x16
+                            line at y 4512: "   [126]Requirements file"
+                          block <p> at 25.89,4560 size 588.22x16
+                            line at y 4560: "   Install packages from a requirements file."
+                          block <p> at 25.89,4608 size 588.22x16
+                            line at y 4608: "   The path to the requirements file, relative to the root of the project."
+                          block <dl> at 25.89,4656 size 588.22x48
+                            block <dt> at 25.89,4656 size 88x16
+                              line at y 4656: "     Key:"
+                            block <dd> at 137.89,4656 size 476.22x16
+                              block <p> at 137.89,4656 size 476.22x16
+                                line at y 4656: "                 requirements"
+                            block <dt> at 25.89,4672 size 88x16
+                              line at y 4672: "     Type:"
+                            block <dd> at 137.89,4672 size 476.22x16
+                              block <p> at 137.89,4672 size 476.22x16
+                                line at y 4672: "                 path"
+                            block <dt> at 25.89,4688 size 88x16
+                              line at y 4688: "     Required:"
+                            block <dd> at 137.89,4688 size 476.22x16
+                              block <p> at 137.89,4688 size 476.22x16
+                                line at y 4688: "                 false"
+                          block <p> at 25.89,4736 size 588.22x16
+                            line at y 4736: "   Example:"
+                          block <div> at 25.89,4784 size 588.22x128
+                            block <div> at 25.89,4784 size 588.22x128
+                              block <pre> at 25.89,4784 size 588.22x128
+                                line at y 4800: "     version: 2"
+                                line at y 4816: ""
+                                line at y 4832: "     python:"
+                                line at y 4848: "       install:"
+                                line at y 4864: "         - requirements: docs/requirements.txt"
+                                line at y 4880: "         - requirements: requirements.txt"
+                        block <section#packages> at 25.89,4944 size 588.22x720
+                          block <h5> at 25.89,4944 size 588.22x16
+                            line at y 4944: "   [127]Packages"
+                          block <p> at 25.89,4992 size 588.22x32
+                            line at y 4992: "   Install the project using pip install. The use of python setup.py install"
+                            line at y 5008: "   is deprecated."
+                          block <p> at 25.89,5056 size 588.22x16
+                            line at y 5056: "   The path to the package, relative to the root of the project."
+                          block <dl> at 25.89,5104 size 588.22x48
+                            block <dt> at 25.89,5104 size 88x16
+                              line at y 5104: "     Key:"
+                            block <dd> at 137.89,5104 size 476.22x16
+                              block <p> at 137.89,5104 size 476.22x16
+                                line at y 5104: "                 path"
+                            block <dt> at 25.89,5120 size 88x16
+                              line at y 5120: "     Type:"
+                            block <dd> at 137.89,5120 size 476.22x16
+                              block <p> at 137.89,5120 size 476.22x16
+                                line at y 5120: "                 path"
+                            block <dt> at 25.89,5136 size 88x16
+                              line at y 5136: "     Required:"
+                            block <dd> at 137.89,5136 size 476.22x16
+                              block <p> at 137.89,5136 size 476.22x16
+                                line at y 5136: "                 false"
+                          block <p> at 25.89,5184 size 588.22x16
+                            line at y 5184: "   The installation method."
+                          block <dl> at 25.89,5232 size 588.22x48
+                            block <dt> at 25.89,5232 size 80x16
+                              line at y 5232: "     Key:"
+                            block <dd> at 129.89,5232 size 484.22x16
+                              block <p> at 129.89,5232 size 484.22x16
+                                line at y 5232: "                method"
+                            block <dt> at 25.89,5248 size 80x16
+                              line at y 5248: "     Options:"
+                            block <dd> at 129.89,5248 size 484.22x16
+                              block <p> at 129.89,5248 size 484.22x16
+                                line at y 5248: "                pip, setuptools (deprecated), uv"
+                            block <dt> at 25.89,5264 size 80x16
+                              line at y 5264: "     Default:"
+                            block <dd> at 129.89,5264 size 484.22x16
+                              block <p> at 129.89,5264 size 484.22x16
+                                line at y 5264: "                pip"
+                          block <p> at 25.89,5312 size 588.22x32
+                            line at y 5312: "   [128]Extra requirements section to install in addition to the"
+                            line at y 5328: "   [129]package dependencies."
+                          block <dl> at 25.89,5376 size 588.22x48
+                            block <dt> at 25.89,5376 size 80x16
+                              line at y 5376: "     Key:"
+                            block <dd> at 129.89,5376 size 484.22x16
+                              block <p> at 129.89,5376 size 484.22x16
+                                line at y 5376: "                extra_requirements"
+                            block <dt> at 25.89,5392 size 80x16
+                              line at y 5392: "     Type:"
+                            block <dd> at 129.89,5392 size 484.22x16
+                              block <p> at 129.89,5392 size 484.22x16
+                                line at y 5392: "                list"
+                            block <dt> at 25.89,5408 size 80x16
+                              line at y 5408: "     Default:"
+                            block <dd> at 129.89,5408 size 484.22x16
+                              block <p> at 129.89,5408 size 484.22x16
+                                line at y 5408: "                []"
+                          block <p> at 25.89,5456 size 588.22x16
+                            line at y 5456: "   For example, to run pip install .[docs]:"
+                          block <div> at 25.89,5504 size 588.22x160
+                            block <div> at 25.89,5504 size 588.22x160
+                              block <pre> at 25.89,5504 size 588.22x160
+                                line at y 5520: "     version: 2"
+                                line at y 5536: ""
+                                line at y 5552: "     python:"
+                                line at y 5568: "       install:"
+                                line at y 5584: "         - method: pip"
+                                line at y 5600: "           path: ."
+                                line at y 5616: "           extra_requirements:"
+                                line at y 5632: "             - docs"
+                        block <section#uv> at 25.89,5696 size 588.22x1696
+                          block <h5> at 25.89,5696 size 588.22x16
+                            line at y 5696: "   [130]uv"
+                          block <p> at 25.89,5744 size 588.22x16
+                            line at y 5744: "   Install dependencies using [131]uv."
+                          block <p> at 25.89,5792 size 588.22x16
+                            line at y 5792: "   Set method: uv and choose one of the following commands:"
+                          block <ul> at 25.89,5840 size 588.22x64
+                            block <li> marker "* " at 49.89,5840 size 564.22x32
+                              block <p> at 49.89,5840 size 564.22x32
+                                line at y 5840: "    * command: sync to run uv sync using your pyproject.toml and, if"
+                                line at y 5856: "      present, uv.lock"
+                            block <li> marker "* " at 49.89,5872 size 564.22x32
+                              block <p> at 49.89,5872 size 564.22x32
+                                line at y 5872: "    * command: pip to run uv pip install from a requirements file or a local"
+                                line at y 5888: "      path"
+                          block <dl> at 25.89,5936 size 588.22x48
+                            block <dt> at 25.89,5936 size 88x16
+                              line at y 5936: "     Key:"
+                            block <dd> at 137.89,5936 size 476.22x16
+                              block <p> at 137.89,5936 size 476.22x16
+                                line at y 5936: "                 command"
+                            block <dt> at 25.89,5952 size 88x16
+                              line at y 5952: "     Options:"
+                            block <dd> at 137.89,5952 size 476.22x16
+                              block <p> at 137.89,5952 size 476.22x16
+                                line at y 5952: "                 sync, pip"
+                            block <dt> at 25.89,5968 size 88x16
+                              line at y 5968: "     Required:"
+                            block <dd> at 137.89,5968 size 476.22x16
+                              block <p> at 137.89,5968 size 476.22x16
+                                line at y 5968: "                 true"
+                          block <p> at 25.89,6016 size 588.22x32
+                            line at y 6016: "   Use path to point uv at a project that is not located at the repository"
+                            line at y 6032: "   root."
+                          block <dl> at 25.89,6080 size 588.22x48
+                            block <dt> at 25.89,6080 size 88x16
+                              line at y 6080: "     Key:"
+                            block <dd> at 137.89,6080 size 476.22x16
+                              block <p> at 137.89,6080 size 476.22x16
+                                line at y 6080: "                 path"
+                            block <dt> at 25.89,6096 size 88x16
+                              line at y 6096: "     Type:"
+                            block <dd> at 137.89,6096 size 476.22x16
+                              block <p> at 137.89,6096 size 476.22x16
+                                line at y 6096: "                 path"
+                            block <dt> at 25.89,6112 size 88x16
+                              line at y 6112: "     Required:"
+                            block <dd> at 137.89,6112 size 476.22x16
+                              block <p> at 137.89,6112 size 476.22x16
+                                line at y 6112: "                 false"
+                          block <p> at 25.89,6160 size 588.22x32
+                            line at y 6160: "   With command: sync, you can select dependency groups from pyproject.toml."
+                            line at y 6176: "   Use either a list of group names or all."
+                          block <dl> at 25.89,6224 size 588.22x48
+                            block <dt> at 25.89,6224 size 88x16
+                              line at y 6224: "     Key:"
+                            block <dd> at 137.89,6224 size 476.22x16
+                              block <p> at 137.89,6224 size 476.22x16
+                                line at y 6224: "                 groups"
+                            block <dt> at 25.89,6240 size 88x16
+                              line at y 6240: "     Type:"
+                            block <dd> at 137.89,6240 size 476.22x16
+                              block <p> at 137.89,6240 size 476.22x16
+                                line at y 6240: "                 list or all"
+                            block <dt> at 25.89,6256 size 88x16
+                              line at y 6256: "     Required:"
+                            block <dd> at 137.89,6256 size 476.22x16
+                              block <p> at 137.89,6256 size 476.22x16
+                                line at y 6256: "                 false"
+                          block <p> at 25.89,6304 size 588.22x32
+                            line at y 6304: "   With either uv command, you can install optional dependencies. Use either"
+                            line at y 6320: "   a list of extras or all."
+                          block <dl> at 25.89,6368 size 588.22x48
+                            block <dt> at 25.89,6368 size 88x16
+                              line at y 6368: "     Key:"
+                            block <dd> at 137.89,6368 size 476.22x16
+                              block <p> at 137.89,6368 size 476.22x16
+                                line at y 6368: "                 extras"
+                            block <dt> at 25.89,6384 size 88x16
+                              line at y 6384: "     Type:"
+                            block <dd> at 137.89,6384 size 476.22x16
+                              block <p> at 137.89,6384 size 476.22x16
+                                line at y 6384: "                 list or all"
+                            block <dt> at 25.89,6400 size 88x16
+                              line at y 6400: "     Required:"
+                            block <dd> at 137.89,6400 size 476.22x16
+                              block <p> at 137.89,6400 size 476.22x16
+                                line at y 6400: "                 false"
+                          block <p> at 25.89,6448 size 588.22x16
+                            line at y 6448: "   With command: pip, you can install from a requirements file."
+                          block <dl> at 25.89,6496 size 588.22x48
+                            block <dt> at 25.89,6496 size 88x16
+                              line at y 6496: "     Key:"
+                            block <dd> at 137.89,6496 size 476.22x16
+                              block <p> at 137.89,6496 size 476.22x16
+                                line at y 6496: "                 requirements"
+                            block <dt> at 25.89,6512 size 88x16
+                              line at y 6512: "     Type:"
+                            block <dd> at 137.89,6512 size 476.22x16
+                              block <p> at 137.89,6512 size 476.22x16
+                                line at y 6512: "                 path"
+                            block <dt> at 25.89,6528 size 88x16
+                              line at y 6528: "     Required:"
+                            block <dd> at 137.89,6528 size 476.22x16
+                              block <p> at 137.89,6528 size 476.22x16
+                                line at y 6528: "                 false"
+                          block <div> at 25.89,6576 size 588.22x96
+                            block <p> at 25.89,6576 size 588.22x32
+                              line at y 6576: "     Note"
+                            block <p> at 37.89,6624 size 564.22x32
+                              line at y 6624: "     command: sync doesn’t allow requirements. command: pip requires either"
+                              line at y 6640: "     requirements or path. groups is only supported with command: sync."
+                          block <p> at 25.89,6704 size 588.22x16
+                            line at y 6704: "   For example, to run uv sync --group docs:"
+                          block <div> at 25.89,6752 size 588.22x160
+                            block <div> at 25.89,6752 size 588.22x160
+                              block <pre> at 25.89,6752 size 588.22x160
+                                line at y 6768: "     version: 2"
+                                line at y 6784: ""
+                                line at y 6800: "     python:"
+                                line at y 6816: "        install:"
+                                line at y 6832: "           - method: uv"
+                                line at y 6848: "             command: sync"
+                                line at y 6864: "             groups:"
+                                line at y 6880: "                - docs"
+                          block <p> at 25.89,6944 size 588.22x16
+                            line at y 6944: "   For example, to run uv pip install -r docs/requirements.txt:"
+                          block <div> at 25.89,6992 size 588.22x144
+                            block <div> at 25.89,6992 size 588.22x144
+                              block <pre> at 25.89,6992 size 588.22x144
+                                line at y 7008: "     version: 2"
+                                line at y 7024: ""
+                                line at y 7040: "     python:"
+                                line at y 7056: "        install:"
+                                line at y 7072: "           - method: uv"
+                                line at y 7088: "             command: pip"
+                                line at y 7104: "             requirements: docs/requirements.txt"
+                          block <p> at 25.89,7168 size 588.22x16
+                            line at y 7168: "   For example, to run uv pip install .[docs]:"
+                          block <div> at 25.89,7216 size 588.22x176
+                            block <div> at 25.89,7216 size 588.22x176
+                              block <pre> at 25.89,7216 size 588.22x176
+                                line at y 7232: "     version: 2"
+                                line at y 7248: ""
+                                line at y 7264: "     python:"
+                                line at y 7280: "        install:"
+                                line at y 7296: "           - method: uv"
+                                line at y 7312: "             command: pip"
+                                line at y 7328: "             path: ."
+                                line at y 7344: "             extras:"
+                                line at y 7360: "                - docs"
+                    block <section#conda> at 25.89,7424 size 588.22x576
+                      block <h3> at 25.89,7424 size 588.22x16
+                        line at y 7424: "   [132]conda"
+                      block <p> at 25.89,7472 size 588.22x16
+                        line at y 7472: "   Configuration for Conda support."
+                      block <div> at 25.89,7520 size 588.22x176
+                        block <div> at 25.89,7520 size 588.22x176
+                          block <pre> at 25.89,7520 size 588.22x176
+                            line at y 7536: "     version: 2"
+                            line at y 7552: ""
+                            line at y 7568: "     build:"
+                            line at y 7584: "       os: \"ubuntu-26.04\""
+                            line at y 7600: "       tools:"
+                            line at y 7616: "         python: \"mambaforge-22.9\""
+                            line at y 7632: ""
+                            line at y 7648: "     conda:"
+                            line at y 7664: "       environment: environment.yml"
+                      block <section#conda-environment> at 25.89,7728 size 588.22x272
+                        block <h4> at 25.89,7728 size 588.22x16
+                          line at y 7728: "   [133]conda.environment"
+                        block <p> at 25.89,7776 size 588.22x32
+                          line at y 7776: "   The path to the Conda [134]environment file, relative to the root of the"
+                          line at y 7792: "   project."
+                        block <dl> at 25.89,7840 size 588.22x32
+                          block <dt> at 25.89,7840 size 88x16
+                            line at y 7840: "     Type:"
+                          block <dd> at 137.89,7840 size 476.22x16
+                            block <p> at 137.89,7840 size 476.22x16
+                              line at y 7840: "                 path"
+                          block <dt> at 25.89,7856 size 88x16
+                            line at y 7856: "     Required:"
+                          block <dd> at 137.89,7856 size 476.22x16
+                            block <p> at 137.89,7856 size 476.22x16
+                              line at y 7856: "                 false"
+                        block <div> at 25.89,7904 size 588.22x96
+                          block <p> at 25.89,7904 size 588.22x32
+                            line at y 7904: "     Note"
+                          block <p> at 37.89,7952 size 564.22x32
+                            line at y 7952: "     When using Conda, it’s required to specify build.tools.python to tell"
+                            line at y 7968: "     Read the Docs to use whether Conda or Mamba to create the environment."
+                    block <section#build> at 25.89,8032 size 588.22x7024
+                      block <h3> at 25.89,8032 size 588.22x16
+                        line at y 8032: "   [135]build"
+                      block <p> at 25.89,8080 size 588.22x48
+                        line at y 8080: "   Configuration for the documentation build process. This allows you to"
+                        line at y 8096: "   specify the base Read the Docs image used to build the documentation, and"
+                        line at y 8112: "   control the versions of several tools: Python, Node.js, Rust, and Go."
+                      block <div> at 25.89,8160 size 588.22x176
+                        block <div> at 25.89,8160 size 588.22x176
+                          block <pre> at 25.89,8160 size 588.22x176
+                            line at y 8176: "     version: 2"
+                            line at y 8192: ""
+                            line at y 8208: "     build:"
+                            line at y 8224: "       os: ubuntu-26.04"
+                            line at y 8240: "       tools:"
+                            line at y 8256: "         python: \"3.14\""
+                            line at y 8272: "         nodejs: \"22\""
+                            line at y 8288: "         rust: \"1.82\""
+                            line at y 8304: "         golang: \"1.23\""
+                      block <section#build-os> at 25.89,8368 size 588.22x560
+                        block <h4> at 25.89,8368 size 588.22x16
+                          line at y 8368: "   [136]build.os"
+                        block <p> at 25.89,8416 size 588.22x32
+                          line at y 8416: "   The Docker image used for building the docs. Image names refer to the"
+                          line at y 8432: "   operating system Read the Docs uses to build them."
+                        block <div> at 25.89,8480 size 588.22x80
+                          block <p> at 25.89,8480 size 588.22x32
+                            line at y 8480: "     Note"
+                          block <p> at 37.89,8528 size 564.22x16
+                            line at y 8528: "     Arbitrary Docker images are not supported."
+                        block <dl> at 25.89,8592 size 588.22x48
+                          block <dt> at 25.89,8592 size 88x16
+                            line at y 8592: "     Type:"
+                          block <dd> at 137.89,8592 size 476.22x16
+                            block <p> at 137.89,8592 size 476.22x16
+                              line at y 8592: "                 string"
+                          block <dt> at 25.89,8608 size 88x16
+                            line at y 8608: "     Options:"
+                          block <dd> at 137.89,8608 size 476.22x16
+                            block <p> at 137.89,8608 size 476.22x16
+                              line at y 8608: "                 ubuntu-22.04, ubuntu-24.04, ubuntu-26.04, ubuntu-lts-latest"
+                          block <dt> at 25.89,8624 size 88x16
+                            line at y 8624: "     Required:"
+                          block <dd> at 137.89,8624 size 476.22x16
+                            block <p> at 137.89,8624 size 476.22x16
+                              line at y 8624: "                 true"
+                        block <div> at 25.89,8672 size 588.22x112
+                          block <p> at 25.89,8672 size 588.22x32
+                            line at y 8672: "     Note"
+                          block <p> at 37.89,8720 size 564.22x48
+                            line at y 8720: "     The ubuntu-lts-latest option refers to the latest Ubuntu LTS version"
+                            line at y 8736: "     of Ubuntu available on Read the Docs, which may not match the latest"
+                            line at y 8752: "     Ubuntu LTS officially released."
+                        block <div> at 25.89,8816 size 588.22x112
+                          block <p> at 25.89,8816 size 588.22x32
+                            line at y 8816: "     Warning"
+                          block <p> at 37.89,8864 size 564.22x48
+                            line at y 8864: "     Using ubuntu-lts-latest may break your builds unexpectedly if your"
+                            line at y 8880: "     project isn’t compatible with the newest Ubuntu LTS version when it’s"
+                            line at y 8896: "     updated by Read the Docs."
+                      block <section#build-tools> at 25.89,8960 size 588.22x464
+                        block <h4> at 25.89,8960 size 588.22x16
+                          line at y 8960: "   [137]build.tools"
+                        block <p> at 25.89,9008 size 588.22x16
+                          line at y 9008: "   Version specifiers for each tool. It must contain at least one tool."
+                        block <dl> at 25.89,9056 size 588.22x48
+                          block <dt> at 25.89,9056 size 88x16
+                            line at y 9056: "     Type:"
+                          block <dd> at 137.89,9056 size 476.22x16
+                            block <p> at 137.89,9056 size 476.22x16
+                              line at y 9056: "                 dict"
+                          block <dt> at 25.89,9072 size 88x16
+                            line at y 9072: "     Options:"
+                          block <dd> at 137.89,9072 size 476.22x16
+                            block <p> at 137.89,9072 size 476.22x16
+                              line at y 9072: "                 python, nodejs, ruby, rust, golang"
+                          block <dt> at 25.89,9088 size 88x16
+                            line at y 9088: "     Required:"
+                          block <dd> at 137.89,9088 size 476.22x16
+                            block <p> at 137.89,9088 size 476.22x16
+                              line at y 9088: "                 true"
+                        block <div> at 25.89,9136 size 588.22x144
+                          block <p> at 25.89,9136 size 588.22x32
+                            line at y 9136: "     Note"
+                          block <p> at 37.89,9184 size 564.22x80
+                            line at y 9184: "     Each tool has a latest option available, which refers to the latest"
+                            line at y 9200: "     version available on Read the Docs, which may not match the latest"
+                            line at y 9216: "     version officially released. Versions and the latest option are"
+                            line at y 9232: "     updated at least once every six months to keep up with the latest"
+                            line at y 9248: "     releases."
+                        block <div> at 25.89,9312 size 588.22x112
+                          block <p> at 25.89,9312 size 588.22x32
+                            line at y 9312: "     Warning"
+                          block <p> at 37.89,9360 size 564.22x48
+                            line at y 9360: "     Using latest may break your builds unexpectedly if your project isn’t"
+                            line at y 9376: "     compatible with the newest version of the tool when it’s updated by"
+                            line at y 9392: "     Read the Docs."
+                      block <section#build-tools-python> at 25.89,9456 size 588.22x720
+                        block <h4> at 25.89,9456 size 588.22x16
+                          line at y 9456: "   [138]build.tools.python"
+                        block <p> at 25.89,9504 size 588.22x32
+                          line at y 9504: "   Python version to use. You can use several interpreters and versions,"
+                          line at y 9520: "   from CPython, Miniconda, and Mamba."
+                        block <div> at 25.89,9568 size 588.22x112
+                          block <p> at 25.89,9568 size 588.22x32
+                            line at y 9568: "     Note"
+                          block <p> at 37.89,9616 size 564.22x48
+                            line at y 9616: "     If you use Miniconda3 or Mambaforge, you can select the Python version"
+                            line at y 9632: "     using the environment.yml file. See our [139]How to use Conda as your"
+                            line at y 9648: "     Python environment guide for more information."
+                        block <dl> at 25.89,9712 size 588.22x464
+                          block <dt> at 25.89,9712 size 80x16
+                            line at y 9712: "     Type:"
+                          block <dd> at 129.89,9712 size 484.22x16
+                            block <p> at 129.89,9712 size 484.22x16
+                              line at y 9712: "                string"
+                          block <dt> at 25.89,9728 size 80x448
+                            line at y 9728: "     Options:"
+                          block <dd> at 129.89,9728 size 484.22x448
+                            block <ul> at 129.89,9728 size 484.22x448
+                              block <li> marker "* " at 153.89,9728 size 460.22x16
+                                block <p> at 153.89,9728 size 460.22x16
+                                  line at y 9728: "                 * 2.7"
+                              block <li> marker "* " at 153.89,9744 size 460.22x32
+                                block <p> at 153.89,9744 size 460.22x32
+                                  line at y 9744: "                 * 3 (alias for the latest 3.x version available on Read the"
+                                  line at y 9760: "                   Docs)"
+                              block <li> marker "* " at 153.89,9776 size 460.22x16
+                                block <p> at 153.89,9776 size 460.22x16
+                                  line at y 9776: "                 * 3.6"
+                              block <li> marker "* " at 153.89,9792 size 460.22x16
+                                block <p> at 153.89,9792 size 460.22x16
+                                  line at y 9792: "                 * 3.7"
+                              block <li> marker "* " at 153.89,9808 size 460.22x16
+                                block <p> at 153.89,9808 size 460.22x16
+                                  line at y 9808: "                 * 3.8"
+                              block <li> marker "* " at 153.89,9824 size 460.22x16
+                                block <p> at 153.89,9824 size 460.22x16
+                                  line at y 9824: "                 * 3.9"
+                              block <li> marker "* " at 153.89,9840 size 460.22x16
+                                block <p> at 153.89,9840 size 460.22x16
+                                  line at y 9840: "                 * 3.10"
+                              block <li> marker "* " at 153.89,9856 size 460.22x16
+                                block <p> at 153.89,9856 size 460.22x16
+                                  line at y 9856: "                 * 3.11"
+                              block <li> marker "* " at 153.89,9872 size 460.22x16
+                                block <p> at 153.89,9872 size 460.22x16
+                                  line at y 9872: "                 * 3.12"
+                              block <li> marker "* " at 153.89,9888 size 460.22x16
+                                block <p> at 153.89,9888 size 460.22x16
+                                  line at y 9888: "                 * 3.13"
+                              block <li> marker "* " at 153.89,9904 size 460.22x16
+                                block <p> at 153.89,9904 size 460.22x16
+                                  line at y 9904: "                 * 3.14"
+                              block <li> marker "* " at 153.89,9920 size 460.22x32
+                                block <p> at 153.89,9920 size 460.22x32
+                                  line at y 9920: "                 * latest (alias for the latest version available on Read"
+                                  line at y 9936: "                   the Docs)"
+                              block <li> marker "* " at 153.89,9952 size 460.22x16
+                                block <p> at 153.89,9952 size 460.22x16
+                                  line at y 9952: "                 * miniconda3-4.7"
+                              block <li> marker "* " at 153.89,9968 size 460.22x16
+                                block <p> at 153.89,9968 size 460.22x16
+                                  line at y 9968: "                 * miniconda3-3.12-24.1"
+                              block <li> marker "* " at 153.89,9984 size 460.22x16
+                                block <p> at 153.89,9984 size 460.22x16
+                                  line at y 9984: "                 * miniconda3-3.12-24.9"
+                              block <li> marker "* " at 153.89,10000 size 460.22x32
+                                block <p> at 153.89,10000 size 460.22x32
+                                  line at y 10000: "                 * miniconda-latest (alias for the latest version available"
+                                  line at y 10016: "                   on Read the Docs)"
+                              block <li> marker "* " at 153.89,10032 size 460.22x16
+                                block <p> at 153.89,10032 size 460.22x16
+                                  line at y 10032: "                 * mambaforge-4.10 (deprecated)"
+                              block <li> marker "* " at 153.89,10048 size 460.22x16
+                                block <p> at 153.89,10048 size 460.22x16
+                                  line at y 10048: "                 * mambaforge-22.9 (deprecated)"
+                              block <li> marker "* " at 153.89,10064 size 460.22x16
+                                block <p> at 153.89,10064 size 460.22x16
+                                  line at y 10064: "                 * mambaforge-23.11 (deprecated)"
+                              block <li> marker "* " at 153.89,10080 size 460.22x32
+                                block <p> at 153.89,10080 size 460.22x32
+                                  line at y 10080: "                 * mambaforge-latest (deprecated - alias for the latest"
+                                  line at y 10096: "                   version available on Read the Docs)"
+                              block <li> marker "* " at 153.89,10112 size 460.22x16
+                                block <p> at 153.89,10112 size 460.22x16
+                                  line at y 10112: "                 * miniforge3-25.11"
+                              block <li> marker "* " at 153.89,10128 size 460.22x16
+                                block <p> at 153.89,10128 size 460.22x16
+                                  line at y 10128: "                 * miniforge3-26.3"
+                              block <li> marker "* " at 153.89,10144 size 460.22x32
+                                block <p> at 153.89,10144 size 460.22x32
+                                  line at y 10144: "                 * miniforge3-latest (alias for the latest version available"
+                                  line at y 10160: "                   on Read the Docs)"
+                      block <section#build-tools-nodejs> at 25.89,10208 size 588.22x304
+                        block <h4> at 25.89,10208 size 588.22x16
+                          line at y 10208: "   [140]build.tools.nodejs"
+                        block <p> at 25.89,10256 size 588.22x16
+                          line at y 10256: "   Node.js version to use."
+                        block <dl> at 25.89,10304 size 588.22x208
+                          block <dt> at 25.89,10304 size 80x16
+                            line at y 10304: "     Type:"
+                          block <dd> at 129.89,10304 size 484.22x16
+                            block <p> at 129.89,10304 size 484.22x16
+                              line at y 10304: "                string"
+                          block <dt> at 25.89,10320 size 80x192
+                            line at y 10320: "     Options:"
+                          block <dd> at 129.89,10320 size 484.22x192
+                            block <ul> at 129.89,10320 size 484.22x192
+                              block <li> marker "* " at 153.89,10320 size 460.22x16
+                                block <p> at 153.89,10320 size 460.22x16
+                                  line at y 10320: "                 * 14"
+                              block <li> marker "* " at 153.89,10336 size 460.22x16
+                                block <p> at 153.89,10336 size 460.22x16
+                                  line at y 10336: "                 * 16"
+                              block <li> marker "* " at 153.89,10352 size 460.22x16
+                                block <p> at 153.89,10352 size 460.22x16
+                                  line at y 10352: "                 * 18"
+                              block <li> marker "* " at 153.89,10368 size 460.22x16
+                                block <p> at 153.89,10368 size 460.22x16
+                                  line at y 10368: "                 * 19"
+                              block <li> marker "* " at 153.89,10384 size 460.22x16
+                                block <p> at 153.89,10384 size 460.22x16
+                                  line at y 10384: "                 * 20"
+                              block <li> marker "* " at 153.89,10400 size 460.22x16
+                                block <p> at 153.89,10400 size 460.22x16
+                                  line at y 10400: "                 * 22"
+                              block <li> marker "* " at 153.89,10416 size 460.22x16
+                                block <p> at 153.89,10416 size 460.22x16
+                                  line at y 10416: "                 * 23"
+                              block <li> marker "* " at 153.89,10432 size 460.22x16
+                                block <p> at 153.89,10432 size 460.22x16
+                                  line at y 10432: "                 * 24"
+                              block <li> marker "* " at 153.89,10448 size 460.22x16
+                                block <p> at 153.89,10448 size 460.22x16
+                                  line at y 10448: "                 * 25"
+                              block <li> marker "* " at 153.89,10464 size 460.22x16
+                                block <p> at 153.89,10464 size 460.22x16
+                                  line at y 10464: "                 * 26"
+                              block <li> marker "* " at 153.89,10480 size 460.22x32
+                                block <p> at 153.89,10480 size 460.22x32
+                                  line at y 10480: "                 * latest (alias for the latest version available on Read"
+                                  line at y 10496: "                   the Docs)"
+                      block <section#build-tools-ruby> at 25.89,10544 size 588.22x192
+                        block <h4> at 25.89,10544 size 588.22x16
+                          line at y 10544: "   [141]build.tools.ruby"
+                        block <p> at 25.89,10592 size 588.22x16
+                          line at y 10592: "   Ruby version to use."
+                        block <dl> at 25.89,10640 size 588.22x96
+                          block <dt> at 25.89,10640 size 80x16
+                            line at y 10640: "     Type:"
+                          block <dd> at 129.89,10640 size 484.22x16
+                            block <p> at 129.89,10640 size 484.22x16
+                              line at y 10640: "                string"
+                          block <dt> at 25.89,10656 size 80x80
+                            line at y 10656: "     Options:"
+                          block <dd> at 129.89,10656 size 484.22x80
+                            block <ul> at 129.89,10656 size 484.22x80
+                              block <li> marker "* " at 153.89,10656 size 460.22x16
+                                block <p> at 153.89,10656 size 460.22x16
+                                  line at y 10656: "                 * 3.3"
+                              block <li> marker "* " at 153.89,10672 size 460.22x16
+                                block <p> at 153.89,10672 size 460.22x16
+                                  line at y 10672: "                 * 3.4"
+                              block <li> marker "* " at 153.89,10688 size 460.22x16
+                                block <p> at 153.89,10688 size 460.22x16
+                                  line at y 10688: "                 * 4.0"
+                              block <li> marker "* " at 153.89,10704 size 460.22x32
+                                block <p> at 153.89,10704 size 460.22x32
+                                  line at y 10704: "                 * latest (alias for the latest version available on Read"
+                                  line at y 10720: "                   the Docs)"
+                      block <section#build-tools-rust> at 25.89,10768 size 588.22x304
+                        block <h4> at 25.89,10768 size 588.22x16
+                          line at y 10768: "   [142]build.tools.rust"
+                        block <p> at 25.89,10816 size 588.22x16
+                          line at y 10816: "   Rust version to use."
+                        block <dl> at 25.89,10864 size 588.22x208
+                          block <dt> at 25.89,10864 size 80x16
+                            line at y 10864: "     Type:"
+                          block <dd> at 129.89,10864 size 484.22x16
+                            block <p> at 129.89,10864 size 484.22x16
+                              line at y 10864: "                string"
+                          block <dt> at 25.89,10880 size 80x192
+                            line at y 10880: "     Options:"
+                          block <dd> at 129.89,10880 size 484.22x192
+                            block <ul> at 129.89,10880 size 484.22x192
+                              block <li> marker "* " at 153.89,10880 size 460.22x16
+                                block <p> at 153.89,10880 size 460.22x16
+                                  line at y 10880: "                 * 1.55"
+                              block <li> marker "* " at 153.89,10896 size 460.22x16
+                                block <p> at 153.89,10896 size 460.22x16
+                                  line at y 10896: "                 * 1.61"
+                              block <li> marker "* " at 153.89,10912 size 460.22x16
+                                block <p> at 153.89,10912 size 460.22x16
+                                  line at y 10912: "                 * 1.64"
+                              block <li> marker "* " at 153.89,10928 size 460.22x16
+                                block <p> at 153.89,10928 size 460.22x16
+                                  line at y 10928: "                 * 1.70"
+                              block <li> marker "* " at 153.89,10944 size 460.22x16
+                                block <p> at 153.89,10944 size 460.22x16
+                                  line at y 10944: "                 * 1.75"
+                              block <li> marker "* " at 153.89,10960 size 460.22x16
+                                block <p> at 153.89,10960 size 460.22x16
+                                  line at y 10960: "                 * 1.78"
+                              block <li> marker "* " at 153.89,10976 size 460.22x16
+                                block <p> at 153.89,10976 size 460.22x16
+                                  line at y 10976: "                 * 1.82"
+                              block <li> marker "* " at 153.89,10992 size 460.22x16
+                                block <p> at 153.89,10992 size 460.22x16
+                                  line at y 10992: "                 * 1.86"
+                              block <li> marker "* " at 153.89,11008 size 460.22x16
+                                block <p> at 153.89,11008 size 460.22x16
+                                  line at y 11008: "                 * 1.91"
+                              block <li> marker "* " at 153.89,11024 size 460.22x16
+                                block <p> at 153.89,11024 size 460.22x16
+                                  line at y 11024: "                 * 1.96"
+                              block <li> marker "* " at 153.89,11040 size 460.22x32
+                                block <p> at 153.89,11040 size 460.22x32
+                                  line at y 11040: "                 * latest (alias for the latest version available on Read"
+                                  line at y 11056: "                   the Docs)"
+                      block <section#build-tools-golang> at 25.89,11104 size 588.22x304
+                        block <h4> at 25.89,11104 size 588.22x16
+                          line at y 11104: "   [143]build.tools.golang"
+                        block <p> at 25.89,11152 size 588.22x16
+                          line at y 11152: "   Go version to use."
+                        block <dl> at 25.89,11200 size 588.22x208
+                          block <dt> at 25.89,11200 size 80x16
+                            line at y 11200: "     Type:"
+                          block <dd> at 129.89,11200 size 484.22x16
+                            block <p> at 129.89,11200 size 484.22x16
+                              line at y 11200: "                string"
+                          block <dt> at 25.89,11216 size 80x192
+                            line at y 11216: "     Options:"
+                          block <dd> at 129.89,11216 size 484.22x192
+                            block <ul> at 129.89,11216 size 484.22x192
+                              block <li> marker "* " at 153.89,11216 size 460.22x16
+                                block <p> at 153.89,11216 size 460.22x16
+                                  line at y 11216: "                 * 1.17"
+                              block <li> marker "* " at 153.89,11232 size 460.22x16
+                                block <p> at 153.89,11232 size 460.22x16
+                                  line at y 11232: "                 * 1.18"
+                              block <li> marker "* " at 153.89,11248 size 460.22x16
+                                block <p> at 153.89,11248 size 460.22x16
+                                  line at y 11248: "                 * 1.19"
+                              block <li> marker "* " at 153.89,11264 size 460.22x16
+                                block <p> at 153.89,11264 size 460.22x16
+                                  line at y 11264: "                 * 1.20"
+                              block <li> marker "* " at 153.89,11280 size 460.22x16
+                                block <p> at 153.89,11280 size 460.22x16
+                                  line at y 11280: "                 * 1.21"
+                              block <li> marker "* " at 153.89,11296 size 460.22x16
+                                block <p> at 153.89,11296 size 460.22x16
+                                  line at y 11296: "                 * 1.22"
+                              block <li> marker "* " at 153.89,11312 size 460.22x16
+                                block <p> at 153.89,11312 size 460.22x16
+                                  line at y 11312: "                 * 1.23"
+                              block <li> marker "* " at 153.89,11328 size 460.22x16
+                                block <p> at 153.89,11328 size 460.22x16
+                                  line at y 11328: "                 * 1.24"
+                              block <li> marker "* " at 153.89,11344 size 460.22x16
+                                block <p> at 153.89,11344 size 460.22x16
+                                  line at y 11344: "                 * 1.25"
+                              block <li> marker "* " at 153.89,11360 size 460.22x16
+                                block <p> at 153.89,11360 size 460.22x16
+                                  line at y 11360: "                 * 1.26"
+                              block <li> marker "* " at 153.89,11376 size 460.22x32
+                                block <p> at 153.89,11376 size 460.22x32
+                                  line at y 11376: "                 * latest (alias for the latest version available on Read"
+                                  line at y 11392: "                   the Docs)"
+                      block <section#build-apt-packages> at 25.89,11440 size 588.22x576
+                        block <h4> at 25.89,11440 size 588.22x16
+                          line at y 11440: "   [144]build.apt_packages"
+                        block <p> at 25.89,11488 size 588.22x48
+                          line at y 11488: "   List of [145]APT packages to install. Our build servers run various"
+                          line at y 11504: "   Ubuntu LTS versions with the default set of package repositories"
+                          line at y 11520: "   installed. We don’t currently support PPA’s or other custom repositories."
+                        block <dl> at 25.89,11568 size 588.22x32
+                          block <dt> at 25.89,11568 size 80x16
+                            line at y 11568: "     Type:"
+                          block <dd> at 129.89,11568 size 484.22x16
+                            block <p> at 129.89,11568 size 484.22x16
+                              line at y 11568: "                list"
+                          block <dt> at 25.89,11584 size 80x16
+                            line at y 11584: "     Default:"
+                          block <dd> at 129.89,11584 size 484.22x16
+                            block <p> at 129.89,11584 size 484.22x16
+                              line at y 11584: "                []"
+                        block <div> at 25.89,11632 size 588.22x128
+                          block <div> at 25.89,11632 size 588.22x128
+                            block <pre> at 25.89,11632 size 588.22x128
+                              line at y 11648: "     version: 2"
+                              line at y 11664: ""
+                              line at y 11680: "     build:"
+                              line at y 11696: "       apt_packages:"
+                              line at y 11712: "         - libclang"
+                              line at y 11728: "         - cmake"
+                        block <div> at 25.89,11792 size 588.22x96
+                          block <p> at 25.89,11792 size 588.22x32
+                            line at y 11792: "     Note"
+                          block <p> at 37.89,11840 size 564.22x32
+                            line at y 11840: "     When possible avoid installing Python packages using apt"
+                            line at y 11856: "     (python3-numpy for example), [146]use pip or conda instead."
+                        block <div> at 25.89,11920 size 588.22x96
+                          block <p> at 25.89,11920 size 588.22x32
+                            line at y 11920: "     Warning"
+                          block <p> at 37.89,11968 size 564.22x32
+                            line at y 11968: "     Currently, it’s not possible to use this option when using"
+                            line at y 11984: "     [147]build.commands."
+                      block <section#build-jobs> at 25.89,12048 size 588.22x944
+                        block <h4> at 25.89,12048 size 588.22x16
+                          line at y 12048: "   [148]build.jobs"
+                        block <p> at 25.89,12096 size 588.22x64
+                          line at y 12096: "   Commands to be run before or after a Read the Docs [149]pre-defined build"
+                          line at y 12112: "   jobs, or to override a specific job. This allows you to run custom"
+                          line at y 12128: "   commands at a particular moment in the build process. See [150]Build"
+                          line at y 12144: "   process customization for more details."
+                        block <div> at 25.89,12192 size 588.22x224
+                          block <div> at 25.89,12192 size 588.22x224
+                            block <pre> at 25.89,12192 size 588.22x224
+                              line at y 12208: "     version: 2"
+                              line at y 12224: ""
+                              line at y 12240: "     build:"
+                              line at y 12256: "       os: ubuntu-26.04"
+                              line at y 12272: "       tools:"
+                              line at y 12288: "         python: \"3.14\""
+                              line at y 12304: "       jobs:"
+                              line at y 12320: "         pre_create_environment:"
+                              line at y 12336: "           - echo \"Command run at 'pre_create_environment' step\""
+                              line at y 12352: "         post_build:"
+                              line at y 12368: "           - echo \"Command run at 'post_build' step\""
+                              line at y 12384: "           - echo `date`"
+                        block <div> at 25.89,12448 size 588.22x96
+                          block <p> at 25.89,12448 size 588.22x32
+                            line at y 12448: "     Note"
+                          block <p> at 37.89,12496 size 564.22x32
+                            line at y 12496: "     Each build step consists of a list of commands to be executed."
+                            line at y 12512: "     build.os and build.tools are also required to use build.jobs."
+                        block <div> at 25.89,12576 size 588.22x272
+                          block <p> at 25.89,12576 size 588.22x32
+                            line at y 12576: "     Note"
+                          block <p> at 37.89,12624 size 564.22x112
+                            line at y 12624: "     If the [151]sphinx or [152]mkdocs keys are present in the"
+                            line at y 12640: "     configuration file, the default steps for each tool will be executed"
+                            line at y 12656: "     for the create_environment, install, and build steps. You can override"
+                            line at y 12672: "     any of these steps, but be aware that some steps may depend on others,"
+                            line at y 12688: "     for example, the default install and build steps depend on the"
+                            line at y 12704: "     create_environment step creating the Python virtual environment in a"
+                            line at y 12720: "     specific directory."
+                          block <p> at 37.89,12768 size 564.22x64
+                            line at y 12768: "     If neither of the sphinx or mkdocs keys are present in the"
+                            line at y 12784: "     configuration file, only the specified build.tools and"
+                            line at y 12800: "     build.apt_packages will be installed, you will in charge of generating"
+                            line at y 12816: "     the documentation in the [153]$READTHEDOCS_OUTPUT directory."
+                        block <dl> at 25.89,12880 size 588.22x112
+                          block <dt> at 25.89,12880 size 102.82x16
+                            line at y 12880: "     Type:"
+                          block <dd> at 152.71,12880 size 461.40x16
+                            block <p> at 152.71,12880 size 461.40x16
+                              line at y 12880: "                   dict"
+                          block <dt> at 25.89,12896 size 102.82x64
+                            line at y 12896: "     Allowed"
+                            line at y 12912: "     keys:"
+                          block <dd> at 152.71,12896 size 461.40x64
+                            block <p> at 152.71,12896 size 461.40x64
+                              line at y 12896: "                   post_checkout, pre_system_dependencies,"
+                              line at y 12912: "                   post_system_dependencies, pre_create_environment,"
+                              line at y 12928: "                   create_environment, post_create_environment, pre_install,"
+                              line at y 12944: "                   post_install, pre_build, build, post_build"
+                          block <dt> at 25.89,12960 size 102.82x16
+                            line at y 12960: "     Required:"
+                          block <dd> at 152.71,12960 size 461.40x16
+                            block <p> at 152.71,12960 size 461.40x16
+                              line at y 12960: "                   false"
+                          block <dt> at 25.89,12976 size 102.82x16
+                            line at y 12976: "     Default:"
+                          block <dd> at 152.71,12976 size 461.40x16
+                            block <p> at 152.71,12976 size 461.40x16
+                              line at y 12976: "                   {}"
+                      block <section#build-jobs-build> at 25.89,13024 size 588.22x912
+                        block <h4> at 25.89,13024 size 588.22x16
+                          line at y 13024: "   [154]build.jobs.build"
+                        block <p> at 25.89,13072 size 588.22x32
+                          line at y 13072: "   Commands to override the default build process. When running builds from"
+                          line at y 13088: "   pull requests, only the html step will be executed."
+                        block <div> at 25.89,13136 size 588.22x432
+                          block <div> at 25.89,13136 size 588.22x432
+                            block <pre> at 25.89,13136 size 588.22x432
+                              line at y 13152: "     version: 2"
+                              line at y 13168: ""
+                              line at y 13184: "     formats: [pdf, epub]"
+                              line at y 13200: "     build:"
+                              line at y 13216: "       os: ubuntu-26.04"
+                              line at y 13232: "       tools:"
+                              line at y 13248: "         python: \"3.14\""
+                              line at y 13264: "       jobs:"
+                              line at y 13280: "         create_environment:"
+                              line at y 13296: "           - echo \"Preparing environment\""
+                              line at y 13312: "         install:"
+                              line at y 13328: "           - echo \"Installing dependencies\""
+                              line at y 13344: "         build:"
+                              line at y 13360: "           html:"
+                              line at y 13376: "             - echo \"Building HTML\""
+                              line at y 13392: "             - mkdir -p $READTHEDOCS_OUTPUT/html/"
+                              line at y 13408: "             - echo \"Hello world!\" > $READTHEDOCS_OUTPUT/html/index.html"
+                              line at y 13424: "           pdf:"
+                              line at y 13440: "             - echo \"Building PDF\""
+                              line at y 13456: "             - mkdir -p $READTHEDOCS_OUTPUT/pdf/"
+                              line at y 13472: "             - echo \"Hello world!\" > $READTHEDOCS_OUTPUT/pdf/index.pdf"
+                              line at y 13488: "           epub:"
+                              line at y 13504: "             - echo \"Building ePub\""
+                              line at y 13520: "             - mkdir -p $READTHEDOCS_OUTPUT/epub/"
+                              line at y 13536: "             - echo \"Hello world!\" > $READTHEDOCS_OUTPUT/epub/index.epub"
+                        block <dl> at 25.89,13600 size 588.22x80
+                          block <dt> at 25.89,13600 size 102.82x16
+                            line at y 13600: "     Type:"
+                          block <dd> at 152.71,13600 size 461.40x16
+                            block <p> at 152.71,13600 size 461.40x16
+                              line at y 13600: "                   dict"
+                          block <dt> at 25.89,13616 size 102.82x32
+                            line at y 13616: "     Allowed"
+                            line at y 13632: "     keys:"
+                          block <dd> at 152.71,13616 size 461.40x32
+                            block <p> at 152.71,13616 size 461.40x16
+                              line at y 13616: "                   html, pdf, epub, htmlzip"
+                          block <dt> at 25.89,13648 size 102.82x16
+                            line at y 13648: "     Required:"
+                          block <dd> at 152.71,13648 size 461.40x16
+                            block <p> at 152.71,13648 size 461.40x16
+                              line at y 13648: "                   false"
+                          block <dt> at 25.89,13664 size 102.82x16
+                            line at y 13664: "     Default:"
+                          block <dd> at 152.71,13664 size 461.40x16
+                            block <p> at 152.71,13664 size 461.40x16
+                              line at y 13664: "                   {}"
+                        block <div> at 25.89,13712 size 588.22x96
+                          block <p> at 25.89,13712 size 588.22x32
+                            line at y 13712: "     Note"
+                          block <p> at 37.89,13760 size 564.22x32
+                            line at y 13760: "     If any of the pdf, epub, or htmlzip steps are overridden, they should"
+                            line at y 13776: "     be included in the [155]formats list."
+                        block <div> at 25.89,13840 size 588.22x96
+                          block <p> at 25.89,13840 size 588.22x32
+                            line at y 13840: "     Note"
+                          block <p> at 37.89,13888 size 564.22x32
+                            line at y 13888: "     For each format, you need to generate their output in the"
+                            line at y 13904: "     [156]$READTHEDOCS_OUTPUT directory."
+                      block <section#build-commands> at 25.89,13968 size 588.22x1088
+                        block <h4> at 25.89,13968 size 588.22x16
+                          line at y 13968: "   [157]build.commands"
+                        block <p> at 25.89,14016 size 588.22x48
+                          line at y 14016: "   Specify a list of commands that Read the Docs will run on the build"
+                          line at y 14032: "   process. When build.commands is used, none of the [158]pre-defined build"
+                          line at y 14048: "   jobs will be executed."
+                        block <div> at 25.89,14096 size 588.22x176
+                          block <div> at 25.89,14096 size 588.22x176
+                            block <pre> at 25.89,14096 size 588.22x176
+                              line at y 14112: "     version: 2"
+                              line at y 14128: ""
+                              line at y 14144: "     build:"
+                              line at y 14160: "       os: ubuntu-26.04"
+                              line at y 14176: "       tools:"
+                              line at y 14192: "         python: \"3.14\""
+                              line at y 14208: "       commands:"
+                              line at y 14224: "         - pip install pelican"
+                              line at y 14240: "         - pelican --settings docs/pelicanconf.py --output $READTHEDOCS_OUTPUT/html/ docs/"
+                        block <p> at 25.89,14304 size 588.22x16
+                          line at y 14304: "   But we recommend using [159]build.jobs instead:"
+                        block <div#id3> at 25.89,14352 size 588.22x256
+                          block <div> at 25.89,14352 size 588.22x48
+                            line at y 14368: "                               .readthedocs.yaml"
+                          block <div> at 25.89,14400 size 588.22x208
+                            block <div> at 25.89,14400 size 588.22x208
+                              block <pre> at 25.89,14400 size 588.22x208
+                                line at y 14416: "     version: 2"
+                                line at y 14432: "     build:"
+                                line at y 14448: "       os: \"ubuntu-22.04\""
+                                line at y 14464: "       tools:"
+                                line at y 14480: "         python: \"3.14\""
+                                line at y 14496: "       jobs:"
+                                line at y 14512: "         install:"
+                                line at y 14528: "           - pip install pelican"
+                                line at y 14544: "         build:"
+                                line at y 14560: "           html:"
+                                line at y 14576: "             - pelican --settings docs/pelicanconf.py --output $READTHEDOCS_OUTPUT/html/ docs/"
+                        block <p> at 25.89,14640 size 588.22x80
+                          line at y 14640: "   build.jobs offers the same functionality as build.commands, but in a more"
+                          line at y 14656: "   structured way that allows you to define different commands for each"
+                          line at y 14672: "   format, while also supporting installing system dependencies via"
+                          line at y 14688: "   build.apt_packages. See [160]Build process customization for more"
+                          line at y 14704: "   details."
+                        block <div> at 25.89,14752 size 588.22x80
+                          block <p> at 25.89,14752 size 588.22x32
+                            line at y 14752: "     Note"
+                          block <p> at 37.89,14800 size 564.22x16
+                            line at y 14800: "     build.os and build.tools are also required when using build.commands."
+                        block <div> at 25.89,14864 size 588.22x112
+                          block <p> at 25.89,14864 size 588.22x32
+                            line at y 14864: "     Note"
+                          block <p> at 37.89,14912 size 564.22x48
+                            line at y 14912: "     All items in the build.commands array are executed in a clean shell"
+                            line at y 14928: "     environment, i.e. environment changes do not persist and the working"
+                            line at y 14944: "     directory always start from the git repo."
+                        block <dl> at 25.89,15008 size 588.22x48
+                          block <dt> at 25.89,15008 size 88x16
+                            line at y 15008: "     Type:"
+                          block <dd> at 137.89,15008 size 476.22x16
+                            block <p> at 137.89,15008 size 476.22x16
+                              line at y 15008: "                 list"
+                          block <dt> at 25.89,15024 size 88x16
+                            line at y 15024: "     Required:"
+                          block <dd> at 137.89,15024 size 476.22x16
+                            block <p> at 137.89,15024 size 476.22x16
+                              line at y 15024: "                 false"
+                          block <dt> at 25.89,15040 size 88x16
+                            line at y 15040: "     Default:"
+                          block <dd> at 137.89,15040 size 476.22x16
+                            block <p> at 137.89,15040 size 476.22x16
+                              line at y 15040: "                 []"
+                    block <section#sphinx> at 25.89,15088 size 588.22x1072
+                      block <h3> at 25.89,15088 size 588.22x16
+                        line at y 15088: "   [161]sphinx"
+                      block <p> at 25.89,15136 size 588.22x16
+                        line at y 15136: "   Configuration for Sphinx documentation."
+                      block <div> at 25.89,15184 size 588.22x128
+                        block <div> at 25.89,15184 size 588.22x128
+                          block <pre> at 25.89,15184 size 588.22x128
+                            line at y 15200: "     version: 2"
+                            line at y 15216: ""
+                            line at y 15232: "     sphinx:"
+                            line at y 15248: "       builder: html"
+                            line at y 15264: "       configuration: conf.py"
+                            line at y 15280: "       fail_on_warning: true"
+                      block <div> at 25.89,15344 size 588.22x176
+                        block <p> at 25.89,15344 size 588.22x32
+                          line at y 15344: "     Note"
+                        block <p> at 37.89,15392 size 564.22x112
+                          line at y 15392: "     If you want to pin Sphinx to a specific version, use a"
+                          line at y 15408: "     requirements.txt or environment.yml file (see [162]Requirements file"
+                          line at y 15424: "     and [163]conda.environment). If you are using a metadata file to"
+                          line at y 15440: "     describe code dependencies like setup.py, pyproject.toml, or similar,"
+                          line at y 15456: "     you can use the extra_requirements option (see [164]Packages). This"
+                          line at y 15472: "     also allows you to override [165]the default pinning done by Read the"
+                          line at y 15488: "     Docs if your project was created before October 2020."
+                      block <section#sphinx-builder> at 25.89,15552 size 588.22x272
+                        block <h4> at 25.89,15552 size 588.22x16
+                          line at y 15552: "   [166]sphinx.builder"
+                        block <p> at 25.89,15600 size 588.22x16
+                          line at y 15600: "   The builder type for the Sphinx documentation."
+                        block <dl> at 25.89,15648 size 588.22x48
+                          block <dt> at 25.89,15648 size 80x16
+                            line at y 15648: "     Type:"
+                          block <dd> at 129.89,15648 size 484.22x16
+                            block <p> at 129.89,15648 size 484.22x16
+                              line at y 15648: "                string"
+                          block <dt> at 25.89,15664 size 80x16
+                            line at y 15664: "     Options:"
+                          block <dd> at 129.89,15664 size 484.22x16
+                            block <p> at 129.89,15664 size 484.22x16
+                              line at y 15664: "                html, dirhtml, singlehtml"
+                          block <dt> at 25.89,15680 size 80x16
+                            line at y 15680: "     Default:"
+                          block <dd> at 129.89,15680 size 484.22x16
+                            block <p> at 129.89,15680 size 484.22x16
+                              line at y 15680: "                html"
+                        block <div> at 25.89,15728 size 588.22x96
+                          block <p> at 25.89,15728 size 588.22x32
+                            line at y 15728: "     Note"
+                          block <p> at 37.89,15776 size 564.22x32
+                            line at y 15776: "     The htmldir builder option was renamed to dirhtml to use the same name"
+                            line at y 15792: "     as sphinx. Configurations using the old name will continue working."
+                      block <section#sphinx-configuration> at 25.89,15856 size 588.22x128
+                        block <h4> at 25.89,15856 size 588.22x16
+                          line at y 15856: "   [167]sphinx.configuration"
+                        block <p> at 25.89,15904 size 588.22x16
+                          line at y 15904: "   The path to the conf.py file, relative to the root of the project."
+                        block <dl> at 25.89,15952 size 588.22x32
+                          block <dt> at 25.89,15952 size 88x16
+                            line at y 15952: "     Type:"
+                          block <dd> at 137.89,15952 size 476.22x16
+                            block <p> at 137.89,15952 size 476.22x16
+                              line at y 15952: "                 path"
+                          block <dt> at 25.89,15968 size 88x16
+                            line at y 15968: "     Required:"
+                          block <dd> at 137.89,15968 size 476.22x16
+                            block <p> at 137.89,15968 size 476.22x16
+                              line at y 15968: "                 true"
+                      block <section#sphinx-fail-on-warning> at 25.89,16016 size 588.22x144
+                        block <h4> at 25.89,16016 size 588.22x16
+                          line at y 16016: "   [168]sphinx.fail_on_warning"
+                        block <p> at 25.89,16064 size 588.22x32
+                          line at y 16064: "   Turn warnings into errors ([169]-W and [170]--keep-going options). This"
+                          line at y 16080: "   means the build fails if there is a warning and exits with exit status 1."
+                        block <dl> at 25.89,16128 size 588.22x32
+                          block <dt> at 25.89,16128 size 80x16
+                            line at y 16128: "     Type:"
+                          block <dd> at 129.89,16128 size 484.22x16
+                            block <p> at 129.89,16128 size 484.22x16
+                              line at y 16128: "                bool"
+                          block <dt> at 25.89,16144 size 80x16
+                            line at y 16144: "     Default:"
+                          block <dd> at 129.89,16144 size 484.22x16
+                            block <p> at 129.89,16144 size 484.22x16
+                              line at y 16144: "                false"
+                    block <section#mkdocs> at 25.89,16192 size 588.22x752
+                      block <h3> at 25.89,16192 size 588.22x16
+                        line at y 16192: "   [171]mkdocs"
+                      block <p> at 25.89,16240 size 588.22x16
+                        line at y 16240: "   Configuration for MkDocs documentation."
+                      block <div> at 25.89,16288 size 588.22x112
+                        block <div> at 25.89,16288 size 588.22x112
+                          block <pre> at 25.89,16288 size 588.22x112
+                            line at y 16304: "     version: 2"
+                            line at y 16320: ""
+                            line at y 16336: "     mkdocs:"
+                            line at y 16352: "       configuration: mkdocs.yml"
+                            line at y 16368: "       fail_on_warning: false"
+                      block <div> at 25.89,16432 size 588.22x176
+                        block <p> at 25.89,16432 size 588.22x32
+                          line at y 16432: "     Note"
+                        block <p> at 37.89,16480 size 564.22x112
+                          line at y 16480: "     If you want to pin MkDocs to a specific version, use a"
+                          line at y 16496: "     requirements.txt or environment.yml file (see [172]Requirements file"
+                          line at y 16512: "     and [173]conda.environment). If you are using a metadata file to"
+                          line at y 16528: "     describe code dependencies like setup.py, pyproject.toml, or similar,"
+                          line at y 16544: "     you can use the extra_requirements option (see [174]Packages). This"
+                          line at y 16560: "     also allows you to override [175]the default pinning done by Read the"
+                          line at y 16576: "     Docs if your project was created before March 2021."
+                      block <section#mkdocs-configuration> at 25.89,16640 size 588.22x128
+                        block <h4> at 25.89,16640 size 588.22x16
+                          line at y 16640: "   [176]mkdocs.configuration"
+                        block <p> at 25.89,16688 size 588.22x16
+                          line at y 16688: "   The path to the mkdocs.yml file, relative to the root of the project."
+                        block <dl> at 25.89,16736 size 588.22x32
+                          block <dt> at 25.89,16736 size 88x16
+                            line at y 16736: "     Type:"
+                          block <dd> at 137.89,16736 size 476.22x16
+                            block <p> at 137.89,16736 size 476.22x16
+                              line at y 16736: "                 path"
+                          block <dt> at 25.89,16752 size 88x16
+                            line at y 16752: "     Required:"
+                          block <dd> at 137.89,16752 size 476.22x16
+                            block <p> at 137.89,16752 size 476.22x16
+                              line at y 16752: "                 true"
+                      block <section#mkdocs-fail-on-warning> at 25.89,16800 size 588.22x144
+                        block <h4> at 25.89,16800 size 588.22x16
+                          line at y 16800: "   [177]mkdocs.fail_on_warning"
+                        block <p> at 25.89,16848 size 588.22x32
+                          line at y 16848: "   [178]Turn warnings into errors. This means that the build stops at the"
+                          line at y 16864: "   first warning and exits with exit status 1."
+                        block <dl> at 25.89,16912 size 588.22x32
+                          block <dt> at 25.89,16912 size 80x16
+                            line at y 16912: "     Type:"
+                          block <dd> at 129.89,16912 size 484.22x16
+                            block <p> at 129.89,16912 size 484.22x16
+                              line at y 16912: "                bool"
+                          block <dt> at 25.89,16928 size 80x16
+                            line at y 16928: "     Default:"
+                          block <dd> at 129.89,16928 size 484.22x16
+                            block <p> at 129.89,16928 size 484.22x16
+                              line at y 16928: "                false"
+                    block <section#submodules> at 25.89,16976 size 588.22x1568
+                      block <h3> at 25.89,16976 size 588.22x16
+                        line at y 16976: "   [179]submodules"
+                      block <p> at 25.89,17024 size 588.22x16
+                        line at y 17024: "   VCS submodules configuration."
+                      block <div> at 25.89,17072 size 588.22x80
+                        block <p> at 25.89,17072 size 588.22x32
+                          line at y 17072: "     Note"
+                        block <p> at 37.89,17120 size 564.22x16
+                          line at y 17120: "     Only Git is supported at the moment."
+                      block <div> at 25.89,17184 size 588.22x96
+                        block <p> at 25.89,17184 size 588.22x32
+                          line at y 17184: "     Warning"
+                        block <p> at 37.89,17232 size 564.22x32
+                          line at y 17232: "     You can’t use include and exclude settings for submodules at the same"
+                          line at y 17248: "     time."
+                      block <div> at 25.89,17312 size 588.22x144
+                        block <div> at 25.89,17312 size 588.22x144
+                          block <pre> at 25.89,17312 size 588.22x144
+                            line at y 17328: "     version: 2"
+                            line at y 17344: ""
+                            line at y 17360: "     submodules:"
+                            line at y 17376: "       include:"
+                            line at y 17392: "         - one"
+                            line at y 17408: "         - two"
+                            line at y 17424: "       recursive: true"
+                      block <section#submodules-include> at 25.89,17488 size 588.22x368
+                        block <h4> at 25.89,17488 size 588.22x16
+                          line at y 17488: "   [180]submodules.include"
+                        block <p> at 25.89,17536 size 588.22x16
+                          line at y 17536: "   List of submodules to be included."
+                        block <dl> at 25.89,17584 size 588.22x32
+                          block <dt> at 25.89,17584 size 80x16
+                            line at y 17584: "     Type:"
+                          block <dd> at 129.89,17584 size 484.22x16
+                            block <p> at 129.89,17584 size 484.22x16
+                              line at y 17584: "                list"
+                          block <dt> at 25.89,17600 size 80x16
+                            line at y 17600: "     Default:"
+                          block <dd> at 129.89,17600 size 484.22x16
+                            block <p> at 129.89,17600 size 484.22x16
+                              line at y 17600: "                []"
+                        block <div> at 25.89,17648 size 588.22x208
+                          block <p> at 25.89,17648 size 588.22x32
+                            line at y 17648: "     Note"
+                          block <p> at 37.89,17696 size 564.22x16
+                            line at y 17696: "     You can use the all keyword to include all submodules."
+                          block <div> at 37.89,17744 size 564.22x96
+                            block <div> at 37.89,17744 size 564.22x96
+                              block <pre> at 37.89,17744 size 564.22x96
+                                line at y 17760: "      version: 2"
+                                line at y 17776: ""
+                                line at y 17792: "      submodules:"
+                                line at y 17808: "        include: all"
+                      block <section#submodules-exclude> at 25.89,17888 size 588.22x384
+                        block <h4> at 25.89,17888 size 588.22x16
+                          line at y 17888: "   [181]submodules.exclude"
+                        block <p> at 25.89,17936 size 588.22x16
+                          line at y 17936: "   List of submodules to be excluded."
+                        block <dl> at 25.89,17984 size 588.22x32
+                          block <dt> at 25.89,17984 size 80x16
+                            line at y 17984: "     Type:"
+                          block <dd> at 129.89,17984 size 484.22x16
+                            block <p> at 129.89,17984 size 484.22x16
+                              line at y 17984: "                list"
+                          block <dt> at 25.89,18000 size 80x16
+                            line at y 18000: "     Default:"
+                          block <dd> at 129.89,18000 size 484.22x16
+                            block <p> at 129.89,18000 size 484.22x16
+                              line at y 18000: "                []"
+                        block <div> at 25.89,18048 size 588.22x224
+                          block <p> at 25.89,18048 size 588.22x32
+                            line at y 18048: "     Note"
+                          block <p> at 37.89,18096 size 564.22x32
+                            line at y 18096: "     You can use the all keyword to exclude all submodules. This is the"
+                            line at y 18112: "     same as include: []."
+                          block <div> at 37.89,18160 size 564.22x96
+                            block <div> at 37.89,18160 size 564.22x96
+                              block <pre> at 37.89,18160 size 564.22x96
+                                line at y 18176: "      version: 2"
+                                line at y 18192: ""
+                                line at y 18208: "      submodules:"
+                                line at y 18224: "        exclude: all"
+                      block <section#submodules-recursive> at 25.89,18304 size 588.22x240
+                        block <h4> at 25.89,18304 size 588.22x16
+                          line at y 18304: "   [182]submodules.recursive"
+                        block <p> at 25.89,18352 size 588.22x16
+                          line at y 18352: "   Do a recursive clone of the submodules."
+                        block <dl> at 25.89,18400 size 588.22x32
+                          block <dt> at 25.89,18400 size 80x16
+                            line at y 18400: "     Type:"
+                          block <dd> at 129.89,18400 size 484.22x16
+                            block <p> at 129.89,18400 size 484.22x16
+                              line at y 18400: "                bool"
+                          block <dt> at 25.89,18416 size 80x16
+                            line at y 18416: "     Default:"
+                          block <dd> at 129.89,18416 size 484.22x16
+                            block <p> at 129.89,18416 size 484.22x16
+                              line at y 18416: "                false"
+                        block <div> at 25.89,18464 size 588.22x80
+                          block <p> at 25.89,18464 size 588.22x32
+                            line at y 18464: "     Note"
+                          block <p> at 37.89,18512 size 564.22x16
+                            line at y 18512: "     This is ignored if there aren’t submodules to clone."
+                    block <section#search> at 25.89,18576 size 588.22x2336
+                      block <h3> at 25.89,18576 size 588.22x16
+                        line at y 18576: "   [183]search"
+                      block <p> at 25.89,18624 size 588.22x16
+                        line at y 18624: "   Settings for more control over [184]Server side search."
+                      block <div> at 25.89,18672 size 588.22x160
+                        block <div> at 25.89,18672 size 588.22x160
+                          block <pre> at 25.89,18672 size 588.22x160
+                            line at y 18688: "     version: 2"
+                            line at y 18704: ""
+                            line at y 18720: "     search:"
+                            line at y 18736: "       ranking:"
+                            line at y 18752: "         api/v1/*: -1"
+                            line at y 18768: "         api/v2/*: 4"
+                            line at y 18784: "       ignore:"
+                            line at y 18800: "         - 404.html"
+                      block <section#search-ranking> at 25.89,18864 size 588.22x976
+                        block <h4> at 25.89,18864 size 588.22x16
+                          line at y 18864: "   [185]search.ranking"
+                        block <p> at 25.89,18912 size 588.22x16
+                          line at y 18912: "   Set a custom search rank over pages matching a pattern."
+                        block <dl> at 25.89,18960 size 588.22x32
+                          block <dt> at 25.89,18960 size 80x16
+                            line at y 18960: "     Type:"
+                          block <dd> at 129.89,18960 size 484.22x16
+                            block <p> at 129.89,18960 size 484.22x16
+                              line at y 18960: "                map of patterns to ranks"
+                          block <dt> at 25.89,18976 size 80x16
+                            line at y 18976: "     Default:"
+                          block <dd> at 129.89,18976 size 484.22x16
+                            block <p> at 129.89,18976 size 484.22x16
+                              line at y 18976: "                {}"
+                        block <p> at 25.89,19024 size 588.22x64
+                          line at y 19024: "   Patterns are matched against the relative paths of the HTML files"
+                          line at y 19040: "   produced by the build, you should try to match index.html, not"
+                          line at y 19056: "   docs/index.rst, nor /en/latest/index.html. Patterns can include one or"
+                          line at y 19072: "   more of the following special characters:"
+                        block <ul> at 25.89,19120 size 588.22x48
+                          block <li> marker "* " at 49.89,19120 size 564.22x16
+                            block <p> at 49.89,19120 size 564.22x16
+                              line at y 19120: "    * * matches everything, including slashes."
+                          block <li> marker "* " at 49.89,19136 size 564.22x16
+                            block <p> at 49.89,19136 size 564.22x16
+                              line at y 19136: "    * ? matches any single character."
+                          block <li> marker "* " at 49.89,19152 size 564.22x16
+                            block <p> at 49.89,19152 size 564.22x16
+                              line at y 19152: "    * [seq] matches any character in seq."
+                        block <p> at 25.89,19200 size 588.22x64
+                          line at y 19200: "   The rank can be an integer number between -10 and 10 (inclusive). Pages"
+                          line at y 19216: "   with a rank closer to -10 will appear further down the list of results,"
+                          line at y 19232: "   and pages with a rank closer to 10 will appear higher in the list of"
+                          line at y 19248: "   results. Note that 0 means normal rank, not no rank."
+                        block <p> at 25.89,19296 size 588.22x16
+                          line at y 19296: "   If you are looking to completely ignore a page, check [186]search.ignore."
+                        block <div> at 25.89,19344 size 588.22x256
+                          block <div> at 25.89,19344 size 588.22x256
+                            block <pre> at 25.89,19344 size 588.22x256
+                              line at y 19360: "     version: 2"
+                              line at y 19376: ""
+                              line at y 19392: "     search:"
+                              line at y 19408: "       ranking:"
+                              line at y 19424: "         # Match a single file"
+                              line at y 19440: "         tutorial.html: 2"
+                              line at y 19456: ""
+                              line at y 19472: "         # Match all files under the api/v1 directory"
+                              line at y 19488: "         api/v1/*: -5"
+                              line at y 19504: ""
+                              line at y 19520: "         # Match all files named guides.html,"
+                              line at y 19536: "         # two patterns are needed to match both the root and nested files."
+                              line at y 19552: "         'guides.html': 3"
+                              line at y 19568: "         '*/guides.html': 3"
+                        block <div> at 25.89,19632 size 588.22x80
+                          block <p> at 25.89,19632 size 588.22x32
+                            line at y 19632: "     Note"
+                          block <p> at 37.89,19680 size 564.22x16
+                            line at y 19680: "     The final rank will be the last pattern to match the page."
+                        block <div> at 25.89,19744 size 588.22x96
+                          block <p> at 25.89,19744 size 588.22x32
+                            line at y 19744: "     Tip"
+                          block <p> at 37.89,19792 size 564.22x32
+                            line at y 19792: "     Is better to decrease the rank of pages you want to deprecate, rather"
+                            line at y 19808: "     than increasing the rank of the other pages."
+                      block <section#search-ignore> at 25.89,19872 size 588.22x1040
+                        block <h4> at 25.89,19872 size 588.22x16
+                          line at y 19872: "   [187]search.ignore"
+                        block <p> at 25.89,19920 size 588.22x32
+                          line at y 19920: "   List of paths to ignore and exclude from the search index. Paths matched"
+                          line at y 19936: "   will not be included in search results."
+                        block <dl> at 25.89,19984 size 588.22x48
+                          block <dt> at 25.89,19984 size 80x16
+                            line at y 19984: "     Type:"
+                          block <dd> at 129.89,19984 size 484.22x16
+                            block <p> at 129.89,19984 size 484.22x16
+                              line at y 19984: "                list of patterns"
+                          block <dt> at 25.89,20000 size 80x32
+                            line at y 20000: "     Default:"
+                          block <dd> at 129.89,20000 size 484.22x32
+                            block <p> at 129.89,20000 size 484.22x32
+                              line at y 20000: "                ['search.html', 'search/index.html', '404.html',"
+                              line at y 20016: "                '404/index.html']"
+                        block <p> at 25.89,20064 size 588.22x64
+                          line at y 20064: "   Patterns are matched against the relative paths of the HTML files"
+                          line at y 20080: "   produced by the build, you should try to match index.html, not"
+                          line at y 20096: "   docs/index.rst, nor /en/latest/index.html. Patterns can include one or"
+                          line at y 20112: "   more of the following special characters:"
+                        block <ul> at 25.89,20160 size 588.22x48
+                          block <li> marker "* " at 49.89,20160 size 564.22x16
+                            block <p> at 49.89,20160 size 564.22x16
+                              line at y 20160: "    * * matches everything (including slashes)."
+                          block <li> marker "* " at 49.89,20176 size 564.22x16
+                            block <p> at 49.89,20176 size 564.22x16
+                              line at y 20176: "    * ? matches any single character."
+                          block <li> marker "* " at 49.89,20192 size 564.22x16
+                            block <p> at 49.89,20192 size 564.22x16
+                              line at y 20192: "    * [seq] matches any character in seq."
+                        block <div> at 25.89,20240 size 588.22x256
+                          block <div> at 25.89,20240 size 588.22x256
+                            block <pre> at 25.89,20240 size 588.22x256
+                              line at y 20256: "     version: 2"
+                              line at y 20272: ""
+                              line at y 20288: "     search:"
+                              line at y 20304: "        ignore:"
+                              line at y 20320: "          # Ignore a single file in the root of the output directory"
+                              line at y 20336: "          - 404.html"
+                              line at y 20352: ""
+                              line at y 20368: "          # Ignore all files under the search/ directory"
+                              line at y 20384: "          - search/*"
+                              line at y 20400: ""
+                              line at y 20416: "          # Ignore all files named ref.html,"
+                              line at y 20432: "          # two patterns are needed to match both the root and nested files."
+                              line at y 20448: "          - 'ref.html'"
+                              line at y 20464: "          - '*/ref.html'"
+                        block <div> at 25.89,20528 size 588.22x240
+                          block <div> at 25.89,20528 size 588.22x240
+                            block <pre> at 25.89,20528 size 588.22x240
+                              line at y 20544: "     version: 2"
+                              line at y 20560: ""
+                              line at y 20576: "     search:"
+                              line at y 20592: "        ignore:"
+                              line at y 20608: "          # Custom files to ignore"
+                              line at y 20624: "          - file.html"
+                              line at y 20640: "          - api/v1/*"
+                              line at y 20656: ""
+                              line at y 20672: "          # Defaults"
+                              line at y 20688: "          - search.html"
+                              line at y 20704: "          - search/index.html"
+                              line at y 20720: "          - 404.html"
+                              line at y 20736: "          - 404/index.html"
+                        block <div> at 25.89,20800 size 588.22x112
+                          block <p> at 25.89,20800 size 588.22x32
+                            line at y 20800: "     Note"
+                          block <p> at 37.89,20848 size 564.22x48
+                            line at y 20848: "     Since Read the Docs fallbacks to the original search engine when no"
+                            line at y 20864: "     results are found, you may still see search results from ignored"
+                            line at y 20880: "     pages."
+                  block <section#schema> at 25.89,20944 size 588.22x96
+                    block <h2> at 25.89,20944 size 588.22x16
+                      line at y 20944: "   Schema"
+                    block <p> at 25.89,20992 size 588.22x48
+                      line at y 20992: "   You can see the complete schema [188]here. This schema is available at"
+                      line at y 21008: "   [189]Schema Store, use it with your favorite editor for validation and"
+                      line at y 21024: "   autocompletion."
+            block <footer> at 25.89,21072 size 588.22x160
+              block <div> at 25.89,21072 size 588.22x32
+                float <a> link 190 "index.html" at 25.89,21072 size 136x32
+                  line at y 21072: "     [190] Previous"
+                float <a> link 191 "../addons.html" at 518.11,21072 size 96x32
+                  line at y 21072: "                                                                  [191]Next"
+              rule at 25.89,21136 size 588.22x16
+              block <div> at 25.89,21184 size 588.22x16
+                block <p> at 25.89,21184 size 588.22x16
+                  line at y 21184: "   © Copyright Read the Docs, Inc & contributors."
+              anonymous block at 25.89,21216 size 588.22x16
+                line at y 21216: "   Built with [192]Sphinx using a [193]theme provided by [194]Read the Docs."
+      block <nav>
+        block <div>
+          block <div>
+            anonymous block
+            block <div>
+            block <div>
+              block <form#rtd-search-form>
+          block <div>
+            block <p>
+            block <ul>
+              block <li>
+                block <a> link 2 "../tutorial/index.html"
+              block <li>
+                block <a> link 3 "../intro/add-project.html"
+              block <li>
+                block <a> link 4 "../intro/doctools.html"
+              block <li>
+                block <a> link 5 "../examples.html"
+            block <p>
+            block <ul>
+              block <li>
+                block <a> link 6 "index.html"
+              block <li>
+                block <a> link 7 "#"
+                block <ul>
+                  block <li>
+                    block <a> link 8 "#supported-settings"
+                  block <li>
+                    block <a> link 9 "#schema"
+              block <li>
+                block <a> link 10 "../addons.html"
+              block <li>
+                block <a> link 11 "../intro/accounts.html"
+              block <li>
+                block <a> link 12 "../automation-rules.html"
+              block <li>
+                block <a> link 13 "../guides/reproducible-builds.html"
+            block <p>
+            block <ul>
+              block <li>
+                block <a> link 14 "../builds.html"
+              block <li>
+                block <a> link 15 "../build-customization.html"
+              block <li>
+                block <a> link 16 "../guides/build/direct-upload.html"
+              block <li>
+                block <a> link 17 "../reference/git-integration.html"
+              block <li>
+                block <a> link 18 "../pull-requests.html"
+              block <li>
+                block <a> link 19 "../build-notifications.html"
+              block <li>
+                block <a> link 20 "../environment-variables.html"
+              block <li>
+                block <a> link 21 "../reference/environment-variables.html"
+            block <p>
+            block <ul>
+              block <li>
+                block <a> link 22 "../versions.html"
+              block <li>
+                block <a> link 23 "../subprojects.html"
+              block <li>
+                block <a> link 24 "../localization.html"
+              block <li>
+                block <a> link 25 "../versioning-schemes.html"
+              block <li>
+                block <a> link 26 "../custom-domains.html"
+              block <li>
+                block <a> link 27 "../url-path-prefixes.html"
+              block <li>
+                block <a> link 28 "../doc-notifications.html"
+              block <li>
+                block <a> link 29 "../canonical-urls.html"
+              block <li>
+                block <a> link 30 "../reference/cdn.html"
+              block <li>
+                block <a> link 31 "../reference/sitemaps.html"
+              block <li>
+                block <a> link 32 "../reference/404-not-found.html"
+              block <li>
+                block <a> link 33 "../reference/robots.html"
+            block <p>
+            block <ul>
+              block <li>
+                block <a> link 34 "../offline-formats.html"
+              block <li>
+                block <a> link 35 "../visual-diff.html"
+              block <li>
+                block <a> link 36 "../link-previews.html"
+              block <li>
+                block <a> link 37 "../guides/embedding-content.html"
+              block <li>
+                block <a> link 38 "../server-side-search/index.html"
+              block <li>
+                block <a> link 39 "../server-side-search/syntax.html"
+              block <li>
+                block <a> link 40 "../flyout-menu.html"
+            block <p>
+            block <ul>
+              block <li>
+                block <a> link 41 "../reference/llms-txt.html"
+              block <li>
+                block <a> link 42 "../reference/markdown-for-agents.html"
+              block <li>
+                block <a> link 43 "../reference/agent-skills.html"
+              block <li>
+                block <a> link 44 "../reference/main-content-detection.html"
+            block <p>
+            block <ul>
+              block <li>
+                block <a> link 45 "../user-defined-redirects.html"
+              block <li>
+                block <a> link 46 "../traffic-analytics.html"
+              block <li>
+                block <a> link 47 "../search-analytics.html"
+              block <li>
+                block <a> link 48 "../security-log.html"
+              block <li>
+                block <a> link 49 "../badges.html"
+              block <li>
+                block <a> link 50 "../explanation/documentation-structure.html"
+              block <li>
+                block <a> link 51 "../guides/best-practice/links.html"
+              block <li>
+                block <a> link 52 "../security-implications.html"
+              block <li>
+                block <a> link 53 "../custom-script.html"
+            block <p>
+            block <ul>
+              block <li>
+                block <a> link 54 "../commercial/index.html"
+              block <li>
+                block <a> link 55 "../commercial/organizations.html"
+              block <li>
+                block <a> link 56 "../commercial/single-sign-on.html"
+              block <li>
+                block <a> link 57 "../commercial/sharing.html"
+              block <li>
+                block <a> link 58 "../commercial/subscriptions.html"
+              block <li>
+                block <a> link 59 "../commercial/privacy-level.html"
+            block <p>
+            block <ul>
+              block <li>
+                block <a> link 60 "../guides/setup/index.html"
+              block <li>
+                block <a> link 61 "../guides/build/index.html"
+              block <li>
+                block <a> link 62 "../guides/maintenance/index.html"
+              block <li>
+                block <a> link 63 "../guides/content/index.html"
+              block <li>
+                block <a> link 64 "../guides/access/index.html"
+              block <li>
+                block <a> link 65 "../guides/management/index.html"
+              block <li>
+                block <a> link 66 "../guides/best-practice/index.html"
+              block <li>
+                block <a> link 67 "../guides/troubleshooting/index.html"
+            block <p>
+            block <ul>
+              block <li>
+                block <a> link 68 "../api/index.html"
+              block <li>
+                block <a> link 69 "../faq.html"
+              block <li>
+                block <a> link 70 "../changelog.html"
+              block <li>
+                block <a> link 71 "../about/index.html"
+              block <li>
+                block <a> link 72 "https://dev.readthedocs.io"
+              block <li>
+                block <a> link 73 "https://about.readthedocs.com"

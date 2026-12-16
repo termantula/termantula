@@ -1,0 +1,824 @@
+---
+source: tests/pages.rs
+expression: layout
+input_file: tests/pages/real/twir-681.html
+---
+block <html> at 0,0 size 640x7488
+  block <body> at 0,0 size 640x7488
+    block <header> at 0,0 size 640x16
+      block <div> at 0,0 size 640x16
+        block  at 15,0 size 610x0
+        anonymous block at 15,0 size 610x16
+          line at y 0: "  [1]This Week in Rust"
+    block <div> at 0,16 size 640x7200
+      block <div> at 0,48 size 640x7168
+        block  at 15,48 size 610x0
+        block <div> at 15,48 size 610x7072
+          block <header> at 39,64 size 562x32
+            block <div> at 24,64 size 592x32
+              block  at 24,64 size 592x0
+              anonymous block at 24,64 size 592x32
+                float <div> at 24,64 size 592x16
+                  line at y 64: "     09 DEC 2026"
+                float <div> at 24,80 size 592x16
+                  line at y 80: "     [2]This Week in Rust 681"
+              block  at 24,96 size 592x0
+          block <article> at 39,128 size 562x6896
+            block <p> at 39,128 size 562x112
+              line at y 128: "     Hello and welcome to another issue of This Week in Rust! [3]Rust is a"
+              line at y 144: "     programming language empowering everyone to build reliable and"
+              line at y 160: "     efficient software. This is a weekly summary of its progress and"
+              line at y 176: "     community. Want something mentioned? Tag us at"
+              line at y 192: "     [4]@thisweekinrust.bsky.social on Bluesky or [5]@ThisWeekinRust on"
+              line at y 208: "     mastodon.social, or [6]send us a pull request. Want to get involved?"
+              line at y 224: "     [7]We love contributions."
+            block <p> at 39,256 size 562x48
+              line at y 256: "     This Week in Rust is openly developed [8]on GitHub and archives can be"
+              line at y 272: "     viewed at [9]this-week-in-rust.org. If you find any errors in this"
+              line at y 288: "     week's issue, [10]please submit a PR."
+            block <p> at 39,320 size 562x16
+              line at y 320: "     Want TWIR in your inbox? [11]Subscribe here."
+            block <h2#updates-from-rust-community> at 39,352 size 562x16
+              line at y 352: "     [12]Updates from Rust Community"
+            block <h3#foundation> at 39,384 size 562x16
+              line at y 384: "     [13]Foundation"
+            block <ul> at 69,416 size 532x32
+              block <li> marker "* " at 69,416 size 532x16
+                line at y 416: "       * [14]Rust, Post-Quantum Cryptography, and You"
+              block <li> marker "* " at 69,432 size 532x16
+                line at y 432: "       * [15]End of Year Rewind: RustConf 2026"
+            block <h3#newsletters> at 39,464 size 562x16
+              line at y 464: "     [16]Newsletters"
+            block <ul> at 69,496 size 532x32
+              block <li> marker "* " at 69,496 size 532x16
+                line at y 496: "       * [17]The Embedded Rustacean Issue #86"
+              block <li> marker "* " at 69,512 size 532x16
+                line at y 512: "       * [18]This Month in Rust OSDev: November 2026 | Rust OSDev"
+            block <h3#observationsthoughts> at 39,544 size 562x16
+              line at y 544: "     [19]Observations/Thoughts"
+            block <ul> at 69,576 size 532x256
+              block <li> marker "* " at 69,576 size 532x16
+                line at y 576: "       * [20]Rust in production: from embedded systems to the cloud"
+              block <li> marker "* " at 69,592 size 532x16
+                line at y 592: "       * [21]A Year of Apache DataSketches in Rust"
+              block <li> marker "* " at 69,608 size 532x16
+                line at y 608: "       * [22]Fork Off: fixing an old Tarpaulin bug"
+              block <li> marker "* " at 69,624 size 532x16
+                line at y 624: "       * [23]Finding logic bugs without general-purpose bug oracles"
+              block <li> marker "* " at 69,640 size 532x16
+                line at y 640: "       * [24]A Month Of Rust"
+              block <li> marker "* " at 69,656 size 532x16
+                line at y 656: "       * [25]100+ Rust Statistics for 2027: Adoption, Jobs, and Trends"
+              block <li> marker "* " at 69,672 size 532x16
+                line at y 672: "       * [26]If you use Tokio, you should override the default allocator"
+              block <li> marker "* " at 69,688 size 532x16
+                line at y 688: "       * [27]We Started Moving Our Busiest Endpoints to Laravel Rust"
+              block <li> marker "* " at 69,704 size 532x32
+                line at y 704: "       * [28]Rewriting Shopify’s Storefront Renderer in Rust (2026) -"
+                line at y 720: "         Shopify"
+              block <li> marker "* " at 69,736 size 532x16
+                line at y 736: "       * [29]Making rustc faster with TPDE"
+              block <li> marker "* " at 69,752 size 532x32
+                line at y 752: "       * [video] [30]What's next for Rust's type system - lcnr | EuroRust"
+                line at y 768: "         2026"
+              block <li> marker "* " at 69,784 size 532x32
+                line at y 784: "       * [video] [31]Lessons from building a background task processing"
+                line at y 800: "         library"
+              block <li> marker "* " at 69,816 size 532x16
+                line at y 816: "       * [video] [32]Inside Cloud Hypervisor: From KVM to a Running VM"
+            block <h3#rust-walkthroughs> at 39,848 size 562x16
+              line at y 848: "     [33]Rust Walkthroughs"
+            block <ul> at 69,880 size 532x160
+              block <li> marker "* " at 69,880 size 532x16
+                line at y 880: "       * [34]Handling Business Errors in Rust"
+              block <li> marker "* " at 69,896 size 532x16
+                line at y 896: "       * [35]Writing unsafe Rust"
+              block <li> marker "* " at 69,912 size 532x16
+                line at y 912: "       * [36]Embedded Rust from Scratch"
+              block <li> marker "* " at 69,928 size 532x16
+                line at y 928: "       * [37]Opt-in at the type level"
+              block <li> marker "* " at 69,944 size 532x16
+                line at y 944: "       * [38]Don't chop your bits off with Rust"
+              block <li> marker "* " at 69,960 size 532x16
+                line at y 960: "       * [39]Why are you making me use traits?"
+              block <li> marker "* " at 69,976 size 532x32
+                line at y 976: "       * [40]Reading the MacBook accelerometer from Rust, without root or a"
+                line at y 992: "         permission prompt"
+              block <li> marker "* " at 69,1008 size 532x32
+                line at y 1008: "       * [video] [series] [41]Build a Wallet API in Rust — Part 9: Safe"
+                line at y 1024: "         Money Transfers with Transactions"
+            block <h3#miscellaneous> at 39,1056 size 562x16
+              line at y 1056: "     [42]Miscellaneous"
+            block <ul> at 69,1088 size 532x32
+              block <li> marker "* " at 69,1088 size 532x32
+                line at y 1088: "       * [43]Interactive Rust Quiz Trainer: 120+ Questions with"
+                line at y 1104: "         Explanations"
+            block <h2#crate-of-the-week> at 39,1136 size 562x16
+              line at y 1136: "     [44]Crate of the Week"
+            block <p> at 39,1168 size 562x16
+              line at y 1168: "     This week's crate is [45]rateguard, a fast distributed rate limiter."
+            block <p> at 39,1200 size 562x16
+              line at y 1200: "     Thanks to [46]Vladimir Konov\u{200b} for the self-suggestion!"
+            block <p> at 39,1232 size 562x16
+              line at y 1232: "     [47]Please submit your suggestions and votes for next week!"
+            block <h2#calls-for-testing> at 39,1264 size 562x16
+              line at y 1264: "     [48]Calls for Testing"
+            block <p> at 39,1296 size 562x48
+              line at y 1296: "     An important step for RFC implementation is for people to experiment"
+              line at y 1312: "     with the implementation and give feedback, especially before"
+              line at y 1328: "     stabilization."
+            block <p> at 39,1360 size 562x64
+              line at y 1360: "     If you are a feature implementer and would like your RFC to appear in"
+              line at y 1376: "     this list, add a call-for-testing label to your RFC along with a"
+              line at y 1392: "     comment providing testing instructions and/or guidance on which"
+              line at y 1408: "     aspect(s) of the feature need testing."
+            block <p> at 39,1440 size 562x32
+              line at y 1440: "     No calls for testing were issued this week by [49]Rust, [50]Cargo,"
+              line at y 1456: "     [51]Rustup or [52]Rust language RFCs."
+            block <p> at 39,1488 size 562x32
+              line at y 1488: "     [53]Let us know if you would like your feature to be tracked as a part"
+              line at y 1504: "     of this list."
+            block <h2#call-for-participation-events> at 39,1536 size 562x16
+              line at y 1536: "     [54]Call for Participation - Events"
+            block <p> at 39,1568 size 562x48
+              line at y 1568: "     Are you a new or experienced speaker looking for a place to share"
+              line at y 1584: "     something cool? This section highlights events that are being planned"
+              line at y 1600: "     and are accepting submissions to join their event as a speaker."
+            block <p> at 39,1632 size 562x48
+              line at y 1632: "     If you are an event organizer hoping to expand the reach of your"
+              line at y 1648: "     event, please submit a link to the website through a [55]PR to TWiR or"
+              line at y 1664: "     by reaching out on [56]Bluesky or [57]Mastodon!"
+            block <h2#updates-from-the-rust-project> at 39,1696 size 562x16
+              line at y 1696: "     [58]Updates from the Rust Project"
+            block <p> at 39,1728 size 562x16
+              line at y 1728: "     641 pull requests were [59]merged in the last week"
+            block <h4#compiler> at 39,1760 size 562x16
+              line at y 1760: "     [60]Compiler"
+            block <ul> at 69,1792 size 532x240
+              block <li> marker "* " at 69,1792 size 532x16
+                line at y 1792: "       * [61]add Wrap MIR projection"
+              block <li> marker "* " at 69,1808 size 532x16
+                line at y 1808: "       * [62]check for no bound vars earlier to skip some work to anonymize"
+              block <li> marker "* " at 69,1824 size 532x16
+                line at y 1824: "       * [63]check privacy in anon const bodies"
+              block <li> marker "* " at 69,1840 size 532x16
+                line at y 1840: "       * [64]debuginfo: Optimize MSVC enum visualizer"
+              block <li> marker "* " at 69,1856 size 532x16
+                line at y 1856: "       * [65]offload: handle ABI-ignored arguments in kernel lowering"
+              block <li> marker "* " at 69,1872 size 532x16
+                line at y 1872: "       * [66]offload: support launch in lib"
+              block <li> marker "* " at 69,1888 size 532x16
+                line at y 1888: "       * [67]optimize fold_list/try_fold_list"
+              block <li> marker "* " at 69,1904 size 532x16
+                line at y 1904: "       * [68]perf: inline hottest bits of InferCtxt::shallow_resolve"
+              block <li> marker "* " at 69,1920 size 532x16
+                line at y 1920: "       * [69]perf: remove cache in Marker"
+              block <li> marker "* " at 69,1936 size 532x16
+                line at y 1936: "       * [70]reject Reborrow impls on types with &'static mut fields"
+              block <li> marker "* " at 69,1952 size 532x16
+                line at y 1952: "       * [71]remove the SVH from the working directory name"
+              block <li> marker "* " at 69,1968 size 532x16
+                line at y 1968: "       * [72]shrink collect_and_apply"
+              block <li> marker "* " at 69,1984 size 532x16
+                line at y 1984: "       * [73]stabilize -Znext-solver=globally"
+              block <li> marker "* " at 69,2000 size 532x16
+                line at y 2000: "       * [74]support leak check for new style region constraint"
+              block <li> marker "* " at 69,2016 size 532x16
+                line at y 2016: "       * [75]trait_selection: Restore type-op solver constraints"
+            block <h4#library> at 39,2048 size 562x16
+              line at y 2048: "     [76]Library"
+            block <ul> at 69,2080 size 532x144
+              block <li> marker "* " at 69,2080 size 532x16
+                line at y 2080: "       * [77]add FileExt::set_nonblocking and OpenOptionsExt::nonblocking"
+              block <li> marker "* " at 69,2096 size 532x16
+                line at y 2096: "       * [78]expose the lower bound of multibyte characters"
+              block <li> marker "* " at 69,2112 size 532x16
+                line at y 2112: "       * [79]fast-path integral formatting without padding or prefixes"
+              block <li> marker "* " at 69,2128 size 532x16
+                line at y 2128: "       * [80]fix Cycle::size_hint for clones that differ from the original"
+              block <li> marker "* " at 69,2144 size 532x16
+                line at y 2144: "       * [81]fix interaction between io::copy and Seek on Take"
+              block <li> marker "* " at 69,2160 size 532x16
+                line at y 2160: "       * [82]make Instant a signed Duration on all platforms"
+              block <li> marker "* " at 69,2176 size 532x16
+                line at y 2176: "       * [83]optimize Layout::repeat_packed"
+              block <li> marker "* " at 69,2192 size 532x16
+                line at y 2192: "       * [84]optimize PathKind::extend"
+              block <li> marker "* " at 69,2208 size 532x16
+                line at y 2208: "       * [85]widen isize to a signed type in carrying_mul_add fallback"
+            block <h4#cargo> at 39,2240 size 562x16
+              line at y 2240: "     [86]Cargo"
+            block <ul> at 69,2272 size 532x112
+              block <li> marker "* " at 69,2272 size 532x16
+                line at y 2272: "       * [87]timings: stabilize -Zmem-stats"
+              block <li> marker "* " at 69,2288 size 532x16
+                line at y 2288: "       * [88]compile: On Mac, hardlink artifacts instead of copy"
+              block <li> marker "* " at 69,2304 size 532x32
+                line at y 2304: "       * [89]add jemalloc feature to use jemalloc as cargo's memory"
+                line at y 2320: "         allocator"
+              block <li> marker "* " at 69,2336 size 532x16
+                line at y 2336: "       * [90]add support for build-dir artifact duplication"
+              block <li> marker "* " at 69,2352 size 532x16
+                line at y 2352: "       * [91]replace git2 oid"
+              block <li> marker "* " at 69,2368 size 532x16
+                line at y 2368: "       * [92]take unit locks for build script units"
+            block <h4#rustdoc> at 39,2400 size 562x16
+              line at y 2400: "     [93]Rustdoc"
+            block <ul> at 69,2432 size 532x48
+              block <li> marker "* " at 69,2432 size 532x32
+                line at y 2432: "       * [94]correctly concatenate parts of the doctests to not break the"
+                line at y 2448: "         line offset"
+              block <li> marker "* " at 69,2464 size 532x16
+                line at y 2464: "       * [95]improve display of tuples in rendered HTML"
+            block <h4#rustfmt> at 39,2496 size 562x16
+              line at y 2496: "     [96]Rustfmt"
+            block <ul> at 69,2528 size 532x96
+              block <li> marker "* " at 69,2528 size 532x16
+                line at y 2528: "       * [97]fix incorrect whitespace modifications to non-rust code blocks"
+              block <li> marker "* " at 69,2544 size 532x16
+                line at y 2544: "       * [98]fix wrong arg to cargo version"
+              block <li> marker "* " at 69,2560 size 532x32
+                line at y 2560: "       * [99]fix: don't collapse StructRest::Base with"
+                line at y 2576: "         ast::ExprKind::Range(None, _, _)"
+              block <li> marker "* " at 69,2592 size 532x16
+                line at y 2592: "       * [100]lint: run rustfmt for line in test"
+              block <li> marker "* " at 69,2608 size 532x16
+                line at y 2608: "       * [101]properly gate style edition 2027 config value"
+            block <h4#clippy> at 39,2640 size 562x16
+              line at y 2640: "     [102]Clippy"
+            block <ul> at 69,2672 size 532x112
+              block <li> marker "* " at 69,2672 size 532x16
+                line at y 2672: "       * [103]absolute_paths: do not lint paths in nested UseTrees"
+              block <li> marker "* " at 69,2688 size 532x16
+                line at y 2688: "       * [104]unused_async_trait_impl: don't lint inherent methods"
+              block <li> marker "* " at 69,2704 size 532x16
+                line at y 2704: "       * [105]vec_init_then_push: don't suggest mut in the assignment form"
+              block <li> marker "* " at 69,2720 size 532x32
+                line at y 2720: "       * [106]add an option to ignore single line closures for"
+                line at y 2736: "         implicit_return"
+              block <li> marker "* " at 69,2752 size 532x16
+                line at y 2752: "       * [107]fix default_numeric_fallback for named enum variant fields"
+              block <li> marker "* " at 69,2768 size 532x16
+                line at y 2768: "       * [108]fix just_underscores_and_digits lint attribute handling"
+            block <h4#rust-analyzer> at 39,2800 size 562x16
+              line at y 2800: "     [109]Rust-Analyzer"
+            block <ul> at 69,2832 size 532x160
+              block <li> marker "* " at 69,2832 size 532x32
+                line at y 2832: "       * [110]avoid panic in struct/tuple assists when macro expands usage"
+                line at y 2848: "         twice"
+              block <li> marker "* " at 69,2864 size 532x16
+                line at y 2864: "       * [111]do not exclude non-visible sub items"
+              block <li> marker "* " at 69,2880 size 532x16
+                line at y 2880: "       * [112]don't offer unwrap_type_to_generic_arg on trait references"
+              block <li> marker "* " at 69,2896 size 532x16
+                line at y 2896: "       * [113]fix event loop panic due to library files"
+              block <li> marker "* " at 69,2912 size 532x32
+                line at y 2912: "       * [114]fix Find All References on private functions in include!"
+                line at y 2928: "         files"
+              block <li> marker "* " at 69,2944 size 532x16
+                line at y 2944: "       * [115]resolve path to skip traits in unwrap_type_to_generic_arg"
+              block <li> marker "* " at 69,2960 size 532x16
+                line at y 2960: "       * [116]macros: port to syn 3 and synstructure 0.14"
+              block <li> marker "* " at 69,2976 size 532x16
+                line at y 2976: "       * [117]show outdated toolchain message as a non-modal notification"
+            block <h3#rust-compiler-performance-triage> at 39,3008 size 562x16
+              line at y 3008: "     [118]Rust Compiler Performance Triage"
+            block <p> at 39,3040 size 562x64
+              line at y 3040: "     This week we changed our benchmarks to default to the next trait"
+              line at y 3056: "     solver, which recently started its final road to stabilization. This"
+              line at y 3072: "     hid a few actual improvements, the largest one coming from"
+              line at y 3088: "     [119]#166972."
+            block <p> at 39,3120 size 562x128
+              line at y 3120: "     Note that the performance of the next trait solver, which is heading"
+              line at y 3136: "     towards stabilization, is worse than the performance of the old solver"
+              line at y 3152: "     in some cases, and better in others. In the recent months, a lot of"
+              line at y 3168: "     performance work has landed that has improved the performance of both"
+              line at y 3184: "     solvers, which partially skews the results. We expect that once the"
+              line at y 3200: "     next solver is stabilized, it will unblock us to improve its"
+              line at y 3216: "     performance further, also by removing the implementation of the old"
+              line at y 3232: "     trait solver."
+            block <p> at 39,3264 size 562x16
+              line at y 3264: "     Triage done by @kobzol. Revision range: [120]b2238fc4..1a70eb84"
+            block <p> at 39,3296 size 562x16
+              line at y 3296: "     Summary:"
+            block <table> at 39,3328 size 464x272
+              block <thead> at 39,3344 size 464x16
+                block <tr> at 39,3344 size 464x16
+                  block <th> at 47,3344 size 160x16
+                    line at y 3344: "        (instructions:u)"
+                  block <th> at 215,3344 size 64x16
+                    line at y 3344: "                             mean"
+                  block <th> at 287,3344 size 144x16
+                    line at y 3344: "                                          range"
+                  block <th> at 439,3344 size 56x16
+                    line at y 3344: "                                                        count"
+              block <tbody> at 39,3376 size 464x208
+                block <tr> at 39,3376 size 464x32
+                  block <td> at 47,3376 size 160x32
+                    line at y 3376: "         Regressions ❌"
+                    line at y 3392: "           (primary)"
+                  block <td> at 215,3376 size 64x32
+                    line at y 3376: "                             9.5%"
+                  block <td> at 287,3376 size 144x32
+                    line at y 3376: "                                      [0.2%, 118.7%]"
+                  block <td> at 439,3376 size 56x32
+                    line at y 3376: "                                                         290"
+                block <tr> at 39,3424 size 464x32
+                  block <td> at 47,3424 size 160x32
+                    line at y 3424: "         Regressions ❌"
+                    line at y 3440: "          (secondary)"
+                  block <td> at 215,3424 size 64x32
+                    line at y 3424: "                             6.7%"
+                  block <td> at 287,3424 size 144x32
+                    line at y 3424: "                                      [0.2%, 77.8%]"
+                  block <td> at 439,3424 size 56x32
+                    line at y 3424: "                                                         283"
+                block <tr> at 39,3472 size 464x32
+                  block <td> at 47,3472 size 160x32
+                    line at y 3472: "        Improvements ✅"
+                    line at y 3488: "           (primary)"
+                  block <td> at 215,3472 size 64x32
+                    line at y 3472: "                            -3.9%"
+                  block <td> at 287,3472 size 144x32
+                    line at y 3472: "                                     [-13.8%, -0.3%]"
+                  block <td> at 439,3472 size 56x32
+                    line at y 3472: "                                                         25"
+                block <tr> at 39,3520 size 464x32
+                  block <td> at 47,3520 size 160x32
+                    line at y 3520: "        Improvements ✅"
+                    line at y 3536: "          (secondary)"
+                  block <td> at 215,3520 size 64x32
+                    line at y 3520: "                            -12.8%"
+                  block <td> at 287,3520 size 144x32
+                    line at y 3520: "                                     [-80.6%, -0.1%]"
+                  block <td> at 439,3520 size 56x32
+                    line at y 3520: "                                                         47"
+                block <tr> at 39,3568 size 464x16
+                  block <td> at 47,3568 size 160x16
+                    line at y 3568: "       All ❌✅ (primary)"
+                  block <td> at 215,3568 size 64x16
+                    line at y 3568: "                             8.4%"
+                  block <td> at 287,3568 size 144x16
+                    line at y 3568: "                                     [-13.8%, 118.7%]"
+                  block <td> at 439,3568 size 56x16
+                    line at y 3568: "                                                         315"
+            block <p> at 39,3616 size 562x32
+              line at y 3616: "     4 Regressions, 10 Improvements, 18 Mixed; 2 of them in rollups 195"
+              line at y 3632: "     artifact comparisons made in total"
+            block <p> at 39,3664 size 562x16
+              line at y 3664: "     [121]Full report here."
+            block <h3#approved-rfcs> at 39,3696 size 562x16
+              line at y 3696: "     [122][123]Approved RFCs"
+            block <p> at 39,3728 size 562x48
+              line at y 3728: "     Changes to Rust follow the Rust [124]RFC (request for comments)"
+              line at y 3744: "     process. These are the RFCs that were approved for implementation this"
+              line at y 3760: "     week:"
+            block <ul> at 69,3792 size 532x16
+              block <li> marker "* " at 69,3792 size 532x16
+                line at y 3792: "       * [125]Fix typo in RFC 2094 reborrow constraints"
+            block <h3#final-comment-period> at 39,3824 size 562x16
+              line at y 3824: "     [126]Final Comment Period"
+            block <p> at 39,3856 size 562x48
+              line at y 3856: "     Every week, [127]the team announces the 'final comment period' for"
+              line at y 3872: "     RFCs and key PRs which are reaching a decision. Express your opinions"
+              line at y 3888: "     now."
+            block <h4#tracking-issues-prs> at 39,3920 size 562x16
+              line at y 3920: "     [128]Tracking Issues & PRs"
+            block <h5#rust> at 39,3952 size 562x16
+              line at y 3952: "     [129][130]Rust"
+            block <ul> at 69,3984 size 532x320
+              block <li> marker "* " at 69,3984 size 532x32
+                line at y 3984: "       * [131]std: Map ENOPROTOOPT and WSAENOPROTOOPT to Unsupported rather"
+                line at y 4000: "         than Uncategorized"
+              block <li> marker "* " at 69,4016 size 532x32
+                line at y 4016: "       * [132]implement PartialEq<VecDeque<U>> for Vec<T>, &[T], &mut [T],"
+                line at y 4032: "         [T; N], &[T; N] and &mut [T; N]"
+              block <li> marker "* " at 69,4048 size 532x16
+                line at y 4048: "       * [133]Document that SocketAddrV6 flowinfo is OS-dependent"
+              block <li> marker "* " at 69,4064 size 532x48
+                line at y 4064: "       * [134]Fix Command::spawn, Command::status, and Command::exec"
+                line at y 4080: "         returning InvalidInput error when env with interior nul byte was"
+                line at y 4096: "         added and then removed/cleared out"
+              block <li> marker "* " at 69,4112 size 532x16
+                line at y 4112: "       * [135]Tracking Issue for OnceCell/Lock::get_mut_or_init"
+              block <li> marker "* " at 69,4128 size 532x16
+                line at y 4128: "       * [136]Stabilize feature unix_kill_process_group"
+              block <li> marker "* " at 69,4144 size 532x16
+                line at y 4144: "       * [137]Guarantee that the global allocator never unwinds"
+              block <li> marker "* " at 69,4160 size 532x16
+                line at y 4160: "       * [138]fmt: Implement Debug for Formatter"
+              block <li> marker "* " at 69,4176 size 532x16
+                line at y 4176: "       * [139]stabilize Box::new_uninit_in and Box::new_zeroed_in"
+              block <li> marker "* " at 69,4192 size 532x16
+                line at y 4192: "       * [140]std: map Haiku's B_UNSUPPORTED to ErrorKind::Unsupported"
+              block <li> marker "* " at 69,4208 size 532x16
+                line at y 4208: "       * [141]Allocator: Document memory ownership, remove disjointness"
+              block <li> marker "* " at 69,4224 size 532x32
+                line at y 4224: "       * [142]Add a volatile form of write_bytes to the language (opsem,"
+                line at y 4240: "         lang)"
+              block <li> marker "* " at 69,4256 size 532x16
+                line at y 4256: "       * [143]Error when #[export_name] is used on invalid targets"
+              block <li> marker "* " at 69,4272 size 532x32
+                line at y 4272: "       * [144]make repr_c_enums_larger_than_int deny-by-default and"
+                line at y 4288: "         report-in-deps"
+            block <h5#cargo_1> at 39,4320 size 562x16
+              line at y 4320: "     [145][146]Cargo"
+            block <ul> at 69,4352 size 532x96
+              block <li> marker "* " at 69,4352 size 532x16
+                line at y 4352: "       * [147]min-publish-age: 1 yanked crate stales all unrelated crates"
+              block <li> marker "* " at 69,4368 size 532x16
+                line at y 4368: "       * [148]fix(install)!: install.root is now always config relative"
+              block <li> marker "* " at 69,4384 size 532x16
+                line at y 4384: "       * [149]fix(config)!: Don't merge alias between layers"
+              block <li> marker "* " at 69,4400 size 532x16
+                line at y 4400: "       * [150]feat: stabilize -Cembed-metadata=no as rlib default behavior"
+              block <li> marker "* " at 69,4416 size 532x16
+                line at y 4416: "       * [151]gc: track and clean whole workspace output directories"
+              block <li> marker "* " at 69,4432 size 532x16
+                line at y 4432: "       * [152]feat(cli): Add --debug CLI flag"
+            block <h5#compiler-team-mcps-only> at 39,4464 size 562x16
+              line at y 4464: "     [153][154]Compiler Team [155](MCPs only)"
+            block <ul> at 69,4496 size 532x32
+              block <li> marker "* " at 69,4496 size 532x16
+                line at y 4496: "       * [156]Tier 3 Alpha Linux with the GCC backend"
+              block <li> marker "* " at 69,4512 size 532x16
+                line at y 4512: "       * [157]Remove code for debuginfo-gdb tests on Android"
+            block <h5#leadership-council> at 39,4544 size 562x16
+              line at y 4544: "     [158][159]Leadership Council"
+            block <ul> at 69,4576 size 532x16
+              block <li> marker "* " at 69,4576 size 532x16
+                line at y 4576: "       * [160]Project budget request 2027"
+            block <p> at 39,4608 size 562x64
+              line at y 4608: "     No Items entered Final Comment Period this week for [161]Rust RFCs,"
+              line at y 4624: "     [162]Language Team, [163]Language Reference or [164]Unsafe Code"
+              line at y 4640: "     Guidelines. Let us know if you would like your PRs, Tracking Issues or"
+              line at y 4656: "     RFCs to be tracked as a part of this list."
+            block <h3#new-and-updated-rfcs> at 39,4688 size 562x16
+              line at y 4688: "     [165][166]New and Updated RFCs"
+            block <ul> at 69,4720 size 532x16
+              block <li> marker "* " at 69,4720 size 532x16
+                line at y 4720: "       * No New or Updated RFCs were created this week."
+            block <h2#upcoming-events> at 39,4752 size 562x16
+              line at y 4752: "     [167]Upcoming Events"
+            block <p> at 39,4784 size 562x16
+              line at y 4784: "     Rusty Events between 2026-12-09 - 2027-01-06 🦀"
+            block <h3#virtual> at 39,4816 size 562x16
+              line at y 4816: "     [168]Virtual"
+            block <ul> at 69,4848 size 532x736
+              block <li> marker "* " at 69,4848 size 532x48
+                anonymous block at 69,4848 size 532x32
+                  line at y 4848: "       * 2026-12-10 | Hybrid (Seattle, WA, US) | [169]Seattle Rust User"
+                  line at y 4864: "         Group"
+                block <ul> at 99,4880 size 502x16
+                  block <li> marker "o " at 99,4880 size 502x16
+                    line at y 4880: "          o [170]December, 2026 SRUG (Seattle Rust User Group) Meetup"
+              block <li> marker "* " at 69,4896 size 532x32
+                anonymous block at 69,4896 size 532x16
+                  line at y 4896: "       * 2026-12-10 | Virtual | [171]Rust 🦀 Maven"
+                block <ul> at 99,4912 size 502x16
+                  block <li> marker "o " at 99,4912 size 502x16
+                    line at y 4912: "          o [172]More actors with Tokio - Rafael Bachmann"
+              block <li> marker "* " at 69,4928 size 532x48
+                anonymous block at 69,4928 size 532x32
+                  line at y 4928: "       * 2026-12-12 | Hybrid (San Carlos de Bariloche, AR) | [173]Oxidar"
+                  line at y 4944: "         Org"
+                block <ul> at 99,4960 size 502x16
+                  block <li> marker "o " at 99,4960 size 502x16
+                    line at y 4960: "          o [174]Workshop de Embebidos · Bariloche"
+              block <li> marker "* " at 69,4976 size 532x32
+                anonymous block at 69,4976 size 532x16
+                  line at y 4976: "       * 2026-12-12 | Hybrid (San Miguel de Tucumán, AR) | [175]Oxidar Org"
+                block <ul> at 99,4992 size 502x16
+                  block <li> marker "o " at 99,4992 size 502x16
+                    line at y 4992: "          o [176]Workshop de Embebidos · Tucumán"
+              block <li> marker "* " at 69,5008 size 532x32
+                anonymous block at 69,5008 size 532x16
+                  line at y 5008: "       * 2026-12-12 | Hybrid (Santa Fe, AR) | [177]Oxidar Org"
+                block <ul> at 99,5024 size 502x16
+                  block <li> marker "o " at 99,5024 size 502x16
+                    line at y 5024: "          o [178]Workshop de Embebidos · Santa Fe"
+              block <li> marker "* " at 69,5040 size 532x64
+                anonymous block at 69,5040 size 532x32
+                  line at y 5040: "       * 2026-12-12 | Virtual (Charlottesville, VA, US) |"
+                  line at y 5056: "         [179]Charlottesville Rust Meetup"
+                block <ul> at 99,5072 size 502x32
+                  block <li> marker "o " at 99,5072 size 502x32
+                    line at y 5072: "          o [180]Building a Game with Rust and Bevy: Putting It All"
+                    line at y 5088: "            Together (Part 3)"
+              block <li> marker "* " at 69,5104 size 532x32
+                anonymous block at 69,5104 size 532x16
+                  line at y 5104: "       * 2026-12-15 | Virtual | [181]Rust 🦀 Maven"
+                block <ul> at 99,5120 size 502x16
+                  block <li> marker "o " at 99,5120 size 502x16
+                    line at y 5120: "          o [182]Self-Hosting Rust on A Custom Kernel - Kirill Maksimov"
+              block <li> marker "* " at 69,5136 size 532x32
+                anonymous block at 69,5136 size 532x16
+                  line at y 5136: "       * 2026-12-15 | Virtual (Washington, DC, US) | [183]Rust DC"
+                block <ul> at 99,5152 size 502x16
+                  block <li> marker "o " at 99,5152 size 502x16
+                    line at y 5152: "          o [184]Mid-month Rustful"
+              block <li> marker "* " at 69,5168 size 532x32
+                anonymous block at 69,5168 size 532x16
+                  line at y 5168: "       * 2026-12-16 | Hybrid (Vancouver, CA) | [185]Vancouver Rust"
+                block <ul> at 99,5184 size 502x16
+                  block <li> marker "o " at 99,5184 size 502x16
+                    line at y 5184: "          o [186]Rust Study/Hack/Hang-out"
+              block <li> marker "* " at 69,5200 size 532x32
+                anonymous block at 69,5200 size 532x16
+                  line at y 5200: "       * 2026-12-17 | Virtual (Berlin, DE) | [187]Rust Berlin"
+                block <ul> at 99,5216 size 502x16
+                  block <li> marker "o " at 99,5216 size 502x16
+                    line at y 5216: "          o [188]Rust Hack and Learn"
+              block <li> marker "* " at 69,5232 size 532x48
+                anonymous block at 69,5232 size 532x32
+                  line at y 5232: "       * 2026-12-20 | Virtual (Dallas, TX, US) | [189]Dallas Rust User"
+                  line at y 5248: "         Meetup"
+                block <ul> at 99,5264 size 502x16
+                  block <li> marker "o " at 99,5264 size 502x16
+                    line at y 5264: "          o [190]Rust Deep Learning: Third Sunday"
+              block <li> marker "* " at 69,5280 size 532x48
+                anonymous block at 69,5280 size 532x32
+                  line at y 5280: "       * 2026-12-22 | Virtual (Dallas, TX, US) | [191]Dallas Rust User"
+                  line at y 5296: "         Meetup"
+                block <ul> at 99,5312 size 502x16
+                  block <li> marker "o " at 99,5312 size 502x16
+                    line at y 5312: "          o [192]Fourth Tuesday Rust Bookclub"
+              block <li> marker "* " at 69,5328 size 532x32
+                anonymous block at 69,5328 size 532x16
+                  line at y 5328: "       * 2026-12-28 | Virtual | [193]Cot.rs"
+                block <ul> at 99,5344 size 502x16
+                  block <li> marker "o " at 99,5344 size 502x16
+                    line at y 5344: "          o [194]Cot.rs Monthly Town Hall"
+              block <li> marker "* " at 69,5360 size 532x32
+                anonymous block at 69,5360 size 532x16
+                  line at y 5360: "       * 2026-12-31 | Virtual (Berlin, DE) | [195]Rust Berlin"
+                block <ul> at 99,5376 size 502x16
+                  block <li> marker "o " at 99,5376 size 502x16
+                    line at y 5376: "          o [196]Rust Hack and Learn"
+              block <li> marker "* " at 69,5392 size 532x48
+                anonymous block at 69,5392 size 532x16
+                  line at y 5392: "       * 2026-12-31 | Virtual (Göteborg, SE) | [197]Rust Göteborg"
+                block <ul> at 99,5408 size 502x32
+                  block <li> marker "o " at 99,5408 size 502x32
+                    line at y 5408: "          o [198]We Are Moving to Göteborg Socials and Afterwork Club! New"
+                    line at y 5424: "            chapter for us🎉❤\u{fe0f}"
+              block <li> marker "* " at 69,5440 size 532x48
+                anonymous block at 69,5440 size 532x32
+                  line at y 5440: "       * 2027-01-03 | Virtual (Dallas, TX, US) | [199]Dallas Rust User"
+                  line at y 5456: "         Meetup"
+                block <ul> at 99,5472 size 502x16
+                  block <li> marker "o " at 99,5472 size 502x16
+                    line at y 5472: "          o [200]Rust Deep Learning: First Sunday"
+              block <li> marker "* " at 69,5488 size 532x32
+                anonymous block at 69,5488 size 532x16
+                  line at y 5488: "       * 2027-01-04 | Virtual | [201]Rust 🦀 Maven"
+                block <ul> at 99,5504 size 502x16
+                  block <li> marker "o " at 99,5504 size 502x16
+                    line at y 5504: "          o [202]Cursed Rust - Milan Šedivý"
+              block <li> marker "* " at 69,5520 size 532x32
+                anonymous block at 69,5520 size 532x16
+                  line at y 5520: "       * 2027-01-05 | Virtual (London, UK) | [203]Women in Rust"
+                block <ul> at 99,5536 size 502x16
+                  block <li> marker "o " at 99,5536 size 502x16
+                    line at y 5536: "          o [204]Rust Conferences CfP session"
+              block <li> marker "* " at 69,5552 size 532x32
+                anonymous block at 69,5552 size 532x16
+                  line at y 5552: "       * 2027-01-06 | Virtual (Indianapolis, IN, US) | [205]Indy Rust"
+                block <ul> at 99,5568 size 502x16
+                  block <li> marker "o " at 99,5568 size 502x16
+                    line at y 5568: "          o [206]Indy.rs - with Social Distancing"
+            block <h3#asia> at 39,5600 size 562x16
+              line at y 5600: "     [207]Asia"
+            block <ul> at 69,5632 size 532x64
+              block <li> marker "* " at 69,5632 size 532x32
+                anonymous block at 69,5632 size 532x16
+                  line at y 5632: "       * 2026-12-12 | Bangalore, IN | [208]Rust Bangalore"
+                block <ul> at 99,5648 size 502x16
+                  block <li> marker "o " at 99,5648 size 502x16
+                    line at y 5648: "          o [209]December 2026 Rustacean Meetup"
+              block <li> marker "* " at 69,5664 size 532x32
+                anonymous block at 69,5664 size 532x16
+                  line at y 5664: "       * 2026-12-12 | Shah Alam, MY | [210]Rust Malaysia Meetup"
+                block <ul> at 99,5680 size 502x16
+                  block <li> marker "o " at 99,5680 size 502x16
+                    line at y 5680: "          o [211]Year End Hack (Rust Meetup December 2026)"
+            block <h3#europe> at 39,5712 size 562x16
+              line at y 5712: "     [212]Europe"
+            block <ul> at 69,5744 size 532x208
+              block <li> marker "* " at 69,5744 size 532x32
+                anonymous block at 69,5744 size 532x16
+                  line at y 5744: "       * 2026-12-10 | Copenhagen, DK | [213]Copenhagen Rust Community"
+                block <ul> at 99,5760 size 502x16
+                  block <li> marker "o " at 99,5760 size 502x16
+                    line at y 5760: "          o [214]Rust Hack Night #13: Advent of Code, sponsored by PROSA"
+              block <li> marker "* " at 69,5776 size 532x32
+                anonymous block at 69,5776 size 532x16
+                  line at y 5776: "       * 2026-12-10 | Geneva, CH | [215]Rust Geneva"
+                block <ul> at 99,5792 size 502x16
+                  block <li> marker "o " at 99,5792 size 502x16
+                    line at y 5792: "          o [216]Rust Meetup Geneva"
+              block <li> marker "* " at 69,5808 size 532x32
+                anonymous block at 69,5808 size 532x16
+                  line at y 5808: "       * 2026-12-11 | Edinburgh, UK | [217]Rust and Friends"
+                block <ul> at 99,5824 size 502x16
+                  block <li> marker "o " at 99,5824 size 502x16
+                    line at y 5824: "          o [218]Rust and Friends (daytime coffee)"
+              block <li> marker "* " at 69,5840 size 532x32
+                anonymous block at 69,5840 size 532x16
+                  line at y 5840: "       * 2026-12-17 | Bergen, NO | [219]Rust Bergen"
+                block <ul> at 99,5856 size 502x16
+                  block <li> marker "o " at 99,5856 size 502x16
+                    line at y 5856: "          o [220]Rust & AI: Show and Tell"
+              block <li> marker "* " at 69,5872 size 532x32
+                anonymous block at 69,5872 size 532x16
+                  line at y 5872: "       * 2026-12-19 | Stockholm, SE | [221]Stockholm Rust"
+                block <ul> at 99,5888 size 502x16
+                  block <li> marker "o " at 99,5888 size 502x16
+                    line at y 5888: "          o [222]Ferris' Fika Forum #33"
+              block <li> marker "* " at 69,5904 size 532x48
+                anonymous block at 69,5904 size 532x32
+                  line at y 5904: "       * 2026-12-22 | Leipzig, DE | [223]Rust - Modern Systems Programming"
+                  line at y 5920: "         in Leipzig"
+                block <ul> at 99,5936 size 502x16
+                  block <li> marker "o " at 99,5936 size 502x16
+                    line at y 5936: "          o [224]Topic TBD"
+            block <h3#north-america> at 39,5968 size 562x16
+              line at y 5968: "     [225]North America"
+            block <ul> at 69,6000 size 532x256
+              block <li> marker "* " at 69,6000 size 532x48
+                anonymous block at 69,6000 size 532x32
+                  line at y 6000: "       * 2026-12-10 | Hybrid (Seattle, WA, US) | [226]Seattle Rust User"
+                  line at y 6016: "         Group"
+                block <ul> at 99,6032 size 502x16
+                  block <li> marker "o " at 99,6032 size 502x16
+                    line at y 6032: "          o [227]December, 2026 SRUG (Seattle Rust User Group) Meetup"
+              block <li> marker "* " at 69,6048 size 532x32
+                anonymous block at 69,6048 size 532x16
+                  line at y 6048: "       * 2026-12-10 | Lehi, UT, US | [228]Utah Rust"
+                block <ul> at 99,6064 size 502x16
+                  block <li> marker "o " at 99,6064 size 502x16
+                    line at y 6064: "          o [229]Three for one Rust talk night!"
+              block <li> marker "* " at 69,6080 size 532x32
+                anonymous block at 69,6080 size 532x16
+                  line at y 6080: "       * 2026-12-12 | Boston, MA, US | [230]Boston Rust Meetup"
+                block <ul> at 99,6096 size 502x16
+                  block <li> marker "o " at 99,6096 size 502x16
+                    line at y 6096: "          o [231]Porter Square Rust Lunch, Dec 12"
+              block <li> marker "* " at 69,6112 size 532x48
+                anonymous block at 69,6112 size 532x32
+                  line at y 6112: "       * 2026-12-15 | San Francisco, CA, US | [232]San Francisco Rust Study"
+                  line at y 6128: "         Group"
+                block <ul> at 99,6144 size 502x16
+                  block <li> marker "o " at 99,6144 size 502x16
+                    line at y 6144: "          o [233]Rust Hacking in Person"
+              block <li> marker "* " at 69,6160 size 532x32
+                anonymous block at 69,6160 size 532x16
+                  line at y 6160: "       * 2026-12-16 | Hybrid (Vancouver, CA) | [234]Vancouver Rust"
+                block <ul> at 99,6176 size 502x16
+                  block <li> marker "o " at 99,6176 size 502x16
+                    line at y 6176: "          o [235]Rust Study/Hack/Hang-out"
+              block <li> marker "* " at 69,6192 size 532x32
+                anonymous block at 69,6192 size 532x16
+                  line at y 6192: "       * 2026-12-19 | Boston, MA, US | [236]Boston Rust Meetup"
+                block <ul> at 99,6208 size 502x16
+                  block <li> marker "o " at 99,6208 size 502x16
+                    line at y 6208: "          o [237]Lechmere Rust Lunch, Dec 19"
+              block <li> marker "* " at 69,6224 size 532x32
+                anonymous block at 69,6224 size 532x16
+                  line at y 6224: "       * 2027-01-02 | Boston, MA, US | [238]Boston Rust Meetup"
+                block <ul> at 99,6240 size 502x16
+                  block <li> marker "o " at 99,6240 size 502x16
+                    line at y 6240: "          o [239]Chinatown Rust Lunch, Jan 2"
+            block <h3#south-america> at 39,6272 size 562x16
+              line at y 6272: "     [240]South America"
+            block <ul> at 69,6304 size 532x112
+              block <li> marker "* " at 69,6304 size 532x48
+                anonymous block at 69,6304 size 532x32
+                  line at y 6304: "       * 2026-12-12 | Hybrid (San Carlos de Bariloche, AR) | [241]Oxidar"
+                  line at y 6320: "         Org"
+                block <ul> at 99,6336 size 502x16
+                  block <li> marker "o " at 99,6336 size 502x16
+                    line at y 6336: "          o [242]Workshop de Embebidos · Bariloche"
+              block <li> marker "* " at 69,6352 size 532x32
+                anonymous block at 69,6352 size 532x16
+                  line at y 6352: "       * 2026-12-12 | Hybrid (San Miguel de Tucumán, AR) | [243]Oxidar Org"
+                block <ul> at 99,6368 size 502x16
+                  block <li> marker "o " at 99,6368 size 502x16
+                    line at y 6368: "          o [244]Workshop de Embebidos · Tucumán"
+              block <li> marker "* " at 69,6384 size 532x32
+                anonymous block at 69,6384 size 532x16
+                  line at y 6384: "       * 2026-12-12 | Hybrid (Santa Fe, AR) | [245]Oxidar Org"
+                block <ul> at 99,6400 size 502x16
+                  block <li> marker "o " at 99,6400 size 502x16
+                    line at y 6400: "          o [246]Workshop de Embebidos · Santa Fe"
+            block <p> at 39,6432 size 562x48
+              line at y 6432: "     If you are running a Rust event please add it to the [247]calendar to"
+              line at y 6448: "     get it mentioned here. Please remember to add a link to the event too."
+              line at y 6464: "     Email the [248]Rust Community Team for access."
+            block <h2#jobs> at 39,6496 size 562x16
+              line at y 6496: "     [249]Jobs"
+            block <p> at 39,6528 size 562x16
+              line at y 6528: "     Please see the latest [250]Who's Hiring thread on r/rust"
+            block <h1#quote-of-the-week> at 39,6560 size 562x16
+              line at y 6560: "     [251]Quote of the Week"
+            block <blockquote> at 39,6592 size 562x48
+              block <p> at 54,6592 size 547x48
+                line at y 6592: "       IEEE-754's authors must have heard French mathematicians say \"zero"
+                line at y 6608: "       is both positive and negative\" and concluded there must be two"
+                line at y 6624: "       zeros.'"
+            block <p> at 39,6656 size 562x16
+              line at y 6656: "     – [252]Tomek Czajka on rust-users"
+            block <p> at 39,6688 size 562x16
+              line at y 6688: "     Thanks to [253]Jonas Fassbender for the suggestion!"
+            block <p> at 39,6720 size 562x16
+              line at y 6720: "     [254]Please submit quotes and vote for next week!"
+            block <p> at 39,6752 size 562x16
+              line at y 6752: "     This Week in Rust is edited by:"
+            block <ul> at 69,6784 size 532x176
+              block <li> marker "* " at 69,6784 size 532x16
+                line at y 6784: "       * [255]nellshamrell"
+              block <li> marker "* " at 69,6800 size 532x16
+                line at y 6800: "       * [256]llogiq"
+              block <li> marker "* " at 69,6816 size 532x16
+                line at y 6816: "       * [257]ericseppanen"
+              block <li> marker "* " at 69,6832 size 532x16
+                line at y 6832: "       * [258]extrawurst"
+              block <li> marker "* " at 69,6848 size 532x16
+                line at y 6848: "       * [259]U007D"
+              block <li> marker "* " at 69,6864 size 532x16
+                line at y 6864: "       * [260]mariannegoldin"
+              block <li> marker "* " at 69,6880 size 532x16
+                line at y 6880: "       * [261]bdillo"
+              block <li> marker "* " at 69,6896 size 532x16
+                line at y 6896: "       * [262]opeolluwa"
+              block <li> marker "* " at 69,6912 size 532x16
+                line at y 6912: "       * [263]bnchi"
+              block <li> marker "* " at 69,6928 size 532x16
+                line at y 6928: "       * [264]KannanPalani57"
+              block <li> marker "* " at 69,6944 size 532x16
+                line at y 6944: "       * [265]tzilist"
+            block <p> at 39,6976 size 562x16
+              line at y 6976: "     Email list hosting is sponsored by [266]The Rust Foundation"
+            block <p> at 39,7008 size 562x16
+              line at y 7008: "     [267]Discuss on r/rust"
+          block <nav> at 39,7056 size 562x32
+            anonymous block at 39,7056 size 562x0
+              float <a> link 268 "https://this-week-in-rust.org/blog/2026/12/02/this-week-in-rust-680/" at 39,7056 size 224x32
+                block <span> at 39,7056 size 48x16
+                  line at y 7056: "     [268]«"
+                block <span> at 93,7056 size 168x32
+                  block <span> at 93,7056 size 168x16
+                    line at y 7056: "            Previous:"
+                  anonymous block at 93,7072 size 168x16
+                    line at y 7072: "            This Week in Rust 680"
+            block  at 39,7088 size 562x0
+        block <div> at 0,7152 size 640x16
+          block  at 0,7152 size 640x0
+          block <h3> at 0,7152 size 640x16
+            line at y 7152: "                         Like what you see? Subscribe!"
+          block  at 0,7184 size 640x0
+        block <div> at 0,7184 size 640x32
+          block  at 0,7184 size 640x0
+          block <div> at 0,7184 size 640x0
+          block <div> at 0,7184 size 640x32
+            block <form> at 15,7184 size 610x32
+              block <div> at 15,7184 size 280x16
+                anonymous block at 15,7184 size 176x16
+                  line at y 7184: "  [Enter your email    ]"
+                block <span> at 199,7184 size 96x16
+                  line at y 7184: "                         [Subscribe!]"
+              block <span> at 15,7200 size 610x16
+                line at y 7200: "  Receive a weekly newsletter. Easy to unsubscribe and no spam, promise."
+              block <div> at -5000,7184 size 176x16
+                line at y 7184: "[                    ]"
+          block <div> at 0,7232 size 640x0
+          block  at 0,7232 size 640x0
+    block <footer> at 0,7248 size 640x240
+      block <div> at 0,7280 size 640x176
+        block  at 15,7280 size 610x0
+        block <div> at 0,7280 size 640x176
+          block  at 0,7280 size 640x0
+          anonymous block at 0,7280 size 640x176
+            float <div> at 0,7280 size 640x80
+              block <ul> at 45,7280 size 580x64
+                block <li> at 45,7280 size 580x16
+                  line at y 7280: "      [269]past issues"
+                block <li> at 45,7296 size 580x16
+                  line at y 7296: "      [270]atom feed"
+                block <li> at 45,7312 size 580x16
+                  line at y 7312: "      [271]rss feed"
+                block <li> at 45,7328 size 580x16
+                  line at y 7328: "      [272]source code"
+            float <div> at 0,7360 size 640x48
+              block <ul> at 45,7360 size 580x32
+                block <li> at 45,7360 size 580x16
+                  line at y 7360: "      [273]twitter"
+                block <li> at 45,7376 size 580x16
+                  line at y 7376: "      [274]mastodon"
+            float <div> at 0,7408 size 640x48
+              block <ul> at 45,7408 size 580x32
+                block <li> at 45,7408 size 580x16
+                  line at y 7408: "      [275]privacy policy"
+                block <li> at 45,7424 size 580x16
+                  line at y 7424: "      [276]cc-by-sa-4.0"
+          block  at 0,7456 size 640x0

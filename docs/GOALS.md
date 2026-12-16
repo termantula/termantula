@@ -98,7 +98,8 @@ The pages we judge ourselves by, each with a saved copy in
 | Forums | a Discourse thread (users.rust-lang.org) | yes |
 | Standards | an IETF RFC | yes |
 | Other doc generators | Sphinx (Python docs) | yes |
-| | Read the Docs, a static-site blog | not yet |
+| | Read the Docs (Sphinx, its own theme) | yes |
+| | a static-site blog (This Week in Rust, Pelican) | yes |
 
 ## Success tests
 

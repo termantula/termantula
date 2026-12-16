@@ -1,0 +1,1529 @@
+---
+source: tests/pages.rs
+expression: text
+input_file: tests/pages/real/readthedocs-config.html
+---
+                      [74]Read the Docs user documentation
+
+
+
+
+     [75]Learn more about Read the Docs                        [76]Sign up
+
+
+
+
+   [77] /Configuration file reference                     [78] Edit on GitHub
+
+
+   ──────────────────────────────────────────────────────────────────────────
+
+
+   Configuration file reference
+
+
+   Read the Docs supports configuring your documentation builds with a
+   configuration file. This file is named .readthedocs.yaml and should be
+   placed in the top level of your Git repository.
+
+
+   The .readthedocs.yaml file can contain a number of settings that are not
+   accessible through the Read the Docs website.
+
+
+     Note
+
+
+     When using a monorepo, it is possible to place the .readthedocs.yaml
+     file in a subdirectory and configure a custom path from the project
+     settings dashboard. All paths in the configuration file are always
+     relative to the repository root, not the location of the configuration
+     file. See the [79]How to use a .readthedocs.yaml file in a sub-folder
+     documentation for more details.
+
+
+
+   Because the file is stored in Git, the configuration will apply to the
+   exact version that is being built. This allows you to store different
+   configurations for different versions of your documentation.
+
+
+   Below is an example YAML file which shows the most common configuration
+   options:
+
+
+   [Sphinx][MkDocs]
+
+
+                               .readthedocs.yaml
+
+
+        1# Read the Docs configuration file for Sphinx projects
+        2# See https://docs.readthedocs.com/platform/stable/config-file/v2.html for details
+        3
+        4# Required
+        5version: 2
+        6
+        7# Set the OS, Python version and other tools you might need
+        8build:
+        9  os: ubuntu-26.04
+       10  tools:
+       11    python: "3.14"
+       12    # You can also specify other tool versions:
+       13    # nodejs: "20"
+       14    # rust: "1.70"
+       15    # golang: "1.20"
+       16
+       17# Build documentation in the "docs/" directory with Sphinx
+       18sphinx:
+       19  configuration: docs/conf.py
+       20  # You can configure Sphinx to use a different builder, for instance use the dirhtml builder for simpler URLs
+       21  # builder: "dirhtml"
+       22  # Fail on all warnings to avoid broken references
+       23  # fail_on_warning: true
+       24
+       25# Optionally build your docs in additional formats such as PDF and ePub
+       26# formats:
+       27#   - pdf
+       28#   - epub
+       29
+       30# Optional but recommended, declare the Python requirements required
+       31# to build your documentation
+       32# See https://docs.readthedocs.com/platform/stable/guides/reproducible-builds.html
+       33# python:
+       34#   install:
+       35#     - requirements: docs/requirements.txt
+
+
+
+
+
+     See also
+
+
+     [80]Configuration file overview
+
+        Practical steps to add a configuration file to your documentation
+        project.
+
+
+
+
+   Supported settings
+
+
+   Read the Docs validates every configuration file. Any configuration
+   option that isn’t supported will make the build fail. This is to avoid
+   typos and provide feedback on invalid configurations.
+
+
+     Warning
+
+
+     When using a v2 configuration file, the local settings from the web
+     interface are ignored.
+
+
+
+    * [81]version
+    * [82]formats
+    * [83]python
+       o [84]python.install
+          + [85]Requirements file
+          + [86]Packages
+          + [87]uv
+    * [88]conda
+       o [89]conda.environment
+    * [90]build
+       o [91]build.os
+       o [92]build.tools
+       o [93]build.tools.python
+       o [94]build.tools.nodejs
+       o [95]build.tools.ruby
+       o [96]build.tools.rust
+       o [97]build.tools.golang
+       o [98]build.apt_packages
+       o [99]build.jobs
+       o [100]build.jobs.build
+       o [101]build.commands
+    * [102]sphinx
+       o [103]sphinx.builder
+       o [104]sphinx.configuration
+       o [105]sphinx.fail_on_warning
+    * [106]mkdocs
+       o [107]mkdocs.configuration
+       o [108]mkdocs.fail_on_warning
+    * [109]submodules
+       o [110]submodules.include
+       o [111]submodules.exclude
+       o [112]submodules.recursive
+    * [113]search
+       o [114]search.ranking
+       o [115]search.ignore
+
+
+   [116]version
+
+
+     Required:   true
+
+
+   Example:
+
+
+
+     version: 2
+
+
+
+   [117]formats
+
+
+   Additional formats of the documentation to be built, apart from the
+   default HTML.
+
+
+     Type:      list
+     Options:   htmlzip, pdf, epub, all
+     Default:   []
+
+
+   Example:
+
+
+
+     version: 2
+
+     # Default
+     formats: []
+
+
+
+
+     version: 2
+
+     # Build PDF & ePub
+     formats:
+       - epub
+       - pdf
+
+
+
+     Note
+
+
+     You can use the all keyword to indicate all formats.
+
+
+
+      version: 2
+
+      # Build all formats
+      formats: all
+
+
+
+
+     Warning
+
+
+     At the moment, only Sphinx supports additional formats. pdf, epub, and
+     htmlzip output is not yet supported when using MkDocs. However, you
+     can use [118]Where to put files with custom build commands to generate
+     offline formats for any documentation framework.
+
+
+     With [119]builds from pull requests, only HTML formats are generated.
+     Other formats are resource intensive and will be built after merging.
+
+
+
+   [120]python
+
+
+   Configuration of the Python environment to be used.
+
+
+
+     version: 2
+
+     python:
+       install:
+         - requirements: docs/requirements.txt
+         - method: pip
+           path: .
+           extra_requirements:
+             - docs
+         - method: pip
+           path: another/package
+
+
+
+   [121]python.install
+
+
+   Read the Docs uses [122]pip by default to install your Python packages.
+   It also supports [123]uv through python.install. If you are using a
+   [124]Conda environment to manage your build, you’ll need to use the Conda
+   environment file instead. If you have a commercial plan you can also
+   install [125]private dependencies.
+
+
+   List of installation methods of packages and requirements. You can have
+   several of the following methods.
+
+
+     Note
+
+
+     When using method: uv, currently only one entry is allowed under
+     python.install.
+
+
+
+     Type:      list
+     Default:   []
+
+
+   [126]Requirements file
+
+
+   Install packages from a requirements file.
+
+
+   The path to the requirements file, relative to the root of the project.
+
+
+     Key:        requirements
+     Type:       path
+     Required:   false
+
+
+   Example:
+
+
+
+     version: 2
+
+     python:
+       install:
+         - requirements: docs/requirements.txt
+         - requirements: requirements.txt
+
+
+
+   [127]Packages
+
+
+   Install the project using pip install. The use of python setup.py install
+   is deprecated.
+
+
+   The path to the package, relative to the root of the project.
+
+
+     Key:        path
+     Type:       path
+     Required:   false
+
+
+   The installation method.
+
+
+     Key:       method
+     Options:   pip, setuptools (deprecated), uv
+     Default:   pip
+
+
+   [128]Extra requirements section to install in addition to the
+   [129]package dependencies.
+
+
+     Key:       extra_requirements
+     Type:      list
+     Default:   []
+
+
+   For example, to run pip install .[docs]:
+
+
+
+     version: 2
+
+     python:
+       install:
+         - method: pip
+           path: .
+           extra_requirements:
+             - docs
+
+
+
+   [130]uv
+
+
+   Install dependencies using [131]uv.
+
+
+   Set method: uv and choose one of the following commands:
+
+
+    * command: sync to run uv sync using your pyproject.toml and, if
+      present, uv.lock
+    * command: pip to run uv pip install from a requirements file or a local
+      path
+
+
+     Key:        command
+     Options:    sync, pip
+     Required:   true
+
+
+   Use path to point uv at a project that is not located at the repository
+   root.
+
+
+     Key:        path
+     Type:       path
+     Required:   false
+
+
+   With command: sync, you can select dependency groups from pyproject.toml.
+   Use either a list of group names or all.
+
+
+     Key:        groups
+     Type:       list or all
+     Required:   false
+
+
+   With either uv command, you can install optional dependencies. Use either
+   a list of extras or all.
+
+
+     Key:        extras
+     Type:       list or all
+     Required:   false
+
+
+   With command: pip, you can install from a requirements file.
+
+
+     Key:        requirements
+     Type:       path
+     Required:   false
+
+
+     Note
+
+
+     command: sync doesn’t allow requirements. command: pip requires either
+     requirements or path. groups is only supported with command: sync.
+
+
+
+   For example, to run uv sync --group docs:
+
+
+
+     version: 2
+
+     python:
+        install:
+           - method: uv
+             command: sync
+             groups:
+                - docs
+
+
+
+   For example, to run uv pip install -r docs/requirements.txt:
+
+
+
+     version: 2
+
+     python:
+        install:
+           - method: uv
+             command: pip
+             requirements: docs/requirements.txt
+
+
+
+   For example, to run uv pip install .[docs]:
+
+
+
+     version: 2
+
+     python:
+        install:
+           - method: uv
+             command: pip
+             path: .
+             extras:
+                - docs
+
+
+
+   [132]conda
+
+
+   Configuration for Conda support.
+
+
+
+     version: 2
+
+     build:
+       os: "ubuntu-26.04"
+       tools:
+         python: "mambaforge-22.9"
+
+     conda:
+       environment: environment.yml
+
+
+
+   [133]conda.environment
+
+
+   The path to the Conda [134]environment file, relative to the root of the
+   project.
+
+
+     Type:       path
+     Required:   false
+
+
+     Note
+
+
+     When using Conda, it’s required to specify build.tools.python to tell
+     Read the Docs to use whether Conda or Mamba to create the environment.
+
+
+
+   [135]build
+
+
+   Configuration for the documentation build process. This allows you to
+   specify the base Read the Docs image used to build the documentation, and
+   control the versions of several tools: Python, Node.js, Rust, and Go.
+
+
+
+     version: 2
+
+     build:
+       os: ubuntu-26.04
+       tools:
+         python: "3.14"
+         nodejs: "22"
+         rust: "1.82"
+         golang: "1.23"
+
+
+
+   [136]build.os
+
+
+   The Docker image used for building the docs. Image names refer to the
+   operating system Read the Docs uses to build them.
+
+
+     Note
+
+
+     Arbitrary Docker images are not supported.
+
+
+
+     Type:       string
+     Options:    ubuntu-22.04, ubuntu-24.04, ubuntu-26.04, ubuntu-lts-latest
+     Required:   true
+
+
+     Note
+
+
+     The ubuntu-lts-latest option refers to the latest Ubuntu LTS version
+     of Ubuntu available on Read the Docs, which may not match the latest
+     Ubuntu LTS officially released.
+
+
+
+     Warning
+
+
+     Using ubuntu-lts-latest may break your builds unexpectedly if your
+     project isn’t compatible with the newest Ubuntu LTS version when it’s
+     updated by Read the Docs.
+
+
+
+   [137]build.tools
+
+
+   Version specifiers for each tool. It must contain at least one tool.
+
+
+     Type:       dict
+     Options:    python, nodejs, ruby, rust, golang
+     Required:   true
+
+
+     Note
+
+
+     Each tool has a latest option available, which refers to the latest
+     version available on Read the Docs, which may not match the latest
+     version officially released. Versions and the latest option are
+     updated at least once every six months to keep up with the latest
+     releases.
+
+
+
+     Warning
+
+
+     Using latest may break your builds unexpectedly if your project isn’t
+     compatible with the newest version of the tool when it’s updated by
+     Read the Docs.
+
+
+
+   [138]build.tools.python
+
+
+   Python version to use. You can use several interpreters and versions,
+   from CPython, Miniconda, and Mamba.
+
+
+     Note
+
+
+     If you use Miniconda3 or Mambaforge, you can select the Python version
+     using the environment.yml file. See our [139]How to use Conda as your
+     Python environment guide for more information.
+
+
+
+     Type:      string
+     Options:    * 2.7
+                 * 3 (alias for the latest 3.x version available on Read the
+                   Docs)
+                 * 3.6
+                 * 3.7
+                 * 3.8
+                 * 3.9
+                 * 3.10
+                 * 3.11
+                 * 3.12
+                 * 3.13
+                 * 3.14
+                 * latest (alias for the latest version available on Read
+                   the Docs)
+                 * miniconda3-4.7
+                 * miniconda3-3.12-24.1
+                 * miniconda3-3.12-24.9
+                 * miniconda-latest (alias for the latest version available
+                   on Read the Docs)
+                 * mambaforge-4.10 (deprecated)
+                 * mambaforge-22.9 (deprecated)
+                 * mambaforge-23.11 (deprecated)
+                 * mambaforge-latest (deprecated - alias for the latest
+                   version available on Read the Docs)
+                 * miniforge3-25.11
+                 * miniforge3-26.3
+                 * miniforge3-latest (alias for the latest version available
+                   on Read the Docs)
+
+
+   [140]build.tools.nodejs
+
+
+   Node.js version to use.
+
+
+     Type:      string
+     Options:    * 14
+                 * 16
+                 * 18
+                 * 19
+                 * 20
+                 * 22
+                 * 23
+                 * 24
+                 * 25
+                 * 26
+                 * latest (alias for the latest version available on Read
+                   the Docs)
+
+
+   [141]build.tools.ruby
+
+
+   Ruby version to use.
+
+
+     Type:      string
+     Options:    * 3.3
+                 * 3.4
+                 * 4.0
+                 * latest (alias for the latest version available on Read
+                   the Docs)
+
+
+   [142]build.tools.rust
+
+
+   Rust version to use.
+
+
+     Type:      string
+     Options:    * 1.55
+                 * 1.61
+                 * 1.64
+                 * 1.70
+                 * 1.75
+                 * 1.78
+                 * 1.82
+                 * 1.86
+                 * 1.91
+                 * 1.96
+                 * latest (alias for the latest version available on Read
+                   the Docs)
+
+
+   [143]build.tools.golang
+
+
+   Go version to use.
+
+
+     Type:      string
+     Options:    * 1.17
+                 * 1.18
+                 * 1.19
+                 * 1.20
+                 * 1.21
+                 * 1.22
+                 * 1.23
+                 * 1.24
+                 * 1.25
+                 * 1.26
+                 * latest (alias for the latest version available on Read
+                   the Docs)
+
+
+   [144]build.apt_packages
+
+
+   List of [145]APT packages to install. Our build servers run various
+   Ubuntu LTS versions with the default set of package repositories
+   installed. We don’t currently support PPA’s or other custom repositories.
+
+
+     Type:      list
+     Default:   []
+
+
+
+     version: 2
+
+     build:
+       apt_packages:
+         - libclang
+         - cmake
+
+
+
+     Note
+
+
+     When possible avoid installing Python packages using apt
+     (python3-numpy for example), [146]use pip or conda instead.
+
+
+
+     Warning
+
+
+     Currently, it’s not possible to use this option when using
+     [147]build.commands.
+
+
+
+   [148]build.jobs
+
+
+   Commands to be run before or after a Read the Docs [149]pre-defined build
+   jobs, or to override a specific job. This allows you to run custom
+   commands at a particular moment in the build process. See [150]Build
+   process customization for more details.
+
+
+
+     version: 2
+
+     build:
+       os: ubuntu-26.04
+       tools:
+         python: "3.14"
+       jobs:
+         pre_create_environment:
+           - echo "Command run at 'pre_create_environment' step"
+         post_build:
+           - echo "Command run at 'post_build' step"
+           - echo `date`
+
+
+
+     Note
+
+
+     Each build step consists of a list of commands to be executed.
+     build.os and build.tools are also required to use build.jobs.
+
+
+
+     Note
+
+
+     If the [151]sphinx or [152]mkdocs keys are present in the
+     configuration file, the default steps for each tool will be executed
+     for the create_environment, install, and build steps. You can override
+     any of these steps, but be aware that some steps may depend on others,
+     for example, the default install and build steps depend on the
+     create_environment step creating the Python virtual environment in a
+     specific directory.
+
+
+     If neither of the sphinx or mkdocs keys are present in the
+     configuration file, only the specified build.tools and
+     build.apt_packages will be installed, you will in charge of generating
+     the documentation in the [153]$READTHEDOCS_OUTPUT directory.
+
+
+
+     Type:         dict
+     Allowed       post_checkout, pre_system_dependencies,
+     keys:         post_system_dependencies, pre_create_environment,
+                   create_environment, post_create_environment, pre_install,
+                   post_install, pre_build, build, post_build
+     Required:     false
+     Default:      {}
+
+
+   [154]build.jobs.build
+
+
+   Commands to override the default build process. When running builds from
+   pull requests, only the html step will be executed.
+
+
+
+     version: 2
+
+     formats: [pdf, epub]
+     build:
+       os: ubuntu-26.04
+       tools:
+         python: "3.14"
+       jobs:
+         create_environment:
+           - echo "Preparing environment"
+         install:
+           - echo "Installing dependencies"
+         build:
+           html:
+             - echo "Building HTML"
+             - mkdir -p $READTHEDOCS_OUTPUT/html/
+             - echo "Hello world!" > $READTHEDOCS_OUTPUT/html/index.html
+           pdf:
+             - echo "Building PDF"
+             - mkdir -p $READTHEDOCS_OUTPUT/pdf/
+             - echo "Hello world!" > $READTHEDOCS_OUTPUT/pdf/index.pdf
+           epub:
+             - echo "Building ePub"
+             - mkdir -p $READTHEDOCS_OUTPUT/epub/
+             - echo "Hello world!" > $READTHEDOCS_OUTPUT/epub/index.epub
+
+
+
+     Type:         dict
+     Allowed       html, pdf, epub, htmlzip
+     keys:
+     Required:     false
+     Default:      {}
+
+
+     Note
+
+
+     If any of the pdf, epub, or htmlzip steps are overridden, they should
+     be included in the [155]formats list.
+
+
+
+     Note
+
+
+     For each format, you need to generate their output in the
+     [156]$READTHEDOCS_OUTPUT directory.
+
+
+
+   [157]build.commands
+
+
+   Specify a list of commands that Read the Docs will run on the build
+   process. When build.commands is used, none of the [158]pre-defined build
+   jobs will be executed.
+
+
+
+     version: 2
+
+     build:
+       os: ubuntu-26.04
+       tools:
+         python: "3.14"
+       commands:
+         - pip install pelican
+         - pelican --settings docs/pelicanconf.py --output $READTHEDOCS_OUTPUT/html/ docs/
+
+
+
+   But we recommend using [159]build.jobs instead:
+
+
+
+                               .readthedocs.yaml
+
+
+     version: 2
+     build:
+       os: "ubuntu-22.04"
+       tools:
+         python: "3.14"
+       jobs:
+         install:
+           - pip install pelican
+         build:
+           html:
+             - pelican --settings docs/pelicanconf.py --output $READTHEDOCS_OUTPUT/html/ docs/
+
+
+
+   build.jobs offers the same functionality as build.commands, but in a more
+   structured way that allows you to define different commands for each
+   format, while also supporting installing system dependencies via
+   build.apt_packages. See [160]Build process customization for more
+   details.
+
+
+     Note
+
+
+     build.os and build.tools are also required when using build.commands.
+
+
+
+     Note
+
+
+     All items in the build.commands array are executed in a clean shell
+     environment, i.e. environment changes do not persist and the working
+     directory always start from the git repo.
+
+
+
+     Type:       list
+     Required:   false
+     Default:    []
+
+
+   [161]sphinx
+
+
+   Configuration for Sphinx documentation.
+
+
+
+     version: 2
+
+     sphinx:
+       builder: html
+       configuration: conf.py
+       fail_on_warning: true
+
+
+
+     Note
+
+
+     If you want to pin Sphinx to a specific version, use a
+     requirements.txt or environment.yml file (see [162]Requirements file
+     and [163]conda.environment). If you are using a metadata file to
+     describe code dependencies like setup.py, pyproject.toml, or similar,
+     you can use the extra_requirements option (see [164]Packages). This
+     also allows you to override [165]the default pinning done by Read the
+     Docs if your project was created before October 2020.
+
+
+
+   [166]sphinx.builder
+
+
+   The builder type for the Sphinx documentation.
+
+
+     Type:      string
+     Options:   html, dirhtml, singlehtml
+     Default:   html
+
+
+     Note
+
+
+     The htmldir builder option was renamed to dirhtml to use the same name
+     as sphinx. Configurations using the old name will continue working.
+
+
+
+   [167]sphinx.configuration
+
+
+   The path to the conf.py file, relative to the root of the project.
+
+
+     Type:       path
+     Required:   true
+
+
+   [168]sphinx.fail_on_warning
+
+
+   Turn warnings into errors ([169]-W and [170]--keep-going options). This
+   means the build fails if there is a warning and exits with exit status 1.
+
+
+     Type:      bool
+     Default:   false
+
+
+   [171]mkdocs
+
+
+   Configuration for MkDocs documentation.
+
+
+
+     version: 2
+
+     mkdocs:
+       configuration: mkdocs.yml
+       fail_on_warning: false
+
+
+
+     Note
+
+
+     If you want to pin MkDocs to a specific version, use a
+     requirements.txt or environment.yml file (see [172]Requirements file
+     and [173]conda.environment). If you are using a metadata file to
+     describe code dependencies like setup.py, pyproject.toml, or similar,
+     you can use the extra_requirements option (see [174]Packages). This
+     also allows you to override [175]the default pinning done by Read the
+     Docs if your project was created before March 2021.
+
+
+
+   [176]mkdocs.configuration
+
+
+   The path to the mkdocs.yml file, relative to the root of the project.
+
+
+     Type:       path
+     Required:   true
+
+
+   [177]mkdocs.fail_on_warning
+
+
+   [178]Turn warnings into errors. This means that the build stops at the
+   first warning and exits with exit status 1.
+
+
+     Type:      bool
+     Default:   false
+
+
+   [179]submodules
+
+
+   VCS submodules configuration.
+
+
+     Note
+
+
+     Only Git is supported at the moment.
+
+
+
+     Warning
+
+
+     You can’t use include and exclude settings for submodules at the same
+     time.
+
+
+
+
+     version: 2
+
+     submodules:
+       include:
+         - one
+         - two
+       recursive: true
+
+
+
+   [180]submodules.include
+
+
+   List of submodules to be included.
+
+
+     Type:      list
+     Default:   []
+
+
+     Note
+
+
+     You can use the all keyword to include all submodules.
+
+
+
+      version: 2
+
+      submodules:
+        include: all
+
+
+
+
+   [181]submodules.exclude
+
+
+   List of submodules to be excluded.
+
+
+     Type:      list
+     Default:   []
+
+
+     Note
+
+
+     You can use the all keyword to exclude all submodules. This is the
+     same as include: [].
+
+
+
+      version: 2
+
+      submodules:
+        exclude: all
+
+
+
+
+   [182]submodules.recursive
+
+
+   Do a recursive clone of the submodules.
+
+
+     Type:      bool
+     Default:   false
+
+
+     Note
+
+
+     This is ignored if there aren’t submodules to clone.
+
+
+
+   [183]search
+
+
+   Settings for more control over [184]Server side search.
+
+
+
+     version: 2
+
+     search:
+       ranking:
+         api/v1/*: -1
+         api/v2/*: 4
+       ignore:
+         - 404.html
+
+
+
+   [185]search.ranking
+
+
+   Set a custom search rank over pages matching a pattern.
+
+
+     Type:      map of patterns to ranks
+     Default:   {}
+
+
+   Patterns are matched against the relative paths of the HTML files
+   produced by the build, you should try to match index.html, not
+   docs/index.rst, nor /en/latest/index.html. Patterns can include one or
+   more of the following special characters:
+
+
+    * * matches everything, including slashes.
+    * ? matches any single character.
+    * [seq] matches any character in seq.
+
+
+   The rank can be an integer number between -10 and 10 (inclusive). Pages
+   with a rank closer to -10 will appear further down the list of results,
+   and pages with a rank closer to 10 will appear higher in the list of
+   results. Note that 0 means normal rank, not no rank.
+
+
+   If you are looking to completely ignore a page, check [186]search.ignore.
+
+
+
+     version: 2
+
+     search:
+       ranking:
+         # Match a single file
+         tutorial.html: 2
+
+         # Match all files under the api/v1 directory
+         api/v1/*: -5
+
+         # Match all files named guides.html,
+         # two patterns are needed to match both the root and nested files.
+         'guides.html': 3
+         '*/guides.html': 3
+
+
+
+     Note
+
+
+     The final rank will be the last pattern to match the page.
+
+
+
+     Tip
+
+
+     Is better to decrease the rank of pages you want to deprecate, rather
+     than increasing the rank of the other pages.
+
+
+
+   [187]search.ignore
+
+
+   List of paths to ignore and exclude from the search index. Paths matched
+   will not be included in search results.
+
+
+     Type:      list of patterns
+     Default:   ['search.html', 'search/index.html', '404.html',
+                '404/index.html']
+
+
+   Patterns are matched against the relative paths of the HTML files
+   produced by the build, you should try to match index.html, not
+   docs/index.rst, nor /en/latest/index.html. Patterns can include one or
+   more of the following special characters:
+
+
+    * * matches everything (including slashes).
+    * ? matches any single character.
+    * [seq] matches any character in seq.
+
+
+
+     version: 2
+
+     search:
+        ignore:
+          # Ignore a single file in the root of the output directory
+          - 404.html
+
+          # Ignore all files under the search/ directory
+          - search/*
+
+          # Ignore all files named ref.html,
+          # two patterns are needed to match both the root and nested files.
+          - 'ref.html'
+          - '*/ref.html'
+
+
+
+
+     version: 2
+
+     search:
+        ignore:
+          # Custom files to ignore
+          - file.html
+          - api/v1/*
+
+          # Defaults
+          - search.html
+          - search/index.html
+          - 404.html
+          - 404/index.html
+
+
+
+     Note
+
+
+     Since Read the Docs fallbacks to the original search engine when no
+     results are found, you may still see search results from ignored
+     pages.
+
+
+
+   Schema
+
+
+   You can see the complete schema [188]here. This schema is available at
+   [189]Schema Store, use it with your favorite editor for validation and
+   autocompletion.
+
+
+     [190] Previous                                               [191]Next
+
+
+
+   ──────────────────────────────────────────────────────────────────────────
+
+
+   © Copyright Read the Docs, Inc & contributors.
+
+   Built with [192]Sphinx using a [193]theme provided by [194]Read the Docs.
+
+References
+
+    1. https://docs.readthedocs.com/platform/stable/index.html
+    2. https://docs.readthedocs.com/platform/stable/tutorial/index.html
+    3. https://docs.readthedocs.com/platform/stable/intro/add-project.html
+    4. https://docs.readthedocs.com/platform/stable/intro/doctools.html
+    5. https://docs.readthedocs.com/platform/stable/examples.html
+    6. https://docs.readthedocs.com/platform/stable/config-file/index.html
+    7. https://docs.readthedocs.com/platform/stable/config-file/v2.html#
+    8. https://docs.readthedocs.com/platform/stable/config-file/v2.html#supported-settings
+    9. https://docs.readthedocs.com/platform/stable/config-file/v2.html#schema
+   10. https://docs.readthedocs.com/platform/stable/addons.html
+   11. https://docs.readthedocs.com/platform/stable/intro/accounts.html
+   12. https://docs.readthedocs.com/platform/stable/automation-rules.html
+   13. https://docs.readthedocs.com/platform/stable/guides/reproducible-builds.html
+   14. https://docs.readthedocs.com/platform/stable/builds.html
+   15. https://docs.readthedocs.com/platform/stable/build-customization.html
+   16. https://docs.readthedocs.com/platform/stable/guides/build/direct-upload.html
+   17. https://docs.readthedocs.com/platform/stable/reference/git-integration.html
+   18. https://docs.readthedocs.com/platform/stable/pull-requests.html
+   19. https://docs.readthedocs.com/platform/stable/build-notifications.html
+   20. https://docs.readthedocs.com/platform/stable/environment-variables.html
+   21. https://docs.readthedocs.com/platform/stable/reference/environment-variables.html
+   22. https://docs.readthedocs.com/platform/stable/versions.html
+   23. https://docs.readthedocs.com/platform/stable/subprojects.html
+   24. https://docs.readthedocs.com/platform/stable/localization.html
+   25. https://docs.readthedocs.com/platform/stable/versioning-schemes.html
+   26. https://docs.readthedocs.com/platform/stable/custom-domains.html
+   27. https://docs.readthedocs.com/platform/stable/url-path-prefixes.html
+   28. https://docs.readthedocs.com/platform/stable/doc-notifications.html
+   29. https://docs.readthedocs.com/platform/stable/canonical-urls.html
+   30. https://docs.readthedocs.com/platform/stable/reference/cdn.html
+   31. https://docs.readthedocs.com/platform/stable/reference/sitemaps.html
+   32. https://docs.readthedocs.com/platform/stable/reference/404-not-found.html
+   33. https://docs.readthedocs.com/platform/stable/reference/robots.html
+   34. https://docs.readthedocs.com/platform/stable/offline-formats.html
+   35. https://docs.readthedocs.com/platform/stable/visual-diff.html
+   36. https://docs.readthedocs.com/platform/stable/link-previews.html
+   37. https://docs.readthedocs.com/platform/stable/guides/embedding-content.html
+   38. https://docs.readthedocs.com/platform/stable/server-side-search/index.html
+   39. https://docs.readthedocs.com/platform/stable/server-side-search/syntax.html
+   40. https://docs.readthedocs.com/platform/stable/flyout-menu.html
+   41. https://docs.readthedocs.com/platform/stable/reference/llms-txt.html
+   42. https://docs.readthedocs.com/platform/stable/reference/markdown-for-agents.html
+   43. https://docs.readthedocs.com/platform/stable/reference/agent-skills.html
+   44. https://docs.readthedocs.com/platform/stable/reference/main-content-detection.html
+   45. https://docs.readthedocs.com/platform/stable/user-defined-redirects.html
+   46. https://docs.readthedocs.com/platform/stable/traffic-analytics.html
+   47. https://docs.readthedocs.com/platform/stable/search-analytics.html
+   48. https://docs.readthedocs.com/platform/stable/security-log.html
+   49. https://docs.readthedocs.com/platform/stable/badges.html
+   50. https://docs.readthedocs.com/platform/stable/explanation/documentation-structure.html
+   51. https://docs.readthedocs.com/platform/stable/guides/best-practice/links.html
+   52. https://docs.readthedocs.com/platform/stable/security-implications.html
+   53. https://docs.readthedocs.com/platform/stable/custom-script.html
+   54. https://docs.readthedocs.com/platform/stable/commercial/index.html
+   55. https://docs.readthedocs.com/platform/stable/commercial/organizations.html
+   56. https://docs.readthedocs.com/platform/stable/commercial/single-sign-on.html
+   57. https://docs.readthedocs.com/platform/stable/commercial/sharing.html
+   58. https://docs.readthedocs.com/platform/stable/commercial/subscriptions.html
+   59. https://docs.readthedocs.com/platform/stable/commercial/privacy-level.html
+   60. https://docs.readthedocs.com/platform/stable/guides/setup/index.html
+   61. https://docs.readthedocs.com/platform/stable/guides/build/index.html
+   62. https://docs.readthedocs.com/platform/stable/guides/maintenance/index.html
+   63. https://docs.readthedocs.com/platform/stable/guides/content/index.html
+   64. https://docs.readthedocs.com/platform/stable/guides/access/index.html
+   65. https://docs.readthedocs.com/platform/stable/guides/management/index.html
+   66. https://docs.readthedocs.com/platform/stable/guides/best-practice/index.html
+   67. https://docs.readthedocs.com/platform/stable/guides/troubleshooting/index.html
+   68. https://docs.readthedocs.com/platform/stable/api/index.html
+   69. https://docs.readthedocs.com/platform/stable/faq.html
+   70. https://docs.readthedocs.com/platform/stable/changelog.html
+   71. https://docs.readthedocs.com/platform/stable/about/index.html
+   72. https://dev.readthedocs.io/
+   73. https://about.readthedocs.com/
+   74. https://docs.readthedocs.com/platform/stable/index.html
+   75. https://about.readthedocs.com/
+   76. https://about.readthedocs.com/#signup
+   77. https://docs.readthedocs.com/platform/stable/index.html
+   78. https://github.com/readthedocs/readthedocs.org/blob/main/docs/user/config-file/v2.rst
+   79. https://docs.readthedocs.com/platform/stable/guides/setup/monorepo.html
+   80. https://docs.readthedocs.com/platform/stable/config-file/index.html
+   81. https://docs.readthedocs.com/platform/stable/config-file/v2.html#version
+   82. https://docs.readthedocs.com/platform/stable/config-file/v2.html#formats
+   83. https://docs.readthedocs.com/platform/stable/config-file/v2.html#python
+   84. https://docs.readthedocs.com/platform/stable/config-file/v2.html#python-install
+   85. https://docs.readthedocs.com/platform/stable/config-file/v2.html#requirements-file
+   86. https://docs.readthedocs.com/platform/stable/config-file/v2.html#packages
+   87. https://docs.readthedocs.com/platform/stable/config-file/v2.html#uv
+   88. https://docs.readthedocs.com/platform/stable/config-file/v2.html#conda
+   89. https://docs.readthedocs.com/platform/stable/config-file/v2.html#conda-environment
+   90. https://docs.readthedocs.com/platform/stable/config-file/v2.html#build
+   91. https://docs.readthedocs.com/platform/stable/config-file/v2.html#build-os
+   92. https://docs.readthedocs.com/platform/stable/config-file/v2.html#build-tools
+   93. https://docs.readthedocs.com/platform/stable/config-file/v2.html#build-tools-python
+   94. https://docs.readthedocs.com/platform/stable/config-file/v2.html#build-tools-nodejs
+   95. https://docs.readthedocs.com/platform/stable/config-file/v2.html#build-tools-ruby
+   96. https://docs.readthedocs.com/platform/stable/config-file/v2.html#build-tools-rust
+   97. https://docs.readthedocs.com/platform/stable/config-file/v2.html#build-tools-golang
+   98. https://docs.readthedocs.com/platform/stable/config-file/v2.html#build-apt-packages
+   99. https://docs.readthedocs.com/platform/stable/config-file/v2.html#build-jobs
+  100. https://docs.readthedocs.com/platform/stable/config-file/v2.html#build-jobs-build
+  101. https://docs.readthedocs.com/platform/stable/config-file/v2.html#build-commands
+  102. https://docs.readthedocs.com/platform/stable/config-file/v2.html#sphinx
+  103. https://docs.readthedocs.com/platform/stable/config-file/v2.html#sphinx-builder
+  104. https://docs.readthedocs.com/platform/stable/config-file/v2.html#sphinx-configuration
+  105. https://docs.readthedocs.com/platform/stable/config-file/v2.html#sphinx-fail-on-warning
+  106. https://docs.readthedocs.com/platform/stable/config-file/v2.html#mkdocs
+  107. https://docs.readthedocs.com/platform/stable/config-file/v2.html#mkdocs-configuration
+  108. https://docs.readthedocs.com/platform/stable/config-file/v2.html#mkdocs-fail-on-warning
+  109. https://docs.readthedocs.com/platform/stable/config-file/v2.html#submodules
+  110. https://docs.readthedocs.com/platform/stable/config-file/v2.html#submodules-include
+  111. https://docs.readthedocs.com/platform/stable/config-file/v2.html#submodules-exclude
+  112. https://docs.readthedocs.com/platform/stable/config-file/v2.html#submodules-recursive
+  113. https://docs.readthedocs.com/platform/stable/config-file/v2.html#search
+  114. https://docs.readthedocs.com/platform/stable/config-file/v2.html#search-ranking
+  115. https://docs.readthedocs.com/platform/stable/config-file/v2.html#search-ignore
+  116. https://docs.readthedocs.com/platform/stable/config-file/v2.html#id4
+  117. https://docs.readthedocs.com/platform/stable/config-file/v2.html#id5
+  118. https://docs.readthedocs.com/platform/stable/build-customization.html#where-to-put-files
+  119. https://docs.readthedocs.com/platform/stable/pull-requests.html
+  120. https://docs.readthedocs.com/platform/stable/config-file/v2.html#id6
+  121. https://docs.readthedocs.com/platform/stable/config-file/v2.html#id7
+  122. https://pip.pypa.io/en/stable/
+  123. https://docs.astral.sh/uv/
+  124. https://docs.readthedocs.com/platform/stable/config-file/v2.html#conda
+  125. https://docs.readthedocs.com/platform/stable/guides/private-python-packages.html
+  126. https://docs.readthedocs.com/platform/stable/config-file/v2.html#id8
+  127. https://docs.readthedocs.com/platform/stable/config-file/v2.html#id9
+  128. https://setuptools.readthedocs.io/en/latest/userguide/dependency_management.html#optional-dependencies
+  129. https://setuptools.readthedocs.io/en/latest/userguide/dependency_management.html#declaring-required-dependency
+  130. https://docs.readthedocs.com/platform/stable/config-file/v2.html#id10
+  131. https://docs.astral.sh/uv/
+  132. https://docs.readthedocs.com/platform/stable/config-file/v2.html#id11
+  133. https://docs.readthedocs.com/platform/stable/config-file/v2.html#id12
+  134. https://conda.io/projects/conda/en/latest/user-guide/tasks/manage-environments.html
+  135. https://docs.readthedocs.com/platform/stable/config-file/v2.html#id13
+  136. https://docs.readthedocs.com/platform/stable/config-file/v2.html#id14
+  137. https://docs.readthedocs.com/platform/stable/config-file/v2.html#id15
+  138. https://docs.readthedocs.com/platform/stable/config-file/v2.html#id16
+  139. https://docs.readthedocs.com/platform/stable/guides/conda.html
+  140. https://docs.readthedocs.com/platform/stable/config-file/v2.html#id17
+  141. https://docs.readthedocs.com/platform/stable/config-file/v2.html#id18
+  142. https://docs.readthedocs.com/platform/stable/config-file/v2.html#id19
+  143. https://docs.readthedocs.com/platform/stable/config-file/v2.html#id20
+  144. https://docs.readthedocs.com/platform/stable/config-file/v2.html#id21
+  145. https://packages.ubuntu.com/
+  146. https://docs.readthedocs.com/platform/stable/guides/reproducible-builds.html
+  147. https://docs.readthedocs.com/platform/stable/config-file/v2.html#build-commands
+  148. https://docs.readthedocs.com/platform/stable/config-file/v2.html#id22
+  149. https://docs.readthedocs.com/platform/stable/glossary.html#term-pre-defined-build-jobs
+  150. https://docs.readthedocs.com/platform/stable/build-customization.html
+  151. https://docs.readthedocs.com/platform/stable/config-file/v2.html#sphinx
+  152. https://docs.readthedocs.com/platform/stable/config-file/v2.html#mkdocs
+  153. https://docs.readthedocs.com/platform/stable/build-customization.html#where-to-put-files
+  154. https://docs.readthedocs.com/platform/stable/config-file/v2.html#id23
+  155. https://docs.readthedocs.com/platform/stable/config-file/v2.html#formats
+  156. https://docs.readthedocs.com/platform/stable/build-customization.html#where-to-put-files
+  157. https://docs.readthedocs.com/platform/stable/config-file/v2.html#id24
+  158. https://docs.readthedocs.com/platform/stable/glossary.html#term-pre-defined-build-jobs
+  159. https://docs.readthedocs.com/platform/stable/config-file/v2.html#build-jobs
+  160. https://docs.readthedocs.com/platform/stable/build-customization.html
+  161. https://docs.readthedocs.com/platform/stable/config-file/v2.html#id25
+  162. https://docs.readthedocs.com/platform/stable/config-file/v2.html#requirements-file
+  163. https://docs.readthedocs.com/platform/stable/config-file/v2.html#conda-environment
+  164. https://docs.readthedocs.com/platform/stable/config-file/v2.html#packages
+  165. https://docs.readthedocs.com/platform/stable/build-default-versions.html#external-dependencies
+  166. https://docs.readthedocs.com/platform/stable/config-file/v2.html#id26
+  167. https://docs.readthedocs.com/platform/stable/config-file/v2.html#id27
+  168. https://docs.readthedocs.com/platform/stable/config-file/v2.html#id28
+  169. https://www.sphinx-doc.org/en/master/man/sphinx-build.html#cmdoption-sphinx-build-W
+  170. https://www.sphinx-doc.org/en/master/man/sphinx-build.html#cmdoption-sphinx-build-keep-going
+  171. https://docs.readthedocs.com/platform/stable/config-file/v2.html#id29
+  172. https://docs.readthedocs.com/platform/stable/config-file/v2.html#requirements-file
+  173. https://docs.readthedocs.com/platform/stable/config-file/v2.html#conda-environment
+  174. https://docs.readthedocs.com/platform/stable/config-file/v2.html#packages
+  175. https://docs.readthedocs.com/platform/stable/build-default-versions.html#external-dependencies
+  176. https://docs.readthedocs.com/platform/stable/config-file/v2.html#id30
+  177. https://docs.readthedocs.com/platform/stable/config-file/v2.html#id31
+  178. https://www.mkdocs.org/user-guide/configuration/#strict
+  179. https://docs.readthedocs.com/platform/stable/config-file/v2.html#id32
+  180. https://docs.readthedocs.com/platform/stable/config-file/v2.html#id33
+  181. https://docs.readthedocs.com/platform/stable/config-file/v2.html#id34
+  182. https://docs.readthedocs.com/platform/stable/config-file/v2.html#id35
+  183. https://docs.readthedocs.com/platform/stable/config-file/v2.html#id36
+  184. https://docs.readthedocs.com/platform/stable/server-side-search/index.html
+  185. https://docs.readthedocs.com/platform/stable/config-file/v2.html#id37
+  186. https://docs.readthedocs.com/platform/stable/config-file/v2.html#search-ignore
+  187. https://docs.readthedocs.com/platform/stable/config-file/v2.html#id38
+  188. https://github.com/readthedocs/readthedocs.org/blob/main/readthedocs/rtd_tests/fixtures/spec/v2/schema.json
+  189. https://www.schemastore.org/
+  190. https://docs.readthedocs.com/platform/stable/config-file/index.html
+  191. https://docs.readthedocs.com/platform/stable/addons.html
+  192. https://www.sphinx-doc.org/
+  193. https://github.com/readthedocs/sphinx_rtd_theme
+  194. https://readthedocs.org/

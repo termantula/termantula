@@ -1,0 +1,861 @@
+---
+source: tests/pages.rs
+expression: text_styles
+input_file: tests/pages/real/twir-681.html
+---
+1:3 "[1]This Week in Rust"  #444444 bold
+5:6 "09 DEC 2026"  #777777
+6:6 "[2]This Week in Rust 681"  #2a7ae2
+9:6 "Hello and welcome to another issue of "  #444444
+9:44 "This Week in Rust"  #444444 italic
+9:61 "! "  #444444
+9:63 "[3]Rust"  #2a7ae2
+9:70 " is a"  #444444
+10:6 "programming language empowering everyone to build reliable and"  #444444
+11:6 "efficient software. This is a weekly summary of its progress and"  #444444
+12:6 "community. Want something mentioned? Tag us at"  #444444
+13:6 "[4]@thisweekinrust.bsky.social"  #2a7ae2
+13:36 " on Bluesky or "  #444444
+13:51 "[5]@ThisWeekinRust"  #2a7ae2
+13:69 " on"  #444444
+14:6 "mastodon.social, or "  #444444
+14:26 "[6]send us a pull request"  #2a7ae2
+14:51 ". Want to get involved?"  #444444
+15:6 "[7]We love contributions"  #2a7ae2
+15:30 "."  #444444
+17:6 "This Week in Rust"  #444444 italic
+17:23 " is openly developed "  #444444
+17:44 "[8]on GitHub"  #2a7ae2
+17:56 " and archives can be"  #444444
+18:6 "viewed at "  #444444
+18:16 "[9]this-week-in-rust.org"  #2a7ae2
+18:40 ". If you find any errors in this"  #444444
+19:6 "week's issue, "  #444444
+19:20 "[10]please submit a PR"  #2a7ae2
+19:42 "."  #444444
+21:6 "Want TWIR in your inbox? "  #444444
+21:31 "[11]Subscribe here"  #2a7ae2
+21:49 "."  #444444
+23:6 "[12]Updates from Rust Community"  #444444 bold underline
+25:6 "[13]Foundation"  #444444 bold
+27:8 "* "  #444444
+27:10 "[14]Rust, Post-Quantum Cryptography, and You"  #2a7ae2
+28:8 "* "  #444444
+28:10 "[15]End of Year Rewind: RustConf 2026"  #2a7ae2
+30:6 "[16]Newsletters"  #444444 bold
+32:8 "* "  #444444
+32:10 "[17]The Embedded Rustacean Issue #86"  #2a7ae2
+33:8 "* "  #444444
+33:10 "[18]This Month in Rust OSDev: November 2026 | Rust OSDev"  #2a7ae2
+35:6 "[19]Observations/Thoughts"  #444444 bold
+37:8 "* "  #444444
+37:10 "[20]Rust in production: from embedded systems to the cloud"  #2a7ae2
+38:8 "* "  #444444
+38:10 "[21]A Year of Apache DataSketches in Rust"  #2a7ae2
+39:8 "* "  #444444
+39:10 "[22]Fork Off: fixing an old Tarpaulin bug"  #2a7ae2
+40:8 "* "  #444444
+40:10 "[23]Finding logic bugs without general-purpose bug oracles"  #2a7ae2
+41:8 "* "  #444444
+41:10 "[24]A Month Of Rust"  #2a7ae2
+42:8 "* "  #444444
+42:10 "[25]100+ Rust Statistics for 2027: Adoption, Jobs, and Trends"  #2a7ae2
+43:8 "* "  #444444
+43:10 "[26]If you use Tokio, you should override the default allocator"  #2a7ae2
+44:8 "* "  #444444
+44:10 "[27]We Started Moving Our Busiest Endpoints to Laravel Rust"  #2a7ae2
+45:8 "* "  #444444
+45:10 "[28]Rewriting Shopify’s Storefront Renderer in Rust (2026) -"  #2a7ae2
+46:10 "Shopify"  #2a7ae2
+47:8 "* "  #444444
+47:10 "[29]Making rustc faster with TPDE"  #2a7ae2
+48:8 "* [video] "  #444444
+48:18 "[30]What's next for Rust's type system - lcnr | EuroRust"  #2a7ae2
+49:10 "2026"  #2a7ae2
+50:8 "* [video] "  #444444
+50:18 "[31]Lessons from building a background task processing"  #2a7ae2
+51:10 "library"  #2a7ae2
+52:8 "* [video] "  #444444
+52:18 "[32]Inside Cloud Hypervisor: From KVM to a Running VM"  #2a7ae2
+54:6 "[33]Rust Walkthroughs"  #444444 bold
+56:8 "* "  #444444
+56:10 "[34]Handling Business Errors in Rust"  #2a7ae2
+57:8 "* "  #444444
+57:10 "[35]Writing unsafe Rust"  #2a7ae2
+58:8 "* "  #444444
+58:10 "[36]Embedded Rust from Scratch"  #2a7ae2
+59:8 "* "  #444444
+59:10 "[37]Opt-in at the type level"  #2a7ae2
+60:8 "* "  #444444
+60:10 "[38]Don't chop your bits off with Rust"  #2a7ae2
+61:8 "* "  #444444
+61:10 "[39]Why are you making me use traits?"  #2a7ae2
+62:8 "* "  #444444
+62:10 "[40]Reading the MacBook accelerometer from Rust, without root or a"  #2a7ae2
+63:10 "permission prompt"  #2a7ae2
+64:8 "* [video] [series] "  #444444
+64:27 "[41]Build a Wallet API in Rust — Part 9: Safe"  #2a7ae2
+65:10 "Money Transfers with Transactions"  #2a7ae2
+67:6 "[42]Miscellaneous"  #444444 bold
+69:8 "* "  #444444
+69:10 "[43]Interactive Rust Quiz Trainer: 120+ Questions with"  #2a7ae2
+70:10 "Explanations"  #2a7ae2
+72:6 "[44]Crate of the Week"  #444444 bold underline
+74:6 "This week's crate is "  #444444
+74:27 "[45]rateguard"  #2a7ae2
+74:40 ", a fast distributed rate limiter."  #444444
+76:6 "Thanks to "  #444444
+76:16 "[46]Vladimir Konov"  #2a7ae2
+76:34 " for the self-suggestion!"  #444444
+78:6 "[47]Please submit your suggestions and votes for next week"  #2a7ae2
+78:64 "!"  #444444
+80:6 "[48]Calls for Testing"  #444444 bold underline
+82:6 "An important step for RFC implementation is for people to experiment"  #444444
+83:6 "with the implementation and give feedback, especially before"  #444444
+84:6 "stabilization."  #444444
+86:6 "If you are a feature implementer and would like your RFC to appear in"  #444444
+87:6 "this list, add a "  #444444
+87:23 "call-for-testing"  #c7254e on #eeeeff
+87:39 " label to your RFC along with a"  #444444
+88:6 "comment providing testing instructions and/or guidance on which"  #444444
+89:6 "aspect(s) of the feature need testing."  #444444
+91:6 "No calls for testing were issued this week by "  #444444 italic
+91:52 "[49]Rust"  #2a7ae2 italic
+91:60 ", "  #444444 italic
+91:62 "[50]Cargo"  #2a7ae2 italic
+91:71 ","  #444444 italic
+92:6 "[51]Rustup"  #2a7ae2 italic
+92:16 " or "  #444444 italic
+92:20 "[52]Rust language RFCs"  #2a7ae2 italic
+92:42 "."  #444444 italic
+94:6 "[53]Let us know"  #2a7ae2
+94:21 " if you would like your feature to be tracked as a part"  #444444
+95:6 "of this list."  #444444
+97:6 "[54]Call for Participation - Events"  #444444 bold underline
+99:6 "Are you a new or experienced speaker looking for a place to share"  #444444
+100:6 "something cool? This section highlights events that are being planned"  #444444
+101:6 "and are accepting submissions to join their event as a speaker."  #444444
+103:6 "If you are an event organizer hoping to expand the reach of your"  #444444
+104:6 "event, please submit a link to the website through a "  #444444
+104:59 "[55]PR to TWiR"  #2a7ae2
+104:73 " or"  #444444
+105:6 "by reaching out on "  #444444
+105:25 "[56]Bluesky"  #2a7ae2
+105:36 " or "  #444444
+105:40 "[57]Mastodon"  #2a7ae2
+105:52 "!"  #444444
+107:6 "[58]Updates from the Rust Project"  #444444 bold underline
+109:6 "641 pull requests were "  #444444
+109:29 "[59]merged in the last week"  #2a7ae2
+111:6 "[60]Compiler"  #444444 bold
+113:8 "* "  #444444
+113:10 "[61]add "  #2a7ae2
+113:18 "Wrap"  #c7254e on #eeeeff
+113:22 " MIR projection"  #2a7ae2
+114:8 "* "  #444444
+114:10 "[62]check for no bound vars earlier to skip some work to anonymize"  #2a7ae2
+115:8 "* "  #444444
+115:10 "[63]check privacy in anon const bodies"  #2a7ae2
+116:8 "* "  #444444
+116:10 "[64]debuginfo: Optimize MSVC "  #2a7ae2
+116:39 "enum"  #c7254e on #eeeeff
+116:43 " visualizer"  #2a7ae2
+117:8 "* "  #444444
+117:10 "[65]offload: handle ABI-ignored arguments in kernel lowering"  #2a7ae2
+118:8 "* "  #444444
+118:10 "[66]offload: support launch in lib"  #2a7ae2
+119:8 "* "  #444444
+119:10 "[67]optimize "  #2a7ae2
+119:23 "fold_list"  #c7254e on #eeeeff
+119:32 "/"  #2a7ae2
+119:33 "try_fold_list"  #c7254e on #eeeeff
+120:8 "* "  #444444
+120:10 "[68]perf: inline hottest bits of "  #2a7ae2
+120:43 "InferCtxt::shallow_resolve"  #c7254e on #eeeeff
+121:8 "* "  #444444
+121:10 "[69]perf: remove cache in "  #2a7ae2
+121:36 "Marker"  #c7254e on #eeeeff
+122:8 "* "  #444444
+122:10 "[70]reject Reborrow impls on types with &'static mut fields"  #2a7ae2
+123:8 "* "  #444444
+123:10 "[71]remove the SVH from the working directory name"  #2a7ae2
+124:8 "* "  #444444
+124:10 "[72]shrink "  #2a7ae2
+124:21 "collect_and_apply"  #c7254e on #eeeeff
+125:8 "* "  #444444
+125:10 "[73]stabilize "  #2a7ae2
+125:24 "-Znext-solver=globally"  #c7254e on #eeeeff
+126:8 "* "  #444444
+126:10 "[74]support leak check for new style region constraint"  #2a7ae2
+127:8 "* "  #444444
+127:10 "[75]"  #2a7ae2
+127:14 "trait_selection"  #c7254e on #eeeeff
+127:29 ": Restore type-op solver constraints"  #2a7ae2
+129:6 "[76]Library"  #444444 bold
+131:8 "* "  #444444
+131:10 "[77]add "  #2a7ae2
+131:18 "FileExt::set_nonblocking"  #c7254e on #eeeeff
+131:42 " and "  #2a7ae2
+131:47 "OpenOptionsExt::nonblocking"  #c7254e on #eeeeff
+132:8 "* "  #444444
+132:10 "[78]expose the lower bound of multibyte characters"  #2a7ae2
+133:8 "* "  #444444
+133:10 "[79]fast-path integral formatting without padding or prefixes"  #2a7ae2
+134:8 "* "  #444444
+134:10 "[80]fix "  #2a7ae2
+134:18 "Cycle::size_hint"  #c7254e on #eeeeff
+134:34 " for clones that differ from the original"  #2a7ae2
+135:8 "* "  #444444
+135:10 "[81]fix interaction between "  #2a7ae2
+135:38 "io::copy"  #c7254e on #eeeeff
+135:46 " and "  #2a7ae2
+135:51 "Seek"  #c7254e on #eeeeff
+135:55 " on "  #2a7ae2
+135:59 "Take"  #c7254e on #eeeeff
+136:8 "* "  #444444
+136:10 "[82]make "  #2a7ae2
+136:19 "Instant"  #c7254e on #eeeeff
+136:26 " a signed "  #2a7ae2
+136:36 "Duration"  #c7254e on #eeeeff
+136:44 " on all platforms"  #2a7ae2
+137:8 "* "  #444444
+137:10 "[83]optimize "  #2a7ae2
+137:23 "Layout::repeat_packed"  #c7254e on #eeeeff
+138:8 "* "  #444444
+138:10 "[84]optimize "  #2a7ae2
+138:23 "PathKind::extend"  #c7254e on #eeeeff
+139:8 "* "  #444444
+139:10 "[85]widen "  #2a7ae2
+139:20 "isize"  #c7254e on #eeeeff
+139:25 " to a signed type in "  #2a7ae2
+139:46 "carrying_mul_add"  #c7254e on #eeeeff
+139:62 " fallback"  #2a7ae2
+141:6 "[86]Cargo"  #444444 bold
+143:8 "* "  #444444
+143:10 "[87]"  #2a7ae2
+143:14 "timings"  #c7254e on #eeeeff
+143:21 ": stabilize "  #2a7ae2
+143:33 "-Zmem-stats"  #c7254e on #eeeeff
+144:8 "* "  #444444
+144:10 "[88]"  #2a7ae2
+144:14 "compile"  #c7254e on #eeeeff
+144:21 ": On Mac, hardlink artifacts instead of copy"  #2a7ae2
+145:8 "* "  #444444
+145:10 "[89]add jemalloc feature to use jemalloc as cargo's memory"  #2a7ae2
+146:10 "allocator"  #2a7ae2
+147:8 "* "  #444444
+147:10 "[90]add support for build-dir artifact duplication"  #2a7ae2
+148:8 "* "  #444444
+148:10 "[91]replace git2 oid"  #2a7ae2
+149:8 "* "  #444444
+149:10 "[92]take unit locks for build script units"  #2a7ae2
+151:6 "[93]Rustdoc"  #444444 bold
+153:8 "* "  #444444
+153:10 "[94]correctly concatenate parts of the doctests to not break the"  #2a7ae2
+154:10 "line offset"  #2a7ae2
+155:8 "* "  #444444
+155:10 "[95]improve display of tuples in rendered HTML"  #2a7ae2
+157:6 "[96]Rustfmt"  #444444 bold
+159:8 "* "  #444444
+159:10 "[97]fix incorrect whitespace modifications to non-rust code blocks"  #2a7ae2
+160:8 "* "  #444444
+160:10 "[98]fix wrong arg to cargo version"  #2a7ae2
+161:8 "* "  #444444
+161:10 "[99]fix: don't collapse "  #2a7ae2
+161:34 "StructRest::Base"  #c7254e on #eeeeff
+161:50 " with"  #2a7ae2
+162:10 "ast::ExprKind::Range(None, _, _)"  #c7254e on #eeeeff
+163:8 "* "  #444444
+163:10 "[100]lint: run rustfmt for line in test"  #2a7ae2
+164:8 "* "  #444444
+164:10 "[101]properly gate style edition 2027 config value"  #2a7ae2
+166:6 "[102]Clippy"  #444444 bold
+168:8 "* "  #444444
+168:10 "[103]"  #2a7ae2
+168:15 "absolute_paths"  #c7254e on #eeeeff
+168:29 ": do not lint paths in nested "  #2a7ae2
+168:59 "UseTree"  #c7254e on #eeeeff
+168:66 "s"  #2a7ae2
+169:8 "* "  #444444
+169:10 "[104]"  #2a7ae2
+169:15 "unused_async_trait_impl"  #c7254e on #eeeeff
+169:38 ": don't lint inherent methods"  #2a7ae2
+170:8 "* "  #444444
+170:10 "[105]"  #2a7ae2
+170:15 "vec_init_then_push"  #c7254e on #eeeeff
+170:33 ": don't suggest "  #2a7ae2
+170:49 "mut"  #c7254e on #eeeeff
+170:52 " in the assignment form"  #2a7ae2
+171:8 "* "  #444444
+171:10 "[106]add an option to ignore single line closures for"  #2a7ae2
+172:10 "implicit_return"  #c7254e on #eeeeff
+173:8 "* "  #444444
+173:10 "[107]fix "  #2a7ae2
+173:19 "default_numeric_fallback"  #c7254e on #eeeeff
+173:43 " for named "  #2a7ae2
+173:54 "enum"  #c7254e on #eeeeff
+173:58 " variant fields"  #2a7ae2
+174:8 "* "  #444444
+174:10 "[108]fix "  #2a7ae2
+174:19 "just_underscores_and_digits"  #c7254e on #eeeeff
+174:46 " lint attribute handling"  #2a7ae2
+176:6 "[109]Rust-Analyzer"  #444444 bold
+178:8 "* "  #444444
+178:10 "[110]avoid panic in struct/tuple assists when macro expands usage"  #2a7ae2
+179:10 "twice"  #2a7ae2
+180:8 "* "  #444444
+180:10 "[111]do not exclude non-visible sub items"  #2a7ae2
+181:8 "* "  #444444
+181:10 "[112]don't offer "  #2a7ae2
+181:27 "unwrap_type_to_generic_arg"  #c7254e on #eeeeff
+181:53 " on trait references"  #2a7ae2
+182:8 "* "  #444444
+182:10 "[113]fix event loop panic due to library files"  #2a7ae2
+183:8 "* "  #444444
+183:10 "[114]fix Find All References on private functions in "  #2a7ae2
+183:63 "include!"  #c7254e on #eeeeff
+184:10 "files"  #2a7ae2
+185:8 "* "  #444444
+185:10 "[115]resolve path to skip traits in "  #2a7ae2
+185:46 "unwrap_type_to_generic_arg"  #c7254e on #eeeeff
+186:8 "* "  #444444
+186:10 "[116]macros: port to syn 3 and synstructure 0.14"  #2a7ae2
+187:8 "* "  #444444
+187:10 "[117]show outdated toolchain message as a non-modal notification"  #2a7ae2
+189:6 "[118]Rust Compiler Performance Triage"  #444444 bold
+191:6 "This week we changed our benchmarks to default to the next trait"  #444444
+192:6 "solver, which recently started its final road to stabilization. This"  #444444
+193:6 "hid a few actual improvements, the largest one coming from"  #444444
+194:6 "[119]#166972"  #2a7ae2
+194:18 "."  #444444
+196:6 "Note that the performance of the next trait solver, which is heading"  #444444
+197:6 "towards stabilization, is worse than the performance of the old solver"  #444444
+198:6 "in some cases, and better in others. In the recent months, a lot of"  #444444
+199:6 "performance work has landed that has improved the performance of "  #444444
+199:71 "both"  #444444 italic
+200:6 "solvers, which partially skews the results. We expect that once the"  #444444
+201:6 "next solver is stabilized, it will unblock us to improve its"  #444444
+202:6 "performance further, also by removing the implementation of the old"  #444444
+203:6 "trait solver."  #444444
+205:6 "Triage done by "  #444444
+205:21 "@kobzol"  #444444 bold
+205:28 ". Revision range: "  #444444
+205:46 "[120]b2238fc4..1a70eb84"  #2a7ae2
+207:6 "Summary"  #444444 bold
+207:13 ":"  #444444
+209:6 "┌────────────────────┬────────┬──────────────────┬───────┐"  #d2d2d2
+210:6 "│"  #d2d2d2 on #eeeeee
+210:7 "  "  on #eeeeee
+210:9 "(instructions:u)"  #444444 on #eeeeee bold
+210:25 "  "  on #eeeeee
+210:27 "│"  #d2d2d2 on #eeeeee
+210:28 "  "  on #eeeeee
+210:30 "mean"  #444444 on #eeeeee bold
+210:34 "  "  on #eeeeee
+210:36 "│"  #d2d2d2 on #eeeeee
+210:37 "      "  on #eeeeee
+210:43 "range"  #444444 on #eeeeee bold
+210:48 "       "  on #eeeeee
+210:55 "│"  #d2d2d2 on #eeeeee
+210:56 " "  on #eeeeee
+210:57 "count"  #444444 on #eeeeee bold
+210:62 " "  on #eeeeee
+210:63 "│"  #d2d2d2
+211:6 "├────────────────────┼────────┼──────────────────┼───────┤"  #d2d2d2
+212:6 "│"  #d2d2d2
+212:10 "Regressions ❌"  #444444
+212:27 "│"  #d2d2d2
+212:30 "9.5%"  #444444
+212:36 "│"  #d2d2d2
+212:39 "[0.2%, 118.7%]"  #444444
+212:55 "│"  #d2d2d2
+212:58 "290"  #444444
+212:63 "│"  #d2d2d2
+213:6 "│"  #d2d2d2
+213:12 "(primary)"  #444444
+213:27 "│"  #d2d2d2
+213:36 "│"  #d2d2d2
+213:55 "│"  #d2d2d2
+213:63 "│"  #d2d2d2
+214:6 "├────────────────────┼────────┼──────────────────┼───────┤"  #d2d2d2
+215:6 "│"  #d2d2d2 on #f7f7f7
+215:7 "   "  on #f7f7f7
+215:10 "Regressions ❌"  #444444 on #f7f7f7
+215:24 "   "  on #f7f7f7
+215:27 "│"  #d2d2d2 on #f7f7f7
+215:28 "  "  on #f7f7f7
+215:30 "6.7%"  #444444 on #f7f7f7
+215:34 "  "  on #f7f7f7
+215:36 "│"  #d2d2d2 on #f7f7f7
+215:37 "  "  on #f7f7f7
+215:39 "[0.2%, 77.8%]"  #444444 on #f7f7f7
+215:52 "   "  on #f7f7f7
+215:55 "│"  #d2d2d2 on #f7f7f7
+215:56 "  "  on #f7f7f7
+215:58 "283"  #444444 on #f7f7f7
+215:61 "  "  on #f7f7f7
+215:63 "│"  #d2d2d2
+216:6 "│"  #d2d2d2 on #f7f7f7
+216:7 "    "  on #f7f7f7
+216:11 "(secondary)"  #444444 on #f7f7f7
+216:22 "     "  on #f7f7f7
+216:27 "│"  #d2d2d2 on #f7f7f7
+216:28 "        "  on #f7f7f7
+216:36 "│"  #d2d2d2 on #f7f7f7
+216:37 "                  "  on #f7f7f7
+216:55 "│"  #d2d2d2 on #f7f7f7
+216:56 "       "  on #f7f7f7
+216:63 "│"  #d2d2d2
+217:6 "├────────────────────┼────────┼──────────────────┼───────┤"  #d2d2d2
+218:6 "│"  #d2d2d2
+218:9 "Improvements ✅"  #444444
+218:27 "│"  #d2d2d2
+218:29 "-3.9%"  #444444
+218:36 "│"  #d2d2d2
+218:38 "[-13.8%, -0.3%]"  #444444
+218:55 "│"  #d2d2d2
+218:58 "25"  #444444
+218:63 "│"  #d2d2d2
+219:6 "│"  #d2d2d2
+219:12 "(primary)"  #444444
+219:27 "│"  #d2d2d2
+219:36 "│"  #d2d2d2
+219:55 "│"  #d2d2d2
+219:63 "│"  #d2d2d2
+220:6 "├────────────────────┼────────┼──────────────────┼───────┤"  #d2d2d2
+221:6 "│"  #d2d2d2 on #f7f7f7
+221:7 "  "  on #f7f7f7
+221:9 "Improvements ✅"  #444444 on #f7f7f7
+221:24 "   "  on #f7f7f7
+221:27 "│"  #d2d2d2 on #f7f7f7
+221:28 " "  on #f7f7f7
+221:29 "-12.8%"  #444444 on #f7f7f7
+221:35 " "  on #f7f7f7
+221:36 "│"  #d2d2d2 on #f7f7f7
+221:37 " "  on #f7f7f7
+221:38 "[-80.6%, -0.1%]"  #444444 on #f7f7f7
+221:53 "  "  on #f7f7f7
+221:55 "│"  #d2d2d2 on #f7f7f7
+221:56 "  "  on #f7f7f7
+221:58 "47"  #444444 on #f7f7f7
+221:60 "   "  on #f7f7f7
+221:63 "│"  #d2d2d2
+222:6 "│"  #d2d2d2 on #f7f7f7
+222:7 "    "  on #f7f7f7
+222:11 "(secondary)"  #444444 on #f7f7f7
+222:22 "     "  on #f7f7f7
+222:27 "│"  #d2d2d2 on #f7f7f7
+222:28 "        "  on #f7f7f7
+222:36 "│"  #d2d2d2 on #f7f7f7
+222:37 "                  "  on #f7f7f7
+222:55 "│"  #d2d2d2 on #f7f7f7
+222:56 "       "  on #f7f7f7
+222:63 "│"  #d2d2d2
+223:6 "├────────────────────┼────────┼──────────────────┼───────┤"  #d2d2d2
+224:6 "│"  #d2d2d2
+224:8 "All ❌✅ (primary)"  #444444
+224:27 "│"  #d2d2d2
+224:30 "8.4%"  #444444
+224:36 "│"  #d2d2d2
+224:38 "[-13.8%, 118.7%]"  #444444
+224:55 "│"  #d2d2d2
+224:58 "315"  #444444
+224:63 "│"  #d2d2d2
+225:6 "└────────────────────┴────────┴──────────────────┴───────┘"  #d2d2d2
+227:6 "4 Regressions, 10 Improvements, 18 Mixed; 2 of them in rollups 195"  #444444
+228:6 "artifact comparisons made in total"  #444444
+230:6 "[121]Full report here"  #2a7ae2
+230:27 "."  #444444
+232:6 "[122]"  #444444 bold
+232:11 "[123]Approved RFCs"  #2a7ae2 bold
+234:6 "Changes to Rust follow the Rust "  #444444
+234:38 "[124]RFC (request for comments)"  #2a7ae2
+235:6 "process"  #2a7ae2
+235:13 ". These are the RFCs that were approved for implementation this"  #444444
+236:6 "week:"  #444444
+238:8 "* "  #444444
+238:10 "[125]Fix typo in RFC 2094 reborrow constraints"  #2a7ae2
+240:6 "[126]Final Comment Period"  #444444 bold
+242:6 "Every week, "  #444444
+242:18 "[127]the team"  #2a7ae2
+242:31 " announces the 'final comment period' for"  #444444
+243:6 "RFCs and key PRs which are reaching a decision. Express your opinions"  #444444
+244:6 "now."  #444444
+246:6 "[128]Tracking Issues & PRs"  #444444 bold
+248:6 "[129]"  #444444 bold
+248:11 "[130]Rust"  #2a7ae2 bold
+250:8 "* "  #444444
+250:10 "[131]std: Map "  #2a7ae2
+250:24 "ENOPROTOOPT"  #c7254e on #eeeeff
+250:35 " and "  #2a7ae2
+250:40 "WSAENOPROTOOPT"  #c7254e on #eeeeff
+250:54 " to "  #2a7ae2
+250:58 "Unsupported"  #c7254e on #eeeeff
+250:69 " rather"  #2a7ae2
+251:10 "than "  #2a7ae2
+251:15 "Uncategorized"  #c7254e on #eeeeff
+252:8 "* "  #444444
+252:10 "[132]implement "  #2a7ae2
+252:25 "PartialEq<VecDeque<U>>"  #c7254e on #eeeeff
+252:47 " for "  #2a7ae2
+252:52 "Vec<T>"  #c7254e on #eeeeff
+252:58 ", "  #2a7ae2
+252:60 "&[T]"  #c7254e on #eeeeff
+252:64 ", "  #2a7ae2
+252:66 "&mut [T]"  #c7254e on #eeeeff
+252:74 ","  #2a7ae2
+253:10 "[T; N]"  #c7254e on #eeeeff
+253:16 ", "  #2a7ae2
+253:18 "&[T; N]"  #c7254e on #eeeeff
+253:25 " and "  #2a7ae2
+253:30 "&mut [T; N]"  #c7254e on #eeeeff
+254:8 "* "  #444444
+254:10 "[133]Document that SocketAddrV6 flowinfo is OS-dependent"  #2a7ae2
+255:8 "* "  #444444
+255:10 "[134]Fix Command::spawn, Command::status, and Command::exec"  #2a7ae2
+256:10 "returning InvalidInput error when env with interior nul byte was"  #2a7ae2
+257:10 "added and then removed/cleared out"  #2a7ae2
+258:8 "* "  #444444
+258:10 "[135]Tracking Issue for "  #2a7ae2
+258:34 "OnceCell/Lock::get_mut_or_init"  #c7254e on #eeeeff
+259:8 "* "  #444444
+259:10 "[136]Stabilize feature "  #2a7ae2
+259:33 "unix_kill_process_group"  #c7254e on #eeeeff
+260:8 "* "  #444444
+260:10 "[137]Guarantee that the global allocator never unwinds"  #2a7ae2
+261:8 "* "  #444444
+261:10 "[138]fmt: Implement "  #2a7ae2
+261:30 "Debug"  #c7254e on #eeeeff
+261:35 " for "  #2a7ae2
+261:40 "Formatter"  #c7254e on #eeeeff
+262:8 "* "  #444444
+262:10 "[139]stabilize "  #2a7ae2
+262:25 "Box::new_uninit_in"  #c7254e on #eeeeff
+262:43 " and "  #2a7ae2
+262:48 "Box::new_zeroed_in"  #c7254e on #eeeeff
+263:8 "* "  #444444
+263:10 "[140]std: map Haiku's B_UNSUPPORTED to ErrorKind::Unsupported"  #2a7ae2
+264:8 "* "  #444444
+264:10 "[141]Allocator: Document memory ownership, remove disjointness"  #2a7ae2
+265:8 "* "  #444444
+265:10 "[142]Add a volatile form of write_bytes to the language (opsem,"  #2a7ae2
+266:10 "lang)"  #2a7ae2
+267:8 "* "  #444444
+267:10 "[143]Error when "  #2a7ae2
+267:26 "#[export_name]"  #c7254e on #eeeeff
+267:40 " is used on invalid targets"  #2a7ae2
+268:8 "* "  #444444
+268:10 "[144]make repr_c_enums_larger_than_int deny-by-default and"  #2a7ae2
+269:10 "report-in-deps"  #2a7ae2
+271:6 "[145]"  #444444 bold
+271:11 "[146]Cargo"  #2a7ae2 bold
+273:8 "* "  #444444
+273:10 "[147]min-publish-age: 1 yanked crate stales all unrelated crates"  #2a7ae2
+274:8 "* "  #444444
+274:10 "[148]fix(install)!: "  #2a7ae2
+274:30 "install.root"  #c7254e on #eeeeff
+274:42 " is now always config relative"  #2a7ae2
+275:8 "* "  #444444
+275:10 "[149]fix(config)!: Don't merge alias between layers"  #2a7ae2
+276:8 "* "  #444444
+276:10 "[150]feat: stabilize "  #2a7ae2
+276:31 "-Cembed-metadata=no"  #c7254e on #eeeeff
+276:50 " as rlib default behavior"  #2a7ae2
+277:8 "* "  #444444
+277:10 "[151]gc: track and clean whole workspace output directories"  #2a7ae2
+278:8 "* "  #444444
+278:10 "[152]feat(cli): Add --debug CLI flag"  #2a7ae2
+280:6 "[153]"  #444444 bold
+280:11 "[154]Compiler Team"  #2a7ae2 bold
+280:29 " "  #444444 bold
+280:30 "[155](MCPs only)"  #2a7ae2 bold
+282:8 "* "  #444444
+282:10 "[156]Tier 3 Alpha Linux with the GCC backend"  #2a7ae2
+283:8 "* "  #444444
+283:10 "[157]Remove code for debuginfo-gdb tests on Android"  #2a7ae2
+285:6 "[158]"  #444444 bold
+285:11 "[159]Leadership Council"  #2a7ae2 bold
+287:8 "* "  #444444
+287:10 "[160]Project budget request 2027"  #2a7ae2
+289:6 "No Items entered Final Comment Period this week for "  #444444 italic
+289:58 "[161]Rust RFCs"  #2a7ae2 italic
+289:72 ","  #444444 italic
+290:6 "[162]Language Team"  #2a7ae2 italic
+290:24 ", "  #444444 italic
+290:26 "[163]Language Reference"  #2a7ae2 italic
+290:49 " or "  #444444 italic
+290:53 "[164]Unsafe Code"  #2a7ae2 italic
+291:6 "Guidelines"  #2a7ae2 italic
+291:16 "."  #444444 italic
+291:17 " Let us know if you would like your PRs, Tracking Issues or"  #444444
+292:6 "RFCs to be tracked as a part of this list."  #444444
+294:6 "[165]"  #444444 bold
+294:11 "[166]New and Updated RFCs"  #2a7ae2 bold
+296:8 "* "  #444444
+296:10 "No New or Updated RFCs were created this week."  #444444 italic
+298:6 "[167]Upcoming Events"  #444444 bold underline
+300:6 "Rusty Events between 2026-12-09 - 2027-01-06 🦀"  #444444
+302:6 "[168]Virtual"  #444444 bold
+304:8 "* 2026-12-10 | Hybrid (Seattle, WA, US) | "  #444444
+304:50 "[169]Seattle Rust User"  #2a7ae2
+305:10 "Group"  #2a7ae2
+306:11 "o "  #444444
+306:13 "[170]"  #2a7ae2
+306:18 "December, 2026 SRUG (Seattle Rust User Group) Meetup"  #2a7ae2 bold
+307:8 "* 2026-12-10 | Virtual | "  #444444
+307:33 "[171]Rust 🦀 Maven"  #2a7ae2
+308:11 "o "  #444444
+308:13 "[172]"  #2a7ae2
+308:18 "More actors with Tokio - Rafael Bachmann"  #2a7ae2 bold
+309:8 "* 2026-12-12 | Hybrid (San Carlos de Bariloche, AR) | "  #444444
+309:62 "[173]Oxidar"  #2a7ae2
+310:10 "Org"  #2a7ae2
+311:11 "o "  #444444
+311:13 "[174]"  #2a7ae2
+311:18 "Workshop de Embebidos · Bariloche"  #2a7ae2 bold
+312:8 "* 2026-12-12 | Hybrid (San Miguel de Tucumán, AR) | "  #444444
+312:60 "[175]Oxidar Org"  #2a7ae2
+313:11 "o "  #444444
+313:13 "[176]"  #2a7ae2
+313:18 "Workshop de Embebidos · Tucumán"  #2a7ae2 bold
+314:8 "* 2026-12-12 | Hybrid (Santa Fe, AR) | "  #444444
+314:47 "[177]Oxidar Org"  #2a7ae2
+315:11 "o "  #444444
+315:13 "[178]"  #2a7ae2
+315:18 "Workshop de Embebidos · Santa Fe"  #2a7ae2 bold
+316:8 "* 2026-12-12 | Virtual (Charlottesville, VA, US) |"  #444444
+317:10 "[179]Charlottesville Rust Meetup"  #2a7ae2
+318:11 "o "  #444444
+318:13 "[180]"  #2a7ae2
+318:18 "Building a Game with Rust and Bevy: Putting It All"  #2a7ae2 bold
+319:13 "Together (Part 3)"  #2a7ae2 bold
+320:8 "* 2026-12-15 | Virtual | "  #444444
+320:33 "[181]Rust 🦀 Maven"  #2a7ae2
+321:11 "o "  #444444
+321:13 "[182]"  #2a7ae2
+321:18 "Self-Hosting Rust on A Custom Kernel - Kirill Maksimov"  #2a7ae2 bold
+322:8 "* 2026-12-15 | Virtual (Washington, DC, US) | "  #444444
+322:54 "[183]Rust DC"  #2a7ae2
+323:11 "o "  #444444
+323:13 "[184]"  #2a7ae2
+323:18 "Mid-month Rustful"  #2a7ae2 bold
+324:8 "* 2026-12-16 | Hybrid (Vancouver, CA) | "  #444444
+324:48 "[185]Vancouver Rust"  #2a7ae2
+325:11 "o "  #444444
+325:13 "[186]"  #2a7ae2
+325:18 "Rust Study/Hack/Hang-out"  #2a7ae2 bold
+326:8 "* 2026-12-17 | Virtual (Berlin, DE) | "  #444444
+326:46 "[187]Rust Berlin"  #2a7ae2
+327:11 "o "  #444444
+327:13 "[188]"  #2a7ae2
+327:18 "Rust Hack and Learn"  #2a7ae2 bold
+328:8 "* 2026-12-20 | Virtual (Dallas, TX, US) | "  #444444
+328:50 "[189]Dallas Rust User"  #2a7ae2
+329:10 "Meetup"  #2a7ae2
+330:11 "o "  #444444
+330:13 "[190]"  #2a7ae2
+330:18 "Rust Deep Learning: Third Sunday"  #2a7ae2 bold
+331:8 "* 2026-12-22 | Virtual (Dallas, TX, US) | "  #444444
+331:50 "[191]Dallas Rust User"  #2a7ae2
+332:10 "Meetup"  #2a7ae2
+333:11 "o "  #444444
+333:13 "[192]"  #2a7ae2
+333:18 "Fourth Tuesday Rust Bookclub"  #2a7ae2 bold
+334:8 "* 2026-12-28 | Virtual | "  #444444
+334:33 "[193]Cot.rs"  #2a7ae2
+335:11 "o "  #444444
+335:13 "[194]"  #2a7ae2
+335:18 "Cot.rs Monthly Town Hall"  #2a7ae2 bold
+336:8 "* 2026-12-31 | Virtual (Berlin, DE) | "  #444444
+336:46 "[195]Rust Berlin"  #2a7ae2
+337:11 "o "  #444444
+337:13 "[196]"  #2a7ae2
+337:18 "Rust Hack and Learn"  #2a7ae2 bold
+338:8 "* 2026-12-31 | Virtual (Göteborg, SE) | "  #444444
+338:48 "[197]Rust Göteborg"  #2a7ae2
+339:11 "o "  #444444
+339:13 "[198]"  #2a7ae2
+339:18 "We Are Moving to Göteborg Socials and Afterwork Club! New"  #2a7ae2 bold
+340:13 "chapter for us🎉❤\u{fe0f}"  #2a7ae2 bold
+341:8 "* 2027-01-03 | Virtual (Dallas, TX, US) | "  #444444
+341:50 "[199]Dallas Rust User"  #2a7ae2
+342:10 "Meetup"  #2a7ae2
+343:11 "o "  #444444
+343:13 "[200]"  #2a7ae2
+343:18 "Rust Deep Learning: First Sunday"  #2a7ae2 bold
+344:8 "* 2027-01-04 | Virtual | "  #444444
+344:33 "[201]Rust 🦀 Maven"  #2a7ae2
+345:11 "o "  #444444
+345:13 "[202]"  #2a7ae2
+345:18 "Cursed Rust - Milan Šedivý"  #2a7ae2 bold
+346:8 "* 2027-01-05 | Virtual (London, UK) | "  #444444
+346:46 "[203]Women in Rust"  #2a7ae2
+347:11 "o "  #444444
+347:13 "[204]"  #2a7ae2
+347:18 "Rust Conferences CfP session"  #2a7ae2 bold
+348:8 "* 2027-01-06 | Virtual (Indianapolis, IN, US) | "  #444444
+348:56 "[205]Indy Rust"  #2a7ae2
+349:11 "o "  #444444
+349:13 "[206]"  #2a7ae2
+349:18 "Indy.rs - with Social Distancing"  #2a7ae2 bold
+351:6 "[207]Asia"  #444444 bold
+353:8 "* 2026-12-12 | Bangalore, IN | "  #444444
+353:39 "[208]Rust Bangalore"  #2a7ae2
+354:11 "o "  #444444
+354:13 "[209]"  #2a7ae2
+354:18 "December 2026 Rustacean Meetup"  #2a7ae2 bold
+355:8 "* 2026-12-12 | Shah Alam, MY | "  #444444
+355:39 "[210]Rust Malaysia Meetup"  #2a7ae2
+356:11 "o "  #444444
+356:13 "[211]"  #2a7ae2
+356:18 "Year End Hack (Rust Meetup December 2026)"  #2a7ae2 bold
+358:6 "[212]Europe"  #444444 bold
+360:8 "* 2026-12-10 | Copenhagen, DK | "  #444444
+360:40 "[213]Copenhagen Rust Community"  #2a7ae2
+361:11 "o "  #444444
+361:13 "[214]"  #2a7ae2
+361:18 "Rust Hack Night #13: Advent of Code, sponsored by PROSA"  #2a7ae2 bold
+362:8 "* 2026-12-10 | Geneva, CH | "  #444444
+362:36 "[215]Rust Geneva"  #2a7ae2
+363:11 "o "  #444444
+363:13 "[216]"  #2a7ae2
+363:18 "Rust Meetup Geneva"  #2a7ae2 bold
+364:8 "* 2026-12-11 | Edinburgh, UK | "  #444444
+364:39 "[217]Rust and Friends"  #2a7ae2
+365:11 "o "  #444444
+365:13 "[218]"  #2a7ae2
+365:18 "Rust and Friends (daytime coffee)"  #2a7ae2 bold
+366:8 "* 2026-12-17 | Bergen, NO | "  #444444
+366:36 "[219]Rust Bergen"  #2a7ae2
+367:11 "o "  #444444
+367:13 "[220]"  #2a7ae2
+367:18 "Rust & AI: Show and Tell"  #2a7ae2 bold
+368:8 "* 2026-12-19 | Stockholm, SE | "  #444444
+368:39 "[221]Stockholm Rust"  #2a7ae2
+369:11 "o "  #444444
+369:13 "[222]"  #2a7ae2
+369:18 "Ferris' Fika Forum #33"  #2a7ae2 bold
+370:8 "* 2026-12-22 | Leipzig, DE | "  #444444
+370:37 "[223]Rust - Modern Systems Programming"  #2a7ae2
+371:10 "in Leipzig"  #2a7ae2
+372:11 "o "  #444444
+372:13 "[224]"  #2a7ae2
+372:18 "Topic TBD"  #2a7ae2 bold
+374:6 "[225]North America"  #444444 bold
+376:8 "* 2026-12-10 | Hybrid (Seattle, WA, US) | "  #444444
+376:50 "[226]Seattle Rust User"  #2a7ae2
+377:10 "Group"  #2a7ae2
+378:11 "o "  #444444
+378:13 "[227]"  #2a7ae2
+378:18 "December, 2026 SRUG (Seattle Rust User Group) Meetup"  #2a7ae2 bold
+379:8 "* 2026-12-10 | Lehi, UT, US | "  #444444
+379:38 "[228]Utah Rust"  #2a7ae2
+380:11 "o "  #444444
+380:13 "[229]"  #2a7ae2
+380:18 "Three for one Rust talk night!"  #2a7ae2 bold
+381:8 "* 2026-12-12 | Boston, MA, US | "  #444444
+381:40 "[230]Boston Rust Meetup"  #2a7ae2
+382:11 "o "  #444444
+382:13 "[231]"  #2a7ae2
+382:18 "Porter Square Rust Lunch, Dec 12"  #2a7ae2 bold
+383:8 "* 2026-12-15 | San Francisco, CA, US | "  #444444
+383:47 "[232]San Francisco Rust Study"  #2a7ae2
+384:10 "Group"  #2a7ae2
+385:11 "o "  #444444
+385:13 "[233]"  #2a7ae2
+385:18 "Rust Hacking in Person"  #2a7ae2 bold
+386:8 "* 2026-12-16 | Hybrid (Vancouver, CA) | "  #444444
+386:48 "[234]Vancouver Rust"  #2a7ae2
+387:11 "o "  #444444
+387:13 "[235]"  #2a7ae2
+387:18 "Rust Study/Hack/Hang-out"  #2a7ae2 bold
+388:8 "* 2026-12-19 | Boston, MA, US | "  #444444
+388:40 "[236]Boston Rust Meetup"  #2a7ae2
+389:11 "o "  #444444
+389:13 "[237]"  #2a7ae2
+389:18 "Lechmere Rust Lunch, Dec 19"  #2a7ae2 bold
+390:8 "* 2027-01-02 | Boston, MA, US | "  #444444
+390:40 "[238]Boston Rust Meetup"  #2a7ae2
+391:11 "o "  #444444
+391:13 "[239]"  #2a7ae2
+391:18 "Chinatown Rust Lunch, Jan 2"  #2a7ae2 bold
+393:6 "[240]South America"  #444444 bold
+395:8 "* 2026-12-12 | Hybrid (San Carlos de Bariloche, AR) | "  #444444
+395:62 "[241]Oxidar"  #2a7ae2
+396:10 "Org"  #2a7ae2
+397:11 "o "  #444444
+397:13 "[242]"  #2a7ae2
+397:18 "Workshop de Embebidos · Bariloche"  #2a7ae2 bold
+398:8 "* 2026-12-12 | Hybrid (San Miguel de Tucumán, AR) | "  #444444
+398:60 "[243]Oxidar Org"  #2a7ae2
+399:11 "o "  #444444
+399:13 "[244]"  #2a7ae2
+399:18 "Workshop de Embebidos · Tucumán"  #2a7ae2 bold
+400:8 "* 2026-12-12 | Hybrid (Santa Fe, AR) | "  #444444
+400:47 "[245]Oxidar Org"  #2a7ae2
+401:11 "o "  #444444
+401:13 "[246]"  #2a7ae2
+401:18 "Workshop de Embebidos · Santa Fe"  #2a7ae2 bold
+403:6 "If you are running a Rust event please add it to the "  #444444
+403:59 "[247]calendar"  #2a7ae2
+403:72 " to"  #444444
+404:6 "get it mentioned here. Please remember to add a link to the event too."  #444444
+405:6 "Email the "  #444444
+405:16 "[248]Rust Community Team"  #2a7ae2
+405:40 " for access."  #444444
+407:6 "[249]Jobs"  #444444 bold underline
+409:6 "Please see the latest "  #444444
+409:28 "[250]Who's Hiring thread on r/rust"  #2a7ae2
+411:6 "[251]Quote of the Week"  #444444 bold underline
+413:8 "IEEE-754's authors must have heard French mathematicians say \"zero"  #828282 italic
+414:8 "is both positive and negative\" and concluded there must be two"  #828282 italic
+415:8 "zeros.'"  #828282 italic
+417:6 "– "  #444444
+417:8 "[252]Tomek Czajka on rust-users"  #2a7ae2
+419:6 "Thanks to "  #444444
+419:16 "[253]Jonas Fassbender"  #2a7ae2
+419:37 " for the suggestion!"  #444444
+421:6 "[254]Please submit quotes and vote for next week!"  #2a7ae2
+423:6 "This Week in Rust is edited by:"  #444444
+425:8 "* "  #444444
+425:10 "[255]nellshamrell"  #2a7ae2
+426:8 "* "  #444444
+426:10 "[256]llogiq"  #2a7ae2
+427:8 "* "  #444444
+427:10 "[257]ericseppanen"  #2a7ae2
+428:8 "* "  #444444
+428:10 "[258]extrawurst"  #2a7ae2
+429:8 "* "  #444444
+429:10 "[259]U007D"  #2a7ae2
+430:8 "* "  #444444
+430:10 "[260]mariannegoldin"  #2a7ae2
+431:8 "* "  #444444
+431:10 "[261]bdillo"  #2a7ae2
+432:8 "* "  #444444
+432:10 "[262]opeolluwa"  #2a7ae2
+433:8 "* "  #444444
+433:10 "[263]bnchi"  #2a7ae2
+434:8 "* "  #444444
+434:10 "[264]KannanPalani57"  #2a7ae2
+435:8 "* "  #444444
+435:10 "[265]tzilist"  #2a7ae2
+437:6 "Email list hosting is sponsored by "  #444444 italic
+437:41 "[266]The Rust Foundation"  #2a7ae2 italic
+439:6 "[267]Discuss on r/rust"  #2a7ae2
+442:6 "[268]«"  #444444
+442:13 "Previous:"  #444444
+443:13 "This Week in Rust 680"  #2a7ae2
+448:26 "Like what you see? Subscribe!"  #444444 bold
+450:3 "["  #555555
+450:4 "Enter your email    "  #555555 italic underline
+450:24 "]"  #555555
+450:26 "[Subscribe!]"  #ffffff on #428bca
+451:3 "Receive a weekly newsletter. Easy to unsubscribe and no spam, promise."  #737373
+456:7 "[269]past issues"  #2a7ae2
+457:7 "[270]atom feed"  #2a7ae2
+458:7 "[271]rss feed"  #2a7ae2
+459:7 "[272]source code"  #2a7ae2
+461:7 "[273]twitter"  #2a7ae2
+462:7 "[274]mastodon"  #2a7ae2
+464:7 "[275]privacy policy"  #2a7ae2
+465:7 "[276]cc-by-sa-4.0"  #2a7ae2
