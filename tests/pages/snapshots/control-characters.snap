@@ -1,0 +1,27 @@
+---
+source: tests/pages.rs
+expression: text
+input_file: tests/pages/control-characters.html
+---
+Heading[2J[H cleared
+
+Red[31m text[0m, a bell, a backspace, a delete, a C1 escape… and a form feed
+here.
+
+[31mbefore31m Generated content
+
+[1]A link[1m An image[5m blinking
+
+pre[31m line
+        tabbed]8;;https://evil.examplelink]8;;
+
+[value[31m           ][area[31m            ] [option[31m  ▾] [button[31m]
+cell[31m value[0m
+
+   * itemP+q\
+
+scripted[31m red0m
+
+References
+
+  1. https://example.com/%1B[31m

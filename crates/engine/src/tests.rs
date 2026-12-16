@@ -26,6 +26,12 @@ fn titles() {
         Some("Page".to_string()),
         "an SVG title is not the page's"
     );
+    // Without control characters, which a terminal showing the title
+    // would act on.
+    assert_eq!(
+        title("<title>A&#27;]0;evil&#7; title&#27;[2J</title>"),
+        Some("A]0;evil title[2J".to_string())
+    );
 }
 
 fn allowed(page: &str, resource: &str) -> bool {

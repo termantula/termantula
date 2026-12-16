@@ -180,7 +180,8 @@ CI) or **manual**.
 
 - No text from a page (content, title, `alt`, URLs, form values, console
   messages) reaches the terminal or a dump as control characters or escape
-  sequences. **CI** (a fixture full of them)
+  sequences. **CI** (`tests/pages/control-characters.html`: every page's
+  dump and extraction is checked for them)
 - A web page can't read local files, and its scripts can't reach other
   sites except as the Fetch standard's CORS rules allow. **CI**
 - Every limit on untrusted input is tested: script time and memory, sizes

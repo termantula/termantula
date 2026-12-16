@@ -227,7 +227,7 @@ What scripts can use of the DOM:
 
 | Feature | Status | Notes |
 | --- | --- | --- |
-| `window`, `console` | partial | `window` is the global object. `console.log`, `info`, `debug`, `warn` and `error` are kept; an error shows the stack of where it was thrown. |
+| `window`, `console` | partial | `window` is the global object. `console.log`, `info`, `debug`, `warn` and `error` are kept, without control characters; an error shows the stack of where it was thrown. |
 | `document` | partial | Its tree, `title`, `URL`, `readyState`, `create*` methods and more. |
 | Finding nodes | supported | `querySelector(All)`, `getElementsBy*`, `matches`, `closest`, `createTreeWalker`; the same selectors as stylesheets. |
 | The tree | supported | Parents, children, siblings, `contains`, `compareDocumentPosition`, `nodeType` (and `Node.ELEMENT_NODE`…), `nodeName`, `nodeValue` and so on. |

@@ -91,7 +91,24 @@ fn check_page(page: &Path, base: Url, snapshot_dir: &str, extract: bool) {
     let text_styles = painted.dump_styles();
     let styles = loaded.styles.dump(&loaded.document);
     let layout = loaded.layout(WIDTH).dump(&loaded.document);
-    let extracted = extract.then(|| loaded.extract(engine::ExtractFormat::Markdown));
+    let markdown = loaded.extract(engine::ExtractFormat::Markdown);
+    let plain = loaded.extract(engine::ExtractFormat::Text);
+    let json = loaded.extract(engine::ExtractFormat::Json);
+    // No text from a page reaches the output as control characters, which
+    // a terminal would act on (success test G in docs/GOALS.md).
+    for (what, output) in [
+        ("text", &text),
+        ("text styles", &text_styles),
+        ("extraction", &markdown),
+        ("text extraction", &plain),
+        ("JSON extraction", &json),
+    ] {
+        let control = output
+            .chars()
+            .find(|&c| c.is_control() && c != '\n' && c != '\t');
+        assert!(control.is_none(), "{name}: {what} has {control:?}");
+    }
+    let extracted = extract.then_some(markdown);
 
     let mut settings = insta::Settings::clone_current();
     settings.set_snapshot_path(snapshot_dir);

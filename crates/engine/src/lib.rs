@@ -489,7 +489,8 @@ impl Page {
     }
 
     /// The page's title: the text of its first `<title>` element, with
-    /// runs of whitespace made single spaces. `None` if there is no title
+    /// runs of whitespace made single spaces and control characters taken
+    /// out. `None` if there is no title
     /// or it is blank.
     /// See https://html.spec.whatwg.org/multipage/dom.html#document.title
     pub fn title(&self) -> Option<String> {
@@ -507,7 +508,9 @@ impl Page {
                     .iter()
                     .filter_map(|&child| document.node(child).as_text())
                     .collect();
-                let title = text.split_ascii_whitespace().collect::<Vec<_>>().join(" ");
+                let mut title = text.split_ascii_whitespace().collect::<Vec<_>>().join(" ");
+                // A terminal showing the title would act on these.
+                title.retain(|c| !c.is_control());
                 return if title.is_empty() { None } else { Some(title) };
             }
             stack.extend(node.children().iter().rev());

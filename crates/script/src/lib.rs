@@ -1017,8 +1017,15 @@ fn describe_value(value: rquickjs::Value<'_>) -> ScriptError {
     ScriptError::Uncaught(text)
 }
 
-/// Adds a message to the console, dropping the oldest if it is full.
-fn push(messages: &Mutex<Vec<Message>>, message: Message) {
+/// Adds a message to the console, without control characters other than
+/// line breaks and tabs, dropping the oldest message if it is full.
+fn push(messages: &Mutex<Vec<Message>>, mut message: Message) {
+    // Control characters other than line breaks and tabs are taken out: a
+    // terminal showing the message would act on them (an escape sequence
+    // can change its title or colours).
+    message
+        .text
+        .retain(|c| !c.is_control() || c == '\n' || c == '\t');
     let mut messages = lock(messages);
     if messages.len() >= MAX_MESSAGES {
         messages.remove(0);

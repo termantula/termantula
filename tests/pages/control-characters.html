@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<!-- Text with terminal control characters and escape sequences in every
+     place a page can put text. None of them may reach a dump or an
+     extraction: see the check in tests/pages.rs. -->
+<html>
+<head>
+<title>Title&#27;]0;evil title&#7;</title>
+<style>
+  .generated::before { content: "\1b[31mbefore\9b 31m "; }
+</style>
+</head>
+<body>
+<main>
+<h1>Heading&#27;[2J&#27;[H cleared</h1>
+<p>Red&#27;[31m text&#27;[0m, a bell&#7;, a backspace&#8;, a delete&#127;,
+a C1 escape&#x85; and a form feed&#12; here.</p>
+<p class="generated">Generated content</p>
+<p><a href="https://example.com/&#27;[31m">A link&#27;[1m</a>
+<img src="a.png" alt="An image&#27;[5m blinking"></p>
+<pre>pre&#27;[31m line
+	tabbed&#27;]8;;https://evil.example&#7;link&#27;]8;;&#7;</pre>
+<form><input value="value&#27;[31m"><textarea>area&#27;[31m</textarea>
+<select><option>option&#27;[31m</option></select>
+<button>button&#27;[31m</button></form>
+<table><tr><th>cell&#27;[31m</th><td>value&#27;[0m</td></tr></table>
+<ul><li>item&#27;P+q&#27;\</li></ul>
+<p id="scripted"></p>
+<script>
+  // Text added by a script, with C0 and C1 controls (U+009B is CSI).
+  document.getElementById("scripted").textContent =
+    "scripted" + String.fromCharCode(27) + "[31m red" + String.fromCharCode(0x9b) + "0m";
+  console.log("logged" + String.fromCharCode(27) + "]0;evil" + String.fromCharCode(7));
+</script>
+</main>
+</body>
+</html>

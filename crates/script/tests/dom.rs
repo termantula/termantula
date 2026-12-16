@@ -385,3 +385,13 @@ fn documents_make_comments() {
         ["8 note true", "x<!--note--><!---->"]
     );
 }
+
+#[test]
+fn console_messages_have_no_control_characters() {
+    // A terminal would act on them: this one sets its window's title.
+    let script = r#"console.log("logged\x1b]0;evil\x07 and\ttab\nnext\x9b");
+        throw new Error("thrown\x1b[2J");"#;
+    let console = console("", script);
+    assert_eq!(console[0], "logged]0;evil and\ttab\nnext");
+    assert!(console[1].starts_with("!Error: thrown[2J"), "{console:?}");
+}

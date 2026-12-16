@@ -1,0 +1,10 @@
+---
+source: tests/pages.rs
+expression: text_styles
+input_file: tests/pages/control-characters.html
+---
+1:1 "Heading[2J[H cleared"  bold underline
+8:1 "[1]A link[1m"  #0000ee underline
+13:2 "value[31m           "  underline
+13:24 "area[31m            "  underline
+14:1 "cell[31m"  bold
