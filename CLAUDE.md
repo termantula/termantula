@@ -55,6 +55,7 @@ Rust (stable, 2024 edition) throughout. Use existing crates for solved problems 
 | JavaScript | `rquickjs` | QuickJS; DOM shims in `crates/script/src/*.js` |
 | CLI args | `clap` |  |
 | JSON | `serde` + `serde_json` | `--extract=json` output |
+| XML | `roxmltree` | RSS and Atom in the feed reader example only (a dev-dependency); already in the build through `resvg` |
 | Errors | `anyhow` (binaries), `thiserror` (libraries) |  |
 | Logging | `tracing` | Logs to a file, never to the terminal UI |
 | Testing | `insta` | Snapshot tests |
