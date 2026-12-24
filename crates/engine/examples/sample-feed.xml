@@ -1,0 +1,34 @@
+<?xml version="1.0" encoding="utf-8"?>
+<rss version="2.0" xmlns:content="http://purl.org/rss/1.0/modules/content/">
+  <channel>
+    <title>Termantula sample feed</title>
+    <link>https://example.org/blog/</link>
+    <description>A feed for trying the feeds example.</description>
+    <item>
+      <title>Rendering HTML from a feed</title>
+      <link>https://example.org/blog/rendering/</link>
+      <pubDate>Thu, 24 Dec 2026 09:00:00 GMT</pubDate>
+      <content:encoded><![CDATA[
+        <link rel="stylesheet" href="https://example.org/never-fetched.css">
+        <h2>What it shows</h2>
+        <p>Each item's HTML is rendered by the engine, offline: <strong>bold</strong>,
+        <em>italic</em>, <code>inline code</code> and <a href="../about/">relative links</a>,
+        resolved against the item's page.</p>
+        <pre><code>let rendered = render(html, &amp;base, &amp;options);
+println!("{}", rendered.text());</code></pre>
+        <table>
+          <tr><th>Feature</th><th>Shown as</th></tr>
+          <tr><td>Images</td><td><img src="cat.png" alt="their alt text"></td></tr>
+          <tr><td>Scripts</td><td id="s">not run</td></tr>
+        </table>
+        <script>document.getElementById("s").textContent = "run!"</script>
+        <ul><li>Lists</li><li>keep their markers</li></ul>
+      ]]></content:encoded>
+    </item>
+    <item>
+      <title>A short item</title>
+      <link>https://example.org/blog/short/</link>
+      <description>Only a &lt;em&gt;description&lt;/em&gt;, escaped HTML as RSS writes it.</description>
+    </item>
+  </channel>
+</rss>

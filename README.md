@@ -7,7 +7,8 @@ Termantula parses HTML and CSS, lays out the page and draws it in the terminal
 itself. It does not embed Chromium, Firefox or WebKit. The aim is to render and
 understand the document web well (articles, docs, Wikipedia, forums, blogs and
 search results) for a terminal reader, for extracting clean Markdown for people
-and agents (coming next), and for other programs that embed the engine.
+and agents (`--extract`), and for other programs that embed the engine
+(see [Using the engine in a program](#using-the-engine-in-a-program)).
 See [docs/GOALS.md](docs/GOALS.md).
 
 **Status:** early days, before the first release. Pages are styled with
@@ -111,6 +112,29 @@ network.
 the Rust blog and book), snapshotted the same way. Its
 [README](tests/pages/real/README.md) lists their sources and licences and
 how to add a page with `scripts/save-page.py`.
+
+## Using the engine in a program
+
+`termantula-engine` renders HTML you already have to text, offline: nothing is
+fetched, scripts don't run, and no escape sequences get through.
+
+```rust
+use termantula_engine::{RenderOptions, render};
+
+let base = url::Url::parse("https://example.org/post/")?;
+let rendered = render("<p>Hello, <a href=world>world</a></p>", &base,
+                      &RenderOptions::default().columns(72));
+print!("{}", rendered.text()); // Hello, [1]world
+for link in rendered.links() {
+    println!("[{}] {}", link.number, link.url); // [1] https://example.org/post/world
+}
+```
+
+A small feed reader built on it shows each item of an RSS or Atom feed:
+
+    cargo run -p termantula-engine --example feeds -- crates/engine/examples/sample-feed.xml
+
+The API is not stable until a second program uses it.
 
 ## Layout of the repository
 

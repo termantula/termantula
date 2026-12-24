@@ -73,7 +73,8 @@ releases follow milestones, not dates.
    target site, and what renders badly is fixed. Done when every corpus
    page passes tests A, C and G, with extraction snapshots in CI.
 7. **Library.** The engine used by one external program, with the API,
-   configuration and docs that program needs.
+   configuration and docs that program needs. The program is the feed
+   reader example (see Decisions); started: it renders items to text.
 8. **AI validation.** Measured extraction quality and token use against
    other tools on real research and documentation tasks (tests C and E);
    integrations only if those numbers justify them.
@@ -231,3 +232,13 @@ CI) or **manual**.
   loading was cut off and its navboxes stayed open; with 2 seconds the dump
   takes no longer, as the work simply finishes. A page that keeps working
   can make a dump up to 10 seconds slower.
+- **First library consumer** (Dec 2026): milestone 7 is built around a
+  small feed reader, `crates/engine/examples/feeds.rs`, which renders each
+  RSS or Atom item's HTML to text, as mail clients and feed readers shell
+  out to w3m or lynx for. It drives an offline API, `render(html, base,
+  options)`: nothing fetched, no scripts, nothing that touches a terminal.
+  A research fetcher (networked, with fetch settings and errors) was the
+  other choice, left for milestone 8. The reader is a Cargo example rather
+  than a separate repository, so CI builds and tests it on every push;
+  it may use only the engine's public API. Settings are builder methods
+  on `RenderOptions` (`.columns(72)`), so new ones never break callers.

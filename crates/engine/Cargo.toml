@@ -17,5 +17,14 @@ script = { package = "termantula-script", path = "../script", version = "0.3.0" 
 style = { package = "termantula-style", path = "../style", version = "0.3.0" }
 url = "2.5.9"
 
+[dev-dependencies]
+# Only for the feed reader example, which parses RSS and Atom.
+roxmltree = "0.21.3"
+
+# The example's own tests run with `cargo test`, so they guard the API.
+[[example]]
+name = "feeds"
+test = true
+
 [lints]
 workspace = true
