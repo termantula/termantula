@@ -3,7 +3,7 @@ source: tests/pages.rs
 expression: text
 input_file: tests/pages/real/docs-rs-serde.html
 ---
-    [1] ▼                         [3]docs.rs▼   [4]Rust▼  [Find crate          ]
+    [1] ▼                       [3]docs.rs ▼   [4]Rust ▼  [Find crate          ]
 
     [2] ▼                        [6]Crate serde
 

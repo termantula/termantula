@@ -39,6 +39,10 @@ pub enum Value {
     Color(Color),
     /// `background-color`.
     BackgroundColor(Color),
+    /// `background-image`: whether there is one.
+    BackgroundImage(bool),
+    /// The `background` shorthand: its colour, and whether it has an image.
+    Background(Color, bool),
     /// `font-weight`.
     FontWeight(FontWeight),
     /// `font-style`.
@@ -149,6 +153,10 @@ pub enum Property {
     Color,
     /// `background-color`.
     BackgroundColor,
+    /// `background-image`.
+    BackgroundImage,
+    /// The `background` shorthand: its colour and image.
+    Background,
     /// `font-weight`.
     FontWeight,
     /// `font-style`.
@@ -244,7 +252,9 @@ pub(crate) fn property_for_name(name: &str) -> Option<Property> {
         "display" => Property::Display,
         "white-space" => Property::WhiteSpace,
         "color" => Property::Color,
-        "background-color" | "background" => Property::BackgroundColor,
+        "background-color" => Property::BackgroundColor,
+        "background-image" => Property::BackgroundImage,
+        "background" => Property::Background,
         "font-weight" => Property::FontWeight,
         "font-style" => Property::FontStyle,
         "text-decoration-line" | "text-decoration" => Property::TextDecorationLine,
@@ -316,7 +326,11 @@ pub(crate) fn parse_value(name: &str, input: &mut Parser) -> Result<Value, Error
         "white-space" => Value::WhiteSpace(parse_white_space(input)?),
         "color" => Value::Color(parse_color(input)?),
         "background-color" => Value::BackgroundColor(parse_color(input)?),
-        "background" => Value::BackgroundColor(parse_background_shorthand(input)?),
+        "background-image" => Value::BackgroundImage(parse_background_image(input)?),
+        "background" => {
+            let (color, image) = parse_background_shorthand(input)?;
+            Value::Background(color, image)
+        }
         "font-weight" => Value::FontWeight(parse_font_weight(input)?),
         "font-style" => Value::FontStyle(parse_font_style(input)?),
         "text-decoration-line" => Value::TextDecorationLine(parse_decoration_line(input, false)?),

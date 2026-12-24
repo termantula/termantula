@@ -473,7 +473,7 @@ html  display: block; color: #000000; background-color: #ffffff; box-sizing: bor
                     mdn-switch  display: inline; color: #000000; padding: 4px 4px 4px 4px; box-sizing: border-box
                       style  display: none; color: #000000
                       label  display: flex; color: #000000; align-items: center; justify-items: center; row-gap: 8px; column-gap: 8px
-                        input  display: inline-block; color: #000000; background-color: #51565d; width: 32px; height: 20px
+                        input  display: inline-block; color: #000000; background-color: #51565d; background-image: yes; width: 32px; height: 20px
                         slot  display: contents; color: #000000
                     mdn-button  display: inline-flex; color: #000000; box-sizing: border-box; vertical-align: middle
                       style  display: none; color: #000000
@@ -514,7 +514,7 @@ html  display: block; color: #000000; background-color: #ffffff; box-sizing: bor
               code  display: inline; color: #000000; background-color: #edeef0; padding: 1px 2px 1px 2px; box-sizing: border-box
             details  display: block; color: #000000; background-color: #e5fcec; margin: 16px 0px 16px 0px; box-sizing: border-box; border-top: 1px solid #b6e9c6; border-right: 1px solid #b6e9c6; border-bottom: 1px solid #b6e9c6; border-left: 1px solid #b6e9c6
               summary  display: flex; color: #000000; padding: 16px 44px 16px 16px; box-sizing: border-box; position: relative; flex-wrap: wrap; align-items: center; row-gap: 8px; column-gap: 8px
-                span  display: block; color: #000000; width: 40px; box-sizing: border-box
+                span  display: block; color: #000000; background-image: yes; width: 40px; box-sizing: border-box
                 div  display: block; color: #000000; padding: 6px 0px 6px 0px; box-sizing: border-box
                 div  display: block; color: #ffffff; background-color: #0f7a34; font-weight: 500; padding: 2.4px 6.4px 2.4px 6.4px; box-sizing: border-box
                 div  display: block; color: #000000; box-sizing: border-box
@@ -869,7 +869,7 @@ html  display: block; color: #000000; background-color: #ffffff; box-sizing: bor
                   a  display: inline; color: #044c9f; text-decoration-line: underline; padding: 0px 18px 0px 0px; box-sizing: border-box; position: relative; ::after content: "\u{200b}"
         aside#main-sidebar  display: none; color: #000000; background-color: #ffffff; padding: 0px 16px 0px 16px; box-sizing: border-box; position: fixed; overflow: visible auto; inset: 78.4px 0px 0px 0px; grid-column-start: sidebar; grid-column-end: sidebar; grid-row-start: sidebar; grid-row-end: sidebar
           nav  display: block; color: #000000; padding: 0px 0px 48px 0px; box-sizing: border-box
-            div  display: block; color: #000000; padding: 8px 8px 32px 0px; box-sizing: border-box; position: sticky; inset: 0px auto auto auto
+            div  display: block; color: #000000; background-image: yes; padding: 8px 8px 32px 0px; box-sizing: border-box; position: sticky; inset: 0px auto auto auto
               mdn-sidebar-filter  display: grid; color: #000000; box-sizing: border-box; align-items: center; grid-template-columns: 35.2px 1fr min-content; grid-template-areas: "icon input button"
                 style  display: none; color: #000000; box-sizing: border-box
                 label  display: inline; color: #000000; background-color: #51565d; margin: 0px 0px 0px 6.4px; width: 20px; height: 20px; box-sizing: border-box; justify-self: center; grid-column-start: icon; grid-column-end: icon; grid-row-start: icon; grid-row-end: icon
@@ -942,7 +942,7 @@ html  display: block; color: #000000; background-color: #ffffff; box-sizing: bor
                       li  display: block; color: #000000; margin: 0px 0px 8px 0px; padding: 0px 0px 0px 16px; box-sizing: border-box; list-style-type: none
                         a  display: inline-block; color: #000000; box-sizing: border-box; list-style-type: none; vertical-align: middle
                           code  display: inline; color: #000000; box-sizing: border-box; list-style-type: none
-                          span  display: inline-block; color: #000000; margin: -1.6px 0px 0px 4px; height: 12.8px; box-sizing: border-box; list-style-type: none; vertical-align: middle
+                          span  display: inline-block; color: #000000; background-image: yes; margin: -1.6px 0px 0px 4px; height: 12.8px; box-sizing: border-box; list-style-type: none; vertical-align: middle
                       li  display: block; color: #000000; margin: 0px 0px 8px 0px; padding: 0px 0px 0px 16px; box-sizing: border-box; list-style-type: none
                         a  display: inline-block; color: #000000; box-sizing: border-box; list-style-type: none; vertical-align: middle
                           code  display: inline; color: #000000; box-sizing: border-box; list-style-type: none
@@ -973,7 +973,7 @@ html  display: block; color: #000000; background-color: #ffffff; box-sizing: bor
                       li  display: block; color: #000000; margin: 0px 0px 8px 0px; padding: 0px 0px 0px 16px; box-sizing: border-box; list-style-type: none
                         a  display: inline-block; color: #000000; box-sizing: border-box; list-style-type: none; vertical-align: middle
                           code  display: inline; color: #000000; box-sizing: border-box; list-style-type: none
-                          span  display: inline-block; color: #000000; margin: -1.6px 0px 0px 4px; height: 12.8px; box-sizing: border-box; list-style-type: none; vertical-align: middle
+                          span  display: inline-block; color: #000000; background-image: yes; margin: -1.6px 0px 0px 4px; height: 12.8px; box-sizing: border-box; list-style-type: none; vertical-align: middle
                       li  display: block; color: #000000; margin: 0px 0px 8px 0px; padding: 0px 0px 0px 16px; box-sizing: border-box; list-style-type: none
                         a  display: inline-block; color: #000000; box-sizing: border-box; list-style-type: none; vertical-align: middle
                           code  display: inline; color: #000000; box-sizing: border-box; list-style-type: none
@@ -995,7 +995,7 @@ html  display: block; color: #000000; background-color: #ffffff; box-sizing: bor
                       li  display: block; color: #000000; margin: 0px 0px 8px 0px; padding: 0px 0px 0px 16px; box-sizing: border-box; list-style-type: none
                         a  display: inline-block; color: #000000; box-sizing: border-box; list-style-type: none; vertical-align: middle
                           code  display: inline; color: #000000; box-sizing: border-box; list-style-type: none
-                          span  display: inline-block; color: #000000; margin: -1.6px 0px 0px 4px; height: 12.8px; box-sizing: border-box; list-style-type: none; vertical-align: middle
+                          span  display: inline-block; color: #000000; background-image: yes; margin: -1.6px 0px 0px 4px; height: 12.8px; box-sizing: border-box; list-style-type: none; vertical-align: middle
                       li  display: block; color: #000000; margin: 0px 0px 8px 0px; padding: 0px 0px 0px 16px; box-sizing: border-box; list-style-type: none
                         a  display: inline-block; color: #000000; box-sizing: border-box; list-style-type: none; vertical-align: middle
                           code  display: inline; color: #000000; box-sizing: border-box; list-style-type: none
@@ -1033,7 +1033,7 @@ html  display: block; color: #000000; background-color: #ffffff; box-sizing: bor
                       li  display: block; color: #000000; margin: 0px 0px 8px 0px; padding: 0px 0px 0px 16px; box-sizing: border-box; list-style-type: none
                         a  display: inline-block; color: #000000; box-sizing: border-box; list-style-type: none; vertical-align: middle
                           code  display: inline; color: #000000; box-sizing: border-box; list-style-type: none
-                          span  display: inline-block; color: #000000; margin: -1.6px 0px 0px 4px; height: 12.8px; box-sizing: border-box; list-style-type: none; vertical-align: middle
+                          span  display: inline-block; color: #000000; background-image: yes; margin: -1.6px 0px 0px 4px; height: 12.8px; box-sizing: border-box; list-style-type: none; vertical-align: middle
                       li  display: block; color: #000000; margin: 0px 0px 8px 0px; padding: 0px 0px 0px 16px; box-sizing: border-box; list-style-type: none
                         a  display: inline-block; color: #000000; box-sizing: border-box; list-style-type: none; vertical-align: middle
                           code  display: inline; color: #000000; box-sizing: border-box; list-style-type: none
@@ -1052,7 +1052,7 @@ html  display: block; color: #000000; background-color: #ffffff; box-sizing: bor
                       li  display: block; color: #000000; margin: 0px 0px 8px 0px; padding: 0px 0px 0px 16px; box-sizing: border-box; list-style-type: none
                         a  display: inline-block; color: #000000; box-sizing: border-box; list-style-type: none; vertical-align: middle
                           code  display: inline; color: #000000; box-sizing: border-box; list-style-type: none
-                          span  display: inline-block; color: #000000; margin: -1.6px 0px 0px 4px; height: 12.8px; box-sizing: border-box; list-style-type: none; vertical-align: middle
+                          span  display: inline-block; color: #000000; background-image: yes; margin: -1.6px 0px 0px 4px; height: 12.8px; box-sizing: border-box; list-style-type: none; vertical-align: middle
                       li  display: block; color: #000000; margin: 0px 0px 8px 0px; padding: 0px 0px 0px 16px; box-sizing: border-box; list-style-type: none
                         a  display: inline-block; color: #000000; box-sizing: border-box; list-style-type: none; vertical-align: middle
                           code  display: inline; color: #000000; box-sizing: border-box; list-style-type: none
@@ -1065,7 +1065,7 @@ html  display: block; color: #000000; background-color: #ffffff; box-sizing: bor
                       li  display: block; color: #000000; margin: 0px 0px 8px 0px; padding: 0px 0px 0px 16px; box-sizing: border-box; list-style-type: none
                         a  display: inline-block; color: #000000; box-sizing: border-box; list-style-type: none; vertical-align: middle
                           code  display: inline; color: #000000; box-sizing: border-box; list-style-type: none
-                          span  display: inline-block; color: #000000; margin: -1.6px 0px 0px 4px; height: 12.8px; box-sizing: border-box; list-style-type: none; vertical-align: middle
+                          span  display: inline-block; color: #000000; background-image: yes; margin: -1.6px 0px 0px 4px; height: 12.8px; box-sizing: border-box; list-style-type: none; vertical-align: middle
                       li  display: block; color: #000000; margin: 0px 0px 8px 0px; padding: 0px 0px 0px 16px; box-sizing: border-box; list-style-type: none
                         a  display: inline-block; color: #000000; box-sizing: border-box; list-style-type: none; vertical-align: middle
                           code  display: inline; color: #000000; box-sizing: border-box; list-style-type: none
@@ -1075,48 +1075,11 @@ html  display: block; color: #000000; background-color: #ffffff; box-sizing: bor
                       li  display: block; color: #000000; margin: 0px 0px 8px 0px; padding: 0px 0px 0px 16px; box-sizing: border-box; list-style-type: none
                         a  display: inline-block; color: #000000; box-sizing: border-box; list-style-type: none; vertical-align: middle
                           code  display: inline; color: #000000; box-sizing: border-box; list-style-type: none
-                          span  display: inline-block; color: #000000; margin: -1.6px 0px 0px 4px; height: 12.8px; box-sizing: border-box; list-style-type: none; vertical-align: middle
+                          span  display: inline-block; color: #000000; background-image: yes; margin: -1.6px 0px 0px 4px; height: 12.8px; box-sizing: border-box; list-style-type: none; vertical-align: middle
                       li  display: block; color: #000000; margin: 0px 0px 8px 0px; padding: 0px 0px 0px 16px; box-sizing: border-box; list-style-type: none
                         a  display: inline-block; color: #000000; box-sizing: border-box; list-style-type: none; vertical-align: middle
                           code  display: inline; color: #000000; box-sizing: border-box; list-style-type: none
-                          span  display: inline-block; color: #000000; margin: -1.6px 0px 0px 4px; height: 12.8px; box-sizing: border-box; list-style-type: none; vertical-align: middle
-                      li  display: block; color: #000000; margin: 0px 0px 8px 0px; padding: 0px 0px 0px 16px; box-sizing: border-box; list-style-type: none
-                        a  display: inline-block; color: #000000; box-sizing: border-box; list-style-type: none; vertical-align: middle
-                          code  display: inline; color: #000000; box-sizing: border-box; list-style-type: none
-                          span  display: inline-block; color: #000000; background-color: #51565d; margin: 0px 0px 0px 4px; width: 16px; height: 16px; box-sizing: border-box; list-style-type: none; vertical-align: middle; flex-shrink: 0
-                      li  display: block; color: #000000; margin: 0px 0px 8px 0px; padding: 0px 0px 0px 16px; box-sizing: border-box; list-style-type: none
-                        a  display: inline-block; color: #000000; box-sizing: border-box; list-style-type: none; vertical-align: middle
-                          code  display: inline; color: #000000; box-sizing: border-box; list-style-type: none
-                      li  display: block; color: #000000; margin: 0px 0px 8px 0px; padding: 0px 0px 0px 16px; box-sizing: border-box; list-style-type: none
-                        a  display: inline-block; color: #000000; box-sizing: border-box; list-style-type: none; vertical-align: middle
-                          code  display: inline; color: #000000; box-sizing: border-box; list-style-type: none
-                      li  display: block; color: #000000; margin: 0px 0px 8px 0px; padding: 0px 0px 0px 16px; box-sizing: border-box; list-style-type: none
-                        a  display: inline-block; color: #000000; box-sizing: border-box; list-style-type: none; vertical-align: middle
-                          code  display: inline; color: #000000; box-sizing: border-box; list-style-type: none
-                      li  display: block; color: #000000; margin: 0px 0px 8px 0px; padding: 0px 0px 0px 16px; box-sizing: border-box; list-style-type: none
-                        a  display: inline-block; color: #000000; box-sizing: border-box; list-style-type: none; vertical-align: middle
-                          code  display: inline; color: #000000; box-sizing: border-box; list-style-type: none
-                      li  display: block; color: #000000; margin: 0px 0px 8px 0px; padding: 0px 0px 0px 16px; box-sizing: border-box; list-style-type: none
-                        a  display: inline-block; color: #000000; box-sizing: border-box; list-style-type: none; vertical-align: middle
-                          code  display: inline; color: #000000; box-sizing: border-box; list-style-type: none
-                      li  display: block; color: #000000; margin: 0px 0px 8px 0px; padding: 0px 0px 0px 16px; box-sizing: border-box; list-style-type: none
-                        a  display: inline-block; color: #000000; box-sizing: border-box; list-style-type: none; vertical-align: middle
-                          code  display: inline; color: #000000; box-sizing: border-box; list-style-type: none
-                      li  display: block; color: #000000; margin: 0px 0px 8px 0px; padding: 0px 0px 0px 16px; box-sizing: border-box; list-style-type: none
-                        a  display: inline-block; color: #000000; box-sizing: border-box; list-style-type: none; vertical-align: middle
-                          code  display: inline; color: #000000; box-sizing: border-box; list-style-type: none
-                      li  display: block; color: #000000; margin: 0px 0px 8px 0px; padding: 0px 0px 0px 16px; box-sizing: border-box; list-style-type: none
-                        a  display: inline-block; color: #000000; box-sizing: border-box; list-style-type: none; vertical-align: middle
-                          code  display: inline; color: #000000; box-sizing: border-box; list-style-type: none
-                      li  display: block; color: #000000; margin: 0px 0px 8px 0px; padding: 0px 0px 0px 16px; box-sizing: border-box; list-style-type: none
-                        a  display: inline-block; color: #000000; box-sizing: border-box; list-style-type: none; vertical-align: middle
-                          code  display: inline; color: #000000; box-sizing: border-box; list-style-type: none
-                      li  display: block; color: #000000; margin: 0px 0px 8px 0px; padding: 0px 0px 0px 16px; box-sizing: border-box; list-style-type: none
-                        a  display: inline-block; color: #000000; box-sizing: border-box; list-style-type: none; vertical-align: middle
-                          code  display: inline; color: #000000; box-sizing: border-box; list-style-type: none
-                      li  display: block; color: #000000; margin: 0px 0px 8px 0px; padding: 0px 0px 0px 16px; box-sizing: border-box; list-style-type: none
-                        a  display: inline-block; color: #000000; box-sizing: border-box; list-style-type: none; vertical-align: middle
-                          code  display: inline; color: #000000; box-sizing: border-box; list-style-type: none
+                          span  display: inline-block; color: #000000; background-image: yes; margin: -1.6px 0px 0px 4px; height: 12.8px; box-sizing: border-box; list-style-type: none; vertical-align: middle
                       li  display: block; color: #000000; margin: 0px 0px 8px 0px; padding: 0px 0px 0px 16px; box-sizing: border-box; list-style-type: none
                         a  display: inline-block; color: #000000; box-sizing: border-box; list-style-type: none; vertical-align: middle
                           code  display: inline; color: #000000; box-sizing: border-box; list-style-type: none
@@ -1148,7 +1111,6 @@ html  display: block; color: #000000; background-color: #ffffff; box-sizing: bor
                       li  display: block; color: #000000; margin: 0px 0px 8px 0px; padding: 0px 0px 0px 16px; box-sizing: border-box; list-style-type: none
                         a  display: inline-block; color: #000000; box-sizing: border-box; list-style-type: none; vertical-align: middle
                           code  display: inline; color: #000000; box-sizing: border-box; list-style-type: none
-                          span  display: inline-block; color: #000000; margin: -1.6px 0px 0px 4px; height: 12.8px; box-sizing: border-box; list-style-type: none; vertical-align: middle
                       li  display: block; color: #000000; margin: 0px 0px 8px 0px; padding: 0px 0px 0px 16px; box-sizing: border-box; list-style-type: none
                         a  display: inline-block; color: #000000; box-sizing: border-box; list-style-type: none; vertical-align: middle
                           code  display: inline; color: #000000; box-sizing: border-box; list-style-type: none
@@ -1158,76 +1120,7 @@ html  display: block; color: #000000; background-color: #ffffff; box-sizing: bor
                       li  display: block; color: #000000; margin: 0px 0px 8px 0px; padding: 0px 0px 0px 16px; box-sizing: border-box; list-style-type: none
                         a  display: inline-block; color: #000000; box-sizing: border-box; list-style-type: none; vertical-align: middle
                           code  display: inline; color: #000000; box-sizing: border-box; list-style-type: none
-                      li  display: block; color: #000000; margin: 0px 0px 8px 0px; padding: 0px 0px 0px 16px; box-sizing: border-box; list-style-type: none
-                        a  display: inline-block; color: #000000; box-sizing: border-box; list-style-type: none; vertical-align: middle
-                          code  display: inline; color: #000000; box-sizing: border-box; list-style-type: none
-                      li  display: block; color: #000000; margin: 0px 0px 8px 0px; padding: 0px 0px 0px 16px; box-sizing: border-box; list-style-type: none
-                        a  display: inline-block; color: #000000; box-sizing: border-box; list-style-type: none; vertical-align: middle
-                          code  display: inline; color: #000000; box-sizing: border-box; list-style-type: none
-                          span  display: inline-block; color: #000000; margin: -1.6px 0px 0px 4px; height: 12.8px; box-sizing: border-box; list-style-type: none; vertical-align: middle
-                      li  display: block; color: #000000; margin: 0px 0px 8px 0px; padding: 0px 0px 0px 16px; box-sizing: border-box; list-style-type: none
-                        a  display: inline-block; color: #000000; box-sizing: border-box; list-style-type: none; vertical-align: middle
-                          code  display: inline; color: #000000; box-sizing: border-box; list-style-type: none
-                          span  display: inline-block; color: #000000; margin: -1.6px 0px 0px 4px; height: 12.8px; box-sizing: border-box; list-style-type: none; vertical-align: middle
-                      li  display: block; color: #000000; margin: 0px 0px 8px 0px; padding: 0px 0px 0px 16px; box-sizing: border-box; list-style-type: none
-                        a  display: inline-block; color: #000000; box-sizing: border-box; list-style-type: none; vertical-align: middle
-                          code  display: inline; color: #000000; box-sizing: border-box; list-style-type: none
-                          span  display: inline-block; color: #000000; margin: -1.6px 0px 0px 4px; height: 12.8px; box-sizing: border-box; list-style-type: none; vertical-align: middle
-                      li  display: block; color: #000000; margin: 0px 0px 8px 0px; padding: 0px 0px 0px 16px; box-sizing: border-box; list-style-type: none
-                        a  display: inline-block; color: #000000; box-sizing: border-box; list-style-type: none; vertical-align: middle
-                          code  display: inline; color: #000000; box-sizing: border-box; list-style-type: none
-                      li  display: block; color: #000000; margin: 0px 0px 8px 0px; padding: 0px 0px 0px 16px; box-sizing: border-box; list-style-type: none
-                        a  display: inline-block; color: #000000; box-sizing: border-box; list-style-type: none; vertical-align: middle
-                          code  display: inline; color: #000000; box-sizing: border-box; list-style-type: none
-                      li  display: block; color: #000000; margin: 0px 0px 8px 0px; padding: 0px 0px 0px 16px; box-sizing: border-box; list-style-type: none
-                        a  display: inline-block; color: #000000; box-sizing: border-box; list-style-type: none; vertical-align: middle
-                          code  display: inline; color: #000000; box-sizing: border-box; list-style-type: none
-                      li  display: block; color: #000000; margin: 0px 0px 8px 0px; padding: 0px 0px 0px 16px; box-sizing: border-box; list-style-type: none
-                        a  display: inline-block; color: #000000; box-sizing: border-box; list-style-type: none; vertical-align: middle
-                          code  display: inline; color: #000000; box-sizing: border-box; list-style-type: none
-                      li  display: block; color: #000000; margin: 0px 0px 8px 0px; padding: 0px 0px 0px 16px; box-sizing: border-box; list-style-type: none
-                        a  display: inline-block; color: #000000; box-sizing: border-box; list-style-type: none; vertical-align: middle
-                          code  display: inline; color: #000000; box-sizing: border-box; list-style-type: none
-                      li  display: block; color: #000000; margin: 0px 0px 8px 0px; padding: 0px 0px 0px 16px; box-sizing: border-box; list-style-type: none
-                        a  display: inline-block; color: #000000; box-sizing: border-box; list-style-type: none; vertical-align: middle
-                          code  display: inline; color: #000000; box-sizing: border-box; list-style-type: none
-                      li  display: block; color: #000000; margin: 0px 0px 8px 0px; padding: 0px 0px 0px 16px; box-sizing: border-box; list-style-type: none
-                        a  display: inline-block; color: #000000; box-sizing: border-box; list-style-type: none; vertical-align: middle
-                          code  display: inline; color: #000000; box-sizing: border-box; list-style-type: none
-                      li  display: block; color: #000000; margin: 0px 0px 8px 0px; padding: 0px 0px 0px 16px; box-sizing: border-box; list-style-type: none
-                        a  display: inline-block; color: #000000; box-sizing: border-box; list-style-type: none; vertical-align: middle
-                          code  display: inline; color: #000000; box-sizing: border-box; list-style-type: none
-                          span  display: inline-block; color: #000000; margin: -1.6px 0px 0px 4px; height: 12.8px; box-sizing: border-box; list-style-type: none; vertical-align: middle
-                      li  display: block; color: #000000; margin: 0px 0px 8px 0px; padding: 0px 0px 0px 16px; box-sizing: border-box; list-style-type: none
-                        a  display: inline-block; color: #000000; box-sizing: border-box; list-style-type: none; vertical-align: middle
-                          code  display: inline; color: #000000; box-sizing: border-box; list-style-type: none
-                      li  display: block; color: #000000; margin: 0px 0px 8px 0px; padding: 0px 0px 0px 16px; box-sizing: border-box; list-style-type: none
-                        a  display: inline-block; color: #000000; box-sizing: border-box; list-style-type: none; vertical-align: middle
-                          code  display: inline; color: #000000; box-sizing: border-box; list-style-type: none
-                          span  display: inline-block; color: #000000; margin: -1.6px 0px 0px 4px; height: 12.8px; box-sizing: border-box; list-style-type: none; vertical-align: middle
-                      li  display: block; color: #000000; margin: 0px 0px 8px 0px; padding: 0px 0px 0px 16px; box-sizing: border-box; list-style-type: none
-                        a  display: inline-block; color: #000000; box-sizing: border-box; list-style-type: none; vertical-align: middle
-                          code  display: inline; color: #000000; box-sizing: border-box; list-style-type: none
-                      li  display: block; color: #000000; margin: 0px 0px 8px 0px; padding: 0px 0px 0px 16px; box-sizing: border-box; list-style-type: none
-                        a  display: inline-block; color: #000000; box-sizing: border-box; list-style-type: none; vertical-align: middle
-                          code  display: inline; color: #000000; box-sizing: border-box; list-style-type: none
-                      li  display: block; color: #000000; margin: 0px 0px 8px 0px; padding: 0px 0px 0px 16px; box-sizing: border-box; list-style-type: none
-                        a  display: inline-block; color: #000000; box-sizing: border-box; list-style-type: none; vertical-align: middle
-                          code  display: inline; color: #000000; box-sizing: border-box; list-style-type: none
-                      li  display: block; color: #000000; margin: 0px 0px 8px 0px; padding: 0px 0px 0px 16px; box-sizing: border-box; list-style-type: none
-                        a  display: inline-block; color: #000000; box-sizing: border-box; list-style-type: none; vertical-align: middle
-                          code  display: inline; color: #000000; box-sizing: border-box; list-style-type: none
-                          span  display: inline-block; color: #000000; margin: -1.6px 0px 0px 4px; height: 12.8px; box-sizing: border-box; list-style-type: none; vertical-align: middle
-                      li  display: block; color: #000000; margin: 0px 0px 8px 0px; padding: 0px 0px 0px 16px; box-sizing: border-box; list-style-type: none
-                        a  display: inline-block; color: #000000; box-sizing: border-box; list-style-type: none; vertical-align: middle
-                          code  display: inline; color: #000000; box-sizing: border-box; list-style-type: none
-                      li  display: block; color: #000000; margin: 0px 0px 8px 0px; padding: 0px 0px 0px 16px; box-sizing: border-box; list-style-type: none
-                        a  display: inline-block; color: #000000; box-sizing: border-box; list-style-type: none; vertical-align: middle
-                          code  display: inline; color: #000000; box-sizing: border-box; list-style-type: none
-                      li  display: block; color: #000000; margin: 0px 0px 8px 0px; padding: 0px 0px 0px 16px; box-sizing: border-box; list-style-type: none
-                        a  display: inline-block; color: #000000; box-sizing: border-box; list-style-type: none; vertical-align: middle
-                          code  display: inline; color: #000000; box-sizing: border-box; list-style-type: none
-                          span  display: inline-block; color: #000000; margin: -1.6px 0px 0px 4px; height: 12.8px; box-sizing: border-box; list-style-type: none; vertical-align: middle
+                          span  display: inline-block; color: #000000; background-color: #51565d; margin: 0px 0px 0px 4px; width: 16px; height: 16px; box-sizing: border-box; list-style-type: none; vertical-align: middle; flex-shrink: 0
                       li  display: block; color: #000000; margin: 0px 0px 8px 0px; padding: 0px 0px 0px 16px; box-sizing: border-box; list-style-type: none
                         a  display: inline-block; color: #000000; box-sizing: border-box; list-style-type: none; vertical-align: middle
                           code  display: inline; color: #000000; box-sizing: border-box; list-style-type: none
@@ -1255,19 +1148,7 @@ html  display: block; color: #000000; background-color: #ffffff; box-sizing: bor
                       li  display: block; color: #000000; margin: 0px 0px 8px 0px; padding: 0px 0px 0px 16px; box-sizing: border-box; list-style-type: none
                         a  display: inline-block; color: #000000; box-sizing: border-box; list-style-type: none; vertical-align: middle
                           code  display: inline; color: #000000; box-sizing: border-box; list-style-type: none
-                      li  display: block; color: #000000; margin: 0px 0px 8px 0px; padding: 0px 0px 0px 16px; box-sizing: border-box; list-style-type: none
-                        a  display: inline-block; color: #000000; box-sizing: border-box; list-style-type: none; vertical-align: middle
-                          code  display: inline; color: #000000; box-sizing: border-box; list-style-type: none
-                      li  display: block; color: #000000; margin: 0px 0px 8px 0px; padding: 0px 0px 0px 16px; box-sizing: border-box; list-style-type: none
-                        a  display: inline-block; color: #000000; box-sizing: border-box; list-style-type: none; vertical-align: middle
-                          code  display: inline; color: #000000; box-sizing: border-box; list-style-type: none
-                      li  display: block; color: #000000; margin: 0px 0px 8px 0px; padding: 0px 0px 0px 16px; box-sizing: border-box; list-style-type: none
-                        a  display: inline-block; color: #000000; box-sizing: border-box; list-style-type: none; vertical-align: middle
-                          code  display: inline; color: #000000; box-sizing: border-box; list-style-type: none
-                      li  display: block; color: #000000; margin: 0px 0px 8px 0px; padding: 0px 0px 0px 16px; box-sizing: border-box; list-style-type: none
-                        a  display: inline-block; color: #000000; box-sizing: border-box; list-style-type: none; vertical-align: middle
-                          code  display: inline; color: #000000; box-sizing: border-box; list-style-type: none
-                          span  display: inline-block; color: #000000; margin: -1.6px 0px 0px 4px; height: 12.8px; box-sizing: border-box; list-style-type: none; vertical-align: middle
+                          span  display: inline-block; color: #000000; background-image: yes; margin: -1.6px 0px 0px 4px; height: 12.8px; box-sizing: border-box; list-style-type: none; vertical-align: middle
                       li  display: block; color: #000000; margin: 0px 0px 8px 0px; padding: 0px 0px 0px 16px; box-sizing: border-box; list-style-type: none
                         a  display: inline-block; color: #000000; box-sizing: border-box; list-style-type: none; vertical-align: middle
                           code  display: inline; color: #000000; box-sizing: border-box; list-style-type: none
@@ -1283,6 +1164,70 @@ html  display: block; color: #000000; background-color: #ffffff; box-sizing: bor
                       li  display: block; color: #000000; margin: 0px 0px 8px 0px; padding: 0px 0px 0px 16px; box-sizing: border-box; list-style-type: none
                         a  display: inline-block; color: #000000; box-sizing: border-box; list-style-type: none; vertical-align: middle
                           code  display: inline; color: #000000; box-sizing: border-box; list-style-type: none
+                          span  display: inline-block; color: #000000; background-image: yes; margin: -1.6px 0px 0px 4px; height: 12.8px; box-sizing: border-box; list-style-type: none; vertical-align: middle
+                      li  display: block; color: #000000; margin: 0px 0px 8px 0px; padding: 0px 0px 0px 16px; box-sizing: border-box; list-style-type: none
+                        a  display: inline-block; color: #000000; box-sizing: border-box; list-style-type: none; vertical-align: middle
+                          code  display: inline; color: #000000; box-sizing: border-box; list-style-type: none
+                          span  display: inline-block; color: #000000; background-image: yes; margin: -1.6px 0px 0px 4px; height: 12.8px; box-sizing: border-box; list-style-type: none; vertical-align: middle
+                      li  display: block; color: #000000; margin: 0px 0px 8px 0px; padding: 0px 0px 0px 16px; box-sizing: border-box; list-style-type: none
+                        a  display: inline-block; color: #000000; box-sizing: border-box; list-style-type: none; vertical-align: middle
+                          code  display: inline; color: #000000; box-sizing: border-box; list-style-type: none
+                          span  display: inline-block; color: #000000; background-image: yes; margin: -1.6px 0px 0px 4px; height: 12.8px; box-sizing: border-box; list-style-type: none; vertical-align: middle
+                      li  display: block; color: #000000; margin: 0px 0px 8px 0px; padding: 0px 0px 0px 16px; box-sizing: border-box; list-style-type: none
+                        a  display: inline-block; color: #000000; box-sizing: border-box; list-style-type: none; vertical-align: middle
+                          code  display: inline; color: #000000; box-sizing: border-box; list-style-type: none
+                      li  display: block; color: #000000; margin: 0px 0px 8px 0px; padding: 0px 0px 0px 16px; box-sizing: border-box; list-style-type: none
+                        a  display: inline-block; color: #000000; box-sizing: border-box; list-style-type: none; vertical-align: middle
+                          code  display: inline; color: #000000; box-sizing: border-box; list-style-type: none
+                      li  display: block; color: #000000; margin: 0px 0px 8px 0px; padding: 0px 0px 0px 16px; box-sizing: border-box; list-style-type: none
+                        a  display: inline-block; color: #000000; box-sizing: border-box; list-style-type: none; vertical-align: middle
+                          code  display: inline; color: #000000; box-sizing: border-box; list-style-type: none
+                      li  display: block; color: #000000; margin: 0px 0px 8px 0px; padding: 0px 0px 0px 16px; box-sizing: border-box; list-style-type: none
+                        a  display: inline-block; color: #000000; box-sizing: border-box; list-style-type: none; vertical-align: middle
+                          code  display: inline; color: #000000; box-sizing: border-box; list-style-type: none
+                      li  display: block; color: #000000; margin: 0px 0px 8px 0px; padding: 0px 0px 0px 16px; box-sizing: border-box; list-style-type: none
+                        a  display: inline-block; color: #000000; box-sizing: border-box; list-style-type: none; vertical-align: middle
+                          code  display: inline; color: #000000; box-sizing: border-box; list-style-type: none
+                      li  display: block; color: #000000; margin: 0px 0px 8px 0px; padding: 0px 0px 0px 16px; box-sizing: border-box; list-style-type: none
+                        a  display: inline-block; color: #000000; box-sizing: border-box; list-style-type: none; vertical-align: middle
+                          code  display: inline; color: #000000; box-sizing: border-box; list-style-type: none
+                      li  display: block; color: #000000; margin: 0px 0px 8px 0px; padding: 0px 0px 0px 16px; box-sizing: border-box; list-style-type: none
+                        a  display: inline-block; color: #000000; box-sizing: border-box; list-style-type: none; vertical-align: middle
+                          code  display: inline; color: #000000; box-sizing: border-box; list-style-type: none
+                      li  display: block; color: #000000; margin: 0px 0px 8px 0px; padding: 0px 0px 0px 16px; box-sizing: border-box; list-style-type: none
+                        a  display: inline-block; color: #000000; box-sizing: border-box; list-style-type: none; vertical-align: middle
+                          code  display: inline; color: #000000; box-sizing: border-box; list-style-type: none
+                          span  display: inline-block; color: #000000; background-image: yes; margin: -1.6px 0px 0px 4px; height: 12.8px; box-sizing: border-box; list-style-type: none; vertical-align: middle
+                      li  display: block; color: #000000; margin: 0px 0px 8px 0px; padding: 0px 0px 0px 16px; box-sizing: border-box; list-style-type: none
+                        a  display: inline-block; color: #000000; box-sizing: border-box; list-style-type: none; vertical-align: middle
+                          code  display: inline; color: #000000; box-sizing: border-box; list-style-type: none
+                      li  display: block; color: #000000; margin: 0px 0px 8px 0px; padding: 0px 0px 0px 16px; box-sizing: border-box; list-style-type: none
+                        a  display: inline-block; color: #000000; box-sizing: border-box; list-style-type: none; vertical-align: middle
+                          code  display: inline; color: #000000; box-sizing: border-box; list-style-type: none
+                          span  display: inline-block; color: #000000; background-image: yes; margin: -1.6px 0px 0px 4px; height: 12.8px; box-sizing: border-box; list-style-type: none; vertical-align: middle
+                      li  display: block; color: #000000; margin: 0px 0px 8px 0px; padding: 0px 0px 0px 16px; box-sizing: border-box; list-style-type: none
+                        a  display: inline-block; color: #000000; box-sizing: border-box; list-style-type: none; vertical-align: middle
+                          code  display: inline; color: #000000; box-sizing: border-box; list-style-type: none
+                      li  display: block; color: #000000; margin: 0px 0px 8px 0px; padding: 0px 0px 0px 16px; box-sizing: border-box; list-style-type: none
+                        a  display: inline-block; color: #000000; box-sizing: border-box; list-style-type: none; vertical-align: middle
+                          code  display: inline; color: #000000; box-sizing: border-box; list-style-type: none
+                      li  display: block; color: #000000; margin: 0px 0px 8px 0px; padding: 0px 0px 0px 16px; box-sizing: border-box; list-style-type: none
+                        a  display: inline-block; color: #000000; box-sizing: border-box; list-style-type: none; vertical-align: middle
+                          code  display: inline; color: #000000; box-sizing: border-box; list-style-type: none
+                      li  display: block; color: #000000; margin: 0px 0px 8px 0px; padding: 0px 0px 0px 16px; box-sizing: border-box; list-style-type: none
+                        a  display: inline-block; color: #000000; box-sizing: border-box; list-style-type: none; vertical-align: middle
+                          code  display: inline; color: #000000; box-sizing: border-box; list-style-type: none
+                          span  display: inline-block; color: #000000; background-image: yes; margin: -1.6px 0px 0px 4px; height: 12.8px; box-sizing: border-box; list-style-type: none; vertical-align: middle
+                      li  display: block; color: #000000; margin: 0px 0px 8px 0px; padding: 0px 0px 0px 16px; box-sizing: border-box; list-style-type: none
+                        a  display: inline-block; color: #000000; box-sizing: border-box; list-style-type: none; vertical-align: middle
+                          code  display: inline; color: #000000; box-sizing: border-box; list-style-type: none
+                      li  display: block; color: #000000; margin: 0px 0px 8px 0px; padding: 0px 0px 0px 16px; box-sizing: border-box; list-style-type: none
+                        a  display: inline-block; color: #000000; box-sizing: border-box; list-style-type: none; vertical-align: middle
+                          code  display: inline; color: #000000; box-sizing: border-box; list-style-type: none
+                      li  display: block; color: #000000; margin: 0px 0px 8px 0px; padding: 0px 0px 0px 16px; box-sizing: border-box; list-style-type: none
+                        a  display: inline-block; color: #000000; box-sizing: border-box; list-style-type: none; vertical-align: middle
+                          code  display: inline; color: #000000; box-sizing: border-box; list-style-type: none
+                          span  display: inline-block; color: #000000; background-image: yes; margin: -1.6px 0px 0px 4px; height: 12.8px; box-sizing: border-box; list-style-type: none; vertical-align: middle
                       li  display: block; color: #000000; margin: 0px 0px 8px 0px; padding: 0px 0px 0px 16px; box-sizing: border-box; list-style-type: none
                         a  display: inline-block; color: #000000; box-sizing: border-box; list-style-type: none; vertical-align: middle
                           code  display: inline; color: #000000; box-sizing: border-box; list-style-type: none
@@ -1322,7 +1267,62 @@ html  display: block; color: #000000; background-color: #ffffff; box-sizing: bor
                       li  display: block; color: #000000; margin: 0px 0px 8px 0px; padding: 0px 0px 0px 16px; box-sizing: border-box; list-style-type: none
                         a  display: inline-block; color: #000000; box-sizing: border-box; list-style-type: none; vertical-align: middle
                           code  display: inline; color: #000000; box-sizing: border-box; list-style-type: none
-                          span  display: inline-block; color: #000000; margin: -1.6px 0px 0px 4px; height: 12.8px; box-sizing: border-box; list-style-type: none; vertical-align: middle
+                          span  display: inline-block; color: #000000; background-image: yes; margin: -1.6px 0px 0px 4px; height: 12.8px; box-sizing: border-box; list-style-type: none; vertical-align: middle
+                      li  display: block; color: #000000; margin: 0px 0px 8px 0px; padding: 0px 0px 0px 16px; box-sizing: border-box; list-style-type: none
+                        a  display: inline-block; color: #000000; box-sizing: border-box; list-style-type: none; vertical-align: middle
+                          code  display: inline; color: #000000; box-sizing: border-box; list-style-type: none
+                      li  display: block; color: #000000; margin: 0px 0px 8px 0px; padding: 0px 0px 0px 16px; box-sizing: border-box; list-style-type: none
+                        a  display: inline-block; color: #000000; box-sizing: border-box; list-style-type: none; vertical-align: middle
+                          code  display: inline; color: #000000; box-sizing: border-box; list-style-type: none
+                      li  display: block; color: #000000; margin: 0px 0px 8px 0px; padding: 0px 0px 0px 16px; box-sizing: border-box; list-style-type: none
+                        a  display: inline-block; color: #000000; box-sizing: border-box; list-style-type: none; vertical-align: middle
+                          code  display: inline; color: #000000; box-sizing: border-box; list-style-type: none
+                      li  display: block; color: #000000; margin: 0px 0px 8px 0px; padding: 0px 0px 0px 16px; box-sizing: border-box; list-style-type: none
+                        a  display: inline-block; color: #000000; box-sizing: border-box; list-style-type: none; vertical-align: middle
+                          code  display: inline; color: #000000; box-sizing: border-box; list-style-type: none
+                      li  display: block; color: #000000; margin: 0px 0px 8px 0px; padding: 0px 0px 0px 16px; box-sizing: border-box; list-style-type: none
+                        a  display: inline-block; color: #000000; box-sizing: border-box; list-style-type: none; vertical-align: middle
+                          code  display: inline; color: #000000; box-sizing: border-box; list-style-type: none
+                      li  display: block; color: #000000; margin: 0px 0px 8px 0px; padding: 0px 0px 0px 16px; box-sizing: border-box; list-style-type: none
+                        a  display: inline-block; color: #000000; box-sizing: border-box; list-style-type: none; vertical-align: middle
+                          code  display: inline; color: #000000; box-sizing: border-box; list-style-type: none
+                      li  display: block; color: #000000; margin: 0px 0px 8px 0px; padding: 0px 0px 0px 16px; box-sizing: border-box; list-style-type: none
+                        a  display: inline-block; color: #000000; box-sizing: border-box; list-style-type: none; vertical-align: middle
+                          code  display: inline; color: #000000; box-sizing: border-box; list-style-type: none
+                      li  display: block; color: #000000; margin: 0px 0px 8px 0px; padding: 0px 0px 0px 16px; box-sizing: border-box; list-style-type: none
+                        a  display: inline-block; color: #000000; box-sizing: border-box; list-style-type: none; vertical-align: middle
+                          code  display: inline; color: #000000; box-sizing: border-box; list-style-type: none
+                      li  display: block; color: #000000; margin: 0px 0px 8px 0px; padding: 0px 0px 0px 16px; box-sizing: border-box; list-style-type: none
+                        a  display: inline-block; color: #000000; box-sizing: border-box; list-style-type: none; vertical-align: middle
+                          code  display: inline; color: #000000; box-sizing: border-box; list-style-type: none
+                      li  display: block; color: #000000; margin: 0px 0px 8px 0px; padding: 0px 0px 0px 16px; box-sizing: border-box; list-style-type: none
+                        a  display: inline-block; color: #000000; box-sizing: border-box; list-style-type: none; vertical-align: middle
+                          code  display: inline; color: #000000; box-sizing: border-box; list-style-type: none
+                      li  display: block; color: #000000; margin: 0px 0px 8px 0px; padding: 0px 0px 0px 16px; box-sizing: border-box; list-style-type: none
+                        a  display: inline-block; color: #000000; box-sizing: border-box; list-style-type: none; vertical-align: middle
+                          code  display: inline; color: #000000; box-sizing: border-box; list-style-type: none
+                      li  display: block; color: #000000; margin: 0px 0px 8px 0px; padding: 0px 0px 0px 16px; box-sizing: border-box; list-style-type: none
+                        a  display: inline-block; color: #000000; box-sizing: border-box; list-style-type: none; vertical-align: middle
+                          code  display: inline; color: #000000; box-sizing: border-box; list-style-type: none
+                      li  display: block; color: #000000; margin: 0px 0px 8px 0px; padding: 0px 0px 0px 16px; box-sizing: border-box; list-style-type: none
+                        a  display: inline-block; color: #000000; box-sizing: border-box; list-style-type: none; vertical-align: middle
+                          code  display: inline; color: #000000; box-sizing: border-box; list-style-type: none
+                      li  display: block; color: #000000; margin: 0px 0px 8px 0px; padding: 0px 0px 0px 16px; box-sizing: border-box; list-style-type: none
+                        a  display: inline-block; color: #000000; box-sizing: border-box; list-style-type: none; vertical-align: middle
+                          code  display: inline; color: #000000; box-sizing: border-box; list-style-type: none
+                      li  display: block; color: #000000; margin: 0px 0px 8px 0px; padding: 0px 0px 0px 16px; box-sizing: border-box; list-style-type: none
+                        a  display: inline-block; color: #000000; box-sizing: border-box; list-style-type: none; vertical-align: middle
+                          code  display: inline; color: #000000; box-sizing: border-box; list-style-type: none
+                      li  display: block; color: #000000; margin: 0px 0px 8px 0px; padding: 0px 0px 0px 16px; box-sizing: border-box; list-style-type: none
+                        a  display: inline-block; color: #000000; box-sizing: border-box; list-style-type: none; vertical-align: middle
+                          code  display: inline; color: #000000; box-sizing: border-box; list-style-type: none
+                      li  display: block; color: #000000; margin: 0px 0px 8px 0px; padding: 0px 0px 0px 16px; box-sizing: border-box; list-style-type: none
+                        a  display: inline-block; color: #000000; box-sizing: border-box; list-style-type: none; vertical-align: middle
+                          code  display: inline; color: #000000; box-sizing: border-box; list-style-type: none
+                      li  display: block; color: #000000; margin: 0px 0px 8px 0px; padding: 0px 0px 0px 16px; box-sizing: border-box; list-style-type: none
+                        a  display: inline-block; color: #000000; box-sizing: border-box; list-style-type: none; vertical-align: middle
+                          code  display: inline; color: #000000; box-sizing: border-box; list-style-type: none
+                          span  display: inline-block; color: #000000; background-image: yes; margin: -1.6px 0px 0px 4px; height: 12.8px; box-sizing: border-box; list-style-type: none; vertical-align: middle
                       li  display: block; color: #000000; margin: 0px 0px 8px 0px; padding: 0px 0px 0px 16px; box-sizing: border-box; list-style-type: none
                         a  display: inline-block; color: #000000; box-sizing: border-box; list-style-type: none; vertical-align: middle
                           code  display: inline; color: #000000; box-sizing: border-box; list-style-type: none
@@ -1341,7 +1341,7 @@ html  display: block; color: #000000; background-color: #ffffff; box-sizing: bor
                       li  display: block; color: #000000; padding: 0px 0px 0px 16px; box-sizing: border-box; list-style-type: none
                         a  display: inline-block; color: #000000; box-sizing: border-box; list-style-type: none; vertical-align: middle
                           code  display: inline; color: #000000; box-sizing: border-box; list-style-type: none
-                          span  display: inline-block; color: #000000; margin: -1.6px 0px 0px 4px; height: 12.8px; box-sizing: border-box; list-style-type: none; vertical-align: middle
+                          span  display: inline-block; color: #000000; background-image: yes; margin: -1.6px 0px 0px 4px; height: 12.8px; box-sizing: border-box; list-style-type: none; vertical-align: middle
                 li  display: block; color: #000000; margin: 0px 0px 8px 0px; padding: 0px 0px 0px 16px; box-sizing: border-box; list-style-type: none
                   details  display: block; color: #000000; width: 100%; box-sizing: border-box; list-style-type: none
                     summary  display: flex; color: #000000; margin: 0px 0px 0px -16px; box-sizing: border-box; list-style-type: none; ::before content: ""; align-items: center
@@ -1709,7 +1709,7 @@ html  display: block; color: #000000; background-color: #ffffff; box-sizing: bor
                             li  display: block; color: #000000; padding: 0px 0px 0px 16px; box-sizing: border-box; list-style-type: none
                               a  display: inline-block; color: #000000; box-sizing: border-box; list-style-type: none; vertical-align: middle
                                 code  display: inline; color: #000000; box-sizing: border-box; list-style-type: none
-                                span  display: inline-block; color: #000000; margin: -1.6px 0px 0px 4px; height: 12.8px; box-sizing: border-box; list-style-type: none; vertical-align: middle
+                                span  display: inline-block; color: #000000; background-image: yes; margin: -1.6px 0px 0px 4px; height: 12.8px; box-sizing: border-box; list-style-type: none; vertical-align: middle
                                 span  display: none; color: #000000; background-color: #51565d; margin: 0px 0px 0px 4px; width: 16px; height: 16px; box-sizing: border-box; list-style-type: none; vertical-align: middle; flex-shrink: 0
     div  display: block; color: #000000; box-sizing: border-box
       mdn-placement-bottom  display: inline; color: #000000; box-sizing: border-box

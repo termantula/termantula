@@ -145,11 +145,12 @@ Longer notes: [support/css.md](support/css.md#properties).
 | `white-space` | supported | `normal`, `pre`, `nowrap`, `pre-wrap`, `pre-line`; `break-spaces` acts like `pre-wrap`. Within one block, line wrapping follows the block's own `white-space`. |
 | `color` | supported | Every CSS colour syntax, made readable on the terminal's background; 24-bit or the nearest of 256 colours. |
 | `background-color` | partial | Drawn behind block boxes and behind the text of inline elements. |
-| `background` | partial | Only its colour is kept. |
+| `background` | partial | Only its colour and whether it has an image are kept. |
+| `background-image` | partial | Not drawn; noted only so the room an inline element keeps for one (an icon) is left out too. |
 | `font-weight` | supported | `normal`, `bold`, `bolder`, `lighter` (relative to the parent, per CSS Fonts 4), 1–1000. 600 and over is drawn bold; there are no lighter weights in a terminal. |
 | `font-style` | supported | `oblique` is treated as `italic`. Drawn in italics, where the terminal can. |
 | `text-decoration-line`, `text-decoration` | partial | `underline` and `line-through` are drawn, through the text of descendants too. `overline` is computed but cannot be drawn in a terminal. Line style, colour and thickness are ignored. |
-| `margin`, `margin-top`/`-right`/`-bottom`/`-left` | supported | Lengths, percentages and `auto` (centring); vertical margins collapse; vertical ones rounded to whole lines, horizontal to cells. |
+| `margin`, `margin-top`/`-right`/`-bottom`/`-left` | supported | Lengths, percentages and `auto` (centring); vertical margins collapse; vertical ones rounded to whole lines, horizontal to cells; an inline element's sides make at most one space. |
 | `padding`, `padding-top`/`-right`/`-bottom`/`-left` | supported | As for `margin`, but not negative or `auto`. |
 | `width`, `min-width`, `max-width` | supported | `auto`, lengths and percentages for block boxes; `min-width` wins over `max-width`. |
 | `height` | partial | `auto`, lengths and percentages are computed, but only images use it (a percentage is ignored there); other boxes are as tall as their content. `min-height` and `max-height` are ignored. |

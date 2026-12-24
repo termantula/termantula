@@ -7143,8 +7143,10 @@ input_file: tests/pages/real/wikipedia-tarantula.html
 1453:4 " "  on #f8f9fa
 1453:5 "[949]Categories"  #3366cc on #f8f9fa
 1453:20 ": "  #202122 on #f8f9fa
-1453:22 "[950]Extant Miocene first appearances[951]Tarantulas"  #3366cc on #f8f9fa
-1453:74 "    "  on #f8f9fa
+1453:22 "[950]Extant Miocene first appearances"  #3366cc on #f8f9fa
+1453:59 " "  #202122 on #f8f9fa
+1453:60 "[951]Tarantulas"  #3366cc on #f8f9fa
+1453:75 "   "  on #f8f9fa
 1453:78 "   "  on #ffffff
 1454:1 "   "  on #ffffff
 1454:4 "                                                                          "  on #f8f9fa

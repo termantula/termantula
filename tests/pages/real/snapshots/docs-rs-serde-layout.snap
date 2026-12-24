@@ -230,14 +230,14 @@ block <html> at 0,0 size 640x1984
                   line at y 32: "    [2] ▼"
               block <li> at 20,64 size 64x16
                 block <a> at 20,64 size 64x16
-            block <div> at 84,0 size 180x80
-            block <ul> at 264,0 size 112x80
-              block <li> at 264,0 size 112x32
-                block <a> link 3 "#" at 264,0 size 112x32
-                  line at y 0: "                                  [3]docs.rs▼"
-            block <ul> at 376,0 size 88x80
-              block <li> at 376,0 size 88x32
-                block <a> link 4 "#" at 376,0 size 88x32
-                  line at y 0: "                                                [4]Rust▼"
+            block <div> at 84,0 size 164x80
+            block <ul> at 248,0 size 120x80
+              block <li> at 248,0 size 120x32
+                block <a> link 3 "#" at 248,0 size 120x32
+                  line at y 0: "                                [3]docs.rs ▼"
+            block <ul> at 368,0 size 96x80
+              block <li> at 368,0 size 96x32
+                block <a> link 4 "#" at 368,0 size 96x32
+                  line at y 0: "                                               [4]Rust ▼"
             block <div#search-input-nav> at 464,0 size 176x80
               line at y 0: "                                                          [Find crate          ]"

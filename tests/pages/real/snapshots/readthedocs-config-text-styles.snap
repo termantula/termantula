@@ -35,8 +35,8 @@ input_file: tests/pages/real/readthedocs-config.html
 11:4 "[77]"  #2980b9 on #fcfcfc
 11:8 " "  #404040 on #fcfcfc
 11:9 "/"  #bbbbbb on #fcfcfc
-11:10 "Configuration file reference"  #404040 on #fcfcfc
-11:38 "                     "  on #fcfcfc
+11:10 " Configuration file reference"  #404040 on #fcfcfc
+11:39 "                    "  on #fcfcfc
 11:59 "[78] Edit on GitHub"  #2980b9 on #fcfcfc
 11:78 "   "  on #fcfcfc
 12:1 "                                                                                "  on #fcfcfc
@@ -146,8 +146,9 @@ input_file: tests/pages/real/readthedocs-config.html
 49:1 "                                                                                "  on #fcfcfc
 50:1 "   "  on #fcfcfc
 50:4 "[Sphinx]"  #1d5c87 on #ffffff bold
-50:12 "[MkDocs]"  #1d5c87 on #fcfcfc
-50:20 "                                                             "  on #fcfcfc
+50:12 " "  #404040 on #fcfcfc
+50:13 "[MkDocs]"  #1d5c87 on #fcfcfc
+50:21 "                                                            "  on #fcfcfc
 51:1 "   "  on #fcfcfc
 51:4 "                                                                          "  on #ffffff
 51:78 "   "  on #fcfcfc
@@ -170,19 +171,19 @@ input_file: tests/pages/real/readthedocs-config.html
 56:1 "   "  on #fcfcfc
 56:4 "  "  on #ffffff
 56:6 "  "  on #f8f8f8
-56:8 " 1"  #404040 on #f8f8f8
-56:10 "# Read the Docs configuration file for Sphinx projects"  #3d7b7b on #f8f8f8 italic
-56:64 "            "  on #f8f8f8
+56:8 " 1 "  #404040 on #f8f8f8
+56:11 "# Read the Docs configuration file for Sphinx projects"  #3d7b7b on #f8f8f8 italic
+56:65 "           "  on #f8f8f8
 56:76 "  "  on #ffffff
 56:78 "   "  on #fcfcfc
 57:1 "   "  on #fcfcfc
 57:4 "  "  on #ffffff
 57:6 "  "  on #f8f8f8
-57:8 " 2"  #404040 on #f8f8f8
-57:10 "# See https://docs.readthedocs.com/platform/stable/config-file/v2."  #3d7b7b on #f8f8f8 italic
-57:76 "ht"  #3d7b7b on #ffffff italic
-57:78 "ml "  #3d7b7b on #fcfcfc italic
-57:81 "for details"  #3d7b7b italic
+57:8 " 2 "  #404040 on #f8f8f8
+57:11 "# See https://docs.readthedocs.com/platform/stable/config-file/v2"  #3d7b7b on #f8f8f8 italic
+57:76 ".h"  #3d7b7b on #ffffff italic
+57:78 "tml"  #3d7b7b on #fcfcfc italic
+57:81 " for details"  #3d7b7b italic
 58:1 "   "  on #fcfcfc
 58:4 "  "  on #ffffff
 58:6 "  "  on #f8f8f8
@@ -193,20 +194,20 @@ input_file: tests/pages/real/readthedocs-config.html
 59:1 "   "  on #fcfcfc
 59:4 "  "  on #ffffff
 59:6 "  "  on #f8f8f8
-59:8 " 4"  #404040 on #f8f8f8
-59:10 "# Required"  #3d7b7b on #f8f8f8 italic
-59:20 "                                                        "  on #f8f8f8
+59:8 " 4 "  #404040 on #f8f8f8
+59:11 "# Required"  #3d7b7b on #f8f8f8 italic
+59:21 "                                                       "  on #f8f8f8
 59:76 "  "  on #ffffff
 59:78 "   "  on #fcfcfc
 60:1 "   "  on #fcfcfc
 60:4 "  "  on #ffffff
 60:6 "  "  on #f8f8f8
-60:8 " 5"  #404040 on #f8f8f8
-60:10 "version"  #008000 on #f8f8f8 bold
-60:17 ":"  #404040 on #f8f8f8
-60:18 " "  #bbbbbb on #f8f8f8
-60:19 "2"  #404040 on #f8f8f8
-60:20 "                                                        "  on #f8f8f8
+60:8 " 5 "  #404040 on #f8f8f8
+60:11 "version"  #008000 on #f8f8f8 bold
+60:18 ":"  #404040 on #f8f8f8
+60:19 " "  #bbbbbb on #f8f8f8
+60:20 "2"  #404040 on #f8f8f8
+60:21 "                                                       "  on #f8f8f8
 60:76 "  "  on #ffffff
 60:78 "   "  on #fcfcfc
 61:1 "   "  on #fcfcfc
@@ -219,88 +220,88 @@ input_file: tests/pages/real/readthedocs-config.html
 62:1 "   "  on #fcfcfc
 62:4 "  "  on #ffffff
 62:6 "  "  on #f8f8f8
-62:8 " 7"  #404040 on #f8f8f8
-62:10 "# Set the OS, Python version and other tools you might need"  #3d7b7b on #f8f8f8 italic
-62:69 "       "  on #f8f8f8
+62:8 " 7 "  #404040 on #f8f8f8
+62:11 "# Set the OS, Python version and other tools you might need"  #3d7b7b on #f8f8f8 italic
+62:70 "      "  on #f8f8f8
 62:76 "  "  on #ffffff
 62:78 "   "  on #fcfcfc
 63:1 "   "  on #fcfcfc
 63:4 "  "  on #ffffff
 63:6 "  "  on #f8f8f8
-63:8 " 8"  #404040 on #f8f8f8
-63:10 "build"  #008000 on #f8f8f8 bold
-63:15 ":"  #404040 on #f8f8f8
-63:16 "                                                            "  on #f8f8f8
+63:8 " 8 "  #404040 on #f8f8f8
+63:11 "build"  #008000 on #f8f8f8 bold
+63:16 ":"  #404040 on #f8f8f8
+63:17 "                                                           "  on #f8f8f8
 63:76 "  "  on #ffffff
 63:78 "   "  on #fcfcfc
 64:1 "   "  on #fcfcfc
 64:4 "  "  on #ffffff
 64:6 "  "  on #f8f8f8
-64:8 " 9"  #404040 on #f8f8f8
-64:10 "  "  #bbbbbb on #f8f8f8
-64:12 "os"  #008000 on #f8f8f8 bold
-64:14 ":"  #404040 on #f8f8f8
-64:15 " "  #bbbbbb on #f8f8f8
-64:16 "ubuntu-26.04"  #404040 on #f8f8f8
-64:28 "                                                "  on #f8f8f8
+64:8 " 9 "  #404040 on #f8f8f8
+64:11 "  "  #bbbbbb on #f8f8f8
+64:13 "os"  #008000 on #f8f8f8 bold
+64:15 ":"  #404040 on #f8f8f8
+64:16 " "  #bbbbbb on #f8f8f8
+64:17 "ubuntu-26.04"  #404040 on #f8f8f8
+64:29 "                                               "  on #f8f8f8
 64:76 "  "  on #ffffff
 64:78 "   "  on #fcfcfc
 65:1 "   "  on #fcfcfc
 65:4 "  "  on #ffffff
 65:6 "  "  on #f8f8f8
-65:8 "10"  #404040 on #f8f8f8
-65:10 "  "  #bbbbbb on #f8f8f8
-65:12 "tools"  #008000 on #f8f8f8 bold
-65:17 ":"  #404040 on #f8f8f8
-65:18 "                                                          "  on #f8f8f8
+65:8 "10 "  #404040 on #f8f8f8
+65:11 "  "  #bbbbbb on #f8f8f8
+65:13 "tools"  #008000 on #f8f8f8 bold
+65:18 ":"  #404040 on #f8f8f8
+65:19 "                                                         "  on #f8f8f8
 65:76 "  "  on #ffffff
 65:78 "   "  on #fcfcfc
 66:1 "   "  on #fcfcfc
 66:4 "  "  on #ffffff
 66:6 "  "  on #f8f8f8
-66:8 "11"  #404040 on #f8f8f8
-66:10 "    "  #bbbbbb on #f8f8f8
-66:14 "python"  #008000 on #f8f8f8 bold
-66:20 ":"  #404040 on #f8f8f8
-66:21 " "  #bbbbbb on #f8f8f8
-66:22 "\"3.14\""  #ba2121 on #f8f8f8
-66:28 "                                                "  on #f8f8f8
+66:8 "11 "  #404040 on #f8f8f8
+66:11 "    "  #bbbbbb on #f8f8f8
+66:15 "python"  #008000 on #f8f8f8 bold
+66:21 ":"  #404040 on #f8f8f8
+66:22 " "  #bbbbbb on #f8f8f8
+66:23 "\"3.14\""  #ba2121 on #f8f8f8
+66:29 "                                               "  on #f8f8f8
 66:76 "  "  on #ffffff
 66:78 "   "  on #fcfcfc
 67:1 "   "  on #fcfcfc
 67:4 "  "  on #ffffff
 67:6 "  "  on #f8f8f8
-67:8 "12"  #404040 on #f8f8f8
-67:10 "    "  #bbbbbb on #f8f8f8
-67:14 "# You can also specify other tool versions:"  #3d7b7b on #f8f8f8 italic
-67:57 "                   "  on #f8f8f8
+67:8 "12 "  #404040 on #f8f8f8
+67:11 "    "  #bbbbbb on #f8f8f8
+67:15 "# You can also specify other tool versions:"  #3d7b7b on #f8f8f8 italic
+67:58 "                  "  on #f8f8f8
 67:76 "  "  on #ffffff
 67:78 "   "  on #fcfcfc
 68:1 "   "  on #fcfcfc
 68:4 "  "  on #ffffff
 68:6 "  "  on #f8f8f8
-68:8 "13"  #404040 on #f8f8f8
-68:10 "    "  #bbbbbb on #f8f8f8
-68:14 "# nodejs: \"20\""  #3d7b7b on #f8f8f8 italic
-68:28 "                                                "  on #f8f8f8
+68:8 "13 "  #404040 on #f8f8f8
+68:11 "    "  #bbbbbb on #f8f8f8
+68:15 "# nodejs: \"20\""  #3d7b7b on #f8f8f8 italic
+68:29 "                                               "  on #f8f8f8
 68:76 "  "  on #ffffff
 68:78 "   "  on #fcfcfc
 69:1 "   "  on #fcfcfc
 69:4 "  "  on #ffffff
 69:6 "  "  on #f8f8f8
-69:8 "14"  #404040 on #f8f8f8
-69:10 "    "  #bbbbbb on #f8f8f8
-69:14 "# rust: \"1.70\""  #3d7b7b on #f8f8f8 italic
-69:28 "                                                "  on #f8f8f8
+69:8 "14 "  #404040 on #f8f8f8
+69:11 "    "  #bbbbbb on #f8f8f8
+69:15 "# rust: \"1.70\""  #3d7b7b on #f8f8f8 italic
+69:29 "                                               "  on #f8f8f8
 69:76 "  "  on #ffffff
 69:78 "   "  on #fcfcfc
 70:1 "   "  on #fcfcfc
 70:4 "  "  on #ffffff
 70:6 "  "  on #f8f8f8
-70:8 "15"  #404040 on #f8f8f8
-70:10 "    "  #bbbbbb on #f8f8f8
-70:14 "# golang: \"1.20\""  #3d7b7b on #f8f8f8 italic
-70:30 "                                              "  on #f8f8f8
+70:8 "15 "  #404040 on #f8f8f8
+70:11 "    "  #bbbbbb on #f8f8f8
+70:15 "# golang: \"1.20\""  #3d7b7b on #f8f8f8 italic
+70:31 "                                             "  on #f8f8f8
 70:76 "  "  on #ffffff
 70:78 "   "  on #fcfcfc
 71:1 "   "  on #fcfcfc
@@ -313,66 +314,66 @@ input_file: tests/pages/real/readthedocs-config.html
 72:1 "   "  on #fcfcfc
 72:4 "  "  on #ffffff
 72:6 "  "  on #f8f8f8
-72:8 "17"  #404040 on #f8f8f8
-72:10 "# Build documentation in the \"docs/\" directory with Sphinx"  #3d7b7b on #f8f8f8 italic
-72:68 "        "  on #f8f8f8
+72:8 "17 "  #404040 on #f8f8f8
+72:11 "# Build documentation in the \"docs/\" directory with Sphinx"  #3d7b7b on #f8f8f8 italic
+72:69 "       "  on #f8f8f8
 72:76 "  "  on #ffffff
 72:78 "   "  on #fcfcfc
 73:1 "   "  on #fcfcfc
 73:4 "  "  on #ffffff
 73:6 "  "  on #f8f8f8
-73:8 "18"  #404040 on #f8f8f8
-73:10 "sphinx"  #008000 on #f8f8f8 bold
-73:16 ":"  #404040 on #f8f8f8
-73:17 "                                                           "  on #f8f8f8
+73:8 "18 "  #404040 on #f8f8f8
+73:11 "sphinx"  #008000 on #f8f8f8 bold
+73:17 ":"  #404040 on #f8f8f8
+73:18 "                                                          "  on #f8f8f8
 73:76 "  "  on #ffffff
 73:78 "   "  on #fcfcfc
 74:1 "   "  on #fcfcfc
 74:4 "  "  on #ffffff
 74:6 "  "  on #f8f8f8
-74:8 "19"  #404040 on #f8f8f8
-74:10 "  "  #bbbbbb on #f8f8f8
-74:12 "configuration"  #008000 on #f8f8f8 bold
-74:25 ":"  #404040 on #f8f8f8
-74:26 " "  #bbbbbb on #f8f8f8
-74:27 "docs/conf.py"  #404040 on #f8f8f8
-74:39 "                                     "  on #f8f8f8
+74:8 "19 "  #404040 on #f8f8f8
+74:11 "  "  #bbbbbb on #f8f8f8
+74:13 "configuration"  #008000 on #f8f8f8 bold
+74:26 ":"  #404040 on #f8f8f8
+74:27 " "  #bbbbbb on #f8f8f8
+74:28 "docs/conf.py"  #404040 on #f8f8f8
+74:40 "                                    "  on #f8f8f8
 74:76 "  "  on #ffffff
 74:78 "   "  on #fcfcfc
 75:1 "   "  on #fcfcfc
 75:4 "  "  on #ffffff
 75:6 "  "  on #f8f8f8
-75:8 "20"  #404040 on #f8f8f8
-75:10 "  "  #bbbbbb on #f8f8f8
-75:12 "# You can configure Sphinx to use a different builder, for insta"  #3d7b7b on #f8f8f8 italic
-75:76 "nc"  #3d7b7b on #ffffff italic
-75:78 "e u"  #3d7b7b on #fcfcfc italic
-75:81 "se the dirhtml builder for simpler URLs"  #3d7b7b italic
+75:8 "20 "  #404040 on #f8f8f8
+75:11 "  "  #bbbbbb on #f8f8f8
+75:13 "# You can configure Sphinx to use a different builder, for inst"  #3d7b7b on #f8f8f8 italic
+75:76 "an"  #3d7b7b on #ffffff italic
+75:78 "ce "  #3d7b7b on #fcfcfc italic
+75:81 "use the dirhtml builder for simpler URLs"  #3d7b7b italic
 76:1 "   "  on #fcfcfc
 76:4 "  "  on #ffffff
 76:6 "  "  on #f8f8f8
-76:8 "21"  #404040 on #f8f8f8
-76:10 "  "  #bbbbbb on #f8f8f8
-76:12 "# builder: \"dirhtml\""  #3d7b7b on #f8f8f8 italic
-76:32 "                                            "  on #f8f8f8
+76:8 "21 "  #404040 on #f8f8f8
+76:11 "  "  #bbbbbb on #f8f8f8
+76:13 "# builder: \"dirhtml\""  #3d7b7b on #f8f8f8 italic
+76:33 "                                           "  on #f8f8f8
 76:76 "  "  on #ffffff
 76:78 "   "  on #fcfcfc
 77:1 "   "  on #fcfcfc
 77:4 "  "  on #ffffff
 77:6 "  "  on #f8f8f8
-77:8 "22"  #404040 on #f8f8f8
-77:10 "  "  #bbbbbb on #f8f8f8
-77:12 "# Fail on all warnings to avoid broken references"  #3d7b7b on #f8f8f8 italic
-77:61 "               "  on #f8f8f8
+77:8 "22 "  #404040 on #f8f8f8
+77:11 "  "  #bbbbbb on #f8f8f8
+77:13 "# Fail on all warnings to avoid broken references"  #3d7b7b on #f8f8f8 italic
+77:62 "              "  on #f8f8f8
 77:76 "  "  on #ffffff
 77:78 "   "  on #fcfcfc
 78:1 "   "  on #fcfcfc
 78:4 "  "  on #ffffff
 78:6 "  "  on #f8f8f8
-78:8 "23"  #404040 on #f8f8f8
-78:10 "  "  #bbbbbb on #f8f8f8
-78:12 "# fail_on_warning: true"  #3d7b7b on #f8f8f8 italic
-78:35 "                                         "  on #f8f8f8
+78:8 "23 "  #404040 on #f8f8f8
+78:11 "  "  #bbbbbb on #f8f8f8
+78:13 "# fail_on_warning: true"  #3d7b7b on #f8f8f8 italic
+78:36 "                                        "  on #f8f8f8
 78:76 "  "  on #ffffff
 78:78 "   "  on #fcfcfc
 79:1 "   "  on #fcfcfc
@@ -385,32 +386,33 @@ input_file: tests/pages/real/readthedocs-config.html
 80:1 "   "  on #fcfcfc
 80:4 "  "  on #ffffff
 80:6 "  "  on #f8f8f8
-80:8 "25"  #404040 on #f8f8f8
-80:10 "# Optionally build your docs in additional formats such as PDF and"  #3d7b7b on #f8f8f8 italic
-80:76 " e"  #3d7b7b on #ffffff italic
-80:78 "Pub"  #3d7b7b on #fcfcfc italic
+80:8 "25 "  #404040 on #f8f8f8
+80:11 "# Optionally build your docs in additional formats such as PDF an"  #3d7b7b on #f8f8f8 italic
+80:76 "d "  #3d7b7b on #ffffff italic
+80:78 "ePu"  #3d7b7b on #fcfcfc italic
+80:81 "b"  #3d7b7b italic
 81:1 "   "  on #fcfcfc
 81:4 "  "  on #ffffff
 81:6 "  "  on #f8f8f8
-81:8 "26"  #404040 on #f8f8f8
-81:10 "# formats:"  #3d7b7b on #f8f8f8 italic
-81:20 "                                                        "  on #f8f8f8
+81:8 "26 "  #404040 on #f8f8f8
+81:11 "# formats:"  #3d7b7b on #f8f8f8 italic
+81:21 "                                                       "  on #f8f8f8
 81:76 "  "  on #ffffff
 81:78 "   "  on #fcfcfc
 82:1 "   "  on #fcfcfc
 82:4 "  "  on #ffffff
 82:6 "  "  on #f8f8f8
-82:8 "27"  #404040 on #f8f8f8
-82:10 "#   - pdf"  #3d7b7b on #f8f8f8 italic
-82:19 "                                                         "  on #f8f8f8
+82:8 "27 "  #404040 on #f8f8f8
+82:11 "#   - pdf"  #3d7b7b on #f8f8f8 italic
+82:20 "                                                        "  on #f8f8f8
 82:76 "  "  on #ffffff
 82:78 "   "  on #fcfcfc
 83:1 "   "  on #fcfcfc
 83:4 "  "  on #ffffff
 83:6 "  "  on #f8f8f8
-83:8 "28"  #404040 on #f8f8f8
-83:10 "#   - epub"  #3d7b7b on #f8f8f8 italic
-83:20 "                                                        "  on #f8f8f8
+83:8 "28 "  #404040 on #f8f8f8
+83:11 "#   - epub"  #3d7b7b on #f8f8f8 italic
+83:21 "                                                       "  on #f8f8f8
 83:76 "  "  on #ffffff
 83:78 "   "  on #fcfcfc
 84:1 "   "  on #fcfcfc
@@ -423,48 +425,49 @@ input_file: tests/pages/real/readthedocs-config.html
 85:1 "   "  on #fcfcfc
 85:4 "  "  on #ffffff
 85:6 "  "  on #f8f8f8
-85:8 "30"  #404040 on #f8f8f8
-85:10 "# Optional but recommended, declare the Python requirements requir"  #3d7b7b on #f8f8f8 italic
-85:76 "ed"  #3d7b7b on #ffffff italic
-85:78 "   "  on #fcfcfc
+85:8 "30 "  #404040 on #f8f8f8
+85:11 "# Optional but recommended, declare the Python requirements requi"  #3d7b7b on #f8f8f8 italic
+85:76 "re"  #3d7b7b on #ffffff italic
+85:78 "d"  #3d7b7b on #fcfcfc italic
+85:79 "  "  on #fcfcfc
 86:1 "   "  on #fcfcfc
 86:4 "  "  on #ffffff
 86:6 "  "  on #f8f8f8
-86:8 "31"  #404040 on #f8f8f8
-86:10 "# to build your documentation"  #3d7b7b on #f8f8f8 italic
-86:39 "                                     "  on #f8f8f8
+86:8 "31 "  #404040 on #f8f8f8
+86:11 "# to build your documentation"  #3d7b7b on #f8f8f8 italic
+86:40 "                                    "  on #f8f8f8
 86:76 "  "  on #ffffff
 86:78 "   "  on #fcfcfc
 87:1 "   "  on #fcfcfc
 87:4 "  "  on #ffffff
 87:6 "  "  on #f8f8f8
-87:8 "32"  #404040 on #f8f8f8
-87:10 "# See https://docs.readthedocs.com/platform/stable/guides/reproduc"  #3d7b7b on #f8f8f8 italic
-87:76 "ib"  #3d7b7b on #ffffff italic
-87:78 "le-"  #3d7b7b on #fcfcfc italic
-87:81 "builds.html"  #3d7b7b italic
+87:8 "32 "  #404040 on #f8f8f8
+87:11 "# See https://docs.readthedocs.com/platform/stable/guides/reprodu"  #3d7b7b on #f8f8f8 italic
+87:76 "ci"  #3d7b7b on #ffffff italic
+87:78 "ble"  #3d7b7b on #fcfcfc italic
+87:81 "-builds.html"  #3d7b7b italic
 88:1 "   "  on #fcfcfc
 88:4 "  "  on #ffffff
 88:6 "  "  on #f8f8f8
-88:8 "33"  #404040 on #f8f8f8
-88:10 "# python:"  #3d7b7b on #f8f8f8 italic
-88:19 "                                                         "  on #f8f8f8
+88:8 "33 "  #404040 on #f8f8f8
+88:11 "# python:"  #3d7b7b on #f8f8f8 italic
+88:20 "                                                        "  on #f8f8f8
 88:76 "  "  on #ffffff
 88:78 "   "  on #fcfcfc
 89:1 "   "  on #fcfcfc
 89:4 "  "  on #ffffff
 89:6 "  "  on #f8f8f8
-89:8 "34"  #404040 on #f8f8f8
-89:10 "#   install:"  #3d7b7b on #f8f8f8 italic
-89:22 "                                                      "  on #f8f8f8
+89:8 "34 "  #404040 on #f8f8f8
+89:11 "#   install:"  #3d7b7b on #f8f8f8 italic
+89:23 "                                                     "  on #f8f8f8
 89:76 "  "  on #ffffff
 89:78 "   "  on #fcfcfc
 90:1 "   "  on #fcfcfc
 90:4 "  "  on #ffffff
 90:6 "  "  on #f8f8f8
-90:8 "35"  #404040 on #f8f8f8
-90:10 "#     - requirements: docs/requirements.txt"  #3d7b7b on #f8f8f8 italic
-90:53 "                       "  on #f8f8f8
+90:8 "35 "  #404040 on #f8f8f8
+90:11 "#     - requirements: docs/requirements.txt"  #3d7b7b on #f8f8f8 italic
+90:54 "                      "  on #f8f8f8
 90:76 "  "  on #ffffff
 90:78 "   "  on #fcfcfc
 91:1 "   "  on #fcfcfc

@@ -3,8 +3,8 @@ source: tests/pages.rs
 expression: layout
 input_file: tests/pages/real/rust-blog-release.html
 ---
-block <html> at 0,0 size 640x9040
-  block <body> at 0,0 size 640x9040
+block <html> at 0,0 size 640x9056
+  block <body> at 0,0 size 640x9056
     block <nav> at 0,0 size 640x96
       block <div> at 16,0 size 592x16
         line at y 0: "                                [1] Rust Blog"
@@ -433,9 +433,9 @@ block <html> at 0,0 size 640x9040
                   line at y 8416: " 1. it has deliberately been chosen not to be a method to avoid name"
                   line at y 8432: "    collisions with the DerefMut-enabled method resolution on the inner type."
                   line at y 8448: "    [103]↩"
-    block <footer> at 0,8640 size 640x400
-      block <div> at 0,8672 size 640x336
-        block <div> at 16,8672 size 608x288
+    block <footer> at 0,8640 size 640x416
+      block <div> at 0,8672 size 640x352
+        block <div> at 16,8672 size 608x304
           float <div#get-help> at 16,8688 size 186.45x160
             block <h4> at 16,8688 size 186.45x16
               line at y 8688: "  Get help!"
@@ -461,26 +461,26 @@ block <html> at 0,0 size 640x9040
                 line at y 8864: "                            Disclosures"
               block <li> at 226.77,8896 size 186.45x16
                 line at y 8896: "                            [110]All Policies"
-          float <div> at 437.55,8688 size 186.45x272
+          float <div> at 437.55,8688 size 186.45x288
             block <h4> at 437.55,8688 size 186.45x16
               line at y 8688: "                                                       Social"
-            block <div> at 437.55,8736 size 186.45x64
-              block <a> link 111 "https://social.rust-lang.org/@rust" at 437.55,8736 size 104x16
-                line at y 8736: "                                                       [111]Mastodon"
-              block <a> link 112 "https://bsky.app/profile/rust-lang.org" at 437.55,8752 size 96x16
-                line at y 8752: "                                                       [112]Bluesky"
-              block <a> link 113 "https://www.youtube.com/channel/UCaYhcUwRBNscFNUKTjgPFiA" at 437.55,8768 size 96x16
-                line at y 8768: "                                                       [113]YouTube"
-              block <a> link 114 "https://discord.gg/rust-lang" at 437.55,8784 size 96x16
-                line at y 8784: "                                                       [114]Discord"
-              block <a> link 115 "https://github.com/rust-lang" at 533.55,8784 size 88x16
-                line at y 8784: "                                                                   [115]GitHub"
-            block <h4> at 437.55,8832 size 186.45x16
-              line at y 8832: "                                                       RSS"
-            block <ul> at 437.55,8864 size 186.45x48
-              block <li> at 437.55,8864 size 186.45x16
-                line at y 8864: "                                                       [116]Main Blog"
-              block <li> at 437.55,8896 size 186.45x16
-                line at y 8896: "                                                       [117]\"Inside Rust\" Blog"
-        block <div> at 16,8960 size 608x48
-          line at y 8992: "         Maintained by the Rust Team. See a typo? [118]Send a fix here!"
+            block <div> at 437.55,8736 size 186.45x80
+              block <a> link 111 "https://social.rust-lang.org/@rust" at 437.55,8736 size 112x16
+                line at y 8736: "                                                       [111] Mastodon"
+              block <a> link 112 "https://bsky.app/profile/rust-lang.org" at 437.55,8752 size 104x16
+                line at y 8752: "                                                       [112] Bluesky"
+              block <a> link 113 "https://www.youtube.com/channel/UCaYhcUwRBNscFNUKTjgPFiA" at 437.55,8768 size 104x16
+                line at y 8768: "                                                       [113] YouTube"
+              block <a> link 114 "https://discord.gg/rust-lang" at 437.55,8784 size 104x16
+                line at y 8784: "                                                       [114] Discord"
+              block <a> link 115 "https://github.com/rust-lang" at 437.55,8800 size 96x16
+                line at y 8800: "                                                       [115] GitHub"
+            block <h4> at 437.55,8848 size 186.45x16
+              line at y 8848: "                                                       RSS"
+            block <ul> at 437.55,8880 size 186.45x48
+              block <li> at 437.55,8880 size 186.45x16
+                line at y 8880: "                                                       [116]Main Blog"
+              block <li> at 437.55,8912 size 186.45x16
+                line at y 8912: "                                                       [117]\"Inside Rust\" Blog"
+        block <div> at 16,8976 size 608x48
+          line at y 9008: "         Maintained by the Rust Team. See a typo? [118]Send a fix here!"

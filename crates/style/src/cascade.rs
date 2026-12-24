@@ -57,6 +57,9 @@ pub struct ComputedStyle {
     /// The background colour. Not inherited (but transparent, by default,
     /// so the parent's background shows through).
     pub background_color: Rgba,
+    /// Whether it has a background image (`url()` or a gradient), which is
+    /// not drawn. Not inherited.
+    pub background_image: bool,
     /// The font weight, from 1 to 1000; 400 is normal and 700 is bold.
     /// Inherited.
     pub font_weight: u16,
@@ -200,6 +203,7 @@ impl ComputedStyle {
         white_space: WhiteSpace::Normal,
         color: None,
         background_color: TRANSPARENT,
+        background_image: false,
         font_weight: 400,
         font_style: FontStyle::Normal,
         text_decoration_line: TextDecorationLine {
@@ -309,6 +313,9 @@ fn describe(style: &ComputedStyle) -> String {
     }
     if style.background_color != initial.background_color {
         parts.push(format!("background-color: {}", hex(style.background_color)));
+    }
+    if style.background_image {
+        parts.push("background-image: yes".to_string());
     }
     if style.font_weight != initial.font_weight {
         parts.push(format!("font-weight: {}", style.font_weight));
@@ -1330,6 +1337,11 @@ fn apply(style: &mut ComputedStyle, value: &Value, parent: &ComputedStyle) {
         Value::Color(Color::Rgba(rgba)) => style.color = Some(*rgba),
         // `color: currentcolor` means the inherited colour.
         Value::Color(Color::CurrentColor) => style.color = parent.color,
+        Value::BackgroundImage(image) => style.background_image = *image,
+        Value::Background(color, image) => {
+            style.background_image = *image;
+            apply(style, &Value::BackgroundColor(*color), parent);
+        }
         Value::BackgroundColor(Color::Rgba(rgba)) => style.background_color = *rgba,
         Value::BackgroundColor(Color::CurrentColor) => {
             // With the default text colour, we cannot know the
@@ -1443,6 +1455,11 @@ fn apply_keyword(
         Property::WhiteSpace => style.white_space = from.white_space,
         Property::Color => style.color = from.color,
         Property::BackgroundColor => style.background_color = from.background_color,
+        Property::BackgroundImage => style.background_image = from.background_image,
+        Property::Background => {
+            style.background_color = from.background_color;
+            style.background_image = from.background_image;
+        }
         Property::FontWeight => style.font_weight = from.font_weight,
         Property::FontStyle => style.font_style = from.font_style,
         Property::TextDecorationLine => style.text_decoration_line = from.text_decoration_line,

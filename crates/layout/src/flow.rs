@@ -1027,6 +1027,9 @@ struct InlineCollector {
     pending_space: bool,
     /// The style and link of the whitespace that `pending_space` stands for.
     pending_space_style: (TextStyle, Option<usize>),
+    /// Whether the line may break at that space: not if it only stands for
+    /// an inline box's side space, which glues it to its neighbour.
+    pending_space_breaks: bool,
     /// Where each inline box's content starts in `text`.
     inline_starts: Vec<(BoxId, usize)>,
     /// The floats in it, in order.
@@ -1056,6 +1059,7 @@ impl InlineCollector {
             }],
             pending_space: false,
             pending_space_style: (style, None),
+            pending_space_breaks: true,
             inline_starts: Vec::new(),
             floats: Vec::new(),
         }
@@ -1079,12 +1083,23 @@ impl InlineCollector {
             BoxKind::Inline => {
                 let style = text_style(&layout_box.style, &text);
                 let link = layout_box.link.or(link);
+                if has_side_space(&layout_box.style, 3) {
+                    self.side_space(text, link);
+                }
                 // If a collapsed space is waiting, it will go before the
                 // box's content, so the content starts after it.
-                let space = usize::from(self.pending_space && !self.text.is_empty());
+                let space =
+                    if self.pending_space && !self.text.is_empty() && !self.text.ends_with('\n') {
+                        self.pending_space_char().len_utf8()
+                    } else {
+                        0
+                    };
                 self.inline_starts.push((id, self.text.len() + space));
                 for &child in &layout_box.children {
                     self.add_box(tree, child, style, link);
+                }
+                if has_side_space(&layout_box.style, 1) {
+                    self.side_space(text, link);
                 }
             }
             // Floats are laid out on their own, where they are in the text.
@@ -1103,9 +1118,27 @@ impl InlineCollector {
     /// next text, unless it starts a line. The first whitespace in a run is
     /// the one kept, with its style.
     fn collapsible_space(&mut self, style: TextStyle, link: Option<usize>) {
+        self.side_space(style, link);
+        self.pending_space_breaks = true;
+    }
+
+    /// Notes an inline box's side space: as [`Self::collapsible_space`],
+    /// but the line breaks there only if there is whitespace there too.
+    fn side_space(&mut self, style: TextStyle, link: Option<usize>) {
         if !self.pending_space {
             self.pending_space = true;
             self.pending_space_style = (style, link);
+            self.pending_space_breaks = false;
+        }
+    }
+
+    /// The character the waiting space is: a no-break space (drawn as a
+    /// space) if the line may not break there.
+    fn pending_space_char(&self) -> char {
+        if self.pending_space_breaks {
+            ' '
+        } else {
+            '\u{a0}'
         }
     }
 
@@ -1116,7 +1149,7 @@ impl InlineCollector {
         if self.pending_space && !self.text.is_empty() && !self.text.ends_with('\n') {
             let (space_style, space_link) = self.pending_space_style;
             self.mark(space_style, space_link);
-            self.text.push(' ');
+            self.text.push(self.pending_space_char());
         }
         self.pending_space = false;
     }
@@ -1183,6 +1216,28 @@ impl InlineCollector {
             self.text.push(ch);
         }
     }
+}
+
+/// Whether an inline box's margin, border and padding on `side` (1 for
+/// the right, 3 for the left) come to half a cell or more, and so make a
+/// space between its content and what is beside it. The space collapses
+/// with whitespace there, so words stay one cell apart. A box with a
+/// background has none: its colour sets it apart (as inline code), and a
+/// space beside punctuation reads badly. Nor does one with a background
+/// image, whose padding is room for the image (as Wikipedia's external
+/// link icons), which is not drawn. Percentages count as nothing.
+fn has_side_space(style: &ComputedStyle, side: usize) -> bool {
+    if style.background_color.alpha > 0 || style.background_image {
+        return false;
+    }
+    let margin = resolve_auto(style.margin[side], 0.0).unwrap_or(0.0);
+    let border = if style.has_border(side) {
+        style.border_width[side]
+    } else {
+        0.0
+    };
+    let padding = resolve(style.padding[side], 0.0).max(0.0);
+    margin + border + padding >= CELL_WIDTH / 2.0
 }
 
 /// Where each line of a block's collected `text` is: it is split at line

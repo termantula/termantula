@@ -71,30 +71,68 @@ pub(super) fn parse_paint(input: &mut Parser) -> Result<Paint, Error> {
     })
 }
 
-/// Parses the `background` shorthand, keeping only its colour. Images,
-/// positions and the rest are skipped for now.
-pub(super) fn parse_background_shorthand(input: &mut Parser) -> Result<Color, Error> {
+/// Parses the `background` shorthand, keeping its colour and whether it
+/// has an image. Positions, sizes and the rest are skipped for now.
+/// See https://www.w3.org/TR/css-backgrounds-3/#background
+pub(super) fn parse_background_shorthand(input: &mut Parser) -> Result<(Color, bool), Error> {
     let mut color = None;
+    let mut image = false;
     while !input.is_exhausted() {
         if let Ok(found) = input.try_parse(parse_color) {
             color = Some(found);
             continue;
         }
-        // Skip anything else, including whole functions like `url(...)`.
-        let token = input.next()?.clone();
-        if matches!(
-            token,
-            Token::Function(_) | Token::ParenthesisBlock | Token::SquareBracketBlock
-        ) {
-            input.parse_nested_block(|input| {
-                while input.next().is_ok() {}
-                Ok::<(), Error>(())
-            })?;
-        }
+        image |= skip_value_token(input)?;
     }
     // `background: url(x.png)` with no colour resets the colour to
     // transparent.
-    Ok(color.unwrap_or(Color::Rgba(TRANSPARENT)))
+    Ok((color.unwrap_or(Color::Rgba(TRANSPARENT)), image))
+}
+
+/// Parses `background-image`: whether it names an image (`url()` or a
+/// gradient) rather than `none`. The image itself is not kept.
+pub(super) fn parse_background_image(input: &mut Parser) -> Result<bool, Error> {
+    if input
+        .try_parse(|input| input.expect_ident_matching("none"))
+        .is_ok()
+    {
+        input.expect_exhausted()?;
+        return Ok(false);
+    }
+    let mut image = false;
+    while !input.is_exhausted() {
+        image |= skip_value_token(input)?;
+    }
+    if image {
+        Ok(true)
+    } else {
+        Err(input.new_error_for_next_token())
+    }
+}
+
+/// Skips one token of a value, with the whole of a function or block, and
+/// says whether it was an image: `url()` or a function such as
+/// `linear-gradient()` or `image-set()`.
+fn skip_value_token(input: &mut Parser) -> Result<bool, Error> {
+    let token = input.next()?.clone();
+    let image = match &token {
+        Token::UnquotedUrl(_) => true,
+        Token::Function(name) => {
+            let name = name.to_ascii_lowercase();
+            name == "url" || name.ends_with("gradient") || name.ends_with("image-set")
+        }
+        _ => false,
+    };
+    if matches!(
+        token,
+        Token::Function(_) | Token::ParenthesisBlock | Token::SquareBracketBlock
+    ) {
+        input.parse_nested_block(|input| {
+            while input.next().is_ok() {}
+            Ok::<(), Error>(())
+        })?;
+    }
+    Ok(image)
 }
 
 /// Fully transparent black, the initial `background-color`.

@@ -334,6 +334,24 @@ fn user_select_is_parsed_and_not_inherited() {
 }
 
 #[test]
+fn background_images_are_noted_and_not_inherited() {
+    // As Wikipedia's external links: an icon, taken away by `plainlinks`.
+    let page = Page::new(
+        "<style>a.external { background-image: url(icon.svg); padding-right: 1em }\
+         .plainlinks a.external { background: none !important }\
+         #c { background: url(x.png); background-color: red }</style>\
+         <a class=external id=e href=x><b id=inner>e</b></a>\
+         <p class=plainlinks><a class=external id=plain href=x>p</a></p><p id=c>c</p>",
+    );
+    assert!(page.style("e").background_image);
+    assert!(!page.style("inner").background_image);
+    assert!(!page.style("plain").background_image);
+    let c = page.style("c");
+    assert!(c.background_image);
+    assert_eq!(c.background_color.red, 255);
+}
+
+#[test]
 fn position_and_offsets() {
     use termantula_style::{LengthPercentageAuto as Lpa, Position};
     let page = Page::new(

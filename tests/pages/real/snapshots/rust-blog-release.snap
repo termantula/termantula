@@ -549,17 +549,18 @@ input_file: tests/pages/real/rust-blog-release.html
   Get help!                 Terms and policies         Social
 
 
-  [104]Documentation        [106]Code of Conduct       [111]Mastodon
-                                                       [112]Bluesky
-  [105]Contact the Rust     [107]Licenses              [113]YouTube
-  Team                                                 [114]Discord[115]GitHub
-                            [108]Logo Policy and
+  [104]Documentation        [106]Code of Conduct       [111] Mastodon
+                                                       [112] Bluesky
+  [105]Contact the Rust     [107]Licenses              [113] YouTube
+  Team                                                 [114] Discord
+                            [108]Logo Policy and       [115] GitHub
                             Media Guide
-                                                       RSS
-                            [109]Security
-                            Disclosures                [116]Main Blog
 
-                            [110]All Policies          [117]"Inside Rust" Blog
+                            [109]Security              RSS
+                            Disclosures
+                                                       [116]Main Blog
+                            [110]All Policies
+                                                       [117]"Inside Rust" Blog
 
 
 

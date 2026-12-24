@@ -208,6 +208,17 @@ taller one shares its first row. `calc()` works here and wherever lengths and
 percentages do, mixing them too (`calc(100% - 2em)`), and so do viewport units
 (`vw`). Not yet logical properties (`margin-inline`, `margin-block`).
 
+An inline element's margin, border and padding on its left or right side make
+one space between its text and its neighbour's when together they come to half a
+cell (4px) or more, so Read the Docs' line numbers stand apart from their code.
+Browsers add the exact width; we make at most one space, which merges with a
+space already there (so words stay one cell apart), and the line does not break
+at it unless there was whitespace there too. Percentages count as nothing. An
+element with a background colour gets no space, since its colour sets it apart
+(inline code chips beside punctuation would read `rustup ,`), and neither does
+one with a background image, whose padding holds the image we do not draw
+(Wikipedia's external link icons).
+
 ### `width`, `min-width`, `max-width`
 
 *supported.*

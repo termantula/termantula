@@ -288,6 +288,48 @@ fn spaces_collapse_across_inline_boxes() {
 }
 
 #[test]
+fn an_inline_box_keeps_its_side_space_apart_from_its_neighbours() {
+    // Half a cell (4px) or more of margin, border and padding on a side
+    // makes a space, as Read the Docs' line numbers need.
+    assert_eq!(
+        lines(
+            "<pre><span style='padding: 0 5px'>1</span>version: 2\n\
+             <span style='padding: 0 5px'>2</span>build:</pre>"
+        ),
+        [
+            (16.0, "1 version: 2".to_string()),
+            (32.0, "2 build:".to_string())
+        ]
+    );
+    assert_eq!(
+        lines(
+            "<p>a<b style='margin-right: 1em'>b</b>c<i style='border-left: 4px solid'>d</i>\
+             e<u style='padding-left: 3px'>f</u></p>"
+        ),
+        [(16.0, "ab c def".to_string())]
+    );
+    // It merges with a space already there, so words stay one cell apart.
+    assert_eq!(
+        lines("<p>use <code style='padding: 0 0.4em'>x</code> here</p>"),
+        [(16.0, "use x here".to_string())]
+    );
+    // A background sets the box apart instead, as inline code's does.
+    assert_eq!(
+        lines("<p>get <code style='background: #eee; padding: 0 6px'>rustup</code>, then</p>"),
+        [(16.0, "get rustup, then".to_string())]
+    );
+    // The line does not break there: the space glues the box to its
+    // neighbour.
+    assert_eq!(
+        lines_at(
+            "<p>abcdef <i>ghi</i><b style='margin-left: 8px'>j</b></p>",
+            80.0
+        ),
+        [(16.0, "abcdef".to_string()), (32.0, "ghi j".to_string())]
+    );
+}
+
+#[test]
 fn a_collapsed_space_stays_before_preformatted_text() {
     // As rustdoc styles inline code: `white-space: pre-wrap`.
     assert_eq!(

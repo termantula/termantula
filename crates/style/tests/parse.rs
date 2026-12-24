@@ -140,10 +140,7 @@ fn parses_css_wide_keywords() {
     );
     assert_eq!(
         value("background: unset"),
-        Some(Value::Keyword(
-            Property::BackgroundColor,
-            CssWideKeyword::Unset
-        ))
+        Some(Value::Keyword(Property::Background, CssWideKeyword::Unset))
     );
     assert_eq!(value("color: inherit red"), None);
 }
@@ -264,12 +261,37 @@ fn parses_background() {
     );
     assert_eq!(
         value("background: url(x.png) no-repeat #123456"),
-        Some(Value::BackgroundColor(rgb(0x12, 0x34, 0x56)))
+        Some(Value::Background(rgb(0x12, 0x34, 0x56), true))
     );
     assert_eq!(
         value("background: url(x.png)"),
-        Some(Value::BackgroundColor(Color::Rgba(TRANSPARENT)))
+        Some(Value::Background(Color::Rgba(TRANSPARENT), true))
     );
+    assert_eq!(
+        value("background: none !important"),
+        Some(Value::Background(Color::Rgba(TRANSPARENT), false))
+    );
+    assert_eq!(
+        value("background: linear-gradient(red, blue) red"),
+        Some(Value::Background(rgb(255, 0, 0), true))
+    );
+}
+
+#[test]
+fn parses_background_image() {
+    assert_eq!(
+        value("background-image: url(icon.svg)"),
+        Some(Value::BackgroundImage(true))
+    );
+    assert_eq!(
+        value("background-image: url(a.png), -webkit-image-set(\"b.png\" 1x)"),
+        Some(Value::BackgroundImage(true))
+    );
+    assert_eq!(
+        value("background-image: none"),
+        Some(Value::BackgroundImage(false))
+    );
+    assert_eq!(value("background-image: red"), None);
 }
 
 #[test]
