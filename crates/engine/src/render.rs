@@ -38,8 +38,38 @@ impl Default for RenderOptions {
 #[derive(Debug, Clone, PartialEq, Eq)]
 pub struct Rendered {
     title: Option<String>,
-    lines: Vec<String>,
+    lines: Vec<Vec<Span>>,
     links: Vec<RenderedLink>,
+}
+
+/// A stretch of [`Rendered`] text in one style.
+#[derive(Debug, Clone, PartialEq, Eq)]
+pub struct Span {
+    /// The text. Wide characters (as in CJK) take two columns.
+    pub text: String,
+    /// How it looks.
+    pub style: SpanStyle,
+}
+
+/// How a [`Span`] looks. The page's colours are not given: whether they are
+/// readable depends on the screen they are shown on.
+///
+/// More may be added later. It is `#[non_exhaustive]`, so a program can
+/// read it but not build one, and a new field won't break that program.
+#[derive(Debug, Clone, Copy, Default, PartialEq, Eq)]
+#[non_exhaustive]
+pub struct SpanStyle {
+    /// Bold (a font weight of 600 or more).
+    pub bold: bool,
+    /// Italic (or oblique).
+    pub italic: bool,
+    /// Underlined.
+    pub underline: bool,
+    /// Struck through.
+    pub line_through: bool,
+    /// The number of the link it is part of, its `[number]` included, as in
+    /// [`Rendered::links`].
+    pub link: Option<usize>,
 }
 
 /// A link in [`Rendered`] text, shown there as `[number]` before its text.
@@ -63,10 +93,19 @@ impl Rendered {
     pub fn text(&self) -> String {
         let mut text = String::new();
         for line in &self.lines {
-            text.push_str(line);
+            for span in line {
+                text.push_str(&span.text);
+            }
             text.push('\n');
         }
         text
+    }
+
+    /// The same text as [`Rendered::text`], each line as spans of text in
+    /// one style, for a program that shows styles (with terminal codes,
+    /// HTML or its own widgets). A blank line has no spans.
+    pub fn lines(&self) -> &[Vec<Span>] {
+        &self.lines
     }
 
     /// The links in the text, in order of their numbers.
@@ -87,8 +126,20 @@ pub fn render(html: &str, base: &Url, options: &RenderOptions) -> Rendered {
     // The height only matters to `vh` lengths and media queries.
     let page = Page::from_html(html, base.clone(), viewport_for_cells(columns, 24));
     let list = page.paint(columns);
-    let mut lines = paint::Grid::new(&list).lines();
-    while lines.last().is_some_and(|line| line.trim().is_empty()) {
+    let grid = paint::Grid::new(&list);
+    // The number of each link in `list.links`, by its index there.
+    let numbers: Vec<Option<usize>> = list
+        .links
+        .iter()
+        .map(|link| match &link.target {
+            paint::Target::Url { number, .. } => Some(*number),
+            paint::Target::Control(_) => None,
+        })
+        .collect();
+    let mut lines: Vec<Vec<Span>> = (0..grid.len())
+        .map(|row| spans(grid.row(row), &numbers))
+        .collect();
+    while lines.last().is_some_and(Vec::is_empty) {
         lines.pop();
     }
     let mut links: Vec<RenderedLink> = Vec::new();
@@ -108,4 +159,38 @@ pub fn render(html: &str, base: &Url, options: &RenderOptions) -> Rendered {
         lines,
         links,
     }
+}
+
+/// A row of cells as spans, one for each run of cells in the same style,
+/// without spaces at the end. `numbers` gives each link's number.
+fn spans(cells: &[paint::Cell], numbers: &[Option<usize>]) -> Vec<Span> {
+    let mut spans: Vec<Span> = Vec::new();
+    for cell in cells {
+        let style = SpanStyle {
+            bold: cell.style.bold,
+            italic: cell.style.italic,
+            underline: cell.style.underline,
+            line_through: cell.style.line_through,
+            link: cell
+                .link
+                .and_then(|index| numbers.get(index).copied().flatten()),
+        };
+        match spans.last_mut() {
+            Some(last) if last.style == style => last.text.push_str(&cell.symbol),
+            _ => spans.push(Span {
+                text: cell.symbol.clone(),
+                style,
+            }),
+        }
+    }
+    // Spaces at the end go, and spans left empty with them.
+    while let Some(last) = spans.last_mut() {
+        let kept = last.text.trim_end().len();
+        last.text.truncate(kept);
+        if !last.text.is_empty() {
+            break;
+        }
+        spans.pop();
+    }
+    spans
 }

@@ -32,7 +32,7 @@ pub use loader::{Load, Loaded, Loader, Ticket};
 pub use net::{Client, FetchError, Initiator, Post, Response, Storage};
 pub use net::{DEFAULT_SEARCH_URL, address_from_input, default_cookie_file, default_storage_file};
 pub use page_thread::{Frame, PageHandle, Reply, Request, Spawner, Timers, Update, View};
-pub use render::{RenderOptions, Rendered, RenderedLink, render};
+pub use render::{RenderOptions, Rendered, RenderedLink, Span, SpanStyle, render};
 pub use script::{FetchRequest, Level, Message};
 pub use style::Viewport;
 use url::Url;

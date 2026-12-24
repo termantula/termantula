@@ -130,7 +130,13 @@ for link in rendered.links() {
 }
 ```
 
-A small feed reader built on it shows each item of an RSS or Atom feed:
+`rendered.lines()` gives the same text as spans with their style (bold, italic,
+underlined, struck through, link number), to show with terminal codes, HTML or
+your own widgets. Page colours are left out, since whether they are readable
+depends on your screen.
+
+A small feed reader built on it shows each item of an RSS or Atom feed, styled
+on a terminal:
 
     cargo run -p termantula-engine --example feeds -- crates/engine/examples/sample-feed.xml
 

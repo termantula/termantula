@@ -83,3 +83,36 @@ fn empty_html_gives_no_text() {
     assert_eq!(rendered.title(), None);
     assert!(rendered.links().is_empty());
 }
+
+#[test]
+fn lines_give_the_text_as_styled_spans() {
+    let rendered = render(
+        "<p>Plain <b>bold</b> <em>it</em> <a href=x>link</a> <s>gone</s> <u>under</u>  </p>",
+        &base(),
+        &RenderOptions::default(),
+    );
+    let line = &rendered.lines()[0];
+    let joined: String = line.iter().map(|span| span.text.as_str()).collect();
+    assert_eq!(format!("{joined}\n"), rendered.text());
+    let find = |text: &str| match line.iter().find(|span| span.text == text) {
+        Some(span) => span.style,
+        None => panic!("no span {text:?} in {line:?}"),
+    };
+    assert!(find("bold").bold);
+    assert!(find("it").italic);
+    assert!(find("gone").line_through);
+    assert!(find("under").underline);
+    // The link's number is part of it.
+    assert_eq!(find("[1]link").link, Some(1));
+    assert_eq!(find("Plain ").link, None);
+    assert!(!find("Plain ").bold);
+    // No spaces at the end of the line.
+    assert!(line.last().is_some_and(|span| span.text == "under"));
+}
+
+#[test]
+fn blank_lines_have_no_spans() {
+    let rendered = render("<p>one</p><p>two</p>", &base(), &RenderOptions::default());
+    assert_eq!(rendered.text(), "one\n\ntwo\n");
+    assert!(rendered.lines()[1].is_empty());
+}

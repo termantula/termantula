@@ -7,11 +7,18 @@
 //! ```text
 //! cargo run -p termantula-engine --example feeds -- crates/engine/examples/sample-feed.xml
 //! cargo run -p termantula-engine --example feeds -- --columns 60 feed.xml
+//! cargo run -p termantula-engine --example feeds -- --plain feed.xml | less
 //! ```
+//!
+//! On a terminal, text is shown bold, italic, underlined or struck through
+//! as the HTML says, with terminal codes the example writes itself from the
+//! engine's styled spans. `--plain` (or output to a file or pipe) leaves
+//! them out.
 
+use std::io::IsTerminal;
 use std::process::ExitCode;
 
-use termantula_engine::{RenderOptions, render};
+use termantula_engine::{RenderOptions, Span, render};
 use url::Url;
 
 /// One item of a feed, as read from its XML.
@@ -36,6 +43,7 @@ struct Feed {
 
 fn main() -> ExitCode {
     let mut columns = 80;
+    let mut styled = std::io::stdout().is_terminal();
     let mut path = None;
     let mut args = std::env::args().skip(1);
     while let Some(arg) = args.next() {
@@ -44,6 +52,8 @@ fn main() -> ExitCode {
                 Some(value) => columns = value,
                 None => return usage("--columns needs a number"),
             }
+        } else if arg == "--plain" {
+            styled = false;
         } else {
             path = Some(arg);
         }
@@ -60,7 +70,7 @@ fn main() -> ExitCode {
     };
     match read_feed(&xml) {
         Ok(feed) => {
-            print!("{}", show_feed(&feed, columns));
+            print!("{}", show_feed(&feed, columns, styled));
             ExitCode::SUCCESS
         }
         Err(error) => {
@@ -71,7 +81,7 @@ fn main() -> ExitCode {
 }
 
 fn usage(problem: &str) -> ExitCode {
-    eprintln!("feeds: {problem}\nusage: feeds [--columns N] <feed.xml>");
+    eprintln!("feeds: {problem}\nusage: feeds [--columns N] [--plain] <feed.xml>");
     ExitCode::FAILURE
 }
 
@@ -187,20 +197,26 @@ fn escape(text: &str) -> String {
 }
 
 /// The feed as text: its title, then each item with its title, date and
-/// link, its rendered content, and the addresses of the links in it.
-fn show_feed(feed: &Feed, columns: usize) -> String {
+/// link, its rendered content, and the addresses of the links in it. If
+/// `styled`, with terminal codes for bold, italic and the rest.
+fn show_feed(feed: &Feed, columns: usize, styled: bool) -> String {
     let options = RenderOptions::default().columns(columns);
     let mut out = String::new();
-    out.push_str(&feed.title);
+    let title = without_controls(&feed.title);
+    out.push_str(&title);
     out.push('\n');
-    out.push_str(&"=".repeat(feed.title.chars().count()));
+    out.push_str(&"=".repeat(title.chars().count()));
     out.push('\n');
     for item in &feed.items {
         out.push('\n');
-        out.push_str(&item.title);
-        out.push('\n');
+        let title = without_controls(&item.title);
+        if styled {
+            out.push_str(&format!("{BOLD}{title}{RESET}\n"));
+        } else {
+            out.push_str(&format!("{title}\n"));
+        }
         for line in [&item.date, &item.link].into_iter().flatten() {
-            out.push_str(line);
+            out.push_str(&without_controls(line));
             out.push('\n');
         }
         out.push('\n');
@@ -212,15 +228,61 @@ fn show_feed(feed: &Feed, columns: usize) -> String {
             .and_then(|link| Url::parse(link).ok())
             .unwrap_or_else(blank);
         let rendered = render(&item.html, &base, &options);
-        out.push_str(&rendered.text());
+        if styled {
+            for line in rendered.lines() {
+                out.push_str(&styled_line(line));
+                out.push('\n');
+            }
+        } else {
+            out.push_str(&rendered.text());
+        }
         if !rendered.links().is_empty() {
             out.push('\n');
             for link in rendered.links() {
-                out.push_str(&format!("  [{}] {}\n", link.number, link.url));
+                let url = without_controls(&link.url);
+                out.push_str(&format!("  [{}] {url}\n", link.number));
             }
         }
     }
     out
+}
+
+/// The terminal code that turns on bold text.
+const BOLD: &str = "\x1b[1m";
+/// The terminal code that goes back to plain text.
+const RESET: &str = "\x1b[0m";
+
+/// A line of spans with terminal codes (ANSI "SGR" codes) for their
+/// styles: 1 bold, 3 italic, 4 underlined, 9 struck through.
+fn styled_line(spans: &[Span]) -> String {
+    let mut out = String::new();
+    for span in spans {
+        let style = span.style;
+        let codes: Vec<&str> = [
+            (style.bold, "1"),
+            (style.italic, "3"),
+            (style.underline, "4"),
+            (style.line_through, "9"),
+        ]
+        .into_iter()
+        .filter_map(|(on, code)| on.then_some(code))
+        .collect();
+        if codes.is_empty() {
+            out.push_str(&span.text);
+        } else {
+            out.push_str(&format!("\x1b[{}m{}{RESET}", codes.join(";"), span.text));
+        }
+    }
+    out
+}
+
+/// `text` without control characters. The feed's own text (titles, dates,
+/// links) goes to the terminal as it is, so it must not hold any: XML
+/// allows C1 controls such as U+009B, which some terminals read as the
+/// start of a code. (The engine already leaves them out of what it
+/// renders.)
+fn without_controls(text: &str) -> String {
+    text.chars().filter(|c| !c.is_control()).collect()
 }
 
 /// `about:blank`, the base for an item with no page to resolve links on.
@@ -284,7 +346,7 @@ mod tests {
             panic!("the RSS sample is a feed");
         };
         assert_eq!(
-            show_feed(&feed, 40),
+            show_feed(&feed, 40, false),
             "A blog\n======\n\nHello\nThu, 24 Dec 2026 10:00:00 GMT\n\
              https://blog.example/hello/\n\n\
              The full post, with [1]a link.\n\n  [1] https://blog.example/hello/more\n"
@@ -302,10 +364,41 @@ mod tests {
             Some("https://notes.example/b")
         );
         assert_eq!(
-            show_feed(&feed, 40),
+            show_feed(&feed, 40, false),
             "Notes\n=====\n\nPlain\n2026-12-24T10:00:00Z\n\n1 < 2, as text\n\n\
              Marked up\nhttps://notes.example/b\n\n   * one\n"
         );
+    }
+
+    #[test]
+    fn styles_are_shown_with_terminal_codes() {
+        let Ok(feed) = read_feed(RSS) else {
+            panic!("the RSS sample is a feed");
+        };
+        let shown = show_feed(&feed, 40, true);
+        assert!(shown.contains("\x1b[1mHello\x1b[0m\n"), "{shown:?}");
+        assert!(shown.contains("The \x1b[3mfull\x1b[0m post"), "{shown:?}");
+    }
+
+    #[test]
+    fn the_feeds_own_text_has_no_control_characters() {
+        let feed = Feed {
+            title: "Title\u{9b}2J".to_string(),
+            link: None,
+            items: vec![Item {
+                title: "Item\u{85}".to_string(),
+                link: Some("https://x.example/\u{9b}".to_string()),
+                date: Some("today\u{90}".to_string()),
+                html: String::new(),
+            }],
+        };
+        let shown = show_feed(&feed, 40, true);
+        assert!(
+            !shown
+                .chars()
+                .any(|c| c.is_control() && c != '\n' && c != '\x1b')
+        );
+        assert!(shown.starts_with("Title2J\n"), "{shown:?}");
     }
 
     #[test]
