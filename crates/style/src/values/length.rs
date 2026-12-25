@@ -280,7 +280,7 @@ pub(super) fn parse_max_width(input: &mut Parser) -> Result<Option<LengthPercent
 
 /// Parses `min-width`: `auto` (which is 0 for the block boxes we lay out),
 /// or a length or percentage that is not negative.
-/// See https://www.w3.org/TR/css-sizing-3/#min-size-auto
+/// See <https://www.w3.org/TR/css-sizing-3/#min-size-auto>
 pub(super) fn parse_min_width(input: &mut Parser) -> Result<LengthPercentage, Error> {
     if input
         .try_parse(|input| input.expect_ident_matching("auto"))
@@ -293,7 +293,7 @@ pub(super) fn parse_min_width(input: &mut Parser) -> Result<LengthPercentage, Er
 
 /// Parses a shorthand of one to four values, such as `margin: 1em auto`, as
 /// top, right, bottom and left.
-/// See https://www.w3.org/TR/css-box-4/#margin-shorthand
+/// See <https://www.w3.org/TR/css-box-4/#margin-shorthand>
 pub(super) fn parse_four<T: Copy>(
     input: &mut Parser,
     parse_one: fn(&mut Parser) -> Result<T, Error>,

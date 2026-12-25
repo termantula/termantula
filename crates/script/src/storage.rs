@@ -1,7 +1,7 @@
 //! `localStorage` and `sessionStorage`: the native functions storage.js
 //! is built on. They keep items for the page's origin in the stores the
 //! browser gave (see [`crate::Scripts::set_storage`]).
-//! See https://html.spec.whatwg.org/multipage/webstorage.html
+//! See <https://html.spec.whatwg.org/multipage/webstorage.html>
 
 use std::sync::Arc;
 

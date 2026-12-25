@@ -179,7 +179,7 @@ impl Stopper {
 
 /// What kind of script a `<script>` holds: a classic script, or a module
 /// (`type="module"`).
-/// See https://html.spec.whatwg.org/multipage/webappapis.html#concept-script
+/// See <https://html.spec.whatwg.org/multipage/webappapis.html#concept-script>
 #[derive(Debug, Clone, Copy, PartialEq, Eq)]
 pub enum ScriptKind {
     /// A classic script: not strict unless it asks to be, and its
@@ -692,7 +692,7 @@ impl Scripts {
     /// `state` (from [`PageRequest::History`]), or `null`; and they hear
     /// `popstate`, then `hashchange` if the `#fragment` changed, for at
     /// most 100 ms in all.
-    /// See https://html.spec.whatwg.org/multipage/browsing-the-web.html#updating-the-document
+    /// See <https://html.spec.whatwg.org/multipage/browsing-the-web.html#updating-the-document>
     pub fn moved_within(&mut self, url: &Url, state: Option<u64>, document: &mut Document) {
         let old = {
             let mut urls = lock(&self.shared.urls);

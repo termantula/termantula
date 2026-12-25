@@ -104,12 +104,12 @@ pub struct Element {
     /// For an element with a custom element's name (`<my-widget>`):
     /// whether a script has defined it and made it one, so it matches
     /// `:defined`.
-    /// See https://dom.spec.whatwg.org/#concept-element-custom-element-state
+    /// See <https://dom.spec.whatwg.org/#concept-element-custom-element-state>
     custom_defined: bool,
 }
 
 /// Where a `<script>` element stands.
-/// See https://html.spec.whatwg.org/multipage/scripting.html#script-processing-model
+/// See <https://html.spec.whatwg.org/multipage/scripting.html#script-processing-model>
 #[derive(Debug, Clone, Copy, Default)]
 struct ScriptFlags {
     /// Made by the parser, which runs it when it reaches its end; not when
@@ -121,7 +121,7 @@ struct ScriptFlags {
 
 /// What the user has changed in a form control. `None` means unchanged:
 /// the control still has the value or checkedness its markup gives it.
-/// See https://html.spec.whatwg.org/multipage/form-control-infrastructure.html#concept-fe-dirty
+/// See <https://html.spec.whatwg.org/multipage/form-control-infrastructure.html#concept-fe-dirty>
 #[derive(Debug, Clone, Default)]
 struct ControlState {
     /// A text field's or textarea's value.
@@ -157,7 +157,7 @@ impl Document {
     /// whose scripts run (`scripting`) or not. The difference is
     /// `<noscript>`: with scripts, its content is one piece of text, never
     /// shown; without, it is parsed as HTML, to be shown. See
-    /// https://html.spec.whatwg.org/multipage/parsing.html#scripting-flag
+    /// <https://html.spec.whatwg.org/multipage/parsing.html#scripting-flag>
     ///
     /// To run scripts as they are parsed, as browsers do, use [`Parser`].
     pub fn parse_with_scripting(html: &str, scripting: bool) -> Document {
@@ -165,7 +165,7 @@ impl Document {
     }
 
     /// The first element, in document order, whose `id` is `wanted`.
-    /// See https://dom.spec.whatwg.org/#dom-nonelementparentnode-getelementbyid
+    /// See <https://dom.spec.whatwg.org/#dom-nonelementparentnode-getelementbyid>
     pub fn element_by_id(&self, wanted: &str) -> Option<NodeId> {
         let mut stack = vec![self.root()];
         while let Some(id) = stack.pop() {
@@ -184,7 +184,7 @@ impl Document {
     /// Whether the page is in quirks mode: it has no doctype, or an old
     /// one, so browsers render it as they did before the standards (a
     /// few style rules change). "Limited quirks" pages are not counted.
-    /// See https://dom.spec.whatwg.org/#concept-document-quirks
+    /// See <https://dom.spec.whatwg.org/#concept-document-quirks>
     pub fn is_quirks_mode(&self) -> bool {
         self.quirks_mode
     }
@@ -335,14 +335,14 @@ impl Element {
 
     /// Whether the element matches `:defined`: every element does except
     /// one with a custom element's name that no script has defined yet.
-    /// See https://html.spec.whatwg.org/multipage/semantics-other.html#selector-defined
+    /// See <https://html.spec.whatwg.org/multipage/semantics-other.html#selector-defined>
     pub fn is_defined(&self) -> bool {
         self.custom_defined || !self.is_html() || !is_custom_element_name(self.name())
     }
 
     /// For a `<template>`, the fragment that holds its contents, which are
     /// not part of the page.
-    /// See https://html.spec.whatwg.org/multipage/scripting.html#template-contents
+    /// See <https://html.spec.whatwg.org/multipage/scripting.html#template-contents>
     pub fn template_contents(&self) -> Option<NodeId> {
         self.template_contents
     }
@@ -364,7 +364,7 @@ impl Element {
 /// Whether `name` can name a custom element: it starts with a lowercase
 /// ASCII letter, has a hyphen, has no uppercase ASCII letters, and isn't
 /// one of the hyphenated names SVG and MathML already use.
-/// See https://html.spec.whatwg.org/multipage/custom-elements.html#valid-custom-element-name
+/// See <https://html.spec.whatwg.org/multipage/custom-elements.html#valid-custom-element-name>
 pub fn is_custom_element_name(name: &str) -> bool {
     const RESERVED: [&str; 8] = [
         "annotation-xml",

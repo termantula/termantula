@@ -10,7 +10,7 @@ use super::{BoxId, BoxKind, Builder, Target};
 use crate::wrap::display_width;
 
 /// How many characters a text field shows when its `size` doesn't say.
-/// See https://html.spec.whatwg.org/multipage/input.html#attr-input-size
+/// See <https://html.spec.whatwg.org/multipage/input.html#attr-input-size>
 const DEFAULT_SIZE: usize = 20;
 
 /// A no-break space: padding that neither collapses nor lets a line break.
@@ -61,7 +61,7 @@ impl Builder<'_> {
     /// The name of element `id` for screen readers, if it has one apart
     /// from its content: the text of the elements its `aria-labelledby`
     /// names (even if hidden), else its `aria-label`, else its `title`.
-    /// See https://www.w3.org/TR/accname-1.2/#computation-steps
+    /// See <https://www.w3.org/TR/accname-1.2/#computation-steps>
     fn accessible_name(&self, id: NodeId, element: &Element) -> Option<String> {
         let mut name = String::new();
         for label in element
@@ -254,7 +254,7 @@ impl Builder<'_> {
     /// selected in its place, as clicking a label uses its control. Sites
     /// hide checkboxes and show their labels as buttons, to open menus
     /// without JavaScript.
-    /// See https://html.spec.whatwg.org/multipage/forms.html#the-label-element
+    /// See <https://html.spec.whatwg.org/multipage/forms.html#the-label-element>
     pub(super) fn add_label(&mut self, label_box: BoxId, id: NodeId, element: &Element) {
         let control = match element.attribute("for") {
             Some(target) => self.document.element_by_id(target),

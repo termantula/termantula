@@ -18,7 +18,7 @@ impl Document {
     ///
     /// It is parsed as for a page whose scripts run, since only scripts
     /// parse fragments.
-    /// See https://html.spec.whatwg.org/multipage/parsing.html#parsing-html-fragments
+    /// See <https://html.spec.whatwg.org/multipage/parsing.html#parsing-html-fragments>
     pub fn parse_fragment(&mut self, context: NodeId, html: &str) -> NodeId {
         // A shadow root's HTML is parsed as if inside its host.
         let context = self
@@ -68,7 +68,7 @@ impl Document {
     /// Replaces what is inside element `id` with `html`, parsed inside it
     /// as [`Document::parse_fragment`] parses: its `innerHTML` setter.
     /// For a `<template>`, its contents are replaced.
-    /// See https://html.spec.whatwg.org/multipage/dynamic-markup-insertion.html#dom-element-innerhtml
+    /// See <https://html.spec.whatwg.org/multipage/dynamic-markup-insertion.html#dom-element-innerhtml>
     pub fn set_inner_html(&mut self, id: NodeId, html: &str) {
         let fragment = self.parse_fragment(id, html);
         let target = match self.node(id).as_element() {
@@ -103,7 +103,7 @@ impl Document {
 
     /// What is inside node `id`, written as HTML: its `innerHTML`. For a
     /// `<template>`, that is its contents.
-    /// See https://html.spec.whatwg.org/multipage/parsing.html#serialising-html-fragments
+    /// See <https://html.spec.whatwg.org/multipage/parsing.html#serialising-html-fragments>
     pub fn inner_html(&self, id: NodeId) -> String {
         let mut html = String::new();
         for &child in self.serialized_children(id).iter().rev() {
@@ -113,7 +113,7 @@ impl Document {
     }
 
     /// Node `id` and what is inside it, written as HTML: its `outerHTML`.
-    /// See https://html.spec.whatwg.org/multipage/dynamic-markup-insertion.html#dom-element-outerhtml
+    /// See <https://html.spec.whatwg.org/multipage/dynamic-markup-insertion.html#dom-element-outerhtml>
     pub fn outer_html(&self, id: NodeId) -> String {
         let mut html = String::new();
         self.serialize(id, &mut html);
@@ -202,7 +202,7 @@ impl Document {
 }
 
 /// Whether HTML element `name` never has contents, so has no end tag.
-/// See https://html.spec.whatwg.org/multipage/syntax.html#void-elements
+/// See <https://html.spec.whatwg.org/multipage/syntax.html#void-elements>
 fn is_void(name: &str) -> bool {
     matches!(
         name,
@@ -238,7 +238,7 @@ fn is_raw_text(name: &str) -> bool {
 
 /// Writes `text` to `html` with the characters HTML gives meaning to
 /// escaped, and in an attribute value (`attribute`), quotes too.
-/// See https://html.spec.whatwg.org/multipage/parsing.html#escapingString
+/// See <https://html.spec.whatwg.org/multipage/parsing.html#escapingString>
 fn escape(text: &str, attribute: bool, html: &mut String) {
     for c in text.chars() {
         match c {

@@ -1,7 +1,7 @@
 //! Parsing a document a piece at a time, as browsers do: the parser stops
 //! at the end of each `<script>` element, so the browser can run it before
 //! the rest of the page is parsed.
-//! See https://html.spec.whatwg.org/multipage/parsing.html#scriptEndTag
+//! See <https://html.spec.whatwg.org/multipage/parsing.html#scriptEndTag>
 
 use std::collections::VecDeque;
 
@@ -94,7 +94,7 @@ impl Parser {
     /// its own, the rest waits, and that script is the next
     /// [`Parser::next_script`] gives (once the script writing has run);
     /// text written meanwhile comes after the rest.
-    /// See https://html.spec.whatwg.org/multipage/dynamic-markup-insertion.html#document-write-steps
+    /// See <https://html.spec.whatwg.org/multipage/dynamic-markup-insertion.html#document-write-steps>
     pub fn write(&mut self, text: &str) {
         if self.ended {
             return;

@@ -2,8 +2,8 @@
 //! how each item grows, shrinks and lines up. The gaps (`gap`, `row-gap`,
 //! `column-gap`) and the other alignment properties (`justify-items`,
 //! `place-items` and so on) are here too, as grid layout shares them.
-//! See https://www.w3.org/TR/css-flexbox-1/ and
-//! https://www.w3.org/TR/css-align-3/
+//! See <https://www.w3.org/TR/css-flexbox-1/> and
+//! <https://www.w3.org/TR/css-align-3/>
 
 use cssparser::{Parser, Token};
 
@@ -678,7 +678,7 @@ fn parse_basis(input: &mut Parser) -> Result<FlexBasis, Error> {
 /// Parses the `flex` shorthand: `none`, `auto`, or a grow factor with an
 /// optional shrink factor, and a basis, either or both. A grow or shrink
 /// factor left out is 1; a basis left out is 0.
-/// See https://www.w3.org/TR/css-flexbox-1/#flex-property
+/// See <https://www.w3.org/TR/css-flexbox-1/#flex-property>
 fn parse_flex(input: &mut Parser) -> Result<(f32, f32, FlexBasis), Error> {
     if let Ok(keyword) = input.try_parse(|input| -> Result<_, Error> {
         let ident = input.expect_ident_cloned()?;

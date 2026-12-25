@@ -1,7 +1,7 @@
 //! The cascade: deciding which declarations apply to each element, and
 //! working out every element's computed style.
 //!
-//! See https://www.w3.org/TR/css-cascade-4/
+//! See <https://www.w3.org/TR/css-cascade-4/>
 
 use std::collections::HashMap;
 use std::rc::Rc;
@@ -29,8 +29,8 @@ const USER_AGENT_CSS: &str = include_str!("ua.css");
 /// (see [`Document::is_quirks_mode`]). Old pages lay out with tables, and
 /// a table doesn't inherit its parent's font or alignment: a `<center>`
 /// around one centres it but not its text.
-/// See https://html.spec.whatwg.org/multipage/rendering.html#tables-2 and
-/// https://html.spec.whatwg.org/multipage/rendering.html#flow-content-3
+/// See <https://html.spec.whatwg.org/multipage/rendering.html#tables-2> and
+/// <https://html.spec.whatwg.org/multipage/rendering.html#flow-content-3>
 const QUIRKS_CSS: &str = "
 table {
   font-weight: initial; font-style: initial; font-variant: initial;
@@ -972,7 +972,7 @@ impl<'a> Cascade<'a> {
 
 /// The style of element `id`'s `::before` or `::after` (`name`), if any
 /// rule of `scopes` is for it. It inherits from the element's `style`.
-/// See https://www.w3.org/TR/css-pseudo-4/#generated-content
+/// See <https://www.w3.org/TR/css-pseudo-4/#generated-content>
 fn pseudo_style(
     document: &Document,
     id: NodeId,
@@ -1001,14 +1001,14 @@ fn pseudo_style(
 }
 
 /// Where a declaration comes from, in increasing order of priority.
-/// See https://www.w3.org/TR/css-cascade-4/#cascade-origin
+/// See <https://www.w3.org/TR/css-cascade-4/#cascade-origin>
 #[derive(Debug, Clone, Copy, PartialEq, Eq, PartialOrd, Ord)]
 enum Origin {
     /// Normal declarations of the browser's own stylesheet.
     UserAgent,
     /// The page's presentational hints, such as `<td align="right">`:
     /// the page's, but beaten by any of its rules.
-    /// See https://www.w3.org/TR/css-cascade-4/#preshint
+    /// See <https://www.w3.org/TR/css-cascade-4/#preshint>
     PresentationalHint,
     /// Normal declarations of the page.
     Author,
@@ -1026,7 +1026,7 @@ struct Precedence {
     /// For declarations from different trees (a shadow tree's rules for
     /// its host, or for the elements its slots show): normal ones from the
     /// element's own tree win, and `!important` ones from the other tree.
-    /// See https://drafts.csswg.org/css-cascade-5/#cascade-context
+    /// See <https://drafts.csswg.org/css-cascade-5/#cascade-context>
     context: bool,
     /// Whether it comes from a `style` attribute, which beats any selector.
     style_attribute: bool,
@@ -1183,7 +1183,7 @@ fn cascade<'a>(
 /// are in the order they are first named, across the stylesheets in order;
 /// a layer's own rules come after those of the layers inside it, and rules
 /// in no layer come last of all. Later places win.
-/// See https://drafts.csswg.org/css-cascade-5/#layer-ordering
+/// See <https://drafts.csswg.org/css-cascade-5/#layer-ordering>
 fn layer_ranks(sheets: &[Stylesheet]) -> HashMap<LayerPath, u32> {
     /// A layer, with the layers inside it in the order they were named.
     #[derive(Default)]
@@ -1512,7 +1512,7 @@ fn apply_keyword(
 }
 
 /// The numeric weight for a `font-weight` value, given the parent's weight.
-/// See https://www.w3.org/TR/css-fonts-4/#relative-weights
+/// See <https://www.w3.org/TR/css-fonts-4/#relative-weights>
 fn resolve_weight(weight: FontWeight, parent: u16) -> u16 {
     match weight {
         FontWeight::Weight(weight) => weight,

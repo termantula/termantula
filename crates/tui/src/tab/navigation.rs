@@ -161,7 +161,7 @@ impl Tab {
     }
 
     /// Scrolls to the element named by the URL's `#fragment`, if it has one.
-    /// See https://html.spec.whatwg.org/multipage/browsing-the-web.html#scroll-to-the-fragment-identifier
+    /// See <https://html.spec.whatwg.org/multipage/browsing-the-web.html#scroll-to-the-fragment-identifier>
     pub(super) fn jump_to_fragment(&mut self) -> Outcome {
         let Some(fragment) = self.url.fragment() else {
             return Outcome::Done;

@@ -8,7 +8,7 @@
 //! then it waits in [`Flow::absolute`], with where it would have been in
 //! the normal flow (its "static position"), for when it gives no `top` or
 //! `left`.
-//! See https://www.w3.org/TR/css-position-3/
+//! See <https://www.w3.org/TR/css-position-3/>
 
 use style::{BoxSizing, ComputedStyle, LengthPercentage, LengthPercentageAuto, Position};
 
@@ -160,7 +160,7 @@ impl Flow<'_> {
 
     /// Lays out absolutely positioned box `pending.id` in a containing
     /// block whose padding box is `block`.
-    /// See https://www.w3.org/TR/CSS2/visudet.html#abs-non-replaced-width
+    /// See <https://www.w3.org/TR/CSS2/visudet.html#abs-non-replaced-width>
     fn absolute_box(&mut self, pending: Pending, block: Rect) {
         let id = pending.id;
         let mut style = self.tree.get(id).style.clone();

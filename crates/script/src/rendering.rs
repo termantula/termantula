@@ -7,8 +7,8 @@
 //! Layout gives borders no room (the terminal doesn't draw them, except
 //! tables' lines), so here, as on screen, an element's border box is its
 //! padding box.
-//! See https://drafts.csswg.org/cssom/#resolved-values and
-//! https://drafts.csswg.org/cssom-view/
+//! See <https://drafts.csswg.org/cssom/#resolved-values> and
+//! <https://drafts.csswg.org/cssom-view/>
 
 use std::collections::HashMap;
 use std::sync::Arc;

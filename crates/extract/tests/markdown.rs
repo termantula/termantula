@@ -6,7 +6,7 @@ use termantula_extract::Source;
 use url::Url;
 
 /// A page, parsed and styled for a screen and for print, as if it came
-/// from https://example.com/dir/page.
+/// from <https://example.com/dir/page>.
 struct Page {
     document: Document,
     styles: Styles,

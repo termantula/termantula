@@ -10,7 +10,7 @@
 //! Like the DOM, the tree is an arena: a `Vec` of boxes addressed by
 //! [`BoxId`].
 //!
-//! See https://www.w3.org/TR/CSS2/visuren.html#box-gen
+//! See <https://www.w3.org/TR/CSS2/visuren.html#box-gen>
 
 use std::fmt::Write;
 
@@ -299,7 +299,7 @@ enum Start {
 /// A list we are inside: the number of its next item. Every list counts
 /// its items, whatever its markers; `list-style-type` says how a number
 /// is shown, if it is.
-/// See https://www.w3.org/TR/css-lists-3/#list-item-counter
+/// See <https://www.w3.org/TR/css-lists-3/#list-item-counter>
 struct List {
     next: i64,
 }
@@ -693,7 +693,7 @@ impl Builder<'_> {
     /// Sets how many columns and rows the box `new` of a `<td>` or `<th>`
     /// spans. (A function of its own, as `element_boxes` is on the path of
     /// recursion: the less it holds, the deeper the page can nest.)
-    /// See https://html.spec.whatwg.org/multipage/tables.html#attributes-common-to-td-and-th-elements
+    /// See <https://html.spec.whatwg.org/multipage/tables.html#attributes-common-to-td-and-th-elements>
     fn set_spans(&mut self, new: BoxId, element: &Element) {
         let span = |name: &str| {
             element
@@ -830,7 +830,7 @@ impl Builder<'_> {
     /// it is nearly always a decoration. Replaced elements such as images
     /// and form fields have none, as in browsers. One with no text has no
     /// box, unless it is a flex or grid item, which takes its room.
-    /// See https://www.w3.org/TR/css-pseudo-4/#generated-content
+    /// See <https://www.w3.org/TR/css-pseudo-4/#generated-content>
     fn pseudo_box(&mut self, parent: BoxId, element: &Element, before: bool) -> Option<BoxId> {
         let parent_style = &self.boxes[parent.0].style;
         let pseudo = if before {
@@ -1272,7 +1272,7 @@ impl Builder<'_> {
     /// not inside a table, such as `<div style="display: table-cell">`s,
     /// in an anonymous table, as CSS does. (Parts that are inside a table
     /// but missing a row, say, are dealt with by table layout.)
-    /// See https://www.w3.org/TR/CSS2/tables.html#anonymous-boxes
+    /// See <https://www.w3.org/TR/CSS2/tables.html#anonymous-boxes>
     fn wrap_table_parts(&mut self, children: Vec<BoxId>, parent: &ComputedStyle) -> Vec<BoxId> {
         if is_table_part(parent.display) || parent.display == Display::Table {
             return children;
@@ -1374,7 +1374,7 @@ impl Builder<'_> {
     /// run of inline-level boxes in an anonymous block box, so that a block
     /// holds either only blocks or only inline content. Runs that are only
     /// spaces between blocks are dropped.
-    /// See https://www.w3.org/TR/CSS2/visuren.html#anonymous-block-level
+    /// See <https://www.w3.org/TR/CSS2/visuren.html#anonymous-block-level>
     fn wrap_inline_runs(&mut self, children: Vec<BoxId>, parent: &ComputedStyle) -> Vec<BoxId> {
         let any_blocks = children
             .iter()
@@ -1399,8 +1399,8 @@ impl Builder<'_> {
     /// Makes the children of a flex or grid container into its items: each
     /// element becomes block-level, and each run of text between them is wrapped in
     /// an anonymous block, unless it is only spaces.
-    /// See https://www.w3.org/TR/css-flexbox-1/#flex-items and
-    /// https://www.w3.org/TR/css-grid-1/#grid-items
+    /// See <https://www.w3.org/TR/css-flexbox-1/#flex-items> and
+    /// <https://www.w3.org/TR/css-grid-1/#grid-items>
     fn flex_items(&mut self, mut children: Vec<BoxId>, parent: &ComputedStyle) -> Vec<BoxId> {
         // A link's number (`[3]`) would be an item of its own, beside the
         // link's text rather than before it, so it goes into the first
@@ -1491,7 +1491,7 @@ impl Builder<'_> {
 
 /// The style of an anonymous box in a box with style `parent`: inherited
 /// properties come from the parent, the others are initial.
-/// See https://www.w3.org/TR/CSS2/visuren.html#anonymous
+/// See <https://www.w3.org/TR/CSS2/visuren.html#anonymous>
 fn anonymous_style(parent: &ComputedStyle) -> ComputedStyle {
     ComputedStyle {
         display: Display::Block,

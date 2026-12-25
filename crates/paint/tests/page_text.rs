@@ -16,7 +16,7 @@ struct Painted {
 }
 
 /// Paints `html` `width` columns wide, as if loaded from
-/// https://example.com/dir/page, styled by the built-in stylesheet and its
+/// <https://example.com/dir/page>, styled by the built-in stylesheet and its
 /// `<style>` elements.
 fn render(html: &str, width: usize) -> Painted {
     render_with(html, width, &layout::Images::default())

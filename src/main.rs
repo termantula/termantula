@@ -60,7 +60,7 @@ struct Args {
     /// The search engine for text that isn't an address, here or in the
     /// URL bar: a URL with `%s` where the query goes. Also read from the
     /// TERMANTULA_SEARCH_URL variable. [default:
-    /// https://lite.duckduckgo.com/lite/?q=%s]
+    /// <https://lite.duckduckgo.com/lite/?q=%s>]
     #[arg(long, value_name = "URL")]
     search_url: Option<String>,
 

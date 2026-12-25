@@ -233,7 +233,7 @@ pub enum Property {
 }
 
 /// The keywords any property can take.
-/// See https://www.w3.org/TR/css-cascade-4/#defaulting-keywords
+/// See <https://www.w3.org/TR/css-cascade-4/#defaulting-keywords>
 #[derive(Debug, Clone, Copy, PartialEq, Eq)]
 pub enum CssWideKeyword {
     /// Take the parent's value.

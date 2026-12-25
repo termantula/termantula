@@ -1,7 +1,7 @@
 //! What pages' scripts keep in the browser with `localStorage` and
 //! `sessionStorage`: text values under text keys, kept apart for each
 //! origin. `localStorage` is kept in a file between runs.
-//! See https://html.spec.whatwg.org/multipage/webstorage.html
+//! See <https://html.spec.whatwg.org/multipage/webstorage.html>
 
 use std::collections::BTreeMap;
 use std::io;

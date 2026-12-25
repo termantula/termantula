@@ -5,7 +5,7 @@
 use super::*;
 
 /// Values of `box-sizing`: which box `width`, `min-width` and `max-width`
-/// measure. See https://www.w3.org/TR/css-sizing-3/#box-sizing
+/// measure. See <https://www.w3.org/TR/css-sizing-3/#box-sizing>
 #[derive(Debug, Clone, Copy, PartialEq, Eq)]
 pub enum BoxSizing {
     /// `content-box`: the content only.
@@ -25,7 +25,7 @@ impl BoxSizing {
 }
 
 /// Values of `visibility`.
-/// See https://www.w3.org/TR/css-display-3/#visibility
+/// See <https://www.w3.org/TR/css-display-3/#visibility>
 #[derive(Debug, Clone, Copy, PartialEq, Eq)]
 pub enum Visibility {
     /// `visible`.
@@ -48,7 +48,7 @@ impl Visibility {
 }
 
 /// Values of `user-select`: whether the text can be selected (and so
-/// copied). See https://www.w3.org/TR/css-ui-4/#content-selection
+/// copied). See <https://www.w3.org/TR/css-ui-4/#content-selection>
 #[derive(Debug, Clone, Copy, PartialEq, Eq)]
 pub enum UserSelect {
     /// `auto`.
@@ -78,7 +78,7 @@ impl UserSelect {
 }
 
 /// Values of `position`: how a box is placed.
-/// See https://www.w3.org/TR/css-position-3/#position-property
+/// See <https://www.w3.org/TR/css-position-3/#position-property>
 #[derive(Debug, Clone, Copy, PartialEq, Eq)]
 pub enum Position {
     /// `static`: where the normal flow puts it.
@@ -117,7 +117,7 @@ impl Position {
 /// Values of `float`: which side of its container a box is moved to, with
 /// text wrapping around it. (`inline-start` and `inline-end` are `left` and
 /// `right`, as text runs left to right.)
-/// See https://www.w3.org/TR/CSS2/visuren.html#float-position
+/// See <https://www.w3.org/TR/CSS2/visuren.html#float-position>
 #[derive(Debug, Clone, Copy, PartialEq, Eq)]
 pub enum Float {
     /// `none`: not floated.
@@ -140,7 +140,7 @@ impl Float {
 }
 
 /// Values of `clear`: which floats before a box it must go below.
-/// See https://www.w3.org/TR/CSS2/visuren.html#flow-control
+/// See <https://www.w3.org/TR/CSS2/visuren.html#flow-control>
 #[derive(Debug, Clone, Copy, PartialEq, Eq)]
 pub enum Clear {
     /// `none`: it may sit beside floats.
@@ -179,7 +179,7 @@ impl Clear {
 /// Values of `overflow-x` and `overflow-y`: what happens to content too
 /// big for its box. Nothing is cut off or scrolled yet; a value other
 /// than `visible` or `clip` only makes the box contain its floats.
-/// See https://www.w3.org/TR/css-overflow-3/#overflow-properties
+/// See <https://www.w3.org/TR/css-overflow-3/#overflow-properties>
 #[derive(Debug, Clone, Copy, PartialEq, Eq)]
 pub enum Overflow {
     /// `visible`.
@@ -214,7 +214,7 @@ impl Overflow {
 }
 
 /// Values of `caption-side`: which side of its table a caption goes on.
-/// See https://www.w3.org/TR/css-tables-3/#caption-side
+/// See <https://www.w3.org/TR/css-tables-3/#caption-side>
 #[derive(Debug, Clone, Copy, PartialEq, Eq)]
 pub enum CaptionSide {
     /// `top`: above the table.
@@ -233,7 +233,7 @@ impl CaptionSide {
     }
 }
 
-/// Values of `display`. See https://www.w3.org/TR/css-display-3/
+/// Values of `display`. See <https://www.w3.org/TR/css-display-3/>
 #[derive(Debug, Clone, Copy, PartialEq, Eq)]
 #[allow(missing_docs)] // The names say what they are.
 pub enum Display {
@@ -334,7 +334,7 @@ pub(super) fn parse_opacity(input: &mut Parser) -> Result<f32, Error> {
 /// Parses `clip`, into whether it clips the element away: `rect()` with
 /// its top and bottom, or its left and right, at most a pixel apart, as
 /// in `rect(0 0 0 0)` or `rect(1px, 1px, 1px, 1px)`.
-/// See https://www.w3.org/TR/css-masking-1/#clip-property
+/// See <https://www.w3.org/TR/css-masking-1/#clip-property>
 pub(super) fn parse_clip(input: &mut Parser) -> Result<bool, Error> {
     if input
         .try_parse(|input| input.expect_ident_matching("auto"))
@@ -374,7 +374,7 @@ pub(super) fn parse_clip(input: &mut Parser) -> Result<bool, Error> {
 /// `inset()` of 50% or more from both sides, a `circle()` or `ellipse()`
 /// of radius 0, or a `polygon()` whose points are all the same. Other
 /// shapes, and paths and URLs, are taken to show the element.
-/// See https://www.w3.org/TR/css-masking-1/#the-clip-path
+/// See <https://www.w3.org/TR/css-masking-1/#the-clip-path>
 pub(super) fn parse_clip_path(input: &mut Parser) -> Result<bool, Error> {
     let token = input.next()?.clone();
     let Token::Function(name) = token else {
@@ -455,7 +455,7 @@ pub struct Translation {
 }
 
 /// Parses `transform`, into how far it moves the element.
-/// See https://www.w3.org/TR/css-transforms-1/#transform-property
+/// See <https://www.w3.org/TR/css-transforms-1/#transform-property>
 pub(super) fn parse_transform(input: &mut Parser) -> Result<Translation, Error> {
     let mut translation = Translation::default();
     while !input.is_exhausted() {

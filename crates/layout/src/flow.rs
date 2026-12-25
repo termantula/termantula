@@ -331,7 +331,7 @@ fn snap_offset(px: f32) -> f32 {
 
 /// Collapsing margins: the largest positive margin and the most negative
 /// one of a set of adjoining margins. Together they make one margin.
-/// See https://www.w3.org/TR/CSS2/box.html#collapsing-margins
+/// See <https://www.w3.org/TR/CSS2/box.html#collapsing-margins>
 #[derive(Debug, Clone, Copy, Default)]
 struct Strut {
     positive: f32,
@@ -426,7 +426,7 @@ struct Widths {
 
 /// Works out a block box's horizontal margins and content width in a
 /// container `containing` pixels wide.
-/// See https://www.w3.org/TR/CSS2/visudet.html#blockwidth
+/// See <https://www.w3.org/TR/CSS2/visudet.html#blockwidth>
 fn block_widths(style: &ComputedStyle, containing: f32) -> Widths {
     let [_, margin_right, _, margin_left] = style.margin;
     let mut margin_left = resolve_auto(margin_left, containing);
@@ -977,7 +977,7 @@ impl Flow<'_> {
 /// Whether the margins of a box with this `display` can collapse with those
 /// of its children. Tables and their parts lay out their content on their
 /// own (they are "block formatting contexts"), so they can't.
-/// See https://www.w3.org/TR/CSS2/box.html#collapsing-margins
+/// See <https://www.w3.org/TR/CSS2/box.html#collapsing-margins>
 fn margins_collapse_into(display: Display) -> bool {
     !matches!(
         display,
@@ -1167,7 +1167,7 @@ impl InlineCollector {
     }
 
     /// Adds text, following `white-space`.
-    /// See https://www.w3.org/TR/css-text-3/#white-space-phase-1
+    /// See <https://www.w3.org/TR/css-text-3/#white-space-phase-1>
     fn add_text(
         &mut self,
         content: &str,

@@ -5,7 +5,7 @@
 //! with the others, or `async`, then it runs as soon as it arrives.
 //! Modules (`type="module"`) are deferred unless they are `async`, whether
 //! they are in the page or from elsewhere.
-//! See https://html.spec.whatwg.org/multipage/scripting.html#prepare-the-script-element
+//! See <https://html.spec.whatwg.org/multipage/scripting.html#prepare-the-script-element>
 
 use std::thread::{self, Scope, ScopedJoinHandle};
 
@@ -210,7 +210,7 @@ enum Plan {
 /// anything: scripts and modules still in the document run. Data blocks
 /// (such as `type="application/ld+json"`) don't, and nor do classic
 /// scripts marked `nomodule`, which are for browsers without modules.
-/// See https://html.spec.whatwg.org/multipage/scripting.html#prepare-the-script-element
+/// See <https://html.spec.whatwg.org/multipage/scripting.html#prepare-the-script-element>
 fn plan(document: &Document, element: NodeId, page: &Url) -> Option<Plan> {
     let script = document.node(element).as_element()?;
     let kind = script_kind(script.attribute("type"))?;
@@ -257,7 +257,7 @@ fn plan(document: &Document, element: NodeId, page: &Url) -> Option<Plan> {
 /// The kind of script a `<script>` with this `type` attribute holds, if it
 /// is one: a module (`module`), or a classic script (no type, an empty
 /// one, or a JavaScript MIME type). Anything else is a data block.
-/// See https://html.spec.whatwg.org/multipage/scripting.html#prepare-the-script-element
+/// See <https://html.spec.whatwg.org/multipage/scripting.html#prepare-the-script-element>
 fn script_kind(kind: Option<&str>) -> Option<ScriptKind> {
     let Some(kind) = kind.map(str::trim) else {
         return Some(ScriptKind::Classic);
@@ -270,7 +270,7 @@ fn script_kind(kind: Option<&str>) -> Option<ScriptKind> {
 
 /// Whether `kind`, a `type` attribute, says a classic script: empty, or a
 /// JavaScript MIME type.
-/// See https://mimesniff.spec.whatwg.org/#javascript-mime-type
+/// See <https://mimesniff.spec.whatwg.org/#javascript-mime-type>
 fn is_javascript(kind: &str) -> bool {
     const JAVASCRIPT: [&str; 16] = [
         "application/ecmascript",

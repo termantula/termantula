@@ -8,7 +8,7 @@
 //! how tall it is at a given width. We answer by laying the item out and
 //! throwing the result away. Once `taffy` is done, each item is laid out
 //! for real where it said.
-//! See https://www.w3.org/TR/css-flexbox-1/ and `grid.rs`.
+//! See <https://www.w3.org/TR/css-flexbox-1/> and `grid.rs`.
 
 use style::{
     BoxSizing, ComputedStyle, ContentAlign, Display, FlexBasis, FlexDirection, FlexWrap, ItemAlign,

@@ -7,7 +7,7 @@
 //! Back steps through the places of a visit before going to the visit
 //! before it; Forward does the opposite. Going somewhere new drops
 //! everything ahead of where you are, as in other browsers.
-//! See https://html.spec.whatwg.org/multipage/browsing-the-web.html#session-history
+//! See <https://html.spec.whatwg.org/multipage/browsing-the-web.html#session-history>
 //!
 //! The history keeps the parsed pages of the [`KEPT_PAGES`] visits nearest
 //! to the one on screen, so going back to them is instant. Pages further

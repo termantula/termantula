@@ -10,8 +10,9 @@ use dom::{ButtonKind, Control, Document, NodeId};
 pub struct ControlInfo {
     /// What kind of control it is.
     pub control: Control,
-    /// A short name for it, for the status bar and prompts (see
-    /// [`control_name`]).
+    /// A short name for it, for the status bar and prompts: what the page
+    /// calls it (`aria-label`, `title`, `placeholder`), else its `name` (for
+    /// a button, its label), else what kind of control it is.
     pub name: String,
     /// Whether it can't be typed in (`readonly`, or disabled).
     pub read_only: bool,

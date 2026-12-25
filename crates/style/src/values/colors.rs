@@ -26,7 +26,7 @@ pub enum Color {
 }
 
 /// How an SVG shape is painted, with `fill` or `stroke`.
-/// See https://svgwg.org/svg2-draft/painting.html#SpecifyingPaint
+/// See <https://svgwg.org/svg2-draft/painting.html#SpecifyingPaint>
 #[derive(Debug, Clone, Copy, PartialEq)]
 pub enum Paint {
     /// `none`: not painted.
@@ -73,7 +73,7 @@ pub(super) fn parse_paint(input: &mut Parser) -> Result<Paint, Error> {
 
 /// Parses the `background` shorthand, keeping its colour and whether it
 /// has an image. Positions, sizes and the rest are skipped for now.
-/// See https://www.w3.org/TR/css-backgrounds-3/#background
+/// See <https://www.w3.org/TR/css-backgrounds-3/#background>
 pub(super) fn parse_background_shorthand(input: &mut Parser) -> Result<(Color, bool), Error> {
     let mut color = None;
     let mut image = false;
@@ -146,7 +146,7 @@ pub const TRANSPARENT: Rgba = Rgba {
 /// Parses a colour: a name (`red`), `#rgb`, `#rrggbb` (with optional alpha),
 /// `rgb()`/`rgba()`, `hsl()`/`hsla()`, `transparent` or `currentcolor`, or
 /// one of the functions in [`crate::color`], such as `oklch()`.
-/// See https://www.w3.org/TR/css-color-4/
+/// See <https://www.w3.org/TR/css-color-4/>
 pub(crate) fn parse_color(input: &mut Parser) -> Result<Color, Error> {
     let token = input.next()?.clone();
     match token {
@@ -212,7 +212,7 @@ pub(crate) fn parse_alpha(input: &mut Parser, commas: bool) -> Result<f32, Error
 /// in either the old comma syntax (`120, 100%, 50%, 0.5`) or the new space
 /// syntax (`120deg 100% 50% / 50%`, where `none` means 0 and plain numbers
 /// are percentages).
-/// See https://www.w3.org/TR/css-color-4/#the-hsl-notation
+/// See <https://www.w3.org/TR/css-color-4/#the-hsl-notation>
 pub(super) fn parse_hsl_arguments(input: &mut Parser) -> Result<Color, Error> {
     let hue = parse_hue(input)?;
     let commas = input.try_parse(|input| input.expect_comma()).is_ok();
@@ -260,7 +260,7 @@ pub(super) fn parse_hsl_percentage(input: &mut Parser, commas: bool) -> Result<f
 
 /// Converts a hue in degrees and a saturation and lightness from 0 to 100
 /// to 0–255 red, green and blue, as the spec's sample code does.
-/// See https://www.w3.org/TR/css-color-4/#hsl-to-rgb
+/// See <https://www.w3.org/TR/css-color-4/#hsl-to-rgb>
 pub(super) fn hsl_to_rgb(hue: f32, saturation: f32, lightness: f32) -> (u8, u8, u8) {
     let hue = hue.rem_euclid(360.0);
     let saturation = saturation.clamp(0.0, 100.0) / 100.0;

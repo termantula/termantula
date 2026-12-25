@@ -6,7 +6,7 @@
 //! content unwrapped), and the table shares its width out between them.
 //! Columns are a whole number of character cells wide, with one blank
 //! column between them. Each row is as tall as its tallest cell.
-//! See https://www.w3.org/TR/CSS2/tables.html#auto-table-layout
+//! See <https://www.w3.org/TR/CSS2/tables.html#auto-table-layout>
 
 use std::ops::Range;
 
@@ -32,7 +32,7 @@ const MAX_COLUMNS: usize = 1000;
 
 /// The narrowest and widest a box can usefully be, in columns: its
 /// min-content and max-content widths.
-/// See https://www.w3.org/TR/css-sizing-3/#intrinsic-sizes
+/// See <https://www.w3.org/TR/css-sizing-3/#intrinsic-sizes>
 #[derive(Debug, Clone, Copy, Default, PartialEq)]
 pub(super) struct Sizes {
     pub(super) min: usize,
@@ -71,7 +71,7 @@ struct Cell {
 impl Grid {
     /// The grid of the table `table`. Header rows come first and footer
     /// rows last; cells not in a row get a row of their own.
-    /// See https://www.w3.org/TR/CSS2/tables.html#table-display
+    /// See <https://www.w3.org/TR/CSS2/tables.html#table-display>
     fn new(tree: &BoxTree, table: BoxId) -> Grid {
         let mut grid = Grid::default();
         let mut header = None;
@@ -224,7 +224,7 @@ impl Lines {
 impl Grid {
     /// Where table `table`, with this grid, has lines. Borders are always
     /// "collapsed": a cell's border and its neighbour's are one line.
-    /// See https://www.w3.org/TR/CSS2/tables.html#collapsing-borders
+    /// See <https://www.w3.org/TR/CSS2/tables.html#collapsing-borders>
     fn lines(&self, tree: &BoxTree, table: BoxId) -> Lines {
         let mut vertical = vec![false; self.columns + 1];
         let mut horizontal = vec![false; self.rows.len() + 1];

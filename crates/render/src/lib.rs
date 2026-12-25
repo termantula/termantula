@@ -135,7 +135,7 @@ impl Rendered {
 /// A document's title: the text of its first `<title>` element, with runs
 /// of whitespace made single spaces and control characters taken out.
 /// `None` if there is no title or it is blank.
-/// See https://html.spec.whatwg.org/multipage/dom.html#document.title
+/// See <https://html.spec.whatwg.org/multipage/dom.html#document.title>
 pub fn title(document: &Document) -> Option<String> {
     let mut stack = vec![document.root()];
     while let Some(id) = stack.pop() {

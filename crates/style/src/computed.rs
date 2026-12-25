@@ -1,6 +1,6 @@
 //! Computed values as CSS text, as `getComputedStyle` gives them: colours
 //! as `rgb()`, lengths in pixels, keywords as written.
-//! See https://drafts.csswg.org/cssom/#resolved-values
+//! See <https://drafts.csswg.org/cssom/#resolved-values>
 //!
 //! A few properties' values in browsers come from layout (`width`,
 //! `height`, margins and paddings, in pixels). Layout comes after style,

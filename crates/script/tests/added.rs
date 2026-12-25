@@ -6,7 +6,7 @@ use net::{Credentials, Destination, Mode, Response, ResponseType};
 use termantula_script::{Level, Scripts};
 use url::Url;
 
-/// A page with `html` at https://example.com/dir/page, and its scripts'
+/// A page with `html` at <https://example.com/dir/page>, and its scripts'
 /// engine, once `script` has run.
 fn page(html: &str, script: &str) -> (Document, Scripts) {
     let mut document = Document::parse_with_scripting(html, true);

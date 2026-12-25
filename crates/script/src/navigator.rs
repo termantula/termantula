@@ -1,6 +1,6 @@
 //! What the browser tells scripts about itself and the machine it runs on:
 //! the native function `navigator` is built on (see navigator.js).
-//! See https://html.spec.whatwg.org/multipage/system-state.html#the-navigator-object
+//! See <https://html.spec.whatwg.org/multipage/system-state.html#the-navigator-object>
 
 use rquickjs::{Ctx, Function, Object};
 

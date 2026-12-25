@@ -1,6 +1,6 @@
 //! Random numbers for scripts: the native function `crypto` is built on
 //! (see crypto.js).
-//! See https://w3c.github.io/webcrypto/#crypto-interface
+//! See <https://w3c.github.io/webcrypto/#crypto-interface>
 
 use rquickjs::{Ctx, Exception, Function, Object};
 

@@ -3,7 +3,7 @@
 //! sender the browser gives (see [`Scripts::set_module_sender`]), and kept
 //! by the engine after that. The script waits while it is fetched, and the
 //! time that takes doesn't count against its time limit.
-//! See https://html.spec.whatwg.org/multipage/webappapis.html#fetch-a-single-module-script
+//! See <https://html.spec.whatwg.org/multipage/webappapis.html#fetch-a-single-module-script>
 
 use std::sync::{Arc, Mutex};
 use std::time::Instant;
@@ -34,7 +34,7 @@ impl Resolver for ModuleResolver {
     /// it (or the page's base URL, if that isn't one). It must be a full
     /// URL or start with `/`, `./` or `../`: a bare name such as `lit`
     /// needs an import map, which Termantula doesn't have.
-    /// See https://html.spec.whatwg.org/multipage/webappapis.html#resolve-a-module-specifier
+    /// See <https://html.spec.whatwg.org/multipage/webappapis.html#resolve-a-module-specifier>
     fn resolve<'js>(
         &mut self,
         _ctx: &Ctx<'js>,
@@ -127,7 +127,7 @@ impl Loader for ModuleLoader {
 }
 
 /// Sets `import.meta.url` in `module` to `url`, where it is from.
-/// See https://html.spec.whatwg.org/multipage/webappapis.html#hostgetimportmetaproperties
+/// See <https://html.spec.whatwg.org/multipage/webappapis.html#hostgetimportmetaproperties>
 pub(crate) fn set_meta_url(module: &Module<'_, Declared>, url: &str) -> rquickjs::Result<()> {
     module.meta()?.set("url", url)
 }

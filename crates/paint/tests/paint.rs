@@ -8,7 +8,7 @@ use termantula_paint::{DisplayList, Grid, Item, MAX_ROWS, Span, paint};
 use url::Url;
 
 /// `html` painted `columns` wide, as if loaded from
-/// https://example.com/dir/page, styled by the built-in stylesheet and its
+/// <https://example.com/dir/page>, styled by the built-in stylesheet and its
 /// `<style>` elements.
 fn paint_at(html: &str, columns: usize) -> DisplayList {
     let document = Document::parse(html);

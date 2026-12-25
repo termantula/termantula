@@ -98,7 +98,7 @@ impl Document {
 /// Whether `name` can be an XML element or attribute name. (A simpler
 /// test than XML's: letters, digits and `-_.:`, not starting with a
 /// digit, `-` or `.`.)
-/// See https://www.w3.org/TR/xml/#NT-Name
+/// See <https://www.w3.org/TR/xml/#NT-Name>
 fn is_xml_name(name: &str) -> bool {
     let mut chars = name.chars();
     chars

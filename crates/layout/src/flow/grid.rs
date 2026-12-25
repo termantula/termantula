@@ -1,7 +1,7 @@
 //! Grid layout: the grid properties, for `taffy`. Grid containers are laid
 //! out by the same code as flex containers (in `flex.rs`): `taffy` places
 //! and sizes the items, asking us how big their content is.
-//! See https://www.w3.org/TR/css-grid-1/
+//! See <https://www.w3.org/TR/css-grid-1/>
 
 use style::{
     GridLine, GridStyle, LengthPercentage, Repeat, TrackBreadth, TrackListItem, TrackSize,

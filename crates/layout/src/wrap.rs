@@ -289,7 +289,7 @@ fn break_pieces(word: &str) -> Vec<Range<usize>> {
 /// The narrowest `text` can be wrapped, in columns: its widest piece that
 /// cannot be broken (a word, or one CJK character). `text` is collapsed
 /// text as the renderer makes it, with forced line breaks as `\n`.
-/// See https://www.w3.org/TR/css-sizing-3/#min-content
+/// See <https://www.w3.org/TR/css-sizing-3/#min-content>
 pub(crate) fn min_content_width(text: &str) -> usize {
     text.split(['\n', ' '])
         .flat_map(|word| {

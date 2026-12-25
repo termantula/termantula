@@ -7,7 +7,7 @@
 //! screen is changed to the nearest of the palette's 240 fixed colours: a
 //! 6×6×6 cube of colours and 24 greys. The first 16 are left out, as each
 //! terminal theme sets them to colours of its own.
-//! See https://en.wikipedia.org/wiki/ANSI_escape_code#8-bit
+//! See <https://en.wikipedia.org/wiki/ANSI_escape_code#8-bit>
 
 use ratatui::buffer::{Buffer, CellDiffOption};
 use ratatui::style::Color;
@@ -54,7 +54,7 @@ const FIRST_GREY: u8 = 232;
 
 /// The character kitty draws an image in place of. Its colour says which
 /// image, so it must not be changed.
-/// See https://sw.kovidgoyal.net/kitty/graphics-protocol/#unicode-placeholders
+/// See <https://sw.kovidgoyal.net/kitty/graphics-protocol/#unicode-placeholders>
 const KITTY_PLACEHOLDER: char = '\u{10EEEE}';
 
 /// Changes every 24-bit colour in `buffer` to the nearest of the 256-colour
@@ -112,7 +112,7 @@ pub(crate) fn nearest_256(red: u8, green: u8, blue: u8) -> u8 {
 /// How different two colours look, roughly: the distance between them,
 /// weighted as in the "redmean" formula, which suits the eye better than
 /// plain RGB distance and is cheap.
-/// See https://www.compuphase.com/cmetric.htm
+/// See <https://www.compuphase.com/cmetric.htm>
 fn distance(one: (u8, u8, u8), other: (u8, u8, u8)) -> u32 {
     let mean_red = (u32::from(one.0) + u32::from(other.0)) / 2;
     let red = u32::from(one.0.abs_diff(other.0));

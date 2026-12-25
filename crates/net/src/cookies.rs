@@ -1,6 +1,6 @@
 //! The cookie jar: the cookies servers set, sent back to them with later
 //! requests, and kept in a file between runs.
-//! See https://datatracker.ietf.org/doc/html/rfc6265
+//! See <https://datatracker.ietf.org/doc/html/rfc6265>
 
 use std::fs;
 use std::io::{self, BufReader, Write};
@@ -95,7 +95,7 @@ impl Jar {
 /// `document.cookie`. Scripts see and set only what pages may: never
 /// `HttpOnly` cookies, which are the server's alone. Cheap to clone; every
 /// clone is the same jar.
-/// See https://html.spec.whatwg.org/multipage/dom.html#dom-document-cookie
+/// See <https://html.spec.whatwg.org/multipage/dom.html#dom-document-cookie>
 #[derive(Clone)]
 pub struct Cookies(pub(crate) Arc<Jar>);
 
@@ -164,7 +164,7 @@ impl Cookies {
 
 /// Puts cookies in the order they are sent: those for longer paths first,
 /// as RFC 6265 says; then by name, so the order is always the same.
-/// See https://datatracker.ietf.org/doc/html/rfc6265#section-5.4
+/// See <https://datatracker.ietf.org/doc/html/rfc6265#section-5.4>
 fn sort_for_sending(cookies: &mut [&cookie_store::Cookie<'static>]) {
     cookies.sort_by(|a, b| {
         let path = |cookie: &cookie_store::Cookie| String::from(&cookie.path).len();
@@ -175,7 +175,7 @@ fn sort_for_sending(cookies: &mut [&cookie_store::Cookie<'static>]) {
 /// Who asked for a request. This decides which `SameSite` cookies are sent
 /// with it, so that another site can't make you do something on a site
 /// you're logged in to.
-/// See https://datatracker.ietf.org/doc/html/draft-ietf-httpbis-rfc6265bis#section-5.2
+/// See <https://datatracker.ietf.org/doc/html/draft-ietf-httpbis-rfc6265bis#section-5.2>
 #[derive(Debug, Clone, PartialEq, Eq)]
 pub enum Initiator {
     /// You: an address typed in the URL bar or on the command line, or
@@ -268,7 +268,7 @@ impl Jar {
 /// the label before it is short (`co`, `com`, `org`, `ac`...). This is
 /// wrong for a few hosts: `user.github.io` counts as the same site as
 /// `other.github.io`, and `a.xy.de` not the same as `b.xy.de`.
-/// See https://html.spec.whatwg.org/multipage/browsers.html#sites
+/// See <https://html.spec.whatwg.org/multipage/browsers.html#sites>
 pub(crate) fn site(url: &Url) -> (String, String) {
     let scheme = url.scheme().to_string();
     let domain = match url.host() {
@@ -294,7 +294,7 @@ pub(crate) fn site(url: &Url) -> (String, String) {
 /// Whether a `Set-Cookie` header may be stored, as far as `SameSite` goes:
 /// a `SameSite=None` cookie, sent to other sites' requests too, must be
 /// `Secure`.
-/// See https://datatracker.ietf.org/doc/html/draft-ietf-httpbis-rfc6265bis#section-5.7
+/// See <https://datatracker.ietf.org/doc/html/draft-ietf-httpbis-rfc6265bis#section-5.7>
 fn allowed_same_site(header: &str) -> bool {
     match RawCookie::parse(header) {
         Ok(cookie) => {

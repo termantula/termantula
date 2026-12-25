@@ -1,7 +1,7 @@
 //! Scripts that scripts add: the native functions elements.js runs them
 //! with when a `<script>` is put into the document, or loads them with
 //! when it has a `src`.
-//! See https://html.spec.whatwg.org/multipage/scripting.html#prepare-the-script-element
+//! See <https://html.spec.whatwg.org/multipage/scripting.html#prepare-the-script-element>
 
 use std::cell::RefCell;
 use std::sync::Arc;
@@ -41,7 +41,7 @@ const NO_PARSER: u8 = 2;
 /// its own; the modules it imports are fetched as it is declared (see
 /// modules.rs). An error either kind doesn't catch is thrown, for the
 /// caller to report.
-/// See https://html.spec.whatwg.org/multipage/webappapis.html#run-a-module-script
+/// See <https://html.spec.whatwg.org/multipage/webappapis.html#run-a-module-script>
 pub(crate) fn evaluate(
     ctx: &Ctx<'_>,
     source: &str,

@@ -4,7 +4,7 @@
 //! Nodes are never deleted from the arena: a node taken out of the tree is
 //! only detached (it has no parent), so a [`NodeId`] a script holds stays
 //! valid, and the node can be put back.
-//! See https://dom.spec.whatwg.org/#mutation-algorithms
+//! See <https://dom.spec.whatwg.org/#mutation-algorithms>
 
 use html5ever::{LocalName, Namespace, Prefix, QualName, ns};
 
@@ -25,7 +25,7 @@ impl Default for Document {
 }
 
 /// Why a node could not be put where it was asked to go.
-/// See https://dom.spec.whatwg.org/#concept-node-ensure-pre-insertion-validity
+/// See <https://dom.spec.whatwg.org/#concept-node-ensure-pre-insertion-validity>
 #[derive(Debug, Clone, Copy, PartialEq, Eq)]
 pub enum InsertError {
     /// The new parent can't have children (it is text, say), or the node
@@ -74,7 +74,7 @@ impl Document {
     /// `http://www.w3.org/2000/svg`), not yet in the tree, as
     /// `createElementNS` does: its name is kept as given, and a prefix
     /// (`svg:rect`) is kept apart from it.
-    /// See https://dom.spec.whatwg.org/#dom-document-createelementns
+    /// See <https://dom.spec.whatwg.org/#dom-document-createelementns>
     pub fn create_element_ns(&mut self, namespace: &str, qualified_name: &str) -> NodeId {
         let (prefix, local) = match qualified_name.split_once(':') {
             Some((prefix, local)) => (Some(Prefix::from(prefix)), local),
@@ -102,7 +102,7 @@ impl Document {
 
     /// Whether `id` is a `<script>` already taken up to run, which never
     /// runs again.
-    /// See https://html.spec.whatwg.org/multipage/scripting.html#already-started
+    /// See <https://html.spec.whatwg.org/multipage/scripting.html#already-started>
     pub fn is_script_started(&self, id: NodeId) -> bool {
         self.node(id)
             .as_element()
@@ -124,7 +124,7 @@ impl Document {
     /// It is kept in this document's arena, outside the tree: nothing in
     /// it is shown, and scripts in it don't run, as with a document of its
     /// own, and its nodes can be moved into the page.
-    /// See https://dom.spec.whatwg.org/#dom-domimplementation-createhtmldocument
+    /// See <https://dom.spec.whatwg.org/#dom-domimplementation-createhtmldocument>
     pub fn create_html_document(&mut self, title: Option<&str>) -> NodeId {
         let document = self.add(NodeData::Document);
         let doctype = self.add(NodeData::Doctype {
@@ -158,7 +158,7 @@ impl Document {
     /// attributes and form state (what was typed, what is checked); a
     /// script's copy runs only if the original hasn't. A `<template>`'s
     /// copy gets its contents copied too, if `deep`.
-    /// See https://dom.spec.whatwg.org/#concept-node-clone
+    /// See <https://dom.spec.whatwg.org/#concept-node-clone>
     pub fn clone_node(&mut self, id: NodeId, deep: bool) -> NodeId {
         let copy = self.clone_one(id, deep);
         if deep {
@@ -235,7 +235,7 @@ impl Document {
     /// The elements in `id`'s subtree (`id` itself included), and in the
     /// shadow trees in it, in shadow-including tree order, whose names are
     /// custom element names.
-    /// See https://dom.spec.whatwg.org/#concept-shadow-including-tree-order
+    /// See <https://dom.spec.whatwg.org/#concept-shadow-including-tree-order>
     pub fn custom_elements_within(&self, id: NodeId) -> Vec<NodeId> {
         let mut found = Vec::new();
         let mut stack = vec![id];
@@ -396,7 +396,7 @@ impl Document {
 
     /// The text of node `id` and everything in it, in order: its
     /// `textContent`. Empty for the document itself and doctypes.
-    /// See https://dom.spec.whatwg.org/#dom-node-textcontent
+    /// See <https://dom.spec.whatwg.org/#dom-node-textcontent>
     pub fn text_content(&self, id: NodeId) -> String {
         match &self.node(id).data {
             NodeData::Text(text) | NodeData::Comment(text) => text.clone(),

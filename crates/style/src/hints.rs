@@ -2,7 +2,7 @@
 //! `<td align="right">` or `<table bgcolor="#eee">`, turned into CSS.
 //!
 //! They count as the page's own CSS, but lose to any rule of it.
-//! See https://html.spec.whatwg.org/multipage/rendering.html#presentational-hints
+//! See <https://html.spec.whatwg.org/multipage/rendering.html#presentational-hints>
 
 use dom::{Document, NodeId};
 
@@ -147,7 +147,7 @@ fn vertical_align(value: &str) -> Option<&'static str> {
 /// A dimension such as `width="200"` or `width="50%"` as CSS: pixels, or
 /// a percentage. Anything after the number but a `%` is ignored, as is a
 /// width of zero.
-/// See https://html.spec.whatwg.org/multipage/common-microsyntaxes.html#rules-for-parsing-dimension-values
+/// See <https://html.spec.whatwg.org/multipage/common-microsyntaxes.html#rules-for-parsing-dimension-values>
 pub(crate) fn dimension(value: &str) -> Option<String> {
     let value = value.trim_start();
     let end = value
@@ -167,7 +167,7 @@ pub(crate) fn dimension(value: &str) -> Option<String> {
 /// A colour attribute such as `bgcolor` as CSS: a colour name, or hex
 /// digits with or without a `#`. (HTML's rules make a colour of almost any
 /// text, `bgcolor="chucknorris"` famously being red; we take only these.)
-/// See https://html.spec.whatwg.org/multipage/common-microsyntaxes.html#rules-for-parsing-a-legacy-colour-value
+/// See <https://html.spec.whatwg.org/multipage/common-microsyntaxes.html#rules-for-parsing-a-legacy-colour-value>
 pub(crate) fn legacy_color(value: &str) -> Option<String> {
     let value = value.trim();
     if value.is_empty() || value.eq_ignore_ascii_case("transparent") {

@@ -4,7 +4,7 @@ use dom::Document;
 use termantula_script::{FetchRequest, Level, Scripts};
 use url::Url;
 
-/// Runs `script` on a page at https://example.com/page, and returns its
+/// Runs `script` on a page at <https://example.com/page>, and returns its
 /// engine.
 fn page(script: &str) -> Scripts {
     let mut document = Document::parse_with_scripting("<p>Page</p>", true);

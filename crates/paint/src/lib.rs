@@ -422,7 +422,7 @@ fn border_items<'a>(borders: impl Iterator<Item = &'a BorderLine>, top: Top) -> 
 /// The URL that relative links are resolved against: the `href` of the
 /// first `<base>` element, if there is one, otherwise `page_url`, the
 /// address the page was loaded from.
-/// See https://html.spec.whatwg.org/multipage/urls-and-fetching.html#document-base-url
+/// See <https://html.spec.whatwg.org/multipage/urls-and-fetching.html#document-base-url>
 pub fn document_base_url(document: &Document, page_url: &Url) -> Url {
     let mut stack = vec![document.root()];
     while let Some(id) = stack.pop() {
@@ -443,7 +443,7 @@ pub fn document_base_url(document: &Document, page_url: &Url) -> Url {
 /// The row each `id` (and `<a name>`) is on. An element whose box was not
 /// placed, such as an empty inline box in an empty block, is on the row of
 /// the next box that was; at the end of the page, on the last row.
-/// See https://html.spec.whatwg.org/multipage/browsing-the-web.html#find-a-potential-indicated-element
+/// See <https://html.spec.whatwg.org/multipage/browsing-the-web.html#find-a-potential-indicated-element>
 fn anchors(layout: &PageLayout, document: &Document, top: Top) -> HashMap<String, usize> {
     let tree = &layout.tree;
     // In document order: the name (if any) and row (if placed) of each box.
@@ -487,7 +487,7 @@ fn anchors(layout: &PageLayout, document: &Document, top: Top) -> HashMap<String
 /// whole canvas: the root element's, or if it has none, the `<body>`'s.
 /// Here the terminal's background stands in for the canvas (the viewer
 /// adjusts colours to be readable on it), so these are not painted.
-/// See https://www.w3.org/TR/CSS2/colors.html#background
+/// See <https://www.w3.org/TR/CSS2/colors.html#background>
 fn canvas_boxes(layout: &PageLayout, document: &Document) -> Vec<BoxId> {
     let tree = &layout.tree;
     let Some(root) = tree.root() else {
@@ -509,7 +509,7 @@ fn canvas_boxes(layout: &PageLayout, document: &Document) -> Vec<BoxId> {
 /// The layer the floats in the normal flow are drawn in, with what is in
 /// them: after the normal flow, as their backgrounds cover those of the
 /// blocks they are over.
-/// See https://www.w3.org/TR/CSS2/zindex.html (step 5)
+/// See <https://www.w3.org/TR/CSS2/zindex.html> (step 5)
 const FLOAT_LAYER: usize = 1;
 
 /// Every box of the page, in document order (parents before children),

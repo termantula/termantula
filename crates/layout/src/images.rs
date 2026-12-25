@@ -97,7 +97,7 @@ impl ImageBox {
 /// can be known, given its `natural` size if it has loaded. A width given
 /// as a percentage is resolved in layout: the width here is then the
 /// natural one, for the proportions.
-/// See https://www.w3.org/TR/CSS2/visudet.html#inline-replaced-width
+/// See <https://www.w3.org/TR/CSS2/visudet.html#inline-replaced-width>
 pub(crate) fn image_size(style: &ComputedStyle, natural: Option<(f32, f32)>) -> Option<(f32, f32)> {
     let px = |value: LengthPercentageAuto| match value {
         LengthPercentageAuto::Px(px) => Some(px),
@@ -202,7 +202,7 @@ pub(crate) fn svg_source(
 /// The backgrounds behind element `id`: the nearest one an ancestor sets,
 /// unless that is the page's own, and the page's own (the root element's,
 /// or if it has none, the `<body>`'s), if it sets one.
-/// See https://www.w3.org/TR/CSS2/colors.html#background
+/// See <https://www.w3.org/TR/CSS2/colors.html#background>
 fn backgrounds_behind(
     document: &Document,
     styles: &Styles,
@@ -285,7 +285,7 @@ fn used_from_outside(document: &Document, id: NodeId) -> Vec<NodeId> {
 ///
 /// A browser makes an `<svg>` with a `viewBox` and no size as wide as its
 /// container; here it is the size of its `viewBox`, as most are icons.
-/// See https://svgwg.org/svg2-draft/geometry.html#Sizing
+/// See <https://svgwg.org/svg2-draft/geometry.html#Sizing>
 pub(crate) fn svg_size(element: &Element) -> (f32, f32) {
     let length = |name: &str| {
         let value = element.attribute(name)?.trim();

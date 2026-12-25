@@ -921,7 +921,7 @@ fn finish_inline(text: &str) -> String {
 
 /// Text with each run of whitespace made one space, and control
 /// characters removed. A no-break space is kept as a space.
-/// See https://www.w3.org/TR/css-text-3/#white-space-phase-1
+/// See <https://www.w3.org/TR/css-text-3/#white-space-phase-1>
 fn collapse_spaces(text: &str) -> String {
     let mut out = String::with_capacity(text.len());
     let mut space = false;

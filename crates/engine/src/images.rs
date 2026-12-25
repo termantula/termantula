@@ -79,7 +79,7 @@ impl Page {
     /// Tells the scripts that the images of `elements` have loaded (`kind`
     /// is `load`) or failed to (`error`), with that event at each. Returns
     /// whether the page changed: if there were any, it is drawn with them.
-    /// See https://html.spec.whatwg.org/multipage/images.html#updating-the-image-data
+    /// See <https://html.spec.whatwg.org/multipage/images.html#updating-the-image-data>
     pub(super) fn images_settled(&mut self, elements: &[NodeId], kind: &str) -> bool {
         if elements.is_empty() {
             return false;

@@ -6,7 +6,7 @@ use dom::Document;
 use termantula_script::{Level, PageRequest, Scripts};
 use url::Url;
 
-/// A page at https://example.com/dir/page, and its scripts' engine, once
+/// A page at <https://example.com/dir/page>, and its scripts' engine, once
 /// `script` has run.
 fn page(script: &str) -> (Document, Scripts) {
     let mut document = Document::parse_with_scripting("<p>Page</p>", true);

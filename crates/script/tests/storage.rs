@@ -29,7 +29,7 @@ fn run_at(
         .collect()
 }
 
-/// Runs `script` on https://example.com/page with fresh storage.
+/// Runs `script` on <https://example.com/page> with fresh storage.
 fn run(script: &str) -> Vec<String> {
     let fresh = net::Storage::in_memory;
     run_at("https://example.com/page", &fresh(), &fresh(), script)

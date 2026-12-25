@@ -3,7 +3,7 @@
 //! the URL standard's parsing from the `url` crate, and the requests that
 //! take the page somewhere else; and the page's cookies
 //! (`document.cookie`).
-//! See https://url.spec.whatwg.org/#api
+//! See <https://url.spec.whatwg.org/#api>
 
 use std::sync::Arc;
 

@@ -1,7 +1,7 @@
 //! Media queries, such as `screen and (min-width: 600px)`: parsing them,
 //! and testing them against the viewport.
 //!
-//! See https://www.w3.org/TR/mediaqueries-4/ (and Media Queries 5 for the
+//! See <https://www.w3.org/TR/mediaqueries-4/> (and Media Queries 5 for the
 //! `prefers-*` features).
 
 use cssparser::{Parser, Token};
@@ -59,7 +59,7 @@ struct MediaQuery {
     condition: Option<Condition>,
 }
 
-/// A media type. See https://www.w3.org/TR/mediaqueries-4/#media-types
+/// A media type. See <https://www.w3.org/TR/mediaqueries-4/#media-types>
 #[derive(Debug, Clone, Copy, PartialEq)]
 enum MediaType {
     All,
@@ -535,7 +535,7 @@ fn parse_value(input: &mut Parser) -> Result<Value, Error> {
 
 /// A length in CSS pixels. In media queries, `em` and `rem` are the
 /// browser's default font size, 16px.
-/// See https://www.w3.org/TR/css-values-4/#absolute-lengths
+/// See <https://www.w3.org/TR/css-values-4/#absolute-lengths>
 pub(crate) fn length_in_pixels(value: f32, unit: &str) -> Option<f32> {
     let pixels_per_unit = match unit {
         "px" => 1.0,

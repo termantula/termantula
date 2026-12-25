@@ -1,5 +1,5 @@
 //! Sending forms: working out where a form goes, how, and with what.
-//! See https://html.spec.whatwg.org/multipage/form-control-infrastructure.html#form-submission-algorithm
+//! See <https://html.spec.whatwg.org/multipage/form-control-infrastructure.html#form-submission-algorithm>
 
 use dom::{ButtonKind, Control, FormEntry, NodeId};
 use net::Post;
@@ -44,7 +44,7 @@ impl Page {
     /// The request that pressing Enter in text field `field` makes, if it
     /// sends its form: when the form has no other text field, as with a
     /// search box. It is sent as if its first submit button was pressed.
-    /// See https://html.spec.whatwg.org/multipage/form-control-infrastructure.html#implicit-submission
+    /// See <https://html.spec.whatwg.org/multipage/form-control-infrastructure.html#implicit-submission>
     ///
     /// If the page's scripts run, they hear of it first, as a click on
     /// that button (or with none, the form's `submit` event), and may
@@ -175,7 +175,7 @@ impl Page {
 }
 
 /// Line breaks in names and values are sent as CR LF.
-/// See https://html.spec.whatwg.org/multipage/form-control-infrastructure.html#converting-an-entry-list-to-a-list-of-name-value-pairs
+/// See <https://html.spec.whatwg.org/multipage/form-control-infrastructure.html#converting-an-entry-list-to-a-list-of-name-value-pairs>
 fn crlf(text: &str) -> String {
     text.replace("\r\n", "\n")
         .replace('\r', "\n")
@@ -183,7 +183,7 @@ fn crlf(text: &str) -> String {
 }
 
 /// `entries` as `name=value&name=value`, the encoding of URL queries.
-/// See https://url.spec.whatwg.org/#concept-urlencoded-serializer
+/// See <https://url.spec.whatwg.org/#concept-urlencoded-serializer>
 fn urlencoded(entries: &[FormEntry]) -> String {
     let mut serializer = form_urlencoded::Serializer::new(String::new());
     for entry in entries {
@@ -193,7 +193,7 @@ fn urlencoded(entries: &[FormEntry]) -> String {
 }
 
 /// `entries` as `name=value` lines, for `enctype=text/plain`.
-/// See https://html.spec.whatwg.org/multipage/form-control-infrastructure.html#text/plain-encoding-algorithm
+/// See <https://html.spec.whatwg.org/multipage/form-control-infrastructure.html#text/plain-encoding-algorithm>
 fn plain_text(entries: &[FormEntry]) -> String {
     entries
         .iter()
@@ -203,7 +203,7 @@ fn plain_text(entries: &[FormEntry]) -> String {
 
 /// `entries` as a `multipart/form-data` body: one part per entry, between
 /// boundary lines. A file input sends an empty file.
-/// See https://html.spec.whatwg.org/multipage/form-control-infrastructure.html#multipart/form-data-encoding-algorithm
+/// See <https://html.spec.whatwg.org/multipage/form-control-infrastructure.html#multipart/form-data-encoding-algorithm>
 fn multipart(entries: &[FormEntry]) -> Post {
     // The boundary must not appear in the data: make it longer until it
     // doesn't.

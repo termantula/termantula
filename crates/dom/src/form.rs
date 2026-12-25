@@ -1,6 +1,6 @@
 //! Form controls: which kind of control an element is (`<input
 //! type=checkbox>`, `<select>`...), and the values it starts with.
-//! See https://html.spec.whatwg.org/multipage/forms.html
+//! See <https://html.spec.whatwg.org/multipage/forms.html>
 
 use crate::{Document, NodeId};
 
@@ -42,7 +42,7 @@ pub enum ButtonKind {
 }
 
 /// One entry of the data a form sends: a control's name and value.
-/// See https://html.spec.whatwg.org/multipage/form-control-infrastructure.html#form-entry-list
+/// See <https://html.spec.whatwg.org/multipage/form-control-infrastructure.html#form-entry-list>
 #[derive(Debug, Clone, PartialEq, Eq)]
 pub struct FormEntry {
     /// The control's `name`.
@@ -117,7 +117,7 @@ impl Document {
     /// The value control `id` starts with: for an `<input>`, its `value`
     /// attribute (without line breaks, for a text field); for a
     /// `<textarea>`, its text.
-    /// See https://html.spec.whatwg.org/multipage/input.html#value-sanitization-algorithm
+    /// See <https://html.spec.whatwg.org/multipage/input.html#value-sanitization-algorithm>
     pub fn default_value(&self, id: NodeId) -> String {
         let Some(element) = self.node(id).as_element() else {
             return String::new();
@@ -145,7 +145,7 @@ impl Document {
     /// `<optgroup>`s. Which are selected to start with follows HTML's
     /// rules: for a select that takes one choice and shows one row, the
     /// last option marked `selected`, or else the first that can be chosen.
-    /// See https://html.spec.whatwg.org/multipage/form-elements.html#selectedness-setting-algorithm
+    /// See <https://html.spec.whatwg.org/multipage/form-elements.html#selectedness-setting-algorithm>
     pub fn select_options(&self, id: NodeId) -> Vec<SelectOption> {
         let mut options = Vec::new();
         let Some(select) = self.node(id).as_element() else {
@@ -241,7 +241,7 @@ impl Document {
     /// Sets the value of text field or textarea `id`, as if the user had
     /// typed it. A one-line field drops line breaks; a textarea's become
     /// `\n`. Other elements are left alone.
-    /// See https://html.spec.whatwg.org/multipage/input.html#value-sanitization-algorithm
+    /// See <https://html.spec.whatwg.org/multipage/input.html#value-sanitization-algorithm>
     pub fn set_value(&mut self, id: NodeId, value: &str) {
         let value = match self.control(id) {
             Some(Control::Text | Control::Password) => {
@@ -371,7 +371,7 @@ impl Document {
 
     /// The `<form>` control `id` belongs to: the one its `form` attribute
     /// names, or else the form it is in.
-    /// See https://html.spec.whatwg.org/multipage/form-control-infrastructure.html#form-owner
+    /// See <https://html.spec.whatwg.org/multipage/form-control-infrastructure.html#form-owner>
     pub fn form_owner(&self, id: NodeId) -> Option<NodeId> {
         if let Some(form_id) = self.node(id).as_element()?.attribute("form") {
             return self.elements().find(|&other| {
@@ -402,7 +402,7 @@ impl Document {
 
     /// Puts every control of form `form` back as its markup has it, as a
     /// reset button does.
-    /// See https://html.spec.whatwg.org/multipage/form-control-infrastructure.html#concept-form-reset
+    /// See <https://html.spec.whatwg.org/multipage/form-control-infrastructure.html#concept-form-reset>
     pub fn reset_form(&mut self, form: NodeId) {
         for control in self.form_controls(form) {
             let options: Vec<NodeId> = self
@@ -421,7 +421,7 @@ impl Document {
     /// Whether control `id` is disabled: by its own `disabled` attribute,
     /// an `<option>` in a disabled `<optgroup>`, or a control inside a
     /// disabled `<fieldset>` (except inside its first `<legend>`).
-    /// See https://html.spec.whatwg.org/multipage/semantics-other.html#concept-element-disabled
+    /// See <https://html.spec.whatwg.org/multipage/semantics-other.html#concept-element-disabled>
     pub fn is_disabled(&self, id: NodeId) -> bool {
         let Some(element) = self.node(id).as_element() else {
             return false;
@@ -476,7 +476,7 @@ impl Document {
     /// The radio buttons in the same group as radio button `id`, itself
     /// included, in document order: those with the same `name` in the same
     /// form. One without a name is in a group of its own.
-    /// See https://html.spec.whatwg.org/multipage/input.html#radio-button-group
+    /// See <https://html.spec.whatwg.org/multipage/input.html#radio-button-group>
     pub fn radio_group(&self, id: NodeId) -> Vec<NodeId> {
         let name = self
             .node(id)
@@ -532,7 +532,7 @@ impl Document {
     /// controls that has a name and is not disabled, in document order.
     /// Unchecked checkboxes and radio buttons, and buttons other than
     /// `submitter` (the button that sends the form, if any), send nothing.
-    /// See https://html.spec.whatwg.org/multipage/form-control-infrastructure.html#constructing-the-form-data-set
+    /// See <https://html.spec.whatwg.org/multipage/form-control-infrastructure.html#constructing-the-form-data-set>
     pub fn form_data(&self, form: NodeId, submitter: Option<NodeId>) -> Vec<FormEntry> {
         let mut entries = Vec::new();
         for id in self.form_controls(form) {
@@ -599,7 +599,7 @@ impl Document {
 
     /// The button that Enter in a field of form `form` presses: its first
     /// submit button, if it has one.
-    /// See https://html.spec.whatwg.org/multipage/form-control-infrastructure.html#default-button
+    /// See <https://html.spec.whatwg.org/multipage/form-control-infrastructure.html#default-button>
     pub fn default_button(&self, form: NodeId) -> Option<NodeId> {
         self.form_controls(form)
             .into_iter()
@@ -621,7 +621,7 @@ impl Document {
 
     /// The first control of form `form` that is `required` but empty or unchecked,
     /// if any. A disabled or read-only control is never checked.
-    /// See https://html.spec.whatwg.org/multipage/input.html#attr-input-required
+    /// See <https://html.spec.whatwg.org/multipage/input.html#attr-input-required>
     pub fn missing_required(&self, form: NodeId) -> Option<NodeId> {
         self.all_missing_required(form).into_iter().next()
     }

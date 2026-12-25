@@ -6,7 +6,7 @@ use termantula_script::{Level, Scripts};
 use url::Url;
 
 /// What the console was told after `script` ran on `html`, a page at
-/// https://example.com/page whose linked stylesheet `a.css` (if it links
+/// <https://example.com/page> whose linked stylesheet `a.css` (if it links
 /// it, with `id=l`) has loaded as `p { margin: 0 }`; errors marked `!`.
 fn console_after(html: &str, script: &str) -> Vec<String> {
     let mut document = Document::parse_with_scripting(html, true);

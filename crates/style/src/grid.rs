@@ -1,7 +1,7 @@
 //! The grid properties: the rows and columns of a grid container, and
 //! where each item goes in them. The gaps and alignment are with the
 //! flexbox properties, which share them.
-//! See https://www.w3.org/TR/css-grid-1/
+//! See <https://www.w3.org/TR/css-grid-1/>
 
 use cssparser::{Parser, Token};
 
@@ -196,7 +196,7 @@ impl GridAutoFlow {
 }
 
 /// Where an item starts or ends along the rows or columns.
-/// See https://www.w3.org/TR/css-grid-1/#line-placement
+/// See <https://www.w3.org/TR/css-grid-1/#line-placement>
 #[derive(Debug, Clone, PartialEq, Eq)]
 pub enum GridLine {
     /// `auto`: wherever it is placed.
@@ -281,7 +281,7 @@ impl TrackSize {
 
     /// Whether its size is fixed at one end, as `repeat(auto-fill, ...)`
     /// needs to know how many fit.
-    /// See https://www.w3.org/TR/css-grid-1/#typedef-fixed-size
+    /// See <https://www.w3.org/TR/css-grid-1/#typedef-fixed-size>
     fn is_fixed(&self) -> bool {
         matches!(self.min, TrackBreadth::Length(_)) || matches!(self.max, TrackBreadth::Length(_))
     }
@@ -528,7 +528,7 @@ fn parse_start_end(input: &mut Parser) -> Result<(GridLine, GridLine), Error> {
 
 /// Parses a grid line: `auto`, a number, a name, a number and a name, or
 /// `span` and a number or name or both.
-/// See https://www.w3.org/TR/css-grid-1/#typedef-grid-row-start-grid-line
+/// See <https://www.w3.org/TR/css-grid-1/#typedef-grid-row-start-grid-line>
 fn parse_line(input: &mut Parser) -> Result<GridLine, Error> {
     if input
         .try_parse(|input| input.expect_ident_matching("auto"))
@@ -588,7 +588,7 @@ fn clamp_u16(number: i32) -> u16 {
 
 /// Parses `grid-template-columns` or `grid-template-rows`: `none`, or a
 /// list of tracks and `repeat()`s. Line names in brackets are skipped.
-/// See https://www.w3.org/TR/css-grid-1/#track-sizing
+/// See <https://www.w3.org/TR/css-grid-1/#track-sizing>
 fn parse_track_list(input: &mut Parser) -> Result<Vec<TrackListItem>, Error> {
     if input
         .try_parse(|input| input.expect_ident_matching("none"))
@@ -771,7 +771,7 @@ fn parse_auto_flow(input: &mut Parser) -> Result<GridAutoFlow, Error> {
 /// Parses `grid-template-areas`: `none`, or a string for each row, with
 /// a name or a `.` (no area) for each cell. Each name must make a
 /// rectangle, and every row must have as many cells.
-/// See https://www.w3.org/TR/css-grid-1/#grid-template-areas-property
+/// See <https://www.w3.org/TR/css-grid-1/#grid-template-areas-property>
 fn parse_areas(input: &mut Parser) -> Result<Option<GridAreas>, Error> {
     if input
         .try_parse(|input| input.expect_ident_matching("none"))

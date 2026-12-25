@@ -5,8 +5,8 @@
 //!
 //! The answer doesn't change while the page is shown, so it is worked out
 //! once, as the stylesheet is parsed.
-//! See https://drafts.csswg.org/css-conditional-3/#at-supports and
-//! https://drafts.csswg.org/css-conditional-4/#at-supports-ext
+//! See <https://drafts.csswg.org/css-conditional-3/#at-supports> and
+//! <https://drafts.csswg.org/css-conditional-4/#at-supports-ext>
 
 use cssparser::{Parser, Token};
 

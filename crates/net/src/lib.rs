@@ -359,7 +359,7 @@ impl Client {
 
     /// Fetches a document over HTTP(S), following redirects, with a GET
     /// request, or a POST if there is a `post` to send.
-    /// See https://fetch.spec.whatwg.org/#http-redirect-fetch
+    /// See <https://fetch.spec.whatwg.org/#http-redirect-fetch>
     fn fetch_http(
         &self,
         first: Url,

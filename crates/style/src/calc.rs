@@ -1,6 +1,6 @@
 //! Math functions in values: `calc()`, `min()`, `max()` and `clamp()`.
 //!
-//! See https://www.w3.org/TR/css-values-4/#math
+//! See <https://www.w3.org/TR/css-values-4/#math>
 
 use cssparser::{Parser, Token};
 
@@ -193,7 +193,7 @@ fn pick(a: Linear, b: Linear, which: Pick) -> Option<Linear> {
 }
 
 /// Parses `a + b - c ...` inside `calc()`: the contents of the brackets.
-/// See https://www.w3.org/TR/css-values-4/#calc-func
+/// See <https://www.w3.org/TR/css-values-4/#calc-func>
 fn parse_sum(input: &mut Parser) -> Result<Calc, Error> {
     let mut total = parse_product(input)?;
     while let Ok(sign) = input.try_parse(|input| match input.next()? {

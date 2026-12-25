@@ -493,7 +493,7 @@ impl Page {
     /// runs of whitespace made single spaces and control characters taken
     /// out. `None` if there is no title
     /// or it is blank.
-    /// See https://html.spec.whatwg.org/multipage/dom.html#document.title
+    /// See <https://html.spec.whatwg.org/multipage/dom.html#document.title>
     pub fn title(&self) -> Option<String> {
         render::title(&self.document)
     }

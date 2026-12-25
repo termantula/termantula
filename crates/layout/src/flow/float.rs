@@ -11,7 +11,7 @@
 //! A float wider than half its container is laid out as a block instead,
 //! in the normal flow: beside it, the text would be squeezed into a few
 //! columns, as browsers' text is on a phone's screen.
-//! See https://www.w3.org/TR/CSS2/visuren.html#floats
+//! See <https://www.w3.org/TR/CSS2/visuren.html#floats>
 
 use style::{BoxSizing, Clear, ComputedStyle, Display, Float, LengthPercentage};
 
@@ -144,7 +144,7 @@ impl Flow<'_> {
     /// Whether box `id`, in `style`, lays out its content on its own (it
     /// is a "block formatting context root"): the floats in it stay in it,
     /// and it grows to hold them.
-    /// See https://www.w3.org/TR/CSS2/visuren.html#block-formatting
+    /// See <https://www.w3.org/TR/CSS2/visuren.html#block-formatting>
     pub(super) fn is_formatting_root(&self, id: BoxId, style: &ComputedStyle) -> bool {
         self.tree.root() == Some(id)
             || self.tree.get(id).kind == BoxKind::Float
@@ -234,7 +234,7 @@ impl Flow<'_> {
     /// The width float `id` takes, margins included, in a container
     /// `width` pixels wide: as set, or as wide as its content, in the room
     /// there is.
-    /// See https://www.w3.org/TR/CSS2/visudet.html#float-width
+    /// See <https://www.w3.org/TR/CSS2/visudet.html#float-width>
     pub(super) fn float_width(&mut self, id: BoxId, width: f32) -> f32 {
         // (The tree, not `self`, holds the style: `outer_sizes` borrows
         // `self` mutably.)
@@ -290,7 +290,7 @@ impl Flow<'_> {
     /// from `x`, `width` pixels wide, and notes where it went. If it is
     /// too wide to float, it is laid out as a block, and the bottom of its
     /// margin box is returned, as it takes room in the normal flow.
-    /// See https://www.w3.org/TR/CSS2/visuren.html#float-position
+    /// See <https://www.w3.org/TR/CSS2/visuren.html#float-position>
     pub(super) fn float(&mut self, float: InlineFloat, x: f32, width: f32, y: f32) -> Option<f32> {
         let id = float.id;
         let mut style = self.tree.get(id).style.clone();

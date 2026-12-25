@@ -1,6 +1,6 @@
 //! The viewport as scripts see it: the native functions `matchMedia`,
 //! `innerWidth` and the like are built on (see view.js).
-//! See https://drafts.csswg.org/cssom-view/
+//! See <https://drafts.csswg.org/cssom-view/>
 
 use std::sync::Arc;
 

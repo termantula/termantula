@@ -3,7 +3,7 @@
 
 use super::*;
 
-/// Values of `text-align`. See https://www.w3.org/TR/css-text-3/#text-align-property
+/// Values of `text-align`. See <https://www.w3.org/TR/css-text-3/#text-align-property>
 #[derive(Debug, Clone, Copy, PartialEq, Eq)]
 pub enum TextAlign {
     /// `start` or `left`: lines start at the left (for left-to-right text).
@@ -29,7 +29,7 @@ impl TextAlign {
 }
 
 /// A part of the `content` of a `::before` or `::after` box.
-/// See https://www.w3.org/TR/css-content-3/#content-property
+/// See <https://www.w3.org/TR/css-content-3/#content-property>
 #[derive(Debug, Clone, PartialEq, Eq)]
 pub enum ContentPart {
     /// A string.
@@ -55,8 +55,8 @@ impl ContentPart {
 }
 
 /// Values of `list-style-type`: the marker before a list item.
-/// See https://www.w3.org/TR/css-lists-3/#text-markers and
-/// https://www.w3.org/TR/css-counter-styles-3/#predefined-counters
+/// See <https://www.w3.org/TR/css-lists-3/#text-markers> and
+/// <https://www.w3.org/TR/css-counter-styles-3/#predefined-counters>
 #[derive(Debug, Clone, Copy, PartialEq, Eq)]
 pub enum ListStyleType {
     /// `none`: no marker.
@@ -123,7 +123,7 @@ impl ListStyleType {
 
 /// `number` in letters: a to z, then aa, ab... Numbers below 1 have no
 /// letters, so they are written in digits, as the spec's fallback says.
-/// See https://www.w3.org/TR/css-counter-styles-3/#alphabetic-system
+/// See <https://www.w3.org/TR/css-counter-styles-3/#alphabetic-system>
 pub(super) fn alphabetic(number: i64) -> String {
     if number < 1 {
         return number.to_string();
@@ -140,7 +140,7 @@ pub(super) fn alphabetic(number: i64) -> String {
 
 /// `number` in lower-case roman numerals, from 1 to 3999; others in
 /// digits, as the spec's fallback says.
-/// See https://www.w3.org/TR/css-counter-styles-3/#simple-numeric
+/// See <https://www.w3.org/TR/css-counter-styles-3/#simple-numeric>
 pub(super) fn roman(number: i64) -> String {
     if !(1..=3999).contains(&number) {
         return number.to_string();
@@ -173,7 +173,7 @@ pub(super) fn roman(number: i64) -> String {
 
 /// Values of `vertical-align`, as they affect table cells: where a cell's
 /// content goes in a row taller than it.
-/// See https://www.w3.org/TR/CSS2/tables.html#height-layout
+/// See <https://www.w3.org/TR/CSS2/tables.html#height-layout>
 #[derive(Debug, Clone, Copy, PartialEq, Eq)]
 pub enum VerticalAlign {
     /// `baseline`: the first lines of the row's cells line up, which in a
@@ -201,7 +201,7 @@ impl VerticalAlign {
     }
 }
 
-/// Values of `white-space`. See https://www.w3.org/TR/css-text-3/#white-space-property
+/// Values of `white-space`. See <https://www.w3.org/TR/css-text-3/#white-space-property>
 #[derive(Debug, Clone, Copy, PartialEq, Eq)]
 pub enum WhiteSpace {
     /// Collapse spaces and wrap lines.
@@ -232,7 +232,7 @@ impl WhiteSpace {
     }
 }
 
-/// Values of `font-weight`. See https://www.w3.org/TR/css-fonts-4/#font-weight-prop
+/// Values of `font-weight`. See <https://www.w3.org/TR/css-fonts-4/#font-weight-prop>
 #[derive(Debug, Clone, Copy, PartialEq, Eq)]
 pub enum FontWeight {
     /// A weight from 1 to 1000. `normal` is 400 and `bold` is 700.
@@ -293,7 +293,7 @@ pub(super) fn parse_vertical_align(input: &mut Parser) -> Result<VerticalAlign, 
 /// Parses `content`: `none` or `normal` (no box), or a list of strings,
 /// `attr()` and quotes. Counters and images are read but give nothing, as
 /// we can't show them; the alternative text after a `/` is skipped.
-/// See https://www.w3.org/TR/css-content-3/#content-property
+/// See <https://www.w3.org/TR/css-content-3/#content-property>
 pub(super) fn parse_content(input: &mut Parser) -> Result<Option<Vec<ContentPart>>, Error> {
     if input.is_exhausted() {
         return Err(input.new_error_for_next_token());
@@ -373,7 +373,7 @@ pub(super) fn parse_list_style_type(input: &mut Parser) -> Result<ListStyleType,
 /// The `list-style-type` called `name` (in lower case). A counter style we
 /// don't know (from `@counter-style`, or another script's numbers) counts
 /// in digits, as the spec says.
-/// See https://www.w3.org/TR/css-counter-styles-3/#counter-style-name
+/// See <https://www.w3.org/TR/css-counter-styles-3/#counter-style-name>
 pub(super) fn list_style_type_named(name: &str) -> ListStyleType {
     match name {
         "none" => ListStyleType::None,
@@ -393,7 +393,7 @@ pub(super) fn list_style_type_named(name: &str) -> ListStyleType {
 /// its position and image are skipped. A type left out is `disc`, but
 /// `none` with no type means no marker (`list-style: none` turns off the
 /// image and the type alike).
-/// See https://www.w3.org/TR/css-lists-3/#list-style-property
+/// See <https://www.w3.org/TR/css-lists-3/#list-style-property>
 pub(super) fn parse_list_style(input: &mut Parser) -> Result<ListStyleType, Error> {
     let mut kind = None;
     let mut none = false;

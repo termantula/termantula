@@ -13,7 +13,7 @@
 //! it does not glare.
 //!
 //! Readability is measured as WCAG contrast.
-//! See https://www.w3.org/TR/WCAG21/#dfn-contrast-ratio
+//! See <https://www.w3.org/TR/WCAG21/#dfn-contrast-ratio>
 
 use std::sync::Arc;
 
@@ -299,7 +299,7 @@ fn contrast(one: Rgba, other: Rgba) -> f32 {
 }
 
 /// How bright a colour looks, from 0.0 (black) to 1.0 (white).
-/// See https://www.w3.org/TR/WCAG21/#dfn-relative-luminance
+/// See <https://www.w3.org/TR/WCAG21/#dfn-relative-luminance>
 fn luminance(color: Rgba) -> f32 {
     let linear = |channel: u8| {
         let value = f32::from(channel) / 255.0;

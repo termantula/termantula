@@ -7,8 +7,8 @@ use dom::Document;
 use termantula_script::{Level, ScriptKind, Scripts};
 use url::Url;
 
-/// Runs `module`, from https://example.com/app/main.js, on a page at
-/// https://example.com/app/page whose modules are `files` (a path and its
+/// Runs `module`, from <https://example.com/app/main.js>, on a page at
+/// <https://example.com/app/page> whose modules are `files` (a path and its
 /// code each), then what it left waiting. Returns what the console was
 /// told (errors marked `!`, first lines only) and the URLs requested.
 fn run(module: &str, files: &[(&str, &str)]) -> (Vec<String>, Vec<String>) {

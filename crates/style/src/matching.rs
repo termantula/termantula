@@ -1,7 +1,7 @@
 //! Matching selectors against elements, and their specificity.
 //!
-//! See https://www.w3.org/TR/selectors-4/#matching and
-//! https://www.w3.org/TR/selectors-4/#specificity-rules
+//! See <https://www.w3.org/TR/selectors-4/#matching> and
+//! <https://www.w3.org/TR/selectors-4/#specificity-rules>
 
 use dom::{Document, Element, NodeData, NodeId};
 
@@ -58,7 +58,7 @@ impl Selector {
     /// that tree's host `host` (or its pseudo-element `pseudo_element`).
     /// Seen from inside, the host is "featureless": only `:host` matches
     /// it.
-    /// See https://drafts.csswg.org/css-scoping-1/#host-element-in-tree
+    /// See <https://drafts.csswg.org/css-scoping-1/#host-element-in-tree>
     pub(crate) fn matches_host(
         &self,
         document: &Document,
@@ -408,7 +408,7 @@ fn nth_matches(a: i32, b: i32, position: i64) -> bool {
 /// The element's parent, if that is an element (not the document), and
 /// whether it is featureless. Above the top of a shadow tree is its host,
 /// featureless; above a featureless host is nothing.
-/// See https://drafts.csswg.org/css-scoping-1/#selectors-data-model
+/// See <https://drafts.csswg.org/css-scoping-1/#selectors-data-model>
 fn parent_element(document: &Document, id: NodeId, featureless: bool) -> Option<(NodeId, bool)> {
     if featureless {
         return None;

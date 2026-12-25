@@ -5,7 +5,7 @@ use termantula_script::{Level, Scripts};
 use url::Url;
 
 /// What the console was told after `script` ran on a page at
-/// https://example.com/page, errors marked `!`.
+/// <https://example.com/page>, errors marked `!`.
 fn console_after(script: &str) -> Vec<String> {
     let mut document = Document::parse_with_scripting("<p>Page</p>", true);
     let mut scripts = Scripts::new().expect("engine");

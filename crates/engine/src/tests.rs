@@ -940,7 +940,7 @@ fn styles_scripts_add_as_the_page_loads_are_used() {
     assert_eq!(lines(&page, 80), ["shown"]);
 }
 
-/// A page at https://example.com/dir/ whose scripts run, fetching
+/// A page at <https://example.com/dir/> whose scripts run, fetching
 /// linked files from `files` (address, delay in ms, text): what its
 /// console was told, and its warnings.
 fn console_with_files(html: &str, files: &[(&str, u64, &str)]) -> (Vec<String>, Vec<String>) {

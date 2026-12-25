@@ -3,8 +3,8 @@
 //! worked out as sRGB, which is what terminals show; one outside it has
 //! each channel clipped to it.
 //!
-//! See https://www.w3.org/TR/css-color-4/ and
-//! https://www.w3.org/TR/css-color-5/#color-mix
+//! See <https://www.w3.org/TR/css-color-4/> and
+//! <https://www.w3.org/TR/css-color-5/#color-mix>
 
 use cssparser::{Parser, Token};
 
@@ -168,7 +168,7 @@ fn parse_mix_color(input: &mut Parser) -> Result<(Rgba, Option<f32>), Error> {
 }
 
 /// How hues are mixed: which way round the colour wheel.
-/// See https://www.w3.org/TR/css-color-4/#hue-interpolation
+/// See <https://www.w3.org/TR/css-color-4/#hue-interpolation>
 #[derive(Debug, Clone, Copy)]
 enum HueMethod {
     Shorter,
@@ -519,7 +519,7 @@ fn lab_to_lch([lightness, a, b]: [f32; 3]) -> [f32; 3] {
     [lightness, a.hypot(b), hue]
 }
 
-/// From Oklab to sRGB. See https://bottosson.github.io/posts/oklab/
+/// From Oklab to sRGB. See <https://bottosson.github.io/posts/oklab/>
 fn oklab_to_srgb([lightness, a, b]: [f32; 3]) -> Srgb {
     let l = (lightness + 0.396_337_78 * a + 0.215_803_76 * b).powi(3);
     let m = (lightness - 0.105_561_346 * a - 0.063_854_17 * b).powi(3);
@@ -545,7 +545,7 @@ fn srgb_to_oklab(srgb: Srgb) -> [f32; 3] {
 }
 
 /// From hue (degrees), saturation and lightness (0 to 100) to sRGB.
-/// See https://www.w3.org/TR/css-color-4/#hsl-to-rgb
+/// See <https://www.w3.org/TR/css-color-4/#hsl-to-rgb>
 fn hsl_to_srgb([hue, saturation, lightness]: [f32; 3]) -> Srgb {
     let hue = hue.rem_euclid(360.0);
     let (saturation, lightness) = (saturation / 100.0, lightness / 100.0);
@@ -581,7 +581,7 @@ fn srgb_to_hsl([red, green, blue]: Srgb) -> [f32; 3] {
 }
 
 /// From hue (degrees), whiteness and blackness (0 to 100) to sRGB.
-/// See https://www.w3.org/TR/css-color-4/#hwb-to-rgb
+/// See <https://www.w3.org/TR/css-color-4/#hwb-to-rgb>
 fn hwb_to_srgb([hue, whiteness, blackness]: [f32; 3]) -> Srgb {
     let (whiteness, blackness) = (whiteness / 100.0, blackness / 100.0);
     if whiteness + blackness >= 1.0 {

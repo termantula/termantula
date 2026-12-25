@@ -5,7 +5,7 @@ use termantula_script::{Level, Scripts};
 use url::Url;
 
 /// What `script` writes to the console on a page with `html` at
-/// https://example.com/dir/page (base https://example.com/base/), errors
+/// <https://example.com/dir/page> (base <https://example.com/base/>), errors
 /// marked `!`.
 fn run(html: &str, script: &str) -> (Vec<String>, Document) {
     let mut document = Document::parse_with_scripting(html, true);

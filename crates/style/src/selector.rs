@@ -1,7 +1,7 @@
 //! CSS selectors, such as `nav > ul li.active a[href^="https:"]`, and how to
 //! parse them. Matching them against elements is in `matching.rs`.
 //!
-//! See https://www.w3.org/TR/selectors-4/
+//! See <https://www.w3.org/TR/selectors-4/>
 
 use cssparser::{ParseError, Parser, Token};
 
@@ -22,7 +22,7 @@ pub struct Selector {
     /// For `::slotted(compound)` (whose `pseudo_element` is `slotted`):
     /// the compound that the elements a matching `<slot>` shows must
     /// match. It styles them, from inside the slot's shadow tree.
-    /// See https://drafts.csswg.org/css-scoping-1/#slotted-pseudo
+    /// See <https://drafts.csswg.org/css-scoping-1/#slotted-pseudo>
     pub slotted: Option<Compound>,
 }
 
@@ -147,13 +147,13 @@ pub enum PseudoClass {
     /// `:host`, or `:host(selectors)`: in a shadow tree's stylesheet, the
     /// shadow host (if it matches the selectors). It matches nothing
     /// else, not even the host for selectors outside its shadow tree.
-    /// See https://drafts.csswg.org/css-scoping-1/#host-selector
+    /// See <https://drafts.csswg.org/css-scoping-1/#host-selector>
     Host(Option<Vec<Selector>>),
 }
 
 /// Where a selector is being parsed: what `&`, the nesting selector, stands
 /// for, and whether the selector used it.
-/// See https://drafts.csswg.org/css-nesting-1/#nest-selector
+/// See <https://drafts.csswg.org/css-nesting-1/#nest-selector>
 struct Nesting<'a> {
     /// The selectors of the rule this one is nested in, or `None` at the top
     /// level, where `&` stands for the root element.
@@ -193,7 +193,7 @@ pub(crate) fn parse_selector_list(input: &mut Parser) -> Result<Vec<Selector>, E
 /// Parses the selector list of a rule nested in a rule with the selectors
 /// `parent`, such as `&:hover`, `.child` or `> li`. One without `&` is
 /// relative to the parent: `.child` is `& .child`, and `> li` is `& > li`.
-/// See https://drafts.csswg.org/css-nesting-1/#syntax
+/// See <https://drafts.csswg.org/css-nesting-1/#syntax>
 pub(crate) fn parse_nested_selector_list(
     input: &mut Parser,
     parent: &[Selector],

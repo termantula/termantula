@@ -1,6 +1,6 @@
 //! Requests that pages' scripts make (`fetch`, `XMLHttpRequest`), with the
 //! rules that keep one site from reading another's answers: CORS.
-//! See https://fetch.spec.whatwg.org/#fetching
+//! See <https://fetch.spec.whatwg.org/#fetching>
 //!
 //! A request to the page's own origin always works. One to another origin
 //! is sent with an `Origin` header, and its answer is given to the page
@@ -21,7 +21,7 @@ use crate::{Client, FetchError, Initiator, MAX_REDIRECTS};
 pub const MAX_RESPONSE_BYTES: u64 = 32 * 1024 * 1024;
 
 /// Whether a request may go to other origins, and how.
-/// See https://fetch.spec.whatwg.org/#concept-request-mode
+/// See <https://fetch.spec.whatwg.org/#concept-request-mode>
 #[derive(Debug, Clone, Copy, PartialEq, Eq)]
 pub enum Mode {
     /// To any origin, which must allow the page to read the answer (CORS).
@@ -36,7 +36,7 @@ pub enum Mode {
 }
 
 /// When cookies are sent with a request, and kept from its answer.
-/// See https://fetch.spec.whatwg.org/#concept-request-credentials-mode
+/// See <https://fetch.spec.whatwg.org/#concept-request-credentials-mode>
 #[derive(Debug, Clone, Copy, PartialEq, Eq)]
 pub enum Credentials {
     /// Never.
@@ -60,7 +60,7 @@ pub enum Redirect {
 }
 
 /// What a request is for, which decides what the browser may use of the
-/// answer. See https://fetch.spec.whatwg.org/#concept-request-destination
+/// answer. See <https://fetch.spec.whatwg.org/#concept-request-destination>
 #[derive(Debug, Clone, Copy, PartialEq, Eq)]
 pub enum Destination {
     /// A script's own request (`fetch`, `XMLHttpRequest`), which sees only
@@ -99,7 +99,7 @@ pub struct Request {
 }
 
 /// What kind of answer a page got, which says how much of it it may see.
-/// See https://fetch.spec.whatwg.org/#concept-response-type
+/// See <https://fetch.spec.whatwg.org/#concept-response-type>
 #[derive(Debug, Clone, Copy, PartialEq, Eq)]
 pub enum ResponseType {
     /// From the page's own origin: all of it but its cookies.
@@ -375,7 +375,7 @@ impl Client {
 
     /// Asks the server at `url` whether a page from `origin` may send it a
     /// `method` request with `headers`: the CORS preflight.
-    /// See https://fetch.spec.whatwg.org/#cors-preflight-fetch
+    /// See <https://fetch.spec.whatwg.org/#cors-preflight-fetch>
     fn preflight(
         &self,
         url: &Url,
@@ -453,7 +453,7 @@ impl Client {
 
 /// `method` as it is sent: the standard methods in upper case, whatever
 /// case they were given in. Methods that can't be used are an error.
-/// See https://fetch.spec.whatwg.org/#concept-method-normalize
+/// See <https://fetch.spec.whatwg.org/#concept-method-normalize>
 fn normalize_method(method: &str) -> Result<String, String> {
     let upper = method.to_ascii_uppercase();
     if matches!(upper.as_str(), "CONNECT" | "TRACE" | "TRACK") {
@@ -476,7 +476,7 @@ fn normalize_method(method: &str) -> Result<String, String> {
 
 /// Whether scripts may not set header `name` (in lower case): the browser
 /// sets it, or it would let a page pass for something it isn't.
-/// See https://fetch.spec.whatwg.org/#forbidden-request-header
+/// See <https://fetch.spec.whatwg.org/#forbidden-request-header>
 pub fn forbidden_header(name: &str) -> bool {
     matches!(
         name,
@@ -508,7 +508,7 @@ pub fn forbidden_header(name: &str) -> bool {
 /// Whether a request with this method and these headers must be asked
 /// about first, when it goes to another origin: whether it is something a
 /// plain form couldn't send.
-/// See https://fetch.spec.whatwg.org/#cors-preflight-fetch-0
+/// See <https://fetch.spec.whatwg.org/#cors-preflight-fetch-0>
 fn needs_preflight(method: &str, headers: &[(String, String)]) -> bool {
     let safelisted_size: usize = headers
         .iter()
@@ -524,7 +524,7 @@ fn needs_preflight(method: &str, headers: &[(String, String)]) -> bool {
 
 /// Whether header `name` (in lower case) with `value` is one a plain form
 /// could send.
-/// See https://fetch.spec.whatwg.org/#cors-safelisted-request-header
+/// See <https://fetch.spec.whatwg.org/#cors-safelisted-request-header>
 fn safelisted_request_header(name: &str, value: &str) -> bool {
     if value.len() > 128 {
         return false;
@@ -554,7 +554,7 @@ fn safelisted_request_header(name: &str, value: &str) -> bool {
 
 /// Whether an answer from another origin lets a page from `origin` read
 /// it: `Ok`, or why not.
-/// See https://fetch.spec.whatwg.org/#cors-check
+/// See <https://fetch.spec.whatwg.org/#cors-check>
 fn cors_check(headers: &HeaderMap, origin: &str, credentialed: bool) -> Result<(), String> {
     let mut allow = headers.get_all("access-control-allow-origin").iter();
     let (Some(value), None) = (allow.next(), allow.next()) else {
@@ -587,7 +587,7 @@ fn cors_check(headers: &HeaderMap, origin: &str, credentialed: bool) -> Result<(
 /// The headers of an answer of kind `kind` that the page may see, names in
 /// lower case. Never its cookies; from another origin, only those any
 /// page may see and those the server lets pages see.
-/// See https://fetch.spec.whatwg.org/#concept-filtered-response-cors
+/// See <https://fetch.spec.whatwg.org/#concept-filtered-response-cors>
 fn visible_headers(
     headers: &HeaderMap,
     kind: ResponseType,

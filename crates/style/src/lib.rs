@@ -80,7 +80,7 @@ pub struct Stylesheet {
 }
 
 /// An `@import` rule, such as `@import url(print.css) layer(base) print;`.
-/// See https://drafts.csswg.org/css-cascade-5/#at-import
+/// See <https://drafts.csswg.org/css-cascade-5/#at-import>
 #[derive(Debug, Clone, PartialEq)]
 pub struct Import {
     /// The stylesheet's URL as written: relative to the importing
@@ -231,7 +231,7 @@ impl Stylesheet {
 /// comments around it left out. Any rule CSS's syntax allows is there,
 /// including at-rules we don't support (`@font-face`); text that isn't a
 /// rule at all, such as a selector without a block, is left out.
-/// See https://drafts.csswg.org/cssom/#dom-cssstylesheet-cssrules
+/// See <https://drafts.csswg.org/cssom/#dom-cssstylesheet-cssrules>
 pub fn split_rules(css: &str) -> Vec<String> {
     let mut parser = Parser::new(css);
     let mut texts = Vec::new();
@@ -542,7 +542,7 @@ fn parse_nested_at_rule_block(parent: &[Selector], input: &mut Parser) -> Parsed
 /// nested rule, and the rules after them. These are the nested rules, and
 /// declarations after nested rules as rules of their own, so that they come
 /// after them in the cascade.
-/// See https://drafts.csswg.org/css-nesting-1/#nested-declarations-rule
+/// See <https://drafts.csswg.org/css-nesting-1/#nested-declarations-rule>
 fn parse_style_body(parent: &[Selector], input: &mut Parser) -> (Vec<Declaration>, Parsed) {
     let mut first = Vec::new();
     let mut nested = Parsed::default();

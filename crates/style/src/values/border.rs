@@ -5,7 +5,7 @@ use super::*;
 /// Which sides and parts a `border` property sets. `border` sets every
 /// part of every side, `border-top` every part of the top,
 /// `border-style` the style of every side, and `border-top-style` one.
-/// See https://www.w3.org/TR/css-backgrounds-3/#borders
+/// See <https://www.w3.org/TR/css-backgrounds-3/#borders>
 #[derive(Debug, Clone, Copy, PartialEq, Eq, Hash)]
 pub struct BorderProperty {
     /// The sides set, top, right, bottom and left.
@@ -64,7 +64,7 @@ pub struct BorderValue {
 }
 
 /// Values of `border-style`.
-/// See https://www.w3.org/TR/css-backgrounds-3/#border-style
+/// See <https://www.w3.org/TR/css-backgrounds-3/#border-style>
 #[derive(Debug, Clone, Copy, PartialEq, Eq)]
 pub enum BorderStyle {
     /// `none`: no border.

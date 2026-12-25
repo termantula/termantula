@@ -7,7 +7,7 @@
 //! and then the value is parsed. If that fails, the declaration is "invalid
 //! at computed-value time", and the property behaves as if set to `unset`.
 //!
-//! See https://www.w3.org/TR/css-variables-1/
+//! See <https://www.w3.org/TR/css-variables-1/>
 
 use std::collections::{HashMap, HashSet};
 
@@ -94,7 +94,7 @@ fn needs_cascade(input: &mut Parser) -> bool {
 /// at `viewport`: `100vw` is its width, `100vh` its height. The small, large and
 /// dynamic ones (`svh`, `lvh`, `dvh`) are the same in a terminal, and `vi`
 /// and `vb` are `vw` and `vh` for text written across.
-/// See https://www.w3.org/TR/css-values-4/#viewport-relative-lengths
+/// See <https://www.w3.org/TR/css-values-4/#viewport-relative-lengths>
 fn viewport_unit(unit: &str, viewport: &Viewport) -> Option<f32> {
     let unit = unit.to_ascii_lowercase();
     let unit = unit

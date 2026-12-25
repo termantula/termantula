@@ -1,7 +1,7 @@
 //! Shadow trees: a tree of nodes an element (its host) keeps of its own,
 //! shown in place of its children, which `<slot>` elements in the shadow
 //! tree show where they are.
-//! See https://dom.spec.whatwg.org/#shadow-trees
+//! See <https://dom.spec.whatwg.org/#shadow-trees>
 //!
 //! A shadow root is a node with no parent, like a `<template>`'s contents:
 //! walks of the document tree don't enter shadow trees, which is right for
@@ -68,7 +68,7 @@ pub enum ShadowError {
 }
 
 /// The HTML elements that may have a shadow root, besides custom elements.
-/// See https://dom.spec.whatwg.org/#dom-element-attachshadow
+/// See <https://dom.spec.whatwg.org/#dom-element-attachshadow>
 const SHADOW_HOSTS: [&str; 18] = [
     "article",
     "aside",
@@ -94,7 +94,7 @@ impl Document {
     /// Gives element `host` a shadow root, as `attachShadow` does, and
     /// returns it. A shadow root from the page's own markup is taken over:
     /// emptied and given back.
-    /// See https://dom.spec.whatwg.org/#concept-attach-a-shadow-root
+    /// See <https://dom.spec.whatwg.org/#concept-attach-a-shadow-root>
     pub fn attach_shadow(
         &mut self,
         host: NodeId,
@@ -164,7 +164,7 @@ impl Document {
     /// The root of `id`'s tree: the document, a shadow root, or the top of
     /// a tree outside the document. With `composed`, a shadow root is
     /// passed through to its host's tree.
-    /// See https://dom.spec.whatwg.org/#dom-node-getrootnode
+    /// See <https://dom.spec.whatwg.org/#dom-node-getrootnode>
     pub fn root_of(&self, id: NodeId, composed: bool) -> NodeId {
         let mut node = id;
         loop {
@@ -180,14 +180,14 @@ impl Document {
 
     /// Whether `id` is in the document, perhaps inside shadow trees of
     /// elements that are.
-    /// See https://dom.spec.whatwg.org/#connected
+    /// See <https://dom.spec.whatwg.org/#connected>
     pub fn is_connected(&self, id: NodeId) -> bool {
         self.root_of(id, true) == NodeId(0)
     }
 
     /// Whether `ancestor` is `node` or contains it, going from shadow
     /// roots to their hosts on the way up.
-    /// See https://dom.spec.whatwg.org/#concept-tree-host-including-inclusive-ancestor
+    /// See <https://dom.spec.whatwg.org/#concept-tree-host-including-inclusive-ancestor>
     pub fn is_host_including_ancestor(&self, ancestor: NodeId, node: NodeId) -> bool {
         let mut current = Some(node);
         while let Some(id) = current {
@@ -214,7 +214,7 @@ impl Document {
 
     /// The `<slot>` that shows `id`, a child of a shadow host: the first
     /// slot in the host's shadow tree with the name `id` is slotted by.
-    /// See https://dom.spec.whatwg.org/#find-a-slot
+    /// See <https://dom.spec.whatwg.org/#find-a-slot>
     pub fn assigned_slot(&self, id: NodeId) -> Option<NodeId> {
         let host = self.node(id).parent?;
         let root = self.shadow_root(host)?;
@@ -226,7 +226,7 @@ impl Document {
 
     /// The nodes slot `slot` shows: those of its shadow host's children
     /// it is the first slot for. Empty for a slot outside a shadow tree.
-    /// See https://dom.spec.whatwg.org/#find-slotables
+    /// See <https://dom.spec.whatwg.org/#find-slotables>
     pub fn assigned_nodes(&self, slot: NodeId) -> Vec<NodeId> {
         let root = self.root_of(slot, false);
         let Some(shadow) = self.shadow(root) else {
@@ -256,7 +256,7 @@ impl Document {
     /// A [`Cow`] is either borrowed or owned: here, a borrowed slice
     /// when the node's own list will do, which is nearly always, so
     /// walking the tree copies nothing.
-    /// See https://drafts.csswg.org/css-scoping-1/#flat-tree
+    /// See <https://drafts.csswg.org/css-scoping-1/#flat-tree>
     pub fn flat_children(&self, id: NodeId) -> Cow<'_, [NodeId]> {
         let node = self.node(id);
         let Some(element) = node.as_element() else {

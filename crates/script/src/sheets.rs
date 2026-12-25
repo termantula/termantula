@@ -6,7 +6,7 @@
 //! A sheet is made from its element's CSS, and kept, with what scripts
 //! did to it, until that CSS changes or the element leaves the page; then
 //! it is made again from the CSS, as in browsers.
-//! See https://drafts.csswg.org/cssom/#css-style-sheets
+//! See <https://drafts.csswg.org/cssom/#css-style-sheets>
 
 use std::collections::HashMap;
 use std::sync::Arc;
