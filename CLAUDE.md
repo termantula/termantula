@@ -82,6 +82,7 @@ termantula/
     layout/           box tree; block, inline and flex/grid → positioned fragments
     paint/            fragments → display list (text runs, boxes, borders, images)
     extract/          main content as Markdown (--extract), from dom + computed styles
+    render/           HTML at hand to text, offline, for programs that embed it (no scripts or network)
     engine/           a Page: load, restyle, relayout, hit-testing, events
     tui/              ratatui frontend: grid painter, input, tabs, link hints, images
     script/           JS engine (QuickJS) + DOM bindings
