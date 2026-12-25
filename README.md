@@ -115,11 +115,13 @@ how to add a page with `scripts/save-page.py`.
 
 ## Using the engine in a program
 
-`termantula-engine` renders HTML you already have to text, offline: nothing is
-fetched, scripts don't run, and no escape sequences get through.
+`termantula-render` renders HTML you already have to text, offline: nothing is
+fetched, scripts don't run, and no escape sequences get through. It builds
+without a JavaScript engine or the network (about 90 crates, against about 200
+for `termantula-engine`, which re-exports it).
 
 ```rust
-use termantula_engine::{RenderOptions, render};
+use termantula_render::{RenderOptions, render};
 
 let base = url::Url::parse("https://example.org/post/")?;
 let rendered = render("<p>Hello, <a href=world>world</a></p>", &base,
@@ -138,7 +140,7 @@ depends on your screen.
 A small feed reader built on it shows each item of an RSS or Atom feed, styled
 on a terminal:
 
-    cargo run -p termantula-engine --example feeds -- crates/engine/examples/sample-feed.xml
+    cargo run -p termantula-render --example feeds -- crates/render/examples/sample-feed.xml
 
 The API is not stable until a second program uses it.
 
@@ -153,6 +155,7 @@ The API is not stable until a second program uses it.
 | `crates/layout` | turning the tree into positioned boxes and text     |
 | `crates/paint`  | turning the layout into a display list of cells     |
 | `crates/extract`| a page's main content as Markdown (`--extract`)     |
+| `crates/render` | HTML at hand to text, offline, for other programs   |
 | `crates/engine` | loading a page with its stylesheets, ready to show  |
 | `crates/tui`    | the terminal user interface (`ratatui`) and images  |
 | `tests/pages`   | HTML test pages and their snapshots                 |

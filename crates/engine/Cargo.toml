@@ -13,20 +13,10 @@ extract = { package = "termantula-extract", path = "../extract", version = "0.3.
 layout = { package = "termantula-layout", path = "../layout", version = "0.3.0" }
 net = { package = "termantula-net", path = "../net", version = "0.3.0" }
 paint = { package = "termantula-paint", path = "../paint", version = "0.3.0" }
+render = { package = "termantula-render", path = "../render", version = "0.3.0" }
 script = { package = "termantula-script", path = "../script", version = "0.3.0" }
 style = { package = "termantula-style", path = "../style", version = "0.3.0" }
 url = "2.5.9"
-
-[dev-dependencies]
-# Only for the feed reader example, which parses RSS and Atom.
-roxmltree = "0.21.3"
-# Snapshots of the feed reader's output on a saved real feed.
-insta = "1.49.0"
-
-# The example's own tests run with `cargo test`, so they guard the API.
-[[example]]
-name = "feeds"
-test = true
 
 [lints]
 workspace = true

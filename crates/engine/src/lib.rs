@@ -11,7 +11,6 @@ mod js;
 mod loader;
 mod page_thread;
 mod parsing;
-mod render;
 
 use std::collections::HashMap;
 use std::sync::Arc;
@@ -496,28 +495,7 @@ impl Page {
     /// or it is blank.
     /// See https://html.spec.whatwg.org/multipage/dom.html#document.title
     pub fn title(&self) -> Option<String> {
-        let document = &self.document;
-        let mut stack = vec![document.root()];
-        while let Some(id) = stack.pop() {
-            let node = document.node(id);
-            if let Some(element) = node.as_element()
-                && element.is_html()
-                && element.name() == "title"
-            {
-                // Only the title's own text nodes count, as the spec says.
-                let text: String = node
-                    .children()
-                    .iter()
-                    .filter_map(|&child| document.node(child).as_text())
-                    .collect();
-                let mut title = text.split_ascii_whitespace().collect::<Vec<_>>().join(" ");
-                // A terminal showing the title would act on these.
-                title.retain(|c| !c.is_control());
-                return if title.is_empty() { None } else { Some(title) };
-            }
-            stack.extend(node.children().iter().rev());
-        }
-        None
+        render::title(&self.document)
     }
 
     /// The page laid out `columns` character cells wide, as shown by

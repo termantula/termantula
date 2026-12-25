@@ -1,0 +1,29 @@
+[package]
+name = "termantula-render"
+description = "Termantula's offline renderer: HTML at hand to text, for programs that show HTML from elsewhere"
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+license.workspace = true
+repository.workspace = true
+
+[dependencies]
+dom = { package = "termantula-dom", path = "../dom", version = "0.3.0" }
+layout = { package = "termantula-layout", path = "../layout", version = "0.3.0" }
+paint = { package = "termantula-paint", path = "../paint", version = "0.3.0" }
+style = { package = "termantula-style", path = "../style", version = "0.3.0" }
+url = "2.5.9"
+
+[dev-dependencies]
+# Only for the feed reader example, which parses RSS and Atom.
+roxmltree = "0.21.3"
+# Snapshots of the feed reader's output on a saved real feed.
+insta = "1.49.0"
+
+# The example's own tests run with `cargo test`, so they guard the API.
+[[example]]
+name = "feeds"
+test = true
+
+[lints]
+workspace = true

@@ -74,7 +74,8 @@ releases follow milestones, not dates.
    page passes tests A, C and G, with extraction snapshots in CI.
 7. **Library.** The engine used by one external program, with the API,
    configuration and docs that program needs. The program is the feed
-   reader example (see Decisions); started: it renders items to text.
+   reader example (see Decisions), on `termantula-render`: it renders
+   items to text with their styles, and is tested on a saved real feed.
 8. **AI validation.** Measured extraction quality and token use against
    other tools on real research and documentation tasks (tests C and E);
    integrations only if those numbers justify them.
@@ -233,7 +234,7 @@ CI) or **manual**.
   takes no longer, as the work simply finishes. A page that keeps working
   can make a dump up to 10 seconds slower.
 - **First library consumer** (Dec 2026): milestone 7 is built around a
-  small feed reader, `crates/engine/examples/feeds.rs`, which renders each
+  small feed reader, `crates/render/examples/feeds.rs`, which renders each
   RSS or Atom item's HTML to text, as mail clients and feed readers shell
   out to w3m or lynx for. It drives an offline API, `render(html, base,
   options)`: nothing fetched, no scripts, nothing that touches a terminal.
@@ -242,3 +243,10 @@ CI) or **manual**.
   than a separate repository, so CI builds and tests it on every push;
   it may use only the engine's public API. Settings are builder methods
   on `RenderOptions` (`.columns(72)`), so new ones never break callers.
+- **A crate for offline rendering** (Dec 2026): `render` lives in its own
+  crate, `termantula-render` (dom, style, layout, paint), so a program that
+  only shows HTML it has builds 91 crates rather than the engine's 197:
+  no QuickJS (compiled from C) and no TLS stack. The engine re-exports it.
+  Keeping it a module of the engine, with the viewer's names moved aside,
+  was the other choice. The two paths from HTML to text (`render` and the
+  engine's `Page`) are checked to agree on every test page.

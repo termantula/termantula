@@ -2702,13 +2702,12 @@ dependencies = [
 name = "termantula-engine"
 version = "0.3.0"
 dependencies = [
- "insta",
- "roxmltree",
  "termantula-dom",
  "termantula-extract",
  "termantula-layout",
  "termantula-net",
  "termantula-paint",
+ "termantula-render",
  "termantula-script",
  "termantula-style",
  "url",
@@ -2755,6 +2754,19 @@ dependencies = [
  "termantula-layout",
  "termantula-style",
  "unicode-segmentation",
+ "url",
+]
+
+[[package]]
+name = "termantula-render"
+version = "0.3.0"
+dependencies = [
+ "insta",
+ "roxmltree",
+ "termantula-dom",
+ "termantula-layout",
+ "termantula-paint",
+ "termantula-style",
  "url",
 ]
 

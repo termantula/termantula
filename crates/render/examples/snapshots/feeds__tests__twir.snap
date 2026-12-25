@@ -1,5 +1,5 @@
 ---
-source: crates/engine/examples/feeds.rs
+source: crates/render/examples/feeds.rs
 expression: "show_feed(&feed, 80, false)"
 ---
 This Week in Rust

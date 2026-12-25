@@ -1,7 +1,7 @@
 //! Tests for rendering HTML at hand to text, through the public API only,
 //! as a program that embeds the engine uses it.
 
-use termantula_engine::{RenderOptions, RenderedLink, render};
+use termantula_render::{RenderOptions, RenderedLink, render};
 use url::Url;
 
 fn base() -> Url {

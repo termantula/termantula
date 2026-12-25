@@ -1,9 +1,27 @@
 //! Rendering HTML that is already at hand to text, offline: for programs
 //! that show HTML from elsewhere, such as feed readers and mail clients.
+//!
+//! It needs neither scripts nor the network, so it builds without them:
+//! a program that uses this crate alone doesn't compile a JavaScript
+//! engine or a TLS stack. (`termantula-engine`, which loads pages from the
+//! web, re-exports it.)
+//!
+//! ```
+//! use termantula_render::{RenderOptions, render};
+//!
+//! let base = url::Url::parse("https://example.org/post/").unwrap();
+//! let rendered = render(
+//!     "<p>Hello, <a href=world>world</a></p>",
+//!     &base,
+//!     &RenderOptions::default().columns(72),
+//! );
+//! assert_eq!(rendered.text(), "Hello, [1]world\n");
+//! assert_eq!(rendered.links()[0].url, "https://example.org/post/world");
+//! ```
 
+use dom::Document;
+use style::{StyleSource, Stylesheet, Viewport};
 use url::Url;
-
-use crate::{Page, viewport_for_cells};
 
 /// How [`render`] lays out the HTML.
 ///
@@ -12,7 +30,7 @@ use crate::{Page, viewport_for_cells};
 /// code written now keeps working:
 ///
 /// ```
-/// let options = termantula_engine::RenderOptions::default().columns(72);
+/// let options = termantula_render::RenderOptions::default().columns(72);
 /// ```
 #[derive(Debug, Clone, PartialEq, Eq)]
 pub struct RenderOptions {
@@ -114,6 +132,34 @@ impl Rendered {
     }
 }
 
+/// A document's title: the text of its first `<title>` element, with runs
+/// of whitespace made single spaces and control characters taken out.
+/// `None` if there is no title or it is blank.
+/// See https://html.spec.whatwg.org/multipage/dom.html#document.title
+pub fn title(document: &Document) -> Option<String> {
+    let mut stack = vec![document.root()];
+    while let Some(id) = stack.pop() {
+        let node = document.node(id);
+        if let Some(element) = node.as_element()
+            && element.is_html()
+            && element.name() == "title"
+        {
+            // Only the title's own text nodes count, as the spec says.
+            let text: String = node
+                .children()
+                .iter()
+                .filter_map(|&child| document.node(child).as_text())
+                .collect();
+            let mut title = text.split_ascii_whitespace().collect::<Vec<_>>().join(" ");
+            // A terminal showing the title would act on these.
+            title.retain(|c| !c.is_control());
+            return if title.is_empty() { None } else { Some(title) };
+        }
+        stack.extend(node.children().iter().rev());
+    }
+    None
+}
+
 /// Renders `html` to text, as `termantula --dump` shows a page.
 ///
 /// It is safe for HTML from anywhere: nothing is fetched (no stylesheets,
@@ -123,9 +169,30 @@ impl Rendered {
 /// HTML's own `<style>` elements and `style` attributes are used.
 pub fn render(html: &str, base: &Url, options: &RenderOptions) -> Rendered {
     let columns = options.columns.max(1);
-    // The height only matters to `vh` lengths and media queries.
-    let page = Page::from_html(html, base.clone(), viewport_for_cells(columns, 24));
-    let list = page.paint(columns);
+    let width = columns as f32 * layout::CELL_WIDTH;
+    let viewport = Viewport {
+        width,
+        // The height only matters to `vh` lengths and media queries.
+        height: 24.0 * layout::LINE_HEIGHT,
+        scripting: false,
+        print: false,
+    };
+    // As a browser with scripts off parses it: `<noscript>` is shown.
+    let document = Document::parse_with_scripting(html, false);
+    // Only the HTML's own `<style>` elements; `@import`s in them, which
+    // would need fetching, are skipped.
+    let sheets: Vec<Stylesheet> = style::style_sources(&document)
+        .into_iter()
+        .filter_map(|source| match source {
+            StyleSource::Inline { css, media } => {
+                Some(Stylesheet::parse_for_media(&css, &media).with_imports(&media, |_| None))
+            }
+            StyleSource::Link { .. } => None,
+        })
+        .collect();
+    let styles = style::compute_styles(&document, &sheets, &viewport);
+    let page_layout = layout::layout_page(&document, &styles, width);
+    let list = paint::paint(&page_layout, &document, base);
     let grid = paint::Grid::new(&list);
     // The number of each link in `list.links`, by its index there.
     let numbers: Vec<Option<usize>> = list
@@ -155,7 +222,7 @@ pub fn render(html: &str, base: &Url, options: &RenderOptions) -> Rendered {
     }
     links.sort_by_key(|link| link.number);
     Rendered {
-        title: page.title(),
+        title: title(&document),
         lines,
         links,
     }

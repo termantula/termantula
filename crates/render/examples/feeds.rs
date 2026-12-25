@@ -5,9 +5,9 @@
 //! as feed readers and mail clients do, without a browser or the network.
 //!
 //! ```text
-//! cargo run -p termantula-engine --example feeds -- crates/engine/examples/sample-feed.xml
-//! cargo run -p termantula-engine --example feeds -- --columns 60 feed.xml
-//! cargo run -p termantula-engine --example feeds -- --plain feed.xml | less
+//! cargo run -p termantula-render --example feeds -- crates/render/examples/sample-feed.xml
+//! cargo run -p termantula-render --example feeds -- --columns 60 feed.xml
+//! cargo run -p termantula-render --example feeds -- --plain feed.xml | less
 //! ```
 //!
 //! On a terminal, text is shown bold, italic, underlined or struck through
@@ -18,7 +18,7 @@
 use std::io::IsTerminal;
 use std::process::ExitCode;
 
-use termantula_engine::{RenderOptions, Span, render};
+use termantula_render::{RenderOptions, Span, render};
 use url::Url;
 
 /// One item of a feed, as read from its XML.

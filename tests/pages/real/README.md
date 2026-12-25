@@ -33,8 +33,8 @@ Only save pages whose licence allows redistribution.
 ### Feeds
 
 Saved feeds, read by the feed reader example
-(`crates/engine/examples/feeds.rs`) in its tests, which compare its output with
-`crates/engine/examples/snapshots/`. Saved as fetched, with a first comment
+(`crates/render/examples/feeds.rs`) in its tests, which compare its output with
+`crates/render/examples/snapshots/`. Saved as fetched, with a first comment
 after the XML declaration giving the source, the date and the licence.
 
 | File | Source | Licence |
