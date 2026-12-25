@@ -30,6 +30,17 @@ Only save pages whose licence allows redistribution.
 | `urlo-release-ub.html` | https://users.rust-lang.org/t/help-undefined-behaviour-in-release-but-not-in-debug-builds/144137 | MIT OR Apache-2.0: posts made since 2020-07-17 are, by the forum's [terms of service](https://users.rust-lang.org/tos); this thread is from December 2026. By the thread's authors. The page is mostly Discourse's 1.3 MB stylesheet. |
 | `wikipedia-tarantula.html` | https://en.wikipedia.org/wiki/Tarantula | [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/); authors are listed in the article's [history](https://en.wikipedia.org/w/index.php?title=Tarantula&action=history). Saved 2026-12-08, with scripts emptied and stylesheets inlined. |
 
+### Feeds
+
+Saved feeds, read by the feed reader example
+(`crates/engine/examples/feeds.rs`) in its tests, which compare its output with
+`crates/engine/examples/snapshots/`. Saved as fetched, with a first comment
+after the XML declaration giving the source, the date and the licence.
+
+| File | Source | Licence |
+| --- | --- | --- |
+| `feeds/twir.xml` | https://this-week-in-rust.org/rss.xml (issues 680 to 683) | Content [CC BY-SA](https://github.com/rust-lang/this-week-in-rust#readme), code MIT; by This Week in Rust's editors and contributors. |
+
 These files keep their own licences; they are not covered by Termantula's
 `MIT OR Apache-2.0` licence. The snapshots derived from them are under the
 same licence as the page they come from.
@@ -45,7 +56,7 @@ milestone 6; fix one, add or update its snapshot, and strike it here.
 | `github-ripgrep-readme` | good: tables, lists, code | github-markdown-css is written for GitHub's older heading markup (the anchor inside the heading), so it doesn't hide the permalink icons as github.com does; in dumps they show nothing either way. ~~Permalink anchors numbered and cut off at the left edge~~ (fixed: links with nothing shown get no number). |
 | `mdn-details` | good: headings, definition lists, code | "Try it", "Result" and the compatibility table are empty (MDN draws them with scripts). Code lines wrap, as MDN's `pre-wrap` asks. |
 | `python-json` | good: signatures, parameter lists, doctests | Nothing noted yet. (`basic.css`, which its stylesheet imports, was missing from the saved page until December 2026.) |
-| `readthedocs-config` | good: notes, option tables, YAML examples | In code listings the line numbers run into the code (`1# Read`): their 5px inline padding is not drawn. ~~Extraction copies them into the code~~ (fixed: unselectable line numbers are left out). Paragraph gaps are two blank lines (24px margins, rounded up). |
+| `readthedocs-config` | good: notes, option tables, YAML examples | ~~In code listings the line numbers run into the code (`1# Read`)~~ (fixed: inline padding makes a space). ~~Extraction copies them into the code~~ (fixed: unselectable line numbers are left out). Paragraph gaps are two blank lines (24px margins, rounded up). |
 | `rfc9309-robots` | good: ABNF and examples exact | Nothing noted yet. |
 | `twir-681` | good: sections, link lists, events | Nothing noted yet. |
 | `urlo-release-ub` | good: every post, with author, date and code | ~~Each post's number comes before its author~~ (fixed: a float in an `inline-block` stays in its text). The forum's own emoji (`:ferris_happy:`) show their codes. |

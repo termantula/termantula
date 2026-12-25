@@ -20,6 +20,8 @@ url = "2.5.9"
 [dev-dependencies]
 # Only for the feed reader example, which parses RSS and Atom.
 roxmltree = "0.21.3"
+# Snapshots of the feed reader's output on a saved real feed.
+insta = "1.49.0"
 
 # The example's own tests run with `cargo test`, so they guard the API.
 [[example]]

@@ -2702,6 +2702,7 @@ dependencies = [
 name = "termantula-engine"
 version = "0.3.0"
 dependencies = [
+ "insta",
  "roxmltree",
  "termantula-dom",
  "termantula-extract",

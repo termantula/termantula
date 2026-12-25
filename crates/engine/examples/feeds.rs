@@ -402,6 +402,18 @@ mod tests {
     }
 
     #[test]
+    fn a_real_feed_matches_its_snapshot() {
+        // This Week in Rust's feed, saved in the corpus: four issues, with
+        // their full HTML.
+        let xml = include_str!("../../../tests/pages/real/feeds/twir.xml");
+        let Ok(feed) = read_feed(xml) else {
+            panic!("the saved feed is a feed");
+        };
+        assert_eq!(feed.items.len(), 4);
+        insta::assert_snapshot!("twir", show_feed(&feed, 80, false));
+    }
+
+    #[test]
     fn other_xml_is_not_a_feed() {
         assert!(read_feed("<html></html>").is_err());
         assert!(read_feed("not xml").is_err());
