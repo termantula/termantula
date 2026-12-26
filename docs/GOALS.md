@@ -84,8 +84,7 @@ releases follow milestones, not dates.
    other tools on real research and documentation tasks (tests C and E);
    integrations only if those numbers justify them. Quality and tokens
    against trafilatura and Readability are measured (test C), and so are
-   speed and memory, in `docs/BENCHMARKS.md` (test E, but for the
-   viewer).
+   speed and memory, in `docs/BENCHMARKS.md` (test E).
 
 **Later:** polishing the terminal reader (form fields edited in place, a
 `textarea` that shows its lines, box outlines and a computed-style panel).
@@ -191,8 +190,8 @@ than Readability, and answers the question the others can't.
   and the same for other browsers and extraction tools.
   **Script** (`scripts/bench.py`), with the numbers kept in
   `docs/BENCHMARKS.md`; a change that makes any number more than 20%
-  worse needs a reason. The viewer is not measured yet: its first text
-  needs timing in a terminal.
+  worse needs a reason. The viewer is timed in a pseudo-terminal, until a
+  word of the page's text is on screen.
 - Images and late resources never delay the first text (already true for
   images).
 - The longest corpus page scrolls without visible lag. **Manual**
