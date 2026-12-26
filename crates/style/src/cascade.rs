@@ -8,7 +8,7 @@ use std::rc::Rc;
 
 use dom::{Document, NodeData, NodeId};
 
-use crate::custom::{self, CustomProperties};
+use crate::custom::{self, CustomProperties, CustomSets};
 use crate::flex::FlexStyle;
 use crate::grid::GridStyle;
 use crate::index::{AncestorKeys, Entry, SelectorIndex};
@@ -555,12 +555,9 @@ pub fn compute_styles(document: &Document, author: &[Stylesheet], viewport: &Vie
     // Which of `cascades` each element's tree uses.
     let mut tree_of: Vec<usize> = vec![0; document.len()];
 
-    // Custom properties, kept like an arena: a list of sets, and for each
-    // node the index of its set in the list. Most elements declare none, so
-    // they share their parent's set instead of copying it. Index 0 is the
-    // empty set, for the root element's parent.
-    let mut custom_sets: Vec<CustomProperties> = vec![CustomProperties::new()];
-    let mut custom_set_of: Vec<usize> = vec![0; document.len()];
+    // Custom properties: the sets, and for each node the index of its set.
+    let mut custom_sets = CustomSets::new();
+    let mut custom_set_of: Vec<usize> = vec![CustomSets::EMPTY; document.len()];
     // The ancestors' ids, classes and tags that each element's children
     // have (see `AncestorKeys`), for elements with children: shared by
     // them, and made from the parent's.
@@ -624,29 +621,26 @@ pub fn compute_styles(document: &Document, author: &[Stylesheet], viewport: &Vie
         let parent = parent_id.and_then(|parent| styles.get(parent.index())?.as_ref());
         let parent_set = parent_id
             .and_then(|parent| custom_set_of.get(parent.index()).copied())
-            .unwrap_or(0);
-        let empty = CustomProperties::new();
-        let inherited = custom_sets.get(parent_set).unwrap_or(&empty);
+            .unwrap_or(CustomSets::EMPTY);
         // Selectors look up the element's own tree, so its ancestors are
         // those in its tree.
         let ancestors = dom_parent
             .and_then(|parent| child_keys.get(parent.index())?.clone())
             .unwrap_or_else(|| Rc::clone(&no_ancestors));
-        let (style, declared) =
-            cascade.style_of(document, id, parent, inherited, &ancestors, &outer);
+        let (style, set) = cascade.style_of(
+            document,
+            id,
+            parent,
+            (&mut custom_sets, parent_set),
+            &ancestors,
+            &outer,
+        );
         if let Some(element) = document.node(id).as_element()
             && !document.node(id).children().is_empty()
             && let Some(slot) = child_keys.get_mut(id.index())
         {
             *slot = Some(Rc::new(ancestors.with(element)));
         }
-        let set = match declared {
-            Some(custom) => {
-                custom_sets.push(custom);
-                custom_sets.len() - 1
-            }
-            None => parent_set,
-        };
         if let Some(slot) = custom_set_of.get_mut(id.index()) {
             *slot = set;
         }
@@ -778,17 +772,22 @@ pub fn compute_style(
     }
     let cascade = Cascade::new(document, author, viewport);
     let mut parent: Option<ComputedStyle> = None;
-    let mut custom = CustomProperties::new();
+    let mut custom_sets = CustomSets::new();
+    let mut set = CustomSets::EMPTY;
     let mut ancestors = AncestorKeys::default();
     for &id in chain.iter().rev() {
-        let (style, declared) =
-            cascade.style_of(document, id, parent.as_ref(), &custom, &ancestors, &[]);
+        let (style, own_set) = cascade.style_of(
+            document,
+            id,
+            parent.as_ref(),
+            (&mut custom_sets, set),
+            &ancestors,
+            &[],
+        );
         if let Some(element) = document.node(id).as_element() {
             ancestors = ancestors.with(element);
         }
-        if let Some(declared) = declared {
-            custom = declared;
-        }
+        set = own_set;
         parent = Some(style);
     }
     parent
@@ -906,9 +905,9 @@ impl<'a> Cascade<'a> {
     }
 
     /// The style of element `id`, whose parent's style is `parent` (`None`
-    /// for the root element) and who inherits the custom properties
-    /// `inherited`; and the custom properties it has, if it declares any
-    /// (else it has those it inherits). `ancestors` are its ancestors' ids,
+    /// for the root element) and who inherits custom property set
+    /// `parent_set` of `custom_sets`; and the index there of the set it has
+    /// (its parent's, unless it declares some). `ancestors` are its ancestors' ids,
     /// classes and tags, to rule out selectors quickly. `outer` are the
     /// rules of other trees that reach it.
     fn style_of(
@@ -916,10 +915,10 @@ impl<'a> Cascade<'a> {
         document: &Document,
         id: NodeId,
         parent: Option<&ComputedStyle>,
-        inherited: &CustomProperties,
+        (custom_sets, parent_set): (&mut CustomSets, usize),
         ancestors: &AncestorKeys,
         outer: &[Scope],
-    ) -> (ComputedStyle, Option<CustomProperties>) {
+    ) -> (ComputedStyle, usize) {
         let mut scopes = vec![Scope {
             cascade: self,
             ancestors,
@@ -946,8 +945,8 @@ impl<'a> Cascade<'a> {
                 _ => None,
             })
             .collect();
-        let own = (!declared.is_empty()).then(|| custom::resolve(&declared, inherited));
-        let custom = own.as_ref().unwrap_or(inherited);
+        let set = custom_sets.with_declared(parent_set, &declared);
+        let custom = custom_sets.get(set);
 
         let mut style = compute(&declarations, parent, custom, &self.viewport);
         if is_root {
@@ -966,7 +965,7 @@ impl<'a> Cascade<'a> {
             |pseudo: &ComputedStyle| pseudo.content.is_some() && pseudo.display != Display::None;
         style.before = before.filter(|pseudo| makes_box(pseudo)).map(Box::new);
         style.after = after.filter(|pseudo| makes_box(pseudo)).map(Box::new);
-        (style, own)
+        (style, set)
     }
 }
 

@@ -259,6 +259,57 @@ pub(crate) fn resolve(declared: &[(&str, &str)], inherited: &CustomProperties) -
     result
 }
 
+/// Every element's custom properties, kept like an arena: a list of sets,
+/// and for each element the index of its set. Most elements declare none
+/// and share their parent's set; many declare the same ones (a site's
+/// `* { --shadow: ... }`), and those with the same parent set share a set
+/// too, worked out once.
+pub(crate) struct CustomSets {
+    sets: Vec<CustomProperties>,
+    /// The set made from a parent's set (by index) and declarations, by
+    /// both. [`resolve`] depends on nothing else, so the set is the same.
+    made: HashMap<(usize, Vec<(String, String)>), usize>,
+}
+
+impl CustomSets {
+    /// The index of the empty set: the root element's parent's.
+    pub(crate) const EMPTY: usize = 0;
+
+    /// Just the empty set.
+    pub(crate) fn new() -> Self {
+        CustomSets {
+            sets: vec![CustomProperties::new()],
+            made: HashMap::new(),
+        }
+    }
+
+    /// The set at `index` (the empty set for an index not given out).
+    pub(crate) fn get(&self, index: usize) -> &CustomProperties {
+        self.sets.get(index).unwrap_or(&self.sets[Self::EMPTY])
+    }
+
+    /// The index of the set of an element that inherits set `parent` and
+    /// declares `declared` (see [`resolve`]).
+    pub(crate) fn with_declared(&mut self, parent: usize, declared: &[(&str, &str)]) -> usize {
+        if declared.is_empty() {
+            return parent;
+        }
+        let key: Vec<(String, String)> = declared
+            .iter()
+            .map(|(name, css)| (name.to_string(), css.to_string()))
+            .collect();
+        let key = (parent, key);
+        if let Some(&index) = self.made.get(&key) {
+            return index;
+        }
+        let set = resolve(declared, self.get(parent));
+        self.sets.push(set);
+        let index = self.sets.len() - 1;
+        self.made.insert(key, index);
+        index
+    }
+}
+
 /// Substitutes `var()` in custom properties, which may refer to each other.
 ///
 /// The `'a` says that the resolver borrows the declarations and inherited
@@ -416,5 +467,30 @@ mod tests {
         let resolved = resolve(&pairs, &CustomProperties::new());
         assert!(resolved.contains_key("--l5"));
         assert!(!resolved.contains_key("--l30"));
+    }
+
+    #[test]
+    fn the_same_declarations_on_the_same_parent_share_a_set() {
+        let mut sets = CustomSets::new();
+        let root = sets.with_declared(CustomSets::EMPTY, &[("--gap", "8px")]);
+        let reset = [("--ring", "var(--gap)"), ("--shadow", "none")];
+        let first = sets.with_declared(root, &reset);
+        let second = sets.with_declared(root, &reset);
+        assert_eq!(first, second);
+        assert_eq!(
+            sets.get(first).get("--ring").map(String::as_str),
+            Some("8px")
+        );
+        // Declaring nothing keeps the parent's set.
+        assert_eq!(sets.with_declared(first, &[]), first);
+
+        // Under another parent, the same declarations give other values.
+        let other = sets.with_declared(CustomSets::EMPTY, &[("--gap", "2em")]);
+        let third = sets.with_declared(other, &reset);
+        assert_ne!(third, first);
+        assert_eq!(
+            sets.get(third).get("--ring").map(String::as_str),
+            Some("2em")
+        );
     }
 }
