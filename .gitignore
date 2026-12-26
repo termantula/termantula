@@ -4,3 +4,4 @@
 # insta writes pending snapshots here before they are reviewed
 *.snap.new
 *.pending-snap
+__pycache__/
