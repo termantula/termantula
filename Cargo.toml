@@ -26,10 +26,10 @@ clap = { version = "4.6.10", features = ["derive"] }
 # Keep the versions in step with [workspace.package] below.
 engine = { package = "termantula-engine", path = "crates/engine", version = "0.3.0" }
 tui = { package = "termantula-tui", path = "crates/tui", version = "0.3.0" }
+url = "2.5.9"
 
 [dev-dependencies]
 insta = "1.49.0"
-url = "2.5.9"
 
 [lints]
 workspace = true

@@ -33,6 +33,7 @@ cargo run -- --dump https://example.com          # print a page as text
 cargo run -- --dump --width 60 page.html         # a local file, 60 columns wide
 cargo run -- --extract https://example.com       # print the main content as Markdown
 cargo run -- --extract=json https://example.com  # ... as JSON: URL, title, Markdown, links
+cargo run -- --extract --base-url https://example.com/post/ saved.html  # a saved page, with its real links
 cargo run -- --dump-dom https://example.com      # print the parsed tree
 cargo run -- --dump-styles https://example.com   # print each element's computed style
 cargo run -- --dump-layout https://example.com   # print the CSS box tree

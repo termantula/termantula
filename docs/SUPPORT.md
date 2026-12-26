@@ -288,6 +288,7 @@ from the DOM and computed styles. Longer notes:
 | Left out | supported | Navigation, sidebars, page headers and footers, form controls, scripts, SVG, and what CSS hides on screen or in print, or `aria-hidden` hides. |
 | Markdown | partial | Headings, paragraphs, emphasis, code, links, images, lists, code blocks, quotes, rules and tables. |
 | Text and JSON | supported | `--extract=text`: the same blocks without markup. `--extract=json`: URL, title, the Markdown, and the links in it. |
+| Saved pages | supported | `--base-url <url>` (with `--extract` or `--dump`) resolves links against the page's real address instead of its file. |
 
 ## Networking
 

@@ -22,6 +22,7 @@ Results are written to target/qa/<form>.json.
 import argparse
 import json
 import pathlib
+import re
 import subprocess
 import sys
 
@@ -87,10 +88,23 @@ def page_text(name, form):
     if form == "html":
         return path.read_text(encoding="utf-8")
     flag = "--extract" if form == "extract" else "--dump"
-    result = subprocess.run(
-        [str(BINARY), flag, str(path)], capture_output=True, text=True, check=True
-    )
+    command = [str(BINARY), flag, str(path)]
+    # Links resolve against the page's real address, recorded in its first
+    # line by save-page.py, rather than the file's path on this machine.
+    original = saved_url(path)
+    if original:
+        command += ["--base-url", original]
+    result = subprocess.run(command, capture_output=True, text=True, check=True)
     return result.stdout
+
+
+def saved_url(path):
+    """The address a corpus page was saved from, from its first line:
+    `<!-- termantula-fixture url=... -->`."""
+    with path.open(encoding="utf-8") as file:
+        first = file.readline()
+    match = re.match(r"<!-- termantula-fixture url=(\S+)", first)
+    return match.group(1) if match else None
 
 
 def build_binary():

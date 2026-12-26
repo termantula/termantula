@@ -80,3 +80,14 @@ the page's `url`, its `title` (from `<title>`, or `null`), its `content` as
 Markdown, and its `links`: each link in the main content with its `text`
 (as plain text) and `url`, in order, once each, leaving out links with no
 text and links to the page itself.
+
+### Saved pages
+
+*supported.*
+
+A page saved to a file has lost its address, so its relative links would
+resolve to other files beside it. `--base-url <url>` gives it back: with
+`--extract` or `--dump`, links (and the JSON's `url`) resolve against that
+address, or against the page's `<base href>` if that is relative. Nothing is
+fetched from it, and the page's stylesheets and images are still loaded from
+the file's place. `scripts/qa.py` passes each corpus page's recorded address.

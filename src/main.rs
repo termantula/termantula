@@ -52,6 +52,12 @@ struct Args {
     )]
     extract: Option<String>,
 
+    /// With --dump and --extract, resolve the page's links against this
+    /// address instead of where the page was loaded from, as for a saved
+    /// copy of a web page. Nothing is fetched from it.
+    #[arg(long, value_name = "URL")]
+    base_url: Option<url::Url>,
+
     /// The width to wrap text to with --dump, in columns. (The viewer uses
     /// the terminal's width.)
     #[arg(long, default_value_t = 80)]
@@ -127,6 +133,9 @@ fn main() -> anyhow::Result<()> {
         || args.dump_console
         || args.extract.is_some();
     if !dumping && std::io::stdout().is_terminal() {
+        if args.base_url.is_some() {
+            anyhow::bail!("--base-url works with --dump and --extract, not in the viewer");
+        }
         // The viewer keeps cookies between runs, so you stay logged in.
         let (client, cookie_warning) = match engine::default_cookie_file() {
             Some(file) => engine::Client::with_cookie_file(file)?,
@@ -208,6 +217,9 @@ fn main() -> anyhow::Result<()> {
     // Show the page as it is a second after it loads, once its timers have
     // done their work, but without waiting that second.
     page.settle(DUMP_SETTLE_TIME, &client);
+    if let Some(base) = args.base_url {
+        page.set_address(base);
+    }
 
     for warning in &page.warnings {
         eprintln!("warning: {warning}");
@@ -279,5 +291,23 @@ mod tests {
         assert!(!scripts_run(None, false));
         assert!(scripts_run(Some("on"), false));
         assert!(!scripts_run(Some("off"), true));
+    }
+
+    #[test]
+    fn base_url_must_be_an_absolute_url() {
+        let args = Args::try_parse_from([
+            "termantula",
+            "--extract",
+            "--base-url",
+            "https://example.org/post/",
+            "saved.html",
+        ]);
+        let base = args.ok().and_then(|args| args.base_url);
+        assert_eq!(
+            base.as_ref().map(url::Url::as_str),
+            Some("https://example.org/post/")
+        );
+        let relative = Args::try_parse_from(["termantula", "--base-url", "post/", "saved.html"]);
+        assert!(relative.is_err());
     }
 }

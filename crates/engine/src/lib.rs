@@ -475,6 +475,15 @@ impl Page {
         &self.address
     }
 
+    /// Treats the page as being at `url`, as a saved copy of a web page is
+    /// at its original address: its links, when painted or extracted, then
+    /// resolve against `url` (or against its `<base href>`, if relative).
+    /// Nothing is fetched from `url`, and the page is not styled again.
+    pub fn set_address(&mut self, url: Url) {
+        self.url = url.clone();
+        self.address = url;
+    }
+
     /// Whether the page's scripts ran: whether [`JsSettings`] allowed them
     /// for its site when it loaded. If so, `<noscript>` is hidden and
     /// `@media (scripting)` matches.
