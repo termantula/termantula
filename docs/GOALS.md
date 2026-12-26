@@ -158,26 +158,29 @@ CI) or **manual**.
   HTML and `--dump`, whose answers `ask --form` gives too)
 
 Last run, Dec 26, 2026, Claude Opus 5.6 through Claude Code
-(`scripts/qa.py --via claude-code`), on the 11 corpus pages: 66 questions,
-33 on each page's main points and 33 harder ones (in tables, code or
-footnotes, near the end of the page, or needing two facts). Tokens are
+(`scripts/qa.py --via claude-code`), on the 11 corpus pages, in three sets
+of 33: on each page's main points (main) and harder ones (in tables, code
+or footnotes, near the end, or needing two facts), both picked by hand, and
+blind ones that Claude wrote from each page's plain text (`qa.py
+questions`: the HTML without markup, scripts or styles, no tool's
+extraction), each with its passage checked in the page. Tokens are
 estimates, from what each request used; raw HTML is not yet counted.
 
-| Given | Main | Hard | Tokens | Misses |
-| --- | --- | --- | --- | --- |
-| `--extract` | 33/33 | 33/33 | 128,000 | |
-| Readability 0.6 + turndown | 32/33 | 30/33 | 138,000 | the forum's replies |
-| trafilatura 2.4 (Markdown) | 29/33 | 26/33 | 120,000 | forum replies, link lists, parts of the RFC, a list of links in a README |
-| `--dump` | not asked | | 172,000 | |
+| Given | Main | Hard | Blind | Tokens | Misses |
+| --- | --- | --- | --- | --- | --- |
+| `--extract` | 33/33 | 33/33 | 66/66 | 128,000 | |
+| Readability 0.6 + turndown | 32/33 | 30/33 | 63/66 | 138,000 | the forum's replies |
+| trafilatura 2.4 (Markdown) | 29/33 | 26/33 | 59/66 | 120,000 | forum replies, a newsletter's lists, parts of the RFC, a list in a README |
+| `--dump` | not asked | | | 172,000 | |
 
 Termantula's extraction keeps a thread's replies and a newsletter's link
 lists, which the others drop; on the forum page that costs 43% more tokens
 than Readability, and answers the questions the others can't.
 
-**A bias to remove:** the questions were picked while reading Termantula's
-extraction (each answer then checked in the saved HTML). Content it drops
-could not become a question, so these numbers favour it. Next: questions
-picked from the pages themselves, without looking at any tool's output.
+The main and hard questions were picked while reading Termantula's
+extraction, so they favour it: content it drops could not become a
+question. The blind ones remove that bias, and give the same order. They
+are still written, answered and graded by one model, Claude Opus 5.6.
 
 ### D. JavaScript
 

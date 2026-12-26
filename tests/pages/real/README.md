@@ -45,7 +45,10 @@ after the XML declaration giving the source, the date and the licence.
 
 `questions.json` has six questions for each page, with answers the page
 itself states: three on its main points, and three harder ones (set `hard`):
-in tables, code or footnotes, near the end, or needing two facts. `scripts/qa.py` asks them of an LLM given only the extracted text
+in tables, code or footnotes, near the end, or needing two facts. Six more
+(set `blind`), with the passage that answers each, were written by Claude from
+the page's plain text by `scripts/qa.py questions`, without seeing any tool's
+extraction. `scripts/qa.py` asks them of an LLM given only the extracted text
 (success test C in [docs/GOALS.md](../../../docs/GOALS.md)); see the top of the
 script for how to run it, through the Claude API or, on a Claude plan, Claude
 Code. A new page gets its questions in the same change.

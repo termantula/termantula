@@ -1,5 +1,5 @@
 {
-  "about": "Questions for success test C in docs/GOALS.md: an LLM given only a page's extracted text must answer them correctly. Each answer is stated on the page itself. The first three of each page are about its main points; those in set \"hard\" are in tables, code, footnotes or the end of the page, or need two facts. Run with scripts/qa.py.",
+  "about": "Questions for success test C in docs/GOALS.md: an LLM given only a page's extracted text must answer them correctly. Each answer is stated on the page itself. The first three of each page are about its main points; those in set \"hard\" are in tables, code, footnotes or the end of the page, or need two facts. Those in set \"blind\" were written by Claude from the page's plain text (scripts/qa.py questions), with the passage that answers each. Run with scripts/qa.py.",
   "pages": {
     "docs-rs-serde": [
       {"question": "What does Serde rely on instead of runtime reflection?", "answer": "Rust's trait system"},
@@ -7,7 +7,13 @@
       {"question": "Which listed format supports serialization only?", "answer": "Starlark"},
       {"question": "Which Cargo feature must serde be built with for its Serialize and Deserialize derive macros?", "answer": "features = [\"derive\"] (the derive feature)", "set": "hard"},
       {"question": "What are Serde's two modules, and what is each for?", "answer": "de, a generic data structure deserialization framework; ser, a generic data structure serialization framework", "set": "hard"},
-      {"question": "Which macro helps when implementing the Deserializer part of a new data format?", "answer": "forward_to_deserialize_any", "set": "hard"}
+      {"question": "Which macro helps when implementing the Deserializer part of a new data format?", "answer": "forward_to_deserialize_any", "set": "hard"},
+      {"question": "What is Serde a framework for?", "answer": "Serializing and deserializing Rust data structures efficiently and generically", "quote": "Serde is a framework for serializing and deserializing Rust data", "set": "blind"},
+      {"question": "What is Serde built on instead of runtime reflection?", "answer": "Rust's trait system", "quote": "Serde is instead built on Rust’s powerful trait system.", "set": "blind"},
+      {"question": "Which listed data format is a no_std and embedded-systems friendly compact binary format?", "answer": "Postcard", "quote": "Postcard, a no_std and embedded-systems friendly compact binary format.", "set": "blind"},
+      {"question": "Which build systems use Starlark for describing build targets?", "answer": "Bazel and Buck", "quote": "Starlark, the format used for describing build targets by the Bazel and", "set": "blind"},
+      {"question": "Which macro helps when implementing the Deserializer part of a new data format for Serde?", "answer": "forward_to_deserialize_any", "quote": "Helper macro when implementing the Deserializer part of a new data format", "set": "blind"},
+      {"question": "Which feature must serde be built with for the Serialize and Deserialize derive macros to be available?", "answer": "The \"derive\" feature", "quote": "Derive macro available if serde is built with features = [\"derive\"].", "set": "blind"}
     ],
     "github-ripgrep-readme": [
       {"question": "Which two licences is ripgrep dual-licensed under?", "answer": "MIT or the UNLICENSE"},
@@ -15,7 +21,13 @@
       {"question": "In the first benchmark table, how many lines did the ripgrep (Unicode) search match?", "answer": "536"},
       {"question": "Which Rust version or newer does ripgrep compile with?", "answer": "Rust 1.96.0 (stable)", "set": "hard"},
       {"question": "Into which languages are there known translations of ripgrep's documentation?", "answer": "Chinese and Spanish", "set": "hard"},
-      {"question": "Whom should a security vulnerability in ripgrep be reported to?", "answer": "Andrew Gallant (through his contact page)", "set": "hard"}
+      {"question": "Whom should a security vulnerability in ripgrep be reported to?", "answer": "Andrew Gallant (through his contact page)", "set": "hard"},
+      {"question": "Which command disables all of ripgrep's automatic filtering?", "answer": "rg -uuu", "quote": "all automatic filtering by default, use rg -uuu.", "set": "blind"},
+      {"question": "In the first benchmark (Linux kernel source tree), what line count did ack report?", "answer": "2677", "quote": "ack -w '[A-Z]+_SUSPEND'\n\n2677\n\n2.935s (35.94x)", "set": "blind"},
+      {"question": "Which flag lets ripgrep search files compressed in common formats such as gzip or xz?", "answer": "-z/--search-zip", "quote": "bzip2, gzip, lz4, lzma, xz, or zstandard) with the -z/--search-zip flag.", "set": "blind"},
+      {"question": "Who is the author of ack that published a feature comparison table of search tools?", "answer": "Andy Lester", "quote": "Andy Lester, author of ack, has published an", "set": "blind"},
+      {"question": "What command installs ripgrep on Void Linux?", "answer": "sudo xbps-install -Syv ripgrep", "quote": "sudo xbps-install -Syv ripgrep", "set": "blind"},
+      {"question": "What command runs ripgrep's full test suite from the repository root?", "answer": "cargo test --all", "quote": "cargo test --all", "set": "blind"}
     ],
     "mdn-details": [
       {"question": "What does open=\"false\" do on a <details> element, and why?", "answer": "It makes the details visible, because open is a Boolean attribute (it must be removed to hide them)"},
@@ -23,7 +35,13 @@
       {"question": "Which event does <details> fire when it opens or closes?", "answer": "toggle"},
       {"question": "According to the technical summary, what is the implicit ARIA role of <details>, and what is its DOM interface?", "answer": "group; HTMLDetailsElement", "set": "hard"},
       {"question": "Can either tag of <details> be omitted?", "answer": "No: both the starting and ending tag are mandatory", "set": "hard"},
-      {"question": "Which pseudo-element holds the contents of <details> and lets you animate opening and closing?", "answer": "::details-content", "set": "hard"}
+      {"question": "Which pseudo-element holds the contents of <details> and lets you animate opening and closing?", "answer": "::details-content", "set": "hard"},
+      {"question": "Which element must be used to provide a summary or label for a <details> disclosure widget?", "answer": "The <summary> element", "quote": "A summary or label must be provided using the <summary> element.", "set": "blind"},
+      {"question": "If several grouped <details> elements sharing the same name are all given the open attribute, which one is rendered open?", "answer": "Only the first one in the source order", "quote": "only the first one in the source order will be rendered open.", "set": "blind"},
+      {"question": "What display value is the <summary> element automatically given?", "answer": "list-item", "quote": "The <summary> element is automatically given a display value of list-item.", "set": "blind"},
+      {"question": "Which event is dispatched to the <details> element whenever its state changes between open and closed?", "answer": "The toggle event", "quote": "the <details> element supports the toggle event, which is dispatched to the <details> element whenever its state changes between open and closed.", "set": "blind"},
+      {"question": "In the CSS for the customized appearance example, what background color does the summary get when the details element is open?", "answer": "#ccccff", "quote": "background-color: #ccccff;", "set": "blind"},
+      {"question": "According to the technical summary, what is the implicit ARIA role of the <details> element?", "answer": "group", "quote": "Implicit ARIA role\n\ngroup", "set": "blind"}
     ],
     "python-json": [
       {"question": "Which RFC specifies JSON, according to the page, and which RFC does it obsolete?", "answer": "RFC 7159, which obsoletes RFC 4627"},
@@ -31,7 +49,13 @@
       {"question": "What does the page warn about parsing JSON from untrusted sources?", "answer": "A malicious JSON string may make the decoder consume considerable CPU and memory; limiting the size of the data is advised"},
       {"question": "What does json.loads('{\"x\": 1, \"x\": 2, \"x\": 3}') return?", "answer": "{'x': 3} (the last value for a repeated name)", "set": "hard"},
       {"question": "Which command-line option parses every input line as a separate JSON object, and in which Python version was it added?", "answer": "--json-lines, added in version 3.8", "set": "hard"},
-      {"question": "Which built-in exception is json.JSONDecodeError a subclass of?", "answer": "ValueError", "set": "hard"}
+      {"question": "Which built-in exception is json.JSONDecodeError a subclass of?", "answer": "ValueError", "set": "hard"},
+      {"question": "What separators value does the compact encoding example pass to json.dumps?", "answer": "(',', ':')", "quote": ">>> json.dumps([1, 2, 3, {'4': 5, '6': 7}], separators=(',', ':'))", "set": "blind"},
+      {"question": "When json.load is given both object_hook and object_pairs_hook, which one takes priority?", "answer": "object_pairs_hook", "quote": "If object_hook is also set, object_pairs_hook takes priority.", "set": "blind"},
+      {"question": "In which Python version did JSONEncoder gain support for frozendict?", "answer": "Version 3.15", "quote": "Changed in version 3.15: Added support for frozendict.", "set": "blind"},
+      {"question": "Which exception is JSONDecodeError a subclass of?", "answer": "ValueError", "quote": "Subclass of ValueError with the following additional attributes:", "set": "blind"},
+      {"question": "What does json.loads return for the string '{\"x\": 1, \"x\": 2, \"x\": 3}'?", "answer": "{'x': 3}", "quote": "{'x': 3}", "set": "blind"},
+      {"question": "Which command-line option parses every input line as a separate JSON object?", "answer": "--json-lines", "quote": "Parse every input line as separate JSON object.", "set": "blind"}
     ],
     "readthedocs-config": [
       {"question": "What is the configuration file called, and where should it go?", "answer": ".readthedocs.yaml, in the top level of the Git repository"},
@@ -39,7 +63,13 @@
       {"question": "Which settings are required to use build.jobs?", "answer": "build.os and build.tools"},
       {"question": "What values can a rank in search.ranking take, and where do higher ranks appear?", "answer": "An integer from -10 to 10 inclusive; pages closer to 10 appear higher in the results", "set": "hard"},
       {"question": "What is the default of submodules.recursive?", "answer": "false", "set": "hard"},
-      {"question": "Which two settings named fail_on_warning are there?", "answer": "sphinx.fail_on_warning and mkdocs.fail_on_warning", "set": "hard"}
+      {"question": "Which two settings named fail_on_warning are there?", "answer": "sphinx.fail_on_warning and mkdocs.fail_on_warning", "set": "hard"},
+      {"question": "Where should the .readthedocs.yaml file be placed?", "answer": "In the top level of your Git repository", "quote": "This file is named .readthedocs.yaml and should be placed in the top level of your Git repository.", "set": "blind"},
+      {"question": "Which documentation tool is the only one that currently supports additional formats?", "answer": "Sphinx", "quote": "At the moment, only Sphinx supports additional formats.", "set": "blind"},
+      {"question": "With which uv command is the groups key supported?", "answer": "command: sync", "quote": "groups is only supported with command: sync.", "set": "blind"},
+      {"question": "How often are tool versions and the latest option updated, at minimum?", "answer": "At least once every six months", "quote": "Versions and the latest option are updated at least once every six months to keep up with the latest releases.", "set": "blind"},
+      {"question": "What was the htmldir Sphinx builder option renamed to?", "answer": "dirhtml", "quote": "The htmldir builder option was renamed to dirhtml to use the same name as sphinx.", "set": "blind"},
+      {"question": "What range of integers can a search rank take?", "answer": "Between -10 and 10, inclusive", "quote": "The rank can be an integer number between -10 and 10 (inclusive).", "set": "blind"}
     ],
     "rfc9309-robots": [
       {"question": "Who originally defined the Robots Exclusion Protocol, and in what year?", "answer": "Martijn Koster, in 1994"},
@@ -47,7 +77,13 @@
       {"question": "When was RFC 9309 published?", "answer": "September 2022"},
       {"question": "Which special character designates the end of the match pattern?", "answer": "$", "set": "hard"},
       {"question": "What must a crawler do when robots.txt is unreachable because of server errors (such as 500-599), and what may it do when it is unavailable (such as 400-499)?", "answer": "Unreachable: assume complete disallow. Unavailable: it may access any resources on the server", "set": "hard"},
-      {"question": "For how long at most should crawlers use a cached robots.txt (unless it is unreachable)?", "answer": "24 hours", "set": "hard"}
+      {"question": "For how long at most should crawlers use a cached robots.txt (unless it is unreachable)?", "answer": "24 hours", "set": "hard"},
+      {"question": "Who originally defined the Robots Exclusion Protocol, and in what year?", "answer": "Martijn Koster, in 1994", "quote": "method originally defined by Martijn Koster in 1994 for service owners", "set": "blind"},
+      {"question": "In the ABNF grammar, which two alternatives can a product-token consist of?", "answer": "An identifier or \"*\"", "quote": "product-token = identifier / \"*\"", "set": "blind"},
+      {"question": "If an \"allow\" rule and a \"disallow\" rule are equivalent, which one should be used?", "answer": "The \"allow\" rule", "quote": "rule are equivalent, then the \"allow\" rule SHOULD be used.", "set": "blind"},
+      {"question": "In the table of special characters, what does the \"$\" character designate?", "answer": "The end of the match pattern", "quote": "| $ | Designates the | allow: /this/path/exactly$ |", "set": "blind"},
+      {"question": "What is the minimum size a crawler's parsing limit must be?", "answer": "500 kibibytes", "quote": "500 kibibytes [KiB].", "set": "blind"},
+      {"question": "In the simple example, what access does the quxbot crawler have to the URLs on the site?", "answer": "Unrestricted access", "quote": "An empty group at the end of the file. The crawler has", "set": "blind"}
     ],
     "rust-blog-release": [
       {"question": "Which Rust version does the post announce, and on what date?", "answer": "Rust 1.100.0, on November 12, 2026"},
@@ -55,7 +91,13 @@
       {"question": "What does the release change the never type fallback from and to, in editions before 2024?", "answer": "From () to !"},
       {"question": "In the example cargo update output, which version of cc was locked, and which version was available but held back?", "answer": "cc v1.11.0 was locked; v1.18.0 was available (published 3 hours ago)", "set": "hard"},
       {"question": "Which environment variable overrides the minimum publish age for one update?", "answer": "CARGO_RESOLVER_INCOMPATIBLE_PUBLISH_AGE=allow", "set": "hard"},
-      {"question": "Does cargo install respect the minimum publish age?", "answer": "No, cargo install ignores it, for the crate and its dependencies", "set": "hard"}
+      {"question": "Does cargo install respect the minimum publish age?", "answer": "No, cargo install ignores it, for the crate and its dependencies", "set": "hard"},
+      {"question": "After how many years and failed stabilization attempts did the never type become stable in Rust 1.100.0?", "answer": "10 years and 5 failed attempts", "quote": "After 10 years and 5 failed stabilization attempts, the never type is finally stable!", "set": "blind"},
+      {"question": "Which standard library types can currently be used with custom allocators through the newly stabilized Allocator trait?", "answer": "Vec and Box", "quote": "enabling library authors to define custom allocators that can be used together with certain standard library types - currently Vec and Box.", "set": "blind"},
+      {"question": "In the parse_all example, which call is made once parsing succeeds so that the vector is not rolled back?", "answer": "DropGuard::dismiss(nums)", "quote": "DropGuard::dismiss(nums); // ← 3. Parsing successful, dismiss the guard", "set": "blind"},
+      {"question": "Which function is now the dedicated way to create a value of a zero-sized type in unsafe code?", "answer": "std::mem::conjure_zst", "quote": "This question is answered in Rust 1.100 with a single function: std::mem::conjure_zst.", "set": "blind"},
+      {"question": "Which table in Cargo.toml controls Cargo's new linting system?", "answer": "[lints.cargo]", "quote": "This warning is being introduced as part of a new linting system for Cargo, controlled by the [lints.cargo] table in Cargo.toml", "set": "blind"},
+      {"question": "Which Cargo command ignores the minimum publish age for both the crate and its dependencies?", "answer": "cargo install", "quote": "cargo install ignores the minimum publish age, for both the installed crate and its dependencies.", "set": "blind"}
     ],
     "rust-book-ownership": [
       {"question": "What are the three ownership rules?", "answer": "Each value has an owner; there can only be one owner at a time; when the owner goes out of scope, the value is dropped"},
@@ -63,7 +105,13 @@
       {"question": "Why is accessing data on the heap generally slower than on the stack?", "answer": "You have to follow a pointer to get there"},
       {"question": "Does the tuple (i32, String) implement Copy? And (i32, i32)?", "answer": "(i32, String) does not; (i32, i32) does", "set": "hard"},
       {"question": "Why won't Rust let a type be annotated with Copy in some cases?", "answer": "If the type, or any of its parts, has implemented the Drop trait", "set": "hard"},
-      {"question": "In Listing 4-4, which function moves its return value into s1?", "answer": "gives_ownership", "set": "hard"}
+      {"question": "In Listing 4-4, which function moves its return value into s1?", "answer": "gives_ownership", "set": "hard"},
+      {"question": "In what order does the stack store and remove values?", "answer": "Last in, first out (LIFO)", "quote": "This is referred to as last in, first out (LIFO).", "set": "blind"},
+      {"question": "According to the ownership rules, how many owners can a value have at a time?", "answer": "Only one", "quote": "There can only be one owner at a time.", "set": "blind"},
+      {"question": "Which special function does Rust call automatically when a variable goes out of scope?", "answer": "drop", "quote": "Rust calls drop automatically at the closing", "set": "blind"},
+      {"question": "What compiler error code results from using s1 after it has been assigned to s2 in the String example?", "answer": "E0382", "quote": "error[E0382]: borrow of moved value: `s1`", "set": "blind"},
+      {"question": "Does the tuple type (i32, String) implement Copy?", "answer": "No", "quote": "(i32, i32) implements Copy, but (i32, String) does not.", "set": "blind"},
+      {"question": "In Listing 4-5, what type does the calculate_length function return?", "answer": "A tuple, (String, usize)", "quote": "fn calculate_length(s: String) -> (String, usize) {", "set": "blind"}
     ],
     "twir-681": [
       {"question": "What is this week's Crate of the Week, and what is it?", "answer": "rateguard, a fast distributed rate limiter"},
@@ -71,7 +119,13 @@
       {"question": "Which issue of The Embedded Rustacean is listed?", "answer": "Issue #86"},
       {"question": "In the compiler performance triage summary, what was the mean change of the primary regressions, and how many were there?", "answer": "9.5%, 290 of them", "set": "hard"},
       {"question": "Who did this week's compiler performance triage?", "answer": "kobzol (@kobzol)", "set": "hard"},
-      {"question": "Who said the Quote of the Week, and who suggested it?", "answer": "Tomek Czajka (on rust-users) said it; Jonas Fassbender suggested it", "set": "hard"}
+      {"question": "Who said the Quote of the Week, and who suggested it?", "answer": "Tomek Czajka (on rust-users) said it; Jonas Fassbender suggested it", "set": "hard"},
+      {"question": "What is the Crate of the Week in This Week in Rust 681?", "answer": "rateguard, a fast distributed rate limiter", "quote": "This week's crate is rateguard, a fast distributed rate limiter.", "set": "blind"},
+      {"question": "How many pull requests were merged in the Rust Project in the last week?", "answer": "641", "quote": "641 pull requests were merged in the last week", "set": "blind"},
+      {"question": "What change was made to the Rust compiler benchmarks this week, according to the performance triage?", "answer": "They now default to the next trait solver", "quote": "This week we changed our benchmarks to default to the next trait solver, which recently started its", "set": "blind"},
+      {"question": "Which RFC was approved for implementation this week?", "answer": "Fix typo in RFC 2094 reborrow constraints", "quote": "Fix typo in RFC 2094 reborrow constraints", "set": "blind"},
+      {"question": "What is the topic of the Rust Bergen event on 2026-12-17?", "answer": "Rust & AI: Show and Tell", "quote": "Rust & AI: Show and Tell", "set": "blind"},
+      {"question": "Who is credited with the Quote of the Week about IEEE-754 having two zeros?", "answer": "Tomek Czajka", "quote": "– Tomek Czajka on rust-users", "set": "blind"}
     ],
     "urlo-release-ub": [
       {"question": "What goes wrong for the original poster in release builds?", "answer": "The program panics (UART communication fails) in release builds but runs in debug builds"},
@@ -79,7 +133,13 @@
       {"question": "According to RensTillmann, what is the cause?", "answer": "The TMC2209 takes about 50 microseconds to release the wire after replying to a read, but tmc2209-uart's set_microsteps() reads a register and writes back immediately with no pause"},
       {"question": "What fix does RensTillmann suggest in place of set_microsteps()?", "answer": "read_register, then a short pause such as delay_us(100), then write_register (or a newtype around UartPeripheral that waits)", "set": "hard"},
       {"question": "Without which setting does set_microsteps(M32) silently do nothing, and how many microsteps does the motor then use by default?", "answer": "GCONF.mstep_reg_select must be 1 (gconf.set_mstep_reg_select(true)); otherwise it uses the MS1/MS2 pins, 8 microsteps by default", "set": "hard"},
-      {"question": "What does farnz say is the normal way to confirm a timing bug?", "answer": "Probe the lines between the TMC2209 and the Pico with a logic analyzer or a mixed-signal oscilloscope", "set": "hard"}
+      {"question": "What does farnz say is the normal way to confirm a timing bug?", "answer": "Probe the lines between the TMC2209 and the Pico with a logic analyzer or a mixed-signal oscilloscope", "set": "hard"},
+      {"question": "In the original post's working Cargo.toml, what opt-level is set for the tmc2209-uart crate in the release profile?", "answer": "1", "quote": "if i change the opt-level specifically for that crate to 1 it works.", "set": "blind"},
+      {"question": "What crystal frequency, in Hz, is defined by the XTAL_FREQ_HZ constant in main.rs?", "answer": "12,000,000 Hz (12 MHz)", "quote": "const XTAL_FREQ_HZ: u32 = 12_000_000u32;", "set": "blind"},
+      {"question": "In pid.rs, what value is assigned to the proportional gain constant PKP?", "answer": "50.0", "quote": "const PKP: f64 = 50.0;", "set": "blind"},
+      {"question": "What simpler test did miro advise running to narrow the problem down?", "answer": "A much simpler program with the same unsafe block that repeatedly sends \"hello world\" over UART", "quote": "I'd advise trying to run a much simpler program with the same unsafe block that just sends \"hello world\" repeatedly over UART to narrow things down.", "set": "blind"},
+      {"question": "According to RensTillmann, about how long does the TMC2209 take to let go of the wire after replying to a read?", "answer": "About 50 microseconds", "quote": "After the TMC2209 finishes replying to a read, it takes about 50 microseconds to let go of the wire.", "set": "blind"},
+      {"question": "What tools does farnz say are normally used to probe the lines between the TMC2209 and the Pico to confirm a timing bug?", "answer": "A logic analyzer or a mixed-signal oscilloscope", "quote": "probe the connecting lines between the TMC2209 and the Pico with a logic analyzer or a mixed-signal oscilloscope", "set": "blind"}
     ],
     "wikipedia-tarantula": [
       {"question": "Which family do tarantulas belong to?", "answer": "Theraphosidae"},
@@ -87,7 +147,13 @@
       {"question": "Which infraorder do tarantulas belong to?", "answer": "Mygalomorphae"},
       {"question": "How many subfamilies did the 2019 phylogenomic study recognize, and which one is known not to be monophyletic?", "answer": "12; Ischnocolinae", "set": "hard"},
       {"question": "Fossils of the mygalomorph infraorder date back to which period?", "answer": "The Triassic", "set": "hard"},
-      {"question": "Who described the genus Acanthopelma, in which year, and where is it found?", "answer": "F. O. Pickard-Cambridge, 1897; Guyana", "set": "hard"}
+      {"question": "Who described the genus Acanthopelma, in which year, and where is it found?", "answer": "F. O. Pickard-Cambridge, 1897; Guyana", "set": "hard"},
+      {"question": "What is the reported maximum weight of the goliath birdeater (Theraphosa blondi)?", "answer": "170 g (6 oz)", "quote": "has been reported to attain a weight of 170 g (6 oz)", "set": "blind"},
+      {"question": "From which southern Italian town is the name 'tarantula' derived?", "answer": "Taranto", "quote": "The name is derived from the southern Italian town of Taranto.", "set": "blind"},
+      {"question": "What is the overall meaning of the genus name Sericopelma?", "answer": "Silken scopula", "quote": "overall meaning 'silken scopula'", "set": "blind"},
+      {"question": "Which copper-based protein transports oxygen in a tarantula's blood?", "answer": "Hemocyanin", "quote": "an oxygen-transporting protein is present (the copper-based hemocyanin), but not enclosed in blood cells such as the erythrocytes of mammals", "set": "blind"},
+      {"question": "How long do female tarantulas guard their egg sac?", "answer": "Six to eight weeks", "quote": "in a silken egg sac and guard it for six to eight weeks", "set": "blind"},
+      {"question": "In what material was the fossil species Protertheraphosa spinipes found?", "answer": "Burmese amber", "quote": "One species assigned to the Theraphosidae is Protertheraphosa spinipes, found in Burmese amber", "set": "blind"}
     ]
   }
 }
