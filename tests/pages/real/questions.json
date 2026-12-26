@@ -1,60 +1,93 @@
 {
-  "about": "Questions for success test C in docs/GOALS.md: an LLM given only a page's extracted text must answer them correctly. Each answer is stated on the page itself. Run with scripts/qa.py.",
+  "about": "Questions for success test C in docs/GOALS.md: an LLM given only a page's extracted text must answer them correctly. Each answer is stated on the page itself. The first three of each page are about its main points; those in set \"hard\" are in tables, code, footnotes or the end of the page, or need two facts. Run with scripts/qa.py.",
   "pages": {
     "docs-rs-serde": [
       {"question": "What does Serde rely on instead of runtime reflection?", "answer": "Rust's trait system"},
       {"question": "Which data format in the list is described as the one used by MongoDB?", "answer": "BSON"},
-      {"question": "Which listed format supports serialization only?", "answer": "Starlark"}
+      {"question": "Which listed format supports serialization only?", "answer": "Starlark"},
+      {"question": "Which Cargo feature must serde be built with for its Serialize and Deserialize derive macros?", "answer": "features = [\"derive\"] (the derive feature)", "set": "hard"},
+      {"question": "What are Serde's two modules, and what is each for?", "answer": "de, a generic data structure deserialization framework; ser, a generic data structure serialization framework", "set": "hard"},
+      {"question": "Which macro helps when implementing the Deserializer part of a new data format?", "answer": "forward_to_deserialize_any", "set": "hard"}
     ],
     "github-ripgrep-readme": [
       {"question": "Which two licences is ripgrep dual-licensed under?", "answer": "MIT or the UNLICENSE"},
       {"question": "In the first benchmark table, how long did ripgrep (Unicode) take?", "answer": "0.082s"},
-      {"question": "In the first benchmark table, how many lines did the ripgrep (Unicode) search match?", "answer": "536"}
+      {"question": "In the first benchmark table, how many lines did the ripgrep (Unicode) search match?", "answer": "536"},
+      {"question": "Which Rust version or newer does ripgrep compile with?", "answer": "Rust 1.96.0 (stable)", "set": "hard"},
+      {"question": "Into which languages are there known translations of ripgrep's documentation?", "answer": "Chinese and Spanish", "set": "hard"},
+      {"question": "Whom should a security vulnerability in ripgrep be reported to?", "answer": "Andrew Gallant (through his contact page)", "set": "hard"}
     ],
     "mdn-details": [
       {"question": "What does open=\"false\" do on a <details> element, and why?", "answer": "It makes the details visible, because open is a Boolean attribute (it must be removed to hide them)"},
       {"question": "What does the name attribute do on <details> elements?", "answer": "It groups them, so only one in the group is open at a time"},
-      {"question": "Which event does <details> fire when it opens or closes?", "answer": "toggle"}
+      {"question": "Which event does <details> fire when it opens or closes?", "answer": "toggle"},
+      {"question": "According to the technical summary, what is the implicit ARIA role of <details>, and what is its DOM interface?", "answer": "group; HTMLDetailsElement", "set": "hard"},
+      {"question": "Can either tag of <details> be omitted?", "answer": "No: both the starting and ending tag are mandatory", "set": "hard"},
+      {"question": "Which pseudo-element holds the contents of <details> and lets you animate opening and closing?", "answer": "::details-content", "set": "hard"}
     ],
     "python-json": [
       {"question": "Which RFC specifies JSON, according to the page, and which RFC does it obsolete?", "answer": "RFC 7159, which obsoletes RFC 4627"},
       {"question": "In the examples, what does json.dumps({\"c\": 0, \"b\": 0, \"a\": 0}, sort_keys=True) print?", "answer": "{\"a\": 0, \"b\": 0, \"c\": 0}"},
-      {"question": "What does the page warn about parsing JSON from untrusted sources?", "answer": "A malicious JSON string may make the decoder consume considerable CPU and memory; limiting the size of the data is advised"}
+      {"question": "What does the page warn about parsing JSON from untrusted sources?", "answer": "A malicious JSON string may make the decoder consume considerable CPU and memory; limiting the size of the data is advised"},
+      {"question": "What does json.loads('{\"x\": 1, \"x\": 2, \"x\": 3}') return?", "answer": "{'x': 3} (the last value for a repeated name)", "set": "hard"},
+      {"question": "Which command-line option parses every input line as a separate JSON object, and in which Python version was it added?", "answer": "--json-lines, added in version 3.8", "set": "hard"},
+      {"question": "Which built-in exception is json.JSONDecodeError a subclass of?", "answer": "ValueError", "set": "hard"}
     ],
     "readthedocs-config": [
       {"question": "What is the configuration file called, and where should it go?", "answer": ".readthedocs.yaml, in the top level of the Git repository"},
       {"question": "In the example configuration, which Python version is set under build.tools?", "answer": "3.14"},
-      {"question": "Which settings are required to use build.jobs?", "answer": "build.os and build.tools"}
+      {"question": "Which settings are required to use build.jobs?", "answer": "build.os and build.tools"},
+      {"question": "What values can a rank in search.ranking take, and where do higher ranks appear?", "answer": "An integer from -10 to 10 inclusive; pages closer to 10 appear higher in the results", "set": "hard"},
+      {"question": "What is the default of submodules.recursive?", "answer": "false", "set": "hard"},
+      {"question": "Which two settings named fail_on_warning are there?", "answer": "sphinx.fail_on_warning and mkdocs.fail_on_warning", "set": "hard"}
     ],
     "rfc9309-robots": [
       {"question": "Who originally defined the Robots Exclusion Protocol, and in what year?", "answer": "Martijn Koster, in 1994"},
       {"question": "What is the smallest parsing limit crawlers must allow?", "answer": "500 kibibytes"},
-      {"question": "When was RFC 9309 published?", "answer": "September 2022"}
+      {"question": "When was RFC 9309 published?", "answer": "September 2022"},
+      {"question": "Which special character designates the end of the match pattern?", "answer": "$", "set": "hard"},
+      {"question": "What must a crawler do when robots.txt is unreachable because of server errors (such as 500-599), and what may it do when it is unavailable (such as 400-499)?", "answer": "Unreachable: assume complete disallow. Unavailable: it may access any resources on the server", "set": "hard"},
+      {"question": "For how long at most should crawlers use a cached robots.txt (unless it is unreachable)?", "answer": "24 hours", "set": "hard"}
     ],
     "rust-blog-release": [
       {"question": "Which Rust version does the post announce, and on what date?", "answer": "Rust 1.100.0, on November 12, 2026"},
       {"question": "How is the never type spelled in code?", "answer": "!"},
-      {"question": "What does the release change the never type fallback from and to, in editions before 2024?", "answer": "From () to !"}
+      {"question": "What does the release change the never type fallback from and to, in editions before 2024?", "answer": "From () to !"},
+      {"question": "In the example cargo update output, which version of cc was locked, and which version was available but held back?", "answer": "cc v1.11.0 was locked; v1.18.0 was available (published 3 hours ago)", "set": "hard"},
+      {"question": "Which environment variable overrides the minimum publish age for one update?", "answer": "CARGO_RESOLVER_INCOMPATIBLE_PUBLISH_AGE=allow", "set": "hard"},
+      {"question": "Does cargo install respect the minimum publish age?", "answer": "No, cargo install ignores it, for the crate and its dependencies", "set": "hard"}
     ],
     "rust-book-ownership": [
       {"question": "What are the three ownership rules?", "answer": "Each value has an owner; there can only be one owner at a time; when the owner goes out of scope, the value is dropped"},
       {"question": "Why is pushing to the stack faster than allocating on the heap?", "answer": "The allocator never has to search for a place: the location is always the top of the stack"},
-      {"question": "Why is accessing data on the heap generally slower than on the stack?", "answer": "You have to follow a pointer to get there"}
+      {"question": "Why is accessing data on the heap generally slower than on the stack?", "answer": "You have to follow a pointer to get there"},
+      {"question": "Does the tuple (i32, String) implement Copy? And (i32, i32)?", "answer": "(i32, String) does not; (i32, i32) does", "set": "hard"},
+      {"question": "Why won't Rust let a type be annotated with Copy in some cases?", "answer": "If the type, or any of its parts, has implemented the Drop trait", "set": "hard"},
+      {"question": "In Listing 4-4, which function moves its return value into s1?", "answer": "gives_ownership", "set": "hard"}
     ],
     "twir-681": [
       {"question": "What is this week's Crate of the Week, and what is it?", "answer": "rateguard, a fast distributed rate limiter"},
       {"question": "Which two Rust Foundation posts are listed under Foundation?", "answer": "Rust, Post-Quantum Cryptography, and You; End of Year Rewind: RustConf 2026"},
-      {"question": "Which issue of The Embedded Rustacean is listed?", "answer": "Issue #86"}
+      {"question": "Which issue of The Embedded Rustacean is listed?", "answer": "Issue #86"},
+      {"question": "In the compiler performance triage summary, what was the mean change of the primary regressions, and how many were there?", "answer": "9.5%, 290 of them", "set": "hard"},
+      {"question": "Who did this week's compiler performance triage?", "answer": "kobzol (@kobzol)", "set": "hard"},
+      {"question": "Who said the Quote of the Week, and who suggested it?", "answer": "Tomek Czajka (on rust-users) said it; Jonas Fassbender suggested it", "set": "hard"}
     ],
     "urlo-release-ub": [
       {"question": "What goes wrong for the original poster in release builds?", "answer": "The program panics (UART communication fails) in release builds but runs in debug builds"},
       {"question": "Which two crates' opt-level settings affect whether the program works?", "answer": "tmc2209-uart and rp235x-hal"},
-      {"question": "According to RensTillmann, what is the cause?", "answer": "The TMC2209 takes about 50 microseconds to release the wire after replying to a read, but tmc2209-uart's set_microsteps() reads a register and writes back immediately with no pause"}
+      {"question": "According to RensTillmann, what is the cause?", "answer": "The TMC2209 takes about 50 microseconds to release the wire after replying to a read, but tmc2209-uart's set_microsteps() reads a register and writes back immediately with no pause"},
+      {"question": "What fix does RensTillmann suggest in place of set_microsteps()?", "answer": "read_register, then a short pause such as delay_us(100), then write_register (or a newtype around UartPeripheral that waits)", "set": "hard"},
+      {"question": "Without which setting does set_microsteps(M32) silently do nothing, and how many microsteps does the motor then use by default?", "answer": "GCONF.mstep_reg_select must be 1 (gconf.set_mstep_reg_select(true)); otherwise it uses the MS1/MS2 pins, 8 microsteps by default", "set": "hard"},
+      {"question": "What does farnz say is the normal way to confirm a timing bug?", "answer": "Probe the lines between the TMC2209 and the Pico with a logic analyzer or a mixed-signal oscilloscope", "set": "hard"}
     ],
     "wikipedia-tarantula": [
       {"question": "Which family do tarantulas belong to?", "answer": "Theraphosidae"},
       {"question": "How many genera and species of tarantulas are there, according to the infobox?", "answer": "186 genera and 1,164 species"},
-      {"question": "Which infraorder do tarantulas belong to?", "answer": "Mygalomorphae"}
+      {"question": "Which infraorder do tarantulas belong to?", "answer": "Mygalomorphae"},
+      {"question": "How many subfamilies did the 2019 phylogenomic study recognize, and which one is known not to be monophyletic?", "answer": "12; Ischnocolinae", "set": "hard"},
+      {"question": "Fossils of the mygalomorph infraorder date back to which period?", "answer": "The Triassic", "set": "hard"},
+      {"question": "Who described the genus Acanthopelma, in which year, and where is it found?", "answer": "F. O. Pickard-Cambridge, 1897; Guyana", "set": "hard"}
     ]
   }
 }

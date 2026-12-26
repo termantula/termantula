@@ -352,6 +352,13 @@ def command_ask(via, pages, form, questions):
     correct = sum(r["correct"] for r in results)
     asked = sum(r["asked"] for r in results)
     print(f"{'total':24} {correct}/{asked}")
+    # The main points, and the harder questions (in tables, code, the end of
+    # the page, or needing two facts), apart.
+    items = [item for result in results for item in result["items"]]
+    for name in sorted({item.get("set", "main") for item in items}):
+        in_set = [item for item in items if item.get("set", "main") == name]
+        right = sum(1 for item in in_set if item["correct"])
+        print(f"{'  ' + name:24} {right}/{len(in_set)}")
     RESULTS.mkdir(parents=True, exist_ok=True)
     out = RESULTS / f"{form}.json"
     via_name = "claude-code" if isinstance(via, ClaudeCode) else "api"

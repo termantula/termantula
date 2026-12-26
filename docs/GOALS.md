@@ -158,19 +158,26 @@ CI) or **manual**.
   HTML and `--dump`, whose answers `ask --form` gives too)
 
 Last run, Dec 26, 2026, Claude Opus 5.6 through Claude Code
-(`scripts/qa.py --via claude-code`), on the 11 corpus pages. Tokens are
+(`scripts/qa.py --via claude-code`), on the 11 corpus pages: 66 questions,
+33 on each page's main points and 33 harder ones (in tables, code or
+footnotes, near the end of the page, or needing two facts). Tokens are
 estimates, from what each request used; raw HTML is not yet counted.
 
-| Given | Right | Tokens | Misses |
-| --- | --- | --- | --- |
-| `--extract` | 33/33 | 128,000 | |
-| Readability 0.6 + turndown | 32/33 | 138,000 | the forum's replies |
-| trafilatura 2.4 (Markdown) | 29/33 | 120,000 | forum replies, link lists, part of the RFC |
-| `--dump` | not asked | 172,000 | |
+| Given | Main | Hard | Tokens | Misses |
+| --- | --- | --- | --- | --- |
+| `--extract` | 33/33 | 33/33 | 128,000 | |
+| Readability 0.6 + turndown | 32/33 | 30/33 | 138,000 | the forum's replies |
+| trafilatura 2.4 (Markdown) | 29/33 | 26/33 | 120,000 | forum replies, link lists, parts of the RFC, a list of links in a README |
+| `--dump` | not asked | | 172,000 | |
 
 Termantula's extraction keeps a thread's replies and a newsletter's link
 lists, which the others drop; on the forum page that costs 43% more tokens
-than Readability, and answers the question the others can't.
+than Readability, and answers the questions the others can't.
+
+**A bias to remove:** the questions were picked while reading Termantula's
+extraction (each answer then checked in the saved HTML). Content it drops
+could not become a question, so these numbers favour it. Next: questions
+picked from the pages themselves, without looking at any tool's output.
 
 ### D. JavaScript
 
