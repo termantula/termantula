@@ -47,7 +47,8 @@ after the XML declaration giving the source, the date and the licence.
 itself states: one near its top, one in a list, table or code block, and one
 further in. `scripts/qa.py` asks them of an LLM given only the extracted text
 (success test C in [docs/GOALS.md](../../../docs/GOALS.md)); see the top of the
-script for how to run it. A new page gets its questions in the same change.
+script for how to run it, through the Claude API or, on a Claude plan, Claude
+Code. A new page gets its questions in the same change.
 
 These files keep their own licences; they are not covered by Termantula's
 `MIT OR Apache-2.0` licence. The snapshots derived from them are under the

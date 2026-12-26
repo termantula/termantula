@@ -67,13 +67,13 @@ Node.js bindings; a plugin architecture; web-application support.
 Milestones 1–5 (pager, style, browser, pretty, alive) are done. From here,
 releases follow milestones, not dates.
 
-6. **Extraction.** `termantula --extract <url|file>` gives the main content
-   as Markdown, text or JSON (title, content, key links). Rendering
-   reliability is the work this pulls in: the corpus grows to every kind of
-   target site, and what renders badly is fixed. Done when every corpus
-   page passes tests A, C and G, with extraction snapshots in CI. All
-   that is done but running test C's script, `scripts/qa.py`, which
-   needs Claude API credentials, and fixing what it finds.
+6. **Extraction** (done, Dec 2026). `termantula --extract <url|file>`
+   gives the main content as Markdown, text or JSON (title, content, key
+   links). Rendering reliability is the work this pulls in: the corpus
+   grows to every kind of target site, and what renders badly is fixed.
+   Done when every corpus page passes tests A, C and G, with extraction
+   snapshots in CI. Test C's questions were first run on Dec 26, 2026:
+   all 33 answered right (see test C).
 7. **Library** (done, Dec 2026). The engine used by one external
    program, with the API, configuration and docs that program needs. The
    program is the feed reader example (see Decisions), on
@@ -154,6 +154,12 @@ CI) or **manual**.
   compared with the output of other extraction tools, for the same
   answers. **Script** (`scripts/qa.py tokens`; for now against the raw
   HTML and `--dump`, whose answers `ask --form` gives too)
+
+Last run, Dec 26, 2026, Claude Opus 5.6 through Claude Code
+(`scripts/qa.py --via claude-code`): from the extracted Markdown, 33 of 33
+questions answered right, on all 11 pages. The extracted Markdown of the 11
+pages took about 128,000 tokens against 172,000 for `--dump` (25% fewer;
+estimates, from what each request used). Raw HTML not yet counted.
 
 ### D. JavaScript
 

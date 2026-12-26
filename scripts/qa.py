@@ -3,17 +3,25 @@
 each corpus page from Termantula's extracted text, and how many tokens that
 text takes, against the page's raw HTML and its --dump.
 
-Run by hand, never in CI: it calls the Claude API, which costs money (the
-`tokens` command is free). It needs the `anthropic` package and credentials:
+Run by hand, never in CI. It asks Claude in one of two ways:
 
-    python3 -m venv target/qa-venv
-    target/qa-venv/bin/pip install anthropic
-    ant auth login   # or set ANTHROPIC_API_KEY, ant CLI: https://platform.claude.com/docs/en/cli-sdks-libraries/cli/quickstart
+- `--via api` (the default): the Claude API, which costs money (the `tokens`
+  command is free). It needs the `anthropic` package and credentials:
+
+      python3 -m venv target/qa-venv
+      target/qa-venv/bin/pip install anthropic
+      ant auth login   # or set ANTHROPIC_API_KEY, ant CLI: https://platform.claude.com/docs/en/cli-sdks-libraries/cli/quickstart
+
+- `--via claude-code`: Claude Code's `claude -p`, with no tools, which uses
+  a Claude plan's usage instead and needs no package. Its token counts are
+  estimates: what each request used, less Claude Code's own setup text.
 
     target/qa-venv/bin/python scripts/qa.py tokens
     target/qa-venv/bin/python scripts/qa.py ask                 # extracted Markdown
     target/qa-venv/bin/python scripts/qa.py ask --form dump      # for comparison
     target/qa-venv/bin/python scripts/qa.py ask --pages rfc9309-robots,python-json
+    python3 scripts/qa.py --via claude-code ask
+    python3 scripts/qa.py --via claude-code tokens --forms extract,dump
 
 The questions and their answers are in tests/pages/real/questions.json.
 Results are written to target/qa/<form>.json.
@@ -25,6 +33,7 @@ import pathlib
 import re
 import subprocess
 import sys
+import tempfile
 
 ROOT = pathlib.Path(__file__).resolve().parent.parent
 CORPUS = ROOT / "tests" / "pages" / "real"
@@ -112,29 +121,115 @@ def build_binary():
     subprocess.run(["cargo", "build", "--release", "--quiet"], cwd=ROOT, check=True)
 
 
-def ask_json(client, system, prompt, schema, effort):
-    """One request whose reply must match `schema`: the parsed JSON, or
-    raises RuntimeError with why there is none."""
-    response = client.beta.messages.create(
-        model=MODEL,
-        max_tokens=16000,
-        system=system,
-        messages=[{"role": "user", "content": prompt}],
-        output_config={
-            "effort": effort,
-            "format": {"type": "json_schema", "schema": schema},
-        },
-        # If a safety classifier declines, the API retries on a fallback
-        # model in the same call.
-        betas=["server-side-fallback-2026-07-01"],
-        fallbacks="default",
-    )
-    if response.stop_reason != "end_turn":
-        raise RuntimeError(f"no usable reply: {response.stop_reason}")
-    texts = [block.text for block in response.content if block.type == "text"]
-    if not texts:
-        raise RuntimeError("no text in the reply")
-    return json.loads(texts[-1]), response.usage
+class Api:
+    """Asks through the Claude API, with the `anthropic` package."""
+
+    def __init__(self):
+        import anthropic
+
+        self.anthropic = anthropic
+        self.client = anthropic.Anthropic()
+        self.errors = (anthropic.APIError,)
+
+    def ask_json(self, system, prompt, schema, effort):
+        """One request whose reply must match `schema`: the parsed JSON and
+        the input tokens, or raises RuntimeError with why there is none."""
+        response = self.client.beta.messages.create(
+            model=MODEL,
+            max_tokens=16000,
+            system=system,
+            messages=[{"role": "user", "content": prompt}],
+            output_config={
+                "effort": effort,
+                "format": {"type": "json_schema", "schema": schema},
+            },
+            # If a safety classifier declines, the API retries on a fallback
+            # model in the same call.
+            betas=["server-side-fallback-2026-07-01"],
+            fallbacks="default",
+        )
+        if response.stop_reason != "end_turn":
+            raise RuntimeError(f"no usable reply: {response.stop_reason}")
+        texts = [block.text for block in response.content if block.type == "text"]
+        if not texts:
+            raise RuntimeError("no text in the reply")
+        return json.loads(texts[-1]), response.usage.input_tokens
+
+    def count_tokens(self, text):
+        """The tokens `text` takes as a user message, or None if it is too
+        big to count."""
+        try:
+            return self.client.messages.count_tokens(
+                model=MODEL, messages=[{"role": "user", "content": text}]
+            ).input_tokens
+        except self.anthropic.BadRequestError:
+            return None
+        except self.anthropic.APIStatusError as error:
+            if error.status_code == 413:  # request too large
+                return None
+            raise
+
+
+class ClaudeCode:
+    """Asks through Claude Code (`claude -p`), on a Claude plan. It runs with
+    no tools, no settings, MCP servers or saved session, in an empty folder
+    (so no CLAUDE.md), so the model sees only the prompt."""
+
+    errors = (subprocess.SubprocessError, OSError)
+
+    def __init__(self):
+        self.setup_tokens = None
+
+    def run(self, system, prompt, effort, schema=None):
+        command = [
+            "claude", "-p", "--model", MODEL, "--effort", effort,
+            "--tools", "", "--strict-mcp-config", "--setting-sources", "",
+            "--no-session-persistence", "--output-format", "json",
+            "--system-prompt", system,
+        ]  # fmt: skip
+        if schema is not None:
+            command += ["--json-schema", json.dumps(schema)]
+        with tempfile.TemporaryDirectory() as empty:
+            done = subprocess.run(
+                command,
+                input=prompt,
+                capture_output=True,
+                text=True,
+                cwd=empty,
+                timeout=900,
+                check=False,  # the JSON on stdout says what went wrong
+            )
+        try:
+            result = json.loads(done.stdout)
+        except json.JSONDecodeError:
+            raise RuntimeError(f"claude -p failed: {(done.stderr or done.stdout)[:300]}")
+        if result.get("is_error") or result.get("subtype") != "success":
+            raise RuntimeError(f"no usable reply: {str(result.get('result'))[:300]}")
+        usage = result.get("usage", {})
+        tokens = sum(
+            usage.get(key, 0)
+            for key in ("input_tokens", "cache_creation_input_tokens", "cache_read_input_tokens")
+        )
+        return result, tokens
+
+    def ask_json(self, system, prompt, schema, effort):
+        """Like Api.ask_json, but the tokens include Claude Code's own."""
+        result, tokens = self.run(system, prompt, effort, schema)
+        structured = result.get("structured_output")
+        if structured is None:
+            raise RuntimeError("no structured reply")
+        return structured, tokens
+
+    def count_tokens(self, text):
+        """An estimate of the tokens `text` takes: what a request with it
+        used, less what the same request with no text used."""
+        if self.setup_tokens is None:
+            _, self.setup_tokens = self.run(COUNT_SYSTEM, "<document>\n</document>", "low")
+        _, tokens = self.run(COUNT_SYSTEM, f"<document>\n{text}</document>", "low")
+        return max(tokens - self.setup_tokens, 0)
+
+
+COUNT_SYSTEM = "Reply with the word ok and nothing else."
 
 
 def answer_prompt(document, questions):
@@ -153,11 +248,10 @@ def grade_prompt(questions, answers):
     return "Grade each item, in order:\n" + json.dumps(items, ensure_ascii=False, indent=2)
 
 
-def ask_page(client, name, form, questions):
+def ask_page(via, name, form, questions):
     """Asks one page's questions and grades the answers."""
     document = page_text(name, form)
-    reply, usage = ask_json(
-        client,
+    reply, input_tokens = via.ask_json(
         ANSWER_SYSTEM,
         answer_prompt(document, questions),
         ANSWERS_SCHEMA,
@@ -166,9 +260,7 @@ def ask_page(client, name, form, questions):
     answers = reply["answers"]
     if len(answers) != len(questions):
         raise RuntimeError(f"{len(answers)} answers to {len(questions)} questions")
-    grades, _ = ask_json(
-        client, GRADE_SYSTEM, grade_prompt(questions, answers), GRADES_SCHEMA, "low"
-    )
+    grades, _ = via.ask_json(GRADE_SYSTEM, grade_prompt(questions, answers), GRADES_SCHEMA, "low")
     if len(grades["grades"]) != len(questions):
         raise RuntimeError(f"{len(grades['grades'])} grades for {len(questions)} answers")
     items = []
@@ -177,55 +269,36 @@ def ask_page(client, name, form, questions):
     return {
         "page": name,
         "form": form,
-        "input_tokens": usage.input_tokens,
+        "input_tokens": input_tokens,
         "correct": sum(1 for item in items if item["correct"]),
         "asked": len(items),
         "items": items,
     }
 
 
-def count_tokens(client, text):
-    """The tokens `text` takes as a user message, or None if it is too big
-    to count."""
-    import anthropic
-
-    try:
-        return client.messages.count_tokens(
-            model=MODEL, messages=[{"role": "user", "content": text}]
-        ).input_tokens
-    except anthropic.BadRequestError:
-        return None
-    except anthropic.APIStatusError as error:
-        if error.status_code == 413:  # request too large
-            return None
-        raise
-
-
-def command_tokens(client, pages):
+def command_tokens(via, pages, forms):
     # Biggest first: the page as saved, as drawn, as extracted.
-    order = ("html", "dump", "extract")
+    order = [form for form in ("html", "dump", "extract") if form in forms]
     print(f"{'page':24} {' '.join(f'{form:>9}' for form in order)}  saved")
     totals = {form: 0 for form in order}
     for name in pages:
-        counts = {form: count_tokens(client, page_text(name, form)) for form in order}
+        counts = {form: via.count_tokens(page_text(name, form)) for form in order}
         for form, count in counts.items():
             totals[form] += count or 0
         shown = [f"{counts[f]:>9}" if counts[f] is not None else f"{'too big':>9}" for f in order]
         saved = ""
-        if counts["html"] and counts["extract"]:
-            saved = f"{100 - 100 * counts['extract'] / counts['html']:.0f}%"
+        if counts.get(order[0]) and counts.get("extract") and order[0] != "extract":
+            saved = f"{100 - 100 * counts['extract'] / counts[order[0]]:.0f}% of {order[0]}"
         print(f"{name:24} {' '.join(shown)}  {saved}")
     print(f"{'total':24} {' '.join(f'{totals[f]:>9}' for f in order)}")
 
 
-def command_ask(client, pages, form, questions):
-    import anthropic
-
+def command_ask(via, pages, form, questions):
     results = []
     for name in pages:
         try:
-            result = ask_page(client, name, form, questions[name])
-        except (RuntimeError, anthropic.APIError, json.JSONDecodeError) as error:
+            result = ask_page(via, name, form, questions[name])
+        except (RuntimeError, json.JSONDecodeError, KeyError, *via.errors) as error:
             print(f"{name:24} failed: {error}")
             continue
         results.append(result)
@@ -240,21 +313,32 @@ def command_ask(client, pages, form, questions):
     print(f"{'total':24} {correct}/{asked}")
     RESULTS.mkdir(parents=True, exist_ok=True)
     out = RESULTS / f"{form}.json"
-    out.write_text(json.dumps({"model": MODEL, "results": results}, indent=2, ensure_ascii=False))
+    via_name = "claude-code" if isinstance(via, ClaudeCode) else "api"
+    report = {"model": MODEL, "via": via_name, "results": results}
+    out.write_text(json.dumps(report, indent=2, ensure_ascii=False))
     print(f"written to {out}")
     return correct == asked
 
 
 def main(argv):
     parser = argparse.ArgumentParser(description=__doc__.split("\n\n")[0])
+    parser.add_argument(
+        "--via",
+        choices=("api", "claude-code"),
+        default="api",
+        help="the Claude API (default), or Claude Code on a Claude plan",
+    )
     sub = parser.add_subparsers(dest="command", required=True)
     tokens = sub.add_parser(
-        "tokens", help="count tokens of each page's HTML, dump and extraction (free)"
+        "tokens", help="count tokens of each page's HTML, dump and extraction (free with the API)"
     )
     ask = sub.add_parser(
-        "ask", help="ask each page's questions and grade the answers (costs money)"
+        "ask", help="ask each page's questions and grade the answers (costs money or plan usage)"
     )
     ask.add_argument("--form", choices=FORMS, default="extract", help="what the model is given")
+    tokens.add_argument(
+        "--forms", default=",".join(FORMS), help="comma-separated forms to count (default: all)"
+    )
     for command in (tokens, ask):
         command.add_argument(
             "--pages", help="comma-separated page names (default: all with questions)"
@@ -267,20 +351,29 @@ def main(argv):
     if unknown:
         parser.error(f"no questions for: {', '.join(unknown)}")
 
-    try:
-        import anthropic
-    except ImportError:
-        sys.exit("qa.py needs the anthropic package: see the top of scripts/qa.py")
-    client = anthropic.Anthropic()
+    if args.command == "tokens":
+        forms = args.forms.split(",")
+        if not forms or any(form not in FORMS for form in forms):
+            parser.error(f"--forms takes some of: {', '.join(FORMS)}")
+
+    if args.via == "claude-code":
+        via = ClaudeCode()
+        no_credentials = ()
+    else:
+        try:
+            via = Api()
+        except ImportError:
+            sys.exit("qa.py needs the anthropic package: see the top of scripts/qa.py")
+        # The SDK raises TypeError when it finds no credentials at all.
+        no_credentials = (TypeError, via.anthropic.AuthenticationError)
 
     build_binary()
     try:
         if args.command == "tokens":
-            command_tokens(client, pages)
+            command_tokens(via, pages, forms)
             return 0
-        return 0 if command_ask(client, pages, args.form, questions) else 1
-    # The SDK raises TypeError when it finds no credentials at all.
-    except (TypeError, anthropic.AuthenticationError) as error:
+        return 0 if command_ask(via, pages, args.form, questions) else 1
+    except no_credentials as error:
         sys.exit(
             f"qa.py could not call the API: {error}\n"
             "Sign in with `ant auth login`, or set ANTHROPIC_API_KEY."
