@@ -104,13 +104,10 @@ GRADES_SCHEMA = {
 }
 
 
-def page_text(name, form):
-    """The page `name` as the model sees it: Termantula's extraction or
-    dump, another tool's extraction, or the saved HTML as it is. Raises
-    RuntimeError if the tool fails."""
+def form_command(name, form):
+    """The command that prints page `name` in `form` (any form but html),
+    and the environment it needs (None for this one's)."""
     path = CORPUS / f"{name}.html"
-    if form == "html":
-        return path.read_text(encoding="utf-8")
     # Links resolve against the page's real address, recorded in its first
     # line by save-page.py, rather than the file's path on this machine.
     original = saved_url(path)
@@ -126,6 +123,16 @@ def page_text(name, form):
         command = ["node", str(SCRIPTS / "readability.cjs"), str(path)]
         command += [original] if original else []
         env = {**os.environ, "NODE_PATH": str(NODE_MODULES)}
+    return command, env
+
+
+def page_text(name, form):
+    """The page `name` as the model sees it: Termantula's extraction or
+    dump, another tool's extraction, or the saved HTML as it is. Raises
+    RuntimeError if the tool fails."""
+    if form == "html":
+        return (CORPUS / f"{name}.html").read_text(encoding="utf-8")
+    command, env = form_command(name, form)
     try:
         result = subprocess.run(command, capture_output=True, text=True, check=False, env=env)
     except OSError as error:

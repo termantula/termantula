@@ -83,8 +83,9 @@ releases follow milestones, not dates.
 8. **AI validation.** Measured extraction quality and token use against
    other tools on real research and documentation tasks (tests C and E);
    integrations only if those numbers justify them. Quality and tokens
-   against trafilatura and Readability are measured (test C); speed and
-   memory (test E) are next.
+   against trafilatura and Readability are measured (test C), and so are
+   speed and memory, in `docs/BENCHMARKS.md` (test E, but for the
+   viewer).
 
 **Later:** polishing the terminal reader (form fields edited in place, a
 `textarea` that shows its lines, box outlines and a computed-style panel).
@@ -188,8 +189,10 @@ than Readability, and answers the question the others can't.
 - A benchmark script records, for each corpus page, the time to the first
   text and the peak memory (RSS), for `--dump`, `--extract` and the viewer,
   and the same for other browsers and extraction tools.
-  **Script**, with the numbers kept in `docs/BENCHMARKS.md`; a change
-  that makes any number more than 20% worse needs a reason.
+  **Script** (`scripts/bench.py`), with the numbers kept in
+  `docs/BENCHMARKS.md`; a change that makes any number more than 20%
+  worse needs a reason. The viewer is not measured yet: its first text
+  needs timing in a terminal.
 - Images and late resources never delay the first text (already true for
   images).
 - The longest corpus page scrolls without visible lag. **Manual**
