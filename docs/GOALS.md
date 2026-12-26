@@ -82,7 +82,9 @@ releases follow milestones, not dates.
    in CI.
 8. **AI validation.** Measured extraction quality and token use against
    other tools on real research and documentation tasks (tests C and E);
-   integrations only if those numbers justify them.
+   integrations only if those numbers justify them. Quality and tokens
+   against trafilatura and Readability are measured (test C); speed and
+   memory (test E) are next.
 
 **Later:** polishing the terminal reader (form fields edited in place, a
 `textarea` that shows its lines, box outlines and a computed-style panel).
@@ -156,10 +158,19 @@ CI) or **manual**.
   HTML and `--dump`, whose answers `ask --form` gives too)
 
 Last run, Dec 26, 2026, Claude Opus 5.6 through Claude Code
-(`scripts/qa.py --via claude-code`): from the extracted Markdown, 33 of 33
-questions answered right, on all 11 pages. The extracted Markdown of the 11
-pages took about 128,000 tokens against 172,000 for `--dump` (25% fewer;
-estimates, from what each request used). Raw HTML not yet counted.
+(`scripts/qa.py --via claude-code`), on the 11 corpus pages. Tokens are
+estimates, from what each request used; raw HTML is not yet counted.
+
+| Given | Right | Tokens | Misses |
+| --- | --- | --- | --- |
+| `--extract` | 33/33 | 128,000 | |
+| Readability 0.6 + turndown | 32/33 | 138,000 | the forum's replies |
+| trafilatura 2.4 (Markdown) | 29/33 | 120,000 | forum replies, link lists, part of the RFC |
+| `--dump` | not asked | 172,000 | |
+
+Termantula's extraction keeps a thread's replies and a newsletter's link
+lists, which the others drop; on the forum page that costs 43% more tokens
+than Readability, and answers the question the others can't.
 
 ### D. JavaScript
 

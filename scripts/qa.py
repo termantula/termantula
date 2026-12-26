@@ -1,7 +1,8 @@
 #!/usr/bin/env python3
-"""Success test C (docs/GOALS.md): how well an LLM answers questions about
-each corpus page from Termantula's extracted text, and how many tokens that
-text takes, against the page's raw HTML and its --dump.
+"""Success test C (docs/GOALS.md) and milestone 8: how well an LLM answers
+questions about each corpus page from Termantula's extracted text, and how
+many tokens that text takes, against other extraction tools (trafilatura and
+Mozilla Readability), the page's --dump and its raw HTML.
 
 Run by hand, never in CI. It asks Claude in one of two ways:
 
@@ -23,12 +24,20 @@ Run by hand, never in CI. It asks Claude in one of two ways:
     python3 scripts/qa.py --via claude-code ask
     python3 scripts/qa.py --via claude-code tokens --forms extract,dump
 
+The other tools, for `--form trafilatura` and `--form readability`, run
+offline on the saved pages:
+
+    target/qa-venv/bin/pip install trafilatura
+    mkdir -p target/qa-node && npm install --prefix target/qa-node \
+        @mozilla/readability jsdom turndown turndown-plugin-gfm
+
 The questions and their answers are in tests/pages/real/questions.json.
 Results are written to target/qa/<form>.json.
 """
 
 import argparse
 import json
+import os
 import pathlib
 import re
 import subprocess
@@ -40,9 +49,14 @@ CORPUS = ROOT / "tests" / "pages" / "real"
 QUESTIONS = CORPUS / "questions.json"
 RESULTS = ROOT / "target" / "qa"
 BINARY = ROOT / "target" / "release" / "termantula"
+SCRIPTS = ROOT / "scripts"
+VENV_PYTHON = ROOT / "target" / "qa-venv" / "bin" / "python"
+NODE_MODULES = ROOT / "target" / "qa-node" / "node_modules"
 
 MODEL = "claude-opus-5-6"
-FORMS = ("extract", "dump", "html")
+# Termantula's extraction, other tools' extractions (milestone 8), and the
+# whole page as Termantula draws it and as saved.
+FORMS = ("extract", "trafilatura", "readability", "dump", "html")
 
 ANSWER_SYSTEM = (
     "You answer questions about a web page using only the text given in the "
@@ -91,19 +105,33 @@ GRADES_SCHEMA = {
 
 
 def page_text(name, form):
-    """The page `name` as the model sees it: Termantula's extraction, its
-    dump, or the saved HTML as it is."""
+    """The page `name` as the model sees it: Termantula's extraction or
+    dump, another tool's extraction, or the saved HTML as it is. Raises
+    RuntimeError if the tool fails."""
     path = CORPUS / f"{name}.html"
     if form == "html":
         return path.read_text(encoding="utf-8")
-    flag = "--extract" if form == "extract" else "--dump"
-    command = [str(BINARY), flag, str(path)]
     # Links resolve against the page's real address, recorded in its first
     # line by save-page.py, rather than the file's path on this machine.
     original = saved_url(path)
-    if original:
-        command += ["--base-url", original]
-    result = subprocess.run(command, capture_output=True, text=True, check=True)
+    env = None
+    if form in ("extract", "dump"):
+        command = [str(BINARY), f"--{form}", str(path)]
+        if original:
+            command += ["--base-url", original]
+    elif form == "trafilatura":
+        command = [str(VENV_PYTHON), "-I", str(SCRIPTS / "trafilatura_md.py"), str(path)]
+        command += [original] if original else []
+    else:  # readability
+        command = ["node", str(SCRIPTS / "readability.cjs"), str(path)]
+        command += [original] if original else []
+        env = {**os.environ, "NODE_PATH": str(NODE_MODULES)}
+    try:
+        result = subprocess.run(command, capture_output=True, text=True, check=False, env=env)
+    except OSError as error:
+        raise RuntimeError(f"{form}: {error}; see the top of scripts/qa.py") from error
+    if result.returncode != 0:
+        raise RuntimeError(f"{form} failed: {result.stderr.strip()[-300:]}")
     return result.stdout
 
 
@@ -277,20 +305,26 @@ def ask_page(via, name, form, questions):
 
 
 def command_tokens(via, pages, forms):
-    # Biggest first: the page as saved, as drawn, as extracted.
-    order = [form for form in ("html", "dump", "extract") if form in forms]
-    print(f"{'page':24} {' '.join(f'{form:>9}' for form in order)}  saved")
+    # Biggest first: the page as saved, as drawn, then the extractions.
+    order = [form for form in reversed(FORMS) if form in forms]
+    print(f"{'page':24} {' '.join(f'{form:>11}' for form in order)}  saved")
     totals = {form: 0 for form in order}
     for name in pages:
-        counts = {form: via.count_tokens(page_text(name, form)) for form in order}
+        counts = {}
+        for form in order:
+            try:
+                counts[form] = via.count_tokens(page_text(name, form))
+            except RuntimeError as error:
+                print(f"    {error}")
+                counts[form] = None
         for form, count in counts.items():
             totals[form] += count or 0
-        shown = [f"{counts[f]:>9}" if counts[f] is not None else f"{'too big':>9}" for f in order]
+        shown = [f"{counts[f]:>11}" if counts[f] is not None else f"{'-':>11}" for f in order]
         saved = ""
         if counts.get(order[0]) and counts.get("extract") and order[0] != "extract":
             saved = f"{100 - 100 * counts['extract'] / counts[order[0]]:.0f}% of {order[0]}"
         print(f"{name:24} {' '.join(shown)}  {saved}")
-    print(f"{'total':24} {' '.join(f'{totals[f]:>9}' for f in order)}")
+    print(f"{'total':24} {' '.join(f'{totals[f]:>11}' for f in order)}")
 
 
 def command_ask(via, pages, form, questions):
