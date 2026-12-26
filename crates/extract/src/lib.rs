@@ -401,8 +401,11 @@ impl<'a> Extractor<'a> {
     }
 
     /// An image, `![alt](url)` (in plain text, its `alt` text), or nothing
-    /// if it has no `alt` text.
+    /// if it has no `alt` text. An emoji image is its emoji.
     fn image(&self, element: &Element) -> String {
+        if let Some(emoji) = dom::emoji_image(element) {
+            return emoji.to_string();
+        }
         let alt = self.escape(&collapse_spaces(element.attribute("alt").unwrap_or("")));
         let alt = alt.trim();
         if alt.is_empty() || self.plain {

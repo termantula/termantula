@@ -7,6 +7,7 @@
 //! It depends on no other Termantula crate.
 
 mod edit;
+mod emoji;
 mod form;
 mod html;
 mod parser;
@@ -15,6 +16,7 @@ mod sink;
 mod xml;
 
 pub use edit::InsertError;
+pub use emoji::emoji_image;
 pub use form::{ButtonKind, Control, FormEntry, SelectOption};
 pub use parser::Parser;
 pub use shadow::{ShadowError, ShadowRoot, ShadowRootInit, ShadowRootMode};

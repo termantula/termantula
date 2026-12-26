@@ -2695,6 +2695,7 @@ dependencies = [
 name = "termantula-dom"
 version = "0.3.0"
 dependencies = [
+ "emojis",
  "html5ever",
 ]
 
@@ -2728,7 +2729,6 @@ dependencies = [
 name = "termantula-layout"
 version = "0.3.0"
 dependencies = [
- "emojis",
  "taffy",
  "termantula-dom",
  "termantula-style",

@@ -34,7 +34,7 @@ I have never had any issues using the official rp235x-hal project template for a
 
 I dont know if it is somehting wrong with the way i used the tmc2209-uart crate for this project.
 
-Also i am only a beginner so if you spot something about my coding style that can be improved please point it out as i really do want to improve and get better ![:slight_smile:](https://emoji.discourse-cdn.com/twitter/slight_smile.png?v=16)
+Also i am only a beginner so if you spot something about my coding style that can be improved please point it out as i really do want to improve and get better 🙂
 
 I previously asked this question and the best reply i got was it was either the 'unsafe' or a bug in the rust compiler.
 

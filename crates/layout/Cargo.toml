@@ -9,7 +9,6 @@ repository.workspace = true
 
 [dependencies]
 dom = { package = "termantula-dom", path = "../dom", version = "0.3.0" }
-emojis = "0.9.1"
 style = { package = "termantula-style", path = "../style", version = "0.3.0" }
 taffy = { version = "0.16.1", default-features = false, features = ["std", "flexbox", "grid", "taffy_tree"] }
 unicode-segmentation = "1.13.3"

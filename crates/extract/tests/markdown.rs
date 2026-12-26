@@ -129,6 +129,21 @@ fn images_keep_their_alt_text() {
 }
 
 #[test]
+fn emoji_images_are_their_emoji() {
+    // As Discourse and GitHub mark them. A site's own emoji, with a code
+    // of its own, stays an image; so does an unmarked image.
+    let html = "<p>Thanks <img class=emoji src=s.png alt=':slight_smile:'> \
+                <img class=emoji src=f.png alt=':ferris_happy:'> \
+                <img src=t.png alt=':tada:'></p>";
+    assert_eq!(
+        markdown(html),
+        "Thanks 🙂 ![:ferris_happy:](https://example.com/dir/f.png) \
+         ![:tada:](https://example.com/dir/t.png)\n"
+    );
+    assert_eq!(text(html), "Thanks 🙂 :ferris_happy: :tada:\n");
+}
+
+#[test]
 fn lists_nest_and_count_from_their_start() {
     let html = "<ul><li>One<ul><li>Inner</li></ul></li><li>Two</li></ul>\
                 <ol start=3><li>Three</li><li><p>Four</p><p>More</p></li></ol>";

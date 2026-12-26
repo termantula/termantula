@@ -51,8 +51,9 @@ recognised.
 Headings (`#` to `######`), paragraphs, bold, italics, inline code, links
 (resolved against the page's base URL; `javascript:` links, links with no text
 and links in a heading to the page itself, which are permalinks, give just their
-text), images with `alt` text, `<br>` (a backslash at the end of the line),
-lists (nested, numbered from `start`), code blocks (fenced, with the language
+text), images with `alt` text (an emoji image, as Discourse and GitHub mark
+them, as its emoji: `🙂`, not `![:slight_smile:](…)`), `<br>` (a backslash at
+the end of the line), lists (nested, numbered from `start`), code blocks (fenced, with the language
 from a `language-*` or `lang-*` class; line numbers that can't be selected left
 out), block quotes, rules, definition lists (the term in bold) and tables.
 Headings, paragraphs, lists, code blocks, tables, quotes and rules are blocks
