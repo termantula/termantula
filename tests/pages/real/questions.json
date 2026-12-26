@@ -1,0 +1,60 @@
+{
+  "about": "Questions for success test C in docs/GOALS.md: an LLM given only a page's extracted text must answer them correctly. Each answer is stated on the page itself. Run with scripts/qa.py.",
+  "pages": {
+    "docs-rs-serde": [
+      {"question": "What does Serde rely on instead of runtime reflection?", "answer": "Rust's trait system"},
+      {"question": "Which data format in the list is described as the one used by MongoDB?", "answer": "BSON"},
+      {"question": "Which listed format supports serialization only?", "answer": "Starlark"}
+    ],
+    "github-ripgrep-readme": [
+      {"question": "Which two licences is ripgrep dual-licensed under?", "answer": "MIT or the UNLICENSE"},
+      {"question": "In the first benchmark table, how long did ripgrep (Unicode) take?", "answer": "0.082s"},
+      {"question": "In the first benchmark table, how many lines did the ripgrep (Unicode) search match?", "answer": "536"}
+    ],
+    "mdn-details": [
+      {"question": "What does open=\"false\" do on a <details> element, and why?", "answer": "It makes the details visible, because open is a Boolean attribute (it must be removed to hide them)"},
+      {"question": "What does the name attribute do on <details> elements?", "answer": "It groups them, so only one in the group is open at a time"},
+      {"question": "Which event does <details> fire when it opens or closes?", "answer": "toggle"}
+    ],
+    "python-json": [
+      {"question": "Which RFC specifies JSON, according to the page, and which RFC does it obsolete?", "answer": "RFC 7159, which obsoletes RFC 4627"},
+      {"question": "In the examples, what does json.dumps({\"c\": 0, \"b\": 0, \"a\": 0}, sort_keys=True) print?", "answer": "{\"a\": 0, \"b\": 0, \"c\": 0}"},
+      {"question": "What does the page warn about parsing JSON from untrusted sources?", "answer": "A malicious JSON string may make the decoder consume considerable CPU and memory; limiting the size of the data is advised"}
+    ],
+    "readthedocs-config": [
+      {"question": "What is the configuration file called, and where should it go?", "answer": ".readthedocs.yaml, in the top level of the Git repository"},
+      {"question": "In the example configuration, which Python version is set under build.tools?", "answer": "3.14"},
+      {"question": "Which settings are required to use build.jobs?", "answer": "build.os and build.tools"}
+    ],
+    "rfc9309-robots": [
+      {"question": "Who originally defined the Robots Exclusion Protocol, and in what year?", "answer": "Martijn Koster, in 1994"},
+      {"question": "What is the smallest parsing limit crawlers must allow?", "answer": "500 kibibytes"},
+      {"question": "When was RFC 9309 published?", "answer": "September 2022"}
+    ],
+    "rust-blog-release": [
+      {"question": "Which Rust version does the post announce, and on what date?", "answer": "Rust 1.100.0, on November 12, 2026"},
+      {"question": "How is the never type spelled in code?", "answer": "!"},
+      {"question": "What does the release change the never type fallback from and to, in editions before 2024?", "answer": "From () to !"}
+    ],
+    "rust-book-ownership": [
+      {"question": "What are the three ownership rules?", "answer": "Each value has an owner; there can only be one owner at a time; when the owner goes out of scope, the value is dropped"},
+      {"question": "Why is pushing to the stack faster than allocating on the heap?", "answer": "The allocator never has to search for a place: the location is always the top of the stack"},
+      {"question": "Why is accessing data on the heap generally slower than on the stack?", "answer": "You have to follow a pointer to get there"}
+    ],
+    "twir-681": [
+      {"question": "What is this week's Crate of the Week, and what is it?", "answer": "rateguard, a fast distributed rate limiter"},
+      {"question": "Which two Rust Foundation posts are listed under Foundation?", "answer": "Rust, Post-Quantum Cryptography, and You; End of Year Rewind: RustConf 2026"},
+      {"question": "Which issue of The Embedded Rustacean is listed?", "answer": "Issue #86"}
+    ],
+    "urlo-release-ub": [
+      {"question": "What goes wrong for the original poster in release builds?", "answer": "The program panics (UART communication fails) in release builds but runs in debug builds"},
+      {"question": "Which two crates' opt-level settings affect whether the program works?", "answer": "tmc2209-uart and rp235x-hal"},
+      {"question": "According to RensTillmann, what is the cause?", "answer": "The TMC2209 takes about 50 microseconds to release the wire after replying to a read, but tmc2209-uart's set_microsteps() reads a register and writes back immediately with no pause"}
+    ],
+    "wikipedia-tarantula": [
+      {"question": "Which family do tarantulas belong to?", "answer": "Theraphosidae"},
+      {"question": "How many genera and species of tarantulas are there, according to the infobox?", "answer": "186 genera and 1,164 species"},
+      {"question": "Which infraorder do tarantulas belong to?", "answer": "Mygalomorphae"}
+    ]
+  }
+}

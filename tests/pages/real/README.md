@@ -41,6 +41,14 @@ after the XML declaration giving the source, the date and the licence.
 | --- | --- | --- |
 | `feeds/twir.xml` | https://this-week-in-rust.org/rss.xml (issues 680 to 683) | Content [CC BY-SA](https://github.com/rust-lang/this-week-in-rust#readme), code MIT; by This Week in Rust's editors and contributors. |
 
+### Questions
+
+`questions.json` has three questions for each page, with answers the page
+itself states: one near its top, one in a list, table or code block, and one
+further in. `scripts/qa.py` asks them of an LLM given only the extracted text
+(success test C in [docs/GOALS.md](../../../docs/GOALS.md)); see the top of the
+script for how to run it. A new page gets its questions in the same change.
+
 These files keep their own licences; they are not covered by Termantula's
 `MIT OR Apache-2.0` licence. The snapshots derived from them are under the
 same licence as the page they come from.

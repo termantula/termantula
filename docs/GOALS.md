@@ -72,8 +72,8 @@ releases follow milestones, not dates.
    reliability is the work this pulls in: the corpus grows to every kind of
    target site, and what renders badly is fixed. Done when every corpus
    page passes tests A, C and G, with extraction snapshots in CI. All
-   that is done but test C's two scripts (questions and answers, and
-   token counts), which milestone 8 builds on.
+   that is done but running test C's script, `scripts/qa.py`, which
+   needs Claude API credentials, and fixing what it finds.
 7. **Library** (done, Dec 2026). The engine used by one external
    program, with the API, configuration and docs that program needs. The
    program is the feed reader example (see Decisions), on
@@ -146,12 +146,14 @@ CI) or **manual**.
 - `--extract` gives the main content: no nav, sidebars, footers or cookie
   banners; headings, links, lists, tables and code kept. Markdown, text or
   JSON (title, content, key links). Snapshotted on every corpus page. **CI**
-- Each corpus page has a small checked-in set of questions and answers.
-  An LLM given only the extracted text answers them correctly. **Script**,
-  run when extraction changes, never in CI.
+- Each corpus page has a small checked-in set of questions and answers
+  (`tests/pages/real/questions.json`). An LLM given only the extracted
+  text answers them correctly. **Script** (`scripts/qa.py ask`), run when
+  extraction changes, never in CI.
 - Tokens: the extracted Markdown of each corpus page is counted and
   compared with the output of other extraction tools, for the same
-  answers. **Script**
+  answers. **Script** (`scripts/qa.py tokens`; for now against the raw
+  HTML and `--dump`, whose answers `ask --form` gives too)
 
 ### D. JavaScript
 
