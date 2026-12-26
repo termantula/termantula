@@ -71,11 +71,15 @@ releases follow milestones, not dates.
    as Markdown, text or JSON (title, content, key links). Rendering
    reliability is the work this pulls in: the corpus grows to every kind of
    target site, and what renders badly is fixed. Done when every corpus
-   page passes tests A, C and G, with extraction snapshots in CI.
-7. **Library.** The engine used by one external program, with the API,
-   configuration and docs that program needs. The program is the feed
-   reader example (see Decisions), on `termantula-render`: it renders
-   items to text with their styles, and is tested on a saved real feed.
+   page passes tests A, C and G, with extraction snapshots in CI. All
+   that is done but test C's two scripts (questions and answers, and
+   token counts), which milestone 8 builds on.
+7. **Library** (done, Dec 2026). The engine used by one external
+   program, with the API, configuration and docs that program needs. The
+   program is the feed reader example (see Decisions), on
+   `termantula-render`: it renders items to text with their styles, and is
+   tested on a saved real feed. Its docs build without warnings, checked
+   in CI.
 8. **AI validation.** Measured extraction quality and token use against
    other tools on real research and documentation tasks (tests C and E);
    integrations only if those numbers justify them.

@@ -120,7 +120,7 @@ cargo run -- https://example.com   # full-screen viewer; q quits
 
 ## Test
 
-Every push needs all five, each checked on its own:
+Every push needs all six, each checked on its own:
 
 ```bash
 cargo build
@@ -128,6 +128,7 @@ cargo test --workspace
 cargo clippy --workspace --all-targets -- -D warnings
 cargo fmt --all --check
 cargo +1.90 check --workspace --all-targets
+RUSTDOCFLAGS="-D warnings" cargo doc --workspace --no-deps
 ```
 
 Page snapshots are in `tests/pages/snapshots`. After an intended change:

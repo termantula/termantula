@@ -99,10 +99,10 @@ termantula/
 
 ## Milestones
 
-Each milestone ends with something usable, and releases follow milestones, not dates. Milestones 1–5 are done: 1 pager (fetch, parse, text, `--dump`), 2 style (cascade, block and inline layout), 3 browser (URL bar, history, tabs, link hints, forms, tables), 4 pretty (flex, grid, floats, position, images, truecolor), 5 alive (JavaScript via QuickJS, per-site toggle).
+Each milestone ends with something usable, and releases follow milestones, not dates. Milestones 1–5 are done: 1 pager (fetch, parse, text, `--dump`), 2 style (cascade, block and inline layout), 3 browser (URL bar, history, tabs, link hints, forms, tables), 4 pretty (flex, grid, floats, position, images, truecolor), 5 alive (JavaScript via QuickJS, per-site toggle). So is 7.
 
-6. **Extraction** (next): `termantula --extract` gives the main content as Markdown, text or JSON. Rendering reliability is the work it pulls in: grow the corpus to every kind of target site and fix what renders badly.
-7. **Library:** the engine used by one external program.
+6. **Extraction** (nearly done): `termantula --extract` gives the main content as Markdown, text or JSON. Rendering reliability is the work it pulls in: grow the corpus to every kind of target site and fix what renders badly. Left: the question-and-answer and token scripts of test C.
+7. **Library** (done): the engine used by one external program: `termantula-render`, used by the feed reader example.
 8. **AI validation:** measured extraction quality and token use against other tools.
 
 Later: terminal-reader polish (form fields edited in place, box outlines, a computed-style panel). Until then, `--dump-styles` and `--dump-layout` are the debug tools. Exit criteria for each milestone are in `docs/GOALS.md`.
@@ -117,7 +117,7 @@ Because the output is a grid of characters, our "screenshots" are plain text we 
 - **Real-site corpus:** save a few real pages locally (a Wikipedia article, Hacker News, a blog, docs.rs, a news site) and snapshot them. Never hit the network in tests.
 - **Fuzzing (later):** `cargo-fuzz` targets for the HTML-to-layout pipeline. Nothing the web sends may cause a panic.
 - **Feature matrix:** keep `docs/SUPPORT.md` listing CSS properties, HTML elements and JS APIs as supported, partial or ignored, each with a note of at most 200 characters. Fuller notes (edge cases, approximations) go in `docs/support/<area>.md`, wrapped at 80 columns, under a heading named like the row. Update both in the same change as the code.
-- **CI from day one:** a GitHub Actions workflow running `cargo fmt --check`, `cargo clippy -- -D warnings` and `cargo test` on every push.
+- **CI from day one:** a GitHub Actions workflow running `cargo fmt --check`, `cargo clippy -- -D warnings`, `cargo test` and `cargo doc` (warnings as errors) on every push.
 - **Drive work from real pages:** pick a target site from `docs/GOALS.md`, see what breaks, fix it, add a fixture.
 
 ## Working efficiently
@@ -133,7 +133,7 @@ Large files and long docs cost tokens on every change. Keep reads and output sma
 
 ## Rules for the agent
 
-- Every change must leave the CI checks passing: `cargo fmt --all --check`, `cargo clippy --workspace --all-targets -- -D warnings`, `cargo test --workspace`. (Plain `cargo test` at the root skips most crates.)
+- Every change must leave the CI checks passing: `cargo fmt --all --check`, `cargo clippy --workspace --all-targets -- -D warnings`, `cargo test --workspace`, `RUSTDOCFLAGS="-D warnings" cargo doc --workspace --no-deps`. (Plain `cargo test` at the root skips most crates.)
 - Add or update a test with every behaviour change. A bug fix starts with a failing fixture.
 - No `unwrap()` or `expect()` on anything that comes from the network or a web page. Handle the error or skip the content.
 - No `unsafe`.
