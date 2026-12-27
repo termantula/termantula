@@ -1614,6 +1614,12 @@ mod tests {
     #[test]
     fn one_elements_style_is_the_same_as_when_all_are_styled() {
         let folders = ["../../tests/pages", "../../tests/pages/real"];
+        let root = std::path::Path::new(env!("CARGO_MANIFEST_DIR")).join(folders[0]);
+        if !root.is_dir() {
+            // Outside the repository, as in the published crate.
+            eprintln!("skipped: no test pages at {}", root.display());
+            return;
+        }
         let mut checked = 0;
         for folder in folders {
             let folder = std::path::Path::new(env!("CARGO_MANIFEST_DIR")).join(folder);

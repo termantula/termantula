@@ -6,16 +6,19 @@ edition.workspace = true
 rust-version.workspace = true
 license.workspace = true
 repository.workspace = true
+# This test reads every page in the repository's tests/pages/, outside this
+# crate, so it is left out of the published crate.
+exclude = ["/tests/render_matches_page.rs"]
 
 [dependencies]
-dom = { package = "termantula-dom", path = "../dom", version = "0.3.0" }
-extract = { package = "termantula-extract", path = "../extract", version = "0.3.0" }
-layout = { package = "termantula-layout", path = "../layout", version = "0.3.0" }
-net = { package = "termantula-net", path = "../net", version = "0.3.0" }
-paint = { package = "termantula-paint", path = "../paint", version = "0.3.0" }
-render = { package = "termantula-render", path = "../render", version = "0.3.0" }
-script = { package = "termantula-script", path = "../script", version = "0.3.0" }
-style = { package = "termantula-style", path = "../style", version = "0.3.0" }
+dom = { package = "termantula-dom", path = "../dom", version = "0.4.0" }
+extract = { package = "termantula-extract", path = "../extract", version = "0.4.0" }
+layout = { package = "termantula-layout", path = "../layout", version = "0.4.0" }
+net = { package = "termantula-net", path = "../net", version = "0.4.0" }
+paint = { package = "termantula-paint", path = "../paint", version = "0.4.0" }
+render = { package = "termantula-render", path = "../render", version = "0.4.0" }
+script = { package = "termantula-script", path = "../script", version = "0.4.0" }
+style = { package = "termantula-style", path = "../style", version = "0.4.0" }
 url = "2.5.9"
 
 [lints]

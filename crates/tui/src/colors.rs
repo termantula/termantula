@@ -549,6 +549,11 @@ mod tests {
         // Success test A in docs/GOALS.md: no text colour too close to the
         // background it is drawn on.
         let tests = std::path::Path::new(env!("CARGO_MANIFEST_DIR")).join("../../tests/pages");
+        if !tests.is_dir() {
+            // Outside the repository, as in the published crate.
+            eprintln!("skipped: no test pages at {}", tests.display());
+            return;
+        }
         let mut pages = Vec::new();
         for dir in [tests.clone(), tests.join("real")] {
             pages.extend(
