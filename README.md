@@ -224,7 +224,9 @@ All crates share one version, set in `[workspace.package]` in the root
    version, e.g. `version = "0.3.0"`). Run `cargo build` to update
    `Cargo.lock`. If a crate was added since the last release, add it to
    the list in `.github/workflows/release.yml`, after the crates it uses.
-2. Check that it packages: `cargo publish --workspace --dry-run`.
+2. Check that it packages: `cargo publish --workspace --dry-run`, and that
+   every crate's tests pass from its package, outside the repository:
+   `scripts/test-packages.sh`. Add the release's notes to `CHANGELOG.md`.
 3. Merge the change into `main`.
 4. Either push a tag (`git tag v0.3.0 && git push origin v0.3.0`), create a
    GitHub release with a new tag (which pushes the tag), or open

@@ -1539,7 +1539,7 @@ dependencies = [
 
 [[package]]
 name = "termantula-dom"
-version = "0.3.0"
+version = "0.4.0"
 dependencies = [
  "emojis",
  "html5ever",
@@ -1547,7 +1547,7 @@ dependencies = [
 
 [[package]]
 name = "termantula-engine"
-version = "0.3.0"
+version = "0.4.0"
 dependencies = [
  "termantula-dom",
  "termantula-extract",
@@ -1562,7 +1562,7 @@ dependencies = [
 
 [[package]]
 name = "termantula-extract"
-version = "0.3.0"
+version = "0.4.0"
 dependencies = [
  "serde",
  "serde_json",
@@ -1583,7 +1583,7 @@ dependencies = [
 
 [[package]]
 name = "termantula-layout"
-version = "0.3.0"
+version = "0.4.0"
 dependencies = [
  "taffy",
  "termantula-dom",
@@ -1594,7 +1594,7 @@ dependencies = [
 
 [[package]]
 name = "termantula-net"
-version = "0.3.0"
+version = "0.4.0"
 dependencies = [
  "cookie_store",
  "reqwest",
@@ -1604,7 +1604,7 @@ dependencies = [
 
 [[package]]
 name = "termantula-paint"
-version = "0.3.0"
+version = "0.4.0"
 dependencies = [
  "termantula-dom",
  "termantula-layout",
@@ -1614,7 +1614,7 @@ dependencies = [
 
 [[package]]
 name = "termantula-render"
-version = "0.3.0"
+version = "0.4.0"
 dependencies = [
  "termantula-dom",
  "termantula-layout",
@@ -1625,7 +1625,7 @@ dependencies = [
 
 [[package]]
 name = "termantula-script"
-version = "0.3.0"
+version = "0.4.0"
 dependencies = [
  "getrandom 0.4.4",
  "rquickjs",
@@ -1639,7 +1639,7 @@ dependencies = [
 
 [[package]]
 name = "termantula-style"
-version = "0.3.0"
+version = "0.4.0"
 dependencies = [
  "cssparser",
  "termantula-dom",
