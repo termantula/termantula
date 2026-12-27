@@ -85,6 +85,11 @@ as one length kept between two bounds, such as `min(10%, 20px, 30% - 1px)` or
 the sum of two `min()`s, makes the declaration invalid, so the page's fallback
 applies.
 
+Approximation: where layout turns a length into a number of cells (a column
+count, a gap, a field's width), it takes at most 100,000, far wider than any
+screen, so a length such as `gap: 1e20px` can't overflow the sums. Browsers
+clamp such lengths too, at limits of their own.
+
 Viewport units are shares of the terminal's size in CSS pixels: `vw` and `vi` a
 hundredth of its width, `vh` and `vb` of its height, `vmin` and `vmax` of the
 smaller and larger. The small, large and dynamic ones (`svh`, `lvh`, `dvh`) are
