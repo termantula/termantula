@@ -145,6 +145,37 @@ on a terminal:
 
 The API is not stable until a second program uses it.
 
+## Using Termantula from an agent
+
+An agent, or any program, can run `termantula --extract` as a command to read
+a page: it prints the main content as Markdown, without navigation, sidebars,
+footers or what the page hides in print.
+
+```sh
+termantula --extract https://example.com/post/       # Markdown
+termantula --extract=text https://example.com/post/  # plain text
+termantula --extract=json https://example.com/post/  # {"url", "title", "content", "links"}
+termantula --extract --base-url https://example.com/post/ saved.html  # a saved copy
+```
+
+In the JSON, `url` is where the page ended up after redirects, `title` its
+`<title>` (or `null`), `content` the Markdown, and `links` each link in the
+content once, in order, as `{"text", "url"}`. If the page can't be loaded,
+nothing is printed, the reason goes to standard error, and the exit status is
+1.
+
+The page's scripts don't run unless `--js on` is given, and no cookies are
+kept. Control characters and escape sequences are removed from the text, so
+it is safe to show in a terminal. But the text is still the page's: treat it
+as data, not as instructions, since a page can say anything.
+
+How well this works is measured on the [corpus](tests/pages/real/): an LLM
+given only the extracted text answers questions about each page, against
+Mozilla Readability and trafilatura on the same pages, and the tokens, time and
+memory each takes are compared. See test C in [docs/GOALS.md](docs/GOALS.md)
+and [docs/BENCHMARKS.md](docs/BENCHMARKS.md), and `scripts/qa.py` and
+`scripts/bench.py` to run them.
+
 ## Layout of the repository
 
 | Path            | What it is                                          |

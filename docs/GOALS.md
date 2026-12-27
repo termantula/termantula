@@ -80,11 +80,12 @@ releases follow milestones, not dates.
    `termantula-render`: it renders items to text with their styles, and is
    tested on a saved real feed. Its docs build without warnings, checked
    in CI.
-8. **AI validation.** Measured extraction quality and token use against
-   other tools on real research and documentation tasks (tests C and E);
-   integrations only if those numbers justify them. Quality and tokens
-   against trafilatura and Readability are measured (test C), and so are
-   speed and memory, in `docs/BENCHMARKS.md` (test E).
+8. **AI validation** (done, Dec 2026). Measured extraction quality and
+   token use against other tools on real research and documentation tasks
+   (tests C and E); integrations only if those numbers justify them.
+   Quality and tokens against trafilatura and Readability are measured
+   (test C), and so are speed and memory, in `docs/BENCHMARKS.md` (test
+   E). The command line is the integration for now (see Decisions).
 
 **Later:** polishing the terminal reader (form fields edited in place, a
 `textarea` that shows its lines, box outlines and a computed-style panel).
@@ -285,3 +286,10 @@ are still written, answered and graded by one model, Claude Opus 5.6.
   Keeping it a module of the engine, with the viewer's names moved aside,
   was the other choice. The two paths from HTML to text (`render` and the
   engine's `Page`) are checked to agree on every test page.
+- **No integration for agents yet** (Dec 2026): milestone 8 measured
+  `--extract` against Readability and trafilatura (test C, test E): it
+  answers the most questions, in fewer tokens than Readability, and is
+  the fastest. Agents can already run it as a command, so the command line
+  is the integration, documented in the README ("Using Termantula from an
+  agent"). An MCP server was the other choice; it stays deferred until an
+  agent's user asks for one.

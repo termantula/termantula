@@ -99,11 +99,11 @@ termantula/
 
 ## Milestones
 
-Each milestone ends with something usable, and releases follow milestones, not dates. Milestones 1–7 are done: 1 pager (fetch, parse, text, `--dump`), 2 style (cascade, block and inline layout), 3 browser (URL bar, history, tabs, link hints, forms, tables), 4 pretty (flex, grid, floats, position, images, truecolor), 5 alive (JavaScript via QuickJS, per-site toggle), 6 extraction, 7 library.
+Each milestone ends with something usable, and releases follow milestones, not dates. Milestones 1–8 are done: 1 pager (fetch, parse, text, `--dump`), 2 style (cascade, block and inline layout), 3 browser (URL bar, history, tabs, link hints, forms, tables), 4 pretty (flex, grid, floats, position, images, truecolor), 5 alive (JavaScript via QuickJS, per-site toggle), 6 extraction, 7 library, 8 AI validation.
 
 6. **Extraction** (done): `termantula --extract` gives the main content as Markdown, text or JSON. Rendering reliability is the work it pulls in: grow the corpus to every kind of target site and fix what renders badly. Test C's questions (`scripts/qa.py`; `--via claude-code` runs on a Claude plan) all pass.
 7. **Library** (done): the engine used by one external program: `termantula-render`, used by the feed reader example.
-8. **AI validation:** measured extraction quality and token use against other tools.
+8. **AI validation** (done): extraction quality, tokens, speed and memory measured against Readability and trafilatura (`scripts/qa.py`, `scripts/bench.py`). Decision: the command line is the integration for agents; an MCP server stays deferred.
 
 Later: terminal-reader polish (form fields edited in place, box outlines, a computed-style panel). Until then, `--dump-styles` and `--dump-layout` are the debug tools. Exit criteria for each milestone are in `docs/GOALS.md`.
 
