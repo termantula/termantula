@@ -2,7 +2,7 @@
 
 What changed in each release. All crates share one version.
 
-## 0.4.0 (unreleased)
+## 0.4.0 (2026-12-27)
 
 Milestones 6 (extraction), 7 (library) and 8 (AI validation).
 
