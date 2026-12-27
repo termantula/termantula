@@ -7,6 +7,7 @@ use dom::{ButtonKind, Control, Element, NodeId};
 use style::{ComputedStyle, Display, FontStyle, LengthPercentageAuto, Visibility};
 
 use super::{BoxId, BoxKind, Builder, Target};
+use crate::flow::{CELL_WIDTH, cell_count};
 use crate::wrap::display_width;
 
 /// How many characters a text field shows when its `size` doesn't say.
@@ -152,7 +153,9 @@ impl Builder<'_> {
                     "size"
                 };
                 let width = match style.width {
-                    LengthPercentageAuto::Px(px) => ((px / 8.0).floor() as usize).saturating_sub(2),
+                    LengthPercentageAuto::Px(px) => {
+                        cell_count((px / CELL_WIDTH).floor()).saturating_sub(2)
+                    }
                     _ => attribute(size_attribute)
                         .and_then(|size| size.trim().parse::<usize>().ok())
                         .filter(|&size| size > 0)

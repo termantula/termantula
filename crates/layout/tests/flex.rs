@@ -202,3 +202,16 @@ fn min_in_a_flex_item_is_of_the_container() {
     assert_eq!((a.x, a.width), (0.0, 100.0));
     assert_eq!((b.x, b.width), (100.0, 80.0));
 }
+
+#[test]
+fn a_gap_wider_than_any_screen_does_not_overflow() {
+    // Found by fuzzing: a gap this wide made its column count overflow
+    // when the flex container's widths were added up.
+    let html = "<div style='display: flex'>\
+                <div style='display: flex; gap: 777777777777777777776px'><a>a</a><b>b</b></div>\
+                </div>";
+    let (_, layout) = common::lay_out(html, 320.0);
+    let runs: Vec<_> = layout.lines.iter().flat_map(|line| &line.runs).collect();
+    let first = runs.iter().find(|run| run.text == "a");
+    assert_eq!(first.map(|run| run.x), Some(0.0), "{runs:?}");
+}

@@ -44,14 +44,26 @@ const MIN_TEXT_COLUMNS: usize = 10;
 /// out a hair off (55.99999 for 56), which shouldn't cost a column.
 const COLUMN_SLACK: f32 = 0.001;
 
+/// The most cells a length can take up: far more than any screen is wide,
+/// and few enough that adding up many of them can't overflow.
+const MAX_CELLS: usize = 100_000;
+
+/// `cells`, a number of cells worked out from a page's lengths, as a
+/// count: 0 if it is negative or not a number, and at most [`MAX_CELLS`].
+pub(crate) fn cell_count(cells: f32) -> usize {
+    // `as` would turn a huge float into `usize::MAX`, which overflows as
+    // soon as anything is added to it.
+    cells.clamp(0.0, MAX_CELLS as f32) as usize
+}
+
 /// The number of whole columns that fit in `px` pixels.
 fn columns_in(px: f32) -> usize {
-    (px / CELL_WIDTH + COLUMN_SLACK).floor().max(0.0) as usize
+    cell_count((px / CELL_WIDTH + COLUMN_SLACK).floor())
 }
 
 /// The number of whole columns `px` pixels need.
 fn columns_for(px: f32) -> usize {
-    (px / CELL_WIDTH - COLUMN_SLACK).ceil().max(0.0) as usize
+    cell_count((px / CELL_WIDTH - COLUMN_SLACK).ceil())
 }
 
 mod flex;
@@ -223,7 +235,7 @@ fn line_text(line: &LineBox) -> String {
     let mut text = String::new();
     let mut column = 0;
     for run in &line.runs {
-        let run_column = (run.x / CELL_WIDTH).round().max(0.0) as usize;
+        let run_column = cell_count((run.x / CELL_WIDTH).round());
         while column < run_column {
             text.push(' ');
             column += 1;

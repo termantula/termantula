@@ -88,7 +88,7 @@ impl ImageBox {
     /// How many columns it takes in a line of text.
     pub(crate) fn columns(&self) -> usize {
         self.size.map_or(0, |(width, _)| {
-            (width / CELL_WIDTH).round().max(1.0) as usize
+            crate::flow::cell_count((width / CELL_WIDTH).round()).max(1)
         })
     }
 }

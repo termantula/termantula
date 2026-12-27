@@ -17,7 +17,7 @@ use style::{
 
 use super::{
     BorderLine, CELL_WIDTH, Flow, InlineCollector, LINE_HEIGHT, Rect, TextStyle, block_widths,
-    columns_for, columns_in, expand_tabs, resolve, resolve_auto, text_style,
+    cell_count, columns_for, columns_in, expand_tabs, resolve, resolve_auto, text_style,
 };
 use crate::boxes::{BoxId, BoxKind, BoxTree};
 use crate::wrap::{display_width, min_content_width};
@@ -596,7 +596,7 @@ impl Flow<'_> {
         let percents = column_percents(tree, &grid);
         for (column, percent) in percents.iter().enumerate() {
             if let Some(percent) = percent {
-                let share = (room as f32 * percent / 100.0).round() as usize;
+                let share = cell_count((room as f32 * percent / 100.0).round());
                 max[column] = share.max(min[column]);
             }
         }
@@ -767,20 +767,21 @@ impl Flow<'_> {
         if !grid.rows.is_empty() && grid.columns > 0 {
             let last_column = grid.columns;
             let last_row = grid.rows.len();
-            // The first and last column a horizontal line between
-            // boundaries `left` and `right` covers.
+            // The first column a horizontal line between boundaries `left`
+            // and `right` covers, and the column just past its last (the
+            // same if it covers none, as over a column 0 wide).
             let across = |left: usize, right: usize| {
                 let first = if left > 0 || lines.vertical[0] {
                     before[left]
                 } else {
                     starts[0]
                 };
-                let last = if right < last_column || lines.vertical[last_column] {
-                    before[right]
+                let end = if right < last_column || lines.vertical[last_column] {
+                    before[right] + 1
                 } else {
-                    before[right] - 1
+                    before[right]
                 };
-                (first, last)
+                (first, end)
             };
             // The top and bottom of a vertical line between row boundaries
             // `top` and `bottom`. If the rows are empty and there is no
@@ -801,11 +802,11 @@ impl Flow<'_> {
                     let color = style.border_color(side);
                     let line = if side % 2 == 0 {
                         let row = if side == 0 { top } else { bottom };
-                        let (first, last) = across(left, right);
+                        let (first, end) = across(left, right);
                         line_ys[row].map(|y| BorderLine {
                             x: px(first),
                             y,
-                            length: (last + 1).saturating_sub(first) as f32 * CELL_WIDTH,
+                            length: end.saturating_sub(first) as f32 * CELL_WIDTH,
                             vertical: false,
                             color,
                             owner: id,

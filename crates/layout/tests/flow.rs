@@ -1016,3 +1016,13 @@ fn hidden_text_shown_is_set_apart_from_the_words_beside_it() {
         ]
     );
 }
+
+#[test]
+fn a_bordered_table_after_text_does_not_overflow() {
+    // Found by fuzzing: the top border of a table that follows text, and
+    // holds only an empty table, has no column to end in, and working out
+    // its last column went below zero.
+    let html = "<style>figure { border-top: solid; display: table }</style>\
+                text<figure><table></table></figure>";
+    let _ = lay_out(html);
+}
