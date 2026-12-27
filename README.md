@@ -114,6 +114,25 @@ the Rust blog and book), snapshotted the same way. Its
 [README](tests/pages/real/README.md) lists their sources and licences and
 how to add a page with `scripts/save-page.py`.
 
+### Fuzzing
+
+`fuzz/` has [cargo-fuzz](https://rust-fuzz.github.io/book/cargo-fuzz.html)
+targets, which feed the engine generated input and report any that makes it
+panic, hang or use too much memory: `render` (HTML with its styles, rendered
+offline at a width from 1 to 256 columns) and `extract` (HTML loaded as a
+page, without its scripts, and extracted as Markdown, text and JSON). They
+need nightly Rust:
+
+```sh
+rustup toolchain install nightly && cargo install cargo-fuzz
+mkdir -p fuzz/corpus/extract && cp tests/pages/*.html fuzz/corpus/extract/
+cargo +nightly fuzz run extract -- -max_total_time=600 -max_len=8192
+```
+
+An input that fails is saved in `fuzz/artifacts/<target>/`; `cargo +nightly
+fuzz run <target> <file>` runs it again. A fix starts with a test that
+fails on it. CI only checks that the targets still compile.
+
 ## Using the engine in a program
 
 `termantula-render` renders HTML you already have to text, offline: nothing is

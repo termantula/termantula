@@ -210,7 +210,7 @@ are still written, answered and graded by one model, Claude Opus 5.6.
 ### F. Reliability
 
 - Nothing on a corpus page, or anything the fuzzer finds, causes a panic or
-  a hang. **CI** (corpus), and fuzzing once it exists.
+  a hang. **CI** (corpus), and fuzzing by hand (`fuzz/`, see the README).
 - Cookies keep logins between runs (already true).
 - When something is unsupported or fails, the status bar or dump says so
   in plain words.

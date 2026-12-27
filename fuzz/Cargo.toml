@@ -1,0 +1,37 @@
+# Fuzz targets: they feed the engine generated input and report any that
+# makes it panic, hang or run out of memory. Run with cargo-fuzz on nightly
+# Rust (see README.md, "Fuzzing"). Not part of the workspace, so the
+# engine's build and CI don't need nightly or libFuzzer.
+[package]
+name = "termantula-fuzz"
+version = "0.0.0"
+publish = false
+edition = "2024"
+license = "MIT OR Apache-2.0"
+
+[package.metadata]
+cargo-fuzz = true
+
+[dependencies]
+libfuzzer-sys = "0.4.13"
+url = "2.5.9"
+engine = { package = "termantula-engine", path = "../crates/engine" }
+render = { package = "termantula-render", path = "../crates/render" }
+
+# A workspace of its own, apart from the engine's.
+[workspace]
+members = ["."]
+
+[[bin]]
+name = "render"
+path = "fuzz_targets/render.rs"
+test = false
+doc = false
+bench = false
+
+[[bin]]
+name = "extract"
+path = "fuzz_targets/extract.rs"
+test = false
+doc = false
+bench = false

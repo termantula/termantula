@@ -28,3 +28,9 @@ jobs:
         run: cargo doc --workspace --no-deps
         env:
           RUSTDOCFLAGS: -D warnings
+      - name: Fuzz targets
+        # They run on nightly with cargo-fuzz (see README.md), but must keep
+        # compiling, on stable, as the engine changes.
+        run: |
+          cargo fmt --manifest-path fuzz/Cargo.toml --check
+          cargo clippy --manifest-path fuzz/Cargo.toml -- -D warnings

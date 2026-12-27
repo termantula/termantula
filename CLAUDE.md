@@ -115,7 +115,7 @@ Because the output is a grid of characters, our "screenshots" are plain text we 
 - **Layout dumps:** `--dump-layout` output is snapshot-tested too, so layout regressions show up as readable diffs.
 - **Unit tests** inside each crate for parsing, selector matching, cascade order and line breaking.
 - **Real-site corpus:** save a few real pages locally (a Wikipedia article, Hacker News, a blog, docs.rs, a news site) and snapshot them. Never hit the network in tests.
-- **Fuzzing (later):** `cargo-fuzz` targets for the HTML-to-layout pipeline. Nothing the web sends may cause a panic.
+- **Fuzzing:** `cargo-fuzz` targets in `fuzz/` (`render`, `extract`), run by hand on nightly; CI checks they compile. Nothing the web sends may cause a panic.
 - **Feature matrix:** keep `docs/SUPPORT.md` listing CSS properties, HTML elements and JS APIs as supported, partial or ignored, each with a note of at most 200 characters. Fuller notes (edge cases, approximations) go in `docs/support/<area>.md`, wrapped at 80 columns, under a heading named like the row. Update both in the same change as the code.
 - **CI from day one:** a GitHub Actions workflow running `cargo fmt --check`, `cargo clippy -- -D warnings`, `cargo test` and `cargo doc` (warnings as errors) on every push.
 - **Drive work from real pages:** pick a target site from `docs/GOALS.md`, see what breaks, fix it, add a fixture.
