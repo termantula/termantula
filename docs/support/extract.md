@@ -66,7 +66,11 @@ columns are padded with empty ones; rows spanning rows are not. A table of at
 most two columns with no row of column headings is a list of facts (Wikipedia's
 species box, MDN's technical summary): a row of one cell becomes a line of its
 own (bold for a `<th>`), and a row of a label and a value a list item, `-
-Kingdom: Animalia`, as Markdown tables must have a heading row. Text that
+Kingdom: Animalia`, as Markdown tables must have a heading row. A label that is
+a number (`1.`) numbers its item instead, and a row with no label goes on with
+the item before it, on a line of its own, so search results laid out as
+DuckDuckGo Lite's are (a row of a number and a link, then rows of a snippet and
+an address) are a numbered list of results. Text that
 Markdown would read as markup is escaped, and control characters are removed.
 
 ### Text and JSON

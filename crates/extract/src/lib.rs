@@ -604,14 +604,21 @@ impl<'a> Extractor<'a> {
 
     /// Adds the blocks for a table of facts: each row of one cell as a line
     /// of its own (bold, if it is a heading cell), and each run of rows of
-    /// a label and a value as a list, `- Label: value`.
+    /// a label and a value as a list, `- Label: value`. A label that is a
+    /// number (`1.`) numbers its item instead, and a row with no label goes
+    /// on with the item before it, on a line of its own: so search results,
+    /// a row of a number and a link then rows of a snippet and an address,
+    /// are a numbered list of results.
     fn facts(&self, rows: &[Vec<NodeId>], blocks: &mut Vec<Block>) {
         let cell_text = |cell: NodeId| one_line(&finish_inline(&self.inline_children(cell)));
-        let mut items: Vec<String> = Vec::new();
-        let end_list = |items: &mut Vec<String>, blocks: &mut Vec<Block>| {
+        // Each item's text, and how wide its marker (`- ` or `10. `) is:
+        // the lines that go on with it are indented that far.
+        let mut items: Vec<(String, usize)> = Vec::new();
+        let end_list = |items: &mut Vec<(String, usize)>, blocks: &mut Vec<Block>| {
             if !items.is_empty() {
+                let texts: Vec<&str> = items.iter().map(|(text, _)| text.as_str()).collect();
                 blocks.push(Block {
-                    text: items.join("\n"),
+                    text: texts.join("\n"),
                     is_list: true,
                 });
                 items.clear();
@@ -637,6 +644,23 @@ impl<'a> Extractor<'a> {
                 }
                 [label, value] => {
                     let (label, value) = (cell_text(*label), cell_text(*value));
+                    if let (true, false, Some((text, indent))) =
+                        (label.is_empty(), value.is_empty(), items.last_mut())
+                    {
+                        let value = if self.plain {
+                            value
+                        } else {
+                            escape_line_starts(&value)
+                        };
+                        text.push('\n');
+                        text.push_str(&" ".repeat(*indent));
+                        text.push_str(&value);
+                        continue;
+                    }
+                    if is_number_label(&label) && !value.is_empty() {
+                        items.push((format!("{label} {value}"), label.len() + 1));
+                        continue;
+                    }
                     let fact = if label.is_empty() || value.is_empty() {
                         format!("{label}{value}")
                     } else if label.ends_with(':') {
@@ -645,7 +669,7 @@ impl<'a> Extractor<'a> {
                         format!("{label}: {value}")
                     };
                     if !fact.is_empty() {
-                        items.push(format!("- {fact}"));
+                        items.push((format!("- {fact}"), 2));
                     }
                 }
                 _ => {}
@@ -1105,4 +1129,11 @@ fn prefix_lines(text: &str, prefix: &str) -> String {
         })
         .collect();
     lines.join("\n")
+}
+
+/// Whether `label` is an item's number, as `1.` or `10.` is.
+fn is_number_label(label: &str) -> bool {
+    label
+        .strip_suffix('.')
+        .is_some_and(|digits| !digits.is_empty() && digits.bytes().all(|b| b.is_ascii_digit()))
 }

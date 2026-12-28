@@ -295,6 +295,29 @@ fn what_the_page_hides_in_print_is_left_out() {
 }
 
 #[test]
+fn numbered_rows_with_rows_that_go_on_from_them_are_a_numbered_list() {
+    // Search results as DuckDuckGo Lite lays them out: a row of a number
+    // and a link, then rows with no label that go on with that result,
+    // and empty rows between results.
+    let html = "<main><table>\
+                <tr><td>1.&nbsp;<td><a href=/a>First result</a>\
+                <tr><td>&nbsp;&nbsp;<td>What the first page says.\
+                <tr><td>&nbsp;&nbsp;<td>a.example/first\
+                <tr><td>&nbsp;<td>&nbsp;\
+                <tr><td>10.&nbsp;<td><a href=/b>Tenth result</a>\
+                <tr><td>&nbsp;&nbsp;<td>b.example/tenth\
+                </table></main>";
+    assert_eq!(
+        markdown(html),
+        "1. [First result](https://example.com/a)\n   \
+         What the first page says.\n   \
+         a.example/first\n\
+         10. [Tenth result](https://example.com/b)\n    \
+         b.example/tenth\n"
+    );
+}
+
+#[test]
 fn a_two_column_table_without_a_header_is_a_list_of_facts() {
     // Wikipedia's species box: rows spanning the box, and label-value pairs.
     let html = "<table><tr><th colspan=2>Tarantula</th></tr>\
