@@ -1,0 +1,64 @@
+---
+source: tests/pages.rs
+expression: styles
+input_file: tests/pages/search-results.html
+---
+html  display: block
+  head  display: none
+    meta  display: none
+    title  display: none
+    style  display: none
+  body  display: block
+    form  display: block
+      input  display: inline-block
+      input  display: inline-block
+    p  display: block; margin: 16px 0px 16px 0px
+    table  display: table
+      tbody  display: table-row-group; vertical-align: middle
+        tr  display: table-row; vertical-align: middle
+          td  display: table-cell; vertical-align: top
+          td  display: table-cell; vertical-align: middle
+            a  display: inline; color: #1a0dab; text-decoration-line: underline
+        tr  display: table-row; vertical-align: middle
+          td  display: table-cell; vertical-align: middle
+          td  display: table-cell; vertical-align: middle
+            b  display: inline; font-weight: 700
+            b  display: inline; font-weight: 700
+        tr  display: table-row; vertical-align: middle
+          td  display: table-cell; vertical-align: middle
+          td  display: table-cell; vertical-align: middle
+            span  display: inline; color: #11604d
+        tr  display: table-row; vertical-align: middle
+          td  display: table-cell; vertical-align: middle
+          td  display: table-cell; vertical-align: middle
+        tr  display: table-row; vertical-align: middle
+          td  display: table-cell; vertical-align: top
+          td  display: table-cell; vertical-align: middle
+            a  display: inline; color: #1a0dab; text-decoration-line: underline
+        tr  display: table-row; vertical-align: middle
+          td  display: table-cell; vertical-align: middle
+          td  display: table-cell; vertical-align: middle
+            b  display: inline; font-weight: 700
+            b  display: inline; font-weight: 700
+        tr  display: table-row; vertical-align: middle
+          td  display: table-cell; vertical-align: middle
+          td  display: table-cell; vertical-align: middle
+            span  display: inline; color: #11604d
+        tr  display: table-row; vertical-align: middle
+          td  display: table-cell; vertical-align: middle
+          td  display: table-cell; vertical-align: middle
+        tr  display: table-row; vertical-align: middle
+          td  display: table-cell; vertical-align: top
+          td  display: table-cell; vertical-align: middle
+            a  display: inline; color: #1a0dab; text-decoration-line: underline
+        tr  display: table-row; vertical-align: middle
+          td  display: table-cell; vertical-align: middle
+          td  display: table-cell; vertical-align: middle
+            b  display: inline; font-weight: 700
+        tr  display: table-row; vertical-align: middle
+          td  display: table-cell; vertical-align: middle
+          td  display: table-cell; vertical-align: middle
+            span  display: inline; color: #11604d
+    form  display: block
+      input  display: inline-block
+      input  display: inline-block

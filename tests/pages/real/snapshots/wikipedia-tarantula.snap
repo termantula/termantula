@@ -770,44 +770,53 @@ input_file: tests/pages/real/wikipedia-tarantula.html
    is highlighted.
 
     Theraphosidae
-   ───────────────┌────┌──────[360]Ischnocolinae ([361]Catamiri sp.)
+   ───────────────┌────┌─────[360]Ischnocolinae ([361]Catamiri sp.)
                   │    │
                   │    │
-                  │    └──────[362]Eumenophorinae
+                  │    └─────[362]Eumenophorinae
                   │
                   │
-                  └────┌────┌─────────[363]Thrigmopoeinae
+                  └────┌────┌───────[363]Thrigmopoeinae
                        │    │
                        │    │
-                       │    └─────────[364]Selenocosmiinae
+                       │    └───────[364]Selenocosmiinae
                        │
                        │
-                       └────┌────┌───────┌───────[365]Poecilotheriinae
-                            │    │       │
-                            │    │       │
-                            │    │       └───────[366]Ornithoctoninae
+                       └────┌────┌─────┌─────[365]Poecilotheriinae
+                            │    │     │
+                            │    │     │
+                            │    │     └─────[366]Ornithoctoninae
                             │    │
                             │    │
-                            │    └───────┌───────[367]Stromatopelminae
-                            │            │
-                            │            │
-                            │            └───────[368]Harpactirinae
+                            │    └─────┌─────[367]Stromatopelminae
+                            │          │
+                            │          │
+                            │          └─────[368]Harpactirinae
                             │
                             │
-                            └────┌────────────────────[369]Ischnocolinae ([370]Trichopelma
+                            └────┌────────────────────[369]Ischnocolinae
+                                 │                    ([370]Trichopelma
                                  │                    laselva)
                                  │
                                  │ "bombardier clade"
-                                 └────────────────────┌────┌────[371]Aviculariinae
+                                 └────────────────────┌────┌────[371]
+                                                      │    │    Aviculariina
+                                                      │    │    e
                                                       │    │
                                                       │    │
-                                                      │    └────┌────[372]Schismatothelinae
+                                                      │    └────┌────[372]
+                                                      │         │    Schisma
+                                                      │         │    totheli
+                                                      │         │    nae
                                                       │         │
                                                       │         │
-                                                      │         └────[373]Psalmopoeinae
+                                                      │         └────[373]
+                                                      │              Psalmop
+                                                      │              oeinae
                                                       │
                                                       │
-                                                      └────[374]Theraphosinae
+                                                      └────[374]
+                                                           Theraphosinae
 
 
    All the species that possess [375]urticating hairs and have been seen to

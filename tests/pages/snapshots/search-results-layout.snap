@@ -1,0 +1,73 @@
+---
+source: tests/pages.rs
+expression: layout
+input_file: tests/pages/search-results.html
+---
+block <html> at 0,0 size 640x304
+  block <body> at 0,0 size 640x304
+    block <form> at 0,0 size 640x16
+      line at y 0: "[tarantula moulting                      ] [Search]"
+    block <p> at 0,32 size 640x16
+      line at y 32: ""
+    block <table> at 0,64 size 640x224
+      block <tbody> at 0,64 size 640x224
+        block <tr> at 0,64 size 640x16
+          block <td> at 0,64 size 32x16
+            line at y 64: "1."
+          block <td> at 40,64 size 600x16
+            line at y 64: "     [1]How tarantulas moult - Spider care notes"
+        block <tr> at 0,80 size 640x32
+          block <td> at 0,80 size 32x32
+            line at y 80: ""
+          block <td> at 40,80 size 600x32
+            line at y 80: "     A tarantula lies on its back to moult, and can take hours to pull free of"
+            line at y 96: "     its old skin. Leave it alone and don't feed it for a week after."
+        block <tr> at 0,112 size 640x16
+          block <td> at 0,112 size 32x16
+            line at y 112: ""
+          block <td> at 40,112 size 600x16
+            line at y 112: "     spiders.example/care/moulting"
+        block <tr> at 0,128 size 640x16
+          block <td> at 0,128 size 32x16
+            line at y 128: ""
+          block <td> at 40,128 size 600x16
+            line at y 128: ""
+        block <tr> at 0,144 size 640x16
+          block <td> at 0,144 size 32x16
+            line at y 144: "2."
+          block <td> at 40,144 size 600x16
+            line at y 144: "     [2]Moulting - Arachnid husbandry (second edition)"
+        block <tr> at 0,160 size 640x32
+          block <td> at 0,160 size 32x32
+            line at y 160: ""
+          block <td> at 40,160 size 600x32
+            line at y 160: "     Before a moult, a tarantula stops eating and its abdomen darkens. The new"
+            line at y 176: "     skin is soft for days."
+        block <tr> at 0,192 size 640x32
+          block <td> at 0,192 size 32x32
+            line at y 192: ""
+          block <td> at 40,192 size 600x32
+            line at y 192: "     archive.example/mirror/2019/arachnids/theraphosidae/husbandry/second-editio"
+            line at y 208: "     n/moulting.html"
+        block <tr> at 0,224 size 640x16
+          block <td> at 0,224 size 32x16
+            line at y 224: ""
+          block <td> at 40,224 size 600x16
+            line at y 224: ""
+        block <tr> at 0,240 size 640x16
+          block <td> at 0,240 size 32x16
+            line at y 240: "10."
+          block <td> at 40,240 size 600x16
+            line at y 240: "     [3]Is my tarantula moulting or dying?"
+        block <tr> at 0,256 size 640x16
+          block <td> at 0,256 size 32x16
+            line at y 256: ""
+          block <td> at 40,256 size 600x16
+            line at y 256: "     On its back with its legs curled up is the usual way to moult."
+        block <tr> at 0,272 size 640x16
+          block <td> at 0,272 size 32x16
+            line at y 272: ""
+          block <td> at 40,272 size 600x16
+            line at y 272: "     forum.example/t/moult-or-dying"
+    block <form> at 0,288 size 640x16
+      line at y 288: "[Next Page >]"

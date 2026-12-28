@@ -109,6 +109,7 @@ The pages we judge ourselves by, each with a saved copy in
 | Other doc generators | Sphinx (Python docs) | yes |
 | | Read the Docs (Sphinx, its own theme) | yes |
 | | a static-site blog (This Week in Rust, Pelican) | yes |
+| Search results | DuckDuckGo Lite (the viewer's search) | as a fixture of our own, `tests/pages/search-results.html`: results are other sites' text |
 
 ## Success tests
 

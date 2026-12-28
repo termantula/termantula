@@ -1026,3 +1026,28 @@ fn a_bordered_table_after_text_does_not_overflow() {
                 text<figure><table></table></figure>";
     let _ = lay_out(html);
 }
+
+#[test]
+fn a_word_too_wide_for_the_screen_is_cut_in_a_table_cell() {
+    // As on DuckDuckGo's results: one long URL in a cell would make its
+    // column, and so every snippet in it, wider than the screen. Like a
+    // word in a paragraph, it is cut at the edge instead.
+    let url = "example.org/a-very-long-path/that-goes-on/and-on/past-the-edge.html";
+    let html = format!(
+        "<table><tr><td>1.<td>A snippet that has enough words in it to wrap.\
+         <tr><td><td>{url}</table>"
+    );
+    let lines = text_at(&html, 320.0);
+    assert!(
+        lines.iter().all(|line| line.chars().count() <= 40),
+        "{lines:#?}"
+    );
+    assert_eq!(
+        lines
+            .concat()
+            .replace(' ', "")
+            .matches("past-the-edge")
+            .count(),
+        1
+    );
+}

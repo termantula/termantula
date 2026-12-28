@@ -318,14 +318,15 @@ fn share(amount: usize, weights: &[usize]) -> Vec<usize> {
 
 /// The widths of columns whose narrowest and widest widths are `min` and
 /// `max`, sharing `room` columns. Each column gets at least its narrowest
-/// width; room beyond that goes to the columns that can use it, in
-/// proportion to how much more they could use. Room beyond their widest
-/// goes to the columns not `fixed` (by a percentage width), if any.
+/// width, if they all fit (see [`cut_to_fit`] if not); room beyond that
+/// goes to the columns that can use it, in proportion to how much more
+/// they could use. Room beyond their widest goes to the columns not
+/// `fixed` (by a percentage width), if any.
 fn distribute(min: &[usize], max: &[usize], fixed: &[bool], room: usize) -> Vec<usize> {
     let total_min: usize = min.iter().sum();
     let total_max: usize = max.iter().sum();
     if room <= total_min {
-        return min.to_vec();
+        return cut_to_fit(min, room);
     }
     let (base, weights, amount) = if room >= total_max {
         // Everything fits unwrapped; wider columns get more of the rest.
@@ -350,6 +351,36 @@ fn distribute(min: &[usize], max: &[usize], fixed: &[bool], room: usize) -> Vec<
         .zip(share(amount, &weights))
         .map(|(base, extra)| base + extra)
         .collect()
+}
+
+/// Columns whose narrowest widths, `min`, add up to more than `room`, cut
+/// to fit it: the widest are cut down to the same width, as wide as fits,
+/// and the narrower are left as they are. Their text then wraps narrower
+/// than its longest word, which is cut at the cell's edge, as a word too
+/// long for a paragraph's line is. Browsers let the table overflow the
+/// page instead, but a terminal can't show what is past its edge. Each
+/// column keeps at least 1, so the result can still be wider than `room`
+/// if there are more columns than that.
+fn cut_to_fit(min: &[usize], room: usize) -> Vec<usize> {
+    let widest = min.iter().copied().max().unwrap_or(0);
+    // The widest cap at which the columns fit.
+    let mut cap = widest;
+    while cap > 1 && min.iter().map(|&width| width.min(cap)).sum::<usize>() > room {
+        cap -= 1;
+    }
+    let mut widths: Vec<usize> = min.iter().map(|&width| width.min(cap)).collect();
+    // What the cap left over goes, a column each, to the columns it cut,
+    // the widest first.
+    let mut left = room.saturating_sub(widths.iter().sum());
+    let mut widest_first: Vec<usize> = (0..min.len()).collect();
+    widest_first.sort_by_key(|&index| std::cmp::Reverse(min[index]));
+    for index in widest_first {
+        if left > 0 && widths[index] < min[index] {
+            widths[index] += 1;
+            left -= 1;
+        }
+    }
+    widths
 }
 
 /// Widens `columns` (and the gaps between them) evenly, if need be, to
@@ -391,13 +422,20 @@ impl Flow<'_> {
         containing: f32,
     ) -> ComputedStyle {
         let sizes = self.content_sizes(id);
+        // The room it has: the containing block's width, less its margins,
+        // borders and padding.
+        let width = std::mem::replace(&mut style.width, LengthPercentageAuto::Auto);
+        let room = columns_in(block_widths(&style, containing).content);
+        style.width = width;
         if matches!(style.width, LengthPercentageAuto::Auto) {
-            let room = block_widths(&style, containing).content;
-            let columns = sizes.max.min(columns_in(room));
+            let columns = sizes.max.min(room);
             style.width = LengthPercentageAuto::Px(columns as f32 * CELL_WIDTH);
             style.box_sizing = BoxSizing::ContentBox;
         }
-        let min = sizes.min as f32 * CELL_WIDTH;
+        // A table is at least as wide as its columns' narrowest widths, but
+        // not wider than its room: there, its columns are cut to fit (see
+        // `cut_to_fit`).
+        let min = sizes.min.min(room) as f32 * CELL_WIDTH;
         if block_widths(&style, containing).content < min {
             style.width = LengthPercentageAuto::Px(min);
             style.box_sizing = BoxSizing::ContentBox;
@@ -1036,8 +1074,14 @@ mod tests {
         // Each gets its narrowest, plus room in proportion to what more it
         // could use (7 and 16 here).
         assert_eq!(distribute(&[3, 4], &[10, 20], &[false, false], 14), [5, 9]);
-        // Too little room: the narrowest widths, which overflow.
-        assert_eq!(distribute(&[3, 4], &[10, 20], &[false, false], 5), [3, 4]);
+        // Too little room: the widest are cut down to fit.
+        assert_eq!(distribute(&[3, 4], &[10, 20], &[false, false], 5), [2, 3]);
+        assert_eq!(distribute(&[2, 30], &[2, 40], &[false, false], 20), [2, 18]);
+        // Never below 1 a column, even if that overflows.
+        assert_eq!(
+            distribute(&[5, 5, 5], &[5, 5, 5], &[false; 3], 2),
+            [1, 1, 1]
+        );
     }
 
     #[test]

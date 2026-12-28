@@ -1,0 +1,30 @@
+---
+source: tests/pages.rs
+expression: text
+input_file: tests/pages/search-results.html
+---
+[tarantula moulting                      ] [Search]
+
+
+
+1.   [1]How tarantulas moult - Spider care notes
+     A tarantula lies on its back to moult, and can take hours to pull free of
+     its old skin. Leave it alone and don't feed it for a week after.
+     spiders.example/care/moulting
+
+2.   [2]Moulting - Arachnid husbandry (second edition)
+     Before a moult, a tarantula stops eating and its abdomen darkens. The new
+     skin is soft for days.
+     archive.example/mirror/2019/arachnids/theraphosidae/husbandry/second-editio
+     n/moulting.html
+
+10.  [3]Is my tarantula moulting or dying?
+     On its back with its legs curled up is the usual way to moult.
+     forum.example/t/moult-or-dying
+[Next Page >]
+
+References
+
+  1. https://spiders.example/care/moulting
+  2. https://archive.example/mirror/2019/arachnids/theraphosidae/husbandry/second-edition/moulting.html
+  3. https://forum.example/t/moult-or-dying

@@ -35,7 +35,7 @@ Longer notes: [support/html.md](support/html.md#html-elements).
 | `details`, `summary` | partial | Closed: only the summary is shown. `open`: everything. Not toggleable yet, and no disclosure triangle. |
 | `dialog` | partial | Shown only with `open` (`dialog:not([open]) { display: none }`); `showModal()` shows it in place, not over the page. |
 | `img` | partial | Kitty, Sixel or iTerm2, else half blocks; `alt` text in dumps and until loaded; emoji images as emoji. PNG, JPEG, GIF, WebP, BMP, ICO, SVG; not AVIF, `srcset` or `<picture>`. |
-| `table`, `thead`, `tbody`, `tfoot`, `tr`, `td`, `th`, `caption` | partial | A grid with `colspan`/`rowspan`, lines where CSS gives borders, and cell backgrounds; most table attributes work; `col` and `colgroup` are ignored. |
+| `table`, `thead`, `tbody`, `tfoot`, `tr`, `td`, `th`, `caption` | partial | A grid with `colspan`/`rowspan`, lines where CSS gives borders, and cell backgrounds; most table attributes work; never wider than the page; `col` and `colgroup` are ignored. |
 | `noscript` | supported | Shown where scripts don't run; hidden where they do, its content then being text, as browsers parse it. |
 | `script` | partial | Run with QuickJS as the parser reaches them, with `src`, `defer`, `async` and modules, which may import others; each may run 2 s and use 256 MiB. See JavaScript. |
 | `base` | supported | `<base href>` changes how relative links resolve. |

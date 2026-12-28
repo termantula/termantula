@@ -110,6 +110,15 @@ middle` on rows, as in the HTML standard). Cell and row backgrounds are drawn.
 `col` and `colgroup` are ignored, as are the `height`, `frame`, `rules` and
 `cellspacing` attributes.
 
+Approximation: a table is never wider than the room it has. Where its
+columns' narrowest widths (their longest words) don't fit, the widest columns
+are cut down to fit, and words too long for them are cut at the cell's edge,
+as a word too long for a paragraph's line is. Browsers let the table overflow
+the page, but the viewer can't scroll sideways, so what is past the edge
+would not be seen: on search results, one long address would widen every
+snippet past the screen. Deeply nested tables, such as Wikipedia's
+cladograms, can then cut names mid-word.
+
 ### `script`
 
 *partial.*

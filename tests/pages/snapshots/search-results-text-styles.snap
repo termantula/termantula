@@ -1,0 +1,18 @@
+---
+source: tests/pages.rs
+expression: text_styles
+input_file: tests/pages/search-results.html
+---
+1:2 "tarantula moulting                      "  underline
+5:6 "[1]How tarantulas moult - Spider care notes"  #1a0dab underline
+6:8 "tarantula"  bold
+6:38 "moult"  bold
+8:6 "spiders.example/care/moulting"  #11604d
+10:6 "[2]Moulting - Arachnid husbandry (second edition)"  #1a0dab underline
+11:15 "moult"  bold
+11:24 "tarantula"  bold
+13:6 "archive.example/mirror/2019/arachnids/theraphosidae/husbandry/second-editio"  #11604d
+14:6 "n/moulting.html"  #11604d
+16:6 "[3]Is my tarantula moulting or dying?"  #1a0dab underline
+17:62 "moult"  bold
+18:6 "forum.example/t/moult-or-dying"  #11604d
